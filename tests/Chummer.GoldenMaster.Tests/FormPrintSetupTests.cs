@@ -56,6 +56,15 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Empty(listed.Where(path => !opened.Contains(path)));
 		}
 
+		// The save theory runs only fixtures with spirits that open.
+		[Fact]
+		public void EveryListedSpiritLossIsSaved()
+		{
+			HashSet<string> saved =
+				new HashSet<string>(FormSaveTests.SpiritFixtures(), StringComparer.Ordinal);
+			Assert.Empty(FormSaveTests.KnownSpiritNameLosses.Where(path => !saved.Contains(path)));
+		}
+
 		// A fixture that fails to open prints nothing to differ.
 		[Fact]
 		public void NoFixtureBothFailsAndDiffers()

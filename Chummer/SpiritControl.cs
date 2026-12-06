@@ -21,6 +21,7 @@ namespace Chummer
     {
 		private Spirit _objSpirit;
 		private readonly bool _blnCareer = false;
+		private string _strTradition;
 
         // Events.
         public event ServicesOwedChangedHandler ServicesOwedChanged;
@@ -406,17 +407,7 @@ namespace Chummer
 
 			List<ListItem> lstCritters = new List<ListItem>();
 			foreach (XmlNode objXmlSpirit in objXmlDocument.SelectNodes("/chummer/traditions/tradition[name = \"" + strTradition + "\"]/spirits/spirit"))
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlSpirit.InnerText;
-				XmlNode objXmlCritterNode = objXmlCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + objXmlSpirit.InnerText + "\"]");
-				if (objXmlCritterNode["translate"] != null)
-					objItem.Name = objXmlCritterNode["translate"].InnerText;
-				else
-					objItem.Name = objXmlSpirit.InnerText;
-
-				lstCritters.Add(objItem);
-			}
+				lstCritters.Add(CritterItem(objXmlSpirit.InnerText, objXmlCritterDocument));
 
 			if (_objSpirit.CharacterObject.RESEnabled)
 			{
@@ -433,12 +424,33 @@ namespace Chummer
 				}
 			}
 
+			// - a loaded spirit keeps an unlisted kind until the tradition changes
+			// - otherwise TextChanged writes the empty selection into the name
+			bool blnSameTradition = _strTradition == null || _strTradition == strTradition;
+			_strTradition = strTradition;
+			bool blnListed = lstCritters.Exists(objItem => objItem.Value == strCurrentValue);
+			if (strCurrentValue != string.Empty && !blnListed && blnSameTradition)
+				lstCritters.Add(CritterItem(strCurrentValue, objXmlCritterDocument));
+
 			cboSpiritName.DisplayMember = "Name";
 			cboSpiritName.ValueMember = "Value";
 			cboSpiritName.DataSource = lstCritters;
 
 			// Set the control back to its original value.
 			cboSpiritName.SelectedValue = strCurrentValue;
+		}
+
+		// Not every spirit kind has a critter entry, Blood Spirit for one.
+		private static ListItem CritterItem(string strName, XmlDocument objXmlCritterDocument)
+		{
+			ListItem objItem = new ListItem();
+			objItem.Value = strName;
+			objItem.Name = strName;
+			string strXPath = "/chummer/metatypes/metatype[name = " + XPathLiteral.Of(strName) + "]";
+			XmlNode objXmlCritterNode = objXmlCritterDocument.SelectSingleNode(strXPath);
+			if (objXmlCritterNode != null && objXmlCritterNode["translate"] != null)
+				objItem.Name = objXmlCritterNode["translate"].InnerText;
+			return objItem;
 		}
 
 		/// <summary>
