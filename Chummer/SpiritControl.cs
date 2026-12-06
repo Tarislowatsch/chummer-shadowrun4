@@ -77,9 +77,19 @@ namespace Chummer
 			this.Width = cmdDelete.Left + cmdDelete.Width;
 		}
 
+		// A typed display name stands for its kind: the save keeps the English value.
 		private void cboSpiritName_TextChanged(object sender, EventArgs e)
 		{
-			_objSpirit.Name = cboSpiritName.Text;
+			string strName = cboSpiritName.Text;
+			foreach (ListItem objItem in cboSpiritName.Items)
+			{
+				if (objItem.Name == strName)
+				{
+					strName = objItem.Value;
+					break;
+				}
+			}
+			_objSpirit.Name = strName;
 		}
 
 		private void cboSpiritName_SelectedIndexChanged(object sender, EventArgs e)
@@ -178,7 +188,7 @@ namespace Chummer
 				return;
 			}
 
-			CreateCritter(cboSpiritName.SelectedValue.ToString(), Convert.ToInt32(nudForce.Value));
+			CreateCritter(_objSpirit.Name, Convert.ToInt32(nudForce.Value));
 		}
 
 		private void imgLink_Click(object sender, EventArgs e)

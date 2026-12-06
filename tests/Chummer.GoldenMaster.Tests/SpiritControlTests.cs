@@ -98,10 +98,10 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal("Luftgeist", item.Name);
 		}
 
-		// - a selection overwrites the text with its value: only typed text reaches the name as is
-		// - the typed display name of a listed kind stays translated
+		// - a selection overwrites the text with its value: only typed text needs the mapping
+		// - free text that names no listed kind stays as typed
 		[Fact]
-		public void TypedTextIsStoredAsTyped()
+		public void TypedDisplayNameIsStoredAsItsKind()
 		{
 			string water = DisplayName("de", "Spirit of Water");
 			string[] typed = { water, "Wasser" };
@@ -109,7 +109,7 @@ namespace Chummer.GoldenMaster.Tests
 			string[] names = TranslatedLoad.InLanguage<TypingProbe>(
 				"de", probe => probe.NamesAfterTyping(typed));
 
-			Assert.Equal(new[] { water, "Wasser" }, names);
+			Assert.Equal(new[] { "Spirit of Water", "Wasser" }, names);
 		}
 
 		// Without a translation the display name is the value itself.
@@ -124,14 +124,14 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(typed, names);
 		}
 
-		// Typed text leaves no selection behind.
+		// Typed text leaves no selection behind: the button must not read it.
 		[Fact]
-		public void CreateCritterAfterTypingThrows()
+		public void CreateCritterAfterTypingAsksForAFile()
 		{
 			string outcome = TranslatedLoad.InLanguage<TypingProbe>(
 				"en-us", probe => probe.CreateCritterAfterTyping("Spirit of Water"))[0];
 
-			Assert.Equal(typeof(NullReferenceException).Name, outcome);
+			Assert.Equal("dialogs: 1", outcome);
 		}
 
 		public sealed class TypingProbe : LanguageWorker
@@ -153,7 +153,8 @@ namespace Chummer.GoldenMaster.Tests
 			}
 
 			// - the form host answers the save dialog with Cancel
-			// - returns the exception type, or the dialog titles
+			// - returns the exception type, or the number of dialogs closed
+			// - dialog titles follow the Windows language: only their count is stable
 			public string[] CreateCritterAfterTyping(string text)
 			{
 				string outcome = null;
@@ -170,7 +171,7 @@ namespace Chummer.GoldenMaster.Tests
 						outcome = e.InnerException.GetType().Name;
 					}
 				});
-				return new[] { outcome ?? string.Join(" | ", dialogs.Skip(1)) };
+				return new[] { outcome ?? "dialogs: " + (dialogs.Length - 1) };
 			}
 
 			// Returns the spirit's name, then the titles of the dialogs the host closed.
