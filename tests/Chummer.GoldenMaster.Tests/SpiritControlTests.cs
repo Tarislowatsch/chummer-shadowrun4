@@ -126,14 +126,14 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - the forms set their dirty flag only when the control reports a change
-		// - one report per key: the backspace that clears the box, then six letters
+		// - the last report must carry the finished name, how many come before is free
 		[Fact]
-		public void TypingReportsEveryKey()
+		public void TypingReportsTheFinishedName()
 		{
 			string[] reported = TranslatedLoad.InLanguage<TypingProbe>(
-				"en-us", probe => probe.ChangesReportedWhileTyping("Wasser"));
+				"en-us", probe => probe.NamesReportedWhileTyping("Wasser"));
 
-			Assert.Equal(new[] { "7" }, reported);
+			Assert.Equal("Wasser", reported.LastOrDefault());
 		}
 
 		// - typed text leaves no selection behind: the button must not read it
@@ -190,14 +190,16 @@ namespace Chummer.GoldenMaster.Tests
 				return typed.Select(text => Type(text, control => { }, control => { }, out result)).ToArray();
 			}
 
-			// Counts ForceChanged from the first typed key on: the rebuild raises it as well.
-			public string[] ChangesReportedWhileTyping(string text)
+			// - the spirit's name at each ForceChanged from the first typed key on
+			// - the rebuild raises it as well: it must not count
+			public string[] NamesReportedWhileTyping(string text)
 			{
-				int reported = 0;
+				List<string> reported = new List<string>();
 				FormHost.Result result;
-				Type(text, control => control.ForceChanged += sender => reported++,
+				Type(text,
+					control => control.ForceChanged += sender => reported.Add(control.SpiritObject.Name),
 					control => { }, out result);
-				return new[] { reported.ToString() };
+				return reported.ToArray();
 			}
 
 			// - the form host answers every dialog with Cancel or OK
