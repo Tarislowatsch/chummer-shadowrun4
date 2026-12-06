@@ -125,8 +125,19 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(typed, names);
 		}
 
+		// - the forms set their dirty flag only when the control reports a change
+		// - the last report must carry the finished name
+		[Fact]
+		public void TypingReportsTheFinishedName()
+		{
+			string[] reported = TranslatedLoad.InLanguage<TypingProbe>(
+				"en-us", probe => probe.NamesReportedWhileTyping("Wasser"));
+
+			Assert.Equal("Wasser", reported.LastOrDefault());
+		}
+
 		// - typed text leaves no selection behind: the button must not read it
-		// - "Wasser" names no critter, the quote ends a raw XPath literal
+		// - "Wasser" names no critter
 		[Theory]
 		[InlineData("", "Message_SelectCritterType")]
 		[InlineData("Spirit of Water", "file")]
@@ -176,7 +187,19 @@ namespace Chummer.GoldenMaster.Tests
 			public string[] NamesAfterTyping(string[] typed)
 			{
 				FormHost.Result result;
-				return typed.Select(text => Type(text, control => { }, out result)).ToArray();
+				return typed.Select(text => Type(text, control => { }, control => { }, out result)).ToArray();
+			}
+
+			// - the spirit's name at each ForceChanged from the first typed key on
+			// - the rebuild raises it as well: it must not count
+			public string[] NamesReportedWhileTyping(string text)
+			{
+				List<string> reported = new List<string>();
+				FormHost.Result result;
+				Type(text,
+					control => control.ForceChanged += sender => reported.Add(control.SpiritObject.Name),
+					control => { }, out result);
+				return reported.ToArray();
 			}
 
 			// - the form host answers every dialog with Cancel or OK
@@ -187,7 +210,7 @@ namespace Chummer.GoldenMaster.Tests
 				MethodInfo click = typeof(SpiritControl).GetMethod(
 					"tsCreateCharacter_Click", BindingFlags.NonPublic | BindingFlags.Instance);
 				FormHost.Result result;
-				Type(text, control =>
+				Type(text, control => { }, control =>
 				{
 					try
 					{
@@ -205,7 +228,7 @@ namespace Chummer.GoldenMaster.Tests
 			}
 
 			// Returns the spirit's name.
-			private static string Type(string text, Action<SpiritControl> after,
+			private static string Type(string text, Action<SpiritControl> before, Action<SpiritControl> after,
 				out FormHost.Result result)
 			{
 				Spirit spirit = new Spirit(new Character());
@@ -221,6 +244,7 @@ namespace Chummer.GoldenMaster.Tests
 						form.Controls.Add(control);
 						FormHost.ShowQuietly(form, run);
 						control.RebuildSpiritList("Hermetic");
+						before(control);
 						ComboBox box = NameBox(control);
 						box.SelectAll();
 						IntPtr edit = GetWindow(box.Handle, GW_CHILD);
