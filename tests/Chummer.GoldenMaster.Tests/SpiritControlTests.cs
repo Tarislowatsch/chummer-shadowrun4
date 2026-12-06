@@ -125,6 +125,16 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(typed, names);
 		}
 
+		// The forms set their dirty flag only when the control reports a change.
+		[Fact]
+		public void TypingReportsNoChange()
+		{
+			string[] reported = TranslatedLoad.InLanguage<TypingProbe>(
+				"en-us", probe => probe.ChangesReportedWhileTyping("Wasser"));
+
+			Assert.Equal(new[] { "0" }, reported);
+		}
+
 		// - typed text leaves no selection behind: the button must not read it
 		// - "Wasser" names no critter, the quote ends a raw XPath literal
 		[Theory]
@@ -176,7 +186,17 @@ namespace Chummer.GoldenMaster.Tests
 			public string[] NamesAfterTyping(string[] typed)
 			{
 				FormHost.Result result;
-				return typed.Select(text => Type(text, control => { }, out result)).ToArray();
+				return typed.Select(text => Type(text, control => { }, control => { }, out result)).ToArray();
+			}
+
+			// Counts ForceChanged from the first typed key on: the rebuild raises it as well.
+			public string[] ChangesReportedWhileTyping(string text)
+			{
+				int reported = 0;
+				FormHost.Result result;
+				Type(text, control => control.ForceChanged += sender => reported++,
+					control => { }, out result);
+				return new[] { reported.ToString() };
 			}
 
 			// - the form host answers every dialog with Cancel or OK
@@ -187,7 +207,7 @@ namespace Chummer.GoldenMaster.Tests
 				MethodInfo click = typeof(SpiritControl).GetMethod(
 					"tsCreateCharacter_Click", BindingFlags.NonPublic | BindingFlags.Instance);
 				FormHost.Result result;
-				Type(text, control =>
+				Type(text, control => { }, control =>
 				{
 					try
 					{
@@ -205,7 +225,7 @@ namespace Chummer.GoldenMaster.Tests
 			}
 
 			// Returns the spirit's name.
-			private static string Type(string text, Action<SpiritControl> after,
+			private static string Type(string text, Action<SpiritControl> before, Action<SpiritControl> after,
 				out FormHost.Result result)
 			{
 				Spirit spirit = new Spirit(new Character());
@@ -221,6 +241,7 @@ namespace Chummer.GoldenMaster.Tests
 						form.Controls.Add(control);
 						FormHost.ShowQuietly(form, run);
 						control.RebuildSpiritList("Hermetic");
+						before(control);
 						ComboBox box = NameBox(control);
 						box.SelectAll();
 						IntPtr edit = GetWindow(box.Handle, GW_CHILD);
