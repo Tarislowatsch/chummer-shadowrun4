@@ -496,7 +496,7 @@ namespace Chummer
 			// The lookup comes first: an unknown kind must not cost the user a file name.
 			XmlDocument objXmlDocument = XmlManager.Instance.Load("critters.xml");
 
-			XmlNode objXmlMetatype = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + strCritterName + "\"]");
+			XmlNode objXmlMetatype = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = " + XPathLiteral.Of(strCritterName) + "]");
 
 			// If the Critter could not be found, show an error and get out of here.
 			if (objXmlMetatype == null)

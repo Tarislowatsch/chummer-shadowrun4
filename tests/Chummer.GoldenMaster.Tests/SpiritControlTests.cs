@@ -129,7 +129,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Theory]
 		[InlineData("Spirit of Water", "file")]
 		[InlineData("Wasser", "unknown")]
-		[InlineData("Foo\"", "XPathException")]
+		[InlineData("Foo\"", "unknown")]
 		public void CreateCritterAfterTyping(string typed, string expected)
 		{
 			string[] outcome = TranslatedLoad.InLanguage<TypingProbe>(
