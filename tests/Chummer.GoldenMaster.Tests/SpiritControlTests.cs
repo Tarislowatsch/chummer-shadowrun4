@@ -152,7 +152,7 @@ namespace Chummer.GoldenMaster.Tests
 				return "file";
 			string key = ui
 				.Where(text => text.Key.StartsWith("Message_"))
-				.Where(text => parts[1].Contains(text.Value.Replace("{0}", typed)))
+				.Where(text => parts[1].Contains(AsDescribed(text.Value.Replace("{0}", typed))))
 				.OrderByDescending(text => text.Value.Length)
 				.Select(text => text.Key)
 				.FirstOrDefault();
@@ -284,14 +284,21 @@ namespace Chummer.GoldenMaster.Tests
 			return data.SelectNodes(path).Cast<XmlNode>().Select(node => node.InnerText).ToArray();
 		}
 
+		// Texts as LanguageManager.GetString returns them.
 		private static KeyValuePair<string, string>[] UiTexts()
 		{
 			XmlDocument strings = new XmlDocument();
 			strings.Load(Path.Combine(AppHost.AppDirectory, "lang", "en-us.xml"));
 			return strings.SelectNodes("/chummer/strings/string").Cast<XmlNode>()
 				.Select(node => new KeyValuePair<string, string>(
-					node["key"].InnerText, node["text"].InnerText))
+					node["key"].InnerText, node["text"].InnerText.Replace("\\n", "\n")))
 				.ToArray();
+		}
+
+		// A message text as FormHost reports it: line breaks become spaces.
+		private static string AsDescribed(string text)
+		{
+			return text.Replace("\r", "").Replace("\n", " ");
 		}
 
 		private static string DisplayName(string language, string critter)
