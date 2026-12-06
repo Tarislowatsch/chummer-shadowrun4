@@ -37,6 +37,18 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Null(key);
 		}
 
+		// A shared key let one process's language tests switch another's prints to German.
+		[Fact]
+		public void SandboxKeyBelongsToTheOutputFolder()
+		{
+			string folder = @"C:\repo\tests\Chummer.GoldenMaster.Tests\bin\Debug\net48";
+
+			Assert.Equal(AppHost.SandboxKeyFor(AppHost.AppDirectory), AppHost.SandboxKey);
+			Assert.Equal(AppHost.SandboxKeyFor(folder), AppHost.SandboxKeyFor(folder.ToUpperInvariant()));
+			Assert.NotEqual(AppHost.SandboxKeyFor(folder), AppHost.SandboxKeyFor(folder + "-print"));
+			Assert.StartsWith(@"Software\Chummer.GoldenMaster.Sandbox.", AppHost.SandboxKey);
+		}
+
 		[Fact]
 		public void LanguageIsTheBuiltInDefault()
 		{

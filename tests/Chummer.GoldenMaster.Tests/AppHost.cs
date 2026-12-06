@@ -2,6 +2,8 @@
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
 using System.Windows.Forms;
 
 namespace Chummer.GoldenMaster.Tests
@@ -11,9 +13,20 @@ namespace Chummer.GoldenMaster.Tests
 	public sealed class AppHost
 	{
 		public const string Collection = "AppHost";
-		public const string SandboxKey = @"Software\Chummer.GoldenMaster.Sandbox";
-
 		public static string AppDirectory => AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
+
+		// Test processes run side by side only from separate output folders: one key per folder.
+		public static readonly string SandboxKey = SandboxKeyFor(AppDirectory);
+
+		// A stable name: each run reuses its folder's key instead of leaving a new one behind.
+		internal static string SandboxKeyFor(string directory)
+		{
+			using (SHA256 sha = SHA256.Create())
+			{
+				byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(directory.ToLowerInvariant()));
+				return @"Software\Chummer.GoldenMaster.Sandbox." + BitConverter.ToString(hash, 0, 4).Replace("-", "");
+			}
+		}
 
 		public AppHost()
 		{

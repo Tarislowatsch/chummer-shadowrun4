@@ -66,12 +66,23 @@ jobs:
       - name: Run tests
         run: dotnet test tests/Chummer.Tests/Chummer.Tests.csproj --configuration ${{ matrix.configuration }} --no-build --no-restore
 
-      # - loads and prints every fixture character through the application (~45 s)
-      # - compares each print with its baseline in tests/fixtures/prints
-      # - --no-build is required: dotnet build cannot compile Chummer's resources
+      # - loads and prints every fixture character through the application
+      # - three test processes at once: docs/BUILDING.md, "Golden master in parts"
       # - the form net runs in the form-net job below
       - name: Run golden master tests
-        run: dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj --configuration ${{ matrix.configuration }} --no-build --no-restore --filter "Category!=FormPrint"
+        shell: pwsh
+        # Backstop only: the script ends a hung test itself after 5 minutes.
+        timeout-minutes: 15
+        run: ./tools/ci/GoldenMaster.ps1 -Configuration ${{ matrix.configuration }}
+
+      # A crashed or hung test host leaves only its blame files to name the test.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: golden-master-blame-${{ matrix.configuration }}
+          path: tests/Chummer.GoldenMaster.Tests/bin/${{ matrix.configuration }}/net48-*-results/
+          if-no-files-found: ignore
+          retention-days: 14
 
       # Verifies the build output can actually start. Every entry is read from
       # Application.StartupPath at run time, so a missing one is a broken build
