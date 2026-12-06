@@ -232,9 +232,10 @@ The test process gets a sandbox, set up in `AppHost.cs`:
   holds the application's `data`, `lang` and `settings`. Otherwise it points into
   the dotnet SDK, where the test host lives.
 - `HKEY_CURRENT_USER` is mapped to an empty volatile key, so your own Chummer
-  settings, such as the language, do not reach the test. That key,
-  `Software\Chummer.GoldenMaster.Sandbox`, stays in your real registry until you
-  log off.
+  settings, such as the language, do not reach the test. Each test output
+  folder has its own key, `Software\Chummer.GoldenMaster.Sandbox.<hash of the
+  folder>`. It stays in your real registry until you log off, and the next run
+  from that folder empties and reuses it.
 
 xUnit builds the sandbox once, before the first test of the `AppHost`
 collection runs. Every test class in the project must carry
@@ -293,6 +294,34 @@ dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj -
 `CHUMMER_FORM_SHARD=index/count`, such as `0/3`, runs every third fixture.
 CI uses it to split the net across parallel jobs.
 
+### Golden master in parts
+
+Everything outside the form net takes two to three minutes in one process,
+because the tests of one collection run one after another.
+[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs it in three
+processes at once, and CI uses it in both build jobs:
+
+```
+.\tools\ci\GoldenMaster.ps1 -Configuration Debug
+```
+
+- **The parts:** `PrintTests`, the three slowest language tests, and
+  the rest. The rest is defined as everything else, so a new test class lands
+  there without a change to the script.
+- **One output folder per part.** Some tests write `custom_*.xml` or
+  `override_*.xml` into `data/` for a moment. `XmlManager.Load` reads every
+  custom file on each call and caches the override, so a shared folder would let
+  another process pick them up. Each part therefore runs from its own copy,
+  `bin/<Configuration>/net48-<part>`, which also gives it its own registry
+  sandbox. The copies stay until the next run replaces them.
+- **`--settings tests/.runsettings` is passed explicitly.** A run against the
+  DLL skips `Directory.Build.props`, and without the settings a filter that
+  matches nothing passes.
+- **`--blame`** writes the test sequence to `net48-<part>-results`. A test
+  that runs longer than 5 minutes is taken as hung: its host is killed, the
+  test named, and a memory dump of about 200 MB written next to the sequence.
+  If a host crashes or hangs, CI uploads those files as an artifact.
+
 ## Continuous integration
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) builds on
@@ -309,6 +338,8 @@ CI uses it to split the net across parallel jobs.
   driver out.
 - **`Platform` is passed explicitly**, so the build does not depend on how a
   given MSBuild version resolves a default.
+- **The golden master runs in three processes** within each build job, see
+  "Golden master in parts". That brings it from about 195 s to 60–110 s.
 - **The form net runs in its own job**, `form net`, split into three shards that
   run in parallel. It builds Debug only: Release runs the same form code.
 - **Required checks are job names.** Branch protection on `main` requires
