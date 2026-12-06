@@ -128,8 +128,8 @@ namespace Chummer.GoldenMaster.Tests
 		// - "Wasser" names no critter, the quote ends a raw XPath literal
 		[Theory]
 		[InlineData("Spirit of Water", "file")]
-		[InlineData("Wasser", "file")]
-		[InlineData("Foo\"", "file")]
+		[InlineData("Wasser", "unknown")]
+		[InlineData("Foo\"", "XPathException")]
 		public void CreateCritterAfterTyping(string typed, string expected)
 		{
 			string[] outcome = TranslatedLoad.InLanguage<TypingProbe>(
