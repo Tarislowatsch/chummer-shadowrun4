@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -127,32 +128,41 @@ namespace Chummer.GoldenMaster.Tests
 		// - typed text leaves no selection behind: the button must not read it
 		// - "Wasser" names no critter, the quote ends a raw XPath literal
 		[Theory]
+		[InlineData("", "Message_SelectCritterType")]
 		[InlineData("Spirit of Water", "file")]
-		[InlineData("Wasser", "unknown")]
-		[InlineData("Foo\"", "unknown")]
+		[InlineData("Wasser", "Message_UnknownCritterType")]
+		[InlineData("Foo\"", "Message_UnknownCritterType")]
 		public void CreateCritterAfterTyping(string typed, string expected)
 		{
 			string[] outcome = TranslatedLoad.InLanguage<TypingProbe>(
 				"en-us", probe => probe.CreateCritterAfterTyping(typed));
 
-			string unknown = UiText("MessageTitle_SelectCritterType");
-			Assert.Equal(expected, string.Join(", ", outcome.Select(line => Classify(line, unknown, typed))));
+			KeyValuePair<string, string>[] ui = UiTexts();
+			Assert.Equal(expected, string.Join(", ", outcome.Select(line => Classify(line, ui, typed))));
 		}
 
-		// The save dialog's title follows the Windows language: it is told apart by elimination.
-		private static string Classify(string line, string unknownTitle, string typed)
+		// - a Chummer message is named by its key, with {0} as the typed text
+		// - only a dialog under no Chummer message title counts as the save dialog
+		private static string Classify(string line, KeyValuePair<string, string>[] ui, string typed)
 		{
 			string[] parts = line.Split('\t');
 			if (parts.Length == 1)
 				return line;
-			if (parts[0] != unknownTitle)
+			if (!ui.Any(text => text.Key.StartsWith("MessageTitle_") && text.Value == parts[0]))
 				return "file";
-			return parts[1].Contains(typed) ? "unknown" : "unknown without the name";
+			string key = ui
+				.Where(text => text.Key.StartsWith("Message_"))
+				.Where(text => parts[1].Contains(text.Value.Replace("{0}", typed)))
+				.OrderByDescending(text => text.Value.Length)
+				.Select(text => text.Key)
+				.FirstOrDefault();
+			return key ?? "message titled " + parts[0];
 		}
 
 		public sealed class TypingProbe : LanguageWorker
 		{
 			private const int WM_CHAR = 0x0102;
+			private const char Backspace = '\b';
 
 			// GetWindow: the edit box is the combo box's first child.
 			private const uint GW_CHILD = 5;
@@ -214,6 +224,7 @@ namespace Chummer.GoldenMaster.Tests
 						ComboBox box = NameBox(control);
 						box.SelectAll();
 						IntPtr edit = GetWindow(box.Handle, GW_CHILD);
+						SendMessage(edit, WM_CHAR, (IntPtr)Backspace, IntPtr.Zero);
 						foreach (char c in text)
 							SendMessage(edit, WM_CHAR, (IntPtr)c, IntPtr.Zero);
 						after(control);
@@ -273,11 +284,14 @@ namespace Chummer.GoldenMaster.Tests
 			return data.SelectNodes(path).Cast<XmlNode>().Select(node => node.InnerText).ToArray();
 		}
 
-		private static string UiText(string key)
+		private static KeyValuePair<string, string>[] UiTexts()
 		{
 			XmlDocument strings = new XmlDocument();
 			strings.Load(Path.Combine(AppHost.AppDirectory, "lang", "en-us.xml"));
-			return strings.SelectSingleNode("/chummer/strings/string[key = '" + key + "']/text").InnerText;
+			return strings.SelectNodes("/chummer/strings/string").Cast<XmlNode>()
+				.Select(node => new KeyValuePair<string, string>(
+					node["key"].InnerText, node["text"].InnerText))
+				.ToArray();
 		}
 
 		private static string DisplayName(string language, string critter)
