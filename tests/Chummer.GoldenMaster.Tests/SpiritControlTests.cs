@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -97,6 +98,112 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal("Luftgeist", item.Name);
 		}
 
+		// - a selection overwrites the text with its value: only typed text reaches the name as is
+		// - the typed display name of a listed kind stays translated
+		[Fact]
+		public void TypedTextIsStoredAsTyped()
+		{
+			string water = DisplayName("de", "Spirit of Water");
+			string[] typed = { water, "Wasser" };
+
+			string[] names = TranslatedLoad.InLanguage<TypingProbe>(
+				"de", probe => probe.NamesAfterTyping(typed));
+
+			Assert.Equal(new[] { water, "Wasser" }, names);
+		}
+
+		// Without a translation the display name is the value itself.
+		[Fact]
+		public void TypedNameIsStoredInEnglish()
+		{
+			string[] typed = { "Spirit of Water", "Wassergeist" };
+
+			string[] names = TranslatedLoad.InLanguage<TypingProbe>(
+				"en-us", probe => probe.NamesAfterTyping(typed));
+
+			Assert.Equal(typed, names);
+		}
+
+		// Typed text leaves no selection behind.
+		[Fact]
+		public void CreateCritterAfterTypingThrows()
+		{
+			string outcome = TranslatedLoad.InLanguage<TypingProbe>(
+				"en-us", probe => probe.CreateCritterAfterTyping("Spirit of Water"))[0];
+
+			Assert.Equal(typeof(NullReferenceException).Name, outcome);
+		}
+
+		public sealed class TypingProbe : LanguageWorker
+		{
+			private const int WM_CHAR = 0x0102;
+
+			// GetWindow: the edit box is the combo box's first child.
+			private const uint GW_CHILD = 5;
+
+			[DllImport("user32.dll", CharSet = CharSet.Unicode)]
+			private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+			[DllImport("user32.dll")]
+			private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
+
+			public string[] NamesAfterTyping(string[] typed)
+			{
+				return typed.Select(text => Type(text, control => { })[0]).ToArray();
+			}
+
+			// - the form host answers the save dialog with Cancel
+			// - returns the exception type, or the dialog titles
+			public string[] CreateCritterAfterTyping(string text)
+			{
+				string outcome = null;
+				MethodInfo click = typeof(SpiritControl).GetMethod(
+					"tsCreateCharacter_Click", BindingFlags.NonPublic | BindingFlags.Instance);
+				string[] dialogs = Type(text, control =>
+				{
+					try
+					{
+						click.Invoke(control, new object[] { null, EventArgs.Empty });
+					}
+					catch (TargetInvocationException e)
+					{
+						outcome = e.InnerException.GetType().Name;
+					}
+				});
+				return new[] { outcome ?? string.Join(" | ", dialogs.Skip(1)) };
+			}
+
+			// Returns the spirit's name, then the titles of the dialogs the host closed.
+			private static string[] Type(string text, Action<SpiritControl> after)
+			{
+				Spirit spirit = new Spirit(new Character());
+				spirit.EntityType = SpiritType.Spirit;
+				spirit.Name = "Spirit of Air";
+				FormHost.Result result = new FormHost(Timeout).Run("typed " + text, run =>
+				{
+					using (Form form = new FormHost.QuietForm())
+					using (SpiritControl control = new SpiritControl())
+					{
+						control.SpiritObject = spirit;
+						control.ForceChanged += sender => { };
+						form.Controls.Add(control);
+						FormHost.ShowQuietly(form, run);
+						control.RebuildSpiritList("Hermetic");
+						ComboBox box = NameBox(control);
+						box.SelectAll();
+						IntPtr edit = GetWindow(box.Handle, GW_CHILD);
+						foreach (char c in text)
+							SendMessage(edit, WM_CHAR, (IntPtr)c, IntPtr.Zero);
+						after(control);
+					}
+					return null;
+				});
+
+				Assert.Null(result.Error);
+				return new[] { spirit.Name }.Concat(result.DialogTitles).ToArray();
+			}
+		}
+
 		// - the control binds its list only on a shown form
 		// - returns the list offered after the last tradition
 		private static string[] Rebuild(Character character, SpiritType type, string name,
@@ -142,6 +249,15 @@ namespace Chummer.GoldenMaster.Tests
 			data.Load(Path.Combine(AppHost.AppDirectory, "data", file));
 			string path = "/chummer/traditions/tradition[name = '" + tradition + "']/spirits/*";
 			return data.SelectNodes(path).Cast<XmlNode>().Select(node => node.InnerText).ToArray();
+		}
+
+		private static string DisplayName(string language, string critter)
+		{
+			XmlDocument data = new XmlDocument();
+			data.Load(Path.Combine(AppHost.AppDirectory, "lang", language + "_data.xml"));
+			string path = "/chummer/chummer[@file = 'critters.xml']/metatypes/metatype[name = '"
+				+ critter + "']/translate";
+			return data.SelectSingleNode(path).InnerText;
 		}
 	}
 }
