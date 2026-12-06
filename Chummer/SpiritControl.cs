@@ -21,6 +21,7 @@ namespace Chummer
     {
 		private Spirit _objSpirit;
 		private readonly bool _blnCareer = false;
+		private string _strTradition;
 
         // Events.
         public event ServicesOwedChangedHandler ServicesOwedChanged;
@@ -423,10 +424,12 @@ namespace Chummer
 				}
 			}
 
-			// - a bound spirit stays even when its kind is not on the list
+			// - a loaded spirit keeps an unlisted kind until the tradition changes
 			// - otherwise TextChanged writes the empty selection into the name
+			bool blnSameTradition = _strTradition == null || _strTradition == strTradition;
+			_strTradition = strTradition;
 			bool blnListed = lstCritters.Exists(objItem => objItem.Value == strCurrentValue);
-			if (strCurrentValue != string.Empty && !blnListed)
+			if (strCurrentValue != string.Empty && !blnListed && blnSameTradition)
 				lstCritters.Add(CritterItem(strCurrentValue, objXmlCritterDocument));
 
 			cboSpiritName.DisplayMember = "Name";

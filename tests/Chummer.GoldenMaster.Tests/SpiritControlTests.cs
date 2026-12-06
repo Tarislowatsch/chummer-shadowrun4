@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -14,7 +14,8 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(10);
 
 		// - "" is a spirit just added in the form
-		// - Blood Spirit has no entry in critters.xml, the Greater Form has one
+		// - Blood Spirit has no entry in critters.xml
+		// - the Greater Form has one
 		[Theory]
 		[InlineData("")]
 		[InlineData("Spirit of Air")]
@@ -27,11 +28,36 @@ namespace Chummer.GoldenMaster.Tests
 			string[] expected = unlisted ? listed.Concat(new[] { name }).ToArray() : listed;
 
 			string kept;
-			Character character = new Character();
-			string[] offered = Rebuild(character, SpiritType.Spirit, name, "Hermetic", out kept);
+			string[] offered = Rebuild(
+				new Character(), SpiritType.Spirit, name, out kept, "Hermetic");
 
 			Assert.Equal(expected, offered);
 			Assert.Equal(name, kept);
+		}
+
+		// The form rebuilds the list on every character update, not only on load.
+		[Fact]
+		public void RebuildForTheSameTraditionKeepsAnUnlistedKind()
+		{
+			const string name = "Blood Spirit";
+			string kept;
+			string[] offered = Rebuild(
+				new Character(), SpiritType.Spirit, name, out kept, "Hermetic", "Hermetic");
+
+			Assert.Equal(Listed("traditions.xml", "Hermetic").Concat(new[] { name }), offered);
+			Assert.Equal(name, kept);
+		}
+
+		// Unchanged by the fix: a new tradition still blanks a kind it does not list.
+		[Fact]
+		public void TraditionChangeDropsAnUnlistedKind()
+		{
+			string kept;
+			string[] offered = Rebuild(
+				new Character(), SpiritType.Spirit, "Spirit of Air", out kept, "Hermetic", "Aztec");
+
+			Assert.Equal(Listed("traditions.xml", "Aztec"), offered);
+			Assert.Equal("", kept);
 		}
 
 		// Sprite Link adds its sprite after the stream's list: it must not appear twice.
@@ -48,7 +74,7 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			string kept;
-			string[] offered = Rebuild(character, SpiritType.Sprite, sprite, "Default", out kept);
+			string[] offered = Rebuild(character, SpiritType.Sprite, sprite, out kept, "Default");
 
 			Assert.Equal(Listed("streams.xml", "Default").Concat(new[] { sprite }), offered);
 			Assert.Equal(sprite, kept);
@@ -71,9 +97,10 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal("Luftgeist", item.Name);
 		}
 
-		// The control binds its list only on a shown form.
-		private static string[] Rebuild(
-			Character character, SpiritType type, string name, string tradition, out string kept)
+		// - the control binds its list only on a shown form
+		// - returns the list offered after the last tradition
+		private static string[] Rebuild(Character character, SpiritType type, string name,
+			out string kept, params string[] traditions)
 		{
 			Spirit spirit = new Spirit(character);
 			spirit.EntityType = type;
@@ -88,8 +115,9 @@ namespace Chummer.GoldenMaster.Tests
 					control.ForceChanged += sender => { };
 					form.Controls.Add(control);
 					FormHost.ShowQuietly(form, run);
-					control.RebuildSpiritList(tradition);
-					offered = SpiritNames(control).Items.Cast<ListItem>()
+					foreach (string tradition in traditions)
+						control.RebuildSpiritList(tradition);
+					offered = NameBox(control).Items.Cast<ListItem>()
 						.Select(item => item.Value).ToArray();
 				}
 				return null;
@@ -100,7 +128,7 @@ namespace Chummer.GoldenMaster.Tests
 			return offered;
 		}
 
-		private static ComboBox SpiritNames(SpiritControl control)
+		private static ComboBox NameBox(SpiritControl control)
 		{
 			BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
 			FieldInfo field = typeof(SpiritControl).GetField("cboSpiritName", instance);

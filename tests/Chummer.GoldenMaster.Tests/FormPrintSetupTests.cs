@@ -52,9 +52,17 @@ namespace Chummer.GoldenMaster.Tests
 				new HashSet<string>(FormPrintTests.OpenableFixtures(), StringComparer.Ordinal);
 			IEnumerable<string> listed = FormPrintTests.KnownFormDifferences
 				.Concat(FormPrintTests.KnownOpenFailures.Keys)
-				.Concat(FormPrintTests.KnownDialogs.Keys)
-				.Concat(FormSaveTests.KnownSpiritNameLosses);
+				.Concat(FormPrintTests.KnownDialogs.Keys);
 			Assert.Empty(listed.Where(path => !opened.Contains(path)));
+		}
+
+		// The save theory runs only fixtures with spirits that open.
+		[Fact]
+		public void EveryListedSpiritLossIsSaved()
+		{
+			HashSet<string> saved =
+				new HashSet<string>(FormSaveTests.SpiritFixtures(), StringComparer.Ordinal);
+			Assert.Empty(FormSaveTests.KnownSpiritNameLosses.Where(path => !saved.Contains(path)));
 		}
 
 		// A fixture that fails to open prints nothing to differ.

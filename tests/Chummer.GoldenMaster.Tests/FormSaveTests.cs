@@ -23,13 +23,17 @@ namespace Chummer.GoldenMaster.Tests
 		{
 		};
 
-		public static IEnumerable<object[]> SpiritCases()
+		internal static IEnumerable<string> SpiritFixtures()
 		{
-			IEnumerable<string> withSpirits = FormPrintTests.OpenableFixtures()
+			return FormPrintTests.OpenableFixtures()
 				.Where(path => !FormPrintTests.KnownOpenFailures.ContainsKey(path))
 				.Where(path => SpiritNames(Path.Combine(Fixtures.CharactersDir, path)).Length > 0);
+		}
+
+		public static IEnumerable<object[]> SpiritCases()
+		{
 			string shard = Environment.GetEnvironmentVariable(FormPrintTests.ShardVariable);
-			return FormPrintTests.InShard(withSpirits, shard)
+			return FormPrintTests.InShard(SpiritFixtures(), shard)
 				.Select(path => new object[] { path });
 		}
 
