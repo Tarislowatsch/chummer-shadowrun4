@@ -90,6 +90,7 @@ namespace Chummer
 				}
 			}
 			_objSpirit.Name = strName;
+			ForceChanged(this);
 		}
 
 		private void cboSpiritName_SelectedIndexChanged(object sender, EventArgs e)

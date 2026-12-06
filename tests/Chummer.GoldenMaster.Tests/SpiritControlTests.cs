@@ -125,14 +125,15 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(typed, names);
 		}
 
-		// The forms set their dirty flag only when the control reports a change.
+		// - the forms set their dirty flag only when the control reports a change
+		// - one report per key: the backspace that clears the box, then six letters
 		[Fact]
-		public void TypingReportsNoChange()
+		public void TypingReportsEveryKey()
 		{
 			string[] reported = TranslatedLoad.InLanguage<TypingProbe>(
 				"en-us", probe => probe.ChangesReportedWhileTyping("Wasser"));
 
-			Assert.Equal(new[] { "0" }, reported);
+			Assert.Equal(new[] { "7" }, reported);
 		}
 
 		// - typed text leaves no selection behind: the button must not read it
