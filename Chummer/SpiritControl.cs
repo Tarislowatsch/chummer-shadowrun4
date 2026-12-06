@@ -182,7 +182,7 @@ namespace Chummer
 
 		private void tsCreateCharacter_Click(object sender, EventArgs e)
 		{
-			if (cboSpiritName.Text == string.Empty)
+			if (_objSpirit.Name == string.Empty)
 			{
 				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectCritterType"), LanguageManager.Instance.GetString("MessageTitle_SelectCritterType"), MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return;
