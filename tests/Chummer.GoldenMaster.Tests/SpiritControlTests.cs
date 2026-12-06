@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -97,6 +99,144 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal("Luftgeist", item.Name);
 		}
 
+		// - a selection overwrites the text with its value: only typed text needs the mapping
+		// - free text that names no listed kind stays as typed
+		[Fact]
+		public void TypedDisplayNameIsStoredAsItsKind()
+		{
+			string water = DisplayName("de", "Spirit of Water");
+			string[] typed = { water, "Wasser" };
+
+			string[] names = TranslatedLoad.InLanguage<TypingProbe>(
+				"de", probe => probe.NamesAfterTyping(typed));
+
+			Assert.Equal(new[] { "Spirit of Water", "Wasser" }, names);
+		}
+
+		// Without a translation the display name is the value itself.
+		[Fact]
+		public void TypedNameIsStoredInEnglish()
+		{
+			string[] typed = { "Spirit of Water", "Wassergeist" };
+
+			string[] names = TranslatedLoad.InLanguage<TypingProbe>(
+				"en-us", probe => probe.NamesAfterTyping(typed));
+
+			Assert.Equal(typed, names);
+		}
+
+		// - typed text leaves no selection behind: the button must not read it
+		// - "Wasser" names no critter, the quote ends a raw XPath literal
+		[Theory]
+		[InlineData("", "Message_SelectCritterType")]
+		[InlineData("Spirit of Water", "file")]
+		[InlineData("Wasser", "Message_UnknownCritterType")]
+		[InlineData("Foo\"", "Message_UnknownCritterType")]
+		public void CreateCritterAfterTyping(string typed, string expected)
+		{
+			string[] outcome = TranslatedLoad.InLanguage<TypingProbe>(
+				"en-us", probe => probe.CreateCritterAfterTyping(typed));
+
+			KeyValuePair<string, string>[] ui = UiTexts();
+			Assert.Equal(expected, string.Join(", ", outcome.Select(line => Classify(line, ui, typed))));
+		}
+
+		// - a Chummer message is named by its key, with {0} as the typed text
+		// - only a dialog under no Chummer message title counts as the save dialog
+		private static string Classify(string line, KeyValuePair<string, string>[] ui, string typed)
+		{
+			string[] parts = line.Split('\t');
+			if (parts.Length == 1)
+				return line;
+			if (!ui.Any(text => text.Key.StartsWith("MessageTitle_") && text.Value == parts[0]))
+				return "file";
+			string key = ui
+				.Where(text => text.Key.StartsWith("Message_"))
+				.Where(text => parts[1].Contains(AsDescribed(text.Value.Replace("{0}", typed))))
+				.OrderByDescending(text => text.Value.Length)
+				.Select(text => text.Key)
+				.FirstOrDefault();
+			return key ?? "message titled " + parts[0];
+		}
+
+		public sealed class TypingProbe : LanguageWorker
+		{
+			private const int WM_CHAR = 0x0102;
+			private const char Backspace = '\b';
+
+			// GetWindow: the edit box is the combo box's first child.
+			private const uint GW_CHILD = 5;
+
+			[DllImport("user32.dll", CharSet = CharSet.Unicode)]
+			private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+			[DllImport("user32.dll")]
+			private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
+
+			public string[] NamesAfterTyping(string[] typed)
+			{
+				FormHost.Result result;
+				return typed.Select(text => Type(text, control => { }, out result)).ToArray();
+			}
+
+			// - the form host answers every dialog with Cancel or OK
+			// - returns the exception type, or one "title<TAB>text" per dialog closed
+			public string[] CreateCritterAfterTyping(string text)
+			{
+				string outcome = null;
+				MethodInfo click = typeof(SpiritControl).GetMethod(
+					"tsCreateCharacter_Click", BindingFlags.NonPublic | BindingFlags.Instance);
+				FormHost.Result result;
+				Type(text, control =>
+				{
+					try
+					{
+						click.Invoke(control, new object[] { null, EventArgs.Empty });
+					}
+					catch (TargetInvocationException e)
+					{
+						outcome = e.InnerException.GetType().Name;
+					}
+				}, out result);
+				if (outcome != null)
+					return new[] { outcome };
+				return result.DialogTitles.Zip(result.DialogTexts, (title, said) => title + "\t" + said)
+					.ToArray();
+			}
+
+			// Returns the spirit's name.
+			private static string Type(string text, Action<SpiritControl> after,
+				out FormHost.Result result)
+			{
+				Spirit spirit = new Spirit(new Character());
+				spirit.EntityType = SpiritType.Spirit;
+				spirit.Name = "Spirit of Air";
+				result = new FormHost(Timeout).Run("typed " + text, run =>
+				{
+					using (Form form = new FormHost.QuietForm())
+					using (SpiritControl control = new SpiritControl())
+					{
+						control.SpiritObject = spirit;
+						control.ForceChanged += sender => { };
+						form.Controls.Add(control);
+						FormHost.ShowQuietly(form, run);
+						control.RebuildSpiritList("Hermetic");
+						ComboBox box = NameBox(control);
+						box.SelectAll();
+						IntPtr edit = GetWindow(box.Handle, GW_CHILD);
+						SendMessage(edit, WM_CHAR, (IntPtr)Backspace, IntPtr.Zero);
+						foreach (char c in text)
+							SendMessage(edit, WM_CHAR, (IntPtr)c, IntPtr.Zero);
+						after(control);
+					}
+					return null;
+				});
+
+				Assert.Null(result.Error);
+				return spirit.Name;
+			}
+		}
+
 		// - the control binds its list only on a shown form
 		// - returns the list offered after the last tradition
 		private static string[] Rebuild(Character character, SpiritType type, string name,
@@ -142,6 +282,32 @@ namespace Chummer.GoldenMaster.Tests
 			data.Load(Path.Combine(AppHost.AppDirectory, "data", file));
 			string path = "/chummer/traditions/tradition[name = '" + tradition + "']/spirits/*";
 			return data.SelectNodes(path).Cast<XmlNode>().Select(node => node.InnerText).ToArray();
+		}
+
+		// Texts as LanguageManager.GetString returns them.
+		private static KeyValuePair<string, string>[] UiTexts()
+		{
+			XmlDocument strings = new XmlDocument();
+			strings.Load(Path.Combine(AppHost.AppDirectory, "lang", "en-us.xml"));
+			return strings.SelectNodes("/chummer/strings/string").Cast<XmlNode>()
+				.Select(node => new KeyValuePair<string, string>(
+					node["key"].InnerText, node["text"].InnerText.Replace("\\n", "\n")))
+				.ToArray();
+		}
+
+		// A message text as FormHost reports it: line breaks become spaces.
+		private static string AsDescribed(string text)
+		{
+			return text.Replace("\r", "").Replace("\n", " ");
+		}
+
+		private static string DisplayName(string language, string critter)
+		{
+			XmlDocument data = new XmlDocument();
+			data.Load(Path.Combine(AppHost.AppDirectory, "lang", language + "_data.xml"));
+			string path = "/chummer/chummer[@file = 'critters.xml']/metatypes/metatype[name = '"
+				+ critter + "']/translate";
+			return data.SelectSingleNode(path).InnerText;
 		}
 	}
 }

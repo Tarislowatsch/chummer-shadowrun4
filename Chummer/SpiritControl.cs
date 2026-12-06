@@ -77,9 +77,19 @@ namespace Chummer
 			this.Width = cmdDelete.Left + cmdDelete.Width;
 		}
 
+		// A typed display name stands for its kind: the save keeps the English value.
 		private void cboSpiritName_TextChanged(object sender, EventArgs e)
 		{
-			_objSpirit.Name = cboSpiritName.Text;
+			string strName = cboSpiritName.Text;
+			foreach (ListItem objItem in cboSpiritName.Items)
+			{
+				if (objItem.Name == strName)
+				{
+					strName = objItem.Value;
+					break;
+				}
+			}
+			_objSpirit.Name = strName;
 		}
 
 		private void cboSpiritName_SelectedIndexChanged(object sender, EventArgs e)
@@ -172,13 +182,13 @@ namespace Chummer
 
 		private void tsCreateCharacter_Click(object sender, EventArgs e)
 		{
-			if (cboSpiritName.Text == string.Empty)
+			if (_objSpirit.Name == string.Empty)
 			{
 				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectCritterType"), LanguageManager.Instance.GetString("MessageTitle_SelectCritterType"), MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return;
 			}
 
-			CreateCritter(cboSpiritName.SelectedValue.ToString(), Convert.ToInt32(nudForce.Value));
+			CreateCritter(_objSpirit.Name, Convert.ToInt32(nudForce.Value));
 		}
 
 		private void imgLink_Click(object sender, EventArgs e)
@@ -483,6 +493,18 @@ namespace Chummer
 				return;
 			}
 
+			// The lookup comes first: an unknown kind must not cost the user a file name.
+			XmlDocument objXmlDocument = XmlManager.Instance.Load("critters.xml");
+
+			XmlNode objXmlMetatype = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = " + XPathLiteral.Of(strCritterName) + "]");
+
+			// If the Critter could not be found, show an error and get out of here.
+			if (objXmlMetatype == null)
+			{
+				MessageBox.Show(LanguageManager.Instance.GetString("Message_UnknownCritterType").Replace("{0}", strCritterName), LanguageManager.Instance.GetString("MessageTitle_SelectCritterType"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+				return;
+			}
+
 			// Ask the user to select a filename for the new character.
 			string strForce = LanguageManager.Instance.GetString("String_Force");
 			if (_objSpirit.EntityType == SpiritType.Sprite)
@@ -500,16 +522,6 @@ namespace Chummer
 
 			// Code from frmMetatype.
 			ImprovementManager objImprovementManager = new ImprovementManager(objCharacter);
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("critters.xml");
-
-			XmlNode objXmlMetatype = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + strCritterName + "\"]");
-
-			// If the Critter could not be found, show an error and get out of here.
-			if (objXmlMetatype == null)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_UnknownCritterType").Replace("{0}", strCritterName), LanguageManager.Instance.GetString("MessageTitle_SelectCritterType"), MessageBoxButtons.OK, MessageBoxIcon.Error);
-				return;
-			}
 
 			// Set Metatype information.
 			if (strCritterName == "Ally Spirit")
