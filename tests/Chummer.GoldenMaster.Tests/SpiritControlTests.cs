@@ -126,7 +126,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - the forms set their dirty flag only when the control reports a change
-		// - the last report must carry the finished name, how many come before is free
+		// - the last report must carry the finished name
 		[Fact]
 		public void TypingReportsTheFinishedName()
 		{
@@ -137,7 +137,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - typed text leaves no selection behind: the button must not read it
-		// - "Wasser" names no critter, the quote ends a raw XPath literal
+		// - "Wasser" names no critter
 		[Theory]
 		[InlineData("", "Message_SelectCritterType")]
 		[InlineData("Spirit of Water", "file")]
