@@ -124,14 +124,30 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(typed, names);
 		}
 
-		// Typed text leaves no selection behind: the button must not read it.
-		[Fact]
-		public void CreateCritterAfterTypingAsksForAFile()
+		// - typed text leaves no selection behind: the button must not read it
+		// - "Wasser" names no critter, the quote ends a raw XPath literal
+		[Theory]
+		[InlineData("Spirit of Water", "file")]
+		[InlineData("Wasser", "file")]
+		[InlineData("Foo\"", "file")]
+		public void CreateCritterAfterTyping(string typed, string expected)
 		{
-			string outcome = TranslatedLoad.InLanguage<TypingProbe>(
-				"en-us", probe => probe.CreateCritterAfterTyping("Spirit of Water"))[0];
+			string[] outcome = TranslatedLoad.InLanguage<TypingProbe>(
+				"en-us", probe => probe.CreateCritterAfterTyping(typed));
 
-			Assert.Equal("dialogs: 1", outcome);
+			string unknown = UiText("MessageTitle_SelectCritterType");
+			Assert.Equal(expected, string.Join(", ", outcome.Select(line => Classify(line, unknown, typed))));
+		}
+
+		// The save dialog's title follows the Windows language: it is told apart by elimination.
+		private static string Classify(string line, string unknownTitle, string typed)
+		{
+			string[] parts = line.Split('\t');
+			if (parts.Length == 1)
+				return line;
+			if (parts[0] != unknownTitle)
+				return "file";
+			return parts[1].Contains(typed) ? "unknown" : "unknown without the name";
 		}
 
 		public sealed class TypingProbe : LanguageWorker
@@ -149,18 +165,19 @@ namespace Chummer.GoldenMaster.Tests
 
 			public string[] NamesAfterTyping(string[] typed)
 			{
-				return typed.Select(text => Type(text, control => { })[0]).ToArray();
+				FormHost.Result result;
+				return typed.Select(text => Type(text, control => { }, out result)).ToArray();
 			}
 
-			// - the form host answers the save dialog with Cancel
-			// - returns the exception type, or the number of dialogs closed
-			// - dialog titles follow the Windows language: only their count is stable
+			// - the form host answers every dialog with Cancel or OK
+			// - returns the exception type, or one "title<TAB>text" per dialog closed
 			public string[] CreateCritterAfterTyping(string text)
 			{
 				string outcome = null;
 				MethodInfo click = typeof(SpiritControl).GetMethod(
 					"tsCreateCharacter_Click", BindingFlags.NonPublic | BindingFlags.Instance);
-				string[] dialogs = Type(text, control =>
+				FormHost.Result result;
+				Type(text, control =>
 				{
 					try
 					{
@@ -170,17 +187,21 @@ namespace Chummer.GoldenMaster.Tests
 					{
 						outcome = e.InnerException.GetType().Name;
 					}
-				});
-				return new[] { outcome ?? "dialogs: " + (dialogs.Length - 1) };
+				}, out result);
+				if (outcome != null)
+					return new[] { outcome };
+				return result.DialogTitles.Zip(result.DialogTexts, (title, said) => title + "\t" + said)
+					.ToArray();
 			}
 
-			// Returns the spirit's name, then the titles of the dialogs the host closed.
-			private static string[] Type(string text, Action<SpiritControl> after)
+			// Returns the spirit's name.
+			private static string Type(string text, Action<SpiritControl> after,
+				out FormHost.Result result)
 			{
 				Spirit spirit = new Spirit(new Character());
 				spirit.EntityType = SpiritType.Spirit;
 				spirit.Name = "Spirit of Air";
-				FormHost.Result result = new FormHost(Timeout).Run("typed " + text, run =>
+				result = new FormHost(Timeout).Run("typed " + text, run =>
 				{
 					using (Form form = new FormHost.QuietForm())
 					using (SpiritControl control = new SpiritControl())
@@ -201,7 +222,7 @@ namespace Chummer.GoldenMaster.Tests
 				});
 
 				Assert.Null(result.Error);
-				return new[] { spirit.Name }.Concat(result.DialogTitles).ToArray();
+				return spirit.Name;
 			}
 		}
 
@@ -250,6 +271,13 @@ namespace Chummer.GoldenMaster.Tests
 			data.Load(Path.Combine(AppHost.AppDirectory, "data", file));
 			string path = "/chummer/traditions/tradition[name = '" + tradition + "']/spirits/*";
 			return data.SelectNodes(path).Cast<XmlNode>().Select(node => node.InnerText).ToArray();
+		}
+
+		private static string UiText(string key)
+		{
+			XmlDocument strings = new XmlDocument();
+			strings.Load(Path.Combine(AppHost.AppDirectory, "lang", "en-us.xml"));
+			return strings.SelectSingleNode("/chummer/strings/string[key = '" + key + "']/text").InnerText;
 		}
 
 		private static string DisplayName(string language, string critter)
