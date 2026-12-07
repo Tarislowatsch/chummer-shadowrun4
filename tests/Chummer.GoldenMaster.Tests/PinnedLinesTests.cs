@@ -26,6 +26,15 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void ADifferentLinePrintsEscaped()
+		{
+			TrueException failure = Assert.Throws<TrueException>(
+				() => PinnedLines.AssertEqual("Lines", new[] { "a" }, new[] { "a\"b\\c" }));
+
+			Assert.StartsWith("Lines:\n\"a\\\"b\\\\c\",", failure.Message);
+		}
+
+		[Fact]
 		public void EqualCasesPass()
 		{
 			PinnedLines.AssertEqual("Cases", Cases("same", "1"), Cases("same", "1"));
