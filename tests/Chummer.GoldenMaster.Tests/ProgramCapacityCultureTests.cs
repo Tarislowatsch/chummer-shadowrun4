@@ -44,7 +44,8 @@ namespace Chummer.GoldenMaster.Tests
 						+ ", de-DE " + Capacity(capacity, rating, Fixtures.German));
 			}
 
-			PinnedLines.AssertEqual("Program capacities differ from the pin", PinnedCapacities, actual);
+			PinnedLines.AssertEqual("Program capacities differ from the pin",
+				PinnedCapacities, actual);
 		}
 
 		private static int Capacity(string capacity, int rating, CultureInfo culture)

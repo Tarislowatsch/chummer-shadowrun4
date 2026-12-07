@@ -36,7 +36,8 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}
 
-			PinnedLines.AssertEqual("Vehicle weapon lookups differ from the pin", PinnedOutcomes, actual);
+			PinnedLines.AssertEqual("Vehicle weapon lookups differ from the pin",
+				PinnedOutcomes, actual);
 		}
 
 		public sealed class Probe : LanguageWorker
