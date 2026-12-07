@@ -44,7 +44,8 @@ namespace Chummer.GoldenMaster.Tests
 			List<string> preview = new List<string>();
 			AddKit(preview: preview);
 
-			string force = UiText("Label_Spirit_Force");
+			string force = SpiritControlTests.UiTexts()
+				.Single(text => text.Key == "Label_Spirit_Force").Value;
 			Assert.Equal(KitSpiritNames().Length, preview.Count);
 			Assert.All(preview, line => Assert.DoesNotContain(force, line));
 		}
@@ -113,14 +114,6 @@ namespace Chummer.GoldenMaster.Tests
 					text.StartsWith(name + " (", StringComparison.Ordinal)));
 		}
 
-		// As LanguageManager returns it under en-us.
-		private static string UiText(string key)
-		{
-			XmlDocument strings = new XmlDocument();
-			strings.Load(Path.Combine(AppHost.AppDirectory, "lang", "en-us.xml"));
-			string path = "/chummer/strings/string[key = '" + key + "']/text";
-			return strings.SelectSingleNode(path).InnerText;
-		}
 
 		// Read from the data file: the oracle must not share the form's lookup.
 		private static string[] KitSpiritNames()
