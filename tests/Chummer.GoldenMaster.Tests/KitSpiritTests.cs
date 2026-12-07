@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -36,8 +37,22 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.All(spirits, spirit => Assert.Equal(magic, spirit.Force));
 		}
 
-		// Returns the spirits the kit added.
-		private static Spirit[] AddKit(Action<Character> afterwards = null)
+		// The dialog's preview shows the kit's force today.
+		[Fact]
+		public void KitPreviewShowsTheKitsForce()
+		{
+			List<string> preview = new List<string>();
+			AddKit(preview: preview);
+
+			string force = UiText("Label_Spirit_Force");
+			Assert.Equal(KitSpiritNames().Length, preview.Count);
+			Assert.All(preview, line => Assert.Contains(force, line));
+		}
+
+		// - returns the spirits the kit added
+		// - preview gets the dialog's line for each kit spirit
+		private static Spirit[] AddKit(
+			Action<Character> afterwards = null, List<string> preview = null)
 		{
 			Spirit[] added = null;
 			FormHost.Result result = FormHost.Shared.Open(Fixture, (form, character) =>
@@ -48,7 +63,7 @@ namespace Chummer.GoldenMaster.Tests
 				if (afterwards != null)
 					afterwards(character);
 				return null;
-			}, ChooseKit);
+			}, dialog => ChooseKit(dialog, preview ?? new List<string>()));
 			if (result.Error != null)
 				ExceptionDispatchInfo.Capture(result.Error).Throw();
 
@@ -61,19 +76,50 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - category, then kit, then OK, as a user would
 		// - posted: OK closes the dialog only from its own modal loop
-		private static bool ChooseKit(Form dialog)
+		// - a failure cancels the dialog: left open, it would hang until the host's timeout
+		private static bool ChooseKit(Form dialog, List<string> preview)
 		{
 			if (!(dialog is frmSelectPACKSKit))
 				return false;
 			dialog.BeginInvoke((Action)(() =>
 			{
-				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = Category;
-				FormHost.ControlField<ListBox>(dialog, "lstKits").SelectedValue = Kit;
-				MethodInfo ok = typeof(frmSelectPACKSKit).GetMethod(
-					"cmdOK_Click", BindingFlags.NonPublic | BindingFlags.Instance);
-				ok.Invoke(dialog, new object[] { null, EventArgs.Empty });
+				try
+				{
+					FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = Category;
+					FormHost.ControlField<ListBox>(dialog, "lstKits").SelectedValue = Kit;
+					TreeView contents = FormHost.ControlField<TreeView>(dialog, "treContents");
+					preview.AddRange(SpiritLines(contents));
+					MethodInfo ok = typeof(frmSelectPACKSKit).GetMethod(
+						"cmdOK_Click", BindingFlags.NonPublic | BindingFlags.Instance);
+					ok.Invoke(dialog, new object[] { null, EventArgs.Empty });
+				}
+				catch
+				{
+					dialog.DialogResult = DialogResult.Cancel;
+					throw;
+				}
 			}));
 			return true;
+		}
+
+		// The preview line of each kit spirit: its name, then its details in brackets.
+		private static IEnumerable<string> SpiritLines(TreeView contents)
+		{
+			string[] names = KitSpiritNames();
+			return contents.Nodes.Cast<TreeNode>()
+				.SelectMany(parent => parent.Nodes.Cast<TreeNode>())
+				.Select(node => node.Text)
+				.Where(text => names.Any(name =>
+					text.StartsWith(name + " (", StringComparison.Ordinal)));
+		}
+
+		// As LanguageManager returns it under en-us.
+		private static string UiText(string key)
+		{
+			XmlDocument strings = new XmlDocument();
+			strings.Load(Path.Combine(AppHost.AppDirectory, "lang", "en-us.xml"));
+			string path = "/chummer/strings/string[key = '" + key + "']/text";
+			return strings.SelectSingleNode(path).InnerText;
 		}
 
 		// Read from the data file: the oracle must not share the form's lookup.
