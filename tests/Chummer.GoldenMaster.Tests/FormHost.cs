@@ -112,20 +112,28 @@ namespace Chummer.GoldenMaster.Tests
 			// - an OK-only MessageBox asks twice and ignores the first answer
 			// - each request is answered, each window recorded once
 			HashSet<IntPtr> dismissed = new HashSet<IntPtr>();
+			HashSet<IntPtr> answeredWindows = new HashSet<IntPtr>();
 			HookProc dismissOtherWindows = (code, wParam, lParam) =>
 			{
 				if (code == HCBT_DESTROYWND)
+				{
 					dismissed.Remove(wParam);
+					answeredWindows.Remove(wParam);
+				}
 				Form own = result.OwnForm;
 				bool isOwn = own != null && own.IsHandleCreated && wParam == own.Handle;
 				if (code != HCBT_ACTIVATE || isOwn)
 					return CallNextHookEx(IntPtr.Zero, code, wParam, lParam);
 				uint flags = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE;
 				SetWindowPos(wParam, IntPtr.Zero, OffScreen, OffScreen, 0, 0, flags);
-				// A repeated activation goes to Dismiss: Answer must act once per dialog.
+				// An answered dialog closes itself: a later activation must not dismiss it.
+				if (answeredWindows.Contains(wParam))
+					return new IntPtr(1);
 				Form dialog = Control.FromHandle(wParam) as Form;
 				Func<Form, bool> respond = dismissed.Contains(wParam) ? null : result.Answer;
 				bool answered = dialog != null && respond != null && respond(dialog);
+				if (answered)
+					answeredWindows.Add(wParam);
 				string answer = answered ? "answered" : Dismiss(wParam);
 				if (dismissed.Add(wParam))
 					result.AddDialog(WindowText(wParam), Describe(wParam) + " -> " + answer);
