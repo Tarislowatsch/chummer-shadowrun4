@@ -3578,15 +3578,15 @@
 			<category>Gear Kits</category>
 			<spirits>
 				<spirit>
-					<name>Air Spirit</name>
+					<name>Spirit of Air</name>
 					<services>2</services>
 				</spirit>
 				<spirit>
-					<name>Earth Spirit</name>
+					<name>Spirit of Earth</name>
 					<services>3</services>
 				</spirit>
 				<spirit>
-					<name>Water Spirit</name>
+					<name>Spirit of Water</name>
 					<services>2</services>
 				</spirit>
 			</spirits>

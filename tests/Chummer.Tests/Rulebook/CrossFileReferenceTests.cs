@@ -24,10 +24,6 @@ namespace Chummer.Tests.Rulebook
 		{
 			// - Eye Tool Laser reaches 1 m: equal bands would display Medium as "2-1"
 			"weapon range by category: Cyberware Exotic Ranged Weapons",
-			// - kit names that critters.xml spells "Spirit of Air" and so on
-			"pack spirits: Air Spirit",
-			"pack spirits: Earth Spirit",
-			"pack spirits: Water Spirit",
 		};
 
 		[Theory]
