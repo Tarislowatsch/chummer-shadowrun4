@@ -385,6 +385,7 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		// - a node the scan cannot follow would be read unwatched
+		// - null checks read nothing but throw too: loud on purpose, one look by hand
 		[Theory]
 		[InlineData("Load(objXmlSample);")]
 		[InlineData("Fill(true, objXmlSample);")]
@@ -395,6 +396,8 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("Fill(objXmlSample as XmlNode);")]
 		[InlineData("Fill(_bln ? objXmlSample : null);")]
 		[InlineData("XmlNode objAlias = objXmlSample;")]
+		[InlineData("if (objXmlSample == null) return;")]
+		[InlineData("_node = objXmlSample ?? _fallback;")]
 		public void ANodeHandedOnBeyondTheScanIsRejected(string handOver)
 		{
 			Assert.Throws<InvalidOperationException>(

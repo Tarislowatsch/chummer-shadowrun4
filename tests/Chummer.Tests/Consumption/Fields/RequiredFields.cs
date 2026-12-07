@@ -382,7 +382,7 @@ namespace Chummer.Tests.Consumption.Fields
 
 			if (argument >= parameters.Length)
 			{
-				throw new InvalidOperationException("A Create hands its node to " + method
+				throw new InvalidOperationException("The node is handed to " + method
 					+ ", which this file does not declare exactly once with that many parameters. "
 					+ "The fingerprint cannot follow it.");
 			}
