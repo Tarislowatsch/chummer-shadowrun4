@@ -262,14 +262,16 @@ namespace Chummer.GoldenMaster.Tests
 			return FormField<bool>(form, "_blnIsDirty");
 		}
 
-		// A private field of frmCreate or frmCareer, not of the Quiet subclass.
-		private static T FormField<T>(Form form, string name)
+		// Searched upwards: the Quiet subclasses declare no fields of their own.
+		internal static T FormField<T>(Form form, string name)
 		{
-			Type type = form.GetType().BaseType;
-			FieldInfo field = type.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance);
-			if (field == null)
-				throw new InvalidOperationException(type.Name + " has no field " + name + ".");
-			return (T)field.GetValue(form);
+			for (Type type = form.GetType(); type != null; type = type.BaseType)
+			{
+				FieldInfo field = type.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance);
+				if (field != null)
+					return (T)field.GetValue(form);
+			}
+			throw new InvalidOperationException(form.GetType().Name + " has no field " + name + ".");
 		}
 
 		private static string WindowText(IntPtr hwnd)

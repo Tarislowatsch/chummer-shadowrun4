@@ -47,20 +47,13 @@ namespace Chummer.GoldenMaster.Tests
 				return false;
 			dialog.BeginInvoke((Action)(() =>
 			{
-				Field<ComboBox>(dialog, "cboCategory").SelectedValue = Category;
-				Field<ListBox>(dialog, "lstKits").SelectedValue = Kit;
+				FormHost.FormField<ComboBox>(dialog, "cboCategory").SelectedValue = Category;
+				FormHost.FormField<ListBox>(dialog, "lstKits").SelectedValue = Kit;
 				MethodInfo ok = typeof(frmSelectPACKSKit).GetMethod(
 					"cmdOK_Click", BindingFlags.NonPublic | BindingFlags.Instance);
 				ok.Invoke(dialog, new object[] { null, EventArgs.Empty });
 			}));
 			return true;
-		}
-
-		private static T Field<T>(Form dialog, string name)
-		{
-			FieldInfo field = typeof(frmSelectPACKSKit).GetField(
-				name, BindingFlags.NonPublic | BindingFlags.Instance);
-			return (T)field.GetValue(dialog);
 		}
 
 		// Read from the data file: the oracle must not share the form's lookup.
