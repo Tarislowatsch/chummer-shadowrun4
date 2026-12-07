@@ -32,10 +32,10 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.True(differing.Length == 0, headline + ":\n" + string.Join("\n", differing));
 		}
 
+		// - null stays visible: an exception here would hide the difference being reported
 		private static string Literal(string text)
 		{
-			return "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"")
-				.Replace("\r", "\\r").Replace("\n", "\\n").Replace("\t", "\\t") + "\"";
+			return text == null ? "null" : "\"" + EscapedText.Of(text).Replace("\"", "\\\"") + "\"";
 		}
 	}
 }
