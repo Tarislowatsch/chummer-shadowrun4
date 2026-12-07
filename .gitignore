@@ -38,6 +38,7 @@ project.assets.json
 *.trx
 *.coverage
 *.coveragexml
+/coverage/
 
 # The rehabilitation backlog is a local working document, not part of the product.
 # Other files under docs/ are tracked.

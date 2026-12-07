@@ -352,6 +352,48 @@ processes at once, and CI uses it in both build jobs:
   shard names come from the matrix. A change to the shard count must update
   branch protection in the same step. A new shard is not required on its own,
   and a removed one blocks every pull request.
+- **Diff coverage is reported, not required.** See below.
+
+### Diff coverage
+
+Changed production code needs 95 % line and 80 % branch coverage. Only the
+executable lines a pull request adds or modifies in `Chummer/*.cs` count.
+For now the `diff coverage` job only reports: a miss is a warning, and the
+job is not a required check.
+
+- **Where the numbers come from.** In a pull request, `build (Debug)` runs
+  `GoldenMaster.ps1 -Coverage` and each `form net` shard adds
+  `--collect "Code Coverage;Format=cobertura"`, using the built-in collector
+  of `Microsoft.CodeCoverage`. Each run uploads its Cobertura report. Locally
+  the collector costs no measurable time. Its cost in CI is still open.
+- **How they are combined.**
+  [`tools/ci/DiffCoverage.ps1`](../tools/ci/DiffCoverage.ps1) reads all
+  reports and keeps, per method and line, the best one. Cobertura only counts
+  a line's branches and does not say which ran, so two reports covering
+  different halves of one line count as one half. Measured against a single
+  run of all tests: same lines, 2 of 26,074 branches fewer.
+  `dotnet-coverage merge` is no alternative: its `.coverage` format holds no
+  branches, and merging Cobertura drops the branches of such a line entirely.
+- **What a branch is.** The collector counts compiler branches: both outcomes
+  of every operand of `&&` and `||`, entering a `foreach` or not, each `case`.
+  `if (a && b)` has four.
+- **What the job shows.** Per file the line and branch rate, the lines that
+  never ran and the lines with a missed branch, in the run's summary.
+- **Known limit: lambdas.** A lambda shares its line with the enclosing
+  method. If the method ran but the lambda never did, the line still counts as
+  run. For lines the result can therefore be too high. So far this occurs
+  only in test code.
+
+To measure locally, commit first: the script diffs `main` against `HEAD`,
+while the tests run the working tree. Remove the old results, because each run
+adds a new folder and a report from an older state with shifted line numbers
+would count lines as run. Then run the affected tests with the collector:
+
+```
+Remove-Item coverage -Recurse -ErrorAction Ignore
+dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj --no-build --filter <tests> --collect "Code Coverage;Format=cobertura" --results-directory coverage
+.\tools\ci\DiffCoverage.ps1 -Report (Get-ChildItem coverage -Recurse -Filter *.cobertura.xml).FullName -Base main
+```
 
 ### The runtime content check
 
