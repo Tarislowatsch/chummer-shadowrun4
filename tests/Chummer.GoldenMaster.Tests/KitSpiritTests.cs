@@ -26,10 +26,10 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(KitSpiritNames(), AddKit().Select(spirit => spirit.Name));
 		}
 
-		// - known defect: creation overwrites the kit's force with MAG
+		// - in creation a bound spirit's force equals the magician's MAG
 		// - Combat Mage has MAG 5, the kit says 3
 		[Fact]
-		public void KitSpiritsLoseTheKitsForceToMagic()
+		public void KitSpiritsTakeTheForceFromMagic()
 		{
 			int magic = 0;
 			Spirit[] spirits = AddKit(character => magic = character.MAG.TotalValue);
@@ -38,7 +38,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.All(spirits, spirit => Assert.Equal(magic, spirit.Force));
 		}
 
-		// The preview promises the kit's force, which the spirit then loses.
+		// The preview shows the kit's own force, not the one the spirit gets.
 		[Fact]
 		public void KitPreviewShowsTheKitsForce()
 		{
