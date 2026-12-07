@@ -24,6 +24,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# - the Debug test runs collect coverage for the diff coverage job below
+# - a release candidate builds a PR whose normal CI run already measured it
+env:
+  COVERAGE: ${{ github.event_name == 'pull_request' && !inputs.version }}
+
 jobs:
   build:
     name: build (${{ matrix.configuration }})
@@ -73,7 +78,17 @@ jobs:
         shell: pwsh
         # Backstop only: the script ends a hung test itself after 5 minutes.
         timeout-minutes: 15
-        run: ./tools/ci/GoldenMaster.ps1 -Configuration ${{ matrix.configuration }}
+        run: >
+          ./tools/ci/GoldenMaster.ps1 -Configuration ${{ matrix.configuration }}
+          -Coverage:$($env:COVERAGE -eq 'true' -and '${{ matrix.configuration }}' -eq 'Debug')
+
+      - uses: actions/upload-artifact@v4
+        if: env.COVERAGE == 'true' && matrix.configuration == 'Debug'
+        with:
+          name: coverage-golden-master
+          path: tests/Chummer.GoldenMaster.Tests/bin/Debug/net48-*-results/**/*.cobertura.xml
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Report test host crashes
         if: failure()
@@ -167,9 +182,45 @@ jobs:
       - name: Run the form net
         env:
           CHUMMER_FORM_SHARD: ${{ strategy.job-index }}/${{ strategy.job-total }}
-        run: dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj --configuration Debug --no-build --no-restore --filter "Category=FormPrint"
+        shell: pwsh
+        run: |
+          $coverage = if ($env:COVERAGE -eq 'true') { '--collect', 'Code Coverage;Format=cobertura', '--results-directory', 'coverage' } else { @() }
+          dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj --configuration Debug --no-build --no-restore --filter "Category=FormPrint" @coverage
+
+      - uses: actions/upload-artifact@v4
+        if: env.COVERAGE == 'true'
+        with:
+          name: coverage-form-net-${{ matrix.shard }}
+          path: coverage/**/*.cobertura.xml
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Report test host crashes
         if: failure()
         shell: pwsh
         run: ./tools/ci/TestHostCrashes.ps1
+
+  # Report only for now: docs/BUILDING.md, "Diff coverage"
+  diff-coverage:
+    name: diff coverage
+    needs: [build, form-net]
+    if: github.event_name == 'pull_request' && !inputs.version
+    runs-on: ubuntu-latest
+
+    steps:
+      # The merge commit's first parent is the base branch: the diff needs it.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-*
+          path: coverage
+
+      # Not dotnet-coverage merge: it drops the branches of a line partly covered in two reports.
+      - name: Report diff coverage
+        shell: pwsh
+        run: |
+          $reports = (Get-ChildItem coverage -Recurse -Filter *.cobertura.xml).FullName
+          ./tools/ci/DiffCoverage.ps1 -Report $reports -Base HEAD^1 -Summary $env:GITHUB_STEP_SUMMARY

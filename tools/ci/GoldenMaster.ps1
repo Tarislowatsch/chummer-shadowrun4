@@ -3,7 +3,9 @@
 # - docs/BUILDING.md, "Golden master in parts"
 
 param(
-    [string]$Configuration = 'Debug'
+    [string]$Configuration = 'Debug',
+    # Each part writes a Cobertura report into its results folder.
+    [switch]$Coverage
 )
 
 Set-StrictMode -Version 3.0
@@ -33,9 +35,16 @@ try {
         Copy-Item $output "$output-$name" -Recurse
     }
 
+    # A DLL run finds no coverage collector on its own, and passes without one.
+    $collector = ''
+    if ($Coverage) {
+        $collector = & dotnet msbuild tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj -getProperty:TraceDataCollectorDirectoryPath
+        if ($LASTEXITCODE -or -not $collector) { throw 'The Microsoft.CodeCoverage package was not found.' }
+    }
+
     $jobs = foreach ($name in $parts.Keys) {
-        Start-Job -Name $name -ArgumentList $PWD.Path, "$output-$name", $parts[$name] -ScriptBlock {
-            param($root, $folder, $filter)
+        Start-Job -Name $name -ArgumentList $PWD.Path, "$output-$name", $parts[$name], $collector -ScriptBlock {
+            param($root, $folder, $filter, $collector)
             Set-Location $root
             $watch = [Diagnostics.Stopwatch]::StartNew()
             # - a DLL run skips Directory.Build.props: without --settings an empty filter passes
@@ -47,6 +56,9 @@ try {
                 '--blame', '--blame-hang-timeout', '5m',
                 '--results-directory', "$folder-results"
             )
+            if ($collector) {
+                $arguments += '--collect', 'Code Coverage;Format=cobertura', '--test-adapter-path', $collector
+            }
             $lines = & dotnet @arguments 2>&1
             [pscustomobject]@{
                 Seconds = [int]$watch.Elapsed.TotalSeconds
@@ -63,6 +75,10 @@ try {
         Write-Host "===== $($job.Name): $($result.Seconds) s, exit $($result.Exit)"
         Write-Host $result.Output
         if ($result.Exit -ne 0) {
+            $failed += $job.Name
+        }
+        elseif ($Coverage -and -not (Get-ChildItem "$output-$($job.Name)-results" -Recurse -Filter *.cobertura.xml)) {
+            Write-Host "No coverage file from $($job.Name)."
             $failed += $job.Name
         }
     }
