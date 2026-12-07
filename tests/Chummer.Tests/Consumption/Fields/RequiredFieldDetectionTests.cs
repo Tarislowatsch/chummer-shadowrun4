@@ -338,12 +338,19 @@ namespace Chummer.Tests.Consumption.Fields
 				RequiredFields.FingerprintsIn(SourceLines.Of(lines))["Sample"]);
 		}
 
-		[Fact]
-		public void AddingAReadInAHelperHandedTheNodeChangesTheFingerprint()
+		// - the last case hands the node over twice: each position must be followed
+		[Theory]
+		[InlineData("Fill(objXmlSample);", "XmlNode objXmlNode")]
+		[InlineData("this.Fill(objXmlSample);", "XmlNode objXmlNode")]
+		[InlineData("Fill(_other,\n\t\tobjXmlSample);", "object objOther, XmlNode objXmlNode")]
+		[InlineData("Fill(Get(_a, _b), objXmlSample);", "object objOther, XmlNode objXmlNode")]
+		[InlineData("Fill(objXmlSample, objXmlSample);", "XmlNode objFirst, XmlNode objXmlNode")]
+		public void AddingAReadInAHelperHandedTheNodeChangesTheFingerprint(string call,
+			string signature)
 		{
 			Assert.NotEqual(
-				FingerprintWithHelper("Fill(objXmlSample);", "_name = objXmlNode.Name;"),
-				FingerprintWithHelper("Fill(objXmlSample);", "_name = objXmlNode.Name;",
+				FingerprintWithHelperTaking(call, signature, "_name = objXmlNode.Name;"),
+				FingerprintWithHelperTaking(call, signature, "_name = objXmlNode.Name;",
 					"_avail = objXmlNode[\"avail\"].InnerText;"));
 		}
 
@@ -363,17 +370,11 @@ namespace Chummer.Tests.Consumption.Fields
 				"_avail = objXmlNode[\"avail\"].InnerText;"));
 		}
 
-		// - the comma inside the nested call must not count as an argument of Fill
 		[Fact]
-		public void ACallBrokenAcrossLinesIsStillFollowed()
+		public void AMemberAccessIsNoHandOver()
 		{
-			const string call = "Fill(Get(_a, _b),\n\t\tobjXmlSample);";
-			const string signature = "object objOther, XmlNode objXmlNode";
-
-			Assert.NotEqual(
-				FingerprintWithHelperTaking(call, signature, "_name = objXmlNode.Name;"),
-				FingerprintWithHelperTaking(call, signature, "_name = objXmlNode.Name;",
-					"_avail = objXmlNode[\"avail\"].InnerText;"));
+			Assert.Matches("^[0-9A-F]{16}$", FingerprintOf(
+				"_name = objXmlSample?.Name;", "_avail = objXmlSample [\"avail\"].InnerText;"));
 		}
 
 		[Fact]
@@ -383,11 +384,17 @@ namespace Chummer.Tests.Consumption.Fields
 				"_name = objXmlNode.Name;", "Fill(objXmlNode);"));
 		}
 
-		// - a helper the scan cannot resolve would read the node unwatched
+		// - a node the scan cannot follow would be read unwatched
 		[Theory]
-		[InlineData("Other.Load(objXmlSample);")]
+		[InlineData("Load(objXmlSample);")]
 		[InlineData("Fill(true, objXmlSample);")]
+		[InlineData("_other.Fill(objXmlSample);")]
 		[InlineData("_nodes = new[] { objXmlSample };")]
+		[InlineData("Fill(objXmlNode: objXmlSample);")]
+		[InlineData("Fill((XmlNode)objXmlSample);")]
+		[InlineData("Fill(objXmlSample as XmlNode);")]
+		[InlineData("Fill(_bln ? objXmlSample : null);")]
+		[InlineData("XmlNode objAlias = objXmlSample;")]
 		public void ANodeHandedOnBeyondTheScanIsRejected(string handOver)
 		{
 			Assert.Throws<InvalidOperationException>(

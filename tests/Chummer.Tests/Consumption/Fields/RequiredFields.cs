@@ -268,12 +268,13 @@ namespace Chummer.Tests.Consumption.Fields
 			string parameter)
 		{
 			return ParameterLinesIn(source, signatureLine, parameter,
-				new HashSet<int> { signatureLine });
+				new HashSet<string>(StringComparer.Ordinal) { signatureLine + " " + parameter });
 		}
 
 		// - a helper handed the node whole reads it like the Create does: its lines join the hash
+		// - keyed by line and parameter: one helper can take the node at two positions
 		private static List<string> ParameterLinesIn(SourceLines source, int signatureLine,
-			string parameter, HashSet<int> followed)
+			string parameter, HashSet<string> followed)
 		{
 			Regex mention = new Regex(@"\b" + Regex.Escape(parameter) + @"\b");
 			SourceLines method = source.BlockFrom(signatureLine);
@@ -287,52 +288,82 @@ namespace Chummer.Tests.Consumption.Fields
 				.ToList();
 
 			string bareBody = string.Join("\n", method.Bare.Skip(body));
-			foreach (KeyValuePair<string, int> call in CallsHandedTheNode(bareBody, parameter))
+			foreach (KeyValuePair<string, int> call in
+				CallsHandedTheNode(bareBody, mention, parameter))
 			{
 				KeyValuePair<int, string> helper = HelperParameter(source, call.Key, call.Value);
-				if (followed.Add(helper.Key))
+				if (followed.Add(helper.Key + " " + helper.Value))
 					lines.AddRange(ParameterLinesIn(source, helper.Key, helper.Value, followed));
 			}
 
 			return lines;
 		}
 
-		// - method name -> argument index, for every call taking the parameter as a whole argument
+		// - method name -> argument index for each mention that is a plain argument of a call
+		// - any other mention but a member access throws: an alias or cast hides reads
 		// - over bare code: a comma or paren inside a literal must not shift the index
 		private static IEnumerable<KeyValuePair<string, int>> CallsHandedTheNode(string bareBody,
-			string parameter)
+			Regex mentions, string parameter)
 		{
-			Regex wholeArgument = new Regex(@"[({,]\s*" + Regex.Escape(parameter) + @"\s*[,)}]");
-
-			foreach (Match match in wholeArgument.Matches(bareBody))
+			foreach (Match mention in mentions.Matches(bareBody))
 			{
-				int depth = 0;
-				int argument = 0;
-				int open = -1;
-				for (int i = match.Index; i >= 0 && open < 0; i--)
+				string after = bareBody.Substring(mention.Index + mention.Length);
+				if (Regex.IsMatch(after, @"^\s*\??[.\[]"))
+					continue;
+
+				int separator = mention.Index - 1;
+				while (separator >= 0 && char.IsWhiteSpace(bareBody[separator]))
+					separator--;
+				bool argument = separator >= 0
+					&& (bareBody[separator] == '(' || bareBody[separator] == ',')
+					&& Regex.IsMatch(after, @"^\s*[,)]");
+				KeyValuePair<string, int> call = argument
+					? CallAround(bareBody, separator)
+					: new KeyValuePair<string, int>(null, 0);
+
+				if (call.Key == null)
 				{
-					char current = bareBody[i];
-					if (current == ')' || current == ']' || current == '}')
-						depth++;
-					else if ((current == '(' || current == '[' || current == '{') && depth > 0)
-						depth--;
-					else if (current == '(' || current == '[' || current == '{')
-						open = i;
-					else if (current == ',' && depth == 0)
-						argument++;
+					int lineStart = bareBody.LastIndexOf('\n', mention.Index) + 1;
+					int lineEnd = bareBody.IndexOf('\n', mention.Index);
+					string line = bareBody.Substring(lineStart,
+						(lineEnd < 0 ? bareBody.Length : lineEnd) - lineStart).Trim();
+					throw new InvalidOperationException("The node '" + parameter + "' in '" + line
+						+ "' is neither a member access nor an argument the fingerprint follows.");
 				}
 
-				Match name = open < 0 || bareBody[open] != '('
-					? Match.Empty
-					: Regex.Match(bareBody.Substring(0, open), @"(\w+)\s*$");
-				if (!name.Success)
-				{
-					throw new InvalidOperationException("A Create hands its node '" + parameter
-						+ "' on outside a method call. The fingerprint cannot follow it.");
-				}
-
-				yield return new KeyValuePair<string, int>(name.Groups[1].Value, argument);
+				yield return call;
 			}
+		}
+
+		private static readonly Regex UnqualifiedCallName =
+			new Regex(@"(?<!\.\s*)(?:\bthis\s*\.\s*)?\b(\w+)\s*$", RegexOptions.Compiled);
+
+		// - the unqualified call whose argument list holds the given ( or , position
+		// - a call on another object is no call here: its method may live in any class
+		private static KeyValuePair<string, int> CallAround(string bareBody, int separator)
+		{
+			int depth = 0;
+			int argument = 0;
+			int open = -1;
+			for (int i = separator; i >= 0 && open < 0; i--)
+			{
+				char current = bareBody[i];
+				if (current == ')' || current == ']' || current == '}')
+					depth++;
+				else if ((current == '(' || current == '[' || current == '{') && depth > 0)
+					depth--;
+				else if (current == '(' || current == '[' || current == '{')
+					open = i;
+				else if (current == ',' && depth == 0)
+					argument++;
+			}
+
+			Match name = open < 0 || bareBody[open] != '('
+				? Match.Empty
+				: UnqualifiedCallName.Match(bareBody.Substring(0, open));
+			return name.Success
+				? new KeyValuePair<string, int>(name.Groups[1].Value, argument)
+				: new KeyValuePair<string, int>(null, 0);
 		}
 
 		// - declaration line -> parameter name of the helper's argument at that index
