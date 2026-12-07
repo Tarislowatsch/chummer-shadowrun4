@@ -17,9 +17,10 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Category = "Gear Kits";
 		private const string Kit = "Light Mage Gear";
 
-		// The kit sets the control's Name, not the spirit's.
+		// - the names stay as the kit spells them, listed or not
+		// - Combat Mage has no tradition: every kit kind is unlisted
 		[Fact]
-		public void KitSpiritsGetNoKind()
+		public void KitSpiritsGetTheKitsKinds()
 		{
 			string[] names = null;
 			FormHost.Result result = FormHost.Shared.Open(Fixture, (form, character) =>
@@ -35,7 +36,7 @@ namespace Chummer.GoldenMaster.Tests
 			// Any other dialog would be dismissed unseen.
 			Assert.Equal(new[] { "answered" }, result.DialogTexts.Select(text =>
 				text.Substring(text.LastIndexOf("-> ", StringComparison.Ordinal) + 3)));
-			Assert.Equal(KitSpiritNames().Select(name => ""), names);
+			Assert.Equal(KitSpiritNames(), names);
 		}
 
 		// - category, then kit, then OK, as a user would
