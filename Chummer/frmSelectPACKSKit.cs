@@ -388,7 +388,7 @@ namespace Chummer
 						foreach (XmlNode objXmlSpirit in objXmlItem.SelectNodes("spirit"))
 						{
 							TreeNode objChild = new TreeNode();
-							objChild.Text = objXmlSpirit["name"].InnerText + " (" + LanguageManager.Instance.GetString("Label_Spirit_ServicesOwed") + " " + objXmlSpirit["services"].InnerText + ")";
+							objChild.Text = objXmlSpirit["name"].InnerText + " (" + LanguageManager.Instance.GetString("Label_Spirit_Force") + " " + objXmlSpirit["force"].InnerText + ", " + LanguageManager.Instance.GetString("Label_Spirit_ServicesOwed") + " " + objXmlSpirit["services"].InnerText + ")";
 							objParent.Nodes.Add(objChild);
 							objParent.Expand();
 						}

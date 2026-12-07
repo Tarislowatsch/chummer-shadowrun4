@@ -3579,14 +3579,17 @@
 			<spirits>
 				<spirit>
 					<name>Spirit of Air</name>
+					<force>3</force>
 					<services>2</services>
 				</spirit>
 				<spirit>
 					<name>Spirit of Earth</name>
+					<force>3</force>
 					<services>3</services>
 				</spirit>
 				<spirit>
 					<name>Spirit of Water</name>
+					<force>3</force>
 					<services>2</services>
 				</spirit>
 			</spirits>

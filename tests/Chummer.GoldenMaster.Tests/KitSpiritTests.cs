@@ -26,9 +26,10 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(KitSpiritNames(), AddKit().Select(spirit => spirit.Name));
 		}
 
-		// In creation the force follows MAG, whatever the kit says.
+		// - known defect: creation overwrites the kit's force with MAG
+		// - Combat Mage has MAG 5, the kit says 3
 		[Fact]
-		public void KitSpiritsTakeTheForceFromMagic()
+		public void KitSpiritsLoseTheKitsForceToMagic()
 		{
 			int magic = 0;
 			Spirit[] spirits = AddKit(character => magic = character.MAG.TotalValue);
@@ -37,9 +38,9 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.All(spirits, spirit => Assert.Equal(magic, spirit.Force));
 		}
 
-		// The kit has no force of its own: creation sets it to MAG.
+		// The preview promises the kit's force, which the spirit then loses.
 		[Fact]
-		public void KitPreviewShowsNoForce()
+		public void KitPreviewShowsTheKitsForce()
 		{
 			List<string> preview = new List<string>();
 			AddKit(preview: preview);
@@ -47,7 +48,7 @@ namespace Chummer.GoldenMaster.Tests
 			string force = SpiritControlTests.UiTexts()
 				.Single(text => text.Key == "Label_Spirit_Force").Value;
 			Assert.Equal(KitSpiritNames().Length, preview.Count);
-			Assert.All(preview, line => Assert.DoesNotContain(force, line));
+			Assert.All(preview, line => Assert.Contains(force, line));
 		}
 
 		// - returns the spirits the kit added
