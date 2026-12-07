@@ -381,14 +381,13 @@ job is not a required check.
   never ran and the lines with a missed branch, in the run's summary.
 - **Known limit: lambdas.** A lambda shares its line with the enclosing
   method. If the method ran but the lambda never did, the line still counts as
-  run. For lines the result can therefore be too high. Measured: four such
-  lines, all in test code, none in `Chummer/`.
+  run. For lines the result can therefore be too high. So far this occurs
+  only in test code.
 
-To measure locally, run the affected tests with the collector and compare
-with `main`:
-
-Remove the old results first. Each run adds a new folder, and a report from
-an older state with shifted line numbers would count lines as run:
+To measure locally, commit first: the script diffs `main` against `HEAD`,
+while the tests run the working tree. Remove the old results, because each run
+adds a new folder and a report from an older state with shifted line numbers
+would count lines as run. Then run the affected tests with the collector:
 
 ```
 Remove-Item coverage -Recurse -ErrorAction Ignore
