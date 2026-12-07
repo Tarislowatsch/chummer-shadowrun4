@@ -20893,7 +20893,7 @@ namespace Chummer
 					objSpiritControl.BoundChanged += objSpirit_BoundChanged;
 					objSpiritControl.DeleteSpirit += objSpirit_DeleteSpirit;
 
-					objSpiritControl.Name = objXmlSpirit["name"].InnerText;
+					objSpiritControl.SpiritName = objXmlSpirit["name"].InnerText;
 					objSpiritControl.Force = Convert.ToInt32(objXmlSpirit["force"].InnerText);
 					objSpiritControl.ServicesOwed = Convert.ToInt32(objXmlSpirit["services"].InnerText);
 

@@ -709,6 +709,10 @@ namespace Chummer.Tests.Rulebook
 			Rule("pack spells", At("frmCreate.cs", "frmCreate.AddPACKSKit",
 				"objXmlKit.SelectNodes(\"spells/spell\")"),
 				"packs.xml", "/chummer/packs/pack/spells/spell", Spells),
+			// - the name becomes the spirit's kind: SpiritControl looks it up in critters.xml
+			Rule("pack spirits", At("frmCreate.cs", "frmCreate.AddPACKSKit",
+				"objXmlSpirit[\"name\"].InnerText"),
+				"packs.xml", "/chummer/packs/pack/spirits/spirit", Critters, ByNameChild),
 			Rule("pack armor", At("frmCreate.cs", "frmCreate.AddPACKSKit",
 				"objXmlKit.SelectNodes(\"armors/armor\")"),
 				"packs.xml", "/chummer/packs/pack/armors/armor", Armor, ByNameChild),

@@ -33,6 +33,10 @@ namespace Chummer.GoldenMaster.Tests
 			// The hook leaves this window alone.
 			internal Form OwnForm;
 
+			// - answers a Chummer dialog in place of Dismiss
+			// - false leaves the dialog to Dismiss
+			internal Func<Form, bool> Answer;
+
 			// The test thread reads these while a hung run may still write them.
 			private readonly object gate = new object();
 			private readonly List<string> titles = new List<string>();
@@ -60,13 +64,18 @@ namespace Chummer.GoldenMaster.Tests
 
 		public Result Open(string relativePath)
 		{
-			return Open(relativePath, Fixtures.PrintLoaded);
+			return Open(relativePath, (form, character) => Fixtures.PrintLoaded(character));
 		}
 
 		// Runs on the form's thread while the form is still open.
-		public Result Open(string relativePath, Func<Character, string> whileOpen)
+		public Result Open(string relativePath, Func<Form, Character, string> whileOpen,
+			Func<Form, bool> answer = null)
 		{
-			return Run(relativePath, result => OpenFixture(relativePath, whileOpen, result));
+			return Run(relativePath, result =>
+			{
+				result.Answer = answer;
+				return OpenFixture(relativePath, whileOpen, result);
+			});
 		}
 
 		// - STA: the forms register drag and drop
@@ -103,17 +112,29 @@ namespace Chummer.GoldenMaster.Tests
 			// - an OK-only MessageBox asks twice and ignores the first answer
 			// - each request is answered, each window recorded once
 			HashSet<IntPtr> dismissed = new HashSet<IntPtr>();
+			HashSet<IntPtr> answeredWindows = new HashSet<IntPtr>();
 			HookProc dismissOtherWindows = (code, wParam, lParam) =>
 			{
 				if (code == HCBT_DESTROYWND)
+				{
 					dismissed.Remove(wParam);
+					answeredWindows.Remove(wParam);
+				}
 				Form own = result.OwnForm;
 				bool isOwn = own != null && own.IsHandleCreated && wParam == own.Handle;
 				if (code != HCBT_ACTIVATE || isOwn)
 					return CallNextHookEx(IntPtr.Zero, code, wParam, lParam);
 				uint flags = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE;
 				SetWindowPos(wParam, IntPtr.Zero, OffScreen, OffScreen, 0, 0, flags);
-				string answer = Dismiss(wParam);
+				// An answered dialog closes itself: a later activation must not dismiss it.
+				if (answeredWindows.Contains(wParam))
+					return new IntPtr(1);
+				Form dialog = Control.FromHandle(wParam) as Form;
+				Func<Form, bool> respond = dismissed.Contains(wParam) ? null : result.Answer;
+				bool answered = dialog != null && respond != null && respond(dialog);
+				if (answered)
+					answeredWindows.Add(wParam);
+				string answer = answered ? "answered" : Dismiss(wParam);
 				if (dismissed.Add(wParam))
 					result.AddDialog(WindowText(wParam), Describe(wParam) + " -> " + answer);
 				// Nonzero refuses the activation.
@@ -196,7 +217,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		private static string OpenFixture(
-			string relativePath, Func<Character, string> whileOpen, Result result)
+			string relativePath, Func<Form, Character, string> whileOpen, Result result)
 		{
 			Form form = null;
 			// - stands in for frmMain's toolStrip: Load merges into a strip of that name
@@ -223,7 +244,7 @@ namespace Chummer.GoldenMaster.Tests
 					return null;
 
 				AssertLoadFinished(form, character);
-				return whileOpen(character);
+				return whileOpen(form, character);
 			}
 			finally
 			{
@@ -238,16 +259,31 @@ namespace Chummer.GoldenMaster.Tests
 		// - a Load that stopped early would otherwise print like a plain Load
 		private static void AssertLoadFinished(Form form, Character character)
 		{
-			Type type = form.GetType().BaseType;
-			BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
-			FieldInfo field = type.GetField("lblINI", instance);
-			if (field == null)
-				throw new InvalidOperationException(type.Name + " has no field lblINI.");
-			string shown = ((Label)field.GetValue(form)).Text;
+			string shown = ControlField<Label>(form, "lblINI").Text;
 			if (shown != character.Initiative)
 				throw new InvalidOperationException("The form did not finish loading:"
 					+ " lblINI shows '"
 					+ shown + "', the character has '" + character.Initiative + "'.");
+		}
+
+		// Closing the form asks to save when this is set.
+		internal static bool IsDirty(Form form)
+		{
+			return ControlField<bool>(form, "_blnIsDirty");
+		}
+
+		// Searched upwards: the Quiet subclasses declare no fields of their own.
+		internal static T ControlField<T>(Control control, string name)
+		{
+			BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
+			for (Type type = control.GetType(); type != null; type = type.BaseType)
+			{
+				FieldInfo field = type.GetField(name, instance);
+				if (field != null)
+					return (T)field.GetValue(control);
+			}
+			throw new InvalidOperationException(
+				control.GetType().Name + " has no field " + name + ".");
 		}
 
 		private static string WindowText(IntPtr hwnd)

@@ -37,29 +37,19 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(name, kept);
 		}
 
-		// The form rebuilds the list on every character update, not only on load.
-		[Fact]
-		public void RebuildForTheSameTraditionKeepsAnUnlistedKind()
+		// - the form rebuilds the list on every character update, not only on load
+		// - Aztec does not list Spirit of Air
+		[Theory]
+		[InlineData("Blood Spirit", "Hermetic")]
+		[InlineData("Spirit of Air", "Aztec")]
+		public void LaterRebuildKeepsAnUnlistedKind(string name, string tradition)
 		{
-			const string name = "Blood Spirit";
 			string kept;
 			string[] offered = Rebuild(
-				new Character(), SpiritType.Spirit, name, out kept, "Hermetic", "Hermetic");
+				new Character(), SpiritType.Spirit, name, out kept, "Hermetic", tradition);
 
-			Assert.Equal(Listed("traditions.xml", "Hermetic").Concat(new[] { name }), offered);
+			Assert.Equal(Listed("traditions.xml", tradition).Concat(new[] { name }), offered);
 			Assert.Equal(name, kept);
-		}
-
-		// Unchanged by the fix: a new tradition still blanks a kind it does not list.
-		[Fact]
-		public void TraditionChangeDropsAnUnlistedKind()
-		{
-			string kept;
-			string[] offered = Rebuild(
-				new Character(), SpiritType.Spirit, "Spirit of Air", out kept, "Hermetic", "Aztec");
-
-			Assert.Equal(Listed("traditions.xml", "Aztec"), offered);
-			Assert.Equal("", kept);
 		}
 
 		// Sprite Link adds its sprite after the stream's list: it must not appear twice.
@@ -294,9 +284,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static ComboBox NameBox(SpiritControl control)
 		{
-			BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
-			FieldInfo field = typeof(SpiritControl).GetField("cboSpiritName", instance);
-			return (ComboBox)field.GetValue(control);
+			return FormHost.ControlField<ComboBox>(control, "cboSpiritName");
 		}
 
 		// Read from the data file: the oracle must not share the control's lookup.
