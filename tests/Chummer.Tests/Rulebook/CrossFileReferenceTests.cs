@@ -15,15 +15,19 @@ namespace Chummer.Tests.Rulebook
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
 				{ nameof(CrossFileReferences.PackRuleIds), 16 },
-				{ nameof(CrossFileReferences.RuleIds), 100 },
+				{ nameof(CrossFileReferences.RuleIds), 101 },
 			};
 
-		// - fixing one changes the ranges a weapon shows: a behaviour change, not a tidy-up
+		// - fixing one changes what the program shows: a change of its own, not a tidy-up
 		// - format: <rule id>: <key>, copied from the failure output
 		private static readonly HashSet<string> KnownUnresolvedReferences = new HashSet<string>(StringComparer.Ordinal)
 		{
 			// - Eye Tool Laser reaches 1 m: equal bands would display Medium as "2-1"
 			"weapon range by category: Cyberware Exotic Ranged Weapons",
+			// - kit names that critters.xml spells "Spirit of Air" and so on
+			"pack spirits: Air Spirit",
+			"pack spirits: Earth Spirit",
+			"pack spirits: Water Spirit",
 		};
 
 		[Theory]
@@ -208,6 +212,7 @@ namespace Chummer.Tests.Rulebook
 				{ "pack skill groups", 13 },
 				{ "pack skills", 149 },
 				{ "pack spells", 82 },
+				{ "pack spirits", 3 },
 				{ "pack vehicle gear", 6 },
 				{ "pack vehicle mods", 34 },
 				{ "pack vehicle weapon accessories", 1 },

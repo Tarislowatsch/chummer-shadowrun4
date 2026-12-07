@@ -33,6 +33,10 @@ namespace Chummer.GoldenMaster.Tests
 			// The hook leaves this window alone.
 			internal Form OwnForm;
 
+			// - answers a Chummer dialog in place of Dismiss
+			// - false leaves the dialog to Dismiss
+			internal Func<Form, bool> Answer;
+
 			// The test thread reads these while a hung run may still write them.
 			private readonly object gate = new object();
 			private readonly List<string> titles = new List<string>();
@@ -64,9 +68,14 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// Runs on the form's thread while the form is still open.
-		public Result Open(string relativePath, Func<Form, Character, string> whileOpen)
+		public Result Open(string relativePath, Func<Form, Character, string> whileOpen,
+			Func<Form, bool> answer = null)
 		{
-			return Run(relativePath, result => OpenFixture(relativePath, whileOpen, result));
+			return Run(relativePath, result =>
+			{
+				result.Answer = answer;
+				return OpenFixture(relativePath, whileOpen, result);
+			});
 		}
 
 		// - STA: the forms register drag and drop
@@ -113,7 +122,9 @@ namespace Chummer.GoldenMaster.Tests
 					return CallNextHookEx(IntPtr.Zero, code, wParam, lParam);
 				uint flags = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE;
 				SetWindowPos(wParam, IntPtr.Zero, OffScreen, OffScreen, 0, 0, flags);
-				string answer = Dismiss(wParam);
+				Form dialog = Control.FromHandle(wParam) as Form;
+				bool answered = dialog != null && result.Answer != null && result.Answer(dialog);
+				string answer = answered ? "answered" : Dismiss(wParam);
 				if (dismissed.Add(wParam))
 					result.AddDialog(WindowText(wParam), Describe(wParam) + " -> " + answer);
 				// Nonzero refuses the activation.
