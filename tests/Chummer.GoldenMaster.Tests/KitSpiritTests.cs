@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -23,7 +24,8 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void KitSpiritsGetTheKitsKinds()
 		{
-			Assert.Equal(KitSpiritNames(), AddKit().Select(spirit => spirit.Name));
+			Assert.Equal(KitSpirits().Select(kit => kit.Name),
+				AddKit().Select(spirit => spirit.Name));
 		}
 
 		// - in creation a bound spirit's force equals the magician's MAG
@@ -34,7 +36,7 @@ namespace Chummer.GoldenMaster.Tests
 			int magic = 0;
 			Spirit[] spirits = AddKit(character => magic = character.MAG.TotalValue);
 
-			Assert.NotEqual(0, magic);
+			Assert.All(KitSpirits(), kit => Assert.NotEqual(kit.Force, magic));
 			Assert.All(spirits, spirit => Assert.Equal(magic, spirit.Force));
 		}
 
@@ -45,10 +47,11 @@ namespace Chummer.GoldenMaster.Tests
 			List<string> preview = new List<string>();
 			AddKit(preview: preview);
 
-			string force = SpiritControlTests.UiTexts()
-				.Single(text => text.Key == "Label_Spirit_Force").Value;
-			Assert.Equal(KitSpiritNames().Length, preview.Count);
-			Assert.All(preview, line => Assert.Contains(force, line));
+			KeyValuePair<string, string>[] ui = SpiritControlTests.UiTexts();
+			string force = ui.Single(text => text.Key == "Label_Spirit_Force").Value;
+			string services = ui.Single(text => text.Key == "Label_Spirit_ServicesOwed").Value;
+			Assert.Equal(KitSpirits().Select(kit => kit.Name + " (" + force + " " + kit.Force + ", "
+				+ services + " " + kit.Services + ")"), preview);
 		}
 
 		// - returns the spirits the kit added
@@ -72,7 +75,7 @@ namespace Chummer.GoldenMaster.Tests
 			// Any other dialog would be dismissed unseen.
 			Assert.Equal(new[] { "answered" }, result.DialogTexts.Select(text =>
 				text.Substring(text.LastIndexOf("-> ", StringComparison.Ordinal) + 3)));
-			Assert.Equal(KitSpiritNames().Length, added.Length);
+			Assert.Equal(KitSpirits().Length, added.Length);
 			return added;
 		}
 
@@ -107,7 +110,7 @@ namespace Chummer.GoldenMaster.Tests
 		// The preview line of each kit spirit: its name, then its details in brackets.
 		private static IEnumerable<string> SpiritLines(TreeView contents)
 		{
-			string[] names = KitSpiritNames();
+			string[] names = KitSpirits().Select(kit => kit.Name).ToArray();
 			return contents.Nodes.Cast<TreeNode>()
 				.SelectMany(parent => parent.Nodes.Cast<TreeNode>())
 				.Select(node => node.Text)
@@ -115,15 +118,26 @@ namespace Chummer.GoldenMaster.Tests
 					text.StartsWith(name + " (", StringComparison.Ordinal)));
 		}
 
+		private sealed class KitSpirit
+		{
+			public string Name;
+			public int Force;
+			public int Services;
+		}
 
 		// Read from the data file: the oracle must not share the form's lookup.
-		private static string[] KitSpiritNames()
+		private static KitSpirit[] KitSpirits()
 		{
 			XmlDocument packs = new XmlDocument();
 			packs.Load(Path.Combine(AppHost.AppDirectory, "data", "packs.xml"));
 			string path = "/chummer/packs/pack[name = '" + Kit + "' and category = '" + Category
-				+ "']/spirits/spirit/name";
-			return packs.SelectNodes(path).Cast<XmlNode>().Select(node => node.InnerText).ToArray();
+				+ "']/spirits/spirit";
+			return packs.SelectNodes(path).Cast<XmlNode>().Select(node => new KitSpirit
+			{
+				Name = node["name"].InnerText,
+				Force = int.Parse(node["force"].InnerText, CultureInfo.InvariantCulture),
+				Services = int.Parse(node["services"].InnerText, CultureInfo.InvariantCulture),
+			}).ToArray();
 		}
 	}
 }
