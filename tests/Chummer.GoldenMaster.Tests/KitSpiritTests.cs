@@ -22,12 +22,31 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void KitSpiritsGetTheKitsKinds()
 		{
-			string[] names = null;
+			Assert.Equal(KitSpiritNames(), AddKit().Select(spirit => spirit.Name));
+		}
+
+		// In creation the force follows MAG, whatever the kit says.
+		[Fact]
+		public void KitSpiritsTakeTheForceFromMagic()
+		{
+			int magic = 0;
+			Spirit[] spirits = AddKit(character => magic = character.MAG.TotalValue);
+
+			Assert.NotEqual(0, magic);
+			Assert.All(spirits, spirit => Assert.Equal(magic, spirit.Force));
+		}
+
+		// Returns the spirits the kit added.
+		private static Spirit[] AddKit(Action<Character> afterwards = null)
+		{
+			Spirit[] added = null;
 			FormHost.Result result = FormHost.Shared.Open(Fixture, (form, character) =>
 			{
 				int before = character.Spirits.Count;
 				((frmCreate)form).AddPACKSKit();
-				names = character.Spirits.Skip(before).Select(spirit => spirit.Name).ToArray();
+				added = character.Spirits.Skip(before).ToArray();
+				if (afterwards != null)
+					afterwards(character);
 				return null;
 			}, ChooseKit);
 			if (result.Error != null)
@@ -36,7 +55,8 @@ namespace Chummer.GoldenMaster.Tests
 			// Any other dialog would be dismissed unseen.
 			Assert.Equal(new[] { "answered" }, result.DialogTexts.Select(text =>
 				text.Substring(text.LastIndexOf("-> ", StringComparison.Ordinal) + 3)));
-			Assert.Equal(KitSpiritNames(), names);
+			Assert.Equal(KitSpiritNames().Length, added.Length);
+			return added;
 		}
 
 		// - category, then kit, then OK, as a user would
