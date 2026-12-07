@@ -64,10 +64,10 @@ namespace Chummer.Tests.Consumption.Fields
 			{
 				{ "Armor", "2F3AFB5E5AECFF27" },
 				{ "ArmorMod", "E3DDE9B7F47171C7" },
-				{ "Commlink", "88B2C0905F2829C7" },
+				{ "Commlink", "F430512EB78A39C9" },
 				{ "CritterPower", "6843119E61C45999" },
 				{ "Cyberware", "6822557BE36876FD" },
-				{ "Gear", "683ED3D31245810A" },
+				{ "Gear", "13A9DC69E97D8312" },
 				{ "Lifestyle", "90F0A62C8144D083" },
 				{ "MartialArt", "E7ED6B22668C57DB" },
 				{ "MartialArtAdvantage", "5DA2504AC9DA519C" },

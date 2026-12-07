@@ -338,6 +338,86 @@ namespace Chummer.Tests.Consumption.Fields
 				RequiredFields.FingerprintsIn(SourceLines.Of(lines))["Sample"]);
 		}
 
+		[Fact]
+		public void AddingAReadInAHelperHandedTheNodeChangesTheFingerprint()
+		{
+			Assert.NotEqual(
+				FingerprintWithHelper("Fill(objXmlSample);", "_name = objXmlNode.Name;"),
+				FingerprintWithHelper("Fill(objXmlSample);", "_name = objXmlNode.Name;",
+					"_avail = objXmlNode[\"avail\"].InnerText;"));
+		}
+
+		// - the helper's own name for the node counts, found by argument position
+		// - the generic type's comma must not shift that position
+		[Fact]
+		public void AHelperIsReadUnderItsParameterAtTheArgumentsPosition()
+		{
+			const string call = "Fill(_dicValues, objXmlSample);";
+			const string signature = "Dictionary<string, string> dicValues, XmlNode objXmlNode";
+			const string read = "_name = objXmlNode.Name;";
+			string plain = FingerprintWithHelperTaking(call, signature, read);
+
+			Assert.Equal(plain, FingerprintWithHelperTaking(call, signature, read,
+				"_count = dicValues.Count;"));
+			Assert.NotEqual(plain, FingerprintWithHelperTaking(call, signature, read,
+				"_avail = objXmlNode[\"avail\"].InnerText;"));
+		}
+
+		// - the comma inside the nested call must not count as an argument of Fill
+		[Fact]
+		public void ACallBrokenAcrossLinesIsStillFollowed()
+		{
+			const string call = "Fill(Get(_a, _b),\n\t\tobjXmlSample);";
+			const string signature = "object objOther, XmlNode objXmlNode";
+
+			Assert.NotEqual(
+				FingerprintWithHelperTaking(call, signature, "_name = objXmlNode.Name;"),
+				FingerprintWithHelperTaking(call, signature, "_name = objXmlNode.Name;",
+					"_avail = objXmlNode[\"avail\"].InnerText;"));
+		}
+
+		[Fact]
+		public void AHelperHandingTheNodeToItselfIsFollowedOnce()
+		{
+			Assert.Matches("^[0-9A-F]{16}$", FingerprintWithHelper("Fill(objXmlSample);",
+				"_name = objXmlNode.Name;", "Fill(objXmlNode);"));
+		}
+
+		// - a helper the scan cannot resolve would read the node unwatched
+		[Theory]
+		[InlineData("Other.Load(objXmlSample);")]
+		[InlineData("Fill(true, objXmlSample);")]
+		[InlineData("_nodes = new[] { objXmlSample };")]
+		public void ANodeHandedOnBeyondTheScanIsRejected(string handOver)
+		{
+			Assert.Throws<InvalidOperationException>(
+				() => FingerprintWithHelper(handOver, "_name = objXmlNode.Name;"));
+		}
+
+		[Fact]
+		public void ANodeHandedToAnOverloadedHelperIsRejected()
+		{
+			string[] lines =
+			{
+				"public class Sample",
+				"{",
+				"	public void Create(XmlNode objXmlSample)",
+				"	{",
+				"		Fill(objXmlSample);",
+				"	}",
+				"	private void Fill(XmlNode objXmlNode)",
+				"	{",
+				"	}",
+				"	private void Fill(XmlNode objXmlNode, bool blnFlag)",
+				"	{",
+				"	}",
+				"}",
+			};
+
+			Assert.Throws<InvalidOperationException>(
+				() => RequiredFields.FingerprintsIn(SourceLines.Of(lines)));
+		}
+
 		// - a second Create in one class would silently shadow the first under the pinned table's key
 		[Fact]
 		public void TwoCreatesInOneClassAreRejected()
@@ -371,6 +451,32 @@ namespace Chummer.Tests.Consumption.Fields
 				"	{",
 			};
 			lines.AddRange(createBody);
+			lines.Add("	}");
+			lines.Add("}");
+
+			return RequiredFields.FingerprintsIn(SourceLines.Of(lines.ToArray()))["Sample"];
+		}
+
+		private static string FingerprintWithHelper(string createLine, params string[] helperBody)
+		{
+			return FingerprintWithHelperTaking(createLine, "XmlNode objXmlNode", helperBody);
+		}
+
+		private static string FingerprintWithHelperTaking(string createLine,
+			string helperParameters, params string[] helperBody)
+		{
+			List<string> lines = new List<string>
+			{
+				"public class Sample",
+				"{",
+				"	public void Create(XmlNode objXmlSample)",
+				"	{",
+			};
+			lines.AddRange(createLine.Split('\n'));
+			lines.Add("	}");
+			lines.Add("	private void Fill(" + helperParameters + ")");
+			lines.Add("	{");
+			lines.AddRange(helperBody);
 			lines.Add("	}");
 			lines.Add("}");
 

@@ -267,15 +267,122 @@ namespace Chummer.Tests.Consumption.Fields
 		private static IEnumerable<string> ParameterLinesIn(SourceLines source, int signatureLine,
 			string parameter)
 		{
+			return ParameterLinesIn(source, signatureLine, parameter,
+				new HashSet<int> { signatureLine });
+		}
+
+		// - a helper handed the node whole reads it like the Create does: its lines join the hash
+		private static List<string> ParameterLinesIn(SourceLines source, int signatureLine,
+			string parameter, HashSet<int> followed)
+		{
 			Regex mention = new Regex(@"\b" + Regex.Escape(parameter) + @"\b");
 			SourceLines method = source.BlockFrom(signatureLine);
 			int body = Array.FindIndex(method.Bare, line => line.IndexOf('{') >= 0) + 1;
 
-			return method.Code.Skip(body)
+			List<string> lines = method.Code.Skip(body)
 				.Select(line => line.Trim())
 				.Where(line => mention.IsMatch(line) || line == "try"
 					|| line.StartsWith("catch", StringComparison.Ordinal))
-				.Select(line => Regex.Replace(line, @"\s+", " "));
+				.Select(line => Regex.Replace(line, @"\s+", " "))
+				.ToList();
+
+			string bareBody = string.Join("\n", method.Bare.Skip(body));
+			foreach (KeyValuePair<string, int> call in CallsHandedTheNode(bareBody, parameter))
+			{
+				KeyValuePair<int, string> helper = HelperParameter(source, call.Key, call.Value);
+				if (followed.Add(helper.Key))
+					lines.AddRange(ParameterLinesIn(source, helper.Key, helper.Value, followed));
+			}
+
+			return lines;
+		}
+
+		// - method name -> argument index, for every call taking the parameter as a whole argument
+		// - over bare code: a comma or paren inside a literal must not shift the index
+		private static IEnumerable<KeyValuePair<string, int>> CallsHandedTheNode(string bareBody,
+			string parameter)
+		{
+			Regex wholeArgument = new Regex(@"[({,]\s*" + Regex.Escape(parameter) + @"\s*[,)}]");
+
+			foreach (Match match in wholeArgument.Matches(bareBody))
+			{
+				int depth = 0;
+				int argument = 0;
+				int open = -1;
+				for (int i = match.Index; i >= 0 && open < 0; i--)
+				{
+					char current = bareBody[i];
+					if (current == ')' || current == ']' || current == '}')
+						depth++;
+					else if ((current == '(' || current == '[' || current == '{') && depth > 0)
+						depth--;
+					else if (current == '(' || current == '[' || current == '{')
+						open = i;
+					else if (current == ',' && depth == 0)
+						argument++;
+				}
+
+				Match name = open < 0 || bareBody[open] != '('
+					? Match.Empty
+					: Regex.Match(bareBody.Substring(0, open), @"(\w+)\s*$");
+				if (!name.Success)
+				{
+					throw new InvalidOperationException("A Create hands its node '" + parameter
+						+ "' on outside a method call. The fingerprint cannot follow it.");
+				}
+
+				yield return new KeyValuePair<string, int>(name.Groups[1].Value, argument);
+			}
+		}
+
+		// - declaration line -> parameter name of the helper's argument at that index
+		// - same file only: a helper elsewhere or an overload fails loudly, never unwatched
+		private static KeyValuePair<int, string> HelperParameter(SourceLines source, string method,
+			int argument)
+		{
+			int[] declarations = SourceMembers.DeclarationLinesOf(source, method);
+			string[] parameters = new string[0];
+			if (declarations.Length == 1)
+			{
+				string signature = string.Join("\n", source.Bare.Skip(declarations[0]));
+				int open = signature.IndexOf('(') + 1;
+				parameters = ParametersOf(signature.Substring(open, signature.IndexOf(')') - open));
+			}
+
+			if (argument >= parameters.Length)
+			{
+				throw new InvalidOperationException("A Create hands its node to " + method
+					+ ", which this file does not declare exactly once with that many parameters. "
+					+ "The fingerprint cannot follow it.");
+			}
+
+			string name = Regex.Match(parameters[argument], @"(\w+)\s*(?:=[^=]*)?$")
+				.Groups[1].Value;
+			return new KeyValuePair<int, string>(declarations[0], name);
+		}
+
+		// - split at commas outside <>: a generic parameter type must not shift the index
+		private static string[] ParametersOf(string parameterList)
+		{
+			List<string> parameters = new List<string>();
+			int depth = 0;
+			int start = 0;
+			for (int i = 0; i < parameterList.Length; i++)
+			{
+				char current = parameterList[i];
+				if (current == '<')
+					depth++;
+				else if (current == '>')
+					depth--;
+				else if (current == ',' && depth == 0)
+				{
+					parameters.Add(parameterList.Substring(start, i - start));
+					start = i + 1;
+				}
+			}
+
+			parameters.Add(parameterList.Substring(start));
+			return parameters.ToArray();
 		}
 
 		public static IReadOnlyList<RequiredFieldContract> Contracts => TopLevel.All;
