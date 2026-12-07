@@ -297,7 +297,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// Texts as LanguageManager.GetString returns them.
-		private static KeyValuePair<string, string>[] UiTexts()
+		internal static KeyValuePair<string, string>[] UiTexts()
 		{
 			XmlDocument strings = new XmlDocument();
 			strings.Load(Path.Combine(AppHost.AppDirectory, "lang", "en-us.xml"));
