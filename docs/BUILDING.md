@@ -321,10 +321,6 @@ processes at once, and CI uses it in both build jobs:
   that runs longer than 5 minutes is taken as hung: its host is killed, the
   test named, and a memory dump of about 200 MB written next to the sequence.
   If a host crashes or hangs, CI uploads those files as an artifact.
-- **What crashed** is not in the sequence. After a failed test step, CI runs
-  [`tools/ci/TestHostCrashes.ps1`](../tools/ci/TestHostCrashes.ps1), which prints
-  the event log entries about the test host: the faulting module and exception
-  code of a native crash, or the stack of an unhandled managed exception.
 
 ## Continuous integration
 
@@ -346,6 +342,11 @@ processes at once, and CI uses it in both build jobs:
   "Golden master in parts". That brings it from about 195 s to 60–110 s.
 - **The form net runs in its own job**, `form net`, split into three shards that
   run in parallel. It builds Debug only: Release runs the same form code.
+- **What crashed a test host** is reported in both jobs. When a job fails, CI
+  runs [`tools/ci/TestHostCrashes.ps1`](../tools/ci/TestHostCrashes.ps1), which
+  prints the event log entries about the test host: the faulting module and
+  exception code of a native crash, or the stack of an unhandled managed
+  exception. The blame sequence only names the test that was running.
 - **Required checks are job names.** Branch protection on `main` requires
   `build (Debug)`, `build (Release)` and `form net (0)` to `form net (2)`. The
   shard names come from the matrix. A change to the shard count must update
