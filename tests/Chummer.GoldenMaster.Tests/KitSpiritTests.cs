@@ -28,8 +28,7 @@ namespace Chummer.GoldenMaster.Tests
 				AddKit().Select(spirit => spirit.Name));
 		}
 
-		// - in creation a bound spirit's force equals the magician's MAG
-		// - Combat Mage has MAG 5, the kit says 3
+		// In creation a bound spirit's force equals the magician's MAG.
 		[Fact]
 		public void KitSpiritsTakeTheForceFromMagic()
 		{
