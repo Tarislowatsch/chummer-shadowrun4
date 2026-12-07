@@ -74,9 +74,11 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (XmlElement element in document.SelectNodes("//*").OfType<XmlElement>())
 			{
 				if (element.HasAttribute("translate"))
-					yield return fileName + " " + PathOf(element) + " @translate = " + Escaped(element.GetAttribute("translate"));
+					yield return fileName + " " + PathOf(element) + " @translate = "
+						+ EscapedText.Of(element.GetAttribute("translate"));
 				foreach (XmlElement added in element.ChildNodes.OfType<XmlElement>().Where(child => AddedElements.Contains(child.Name)))
-					yield return fileName + " " + PathOf(added.ParentNode) + " " + added.Name + " = " + Escaped(added.InnerText);
+					yield return fileName + " " + PathOf(added.ParentNode) + " " + added.Name
+						+ " = " + EscapedText.Of(added.InnerText);
 			}
 		}
 
@@ -88,16 +90,11 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				string key = step["name"] != null ? step["name"].InnerText
 					: step.ChildNodes.OfType<XmlElement>().Any() ? null : step.InnerText;
-				steps.Insert(0, key == null ? step.Name : step.Name + "[" + Escaped(key) + "]");
+				steps.Insert(0, key == null ? step.Name
+					: step.Name + "[" + EscapedText.Of(key) + "]");
 			}
 
 			return "/" + string.Join("/", steps);
-		}
-
-		// One line per added value: a translation with a line break must not split it.
-		private static string Escaped(string value)
-		{
-			return value.Replace("\\", "\\\\").Replace("\r", "\\r").Replace("\n", "\\n").Replace("\t", "\\t");
 		}
 	}
 }

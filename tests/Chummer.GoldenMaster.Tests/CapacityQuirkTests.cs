@@ -63,13 +63,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "Armor.CapacityRemaining, 5 with gear " + BothBracketed, Result(() => ArmorWith(null, NewGear("", BothBracketed)).CapacityRemaining) },
 			};
 
-			string[] differing = actual.Keys.Union(PinnedResults.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedResults.ContainsKey(key) || actual[key] != PinnedResults[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedResults.ContainsKey(key) ? PinnedResults[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Capacity results differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Capacity results differ from the pin", PinnedResults, actual);
 		}
 
 		[Fact]

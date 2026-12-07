@@ -53,13 +53,7 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (string category in categories)
 				actual.Add(category, "en-US " + Ranges(category, Fixtures.Baseline) + ", de-DE " + Ranges(category, Fixtures.German));
 
-			string[] differing = actual.Keys.Union(PinnedRanges.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedRanges.ContainsKey(key) || actual[key] != PinnedRanges[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedRanges.ContainsKey(key) ? PinnedRanges[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Weapon ranges differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Weapon ranges differ from the pin", PinnedRanges, actual);
 		}
 
 		// - a user's custom data file can bring a fractional range

@@ -46,13 +46,7 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}
 
-			string[] differing = actual.Keys.Union(PinnedCosts.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedCosts.ContainsKey(key) || actual[key] != PinnedCosts[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedCosts.ContainsKey(key) ? PinnedCosts[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Armor mod costs differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Armor mod costs differ from the pin", PinnedCosts, actual);
 		}
 
 		private static int Cost(string cost, int armorCost, CultureInfo culture)

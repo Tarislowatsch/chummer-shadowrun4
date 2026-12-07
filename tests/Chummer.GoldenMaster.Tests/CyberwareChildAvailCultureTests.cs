@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using System.Threading;
 using System.Xml;
 using Xunit;
@@ -40,13 +39,7 @@ namespace Chummer.GoldenMaster.Tests
 			}
 			actual.Add("set +(Rating * 0.5)R R3", Avails("+(Rating * 0.5)R", 3));
 
-			string[] differing = actual.Keys.Union(PinnedAvails.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedAvails.ContainsKey(key) || actual[key] != PinnedAvails[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedAvails.ContainsKey(key) ? PinnedAvails[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Child avails differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Child avails differ from the pin", PinnedAvails, actual);
 		}
 
 		private static string Avails(string avail, int rating)

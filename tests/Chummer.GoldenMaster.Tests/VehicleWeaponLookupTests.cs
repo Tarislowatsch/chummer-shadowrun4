@@ -36,13 +36,8 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}
 
-			string[] differing = actual.Keys.Union(PinnedOutcomes.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedOutcomes.ContainsKey(key) || actual[key] != PinnedOutcomes[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedOutcomes.ContainsKey(key) ? PinnedOutcomes[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Vehicle weapon lookups differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Vehicle weapon lookups differ from the pin",
+				PinnedOutcomes, actual);
 		}
 
 		public sealed class Probe : LanguageWorker

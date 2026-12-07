@@ -58,13 +58,7 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}
 
-			string[] differing = actual.Keys.Union(PinnedPools.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedPools.ContainsKey(key) || actual[key] != PinnedPools[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => "{ \"" + key + "\", \"" + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ "\" }, pinned " + (PinnedPools.ContainsKey(key) ? PinnedPools[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Dice pools differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Dice pools differ from the pin", PinnedPools, actual);
 		}
 
 		public sealed class Probe : LanguageWorker

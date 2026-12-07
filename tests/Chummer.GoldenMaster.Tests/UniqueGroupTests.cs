@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -103,13 +102,7 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (string group in new[] { "precedence0", "precedence1" })
 				actual.Add("ToolTip " + group + " tie", NextToUngrouped(group, "REA", false, 1).REA.ToolTip());
 
-			string[] differing = actual.Keys.Union(Pinned.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !Pinned.ContainsKey(key) || actual[key] != Pinned[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (Pinned.ContainsKey(key) ? Pinned[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Unique groups differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Unique groups differ from the pin", Pinned, actual);
 		}
 
 		// Ungrouped bonuses like Lightning Reflexes (+2) and Acceleration (+1) next to one booster.

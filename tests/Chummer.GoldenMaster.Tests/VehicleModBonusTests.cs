@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -35,13 +34,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "Turbocharger R2", Bonuses("Turbocharger", 2) },
 			};
 
-			string[] differing = actual.Keys.Union(PinnedBonuses.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedBonuses.ContainsKey(key) || actual[key] != PinnedBonuses[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedBonuses.ContainsKey(key) ? PinnedBonuses[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Vehicle bonuses differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Vehicle bonuses differ from the pin", PinnedBonuses, actual);
 		}
 
 		private static string Bonuses(string modName, int rating)
