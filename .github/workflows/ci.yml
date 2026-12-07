@@ -75,6 +75,11 @@ jobs:
         timeout-minutes: 15
         run: ./tools/ci/GoldenMaster.ps1 -Configuration ${{ matrix.configuration }}
 
+      - name: Report test host crashes
+        if: failure()
+        shell: pwsh
+        run: ./tools/ci/TestHostCrashes.ps1
+
       # A crashed or hung test host leaves only its blame files to name the test.
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -163,3 +168,8 @@ jobs:
         env:
           CHUMMER_FORM_SHARD: ${{ strategy.job-index }}/${{ strategy.job-total }}
         run: dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj --configuration Debug --no-build --no-restore --filter "Category=FormPrint"
+
+      - name: Report test host crashes
+        if: failure()
+        shell: pwsh
+        run: ./tools/ci/TestHostCrashes.ps1

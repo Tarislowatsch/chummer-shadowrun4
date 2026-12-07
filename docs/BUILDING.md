@@ -321,6 +321,10 @@ processes at once, and CI uses it in both build jobs:
   that runs longer than 5 minutes is taken as hung: its host is killed, the
   test named, and a memory dump of about 200 MB written next to the sequence.
   If a host crashes or hangs, CI uploads those files as an artifact.
+- **What crashed** is not in the sequence. After a failed test step, CI runs
+  [`tools/ci/TestHostCrashes.ps1`](../tools/ci/TestHostCrashes.ps1), which prints
+  the event log entries about the test host: the faulting module and exception
+  code of a native crash, or the stack of an unhandled managed exception.
 
 ## Continuous integration
 
