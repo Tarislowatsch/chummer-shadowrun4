@@ -60,11 +60,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		public Result Open(string relativePath)
 		{
-			return Open(relativePath, Fixtures.PrintLoaded);
+			return Open(relativePath, (form, character) => Fixtures.PrintLoaded(character));
 		}
 
 		// Runs on the form's thread while the form is still open.
-		public Result Open(string relativePath, Func<Character, string> whileOpen)
+		public Result Open(string relativePath, Func<Form, Character, string> whileOpen)
 		{
 			return Run(relativePath, result => OpenFixture(relativePath, whileOpen, result));
 		}
@@ -196,7 +196,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		private static string OpenFixture(
-			string relativePath, Func<Character, string> whileOpen, Result result)
+			string relativePath, Func<Form, Character, string> whileOpen, Result result)
 		{
 			Form form = null;
 			// - stands in for frmMain's toolStrip: Load merges into a strip of that name
@@ -223,7 +223,7 @@ namespace Chummer.GoldenMaster.Tests
 					return null;
 
 				AssertLoadFinished(form, character);
-				return whileOpen(character);
+				return whileOpen(form, character);
 			}
 			finally
 			{
@@ -238,16 +238,27 @@ namespace Chummer.GoldenMaster.Tests
 		// - a Load that stopped early would otherwise print like a plain Load
 		private static void AssertLoadFinished(Form form, Character character)
 		{
-			Type type = form.GetType().BaseType;
-			BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
-			FieldInfo field = type.GetField("lblINI", instance);
-			if (field == null)
-				throw new InvalidOperationException(type.Name + " has no field lblINI.");
-			string shown = ((Label)field.GetValue(form)).Text;
+			string shown = FormField<Label>(form, "lblINI").Text;
 			if (shown != character.Initiative)
 				throw new InvalidOperationException("The form did not finish loading:"
 					+ " lblINI shows '"
 					+ shown + "', the character has '" + character.Initiative + "'.");
+		}
+
+		// Closing the form asks to save when this is set.
+		internal static bool IsDirty(Form form)
+		{
+			return FormField<bool>(form, "_blnIsDirty");
+		}
+
+		// A private field of frmCreate or frmCareer, not of the Quiet subclass.
+		private static T FormField<T>(Form form, string name)
+		{
+			Type type = form.GetType().BaseType;
+			FieldInfo field = type.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance);
+			if (field == null)
+				throw new InvalidOperationException(type.Name + " has no field " + name + ".");
+			return (T)field.GetValue(form);
 		}
 
 		private static string WindowText(IntPtr hwnd)

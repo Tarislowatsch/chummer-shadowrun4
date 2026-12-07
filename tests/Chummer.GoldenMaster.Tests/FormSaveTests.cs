@@ -52,7 +52,7 @@ namespace Chummer.GoldenMaster.Tests
 			string saved = Path.Combine(ScratchDirectory, Guid.NewGuid().ToString("N") + ".chum");
 			try
 			{
-				FormHost.Result result = FormHost.Shared.Open(relativePath, character =>
+				FormHost.Result result = FormHost.Shared.Open(relativePath, (form, character) =>
 				{
 					character.FileName = saved;
 					character.Save();

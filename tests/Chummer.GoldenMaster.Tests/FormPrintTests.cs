@@ -89,7 +89,12 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(Cases))]
 		public void OpeningInTheFormKeepsThePrint(string relativePath)
 		{
-			FormHost.Result result = FormHost.Shared.Open(relativePath);
+			bool dirty = false;
+			FormHost.Result result = FormHost.Shared.Open(relativePath, (form, character) =>
+			{
+				dirty = FormHost.IsDirty(form);
+				return Fixtures.PrintLoaded(character);
+			});
 
 			string[] dialogs;
 			if (!KnownDialogs.TryGetValue(relativePath, out dialogs))
@@ -110,6 +115,8 @@ namespace Chummer.GoldenMaster.Tests
 
 			if (result.Error != null)
 				ExceptionDispatchInfo.Capture(result.Error).Throw();
+			Assert.False(dirty, relativePath + " is marked as changed right after opening:"
+				+ " closing it would ask to save.");
 
 			string print = Baselines.Format(result.Output);
 			string loadBaseline = Baselines.PathFor(relativePath, Fixtures.Baseline);
