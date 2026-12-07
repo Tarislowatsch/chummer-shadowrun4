@@ -338,6 +338,96 @@ namespace Chummer.Tests.Consumption.Fields
 				RequiredFields.FingerprintsIn(SourceLines.Of(lines))["Sample"]);
 		}
 
+		// - the last case hands the node over twice: each position must be followed
+		[Theory]
+		[InlineData("Fill(objXmlSample);", "XmlNode objXmlNode")]
+		[InlineData("this.Fill(objXmlSample);", "XmlNode objXmlNode")]
+		[InlineData("Fill(_other,\n\t\tobjXmlSample);", "object objOther, XmlNode objXmlNode")]
+		[InlineData("Fill(Get(_a, _b), objXmlSample);", "object objOther, XmlNode objXmlNode")]
+		[InlineData("Fill(objXmlSample, objXmlSample);", "XmlNode objFirst, XmlNode objXmlNode")]
+		public void AddingAReadInAHelperHandedTheNodeChangesTheFingerprint(string call,
+			string signature)
+		{
+			Assert.NotEqual(
+				FingerprintWithHelperTaking(call, signature, "_name = objXmlNode.Name;"),
+				FingerprintWithHelperTaking(call, signature, "_name = objXmlNode.Name;",
+					"_avail = objXmlNode[\"avail\"].InnerText;"));
+		}
+
+		// - the helper's own name for the node counts, found by argument position
+		// - the generic type's comma must not shift that position
+		[Fact]
+		public void AHelperIsReadUnderItsParameterAtTheArgumentsPosition()
+		{
+			const string call = "Fill(_dicValues, objXmlSample);";
+			const string signature = "Dictionary<string, string> dicValues, XmlNode objXmlNode";
+			const string read = "_name = objXmlNode.Name;";
+			string plain = FingerprintWithHelperTaking(call, signature, read);
+
+			Assert.Equal(plain, FingerprintWithHelperTaking(call, signature, read,
+				"_count = dicValues.Count;"));
+			Assert.NotEqual(plain, FingerprintWithHelperTaking(call, signature, read,
+				"_avail = objXmlNode[\"avail\"].InnerText;"));
+		}
+
+		[Fact]
+		public void AMemberAccessIsNoHandOver()
+		{
+			Assert.Matches("^[0-9A-F]{16}$", FingerprintOf(
+				"_name = objXmlSample?.Name;", "_avail = objXmlSample [\"avail\"].InnerText;"));
+		}
+
+		[Fact]
+		public void AHelperHandingTheNodeToItselfIsFollowedOnce()
+		{
+			Assert.Matches("^[0-9A-F]{16}$", FingerprintWithHelper("Fill(objXmlSample);",
+				"_name = objXmlNode.Name;", "Fill(objXmlNode);"));
+		}
+
+		// - a node the scan cannot follow would be read unwatched
+		// - null checks read nothing but throw too: loud on purpose, one look by hand
+		[Theory]
+		[InlineData("Load(objXmlSample);")]
+		[InlineData("Fill(true, objXmlSample);")]
+		[InlineData("_other.Fill(objXmlSample);")]
+		[InlineData("_nodes = new[] { objXmlSample };")]
+		[InlineData("Fill(objXmlNode: objXmlSample);")]
+		[InlineData("Fill((XmlNode)objXmlSample);")]
+		[InlineData("Fill(objXmlSample as XmlNode);")]
+		[InlineData("Fill(_bln ? objXmlSample : null);")]
+		[InlineData("XmlNode objAlias = objXmlSample;")]
+		[InlineData("if (objXmlSample == null) return;")]
+		[InlineData("_node = objXmlSample ?? _fallback;")]
+		public void ANodeHandedOnBeyondTheScanIsRejected(string handOver)
+		{
+			Assert.Throws<InvalidOperationException>(
+				() => FingerprintWithHelper(handOver, "_name = objXmlNode.Name;"));
+		}
+
+		[Fact]
+		public void ANodeHandedToAnOverloadedHelperIsRejected()
+		{
+			string[] lines =
+			{
+				"public class Sample",
+				"{",
+				"	public void Create(XmlNode objXmlSample)",
+				"	{",
+				"		Fill(objXmlSample);",
+				"	}",
+				"	private void Fill(XmlNode objXmlNode)",
+				"	{",
+				"	}",
+				"	private void Fill(XmlNode objXmlNode, bool blnFlag)",
+				"	{",
+				"	}",
+				"}",
+			};
+
+			Assert.Throws<InvalidOperationException>(
+				() => RequiredFields.FingerprintsIn(SourceLines.Of(lines)));
+		}
+
 		// - a second Create in one class would silently shadow the first under the pinned table's key
 		[Fact]
 		public void TwoCreatesInOneClassAreRejected()
@@ -371,6 +461,32 @@ namespace Chummer.Tests.Consumption.Fields
 				"	{",
 			};
 			lines.AddRange(createBody);
+			lines.Add("	}");
+			lines.Add("}");
+
+			return RequiredFields.FingerprintsIn(SourceLines.Of(lines.ToArray()))["Sample"];
+		}
+
+		private static string FingerprintWithHelper(string createLine, params string[] helperBody)
+		{
+			return FingerprintWithHelperTaking(createLine, "XmlNode objXmlNode", helperBody);
+		}
+
+		private static string FingerprintWithHelperTaking(string createLine,
+			string helperParameters, params string[] helperBody)
+		{
+			List<string> lines = new List<string>
+			{
+				"public class Sample",
+				"{",
+				"	public void Create(XmlNode objXmlSample)",
+				"	{",
+			};
+			lines.AddRange(createLine.Split('\n'));
+			lines.Add("	}");
+			lines.Add("	private void Fill(" + helperParameters + ")");
+			lines.Add("	{");
+			lines.AddRange(helperBody);
 			lines.Add("	}");
 			lines.Add("}");
 

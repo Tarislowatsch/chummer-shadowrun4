@@ -55,6 +55,15 @@ namespace Chummer.Tests.Kernel
 			return fingerprints;
 		}
 
+		// - 0-based lines declaring a member of that name, in any class of the file
+		public static int[] DeclarationLinesOf(SourceLines source, string member)
+		{
+			return Enumerable.Range(0, source.Code.Length)
+				.Where(i => MemberDeclaration.Match(source.Code[i]) is Match match && match.Success
+					&& match.Groups[1].Value == member)
+				.ToArray();
+		}
+
 		// - "Class.Member" of the last declaration above each line, null before the first
 		// - a constructor matches no declaration: its lines count to the member above
 		public static string[] EnclosingMembers(SourceLines source)
