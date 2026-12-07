@@ -235,7 +235,7 @@ namespace Chummer.GoldenMaster.Tests
 						FormHost.ShowQuietly(form, run);
 						control.RebuildSpiritList("Hermetic");
 						before(control);
-						ComboBox box = NameBox(control);
+						ComboBox box = FormHost.ControlField<ComboBox>(control, "cboSpiritName");
 						box.SelectAll();
 						IntPtr edit = GetWindow(box.Handle, GW_CHILD);
 						SendMessage(edit, WM_CHAR, (IntPtr)Backspace, IntPtr.Zero);
@@ -271,8 +271,8 @@ namespace Chummer.GoldenMaster.Tests
 					FormHost.ShowQuietly(form, run);
 					foreach (string tradition in traditions)
 						control.RebuildSpiritList(tradition);
-					offered = NameBox(control).Items.Cast<ListItem>()
-						.Select(item => item.Value).ToArray();
+					offered = FormHost.ControlField<ComboBox>(control, "cboSpiritName").Items
+						.Cast<ListItem>().Select(item => item.Value).ToArray();
 				}
 				return null;
 			});
@@ -280,13 +280,6 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Null(result.Error);
 			kept = spirit.Name;
 			return offered;
-		}
-
-		private static ComboBox NameBox(SpiritControl control)
-		{
-			BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
-			FieldInfo field = typeof(SpiritControl).GetField("cboSpiritName", instance);
-			return (ComboBox)field.GetValue(control);
 		}
 
 		// Read from the data file: the oracle must not share the control's lookup.

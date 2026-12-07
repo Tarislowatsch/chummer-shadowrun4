@@ -122,8 +122,10 @@ namespace Chummer.GoldenMaster.Tests
 					return CallNextHookEx(IntPtr.Zero, code, wParam, lParam);
 				uint flags = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE;
 				SetWindowPos(wParam, IntPtr.Zero, OffScreen, OffScreen, 0, 0, flags);
+				// A repeated activation goes to Dismiss: Answer must act once per dialog.
 				Form dialog = Control.FromHandle(wParam) as Form;
-				bool answered = dialog != null && result.Answer != null && result.Answer(dialog);
+				Func<Form, bool> respond = dismissed.Contains(wParam) ? null : result.Answer;
+				bool answered = dialog != null && respond != null && respond(dialog);
 				string answer = answered ? "answered" : Dismiss(wParam);
 				if (dismissed.Add(wParam))
 					result.AddDialog(WindowText(wParam), Describe(wParam) + " -> " + answer);
@@ -249,7 +251,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - a Load that stopped early would otherwise print like a plain Load
 		private static void AssertLoadFinished(Form form, Character character)
 		{
-			string shown = FormField<Label>(form, "lblINI").Text;
+			string shown = ControlField<Label>(form, "lblINI").Text;
 			if (shown != character.Initiative)
 				throw new InvalidOperationException("The form did not finish loading:"
 					+ " lblINI shows '"
@@ -259,19 +261,21 @@ namespace Chummer.GoldenMaster.Tests
 		// Closing the form asks to save when this is set.
 		internal static bool IsDirty(Form form)
 		{
-			return FormField<bool>(form, "_blnIsDirty");
+			return ControlField<bool>(form, "_blnIsDirty");
 		}
 
 		// Searched upwards: the Quiet subclasses declare no fields of their own.
-		internal static T FormField<T>(Form form, string name)
+		internal static T ControlField<T>(Control control, string name)
 		{
-			for (Type type = form.GetType(); type != null; type = type.BaseType)
+			BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
+			for (Type type = control.GetType(); type != null; type = type.BaseType)
 			{
-				FieldInfo field = type.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance);
+				FieldInfo field = type.GetField(name, instance);
 				if (field != null)
-					return (T)field.GetValue(form);
+					return (T)field.GetValue(control);
 			}
-			throw new InvalidOperationException(form.GetType().Name + " has no field " + name + ".");
+			throw new InvalidOperationException(
+				control.GetType().Name + " has no field " + name + ".");
 		}
 
 		private static string WindowText(IntPtr hwnd)

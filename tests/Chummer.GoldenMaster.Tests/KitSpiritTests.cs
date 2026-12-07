@@ -47,8 +47,8 @@ namespace Chummer.GoldenMaster.Tests
 				return false;
 			dialog.BeginInvoke((Action)(() =>
 			{
-				FormHost.FormField<ComboBox>(dialog, "cboCategory").SelectedValue = Category;
-				FormHost.FormField<ListBox>(dialog, "lstKits").SelectedValue = Kit;
+				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = Category;
+				FormHost.ControlField<ListBox>(dialog, "lstKits").SelectedValue = Kit;
 				MethodInfo ok = typeof(frmSelectPACKSKit).GetMethod(
 					"cmdOK_Click", BindingFlags.NonPublic | BindingFlags.Instance);
 				ok.Invoke(dialog, new object[] { null, EventArgs.Empty });
