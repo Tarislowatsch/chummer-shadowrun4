@@ -38,7 +38,7 @@ function Get-ChangedLines([string]$Base) {
 }
 
 # - several reports of one commit: per method and line the best one counts
-# - Cobertura does not say which branch ran: the result is a lower bound
+# - Cobertura does not say which branch ran: branches are a lower bound
 function Get-LineCoverage([xml[]]$Reports, [string]$File) {
     $suffix = '/' + $File.ToLowerInvariant()
     $best = @{}

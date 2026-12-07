@@ -218,7 +218,6 @@ jobs:
           pattern: coverage-*
           path: coverage
 
-      # Not dotnet-coverage merge: it drops the branches of a line partly covered in two reports.
       - name: Report diff coverage
         shell: pwsh
         run: |

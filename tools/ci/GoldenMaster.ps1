@@ -35,7 +35,8 @@ try {
         Copy-Item $output "$output-$name" -Recurse
     }
 
-    # A DLL run finds no coverage collector on its own, and passes without one.
+    # - a DLL run finds no coverage collector on its own
+    # - without one it still passes
     $collector = ''
     if ($Coverage) {
         $collector = & dotnet msbuild tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj -getProperty:TraceDataCollectorDirectoryPath

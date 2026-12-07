@@ -363,11 +363,11 @@ job is not a required check.
 
 - **Where the numbers come from.** In a pull request, `build (Debug)` runs
   `GoldenMaster.ps1 -Coverage` and each `form net` shard adds
-  `--collect "Code Coverage;Format=cobertura"`. The built-in collector of
-  `Microsoft.CodeCoverage` costs no measurable time. Each run uploads its
-  Cobertura report.
+  `--collect "Code Coverage;Format=cobertura"`, using the built-in collector
+  of `Microsoft.CodeCoverage`. Each run uploads its Cobertura report. Locally
+  the collector costs no measurable time. Its cost in CI is still open.
 - **How they are combined.**
-  [`tools/ci/DiffCoverage.ps1`](../tools/ci/DiffCoverage.ps1) reads all six
+  [`tools/ci/DiffCoverage.ps1`](../tools/ci/DiffCoverage.ps1) reads all
   reports and keeps, per method and line, the best one. Cobertura only counts
   a line's branches and does not say which ran, so two reports covering
   different halves of one line count as one half. Measured against a single
@@ -379,11 +379,19 @@ job is not a required check.
   `if (a && b)` has four.
 - **What the job shows.** Per file the line and branch rate, the lines that
   never ran and the lines with a missed branch, in the run's summary.
+- **Known limit: lambdas.** A lambda shares its line with the enclosing
+  method. If the method ran but the lambda never did, the line still counts as
+  run. For lines the result can therefore be too high. Measured: four such
+  lines, all in test code, none in `Chummer/`.
 
 To measure locally, run the affected tests with the collector and compare
 with `main`:
 
+Remove the old results first. Each run adds a new folder, and a report from
+an older state with shifted line numbers would count lines as run:
+
 ```
+Remove-Item coverage -Recurse -ErrorAction Ignore
 dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj --no-build --filter <tests> --collect "Code Coverage;Format=cobertura" --results-directory coverage
 .\tools\ci\DiffCoverage.ps1 -Report (Get-ChildItem coverage -Recurse -Filter *.cobertura.xml).FullName -Base main
 ```
