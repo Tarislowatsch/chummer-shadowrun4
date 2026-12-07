@@ -37,16 +37,16 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.All(spirits, spirit => Assert.Equal(magic, spirit.Force));
 		}
 
-		// The dialog's preview shows the kit's force today.
+		// The kit has no force of its own: creation sets it to MAG.
 		[Fact]
-		public void KitPreviewShowsTheKitsForce()
+		public void KitPreviewShowsNoForce()
 		{
 			List<string> preview = new List<string>();
 			AddKit(preview: preview);
 
 			string force = UiText("Label_Spirit_Force");
 			Assert.Equal(KitSpiritNames().Length, preview.Count);
-			Assert.All(preview, line => Assert.Contains(force, line));
+			Assert.All(preview, line => Assert.DoesNotContain(force, line));
 		}
 
 		// - returns the spirits the kit added

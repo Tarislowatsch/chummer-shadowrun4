@@ -20894,7 +20894,6 @@ namespace Chummer
 					objSpiritControl.DeleteSpirit += objSpirit_DeleteSpirit;
 
 					objSpiritControl.SpiritName = objXmlSpirit["name"].InnerText;
-					objSpiritControl.Force = Convert.ToInt32(objXmlSpirit["force"].InnerText);
 					objSpiritControl.ServicesOwed = Convert.ToInt32(objXmlSpirit["services"].InnerText);
 
 					objSpiritControl.Top = i * objSpiritControl.Height;

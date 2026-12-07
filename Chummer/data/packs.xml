@@ -3579,17 +3579,14 @@
 			<spirits>
 				<spirit>
 					<name>Air Spirit</name>
-					<force>3</force>
 					<services>2</services>
 				</spirit>
 				<spirit>
 					<name>Earth Spirit</name>
-					<force>3</force>
 					<services>3</services>
 				</spirit>
 				<spirit>
 					<name>Water Spirit</name>
-					<force>3</force>
 					<services>2</services>
 				</spirit>
 			</spirits>
