@@ -54,13 +54,7 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}
 
-			string[] differing = actual.Keys.Union(PinnedAnswers.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedAnswers.ContainsKey(key) || actual[key] != PinnedAnswers[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedAnswers.ContainsKey(key) ? PinnedAnswers[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "AllowMode answers differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("AllowMode answers differ from the pin", PinnedAnswers, actual);
 		}
 
 		public sealed class Probe : LanguageWorker

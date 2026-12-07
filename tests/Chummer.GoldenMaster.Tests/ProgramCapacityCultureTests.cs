@@ -44,13 +44,7 @@ namespace Chummer.GoldenMaster.Tests
 						+ ", de-DE " + Capacity(capacity, rating, Fixtures.German));
 			}
 
-			string[] differing = actual.Keys.Union(PinnedCapacities.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedCapacities.ContainsKey(key) || actual[key] != PinnedCapacities[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedCapacities.ContainsKey(key) ? PinnedCapacities[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Program capacities differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Program capacities differ from the pin", PinnedCapacities, actual);
 		}
 
 		private static int Capacity(string capacity, int rating, CultureInfo culture)

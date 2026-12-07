@@ -23,8 +23,8 @@ namespace Chummer.GoldenMaster.Tests
 				.Where(key => !actual.ContainsKey(key) || !pinned.ContainsKey(key)
 					|| actual[key] != pinned[key])
 				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (pinned.ContainsKey(key) ? pinned[key] : "nothing"))
+				.Select(key => "{ \"" + key + "\", \"" + (actual.ContainsKey(key) ? actual[key] : "no case")
+					+ "\" }, pinned " + (pinned.ContainsKey(key) ? pinned[key] : "nothing"))
 				.ToArray();
 			Assert.True(differing.Length == 0, headline + ":\n" + string.Join("\n", differing));
 		}

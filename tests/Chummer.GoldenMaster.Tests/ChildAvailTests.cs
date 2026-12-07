@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -46,13 +45,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "Cyberware 4 with child Rating + 1 R2", CyberwareWithChild("Rating + 1", 2) },
 			};
 
-			string[] differing = actual.Keys.Union(PinnedAvails.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedAvails.ContainsKey(key) || actual[key] != PinnedAvails[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedAvails.ContainsKey(key) ? PinnedAvails[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Child avails differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Child avails differ from the pin", PinnedAvails, actual);
 		}
 
 		private static string GearWithChild(string childName, int childRating)

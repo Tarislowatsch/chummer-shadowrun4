@@ -45,13 +45,7 @@ namespace Chummer.GoldenMaster.Tests
 						+ ", de-DE " + Passes(cyberware["bonus"], rating, Fixtures.German));
 			}
 
-			string[] differing = actual.Keys.Union(PinnedPasses.Keys, StringComparer.Ordinal)
-				.Where(key => !actual.ContainsKey(key) || !PinnedPasses.ContainsKey(key) || actual[key] != PinnedPasses[key])
-				.OrderBy(key => key, StringComparer.Ordinal)
-				.Select(key => key + ": " + (actual.ContainsKey(key) ? actual[key] : "no case")
-					+ ", pinned " + (PinnedPasses.ContainsKey(key) ? PinnedPasses[key] : "nothing"))
-				.ToArray();
-			Assert.True(differing.Length == 0, "Initiative passes differ from the pin:\n" + string.Join("\n", differing));
+			PinnedLines.AssertEqual("Initiative passes differ from the pin", PinnedPasses, actual);
 		}
 
 		private static int Passes(XmlNode bonus, int rating, CultureInfo culture)
