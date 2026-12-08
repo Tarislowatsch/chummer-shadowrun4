@@ -1,0 +1,62 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Xunit.Abstractions;
+using Xunit.Sdk;
+
+namespace Chummer.Tests.Kernel
+{
+	// - the names xUnit shows for theory cases, built by xUnit's own formatter
+	public static class TheoryNames
+	{
+		public sealed class Collision
+		{
+			public Collision(string method, string name, int count)
+			{
+				Method = method;
+				Name = name;
+				Count = count;
+			}
+
+			public string Method { get; }
+
+			public string Name { get; }
+
+			public int Count { get; }
+		}
+
+		// - xUnit runs no test in an abstract class: the detection probes live there
+		public static IEnumerable<MethodInfo> RunnableTheories =>
+			CasePins.TestMethods(CasePins.RunnableTypes.Where(type => !type.IsAbstract));
+
+		// - public so the detection tests can drive it with probe methods
+		public static IReadOnlyList<Collision> CollisionsAmong(IEnumerable<MethodInfo> theories)
+		{
+			return theories
+				.SelectMany(method => NamesOf(method)
+					.GroupBy(name => name, StringComparer.Ordinal)
+					.Where(group => group.Count() > 1)
+					.Select(group => new Collision(KeyOf(method), group.Key, group.Count())))
+				.ToArray();
+		}
+
+		// - "Class.Method", the allowlist key
+		public static string KeyOf(MethodInfo theory)
+		{
+			return theory.ReflectedType.Name + "." + theory.Name;
+		}
+
+		public static IEnumerable<object[]> RowsOf(MethodInfo theory)
+		{
+			return theory.GetCustomAttributes<DataAttribute>().SelectMany(data => data.GetData(theory));
+		}
+
+		public static IEnumerable<string> NamesOf(MethodInfo theory)
+		{
+			IMethodInfo wrapped = Reflector.Wrap(theory);
+			return RowsOf(theory)
+				.Select(arguments => wrapped.GetDisplayNameWithArguments(theory.Name, arguments, null));
+		}
+	}
+}
