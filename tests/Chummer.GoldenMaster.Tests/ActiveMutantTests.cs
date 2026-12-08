@@ -13,11 +13,13 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void TheValueReachesAnotherDomain()
 		{
-			AppDomain domain = AppDomain.CreateDomain("ActiveMutantTests", null, AppDomain.CurrentDomain.SetupInformation);
+			AppDomain domain = AppDomain.CreateDomain(
+				"ActiveMutantTests", null, AppDomain.CurrentDomain.SetupInformation);
 			MutantControl.ActiveMutant = 7;
 			try
 			{
-				Receiver receiver = (Receiver)domain.CreateInstanceAndUnwrap(typeof(Receiver).Assembly.FullName, typeof(Receiver).FullName);
+				Receiver receiver = (Receiver)domain.CreateInstanceAndUnwrap(
+					typeof(Receiver).Assembly.FullName, typeof(Receiver).FullName);
 				Assert.Equal("-2 -> 7", receiver.Receive(ActiveMutant.Read(StandIn)));
 			}
 			finally

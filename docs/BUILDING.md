@@ -411,8 +411,11 @@ job is not a required check.
 - **Which lines.** [`tools/ci/Mutation.ps1`](../tools/ci/Mutation.ps1) turns
   the diff into Stryker `mutate` spans. Stryker counts character positions in
   the file without its BOM, not lines, so a span runs from the first character
-  of a changed line to the line break of the last one.
-- **Which tests.** Only the changed test classes, by file name. Whoever
+  of a changed line to the line break of the last one. Stryker places a mutant
+  only if it lies wholly inside a span: when only the body of an `if` changed,
+  the `if` itself is not mutated.
+- **Which tests.** Only the changed test classes, by file name. A nested
+  test class (`Outer+Inner` in the test name) is not selected. Whoever
   changes a line pins it with a test of their own, so a survivor is not run
   against the full suite a second time. A change to `Chummer/*.cs` without a
   changed test class is reported as having no tests.

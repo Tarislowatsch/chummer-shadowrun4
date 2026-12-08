@@ -26,7 +26,9 @@ namespace Chummer.GoldenMaster.Tests
 		private static FieldInfo Field(Assembly mutated)
 		{
 			Type control = mutated.GetTypes().FirstOrDefault(type => type.Name == "MutantControl");
-			return control == null ? null : control.GetField("ActiveMutant", BindingFlags.Public | BindingFlags.Static);
+			if (control == null)
+				return null;
+			return control.GetField("ActiveMutant", BindingFlags.Public | BindingFlags.Static);
 		}
 	}
 }

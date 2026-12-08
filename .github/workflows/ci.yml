@@ -242,7 +242,9 @@ jobs:
 
       # Stryker builds without -restore: docs/BUILDING.md, "Requirements"
       - name: Restore
-        run: msbuild ChummerCS.sln -t:Restore /p:Configuration=Debug /p:Platform=x86 /nologo /verbosity:minimal
+        run: >
+          msbuild ChummerCS.sln -t:Restore /p:Configuration=Debug /p:Platform=x86
+          /nologo /verbosity:minimal
 
       - name: Run mutation tests
         shell: pwsh
