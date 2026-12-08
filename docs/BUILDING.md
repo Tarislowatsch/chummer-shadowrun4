@@ -352,7 +352,7 @@ processes at once, and CI uses it in both build jobs:
   shard names come from the matrix. A change to the shard count must update
   branch protection in the same step. A new shard is not required on its own,
   and a removed one blocks every pull request.
-- **Diff coverage is reported, not required.** See below.
+- **Diff coverage and mutation tests are reported, not required.** See below.
 
 ### Diff coverage
 
@@ -393,6 +393,56 @@ would count lines as run. Then run the affected tests with the collector:
 Remove-Item coverage -Recurse -ErrorAction Ignore
 dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj --no-build --filter <tests> --collect "Code Coverage;Format=cobertura" --results-directory coverage
 .\tools\ci\DiffCoverage.ps1 -Report (Get-ChildItem coverage -Recurse -Filter *.cobertura.xml).FullName -Base main
+```
+
+### Mutation tests
+
+Coverage says a changed line ran, not that a test checks what it does. The
+`mutation tests` job asks the second question for every pull request: it
+changes the added or modified lines in `Chummer/*.cs` one mutant at a time
+and runs the test classes the pull request adds or changes in
+`tests/Chummer.GoldenMaster.Tests`. A mutant that no test notices survives.
+Like diff coverage, the job only reports: survivors are a warning, and the
+job is not a required check.
+
+- **Tool.** [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/introduction/)
+  4.16, pinned in [`.config/dotnet-tools.json`](../.config/dotnet-tools.json).
+  Version 5 does not run with the .NET 8 SDK.
+- **Which lines.** [`tools/ci/Mutation.ps1`](../tools/ci/Mutation.ps1) turns
+  the diff into Stryker `mutate` spans. Stryker counts character positions in
+  the file without its BOM, not lines, so a span runs from the first character
+  of a changed line to the line break of the last one.
+- **Which tests.** Only the changed test classes, by file name. Whoever
+  changes a line pins it with a test of their own, so a survivor is not run
+  against the full suite a second time. A change to `Chummer/*.cs` without a
+  changed test class is reported as having no tests.
+- **One mutant at a time.** Tests write `custom_*.xml` and `override_*.xml`
+  into the output's `data` folder. Two test runs in parallel kill each other's
+  mutants.
+- **No coverage analysis.** Stryker's per-test coverage measures every test of
+  the project first, about 19 minutes for the golden master, however few the
+  mutants.
+- **Worker domains.** Stryker switches the active mutant through a static
+  field in the test's AppDomain. `LanguageWorker.Enter` copies it into the
+  worker domains of `TranslatedLoad.InLanguage`, see `ActiveMutant.cs`.
+  Without that, every mutant would be switched off in those tests.
+- **Fixed cost.** About 1.5 minutes per run before the first mutant: Stryker
+  builds the solution and generates every mutant of `Chummer.exe`, then
+  filters them. Methods whose mutants do not compile (`CS0165`) are taken out
+  whole by Stryker's safe mode.
+- **Reading survivors.** A survivor is not always a missing test: `break` in a
+  search loop that finds at most one match changes nothing. Check each one by
+  hand. The report lists them with line, mutator and replacement, and the
+  run's `mutation-report` artifact holds Stryker's HTML report.
+
+To run it locally, commit first: the script diffs against the base, Stryker
+builds the working tree. With a minimal Build Tools install, set
+`MSBuildSDKsPath` and `MSBuildEnableWorkloadResolver=false` as environment
+variables as in "Building with a minimal Build Tools install": Stryker starts
+MSBuild itself.
+
+```
+.\tools\ci\Mutation.ps1 -Base main -MSBuildPath <path to MSBuild.exe>
 ```
 
 ### The runtime content check
