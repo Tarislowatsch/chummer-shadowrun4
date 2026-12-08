@@ -29,8 +29,13 @@ function Get-Spans([string]$File, [int[]]$Lines) {
     for ($i = $text.IndexOf("`n"); $i -ge 0; $i = $text.IndexOf("`n", $i + 1)) {
         $starts.Add($i + 1)
     }
+    # A final line break starts no further line.
+    $lineCount = if ($text.EndsWith("`n")) { $starts.Count - 1 } else { $starts.Count }
     $starts.Add($text.Length + 1)
     $spans = foreach ($run in @(Get-Runs $Lines)) {
+        if ($run[1] -gt $lineCount) {
+            throw "$File has $lineCount lines, the diff names line $($run[1]): commit first."
+        }
         $end = $starts[$run[1]] - 1
         if ($end -gt 0 -and $end -le $text.Length -and $text[$end - 1] -eq "`r") { $end-- }
         '{' + $starts[$run[0] - 1] + '..' + $end + '}'
