@@ -22,7 +22,7 @@ namespace Chummer.Tests.Rulebook
 		[Fact]
 		public void PackFilesCitingBooksFindsEveryCitingFile()
 		{
-			Assert.Equal(18, CustomContent.PackFilesCitingBooks().Count());
+			Assert.Equal(18, CustomContent.PackFilesCitingBooks().Count<RepoFile>());
 		}
 
 		// - format: <pack file>/<collection>/<name>, copied verbatim from the failure output
@@ -53,12 +53,12 @@ namespace Chummer.Tests.Rulebook
 
 		[Theory]
 		[MemberData(nameof(CustomContent.PackFilesCitingBooks), MemberType = typeof(CustomContent))]
-		public void EverySourceCitesABookThePackCanSee(string packPath)
+		public void EverySourceCitesABookThePackCanSee(RepoFile packFile)
 		{
-			PackFiles.PackFile file = PackFiles.For(packPath);
+			PackFiles.PackFile file = PackFiles.For(packFile.FullPath);
 
 			var unknown = BookReferences
-				.Undeclared(BookReferences.In(Xml.Load(packPath)),
+				.Undeclared(BookReferences.In(Xml.Load(packFile.FullPath)),
 					CustomContent.BookCodesVisibleTo(file))
 				.GroupBy(reference => reference.Code, StringComparer.Ordinal)
 				.OrderBy(group => group.Key, StringComparer.Ordinal)
@@ -74,9 +74,9 @@ namespace Chummer.Tests.Rulebook
 
 		[Theory]
 		[MemberData(nameof(PackFiles.PairedCases), MemberType = typeof(PackFiles))]
-		public void LoadKeepsEveryPackEntry(string packPath)
+		public void LoadKeepsEveryPackEntry(RepoFile packFile)
 		{
-			PackFiles.PackFile file = PackFiles.For(packPath);
+			PackFiles.PackFile file = PackFiles.For(packFile.FullPath);
 
 			string[] unexpected = DiscardedEntries(file)
 				.Where(entry => !KnownDiscardedEntries.Contains(entry))
@@ -145,9 +145,9 @@ namespace Chummer.Tests.Rulebook
 
 		[Theory]
 		[MemberData(nameof(PackFiles.PairedCases), MemberType = typeof(PackFiles))]
-		public void EveryCategoryUsedIsDeclared(string packPath)
+		public void EveryCategoryUsedIsDeclared(RepoFile packFile)
 		{
-			PackFiles.PackFile file = PackFiles.For(packPath);
+			PackFiles.PackFile file = PackFiles.For(packFile.FullPath);
 
 			var unexpected = UndeclaredCategories(file)
 				.GroupBy(entry => entry.Key, StringComparer.Ordinal)

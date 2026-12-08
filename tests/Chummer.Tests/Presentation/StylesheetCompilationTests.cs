@@ -13,9 +13,9 @@ namespace Chummer.Tests.Presentation
 		// - the exact overload both pickers call: XsltSettings.Default, XmlUrlResolver for includes
 		[Theory]
 		[MemberData(nameof(DataPaths.LoadableStylesheets), MemberType = typeof(DataPaths))]
-		public void StylesheetCompilesAsTheAppLoadsIt(string path)
+		public void StylesheetCompilesAsTheAppLoadsIt(RepoFile file)
 		{
-			new XslCompiledTransform().Load(path);
+			new XslCompiledTransform().Load(file.FullPath);
 		}
 
 		// - a .xslt nobody includes is never compiled by the theory above

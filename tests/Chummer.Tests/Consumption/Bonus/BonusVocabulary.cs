@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Xml;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Consumption.Bonus
 {
@@ -101,11 +102,11 @@ namespace Chummer.Tests.Consumption.Bonus
 		}
 
 		// - only files with a bonus tag: the rest would contribute empty, always-green cases
-		public static IEnumerable<object[]> TopLevelRuleXmlFilesWithBonuses()
+		public static TheoryData<RepoFile> TopLevelRuleXmlFilesWithBonuses()
 		{
-			return RuleCorpus.FilesExtracting<IReadOnlyList<BonusTag>>()
+			return TheoryCases.Files(RuleCorpus.FilesExtracting<IReadOnlyList<BonusTag>>()
 				.Where(file => file.Slice<IReadOnlyList<BonusTag>>().Count > 0)
-				.Select(file => new object[] { file.FilePath });
+				.Select(file => file.FilePath));
 		}
 
 		public static IReadOnlyList<BonusTag> BonusTagsFor(string xmlPath)
@@ -113,11 +114,11 @@ namespace Chummer.Tests.Consumption.Bonus
 			return RuleCorpus.FileAt(xmlPath).Slice<IReadOnlyList<BonusTag>>();
 		}
 
-		public static IEnumerable<object[]> PackFilesWithBonuses()
+		public static TheoryData<RepoFile> PackFilesWithBonuses()
 		{
-			return PackFiles.Paired()
+			return TheoryCases.Files(PackFiles.Paired()
 				.Where(file => BonusTagsInPack(file.FilePath).Count > 0)
-				.Select(file => new object[] { file.FilePath });
+				.Select(file => file.FilePath));
 		}
 
 		public static IReadOnlyList<BonusTag> BonusTagsInPack(string packPath)

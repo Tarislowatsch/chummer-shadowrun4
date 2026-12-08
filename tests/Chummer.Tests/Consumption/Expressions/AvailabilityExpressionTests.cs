@@ -20,9 +20,10 @@ namespace Chummer.Tests.Consumption.Expressions
 
 		[Theory]
 		[MemberData(nameof(ExpressionChecks.PackRuleIds), "avail", MemberType = typeof(ExpressionChecks))]
-		public void EveryPackAvailabilityParsesInItsCalculator(string packPath, string id)
+		public void EveryPackAvailabilityParsesInItsCalculator(RepoFile packFile, string id)
 		{
-			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packPath, id), "its calculator throws on");
+			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packFile.FullPath, id),
+				"its calculator throws on");
 		}
 
 		// - "24FF" parses, so the guards above cannot see a doubled suffix

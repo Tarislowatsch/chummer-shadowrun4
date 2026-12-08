@@ -11,19 +11,19 @@ namespace Chummer.Tests.Kernel
 		[Fact]
 		public void RuleXmlFilesFindsData()
 		{
-			Assert.True(DataPaths.RuleXmlFiles().Count() > 10);
+			Assert.True(DataPaths.RuleXmlFiles().Count<RepoFile>() > 10);
 		}
 
 		[Fact]
 		public void LangXmlFilesFindsTranslations()
 		{
-			Assert.True(DataPaths.LangXmlFiles().Count() > 1);
+			Assert.True(DataPaths.LangXmlFiles().Count<RepoFile>() > 1);
 		}
 
 		[Fact]
 		public void SheetXslFilesFindsCharacterSheets()
 		{
-			Assert.True(DataPaths.SheetXslFiles().Count() > 1);
+			Assert.True(DataPaths.SheetXslFiles().Count<RepoFile>() > 1);
 		}
 
 		// - derivable: 16 sheets (8 top-level, 7 de, 1 fr) plus the one export template
@@ -31,7 +31,7 @@ namespace Chummer.Tests.Kernel
 		[Fact]
 		public void LoadableStylesheetsFindsEverySheetAndExport()
 		{
-			Assert.Equal(17, DataPaths.LoadableStylesheets().Count());
+			Assert.Equal(17, DataPaths.LoadableStylesheets().Count<RepoFile>());
 		}
 
 		// - the orphan guard is green on zero partials: the selector needs its own pin

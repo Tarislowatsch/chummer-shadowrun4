@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Chummer.Tests.Kernel;
 using Xunit;
@@ -37,10 +36,10 @@ namespace Chummer.Tests.Rulebook
 		// - no allowlist: the known references above are base entries
 		[Theory]
 		[MemberData(nameof(CrossFileReferences.PackRuleIds), MemberType = typeof(CrossFileReferences))]
-		public void EveryPackReferenceResolves(string packPath, string id)
+		public void EveryPackReferenceResolves(RepoFile packFile, string id)
 		{
-			AssertResolved(CrossFileReferences.PackCheckFor(packPath, id), Path.GetFileName(packPath),
-				new HashSet<string>());
+			AssertResolved(CrossFileReferences.PackCheckFor(packFile.FullPath, id),
+				packFile.RelativePath, new HashSet<string>());
 		}
 
 		private static void AssertResolved(CrossFileReferences.ReferenceCheck check, string source,
@@ -286,8 +285,7 @@ namespace Chummer.Tests.Rulebook
 		[Fact]
 		public void EveryPackRuleChecksItsMeasuredReferenceCount()
 		{
-			Dictionary<string, int> actual = CrossFileReferences.PackRuleIds()
-				.Select(testCase => CrossFileReferences.PackCheckFor((string)testCase[0], (string)testCase[1]))
+			Dictionary<string, int> actual = CrossFileReferences.AllPackChecks
 				.GroupBy(check => check.Rule.Id, StringComparer.Ordinal)
 				.ToDictionary(group => group.Key, group => group.Sum(check => check.ReferenceCount),
 					StringComparer.Ordinal);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Rulebook
 {
@@ -137,11 +138,13 @@ namespace Chummer.Tests.Rulebook
 
 		// - in scope when items carry <category>, the governing block exists and no exemption applies
 		// - lifestyles.xml and ranges.xml carry categories no block declares, so they have no contract
-		public static IEnumerable<object[]> CategoryKeyedCollections()
+		public static TheoryData<RepoFile, string> CategoryKeyedCollections()
 		{
-			return CachedCategoryContracts.Value
-				.Select(contract => new object[] { contract.FilePath, contract.CollectionName });
+			return TheoryCases.Of(Contracts
+				.Select(contract => (RepoFile.At(contract.FilePath), contract.CollectionName)));
 		}
+
+		public static IReadOnlyList<CategoryContract> Contracts => CachedCategoryContracts.Value;
 
 		public static CategoryContract ContractFor(string xmlPath, string collectionName)
 		{

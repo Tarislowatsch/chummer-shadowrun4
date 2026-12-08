@@ -10,23 +10,23 @@ namespace Chummer.Tests.Rulebook
 	{
 		[Theory]
 		[MemberData(nameof(DataPaths.RuleXmlFiles), MemberType = typeof(DataPaths))]
-		public void RuleXmlIsWellFormed(string path)
+		public void RuleXmlIsWellFormed(RepoFile file)
 		{
-			AssertWellFormed(path);
+			AssertWellFormed(file.FullPath);
 		}
 
 		[Theory]
 		[MemberData(nameof(DataPaths.LangXmlFiles), MemberType = typeof(DataPaths))]
-		public void LangXmlIsWellFormed(string path)
+		public void LangXmlIsWellFormed(RepoFile file)
 		{
-			AssertWellFormed(path);
+			AssertWellFormed(file.FullPath);
 		}
 
 		[Theory]
 		[MemberData(nameof(DataPaths.SheetXslFiles), MemberType = typeof(DataPaths))]
-		public void SheetXslIsWellFormed(string path)
+		public void SheetXslIsWellFormed(RepoFile file)
 		{
-			AssertWellFormed(path);
+			AssertWellFormed(file.FullPath);
 		}
 
 		private static void AssertWellFormed(string path)

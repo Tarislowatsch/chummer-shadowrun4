@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Xml;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Rulebook
 {
@@ -61,11 +62,13 @@ namespace Chummer.Tests.Rulebook
 		// - a collection qualifies when its items carry a direct <name> child, read off the data
 		// - that rule alone excludes <version>, the declaration blocks and skills.xml's wrappers
 		// - top-level only, in step with the schema pairing: "custom content/" is a separate concern
-		public static IEnumerable<object[]> TopLevelRuleXmlCollections()
+		public static TheoryData<RepoFile, string> TopLevelRuleXmlCollections()
 		{
-			return CachedRuleCollections.Value
-				.Select(collection => new object[] { collection.FilePath, collection.Name });
+			return TheoryCases.Of(Collections
+				.Select(collection => (RepoFile.At(collection.FilePath), collection.Name)));
 		}
+
+		public static IReadOnlyList<RuleCollection> Collections => CachedRuleCollections.Value;
 
 		public static RuleCollection RuleCollectionFor(string xmlPath, string collectionName)
 		{

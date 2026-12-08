@@ -28,9 +28,10 @@ namespace Chummer.Tests.Consumption.Expressions
 		// - no allowlist: no pack cost fails today
 		[Theory]
 		[MemberData(nameof(ExpressionChecks.PackRuleIds), "cost", MemberType = typeof(ExpressionChecks))]
-		public void EveryPackCostParsesInItsCalculator(string packPath, string id)
+		public void EveryPackCostParsesInItsCalculator(RepoFile packFile, string id)
 		{
-			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packPath, id), "its calculator throws on");
+			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packFile.FullPath, id),
+				"its calculator throws on");
 		}
 
 		// - a fixed entry left on the list would let the same value come back unnoticed

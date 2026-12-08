@@ -37,12 +37,14 @@ namespace Chummer.Tests.Kernel
 			return arguments.Length == 0 ? data.MemberName : data.MemberName + "(" + string.Join(", ", arguments) + ")";
 		}
 
-		public static IEnumerable<MethodInfo> TestMethods(IEnumerable<Type> types)
+		// - declared only by default: an abstract base is scanned as a type of its own
+		public static IEnumerable<MethodInfo> TestMethods(IEnumerable<Type> types, bool inherited = false)
 		{
+			BindingFlags scope = inherited ? BindingFlags.FlattenHierarchy : BindingFlags.DeclaredOnly;
 			return types
 				.Where(type => type.IsClass)
 				.SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static
-					| BindingFlags.DeclaredOnly))
+					| scope))
 				.Where(method => method.IsDefined(typeof(TheoryAttribute), true));
 		}
 

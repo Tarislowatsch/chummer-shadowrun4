@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Xml;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Rulebook
 {
@@ -44,11 +45,11 @@ namespace Chummer.Tests.Rulebook
 
 		// - only files that cite a book: the rest would contribute empty, always-green cases
 		// - the exact-count guard in DataPathsTests keeps that omission from quietly growing
-		public static IEnumerable<object[]> TopLevelRuleXmlFilesCitingBooks()
+		public static TheoryData<RepoFile> TopLevelRuleXmlFilesCitingBooks()
 		{
-			return RuleCorpus.FilesExtracting<IReadOnlyList<BookReference>>()
+			return TheoryCases.Files(RuleCorpus.FilesExtracting<IReadOnlyList<BookReference>>()
 				.Where(file => file.Slice<IReadOnlyList<BookReference>>().Count > 0)
-				.Select(file => new object[] { file.FilePath });
+				.Select(file => file.FilePath));
 		}
 
 		public static IReadOnlyList<BookReference> For(string xmlPath)

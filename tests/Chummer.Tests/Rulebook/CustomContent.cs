@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Xml;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Rulebook
 {
@@ -11,19 +12,19 @@ namespace Chummer.Tests.Rulebook
 	// - each check reparses its pack, not cached: pack files are tiny
 	public static class CustomContent
 	{
-		public static IEnumerable<object[]> PackXmlWithSchemaFiles()
+		public static TheoryData<RepoFile, RepoFile> PackXmlWithSchemaFiles()
 		{
-			return PackFiles.Paired()
+			return TheoryCases.Of(PackFiles.Paired()
 				.Select(file => new { file.FilePath, XsdPath = Path.ChangeExtension(file.BaseFilePath, ".xsd") })
 				.Where(pair => File.Exists(pair.XsdPath))
-				.Select(pair => new object[] { pair.FilePath, pair.XsdPath });
+				.Select(pair => (RepoFile.At(pair.FilePath), RepoFile.At(pair.XsdPath))));
 		}
 
-		public static IEnumerable<object[]> PackFilesCitingBooks()
+		public static TheoryData<RepoFile> PackFilesCitingBooks()
 		{
-			return PackFiles.Paired()
+			return TheoryCases.Files(PackFiles.Paired()
 				.Where(file => BookReferences.In(Xml.Load(file.FilePath)).Count > 0)
-				.Select(file => new object[] { file.FilePath });
+				.Select(file => file.FilePath));
 		}
 
 		// - per pack, not across packs: a user copies in only the packs they want
@@ -144,10 +145,10 @@ namespace Chummer.Tests.Rulebook
 				CategoryDeclarationsVisibleTo(file, pack);
 			ILookup<string, XmlNode> packCollections = CategoryDeclarations.CatalogueCollectionsIn(pack.DocumentElement)
 				.ToLookup(collection => collection.Name, StringComparer.Ordinal);
-			IEnumerable<string> baseCollections = CategoryDeclarations.CategoryKeyedCollections()
-				.Where(testCase => string.Equals(Path.GetFileName((string)testCase[0]), file.BaseFileName,
+			IEnumerable<string> baseCollections = CategoryDeclarations.Contracts
+				.Where(contract => string.Equals(Path.GetFileName(contract.FilePath), file.BaseFileName,
 					StringComparison.Ordinal))
-				.Select(testCase => (string)testCase[1]);
+				.Select(contract => contract.CollectionName);
 
 			foreach (string collectionName in baseCollections.Union(packCollections.Select(group => group.Key),
 				StringComparer.Ordinal))

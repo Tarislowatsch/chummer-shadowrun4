@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml;
+using Xunit;
 
 namespace Chummer.Tests.Kernel
 {
@@ -21,45 +22,41 @@ namespace Chummer.Tests.Kernel
 		public static string ChummerSheetsDir => Path.Combine(RepoRoot, "Chummer", "sheets");
 
 		// - one MemberData entry per file: a bad file fails its own case, not the whole directory
-		public static IEnumerable<object[]> RuleXmlFiles()
+		public static TheoryData<RepoFile> RuleXmlFiles()
 		{
-			return Directory.EnumerateFiles(ChummerDataDir, "*.xml", SearchOption.AllDirectories)
-				.OrderBy(path => path, StringComparer.Ordinal)
-				.Select(path => new object[] { path });
+			return TheoryCases.Files(Directory.EnumerateFiles(ChummerDataDir, "*.xml", SearchOption.AllDirectories)
+				.OrderBy(path => path, StringComparer.Ordinal));
 		}
 
-		public static IEnumerable<object[]> LangXmlFiles()
+		public static TheoryData<RepoFile> LangXmlFiles()
 		{
-			return Directory.EnumerateFiles(ChummerLangDir, "*.xml", SearchOption.AllDirectories)
-				.OrderBy(path => path, StringComparer.Ordinal)
-				.Select(path => new object[] { path });
+			return TheoryCases.Files(Directory.EnumerateFiles(ChummerLangDir, "*.xml", SearchOption.AllDirectories)
+				.OrderBy(path => path, StringComparer.Ordinal));
 		}
 
-		public static IEnumerable<object[]> SheetXslFiles()
+		public static TheoryData<RepoFile> SheetXslFiles()
 		{
 			// - not two globs: .NET Framework's legacy 8.3 rule makes "*.xsl" also match "*.xslt"
 			// - xUnit masked the duplicates only by dropping colliding theory ids
 			// - filtering on the real extension sidesteps the quirk
-			return Directory.EnumerateFiles(ChummerSheetsDir, "*", SearchOption.AllDirectories)
+			return TheoryCases.Files(Directory.EnumerateFiles(ChummerSheetsDir, "*", SearchOption.AllDirectories)
 				.Where(path =>
 				{
 					string extension = Path.GetExtension(path);
 					return string.Equals(extension, ".xsl", StringComparison.OrdinalIgnoreCase)
 						|| string.Equals(extension, ".xslt", StringComparison.OrdinalIgnoreCase);
 				})
-				.OrderBy(path => path, StringComparer.Ordinal)
-				.Select(path => new object[] { path });
+				.OrderBy(path => path, StringComparer.Ordinal));
 		}
 
 		public static string ChummerExportDir => Path.Combine(RepoRoot, "Chummer", "export");
 
 		// - the pickers' filter in frmViewer_Load and frmExport_Load: case-sensitive ".xsl"
 		// - a .xslt is only ever reached through xsl:include
-		public static IEnumerable<object[]> LoadableStylesheets()
+		public static TheoryData<RepoFile> LoadableStylesheets()
 		{
-			return StylesheetFiles()
-				.Where(path => path.EndsWith(".xsl", StringComparison.Ordinal))
-				.Select(path => new object[] { path });
+			return TheoryCases.Files(StylesheetFiles()
+				.Where(path => path.EndsWith(".xsl", StringComparison.Ordinal)));
 		}
 
 		public static IReadOnlyList<string> PartialStylesheets()
@@ -156,12 +153,12 @@ namespace Chummer.Tests.Kernel
 		// - File.Exists pairing lets character.xsd and improvements.xml drop out on their own
 		// - top-level only: pack files pair with their base file's schema, see CustomContent
 		// - the exact-count guard in DataPathsTests makes a silently dropped pair fail loudly
-		public static IEnumerable<object[]> TopLevelRuleXmlWithSchemaFiles()
+		public static TheoryData<RepoFile, RepoFile> TopLevelRuleXmlWithSchemaFiles()
 		{
-			return TopLevelRuleXmlFiles()
+			return TheoryCases.Of(TopLevelRuleXmlFiles()
 				.Select(path => new { XmlPath = path, XsdPath = Path.ChangeExtension(path, ".xsd") })
 				.Where(pair => File.Exists(pair.XsdPath))
-				.Select(pair => new object[] { pair.XmlPath, pair.XsdPath });
+				.Select(pair => (RepoFile.At(pair.XmlPath), RepoFile.At(pair.XsdPath))));
 		}
 
 		private static string FindRepoRoot()

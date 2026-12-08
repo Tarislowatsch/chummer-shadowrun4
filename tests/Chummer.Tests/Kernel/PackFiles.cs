@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Xunit;
 
 namespace Chummer.Tests.Kernel
 {
@@ -89,9 +90,9 @@ namespace Chummer.Tests.Kernel
 			return All.Where(file => file.Prefix != null && file.BaseFileNames.Count == 1);
 		}
 
-		public static IEnumerable<object[]> PairedCases()
+		public static TheoryData<RepoFile> PairedCases()
 		{
-			return Paired().Select(file => new object[] { file.FilePath });
+			return TheoryCases.Files(Paired().Select(file => file.FilePath));
 		}
 
 		public static PackFile For(string path)

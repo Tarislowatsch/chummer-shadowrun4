@@ -25,9 +25,9 @@ namespace Chummer.Tests.Consumption.Expressions
 		[Theory]
 		[MemberData(nameof(ExpressionChecks.PackRuleIds), "capacity", MemberType = typeof(ExpressionChecks))]
 		[MemberData(nameof(ExpressionChecks.PackRuleIds), "armorcapacity", MemberType = typeof(ExpressionChecks))]
-		public void EveryPackCapacityPassesItsCalculatorsAndConsumers(string packPath, string id)
+		public void EveryPackCapacityPassesItsCalculatorsAndConsumers(RepoFile packFile, string id)
 		{
-			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packPath, id),
+			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packFile.FullPath, id),
 				"a capacity calculator or its consumer fails on");
 		}
 
