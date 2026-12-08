@@ -104,9 +104,9 @@ namespace Chummer.Tests.Consumption.Bonus
 		// - only files with a bonus tag: the rest would contribute empty, always-green cases
 		public static TheoryData<RepoFile> TopLevelRuleXmlFilesWithBonuses()
 		{
-			return new TheoryData<RepoFile>(RuleCorpus.FilesExtracting<IReadOnlyList<BonusTag>>()
+			return TheoryCases.Files(RuleCorpus.FilesExtracting<IReadOnlyList<BonusTag>>()
 				.Where(file => file.Slice<IReadOnlyList<BonusTag>>().Count > 0)
-				.Select(file => RepoFile.At(file.FilePath)));
+				.Select(file => file.FilePath));
 		}
 
 		public static IReadOnlyList<BonusTag> BonusTagsFor(string xmlPath)
@@ -116,9 +116,9 @@ namespace Chummer.Tests.Consumption.Bonus
 
 		public static TheoryData<RepoFile> PackFilesWithBonuses()
 		{
-			return new TheoryData<RepoFile>(PackFiles.Paired()
+			return TheoryCases.Files(PackFiles.Paired()
 				.Where(file => BonusTagsInPack(file.FilePath).Count > 0)
-				.Select(file => RepoFile.At(file.FilePath)));
+				.Select(file => file.FilePath));
 		}
 
 		public static IReadOnlyList<BonusTag> BonusTagsInPack(string packPath)

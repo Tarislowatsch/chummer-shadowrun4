@@ -24,18 +24,14 @@ namespace Chummer.Tests.Kernel
 		// - one MemberData entry per file: a bad file fails its own case, not the whole directory
 		public static TheoryData<RepoFile> RuleXmlFiles()
 		{
-			return new TheoryData<RepoFile>(
-				Directory.EnumerateFiles(ChummerDataDir, "*.xml", SearchOption.AllDirectories)
-				.OrderBy(path => path, StringComparer.Ordinal)
-				.Select(RepoFile.At));
+			return TheoryCases.Files(Directory.EnumerateFiles(ChummerDataDir, "*.xml", SearchOption.AllDirectories)
+				.OrderBy(path => path, StringComparer.Ordinal));
 		}
 
 		public static TheoryData<RepoFile> LangXmlFiles()
 		{
-			return new TheoryData<RepoFile>(
-				Directory.EnumerateFiles(ChummerLangDir, "*.xml", SearchOption.AllDirectories)
-				.OrderBy(path => path, StringComparer.Ordinal)
-				.Select(RepoFile.At));
+			return TheoryCases.Files(Directory.EnumerateFiles(ChummerLangDir, "*.xml", SearchOption.AllDirectories)
+				.OrderBy(path => path, StringComparer.Ordinal));
 		}
 
 		public static TheoryData<RepoFile> SheetXslFiles()
@@ -43,15 +39,14 @@ namespace Chummer.Tests.Kernel
 			// - not two globs: .NET Framework's legacy 8.3 rule makes "*.xsl" also match "*.xslt"
 			// - xUnit masked the duplicates only by dropping colliding theory ids
 			// - filtering on the real extension sidesteps the quirk
-			return new TheoryData<RepoFile>(Directory.EnumerateFiles(ChummerSheetsDir, "*", SearchOption.AllDirectories)
+			return TheoryCases.Files(Directory.EnumerateFiles(ChummerSheetsDir, "*", SearchOption.AllDirectories)
 				.Where(path =>
 				{
 					string extension = Path.GetExtension(path);
 					return string.Equals(extension, ".xsl", StringComparison.OrdinalIgnoreCase)
 						|| string.Equals(extension, ".xslt", StringComparison.OrdinalIgnoreCase);
 				})
-				.OrderBy(path => path, StringComparer.Ordinal)
-				.Select(RepoFile.At));
+				.OrderBy(path => path, StringComparer.Ordinal));
 		}
 
 		public static string ChummerExportDir => Path.Combine(RepoRoot, "Chummer", "export");
@@ -60,9 +55,8 @@ namespace Chummer.Tests.Kernel
 		// - a .xslt is only ever reached through xsl:include
 		public static TheoryData<RepoFile> LoadableStylesheets()
 		{
-			return new TheoryData<RepoFile>(StylesheetFiles()
-				.Where(path => path.EndsWith(".xsl", StringComparison.Ordinal))
-				.Select(RepoFile.At));
+			return TheoryCases.Files(StylesheetFiles()
+				.Where(path => path.EndsWith(".xsl", StringComparison.Ordinal)));
 		}
 
 		public static IReadOnlyList<string> PartialStylesheets()

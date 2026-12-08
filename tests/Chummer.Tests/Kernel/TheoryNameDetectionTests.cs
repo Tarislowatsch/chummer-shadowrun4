@@ -35,6 +35,13 @@ namespace Chummer.Tests.Kernel
 				name => name.EndsWith(LongPrefix + "override_b.xml)", StringComparison.Ordinal));
 		}
 
+		[Fact]
+		public void AnAbsolutePathArgumentIsFlagged()
+		{
+			Assert.Equal(new[] { "Probes.TakesAbsolutePath" }, TheoryNames.TakingAbsolutePaths(
+				Methods(nameof(Probes.TakesAbsolutePath)).Concat(Methods(nameof(Probes.TakesRepoFiles)))));
+		}
+
 		// - the probes below would fail the real guard if it saw them
 		[Fact]
 		public void AnAbstractClassHoldsNoRunnableTheory()
@@ -70,6 +77,18 @@ namespace Chummer.Tests.Kernel
 			{
 				return new TheoryData<RepoFile>(new[] { "override_a.xml", "override_b.xml" }
 					.Select(name => RepoFile.At(Path.Combine(DataPaths.ChummerDataDir, LongPrefix + name))));
+			}
+
+			public static TheoryData<string> AbsolutePaths()
+			{
+				return new TheoryData<string>(new[] { DataPaths.ChummerDataDir });
+			}
+
+			[Theory]
+			[MemberData(nameof(AbsolutePaths))]
+			public void TakesAbsolutePath(string path)
+			{
+				Assert.NotNull(path);
 			}
 
 			[Theory]

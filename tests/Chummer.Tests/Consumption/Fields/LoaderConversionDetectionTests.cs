@@ -48,20 +48,23 @@ namespace Chummer.Tests.Consumption.Fields
 				Describe(LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(LoaderSource))));
 		}
 
+		// - placeholders keep each case name apart within the 50 characters xUnit shows
 		[Theory]
 		[InlineData("a = Convert.ToInt32(objXmlUnbound.Attributes[\"rating\"].InnerText);")]
-		[InlineData("a = Convert.ToDecimal(objXmlMetatype[\"essmax\"].InnerText, culture);")]
-		[InlineData("a = int.Parse(objXmlMetatype[\"essmax\"].InnerText.Trim());")]
-		[InlineData("a = Convert.ToInt32(objXmlMetatype[\"essmax\"]")]
+		[InlineData("a = Convert.ToDecimal({essmax}.InnerText, culture);")]
+		[InlineData("a = int.Parse({essmax}.InnerText.Trim());")]
+		[InlineData("a = Convert.ToInt32({essmax}")]
 		[InlineData("foreach (XmlNode objXmlPower in objXmlCritter.SelectNodes(\"powers/power\")) "
 			+ "a = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].Value);")]
-		[InlineData("a = Convert.ToInt32(objXmlMetatype[\"essmax\"].InnerText.Substring(intOther, 1));")]
-		[InlineData("a = Convert.ToBoolean(objXmlMetatype[\"essmax\"].InnerText);")]
-		[InlineData("a = Convert.ToDecimal(objXmlMetatype[\"essmax\"].InnerText);")]
-		[InlineData("a = Convert.ToByte(objXmlMetatype[\"essmax\"].InnerText);")]
+		[InlineData("a = Convert.ToInt32({essmax}.InnerText.Substring(intOther, 1));")]
+		[InlineData("a = Convert.ToBoolean({essmax}.InnerText);")]
+		[InlineData("a = Convert.ToDecimal({essmax}.InnerText);")]
+		[InlineData("a = Convert.ToByte({essmax}.InnerText);")]
 		public void AConversionOfAnUnknownShapeThrows(string line)
 		{
-			Assert.Throws<InvalidOperationException>(() => LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(new[] { line })));
+			string source = line.Replace("{essmax}", "objXmlMetatype[\"essmax\"]");
+
+			Assert.Throws<InvalidOperationException>(() => LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(new[] { source })));
 		}
 
 		[Theory]
@@ -113,18 +116,20 @@ namespace Chummer.Tests.Consumption.Fields
 
 		// - the if must directly precede the conversion: no statement may end in between
 		[Theory]
-		[InlineData("if (objXmlPower.Attributes[\"rating\"] != null) r = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText);", true)]
-		[InlineData("if (objXmlPower.Attributes[\"rating\"] != null) { r = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText); }", true)]
-		[InlineData("if (objXmlPower.Attributes[\"rating\"] != null) foo(); r = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText);", false)]
-		[InlineData("if (objXmlPower.Attributes[\"rating\"] != null) foo(); else r = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText);", false)]
-		[InlineData("if (objXmlPower.Attributes[\"rating\"] != null) { } r = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText);", false)]
-		[InlineData("r = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText); if (objXmlPower.Attributes[\"rating\"] != null) { }", false)]
+		[InlineData("{if} {conv}", true)]
+		[InlineData("{if} { {conv} }", true)]
+		[InlineData("{if} foo(); {conv}", false)]
+		[InlineData("{if} foo(); else {conv}", false)]
+		[InlineData("{if} { } {conv}", false)]
+		[InlineData("{conv} {if} { }", false)]
 		public void AGuardOnTheSameLineCountsOnlyDirectlyBeforeTheConversion(string line, bool guarded)
 		{
 			string[] source =
 			{
 				"foreach (XmlNode objXmlPower in objXmlCritter.SelectNodes(\"powers/power\"))",
-				"	" + line,
+				"	" + line
+					.Replace("{if}", "if (objXmlPower.Attributes[\"rating\"] != null)")
+					.Replace("{conv}", "r = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText);"),
 			};
 
 			Assert.Equal(guarded, Assert.Single(LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(source))).Guarded);

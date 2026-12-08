@@ -92,7 +92,7 @@ namespace Chummer.Tests.Kernel
 
 		public static TheoryData<RepoFile> PairedCases()
 		{
-			return new TheoryData<RepoFile>(Paired().Select(file => RepoFile.At(file.FilePath)));
+			return TheoryCases.Files(Paired().Select(file => file.FilePath));
 		}
 
 		public static PackFile For(string path)

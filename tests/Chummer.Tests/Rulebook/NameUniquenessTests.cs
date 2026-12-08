@@ -44,7 +44,7 @@ namespace Chummer.Tests.Rulebook
 				.ToArray();
 
 			FailureReport.AssertNone(
-				Path.GetFileName(xmlFile.FullPath) + " has " + unexpected.Length
+				xmlFile.RelativePath + " has " + unexpected.Length
 					+ " duplicate name(s) in <" + collectionName + "> (key: "
 					+ string.Join(" + ", NameUniqueness.RuleCollectionFor(xmlFile.FullPath, collectionName).KeyFields)
 					+ ")",

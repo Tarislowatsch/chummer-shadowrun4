@@ -22,9 +22,9 @@ namespace Chummer.Tests.Rulebook
 
 		public static TheoryData<RepoFile> PackFilesCitingBooks()
 		{
-			return new TheoryData<RepoFile>(PackFiles.Paired()
+			return TheoryCases.Files(PackFiles.Paired()
 				.Where(file => BookReferences.In(Xml.Load(file.FilePath)).Count > 0)
-				.Select(file => RepoFile.At(file.FilePath)));
+				.Select(file => file.FilePath));
 		}
 
 		// - per pack, not across packs: a user copies in only the packs they want

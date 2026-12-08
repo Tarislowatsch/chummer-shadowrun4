@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Chummer.Tests.Kernel;
 using Xunit;
@@ -24,17 +23,17 @@ namespace Chummer.Tests.Consumption.Bonus
 		[MemberData(nameof(BonusVocabulary.TopLevelRuleXmlFilesWithBonuses), MemberType = typeof(BonusVocabulary))]
 		public void EveryBonusTagHasACodePathThatReadsIt(RepoFile xmlFile)
 		{
-			AssertHandled(xmlFile.FullPath, BonusVocabulary.BonusTagsFor(xmlFile.FullPath));
+			AssertHandled(xmlFile.RelativePath, BonusVocabulary.BonusTagsFor(xmlFile.FullPath));
 		}
 
 		[Theory]
 		[MemberData(nameof(BonusVocabulary.PackFilesWithBonuses), MemberType = typeof(BonusVocabulary))]
 		public void EveryPackBonusTagHasACodePathThatReadsIt(RepoFile packFile)
 		{
-			AssertHandled(packFile.FullPath, BonusVocabulary.BonusTagsInPack(packFile.FullPath));
+			AssertHandled(packFile.RelativePath, BonusVocabulary.BonusTagsInPack(packFile.FullPath));
 		}
 
-		private static void AssertHandled(string xmlPath, IReadOnlyList<BonusVocabulary.BonusTag> tags)
+		private static void AssertHandled(string file, IReadOnlyList<BonusVocabulary.BonusTag> tags)
 		{
 			// Grouped by tag: one misspelling copied across entries is one problem.
 			var unhandled = BonusVocabulary
@@ -44,7 +43,7 @@ namespace Chummer.Tests.Consumption.Bonus
 				.ToArray();
 
 			FailureReport.AssertNone(
-				Path.GetFileName(xmlPath) + " uses " + unhandled.Length
+				file + " uses " + unhandled.Length
 					+ " bonus tag(s) that no code path reads, so they silently grant nothing",
 				unhandled,
 				group => group.Key + " on " + group.Count() + " entries, e.g. '"

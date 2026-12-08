@@ -27,6 +27,7 @@ namespace Chummer.Tests.Kernel
 		}
 
 		// - xUnit runs no test in an abstract class: the detection probes live there
+		// - declared only: a theory inherited from a base class would go unseen (none exists today)
 		public static IEnumerable<MethodInfo> RunnableTheories =>
 			CasePins.TestMethods(CasePins.RunnableTypes.Where(type => !type.IsAbstract));
 
@@ -41,7 +42,16 @@ namespace Chummer.Tests.Kernel
 				.ToArray();
 		}
 
-		// - "Class.Method", the allowlist key
+		public static IReadOnlyList<string> TakingAbsolutePaths(IEnumerable<MethodInfo> theories)
+		{
+			return theories
+				.Where(method => RowsOf(method).SelectMany(row => row.OfType<string>())
+					.Any(argument => argument.StartsWith(DataPaths.RepoRoot, StringComparison.OrdinalIgnoreCase)))
+				.Select(KeyOf)
+				.ToArray();
+		}
+
+		// - "Class.Method", as failures name a theory
 		public static string KeyOf(MethodInfo theory)
 		{
 			return theory.ReflectedType.Name + "." + theory.Name;

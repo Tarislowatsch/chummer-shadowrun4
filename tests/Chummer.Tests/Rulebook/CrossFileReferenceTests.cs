@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Chummer.Tests.Kernel;
 using Xunit;
@@ -40,7 +39,7 @@ namespace Chummer.Tests.Rulebook
 		public void EveryPackReferenceResolves(RepoFile packFile, string id)
 		{
 			AssertResolved(CrossFileReferences.PackCheckFor(packFile.FullPath, id),
-				Path.GetFileName(packFile.FullPath), new HashSet<string>());
+				packFile.RelativePath, new HashSet<string>());
 		}
 
 		private static void AssertResolved(CrossFileReferences.ReferenceCheck check, string source,

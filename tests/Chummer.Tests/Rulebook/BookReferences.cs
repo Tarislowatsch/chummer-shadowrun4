@@ -47,9 +47,9 @@ namespace Chummer.Tests.Rulebook
 		// - the exact-count guard in DataPathsTests keeps that omission from quietly growing
 		public static TheoryData<RepoFile> TopLevelRuleXmlFilesCitingBooks()
 		{
-			return new TheoryData<RepoFile>(RuleCorpus.FilesExtracting<IReadOnlyList<BookReference>>()
+			return TheoryCases.Files(RuleCorpus.FilesExtracting<IReadOnlyList<BookReference>>()
 				.Where(file => file.Slice<IReadOnlyList<BookReference>>().Count > 0)
-				.Select(file => RepoFile.At(file.FilePath)));
+				.Select(file => file.FilePath));
 		}
 
 		public static IReadOnlyList<BookReference> For(string xmlPath)

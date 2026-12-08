@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Chummer.Tests.Kernel;
 using Xunit;
@@ -39,7 +38,7 @@ namespace Chummer.Tests.Rulebook
 				.ToArray();
 
 			FailureReport.AssertNone(
-				Path.GetFileName(xmlFile.FullPath) + " cites " + unknown.Length
+				xmlFile.RelativePath + " cites " + unknown.Length
 					+ " book code(s) that books.xml does not declare",
 				unknown,
 				group => "'" + group.Key + "' used by " + group.Count()

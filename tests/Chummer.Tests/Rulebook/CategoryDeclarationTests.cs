@@ -125,12 +125,12 @@ namespace Chummer.Tests.Rulebook
 
 			var unexpected = contract.UndeclaredUsages()
 				.GroupBy(usage => usage.Category, StringComparer.Ordinal)
-				.Where(group => !KnownUndeclaredCategories.Contains(Entry(contract.FilePath, collectionName, group.Key)))
+				.Where(group => !KnownUndeclaredCategories.Contains(Entry(xmlFile.FullPath, collectionName, group.Key)))
 				.OrderBy(group => group.Key, StringComparer.Ordinal)
 				.ToArray();
 
 			FailureReport.AssertNone(
-				Path.GetFileName(xmlFile.FullPath) + " uses " + unexpected.Length
+				xmlFile.RelativePath + " uses " + unexpected.Length
 					+ " category value(s) in <" + collectionName + "> that <"
 					+ contract.DeclarationBlock + "> does not declare",
 				unexpected,
