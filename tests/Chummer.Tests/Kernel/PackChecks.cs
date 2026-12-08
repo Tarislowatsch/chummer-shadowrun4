@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
+using Xunit;
 
 namespace Chummer.Tests.Kernel
 {
@@ -27,13 +28,12 @@ namespace Chummer.Tests.Kernel
 
 		public IEnumerable<TCheck> All => PackFiles.Paired().SelectMany(file => In(file.FilePath));
 
-		// - theory cases as (pack path, id)
-		public IEnumerable<object[]> Cases(Func<TCheck, bool> where = null)
+		public TheoryData<RepoFile, string> Cases(Func<TCheck, bool> where = null)
 		{
-			return PackFiles.Paired()
+			return TheoryCases.Of(PackFiles.Paired()
 				.SelectMany(file => In(file.FilePath)
 					.Where(check => where == null || where(check))
-					.Select(check => new object[] { file.FilePath, _idOf(check) }));
+					.Select(check => (RepoFile.At(file.FilePath), _idOf(check)))));
 		}
 
 		public TCheck For(string packPath, string id)

@@ -29,17 +29,17 @@ namespace Chummer.Tests.Rulebook
 
 		[Theory]
 		[MemberData(nameof(BookReferences.TopLevelRuleXmlFilesCitingBooks), MemberType = typeof(BookReferences))]
-		public void EverySourceCitesADeclaredBook(string xmlPath)
+		public void EverySourceCitesADeclaredBook(RepoFile xmlFile)
 		{
 			// Grouped by code: one dropped book is one problem, not hundreds of identical lines.
 			var unknown = BookReferences
-				.Undeclared(BookReferences.For(xmlPath), BookReferences.BookCodes)
+				.Undeclared(BookReferences.For(xmlFile.FullPath), BookReferences.BookCodes)
 				.GroupBy(reference => reference.Code, StringComparer.Ordinal)
 				.OrderBy(group => group.Key, StringComparer.Ordinal)
 				.ToArray();
 
 			FailureReport.AssertNone(
-				Path.GetFileName(xmlPath) + " cites " + unknown.Length
+				Path.GetFileName(xmlFile.FullPath) + " cites " + unknown.Length
 					+ " book code(s) that books.xml does not declare",
 				unknown,
 				group => "'" + group.Key + "' used by " + group.Count()

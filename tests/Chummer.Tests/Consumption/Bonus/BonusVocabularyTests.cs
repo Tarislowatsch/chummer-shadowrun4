@@ -22,16 +22,16 @@ namespace Chummer.Tests.Consumption.Bonus
 
 		[Theory]
 		[MemberData(nameof(BonusVocabulary.TopLevelRuleXmlFilesWithBonuses), MemberType = typeof(BonusVocabulary))]
-		public void EveryBonusTagHasACodePathThatReadsIt(string xmlPath)
+		public void EveryBonusTagHasACodePathThatReadsIt(RepoFile xmlFile)
 		{
-			AssertHandled(xmlPath, BonusVocabulary.BonusTagsFor(xmlPath));
+			AssertHandled(xmlFile.FullPath, BonusVocabulary.BonusTagsFor(xmlFile.FullPath));
 		}
 
 		[Theory]
 		[MemberData(nameof(BonusVocabulary.PackFilesWithBonuses), MemberType = typeof(BonusVocabulary))]
-		public void EveryPackBonusTagHasACodePathThatReadsIt(string packPath)
+		public void EveryPackBonusTagHasACodePathThatReadsIt(RepoFile packFile)
 		{
-			AssertHandled(packPath, BonusVocabulary.BonusTagsInPack(packPath));
+			AssertHandled(packFile.FullPath, BonusVocabulary.BonusTagsInPack(packFile.FullPath));
 		}
 
 		private static void AssertHandled(string xmlPath, IReadOnlyList<BonusVocabulary.BonusTag> tags)

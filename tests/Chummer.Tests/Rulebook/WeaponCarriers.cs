@@ -201,8 +201,7 @@ namespace Chummer.Tests.Rulebook
 		// - collection -> declared categories, for the collections with a category contract
 		private static Declarations BaseDeclarations(string fileName)
 		{
-			return CategoryDeclarations.CategoryKeyedCollections()
-				.Select(testCase => CategoryDeclarations.ContractFor((string)testCase[0], (string)testCase[1]))
+			return CategoryDeclarations.Contracts
 				.Where(contract => string.Equals(Path.GetFileName(contract.FilePath), fileName,
 					StringComparison.OrdinalIgnoreCase))
 				.ToDictionary(contract => contract.CollectionName, contract => contract.DeclaredCategories,

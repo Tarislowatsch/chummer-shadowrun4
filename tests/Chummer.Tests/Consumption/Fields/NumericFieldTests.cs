@@ -29,9 +29,9 @@ namespace Chummer.Tests.Consumption.Fields
 
 		[Theory]
 		[MemberData(nameof(NumericFields.PackEntities), MemberType = typeof(NumericFields))]
-		public void EveryPackValueACreateConvertsParsesAsItsType(string packPath, string entity)
+		public void EveryPackValueACreateConvertsParsesAsItsType(RepoFile packFile, string entity)
 		{
-			AssertConvertible(NumericFields.PackCheckFor(packPath, entity));
+			AssertConvertible(NumericFields.PackCheckFor(packFile.FullPath, entity));
 		}
 
 		private static void AssertConvertible(NumericFields.NumericFieldCheck check)

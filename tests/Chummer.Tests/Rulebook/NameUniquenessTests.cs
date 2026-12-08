@@ -36,17 +36,17 @@ namespace Chummer.Tests.Rulebook
 
 		[Theory]
 		[MemberData(nameof(NameUniqueness.TopLevelRuleXmlCollections), MemberType = typeof(NameUniqueness))]
-		public void NamesAreUniqueWithinCollection(string xmlPath, string collectionName)
+		public void NamesAreUniqueWithinCollection(RepoFile xmlFile, string collectionName)
 		{
-			KeyValuePair<string, int>[] unexpected = DuplicateKeyCounts(xmlPath, collectionName)
-				.Where(pair => !KnownDuplicates.Contains(Entry(xmlPath, collectionName, pair.Key)))
+			KeyValuePair<string, int>[] unexpected = DuplicateKeyCounts(xmlFile.FullPath, collectionName)
+				.Where(pair => !KnownDuplicates.Contains(Entry(xmlFile.FullPath, collectionName, pair.Key)))
 				.OrderBy(pair => pair.Key, StringComparer.Ordinal)
 				.ToArray();
 
 			FailureReport.AssertNone(
-				Path.GetFileName(xmlPath) + " has " + unexpected.Length
+				Path.GetFileName(xmlFile.FullPath) + " has " + unexpected.Length
 					+ " duplicate name(s) in <" + collectionName + "> (key: "
-					+ string.Join(" + ", NameUniqueness.RuleCollectionFor(xmlPath, collectionName).KeyFields)
+					+ string.Join(" + ", NameUniqueness.RuleCollectionFor(xmlFile.FullPath, collectionName).KeyFields)
 					+ ")",
 				unexpected,
 				pair => "'" + Display(pair.Key) + "' appears " + pair.Value + " times");
@@ -58,12 +58,10 @@ namespace Chummer.Tests.Rulebook
 		public void AllowlistedDuplicatesAllStillExist()
 		{
 			HashSet<string> actual = new HashSet<string>(StringComparer.Ordinal);
-			foreach (object[] testCase in NameUniqueness.TopLevelRuleXmlCollections())
+			foreach (NameUniqueness.RuleCollection collection in NameUniqueness.Collections)
 			{
-				string xmlPath = (string)testCase[0];
-				string collectionName = (string)testCase[1];
-				foreach (KeyValuePair<string, int> pair in DuplicateKeyCounts(xmlPath, collectionName))
-					actual.Add(Entry(xmlPath, collectionName, pair.Key));
+				foreach (KeyValuePair<string, int> pair in DuplicateKeyCounts(collection.FilePath, collection.Name))
+					actual.Add(Entry(collection.FilePath, collection.Name, pair.Key));
 			}
 
 			string[] stale = KnownDuplicates.Where(entry => !actual.Contains(entry))

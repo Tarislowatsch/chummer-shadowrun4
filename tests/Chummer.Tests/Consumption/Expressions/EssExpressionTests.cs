@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using Chummer.Tests.Kernel;
 using Xunit;
 
 namespace Chummer.Tests.Consumption.Expressions
@@ -15,9 +16,10 @@ namespace Chummer.Tests.Consumption.Expressions
 
 		[Theory]
 		[MemberData(nameof(ExpressionChecks.PackRuleIds), "ess", MemberType = typeof(ExpressionChecks))]
-		public void EveryPackEssParsesInItsCalculator(string packPath, string id)
+		public void EveryPackEssParsesInItsCalculator(RepoFile packFile, string id)
 		{
-			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packPath, id), "CalculatedESS throws on");
+			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packFile.FullPath, id),
+				"CalculatedESS throws on");
 		}
 	}
 }

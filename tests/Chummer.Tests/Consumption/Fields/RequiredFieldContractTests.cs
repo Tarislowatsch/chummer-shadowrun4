@@ -32,9 +32,9 @@ namespace Chummer.Tests.Consumption.Fields
 		// - a missing field crashes Create once a user copies the pack into data/
 		[Theory]
 		[MemberData(nameof(RequiredFields.PackEntities), MemberType = typeof(RequiredFields))]
-		public void EveryPackEntryCarriesTheFieldsItsCreateReadsUnguarded(string packPath, string entity)
+		public void EveryPackEntryCarriesTheFieldsItsCreateReadsUnguarded(RepoFile packFile, string entity)
 		{
-			AssertComplete(RequiredFields.PackContractFor(packPath, entity));
+			AssertComplete(RequiredFields.PackContractFor(packFile.FullPath, entity));
 		}
 
 		private static void AssertComplete(RequiredFields.RequiredFieldContract contract)
@@ -198,8 +198,7 @@ namespace Chummer.Tests.Consumption.Fields
 		[Fact]
 		public void EveryPackEntityReachesItsMeasuredEntryCount()
 		{
-			Dictionary<string, int> actual = RequiredFields.PackEntities()
-				.Select(testCase => RequiredFields.PackContractFor((string)testCase[0], (string)testCase[1]))
+			Dictionary<string, int> actual = RequiredFields.AllPackContracts
 				.GroupBy(contract => contract.Rule.Entity, StringComparer.Ordinal)
 				.ToDictionary(group => group.Key, group => group.Sum(contract => contract.ItemCount),
 					StringComparer.Ordinal);

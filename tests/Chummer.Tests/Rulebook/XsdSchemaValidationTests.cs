@@ -19,7 +19,7 @@ namespace Chummer.Tests.Rulebook
 		[Theory]
 		[MemberData(nameof(DataPaths.TopLevelRuleXmlWithSchemaFiles), MemberType = typeof(DataPaths))]
 		[MemberData(nameof(CustomContent.PackXmlWithSchemaFiles), MemberType = typeof(CustomContent))]
-		public void RuleXmlMatchesItsSchema(string xmlPath, string xsdPath)
+		public void RuleXmlMatchesItsSchema(RepoFile xmlFile, RepoFile xsdFile)
 		{
 			List<string> errors = new List<string>();
 
@@ -27,10 +27,10 @@ namespace Chummer.Tests.Rulebook
 			{
 				ValidationType = ValidationType.Schema
 			};
-			settings.Schemas.Add(null, xsdPath);
+			settings.Schemas.Add(null, xsdFile.FullPath);
 			settings.ValidationEventHandler += (sender, e) => errors.Add(e.Severity + ": " + e.Message);
 
-			using (XmlReader reader = XmlReader.Create(xmlPath, settings))
+			using (XmlReader reader = XmlReader.Create(xmlFile.FullPath, settings))
 			{
 				while (reader.Read())
 				{
@@ -40,7 +40,7 @@ namespace Chummer.Tests.Rulebook
 			if (errors.Count > 0)
 			{
 				StringBuilder message = new StringBuilder();
-				message.Append(xmlPath).Append(" does not validate against ").Append(xsdPath)
+				message.Append(xmlFile.RelativePath).Append(" does not validate against ").Append(xsdFile.RelativePath)
 					.Append(" (").Append(errors.Count).Append(" error(s)):");
 				foreach (string error in errors.Take(MaxErrorsInMessage))
 				{

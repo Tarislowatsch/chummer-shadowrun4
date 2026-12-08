@@ -7,6 +7,7 @@ using System.Xml;
 using System.Xml.XPath;
 using Chummer.Tests.Domain;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Consumption.Expressions
 {
@@ -197,11 +198,11 @@ namespace Chummer.Tests.Consumption.Expressions
 			return failures;
 		}
 
-		public static IEnumerable<object[]> RuleIds(string field)
+		public static TheoryData<string> RuleIds(string field)
 		{
-			return AllRules
+			return new TheoryData<string>(AllRules
 				.Where(rule => string.Equals(rule.Field, field, StringComparison.Ordinal))
-				.Select(rule => new object[] { rule.Id });
+				.Select(rule => rule.Id));
 		}
 
 		public static ExpressionCheck CheckFor(string id)
@@ -230,7 +231,7 @@ namespace Chummer.Tests.Consumption.Expressions
 					+ failure.Rating + ": " + failure.Error);
 		}
 
-		public static IEnumerable<object[]> PackRuleIds(string field)
+		public static TheoryData<RepoFile, string> PackRuleIds(string field)
 		{
 			return Packs.Cases(check => string.Equals(check.Rule.Field, field, StringComparison.Ordinal));
 		}

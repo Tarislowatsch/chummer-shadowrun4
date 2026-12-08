@@ -4,6 +4,7 @@ using System.Linq;
 using System.Xml;
 using Chummer.Tests.Consumption.Bonus;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Rulebook
 {
@@ -216,9 +217,9 @@ namespace Chummer.Tests.Rulebook
 			return found;
 		}
 
-		public static IEnumerable<object[]> RuleIds()
+		public static TheoryData<string> RuleIds()
 		{
-			return Rules.Select(rule => new object[] { rule.Id });
+			return new TheoryData<string>(Rules.Select(rule => rule.Id));
 		}
 
 		public static ReferenceCheck CheckFor(string id)
@@ -258,10 +259,12 @@ namespace Chummer.Tests.Rulebook
 				Unresolved(rule, references, definitions));
 		}
 
-		public static IEnumerable<object[]> PackRuleIds()
+		public static TheoryData<RepoFile, string> PackRuleIds()
 		{
 			return Packs.Cases();
 		}
+
+		public static IEnumerable<ReferenceCheck> AllPackChecks => Packs.All;
 
 		public static ReferenceCheck PackCheckFor(string packPath, string id)
 		{

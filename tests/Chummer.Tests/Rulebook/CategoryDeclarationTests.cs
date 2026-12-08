@@ -40,13 +40,12 @@ namespace Chummer.Tests.Rulebook
 		{
 			HashSet<string> used = new HashSet<string>(StringComparer.Ordinal);
 			HashSet<string> declared = new HashSet<string>(StringComparer.Ordinal);
-			foreach (object[] testCase in CategoryDeclarations.CategoryKeyedCollections())
+			foreach (CategoryDeclarations.CategoryContract contract in CategoryDeclarations.Contracts)
 			{
-				string xmlPath = (string)testCase[0];
-				string collectionName = (string)testCase[1];
-				CategoryDeclarations.CategoryContract contract = CategoryDeclarations.ContractFor(xmlPath, collectionName);
-				used.UnionWith(contract.Usages.Select(usage => Entry(xmlPath, collectionName, usage.Category)));
-				declared.UnionWith(contract.DeclaredCategories.Select(category => Entry(xmlPath, collectionName, category)));
+				used.UnionWith(contract.Usages
+					.Select(usage => Entry(contract.FilePath, contract.CollectionName, usage.Category)));
+				declared.UnionWith(contract.DeclaredCategories
+					.Select(category => Entry(contract.FilePath, contract.CollectionName, category)));
 			}
 
 			foreach (PackFiles.PackFile file in PackFiles.Paired())
@@ -119,19 +118,19 @@ namespace Chummer.Tests.Rulebook
 
 		[Theory]
 		[MemberData(nameof(CategoryDeclarations.CategoryKeyedCollections), MemberType = typeof(CategoryDeclarations))]
-		public void EveryCategoryUsedIsDeclared(string xmlPath, string collectionName)
+		public void EveryCategoryUsedIsDeclared(RepoFile xmlFile, string collectionName)
 		{
 			CategoryDeclarations.CategoryContract contract =
-				CategoryDeclarations.ContractFor(xmlPath, collectionName);
+				CategoryDeclarations.ContractFor(xmlFile.FullPath, collectionName);
 
 			var unexpected = contract.UndeclaredUsages()
 				.GroupBy(usage => usage.Category, StringComparer.Ordinal)
-				.Where(group => !KnownUndeclaredCategories.Contains(Entry(xmlPath, collectionName, group.Key)))
+				.Where(group => !KnownUndeclaredCategories.Contains(Entry(contract.FilePath, collectionName, group.Key)))
 				.OrderBy(group => group.Key, StringComparer.Ordinal)
 				.ToArray();
 
 			FailureReport.AssertNone(
-				Path.GetFileName(xmlPath) + " uses " + unexpected.Length
+				Path.GetFileName(xmlFile.FullPath) + " uses " + unexpected.Length
 					+ " category value(s) in <" + collectionName + "> that <"
 					+ contract.DeclarationBlock + "> does not declare",
 				unexpected,
@@ -144,14 +143,11 @@ namespace Chummer.Tests.Rulebook
 		public void AllowlistedCategoriesAreAllStillUndeclared()
 		{
 			HashSet<string> actual = new HashSet<string>(StringComparer.Ordinal);
-			foreach (object[] testCase in CategoryDeclarations.CategoryKeyedCollections())
+			foreach (CategoryDeclarations.CategoryContract contract in CategoryDeclarations.Contracts)
 			{
-				string xmlPath = (string)testCase[0];
-				string collectionName = (string)testCase[1];
-				foreach (CategoryDeclarations.CategoryUsage usage in
-					CategoryDeclarations.ContractFor(xmlPath, collectionName).UndeclaredUsages())
+				foreach (CategoryDeclarations.CategoryUsage usage in contract.UndeclaredUsages())
 				{
-					actual.Add(Entry(xmlPath, collectionName, usage.Category));
+					actual.Add(Entry(contract.FilePath, contract.CollectionName, usage.Category));
 				}
 			}
 

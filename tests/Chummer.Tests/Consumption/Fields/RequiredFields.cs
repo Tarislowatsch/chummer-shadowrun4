@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using Chummer.Tests.Domain;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Consumption.Fields
 {
@@ -188,9 +189,9 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		// - from the declarations, not the corpus: a throwing contract then fails its cases, not discovery
-		public static IEnumerable<object[]> Entities()
+		public static TheoryData<string> Entities()
 		{
-			return DeclaredRules.Value.Select(rule => new object[] { rule.Entity });
+			return new TheoryData<string>(DeclaredRules.Value.Select(rule => rule.Entity));
 		}
 
 		public static RequiredFieldContract ContractFor(string entity)
@@ -198,10 +199,12 @@ namespace Chummer.Tests.Consumption.Fields
 			return TopLevel.For(entity);
 		}
 
-		public static IEnumerable<object[]> PackEntities()
+		public static TheoryData<RepoFile, string> PackEntities()
 		{
 			return Packs.Cases();
 		}
+
+		public static IEnumerable<RequiredFieldContract> AllPackContracts => Packs.All;
 
 		public static RequiredFieldContract PackContractFor(string packPath, string entity)
 		{

@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using Chummer.Tests.Domain;
 using Chummer.Tests.Kernel;
+using Xunit;
 
 namespace Chummer.Tests.Consumption.Fields
 {
@@ -235,13 +236,12 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		// - from the declarations, not the corpus: see RequiredFields.Entities
-		public static IEnumerable<object[]> Entities()
+		public static TheoryData<string> Entities()
 		{
-			return EntityTypes.All
+			return new TheoryData<string>(EntityTypes.All
 				.Where(type => ConvertedFields.ContainsKey(type.ClassName))
 				.Select(type => type.Name)
-				.OrderBy(entity => entity, StringComparer.Ordinal)
-				.Select(entity => new object[] { entity });
+				.OrderBy(entity => entity, StringComparer.Ordinal));
 		}
 
 		public static NumericFieldCheck CheckFor(string entity)
@@ -282,7 +282,7 @@ namespace Chummer.Tests.Consumption.Fields
 			return checks;
 		}
 
-		public static IEnumerable<object[]> PackEntities()
+		public static TheoryData<RepoFile, string> PackEntities()
 		{
 			return Packs.Cases();
 		}
