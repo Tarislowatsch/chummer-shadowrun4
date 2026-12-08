@@ -51,6 +51,16 @@ namespace Chummer.Tests.Kernel
 		}
 
 		[Fact]
+		public void ATheoryInheritedByAConcreteClassIsSeen()
+		{
+			string[] keys = TheoryNames.TheoriesIn(new[] { typeof(InheritedProbes) })
+				.Select(TheoryNames.KeyOf).ToArray();
+
+			Assert.Contains("InheritedProbes.TakesShortStrings", keys);
+			Assert.Contains("InheritedProbes.IsStatic", keys);
+		}
+
+		[Fact]
 		public void ARepoFileRoundTripsToTheDiscoveredPath()
 		{
 			string path = Path.Combine(DataPaths.ChummerDataDir, "custom content", "x", "custom_x_gear.xml");
@@ -68,6 +78,11 @@ namespace Chummer.Tests.Kernel
 		private static MethodInfo[] Methods(string name)
 		{
 			return new[] { typeof(Probes).GetMethod(name) };
+		}
+
+		// - private: neither xUnit nor RunnableTypes sees it
+		private sealed class InheritedProbes : Probes
+		{
 		}
 
 		// - abstract: xUnit discovers no test in it
@@ -112,6 +127,13 @@ namespace Chummer.Tests.Kernel
 			public void TakesRepoFiles(RepoFile file)
 			{
 				Assert.NotNull(file);
+			}
+
+			[Theory]
+			[InlineData("a.xml")]
+			public static void IsStatic(string path)
+			{
+				Assert.NotNull(path);
 			}
 		}
 	}

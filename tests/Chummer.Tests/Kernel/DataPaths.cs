@@ -156,7 +156,7 @@ namespace Chummer.Tests.Kernel
 		public static TheoryData<RepoFile, RepoFile> TopLevelRuleXmlWithSchemaFiles()
 		{
 			return TheoryCases.Of(TopLevelRuleXmlFiles()
-				.Select(path => (XmlPath: path, XsdPath: Path.ChangeExtension(path, ".xsd")))
+				.Select(path => new { XmlPath = path, XsdPath = Path.ChangeExtension(path, ".xsd") })
 				.Where(pair => File.Exists(pair.XsdPath))
 				.Select(pair => (RepoFile.At(pair.XmlPath), RepoFile.At(pair.XsdPath))));
 		}
