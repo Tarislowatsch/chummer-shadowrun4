@@ -17,25 +17,7 @@ param(
 Set-StrictMode -Version 3.0
 $ErrorActionPreference = 'Stop'
 
-# Added line numbers per repo-relative path, from the hunk headers of a zero-context diff.
-function Get-ChangedLines([string]$Base) {
-    $diff = & git diff --unified=0 --no-color --no-ext-diff "$Base...HEAD" -- 'Chummer/*.cs'
-    if ($LASTEXITCODE) { throw "git diff against $Base failed." }
-    $changed = [ordered]@{}
-    $file = $null
-    foreach ($line in $diff) {
-        if ($line -match '^\+\+\+ (?:b/(.+)|/dev/null)$') {
-            $file = $Matches[1]
-        }
-        elseif ($file -and $line -match '^@@ -\S+ \+(\d+)(?:,(\d+))? @@') {
-            $start = [int]$Matches[1]
-            $count = if ($Matches[2]) { [int]$Matches[2] } else { 1 }
-            if (-not $changed.Contains($file)) { $changed[$file] = New-Object System.Collections.Generic.HashSet[int] }
-            for ($n = $start; $n -lt $start + $count; $n++) { [void]$changed[$file].Add($n) }
-        }
-    }
-    $changed
-}
+Import-Module (Join-Path $PSScriptRoot 'ChangedLines.psm1') -Force
 
 # - several reports of one commit: per method and line the best one counts
 # - Cobertura does not say which branch ran: branches are a lower bound
@@ -81,18 +63,6 @@ function Get-LineCoverage([xml[]]$Reports, [string]$File) {
     $lines
 }
 
-# 3, 4, 5, 9 -> "3-5, 9"
-function Format-Ranges([int[]]$Numbers) {
-    $ranges = @()
-    $sorted = @($Numbers | Sort-Object)
-    for ($i = 0; $i -lt $sorted.Count; $i++) {
-        $start = $sorted[$i]
-        while ($i + 1 -lt $sorted.Count -and $sorted[$i + 1] -eq $sorted[$i] + 1) { $i++ }
-        $ranges += if ($sorted[$i] -eq $start) { "$start" } else { "$start-$($sorted[$i])" }
-    }
-    $ranges -join ', '
-}
-
 function Format-Rate([int]$Covered, [int]$Valid) {
     if ($Valid -eq 0) { return 'n/a' }
     Format-Invariant '{0:0.0} % ({1}/{2})' (100.0 * $Covered / $Valid), $Covered, $Valid
@@ -103,7 +73,7 @@ function Format-Invariant([string]$Format, [object[]]$Arguments) {
 }
 
 $reports = foreach ($path in $Report) { [xml](Get-Content -LiteralPath $path -Raw -Encoding UTF8) }
-$changed = Get-ChangedLines $Base
+$changed = Get-ChangedLines $Base 'Chummer/*.cs'
 
 $rows = @()
 $totals = @{ Lines = 0; Hit = 0; Covered = 0; Valid = 0 }

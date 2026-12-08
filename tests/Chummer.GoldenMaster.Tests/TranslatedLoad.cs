@@ -55,7 +55,7 @@ namespace Chummer.GoldenMaster.Tests
 			try
 			{
 				TWorker worker = (TWorker)domain.CreateInstanceAndUnwrap(typeof(TWorker).Assembly.FullName, typeof(TWorker).FullName);
-				worker.Enter(language);
+				worker.Enter(language, ActiveMutant.Read(typeof(GlobalOptions).Assembly));
 				return run(worker);
 			}
 			finally
