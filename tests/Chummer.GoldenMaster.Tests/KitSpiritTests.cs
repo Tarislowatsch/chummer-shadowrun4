@@ -119,6 +119,21 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { 2, 5 }, forces);
 		}
 
+		// - accepted: the capped force cannot tell a lower choice from the default
+		// - keeping the choice would need it stored apart from the force
+		[Fact]
+		public void ACappedKitForceRisesToTheLimitNotBackToTheKit()
+		{
+			Spirit[] spirits = AddKit(afterwards: (form, character) =>
+			{
+				SetMagic(form, 2);
+				SetMagic(form, 5);
+			});
+
+			Assert.All(KitSpirits(), kit => Assert.True(kit.Force > 2 && kit.Force < 5));
+			Assert.All(spirits, spirit => Assert.Equal(5, spirit.Force));
+		}
+
 		// - Combat Mage, made a mystic adept: MAG 5, split as given
 		// - the house rule takes the total MAG
 		// - a magician's share of 0 still allows force 1
@@ -126,7 +141,8 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(false, 2, 2)]
 		[InlineData(false, 0, 1)]
 		[InlineData(true, 2, 5)]
-		public void AMysticAdeptsLimitFollowsTheSplit(bool totalMagic, int magicianShare, int expected)
+		public void AMysticAdeptsLimitIsItsShareOrUnderTheHouseRuleTheTotal(
+			bool totalMagic, int magicianShare, int expected)
 		{
 			int maximum = 0;
 			Open((form, character) =>
