@@ -16432,9 +16432,12 @@ namespace Chummer
 					int intMaximum = SpiritForceMaximum();
 					foreach (SpiritControl objSpiritControl in panSpirits.Controls)
 					{
-						// - a chosen lower Force stays
-						// - NumericUpDown lowers a Force above the new maximum itself
+						// - a Force at the old maximum follows the new one
+						// - a lower chosen Force stays: NumericUpDown only caps it
+						bool blnAtMaximum = objSpiritControl.Force == objSpiritControl.ForceMaximum;
 						objSpiritControl.ForceMaximum = intMaximum;
+						if (blnAtMaximum)
+							objSpiritControl.Force = intMaximum;
 						objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
 					}
 
