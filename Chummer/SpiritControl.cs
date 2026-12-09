@@ -71,7 +71,8 @@ namespace Chummer
 
 		private void SpiritControl_Load(object sender, EventArgs e)
 		{
-			if (_blnCareer)
+			// In creation only a sprite's rating stays fixed to RES.
+			if (_blnCareer || EntityType == SpiritType.Spirit)
 				nudForce.Enabled = true;
 			this.Width = cmdDelete.Left + cmdDelete.Width;
 		}

@@ -28,15 +28,53 @@ namespace Chummer.GoldenMaster.Tests
 				AddKit().Select(spirit => spirit.Name));
 		}
 
-		// In creation a bound spirit's force equals the magician's MAG.
+		// Combat Mage has MAG 5: the kit's force 3 is below the limit.
 		[Fact]
-		public void KitSpiritsTakeTheForceFromMagic()
+		public void KitSpiritsKeepTheKitsForce()
 		{
 			int magic = 0;
-			Spirit[] spirits = AddKit(character => magic = character.MAG.TotalValue);
+			Spirit[] spirits = AddKit(afterwards: (form, character) => magic = character.MAG.TotalValue);
 
-			Assert.All(KitSpirits(), kit => Assert.NotEqual(kit.Force, magic));
-			Assert.All(spirits, spirit => Assert.Equal(magic, spirit.Force));
+			Assert.All(KitSpirits(), kit => Assert.True(kit.Force < magic));
+			Assert.Equal(KitSpirits().Select(kit => kit.Force), spirits.Select(spirit => spirit.Force));
+		}
+
+		[Fact]
+		public void KitForceAboveMagicIsLoweredToMagic()
+		{
+			Spirit[] spirits = AddKit(before: (form, character) => SetMagic(form, 2));
+
+			Assert.All(KitSpirits(), kit => Assert.True(kit.Force > 2));
+			Assert.All(spirits, spirit => Assert.Equal(2, spirit.Force));
+		}
+
+		[Fact]
+		public void LoweringMagicLowersAHigherForce()
+		{
+			Spirit[] spirits = AddKit(afterwards: (form, character) => SetMagic(form, 2));
+
+			Assert.All(spirits, spirit => Assert.Equal(2, spirit.Force));
+		}
+
+		// A MAG change only caps the force, never raises it.
+		[Fact]
+		public void RaisingMagicKeepsALowerForce()
+		{
+			Spirit[] spirits = AddKit(afterwards: (form, character) => SetMagic(form, 6));
+
+			Assert.Equal(KitSpirits().Select(kit => kit.Force), spirits.Select(spirit => spirit.Force));
+		}
+
+		// No sprite case: the only technomancer fixture throws on open.
+		[Fact]
+		public void ASpiritsForceCanBeChangedInCreation()
+		{
+			bool[] enabled = null;
+			AddKit(afterwards: (form, character) => enabled = FormHost.ControlField<Panel>(form, "panSpirits")
+				.Controls.Cast<SpiritControl>().Select(ForceEnabled).ToArray());
+
+			Assert.Equal(KitSpirits().Length, enabled.Length);
+			Assert.All(enabled, Assert.True);
 		}
 
 		// The preview shows the kit's own force, not the one the spirit gets.
@@ -55,17 +93,19 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - returns the spirits the kit added
 		// - preview gets the dialog's line for each kit spirit
-		private static Spirit[] AddKit(
-			Action<Character> afterwards = null, List<string> preview = null)
+		private static Spirit[] AddKit(Action<Form, Character> before = null,
+			Action<Form, Character> afterwards = null, List<string> preview = null)
 		{
 			Spirit[] added = null;
 			FormHost.Result result = FormHost.Shared.Open(Fixture, (form, character) =>
 			{
-				int before = character.Spirits.Count;
+				if (before != null)
+					before(form, character);
+				int count = character.Spirits.Count;
 				((frmCreate)form).AddPACKSKit();
-				added = character.Spirits.Skip(before).ToArray();
+				added = character.Spirits.Skip(count).ToArray();
 				if (afterwards != null)
-					afterwards(character);
+					afterwards(form, character);
 				return null;
 			}, dialog => ChooseKit(dialog, preview ?? new List<string>()));
 			if (result.Error != null)
@@ -76,6 +116,20 @@ namespace Chummer.GoldenMaster.Tests
 				text.Substring(text.LastIndexOf("-> ", StringComparison.Ordinal) + 3)));
 			Assert.Equal(KitSpirits().Length, added.Length);
 			return added;
+		}
+
+		// Through the field, as a user would: its handler updates the form.
+		private static void SetMagic(Form form, int magic)
+		{
+			FormHost.ControlField<NumericUpDown>(form, "nudMAG").Value = magic;
+		}
+
+		// The control's Load runs only once the user opens its tab.
+		private static bool ForceEnabled(SpiritControl control)
+		{
+			TabPage page = (TabPage)control.Parent.Parent;
+			((TabControl)page.Parent).SelectedTab = page;
+			return FormHost.ControlField<NumericUpDown>(control, "nudForce").Enabled;
 		}
 
 		// - category, then kit, then OK, as a user would
