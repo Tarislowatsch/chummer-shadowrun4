@@ -64,7 +64,7 @@ if (-not $changed.Count) {
 $classes = @(foreach ($file in (Get-ChangedLines $Base "$TestProject/*Tests.cs").Keys) {
     [IO.Path]::GetFileNameWithoutExtension($file)
 })
-if (-not $classes) {
+if (-not $classes -and -not $FromReport) {
     Write-Report '## Mutation tests', '',
         "The change modifies ``Chummer/*.cs`` but no test class in ``$TestProject``: no tests run."
     Write-Host '::warning title=Mutation tests::No changed test class for the changed lines.'
@@ -127,9 +127,12 @@ foreach ($entry in $report.files.PSObject.Properties) {
         Select-Object -First 1
     if (-not $file) { continue }
     # Line numbers from another commit would point at other code.
-    $source = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
-    if (($source -replace "`r`n", "`n") -cne ($entry.Value.source -replace "`r`n", "`n")) {
-        throw "$file differs from the report's source: check out the commit the report was made on."
+    if ($FromReport) {
+        $source = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
+        if (($source -replace "`r`n", "`n") -cne ($entry.Value.source -replace "`r`n", "`n")) {
+            throw "$file differs from the report's source: " +
+                'check out the commit the report was made on.'
+        }
     }
     $inReport[$file] = $true
     # - Stryker places a mutant only if it lies wholly inside a span
@@ -165,10 +168,11 @@ foreach ($entry in $report.files.PSObject.Properties) {
 # Why lines go unmutated: docs/BUILDING.md, "Lines without a mutant".
 $nothingToMutate = '^\s*(' + (@(
     '',
-    '(//|/\*|#).*',
-    '\[.*\]',
+    '(//|#).*',
+    '/\*([^*]|\*(?!/))*(\*/)?',
+    '(\[([^\]"]|"[^"]*")*\]\s*)+',
     '[{}();,\s]+',
-    '\}?\s*(else|try|finally|do|catch(\s*\(.*\))?)\s*\{?'
+    '\}?\s*(else|try|finally|do|catch(\s*\([^)]*\))?)\s*\{?'
 ) -join '|') + ')\s*$'
 $unmutated = @(foreach ($file in @($changed.Keys | Sort-Object)) {
     # A file outside the report cannot be matched to the report's lines.
@@ -185,7 +189,8 @@ $unmutated = @(foreach ($file in @($changed.Keys | Sort-Object)) {
 })
 
 $names = ($classes | ForEach-Object { '`' + $_ + '`' }) -join ', '
-$md = @('## Mutation tests', '', "Changed lines in ``Chummer/*.cs`` against $names.", '')
+$against = if ($names) { " against $names" } else { ', no changed test class' }
+$md = @('## Mutation tests', '', "Changed lines in ``Chummer/*.cs``$against.", '')
 if (-not $rows) {
     $md += 'Stryker placed no mutant on the changed lines.'
 }
