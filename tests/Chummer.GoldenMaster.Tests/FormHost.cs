@@ -297,7 +297,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal static T ControlField<T>(Control control, string name)
 		{
-			FieldInfo field = Declared(control, "field " + name, (type, flags) => type.GetField(name, flags));
+			FieldInfo field = Declared(control, "field " + name,
+				(type, flags) => type.GetField(name, flags));
 			return (T)field.GetValue(control);
 		}
 

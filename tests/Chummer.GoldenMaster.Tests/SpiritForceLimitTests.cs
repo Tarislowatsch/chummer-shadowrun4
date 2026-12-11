@@ -14,7 +14,7 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		private const string Creation = @"examples\Combat Mage.chum";
 		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
-		private const int NoShare = -1;
+		private const int NoShare = SpiritForms.NoShare;
 
 		private readonly string scratchDirectory = Scratch.Fresh("SpiritForceLimit");
 
@@ -28,13 +28,13 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(true, 2, 5, "5/5", false)]
 		[InlineData(false, 2, 4, "2/2", true)]
 		[InlineData(false, NoShare, 0, "5/1", false)]
-		public void CreationLoadsASavedSpirit(bool totalMagic, int magicianShare, int force, string expected,
-			bool lowered)
+		public void CreationLoadsASavedSpirit(bool totalMagic, int magicianShare, int force,
+			string expected, bool lowered)
 		{
 			Reloaded reloaded = Reopen(Creation, (form, character) =>
 			{
 				SpiritForms.Add(form);
-				MysticAdept(character, magicianShare);
+				SpiritForms.MysticAdept(character, magicianShare);
 				character.Spirits.Last().Force = force;
 			}, totalMagic);
 
@@ -56,7 +56,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Reloaded reloaded = Reopen(Career, (form, character) =>
 			{
-				MysticAdept(character, magicianShare);
+				SpiritForms.MysticAdept(character, magicianShare);
 				foreach (Spirit spirit in character.Spirits)
 					spirit.Force = force;
 			});
@@ -76,7 +76,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
 				character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
-				MysticAdept(character, magicianShare);
+				SpiritForms.MysticAdept(character, magicianShare);
 				added = Describe(SpiritForms.Add(form));
 			});
 
@@ -94,21 +94,12 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
 				character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
-				MysticAdept(character, magicianShare);
+				SpiritForms.MysticAdept(character, magicianShare);
 				((frmCareer)form).UpdateCharacterInfo();
 				spirits = Describe(form);
 			});
 
 			Assert.Equal(new[] { expected, expected }, spirits);
-		}
-
-		// NoShare leaves the character as it is.
-		private static void MysticAdept(Character character, int magicianShare)
-		{
-			if (magicianShare == NoShare)
-				return;
-			character.AdeptEnabled = true;
-			character.MAGMagician = magicianShare;
 		}
 
 		// - one notice for the whole load, naming the limit and the file

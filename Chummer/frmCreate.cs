@@ -719,9 +719,8 @@ namespace Chummer
 
 					objSpiritControl.SpiritName = objSpirit.Name;
 					objSpiritControl.ServicesOwed = objSpirit.ServicesOwed;
-					objSpiritControl.ForceMaximum = _objCharacter.SpiritForceMAG;
 					objSpiritControl.CritterName = objSpirit.CritterName;
-					if (objSpiritControl.LoadForce(objSpirit.Force))
+					if (objSpiritControl.LoadForce(objSpirit.Force, _objCharacter.SpiritForceMAG))
 						blnForceLowered = true;
 					objSpiritControl.Bound = objSpirit.Bound;
 					objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);

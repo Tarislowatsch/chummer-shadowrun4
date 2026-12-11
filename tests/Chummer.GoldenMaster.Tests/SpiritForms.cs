@@ -17,5 +17,16 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Click(form, "cmdAddSpirit_Click");
 			return Controls(form).Last();
 		}
+
+		internal const int NoShare = -1;
+
+		// NoShare leaves the character as it is.
+		internal static void MysticAdept(Character character, int magicianShare)
+		{
+			if (magicianShare == NoShare)
+				return;
+			character.AdeptEnabled = true;
+			character.MAGMagician = magicianShare;
+		}
 	}
 }

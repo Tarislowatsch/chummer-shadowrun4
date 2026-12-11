@@ -776,9 +776,8 @@ namespace Chummer
 
 					objSpiritControl.SpiritName = objSpirit.Name;
 					objSpiritControl.ServicesOwed = objSpirit.ServicesOwed;
-					objSpiritControl.ForceMaximum = SpiritForceMaximum();
 					objSpiritControl.CritterName = objSpirit.CritterName;
-					if (objSpiritControl.LoadForce(objSpirit.Force))
+					if (objSpiritControl.LoadForce(objSpirit.Force, SpiritForceMaximum()))
 						blnForceLowered = true;
 					objSpiritControl.Bound = objSpirit.Bound;
 					objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
@@ -1292,7 +1291,7 @@ namespace Chummer
 
 			UpdateCharacterInfo();
 
-			// A lowered spirit Force stays dirty: else the save keeps the old Force.
+			// A lowered spirit Force stays dirty: else closing never offers to save it.
 			_blnIsDirty = blnForceLowered;
 			UpdateWindowTitle(false);
 			RefreshPasteStatus();

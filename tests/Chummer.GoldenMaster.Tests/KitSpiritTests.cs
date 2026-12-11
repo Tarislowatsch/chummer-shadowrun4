@@ -146,8 +146,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
-				character.AdeptEnabled = true;
-				character.MAGMagician = magicianShare;
+				SpiritForms.MysticAdept(character, magicianShare);
 				maximum = SpiritForms.Add(form).ForceMaximum;
 			});
 
