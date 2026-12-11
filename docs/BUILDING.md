@@ -437,6 +437,18 @@ job is not a required check.
   search loop that finds at most one match changes nothing. Check each one by
   hand. The report lists them with line, mutator and replacement, and the
   run's `mutation-report` artifact holds Stryker's HTML report.
+- **Lines without a mutant.** Stryker 4.16 does not mutate a plain assignment
+  or a `return` of a value, so "all killed" says nothing about such a line.
+  The report lists every changed line on which no killed, surviving or timed
+  out mutant starts. A block mutant covers a whole body, so only its first
+  line counts. Left out are lines with nothing to mutate: blank lines, lines
+  starting a comment, preprocessor lines, lone attributes, lines of only
+  braces and punctuation, and `else`, `try`, `catch`, `finally`, `do`. The
+  filter reads one line at a time: method signatures, the inner lines of a
+  `/* */` comment and of a verbatim string still show up. That noise is
+  accepted, a hidden code line would not be. Check the listed lines by hand.
+  Stryker leaves out generated files such as `*.Designer.cs`; read from
+  `-FromReport`, such a file shows up as "not in the report".
 
 To run it locally, commit first: the script diffs against the base, Stryker
 builds the working tree. With a minimal Build Tools install, set
@@ -447,6 +459,22 @@ MSBuild itself.
 ```
 .\tools\ci\Mutation.ps1 -Base main -MSBuildPath <path to MSBuild.exe>
 ```
+
+To read a CI run's report without running Stryker, download its artifact and
+use the same setup as the job: it runs on the pull request's merge commit
+with `-Base HEAD^1`. A branch checkout with `-Base main` shifts the lines once
+`main` has moved. The script stops if a file differs from the report's source.
+
+```
+gh run download <run id> -n mutation-report -D <folder>
+git fetch origin pull/<number>/merge
+git checkout FETCH_HEAD
+.\tools\ci\Mutation.ps1 -Base HEAD^1 -FromReport <folder>\mutation-report.json
+```
+
+After the merge the merge ref may no longer exist. The squash commit holds the
+same lines: check it out and use `-Base HEAD^1` as well, as long as no
+other change to those files came between.
 
 ### The runtime content check
 

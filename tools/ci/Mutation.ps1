@@ -9,7 +9,9 @@ param(
     [string]$MSBuildPath = $(Get-Command msbuild -ErrorAction Ignore | ForEach-Object Source),
     [string]$Output = 'mutation',
     # Markdown summary, e.g. $env:GITHUB_STEP_SUMMARY.
-    [string]$Summary
+    [string]$Summary,
+    # A finished mutation-report.json, e.g. from a run's artifact: read instead of running Stryker.
+    [string]$FromReport
 )
 
 Set-StrictMode -Version 3.0
@@ -62,59 +64,77 @@ if (-not $changed.Count) {
 $classes = @(foreach ($file in (Get-ChangedLines $Base "$TestProject/*Tests.cs").Keys) {
     [IO.Path]::GetFileNameWithoutExtension($file)
 })
-if (-not $classes) {
+if (-not $classes -and -not $FromReport) {
     Write-Report '## Mutation tests', '',
         "The change modifies ``Chummer/*.cs`` but no test class in ``$TestProject``: no tests run."
     Write-Host '::warning title=Mutation tests::No changed test class for the changed lines.'
     return
 }
 
-if (-not $MSBuildPath) { throw 'No MSBuild found: pass -MSBuildPath.' }
-
-$root = (& git rev-parse --show-toplevel).Trim()
-# A report left from an earlier run must not be read as this one's.
-Remove-Item -LiteralPath $Output -Recurse -Force -ErrorAction Ignore
-$outputDir = (New-Item -ItemType Directory -Force $Output).FullName
-$config = @{
-    'stryker-config' = [ordered]@{
-        'solution'          = Join-Path $root 'ChummerCS.sln'
-        'project'           = 'Chummer.csproj'
-        'test-projects'     = @(Join-Path $root "$TestProject/Chummer.GoldenMaster.Tests.csproj")
-        'configuration'     = 'Debug'
-        'target-framework'  = 'net48'
-        'mutate'            = @(foreach ($file in $changed.Keys) {
-            '**/' + $file + (Get-Spans $file @($changed[$file]))
-        })
-        # The dots keep SpiritControlTests from matching SpiritControlTestsOld.
-        'test-case-filter'  = ($classes | ForEach-Object { "FullyQualifiedName~.$_." }) -join '|'
-        # perTest measures the whole golden master first: 19 min for any number of mutants.
-        'coverage-analysis' = 'off'
-        # Two test runs at once share data/: they kill each other's mutants.
-        'concurrency'       = 1
-        'reporters'         = @('progress', 'json', 'html')
-    }
+if ($FromReport) {
+    $reportFile = $FromReport
 }
-$configFile = Join-Path $outputDir 'stryker-config.json'
-[IO.File]::WriteAllText($configFile, ($config | ConvertTo-Json -Depth 5))
+else {
+    if (-not $MSBuildPath) { throw 'No MSBuild found: pass -MSBuildPath.' }
 
-& dotnet tool restore
-if ($LASTEXITCODE) { throw 'dotnet tool restore failed.' }
+    $root = (& git rev-parse --show-toplevel).Trim()
+    # A report left from an earlier run must not be read as this one's.
+    Remove-Item -LiteralPath $Output -Recurse -Force -ErrorAction Ignore
+    $outputDir = (New-Item -ItemType Directory -Force $Output).FullName
+    $config = @{
+        'stryker-config' = [ordered]@{
+            'solution'          = Join-Path $root 'ChummerCS.sln'
+            'project'           = 'Chummer.csproj'
+            'test-projects'     = @(
+                Join-Path $root "$TestProject/Chummer.GoldenMaster.Tests.csproj")
+            'configuration'     = 'Debug'
+            'target-framework'  = 'net48'
+            'mutate'            = @(foreach ($file in $changed.Keys) {
+                '**/' + $file + (Get-Spans $file @($changed[$file]))
+            })
+            # The dots keep SpiritControlTests from matching SpiritControlTestsOld.
+            'test-case-filter'  = ($classes |
+                ForEach-Object { "FullyQualifiedName~.$_." }) -join '|'
+            # perTest measures the whole golden master first: 19 min for any number of mutants.
+            'coverage-analysis' = 'off'
+            # Two test runs at once share data/: they kill each other's mutants.
+            'concurrency'       = 1
+            'reporters'         = @('progress', 'json', 'html')
+        }
+    }
+    $configFile = Join-Path $outputDir 'stryker-config.json'
+    [IO.File]::WriteAllText($configFile, ($config | ConvertTo-Json -Depth 5))
 
-# --msbuild-path is refused in the config file.
-& dotnet tool run dotnet-stryker --config-file $configFile --msbuild-path $MSBuildPath `
-    --output $outputDir --skip-version-check
-if ($LASTEXITCODE) { throw "Stryker failed with exit code $LASTEXITCODE." }
+    & dotnet tool restore
+    if ($LASTEXITCODE) { throw 'dotnet tool restore failed.' }
 
-$reportFile = Join-Path $outputDir 'reports/mutation-report.json'
+    # --msbuild-path is refused in the config file.
+    & dotnet tool run dotnet-stryker --config-file $configFile --msbuild-path $MSBuildPath `
+        --output $outputDir --skip-version-check
+    if ($LASTEXITCODE) { throw "Stryker failed with exit code $LASTEXITCODE." }
+
+    $reportFile = Join-Path $outputDir 'reports/mutation-report.json'
+}
 $report = Get-Content -LiteralPath $reportFile -Raw -Encoding UTF8 | ConvertFrom-Json
 $rows = @()
 $survivors = @()
+$tested = @{}
+$inReport = @{}
 foreach ($entry in $report.files.PSObject.Properties) {
     $path = $entry.Name.Replace('\', '/')
     $file = $changed.Keys |
         Where-Object { $path.EndsWith('/' + $_, [StringComparison]::OrdinalIgnoreCase) } |
         Select-Object -First 1
     if (-not $file) { continue }
+    # Line numbers from another commit would point at other code.
+    if ($FromReport) {
+        $source = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
+        if (($source -replace "`r`n", "`n") -cne ($entry.Value.source -replace "`r`n", "`n")) {
+            throw "$file differs from the report's source: " +
+                'check out the commit the report was made on.'
+        }
+    }
+    $inReport[$file] = $true
     # - Stryker places a mutant only if it lies wholly inside a span
     # - safe mode marks whole methods as compile errors, changed or not
     $mutants = @($entry.Value.mutants | Where-Object {
@@ -124,6 +144,14 @@ foreach ($entry in $report.files.PSObject.Properties) {
     $counts = @{}
     foreach ($mutant in $mutants) {
         $counts[$mutant.status] = 1 + (Get-Count $counts $mutant.status)
+        # - only a mutant a test ran against counts
+        # - only its first line: a block mutant spans a whole body
+        if ($mutant.status -in 'Killed', 'Survived', 'Timeout') {
+            if (-not $tested.ContainsKey($file)) {
+                $tested[$file] = New-Object 'System.Collections.Generic.HashSet[int]'
+            }
+            [void]$tested[$file].Add([int]$mutant.location.start.line)
+        }
         if ($mutant.status -ne 'Survived') { continue }
         $replacement = ''
         if ($mutant.PSObject.Properties['replacement']) {
@@ -137,8 +165,32 @@ foreach ($entry in $report.files.PSObject.Properties) {
     $rows += "| ``$file`` | $($mutants.Count) | $($cells -join ' | ') | $other |"
 }
 
+# Why lines go unmutated: docs/BUILDING.md, "Lines without a mutant".
+$nothingToMutate = '^\s*(' + (@(
+    '',
+    '(//|#).*',
+    '/\*([^*]|\*(?!/))*(\*/)?',
+    '(\[([^\]"]|"[^"]*")*\]\s*)+',
+    '[{}();,\s]+',
+    '\}?\s*(else|try|finally|do|catch(\s*\([^)]*\))?)\s*\{?'
+) -join '|') + ')\s*$'
+$unmutated = @(foreach ($file in @($changed.Keys | Sort-Object)) {
+    # A file outside the report cannot be matched to the report's lines.
+    if ($FromReport -and -not $inReport.ContainsKey($file)) {
+        "| ``$file`` | not in the report, check every changed line |"
+        continue
+    }
+    $text = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
+    $lines = @($changed[$file] | Where-Object {
+        $text[$_ - 1] -cnotmatch $nothingToMutate -and
+            -not ($tested.ContainsKey($file) -and $tested[$file].Contains([int]$_))
+    })
+    if ($lines) { "| ``$file`` | $(Format-Ranges $lines) |" }
+})
+
 $names = ($classes | ForEach-Object { '`' + $_ + '`' }) -join ', '
-$md = @('## Mutation tests', '', "Changed lines in ``Chummer/*.cs`` against $names.", '')
+$against = if ($names) { " against $names" } else { ', no changed test class' }
+$md = @('## Mutation tests', '', "Changed lines in ``Chummer/*.cs``$against.", '')
 if (-not $rows) {
     $md += 'Stryker placed no mutant on the changed lines.'
 }
@@ -153,6 +205,12 @@ else {
         $md += '|---|---|---|---|'
         $md += $survivors
     }
+}
+if ($unmutated) {
+    $md += '', 'Changed lines without a tested mutant, each to be checked by hand:', ''
+    $md += '| File | Lines |'
+    $md += '|---|---|'
+    $md += $unmutated
 }
 Write-Report $md
 # Report only: a survivor warns, it does not fail the run.
