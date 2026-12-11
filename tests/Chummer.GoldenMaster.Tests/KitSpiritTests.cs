@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -89,7 +88,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			int force = 0, maximum = 0;
 			bool enabled = false;
-			Open((form, character) =>
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				SpiritControl control = SpiritForms.Add(form);
 				force = control.Force;
@@ -106,7 +105,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AForceAtMagicFollowsMagic()
 		{
 			List<int> forces = new List<int>();
-			Open((form, character) =>
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				SpiritControl control = SpiritForms.Add(form);
 				SetMagic(form, 2);
@@ -144,7 +143,7 @@ namespace Chummer.GoldenMaster.Tests
 			bool totalMagic, int magicianShare, int expected)
 		{
 			int maximum = 0;
-			Open((form, character) =>
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
 				character.AdeptEnabled = true;
@@ -175,7 +174,7 @@ namespace Chummer.GoldenMaster.Tests
 			Action<Form, Character> afterwards = null, List<string> preview = null)
 		{
 			Spirit[] added = null;
-			FormHost.Result result = Open((form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				if (before != null)
 					before(form, character);
@@ -190,22 +189,6 @@ namespace Chummer.GoldenMaster.Tests
 				text.Substring(text.LastIndexOf("-> ", StringComparison.Ordinal) + 3)));
 			Assert.Equal(KitSpirits().Length, added.Length);
 			return added;
-		}
-
-		// - rethrows what the form threw
-		// - without an answer every dialog fails the test: it would be dismissed unseen
-		private static FormHost.Result Open(Action<Form, Character> whileOpen, Func<Form, bool> answer = null)
-		{
-			FormHost.Result result = FormHost.Shared.Open(Fixture, (form, character) =>
-			{
-				whileOpen(form, character);
-				return null;
-			}, answer);
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
-			if (answer == null)
-				Assert.Empty(result.DialogTexts);
-			return result;
 		}
 
 		// Through the field, as a user would: its handler updates the form.

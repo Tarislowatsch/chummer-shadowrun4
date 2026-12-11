@@ -13,8 +13,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Trait(FormPrintTests.TraitName, FormPrintTests.TraitValue)]
 	public class FormSaveTests
 	{
-		private static readonly string ScratchDirectory =
-			Path.Combine(Path.GetTempPath(), "Chummer.GoldenMaster.FormSave");
+		private readonly string scratchDirectory = Scratch.Fresh("FormSave");
 
 		// - fixtures whose spirit names the form blanks today
 		// - an entry that keeps its names fails its fixture
@@ -37,19 +36,11 @@ namespace Chummer.GoldenMaster.Tests
 				.Select(path => new object[] { path });
 		}
 
-		// A killed run skips the finally below.
-		public FormSaveTests()
-		{
-			if (Directory.Exists(ScratchDirectory))
-				Directory.Delete(ScratchDirectory, true);
-		}
-
 		[Theory]
 		[MemberData(nameof(SpiritCases))]
 		public void SavingAfterOpeningKeepsTheSpiritNames(string relativePath)
 		{
-			Directory.CreateDirectory(ScratchDirectory);
-			string saved = Path.Combine(ScratchDirectory, Guid.NewGuid().ToString("N") + ".chum");
+			string saved = Path.Combine(scratchDirectory, Guid.NewGuid().ToString("N") + ".chum");
 			try
 			{
 				FormHost.Result result = FormHost.Shared.Open(relativePath, (form, character) =>

@@ -2,10 +2,12 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -77,6 +79,23 @@ namespace Chummer.GoldenMaster.Tests
 				result.Answer = answer;
 				return OpenFixture(relativePath, whileOpen, loaded, result);
 			});
+		}
+
+		// - rethrows what the form threw
+		// - without an answer every dialog fails the test: it would be dismissed unseen
+		internal Result OpenChecked(string relativePath, Action<Form, Character> whileOpen,
+			Func<Form, bool> answer = null, Action<Character> loaded = null)
+		{
+			Result result = Open(relativePath, (form, character) =>
+			{
+				whileOpen(form, character);
+				return null;
+			}, answer, loaded);
+			if (result.Error != null)
+				ExceptionDispatchInfo.Capture(result.Error).Throw();
+			if (answer == null)
+				Assert.Empty(result.DialogTexts);
+			return result;
 		}
 
 		// - STA: the forms register drag and drop

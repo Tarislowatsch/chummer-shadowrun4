@@ -720,8 +720,7 @@ namespace Chummer
 					objSpiritControl.ServicesOwed = objSpirit.ServicesOwed;
 					objSpiritControl.ForceMaximum = _objCharacter.SpiritForceMAG;
 					objSpiritControl.CritterName = objSpirit.CritterName;
-					// A save from other settings may lie above the limit: the field would throw.
-					objSpiritControl.Force = Math.Min(objSpirit.Force, objSpiritControl.ForceMaximum);
+					objSpiritControl.LoadForce(objSpirit.Force);
 					objSpiritControl.Bound = objSpirit.Bound;
 					objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
 

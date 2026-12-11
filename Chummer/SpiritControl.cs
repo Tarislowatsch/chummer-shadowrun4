@@ -382,6 +382,16 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Force from a save, moved into the field's range: set ForceMaximum first.
+		/// </summary>
+		public void LoadForce(int intForce)
+		{
+			// - a save from other settings may lie above the limit
+			// - an old career load dropped the force to 0, below the field's minimum
+			Force = Convert.ToInt32(Math.Max(nudForce.Minimum, Math.Min(intForce, nudForce.Maximum)));
+		}
+
+		/// <summary>
 		/// Whether or not the Spirit is Bound.
 		/// </summary>
 		public bool Bound

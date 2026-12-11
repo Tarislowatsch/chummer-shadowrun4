@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using Xunit;
 
@@ -17,6 +16,8 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
 		private const int NoShare = -1;
 
+		private readonly string scratchDirectory = Scratch.Fresh("SpiritForceLimit");
+
 		// - Combat Mage has MAG 5
 		// - no fixture in creation has a spirit: the test adds and saves one
 		[Theory]
@@ -25,6 +26,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(false, 0, 3, "1/1")]
 		[InlineData(true, 2, 5, "5/5")]
 		[InlineData(false, 2, 4, "2/2")]
+		[InlineData(false, NoShare, 0, "5/1")]
 		public void CreationLoadsASavedSpirit(bool totalMagic, int magicianShare, int force, string expected)
 		{
 			string[] spirits = Reopen(Creation, (form, character) =>
@@ -43,6 +45,8 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(NoShare, 13, "12/12")]
 		[InlineData(2, 4, "4/4")]
 		[InlineData(0, 1, "2/1")]
+		[InlineData(0, 0, "2/1")]
+		[InlineData(NoShare, 0, "12/1")]
 		public void CareerLoadsASavedSpirit(int magicianShare, int force, string expected)
 		{
 			string[] spirits = Reopen(Career, (form, character) =>
@@ -63,7 +67,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void CareerAddsASpiritAtMagic(bool totalMagic, int magicianShare, string expected)
 		{
 			string added = null;
-			Open(Career, (form, character) =>
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
 				character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
 				MysticAdept(character, magicianShare);
@@ -81,7 +85,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void CareerUpdatesTheLimit(bool totalMagic, int magicianShare, string expected)
 		{
 			string[] spirits = null;
-			Open(Career, (form, character) =>
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
 				character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
 				MysticAdept(character, magicianShare);
@@ -103,47 +107,26 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - change runs on the fixture, then the save opens in a new form
 		// - totalMagic is set as the save's settings file would set it
-		private static string[] Reopen(string fixture, Action<Form, Character> change, bool totalMagic = false)
+		private string[] Reopen(string fixture, Action<Form, Character> change, bool totalMagic = false)
 		{
-			string name = "SpiritForceLimit." + Guid.NewGuid().ToString("N") + ".chum";
-			string saved = Path.Combine(Path.GetTempPath(), name);
+			string saved = Path.Combine(scratchDirectory, Guid.NewGuid().ToString("N") + ".chum");
 			try
 			{
-				Open(fixture, (form, character) =>
+				FormHost.Shared.OpenChecked(fixture, (form, character) =>
 				{
 					change(form, character);
 					character.FileName = saved;
 					character.Save();
 				});
 				string[] spirits = null;
-				Rethrow(FormHost.Shared.Open(saved, (form, character) =>
-				{
-					spirits = Describe(form);
-					return null;
-				}, loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic));
+				FormHost.Shared.OpenChecked(saved, (form, character) => spirits = Describe(form),
+					loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic);
 				return spirits;
 			}
 			finally
 			{
 				File.Delete(saved);
 			}
-		}
-
-		private static void Open(string fixture, Action<Form, Character> whileOpen)
-		{
-			Rethrow(FormHost.Shared.Open(fixture, (form, character) =>
-			{
-				whileOpen(form, character);
-				return null;
-			}));
-		}
-
-		// Any dialog fails the test: it would be dismissed unseen.
-		private static void Rethrow(FormHost.Result result)
-		{
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
-			Assert.Empty(result.DialogTexts);
 		}
 
 		private static string[] Describe(Form form)
