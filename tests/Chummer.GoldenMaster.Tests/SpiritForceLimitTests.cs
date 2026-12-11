@@ -31,16 +31,15 @@ namespace Chummer.GoldenMaster.Tests
 		public void CreationLoadsASavedSpirit(bool totalMagic, int magicianShare, int force, string expected,
 			bool lowered)
 		{
-			string[] notices;
-			string[] spirits = Reopen(Creation, (form, character) =>
+			Reloaded reloaded = Reopen(Creation, (form, character) =>
 			{
 				SpiritForms.Add(form);
 				MysticAdept(character, magicianShare);
 				character.Spirits.Last().Force = force;
-			}, out notices, totalMagic);
+			}, totalMagic);
 
-			Assert.Equal(new[] { expected }, spirits);
-			AssertLowered(notices, lowered, expected);
+			Assert.Equal(new[] { expected }, reloaded.Spirits);
+			AssertLowered(reloaded, lowered, expected);
 		}
 
 		// Bandril has MAG 6 and two spirits of Force 5.
@@ -55,16 +54,15 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(NoShare, 0, "12/1", false)]
 		public void CareerLoadsASavedSpirit(int magicianShare, int force, string expected, bool lowered)
 		{
-			string[] notices;
-			string[] spirits = Reopen(Career, (form, character) =>
+			Reloaded reloaded = Reopen(Career, (form, character) =>
 			{
 				MysticAdept(character, magicianShare);
 				foreach (Spirit spirit in character.Spirits)
 					spirit.Force = force;
-			}, out notices);
+			});
 
-			Assert.Equal(new[] { expected, expected }, spirits);
-			AssertLowered(notices, lowered, expected);
+			Assert.Equal(new[] { expected, expected }, reloaded.Spirits);
+			AssertLowered(reloaded, lowered, expected);
 		}
 
 		[Theory]
@@ -113,20 +111,31 @@ namespace Chummer.GoldenMaster.Tests
 			character.MAGMagician = magicianShare;
 		}
 
-		// One notice for the whole load, naming the limit.
-		private static void AssertLowered(string[] notices, bool lowered, string expected)
+		// - one notice for the whole load, naming the limit and the file
+		// - a lowered Force leaves the character unsaved: only a save keeps it
+		private static void AssertLowered(Reloaded reloaded, bool lowered, string expected)
 		{
 			string limit = expected.Substring(expected.IndexOf('/') + 1);
 			string text = "One or more spirits had a Force above the limit of " + limit + ":";
-			Assert.Equal(lowered ? 1 : 0, notices.Length);
-			Assert.All(notices, notice => Assert.Contains(text, notice));
+			Assert.Equal(lowered ? 1 : 0, reloaded.Notices.Length);
+			Assert.All(reloaded.Notices, notice => Assert.Contains(text, notice));
+			Assert.All(reloaded.Titles, title => Assert.Equal("Spirit Force - " + reloaded.FileName, title));
+			Assert.Equal(lowered, reloaded.Dirty);
+		}
+
+		private class Reloaded
+		{
+			public string[] Spirits;
+			public string[] Notices;
+			public string[] Titles;
+			public bool Dirty;
+			public string FileName;
 		}
 
 		// - change runs on the fixture, then the save opens in a new form
 		// - totalMagic is set as the save's settings file would set it
 		// - notices are the dialogs of the reopened form: the hook dismisses each with OK
-		private string[] Reopen(string fixture, Action<Form, Character> change, out string[] notices,
-			bool totalMagic = false)
+		private Reloaded Reopen(string fixture, Action<Form, Character> change, bool totalMagic = false)
 		{
 			string saved = Path.Combine(scratchDirectory, Guid.NewGuid().ToString("N") + ".chum");
 			try
@@ -137,12 +146,16 @@ namespace Chummer.GoldenMaster.Tests
 					character.FileName = saved;
 					character.Save();
 				});
-				string[] spirits = null;
-				FormHost.Result reopened = FormHost.Shared.OpenChecked(saved,
-					(form, character) => spirits = Describe(form), answer: dialog => false,
+				Reloaded reloaded = new Reloaded { FileName = Path.GetFileName(saved) };
+				FormHost.Result reopened = FormHost.Shared.OpenChecked(saved, (form, character) =>
+				{
+					reloaded.Spirits = Describe(form);
+					reloaded.Dirty = FormHost.IsDirty(form);
+				}, answer: dialog => false,
 					loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic);
-				notices = reopened.DialogTexts;
-				return spirits;
+				reloaded.Notices = reopened.DialogTexts;
+				reloaded.Titles = reopened.DialogTitles;
+				return reloaded;
 			}
 			finally
 			{

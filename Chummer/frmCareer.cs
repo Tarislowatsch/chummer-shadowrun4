@@ -788,7 +788,7 @@ namespace Chummer
 				}
 			}
 			if (blnForceLowered)
-				SpiritControl.ShowForceLowered(SpiritForceMaximum());
+				SpiritControl.ShowForceLowered(SpiritForceMaximum(), _objCharacter.FileName);
 
 			// Populate Technomancer Sprites.
 			i = -1;
@@ -1292,7 +1292,8 @@ namespace Chummer
 
 			UpdateCharacterInfo();
 
-			_blnIsDirty = false;
+			// A lowered spirit Force stays dirty: else the save keeps the old Force.
+			_blnIsDirty = blnForceLowered;
 			UpdateWindowTitle(false);
 			RefreshPasteStatus();
 

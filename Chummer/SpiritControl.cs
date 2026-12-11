@@ -398,9 +398,11 @@ namespace Chummer
 		/// <summary>
 		/// One notice for a whole load, however many spirits it lowered to the limit.
 		/// </summary>
-		public static void ShowForceLowered(int intMaximum)
+		/// <param name="strFileName">Names the file in the title: the notice shows before its form does.</param>
+		public static void ShowForceLowered(int intMaximum, string strFileName)
 		{
-			MessageBox.Show(LanguageManager.Instance.GetString("Message_SpiritForceLowered").Replace("{0}", intMaximum.ToString()), LanguageManager.Instance.GetString("MessageTitle_SpiritForceLowered"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			string strTitle = LanguageManager.Instance.GetString("MessageTitle_SpiritForceLowered") + " - " + Path.GetFileName(strFileName);
+			MessageBox.Show(LanguageManager.Instance.GetString("Message_SpiritForceLowered").Replace("{0}", intMaximum.ToString()), strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>

@@ -731,7 +731,7 @@ namespace Chummer
 				}
 			}
 			if (blnForceLowered)
-				SpiritControl.ShowForceLowered(_objCharacter.SpiritForceMAG);
+				SpiritControl.ShowForceLowered(_objCharacter.SpiritForceMAG, _objCharacter.FileName);
 
 			// Populate Technomancer Sprites.
 			i = -1;
@@ -1189,7 +1189,8 @@ namespace Chummer
 
 			UpdateCharacterInfo();
 
-			_blnIsDirty = false;
+			// Stays dirty after a lowered spirit Force, as in frmCareer.
+			_blnIsDirty = blnForceLowered;
 			UpdateWindowTitle(false);
 			RefreshPasteStatus();
 
