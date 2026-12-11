@@ -125,6 +125,11 @@ foreach ($entry in $report.files.PSObject.Properties) {
         Where-Object { $path.EndsWith('/' + $_, [StringComparison]::OrdinalIgnoreCase) } |
         Select-Object -First 1
     if (-not $file) { continue }
+    # Line numbers from another commit would point at other code.
+    $source = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
+    if (($source -replace "`r`n", "`n") -cne ($entry.Value.source -replace "`r`n", "`n")) {
+        throw "$file differs from the report's source: check out the commit the report was made on."
+    }
     # - Stryker places a mutant only if it lies wholly inside a span
     # - safe mode marks whole methods as compile errors, changed or not
     $mutants = @($entry.Value.mutants | Where-Object {
@@ -134,13 +139,12 @@ foreach ($entry in $report.files.PSObject.Properties) {
     $counts = @{}
     foreach ($mutant in $mutants) {
         $counts[$mutant.status] = 1 + (Get-Count $counts $mutant.status)
+        # A block mutant spans a whole body: its first line alone counts.
         if ($mutant.status -ne 'CompileError') {
             if (-not $tested.ContainsKey($file)) {
                 $tested[$file] = New-Object 'System.Collections.Generic.HashSet[int]'
             }
-            foreach ($line in $mutant.location.start.line..$mutant.location.end.line) {
-                [void]$tested[$file].Add($line)
-            }
+            [void]$tested[$file].Add([int]$mutant.location.start.line)
         }
         if ($mutant.status -ne 'Survived') { continue }
         $replacement = ''
@@ -155,12 +159,23 @@ foreach ($entry in $report.files.PSObject.Properties) {
     $rows += "| ``$file`` | $($mutants.Count) | $($cells -join ' | ') | $other |"
 }
 
-# - Stryker 4.16 mutates no plain assignment: such a line passes unchecked
-# - blank, comment and brace-only lines carry nothing to mutate
+# Why lines go unmutated: docs/BUILDING.md, "Lines without a mutant".
+$nothingToMutate = '^\s*(' + (@(
+    '',
+    '(//|/\*|\*(\s|/|$)|#).*',
+    '\[[^\]]*\]',
+    '[{}();,\s]+',
+    '\}?\s*(else|try|finally)\s*\{?'
+) -join '|') + ')\s*$'
 $unmutated = @(foreach ($file in @($changed.Keys | Sort-Object)) {
     $text = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
+    $last = ($changed[$file] | Measure-Object -Maximum).Maximum
+    if ($last -gt $text.Count) {
+        throw "$file has $($text.Count) lines, the diff names line ${last}: " +
+            "check out the report's commit."
+    }
     $lines = @($changed[$file] | Where-Object {
-        $text[$_ - 1] -notmatch '^\s*(//.*|[{}]+;?)?\s*$' -and
+        $text[$_ - 1] -cnotmatch $nothingToMutate -and
             -not ($tested.ContainsKey($file) -and $tested[$file].Contains([int]$_))
     })
     if ($lines) { "| ``$file`` | $(Format-Ranges $lines) |" }

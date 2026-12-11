@@ -439,8 +439,12 @@ job is not a required check.
   run's `mutation-report` artifact holds Stryker's HTML report.
 - **Lines without a mutant.** Stryker 4.16 does not mutate a plain assignment
   or a `return` of a value, so "all killed" says nothing about such a line.
-  The report lists every changed line on which no mutant was tested, leaving
-  out blank, comment and brace-only lines. Check those by hand as well.
+  The report lists every changed line on which no mutant starts that was
+  tested. A block mutant covers a whole body, so only its first line counts.
+  Left out are lines with nothing to mutate: blank lines, comments,
+  preprocessor lines, lone attributes, lines of only braces and punctuation,
+  and `else`, `try`, `finally`. A method signature still shows up. Check the
+  listed lines by hand as well.
 
 To run it locally, commit first: the script diffs against the base, Stryker
 builds the working tree. With a minimal Build Tools install, set
@@ -453,12 +457,20 @@ MSBuild itself.
 ```
 
 To read a CI run's report without running Stryker, download its artifact and
-check out the commit the run tested: the line numbers must match.
+use the same setup as the job: it runs on the pull request's merge commit
+with `-Base HEAD^1`. A branch checkout with `-Base main` shifts the lines once
+`main` has moved. The script stops if a file differs from the report's source.
 
 ```
 gh run download <run id> -n mutation-report -D <folder>
-.\tools\ci\Mutation.ps1 -Base <base> -FromReport <folder>\mutation-report.json
+git fetch origin pull/<number>/merge
+git checkout FETCH_HEAD
+.\tools\ci\Mutation.ps1 -Base HEAD^1 -FromReport <folder>\mutation-report.json
 ```
+
+After the merge the merge ref may no longer exist. The squash commit holds the
+same lines: check it out and use `-Base HEAD^1` as well, as long as no
+other change to those files came between.
 
 ### The runtime content check
 
