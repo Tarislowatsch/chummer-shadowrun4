@@ -13,8 +13,6 @@ namespace Chummer.GoldenMaster.Tests
 		// - a listed fixture that prints fails its test
 		internal static readonly Dictionary<string, Type> KnownPrintFailures = new Dictionary<string, Type>
 		{
-			// Legacy save: every techprogram has an empty <skill />.
-			{ @"examples\Technomancer.chum", typeof(NullReferenceException) },
 		};
 
 		// Exact count: a lost or added fixture must be a deliberate change.
