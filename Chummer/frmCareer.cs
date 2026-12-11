@@ -782,7 +782,7 @@ namespace Chummer
 					else
 						objSpiritControl.ForceMaximum = intCharacterMAG * 2;
 					objSpiritControl.CritterName = objSpirit.CritterName;
-					objSpiritControl.Force = objSpirit.Force;
+					objSpiritControl.Force = Math.Min(objSpirit.Force, objSpiritControl.ForceMaximum);
 					objSpiritControl.Bound = objSpirit.Bound;
 					objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
 

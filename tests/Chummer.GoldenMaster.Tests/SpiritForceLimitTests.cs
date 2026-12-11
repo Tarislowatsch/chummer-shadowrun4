@@ -24,6 +24,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(false, 2, 2, "2/2")]
 		[InlineData(false, 0, 3, "1/1")]
 		[InlineData(true, 2, 5, "5/5")]
+		[InlineData(false, 2, 4, "2/2")]
 		public void CreationLoadsASavedSpirit(bool totalMagic, int magicianShare, int force, string expected)
 		{
 			string[] spirits = Reopen(Creation, (form, character) =>
@@ -36,22 +37,10 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { expected }, spirits);
 		}
 
-		[Fact]
-		public void CreationLoadThrowsOnAForceAboveTheLimit()
-		{
-			Exception error = ReopenError(Creation, (form, character) =>
-			{
-				SpiritForms.Add(form);
-				MysticAdept(character, 2);
-				character.Spirits.Last().Force = 4;
-			});
-
-			Assert.IsType<ArgumentOutOfRangeException>(error);
-		}
-
 		// Bandril has MAG 6 and two spirits of Force 5.
 		[Theory]
 		[InlineData(NoShare, 5, "12/5")]
+		[InlineData(NoShare, 13, "12/12")]
 		[InlineData(2, 4, "4/4")]
 		[InlineData(0, 1, "2/0")]
 		public void CareerLoadsASavedSpirit(int magicianShare, int force, string expected)
@@ -64,14 +53,6 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			Assert.Equal(new[] { expected, expected }, spirits);
-		}
-
-		[Fact]
-		public void CareerLoadThrowsOnAForceAboveTheLimit()
-		{
-			Exception error = ReopenError(Career, (form, character) => character.Spirits.First().Force = 13);
-
-			Assert.IsType<ArgumentOutOfRangeException>(error);
 		}
 
 		[Theory]
@@ -124,22 +105,6 @@ namespace Chummer.GoldenMaster.Tests
 		// - totalMagic is set as the save's settings file would set it
 		private static string[] Reopen(string fixture, Action<Form, Character> change, bool totalMagic = false)
 		{
-			string[] spirits = null;
-			FormHost.Result result = Resaved(fixture, change, totalMagic, form => spirits = Describe(form));
-			Rethrow(result);
-			return spirits;
-		}
-
-		private static Exception ReopenError(string fixture, Action<Form, Character> change)
-		{
-			FormHost.Result result = Resaved(fixture, change, false, form => { });
-			Assert.NotNull(result.Error);
-			return result.Error;
-		}
-
-		private static FormHost.Result Resaved(string fixture, Action<Form, Character> change, bool totalMagic,
-			Action<Form> whileOpen)
-		{
 			string name = "SpiritForceLimit." + Guid.NewGuid().ToString("N") + ".chum";
 			string saved = Path.Combine(Path.GetTempPath(), name);
 			try
@@ -150,11 +115,13 @@ namespace Chummer.GoldenMaster.Tests
 					character.FileName = saved;
 					character.Save();
 				});
-				return FormHost.Shared.Open(saved, (form, character) =>
+				string[] spirits = null;
+				Rethrow(FormHost.Shared.Open(saved, (form, character) =>
 				{
-					whileOpen(form);
+					spirits = Describe(form);
 					return null;
-				}, loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic);
+				}, loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic));
+				return spirits;
 			}
 			finally
 			{
