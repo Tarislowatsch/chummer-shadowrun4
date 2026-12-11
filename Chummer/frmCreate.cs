@@ -718,15 +718,7 @@ namespace Chummer
 
 					objSpiritControl.SpiritName = objSpirit.Name;
 					objSpiritControl.ServicesOwed = objSpirit.ServicesOwed;
-					if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
-					{
-						if (_objOptions.SpiritForceBasedOnTotalMAG)
-							objSpiritControl.ForceMaximum = _objCharacter.MAG.TotalValue;
-						else
-							objSpiritControl.ForceMaximum = _objCharacter.MAGMagician;
-					}
-					else
-						objSpiritControl.ForceMaximum = _objCharacter.MAG.TotalValue;
+					objSpiritControl.ForceMaximum = _objCharacter.SpiritForceMAG;
 					objSpiritControl.CritterName = objSpirit.CritterName;
 					// A save from other settings may lie above the limit: the field would throw.
 					objSpiritControl.Force = Math.Min(objSpirit.Force, objSpiritControl.ForceMaximum);
@@ -5704,7 +5696,7 @@ namespace Chummer
 			objSpiritControl.DeleteSpirit += objSpirit_DeleteSpirit;
 			objSpiritControl.FileNameChanged += objSpirit_FileNameChanged;
 
-			int intMaximum = SpiritForceMaximum();
+			int intMaximum = _objCharacter.SpiritForceMAG;
 			objSpiritControl.ForceMaximum = intMaximum;
 			objSpiritControl.Force = intMaximum;
 			objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
@@ -5714,22 +5706,6 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
-		}
-
-		/// <summary>
-		/// Highest Force a bound spirit may have in creation: the magician's MAG.
-		/// </summary>
-		private int SpiritForceMaximum()
-		{
-			if (_objOptions.SpiritForceBasedOnTotalMAG)
-				return _objCharacter.MAG.TotalValue;
-
-			int intMAG = _objCharacter.MAG.TotalValue;
-			if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
-				intMAG = _objCharacter.MAGMagician;
-			if (intMAG == 0)
-				intMAG = 1;
-			return intMAG;
 		}
 
 		private void cmdAddSprite_Click(object sender, EventArgs e)
@@ -16430,7 +16406,7 @@ namespace Chummer
 				// If MAG is enabled, update the Force limit for Spirits and Adept Powers.
 				if (_objCharacter.MAGEnabled)
 				{
-					int intMaximum = SpiritForceMaximum();
+					int intMaximum = _objCharacter.SpiritForceMAG;
 					foreach (SpiritControl objSpiritControl in panSpirits.Controls)
 					{
 						// - a Force at the old maximum follows the new one
@@ -20885,7 +20861,7 @@ namespace Chummer
 					objSpiritControl.DeleteSpirit += objSpirit_DeleteSpirit;
 
 					objSpiritControl.SpiritName = objXmlSpirit["name"].InnerText;
-					int intMaximum = SpiritForceMaximum();
+					int intMaximum = _objCharacter.SpiritForceMAG;
 					objSpiritControl.ForceMaximum = intMaximum;
 					objSpiritControl.Force = Math.Min(Convert.ToInt32(objXmlSpirit["force"].InnerText), intMaximum);
 					objSpiritControl.ServicesOwed = Convert.ToInt32(objXmlSpirit["services"].InnerText);

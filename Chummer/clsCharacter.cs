@@ -3448,6 +3448,25 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// MAG that limits a bound spirit's Force: the limit in creation, half of it in career.
+		/// </summary>
+		public int SpiritForceMAG
+		{
+			get
+			{
+				if (_objOptions.SpiritForceBasedOnTotalMAG)
+					return MAG.TotalValue;
+
+				int intMAG = MAG.TotalValue;
+				if (AdeptEnabled && MagicianEnabled)
+					intMAG = MAGMagician;
+				if (intMAG == 0)
+					intMAG = 1;
+				return intMAG;
+			}
+		}
+
+		/// <summary>
 		/// Magician's Tradition.
 		/// </summary>
 		public string MagicTradition

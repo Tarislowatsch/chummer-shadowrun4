@@ -42,7 +42,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(NoShare, 5, "12/5")]
 		[InlineData(NoShare, 13, "12/12")]
 		[InlineData(2, 4, "4/4")]
-		[InlineData(0, 1, "2/0")]
+		[InlineData(0, 1, "2/1")]
 		public void CareerLoadsASavedSpirit(int magicianShare, int force, string expected)
 		{
 			string[] spirits = Reopen(Career, (form, character) =>
