@@ -382,7 +382,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sets the limit, then the saved Force moved into the field's range.
+		/// Sets the limit, then moves the saved Force into the field's range.
 		/// Returns whether the saved Force lay above the limit.
 		/// </summary>
 		public bool LoadForce(int intForce, int intMaximum)
@@ -403,10 +403,9 @@ namespace Chummer
 		/// <param name="strFileName">Named in the title: the notice shows before its form.</param>
 		public static void ShowForceLowered(int intMaximum, string strFileName)
 		{
-			LanguageManager objLanguage = LanguageManager.Instance;
-			string strText = objLanguage.GetString("Message_SpiritForceLowered")
+			string strText = LanguageManager.Instance.GetString("Message_SpiritForceLowered")
 				.Replace("{0}", intMaximum.ToString());
-			string strTitle = objLanguage.GetString("MessageTitle_SpiritForceLowered")
+			string strTitle = LanguageManager.Instance.GetString("MessageTitle_SpiritForceLowered")
 				+ " - " + Path.GetFileName(strFileName);
 			MessageBox.Show(strText, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
