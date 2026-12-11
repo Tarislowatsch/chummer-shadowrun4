@@ -119,6 +119,7 @@ $report = Get-Content -LiteralPath $reportFile -Raw -Encoding UTF8 | ConvertFrom
 $rows = @()
 $survivors = @()
 $tested = @{}
+$inReport = @{}
 foreach ($entry in $report.files.PSObject.Properties) {
     $path = $entry.Name.Replace('\', '/')
     $file = $changed.Keys |
@@ -130,6 +131,7 @@ foreach ($entry in $report.files.PSObject.Properties) {
     if (($source -replace "`r`n", "`n") -cne ($entry.Value.source -replace "`r`n", "`n")) {
         throw "$file differs from the report's source: check out the commit the report was made on."
     }
+    $inReport[$file] = $true
     # - Stryker places a mutant only if it lies wholly inside a span
     # - safe mode marks whole methods as compile errors, changed or not
     $mutants = @($entry.Value.mutants | Where-Object {
@@ -139,8 +141,9 @@ foreach ($entry in $report.files.PSObject.Properties) {
     $counts = @{}
     foreach ($mutant in $mutants) {
         $counts[$mutant.status] = 1 + (Get-Count $counts $mutant.status)
-        # A block mutant spans a whole body: its first line alone counts.
-        if ($mutant.status -ne 'CompileError') {
+        # - only a mutant a test ran against counts
+        # - only its first line: a block mutant spans a whole body
+        if ($mutant.status -in 'Killed', 'Survived', 'Timeout') {
             if (-not $tested.ContainsKey($file)) {
                 $tested[$file] = New-Object 'System.Collections.Generic.HashSet[int]'
             }
@@ -162,18 +165,18 @@ foreach ($entry in $report.files.PSObject.Properties) {
 # Why lines go unmutated: docs/BUILDING.md, "Lines without a mutant".
 $nothingToMutate = '^\s*(' + (@(
     '',
-    '(//|/\*|\*(\s|/|$)|#).*',
-    '\[[^\]]*\]',
+    '(//|/\*|#).*',
+    '\[.*\]',
     '[{}();,\s]+',
-    '\}?\s*(else|try|finally)\s*\{?'
+    '\}?\s*(else|try|finally|do|catch(\s*\(.*\))?)\s*\{?'
 ) -join '|') + ')\s*$'
 $unmutated = @(foreach ($file in @($changed.Keys | Sort-Object)) {
-    $text = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
-    $last = ($changed[$file] | Measure-Object -Maximum).Maximum
-    if ($last -gt $text.Count) {
-        throw "$file has $($text.Count) lines, the diff names line ${last}: " +
-            "check out the report's commit."
+    # A file outside the report cannot be matched to the report's lines.
+    if ($FromReport -and -not $inReport.ContainsKey($file)) {
+        "| ``$file`` | not in the report, check every changed line |"
+        continue
     }
+    $text = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
     $lines = @($changed[$file] | Where-Object {
         $text[$_ - 1] -cnotmatch $nothingToMutate -and
             -not ($tested.ContainsKey($file) -and $tested[$file].Contains([int]$_))

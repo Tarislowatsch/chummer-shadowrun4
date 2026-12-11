@@ -439,12 +439,16 @@ job is not a required check.
   run's `mutation-report` artifact holds Stryker's HTML report.
 - **Lines without a mutant.** Stryker 4.16 does not mutate a plain assignment
   or a `return` of a value, so "all killed" says nothing about such a line.
-  The report lists every changed line on which no mutant starts that was
-  tested. A block mutant covers a whole body, so only its first line counts.
-  Left out are lines with nothing to mutate: blank lines, comments,
-  preprocessor lines, lone attributes, lines of only braces and punctuation,
-  and `else`, `try`, `finally`. A method signature still shows up. Check the
-  listed lines by hand as well.
+  The report lists every changed line on which no killed, surviving or timed
+  out mutant starts. A block mutant covers a whole body, so only its first
+  line counts. Left out are lines with nothing to mutate: blank lines, lines
+  starting a comment, preprocessor lines, lone attributes, lines of only
+  braces and punctuation, and `else`, `try`, `catch`, `finally`, `do`. The
+  filter reads one line at a time: method signatures, the inner lines of a
+  `/* */` comment and of a verbatim string still show up. That noise is
+  accepted, a hidden code line would not be. Check the listed lines by hand.
+  Stryker leaves out generated files such as `*.Designer.cs`; read from
+  `-FromReport`, such a file shows up as "not in the report".
 
 To run it locally, commit first: the script diffs against the base, Stryker
 builds the working tree. With a minimal Build Tools install, set
