@@ -437,6 +437,10 @@ job is not a required check.
   search loop that finds at most one match changes nothing. Check each one by
   hand. The report lists them with line, mutator and replacement, and the
   run's `mutation-report` artifact holds Stryker's HTML report.
+- **Lines without a mutant.** Stryker 4.16 does not mutate a plain assignment
+  or a `return` of a value, so "all killed" says nothing about such a line.
+  The report lists every changed line on which no mutant was tested, leaving
+  out blank, comment and brace-only lines. Check those by hand as well.
 
 To run it locally, commit first: the script diffs against the base, Stryker
 builds the working tree. With a minimal Build Tools install, set
@@ -446,6 +450,14 @@ MSBuild itself.
 
 ```
 .\tools\ci\Mutation.ps1 -Base main -MSBuildPath <path to MSBuild.exe>
+```
+
+To read a CI run's report without running Stryker, download its artifact and
+check out the commit the run tested: the line numbers must match.
+
+```
+gh run download <run id> -n mutation-report -D <folder>
+.\tools\ci\Mutation.ps1 -Base <base> -FromReport <folder>\mutation-report.json
 ```
 
 ### The runtime content check
