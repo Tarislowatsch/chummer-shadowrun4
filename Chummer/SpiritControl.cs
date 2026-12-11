@@ -383,12 +383,24 @@ namespace Chummer
 
 		/// <summary>
 		/// Force from a save, moved into the field's range: set ForceMaximum first.
+		/// Returns whether the saved Force lay above the limit.
 		/// </summary>
-		public void LoadForce(int intForce)
+		public bool LoadForce(int intForce)
 		{
 			// - a save from other settings may lie above the limit
 			// - an old career load dropped the force to 0, below the field's minimum
-			Force = Convert.ToInt32(Math.Max(nudForce.Minimum, Math.Min(intForce, nudForce.Maximum)));
+			// - only a lowered force counts: raising 0 repairs that old load
+			int intLoaded = Convert.ToInt32(Math.Max(nudForce.Minimum, Math.Min(intForce, nudForce.Maximum)));
+			Force = intLoaded;
+			return intForce > intLoaded;
+		}
+
+		/// <summary>
+		/// One notice for a whole load, however many spirits it lowered to the limit.
+		/// </summary>
+		public static void ShowForceLowered(int intMaximum)
+		{
+			MessageBox.Show(LanguageManager.Instance.GetString("Message_SpiritForceLowered").Replace("{0}", intMaximum.ToString()), LanguageManager.Instance.GetString("MessageTitle_SpiritForceLowered"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>

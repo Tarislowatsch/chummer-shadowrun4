@@ -1096,6 +1096,14 @@
 			<text>助力数</text>
 		</string>
 		<string>
+			<key>Message_SpiritForceLowered</key>
+			<text>上限{0}を超えるフォースの精霊がいたため、{0}に下げられました。</text>
+		</string>
+		<string>
+			<key>MessageTitle_SpiritForceLowered</key>
+			<text>精霊のフォース</text>
+		</string>
+		<string>
 			<key>Message_SpriteServices</key>
 			<text>スプライトはあなたのコンパイル技能の技能値より多くのタスクを保有できません.</text>
 		</string>

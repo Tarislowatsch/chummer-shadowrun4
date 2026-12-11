@@ -701,6 +701,7 @@ namespace Chummer
 
 			// Populate Magician Spirits.
 			i = -1;
+			bool blnForceLowered = false;
 			foreach (Spirit objSpirit in _objCharacter.Spirits)
 			{
 				if (objSpirit.EntityType == SpiritType.Spirit)
@@ -720,7 +721,8 @@ namespace Chummer
 					objSpiritControl.ServicesOwed = objSpirit.ServicesOwed;
 					objSpiritControl.ForceMaximum = _objCharacter.SpiritForceMAG;
 					objSpiritControl.CritterName = objSpirit.CritterName;
-					objSpiritControl.LoadForce(objSpirit.Force);
+					if (objSpiritControl.LoadForce(objSpirit.Force))
+						blnForceLowered = true;
 					objSpiritControl.Bound = objSpirit.Bound;
 					objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
 
@@ -728,6 +730,8 @@ namespace Chummer
 					panSpirits.Controls.Add(objSpiritControl);
 				}
 			}
+			if (blnForceLowered)
+				SpiritControl.ShowForceLowered(_objCharacter.SpiritForceMAG);
 
 			// Populate Technomancer Sprites.
 			i = -1;

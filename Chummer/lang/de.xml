@@ -936,6 +936,14 @@
 			<text>Geschuldete Dienste</text>
 		</string>
 		<string>
+			<key>Message_SpiritForceLowered</key>
+			<text>Mindestens ein Geist hatte eine Macht über der Grenze {0}: sie wurde auf {0} gesenkt.</text>
+		</string>
+		<string>
+			<key>MessageTitle_SpiritForceLowered</key>
+			<text>Macht des Geistes</text>
+		</string>
+		<string>
 			<key>Message_SpriteServices</key>
 			<text>Ein Sprite kann Ihnen nicht mehr Dienste schulden, als Ihrem aktuellen Fertigkeitswert in Kompilieren entspricht.</text>
 		</string>

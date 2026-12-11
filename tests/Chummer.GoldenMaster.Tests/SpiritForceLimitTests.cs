@@ -21,42 +21,50 @@ namespace Chummer.GoldenMaster.Tests
 		// - Combat Mage has MAG 5
 		// - no fixture in creation has a spirit: the test adds and saves one
 		[Theory]
-		[InlineData(false, NoShare, 3, "5/3")]
-		[InlineData(false, 2, 2, "2/2")]
-		[InlineData(false, 0, 3, "1/1")]
-		[InlineData(true, 2, 5, "5/5")]
-		[InlineData(false, 2, 4, "2/2")]
-		[InlineData(false, NoShare, 0, "5/1")]
-		public void CreationLoadsASavedSpirit(bool totalMagic, int magicianShare, int force, string expected)
+		[InlineData(false, NoShare, 3, "5/3", false)]
+		[InlineData(false, NoShare, 5, "5/5", false)]
+		[InlineData(false, 2, 2, "2/2", false)]
+		[InlineData(false, 0, 3, "1/1", true)]
+		[InlineData(true, 2, 5, "5/5", false)]
+		[InlineData(false, 2, 4, "2/2", true)]
+		[InlineData(false, NoShare, 0, "5/1", false)]
+		public void CreationLoadsASavedSpirit(bool totalMagic, int magicianShare, int force, string expected,
+			bool lowered)
 		{
+			string[] notices;
 			string[] spirits = Reopen(Creation, (form, character) =>
 			{
 				SpiritForms.Add(form);
 				MysticAdept(character, magicianShare);
 				character.Spirits.Last().Force = force;
-			}, totalMagic);
+			}, out notices, totalMagic);
 
 			Assert.Equal(new[] { expected }, spirits);
+			AssertLowered(notices, lowered, expected);
 		}
 
 		// Bandril has MAG 6 and two spirits of Force 5.
 		[Theory]
-		[InlineData(NoShare, 5, "12/5")]
-		[InlineData(NoShare, 13, "12/12")]
-		[InlineData(2, 4, "4/4")]
-		[InlineData(0, 1, "2/1")]
-		[InlineData(0, 0, "2/1")]
-		[InlineData(NoShare, 0, "12/1")]
-		public void CareerLoadsASavedSpirit(int magicianShare, int force, string expected)
+		[InlineData(NoShare, 5, "12/5", false)]
+		[InlineData(NoShare, 12, "12/12", false)]
+		[InlineData(NoShare, 13, "12/12", true)]
+		[InlineData(2, 4, "4/4", false)]
+		[InlineData(2, 6, "4/4", true)]
+		[InlineData(0, 1, "2/1", false)]
+		[InlineData(0, 0, "2/1", false)]
+		[InlineData(NoShare, 0, "12/1", false)]
+		public void CareerLoadsASavedSpirit(int magicianShare, int force, string expected, bool lowered)
 		{
+			string[] notices;
 			string[] spirits = Reopen(Career, (form, character) =>
 			{
 				MysticAdept(character, magicianShare);
 				foreach (Spirit spirit in character.Spirits)
 					spirit.Force = force;
-			});
+			}, out notices);
 
 			Assert.Equal(new[] { expected, expected }, spirits);
+			AssertLowered(notices, lowered, expected);
 		}
 
 		[Theory]
@@ -105,9 +113,20 @@ namespace Chummer.GoldenMaster.Tests
 			character.MAGMagician = magicianShare;
 		}
 
+		// One notice for the whole load, naming the limit.
+		private static void AssertLowered(string[] notices, bool lowered, string expected)
+		{
+			string limit = expected.Substring(expected.IndexOf('/') + 1);
+			string text = "One or more spirits had a Force above the limit of " + limit + ":";
+			Assert.Equal(lowered ? 1 : 0, notices.Length);
+			Assert.All(notices, notice => Assert.Contains(text, notice));
+		}
+
 		// - change runs on the fixture, then the save opens in a new form
 		// - totalMagic is set as the save's settings file would set it
-		private string[] Reopen(string fixture, Action<Form, Character> change, bool totalMagic = false)
+		// - notices are the dialogs of the reopened form: the hook dismisses each with OK
+		private string[] Reopen(string fixture, Action<Form, Character> change, out string[] notices,
+			bool totalMagic = false)
 		{
 			string saved = Path.Combine(scratchDirectory, Guid.NewGuid().ToString("N") + ".chum");
 			try
@@ -119,8 +138,10 @@ namespace Chummer.GoldenMaster.Tests
 					character.Save();
 				});
 				string[] spirits = null;
-				FormHost.Shared.OpenChecked(saved, (form, character) => spirits = Describe(form),
+				FormHost.Result reopened = FormHost.Shared.OpenChecked(saved,
+					(form, character) => spirits = Describe(form), answer: dialog => false,
 					loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic);
+				notices = reopened.DialogTexts;
 				return spirits;
 			}
 			finally

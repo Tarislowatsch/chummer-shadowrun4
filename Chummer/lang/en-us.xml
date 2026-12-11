@@ -1094,6 +1094,14 @@
 			<text>Services Owed</text>
 		</string>
 		<string>
+			<key>Message_SpiritForceLowered</key>
+			<text>One or more spirits had a Force above the limit of {0}: it has been lowered to {0}.</text>
+		</string>
+		<string>
+			<key>MessageTitle_SpiritForceLowered</key>
+			<text>Spirit Force</text>
+		</string>
+		<string>
 			<key>Message_SpriteServices</key>
 			<text>A Sprite cannot owe more tasks than your current Compiling Skill Rating.</text>
 		</string>
