@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using System.Xml;
@@ -66,7 +65,7 @@ namespace Chummer.GoldenMaster.Tests
 			Spirit[] spirits = AddKit(afterwards: (form, character) =>
 			{
 				SetMagic(form, 6);
-				maximums = SpiritControls(form).Select(control => control.ForceMaximum).ToArray();
+				maximums = SpiritForms.Controls(form).Select(control => control.ForceMaximum).ToArray();
 			});
 
 			Assert.All(maximums, maximum => Assert.Equal(6, maximum));
@@ -79,7 +78,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			bool[] enabled = null;
 			AddKit(afterwards: (form, character) =>
-				enabled = SpiritControls(form).Select(ForceEnabled).ToArray());
+				enabled = SpiritForms.Controls(form).Select(ForceEnabled).ToArray());
 
 			Assert.Equal(KitSpirits().Length, enabled.Length);
 			Assert.All(enabled, Assert.True);
@@ -92,7 +91,7 @@ namespace Chummer.GoldenMaster.Tests
 			bool enabled = false;
 			Open((form, character) =>
 			{
-				SpiritControl control = AddSpirit(form);
+				SpiritControl control = SpiritForms.Add(form);
 				force = control.Force;
 				maximum = control.ForceMaximum;
 				enabled = ForceEnabled(control);
@@ -109,7 +108,7 @@ namespace Chummer.GoldenMaster.Tests
 			List<int> forces = new List<int>();
 			Open((form, character) =>
 			{
-				SpiritControl control = AddSpirit(form);
+				SpiritControl control = SpiritForms.Add(form);
 				SetMagic(form, 2);
 				forces.Add(control.Force);
 				SetMagic(form, 5);
@@ -150,7 +149,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
 				character.AdeptEnabled = true;
 				character.MAGMagician = magicianShare;
-				maximum = AddSpirit(form).ForceMaximum;
+				maximum = SpiritForms.Add(form).ForceMaximum;
 			});
 
 			Assert.Equal(expected, maximum);
@@ -209,19 +208,6 @@ namespace Chummer.GoldenMaster.Tests
 			return result;
 		}
 
-		// The Add button on the Magician tab.
-		private static SpiritControl AddSpirit(Form form)
-		{
-			typeof(frmCreate).GetMethod("cmdAddSpirit_Click", BindingFlags.NonPublic | BindingFlags.Instance)
-				.Invoke(form, new object[] { null, EventArgs.Empty });
-			return SpiritControls(form).Last();
-		}
-
-		private static SpiritControl[] SpiritControls(Form form)
-		{
-			return FormHost.ControlField<Panel>(form, "panSpirits").Controls.Cast<SpiritControl>().ToArray();
-		}
-
 		// Through the field, as a user would: its handler updates the form.
 		private static void SetMagic(Form form, int magic)
 		{
@@ -251,9 +237,7 @@ namespace Chummer.GoldenMaster.Tests
 					FormHost.ControlField<ListBox>(dialog, "lstKits").SelectedValue = Kit;
 					TreeView contents = FormHost.ControlField<TreeView>(dialog, "treContents");
 					preview.AddRange(SpiritLines(contents));
-					MethodInfo ok = typeof(frmSelectPACKSKit).GetMethod(
-						"cmdOK_Click", BindingFlags.NonPublic | BindingFlags.Instance);
-					ok.Invoke(dialog, new object[] { null, EventArgs.Empty });
+					FormHost.Click(dialog, "cmdOK_Click");
 				}
 				catch
 				{

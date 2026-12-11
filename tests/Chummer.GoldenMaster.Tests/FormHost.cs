@@ -67,14 +67,15 @@ namespace Chummer.GoldenMaster.Tests
 			return Open(relativePath, (form, character) => Fixtures.PrintLoaded(character));
 		}
 
-		// Runs on the form's thread while the form is still open.
+		// - runs on the form's thread while the form is still open
+		// - loaded runs between Character.Load and the form's Load, as a settings file would
 		public Result Open(string relativePath, Func<Form, Character, string> whileOpen,
-			Func<Form, bool> answer = null)
+			Func<Form, bool> answer = null, Action<Character> loaded = null)
 		{
 			return Run(relativePath, result =>
 			{
 				result.Answer = answer;
-				return OpenFixture(relativePath, whileOpen, result);
+				return OpenFixture(relativePath, whileOpen, loaded, result);
 			});
 		}
 
@@ -217,7 +218,8 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		private static string OpenFixture(
-			string relativePath, Func<Form, Character, string> whileOpen, Result result)
+			string relativePath, Func<Form, Character, string> whileOpen, Action<Character> loaded,
+			Result result)
 		{
 			Form form = null;
 			// - stands in for frmMain's toolStrip: Load merges into a strip of that name
@@ -226,6 +228,8 @@ namespace Chummer.GoldenMaster.Tests
 			try
 			{
 				Character character = Fixtures.Load(relativePath, new RecordingMugshotStore());
+				if (loaded != null)
+					loaded(character);
 				if (character.Created)
 				{
 					QuietCareer career = new QuietCareer(character);
@@ -272,18 +276,32 @@ namespace Chummer.GoldenMaster.Tests
 			return ControlField<bool>(form, "_blnIsDirty");
 		}
 
-		// Searched upwards: the Quiet subclasses declare no fields of their own.
 		internal static T ControlField<T>(Control control, string name)
+		{
+			FieldInfo field = Declared(control, "field " + name, (type, flags) => type.GetField(name, flags));
+			return (T)field.GetValue(control);
+		}
+
+		// A private event handler, called as its control would call it.
+		internal static void Click(Control control, string handler)
+		{
+			MethodInfo method = Declared(control, "method " + handler,
+				(type, flags) => type.GetMethod(handler, flags));
+			method.Invoke(control, new object[] { null, EventArgs.Empty });
+		}
+
+		// Searched upwards: the Quiet subclasses declare no members of their own.
+		private static T Declared<T>(Control control, string what, Func<Type, BindingFlags, T> find)
+			where T : MemberInfo
 		{
 			BindingFlags instance = BindingFlags.NonPublic | BindingFlags.Instance;
 			for (Type type = control.GetType(); type != null; type = type.BaseType)
 			{
-				FieldInfo field = type.GetField(name, instance);
-				if (field != null)
-					return (T)field.GetValue(control);
+				T member = find(type, instance);
+				if (member != null)
+					return member;
 			}
-			throw new InvalidOperationException(
-				control.GetType().Name + " has no field " + name + ".");
+			throw new InvalidOperationException(control.GetType().Name + " has no " + what + ".");
 		}
 
 		private static string WindowText(IntPtr hwnd)
