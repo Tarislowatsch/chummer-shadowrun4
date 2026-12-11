@@ -1090,6 +1090,14 @@
 			<text>Services dûs</text>
 		</string>
 		<string>
+			<key>Message_SpiritForceLowered</key>
+			<text>Au moins un esprit avait une Puissance supérieure à la limite de {0} : elle a été réduite à {0}.</text>
+		</string>
+		<string>
+			<key>MessageTitle_SpiritForceLowered</key>
+			<text>Puissance de l'esprit</text>
+		</string>
+		<string>
 			<key>Message_SpriteServices</key>
 			<text>Le nombre de tâches dûes par un sprite ne peut dépasser votre indice de compétence de Compilation.</text>
 		</string>

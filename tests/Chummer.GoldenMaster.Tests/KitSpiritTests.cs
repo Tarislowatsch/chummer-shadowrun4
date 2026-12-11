@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection;
-using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -66,7 +64,7 @@ namespace Chummer.GoldenMaster.Tests
 			Spirit[] spirits = AddKit(afterwards: (form, character) =>
 			{
 				SetMagic(form, 6);
-				maximums = SpiritControls(form).Select(control => control.ForceMaximum).ToArray();
+				maximums = SpiritForms.Controls(form).Select(control => control.ForceMaximum).ToArray();
 			});
 
 			Assert.All(maximums, maximum => Assert.Equal(6, maximum));
@@ -79,7 +77,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			bool[] enabled = null;
 			AddKit(afterwards: (form, character) =>
-				enabled = SpiritControls(form).Select(ForceEnabled).ToArray());
+				enabled = SpiritForms.Controls(form).Select(ForceEnabled).ToArray());
 
 			Assert.Equal(KitSpirits().Length, enabled.Length);
 			Assert.All(enabled, Assert.True);
@@ -90,9 +88,9 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			int force = 0, maximum = 0;
 			bool enabled = false;
-			Open((form, character) =>
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
-				SpiritControl control = AddSpirit(form);
+				SpiritControl control = SpiritForms.Add(form);
 				force = control.Force;
 				maximum = control.ForceMaximum;
 				enabled = ForceEnabled(control);
@@ -107,9 +105,9 @@ namespace Chummer.GoldenMaster.Tests
 		public void AForceAtMagicFollowsMagic()
 		{
 			List<int> forces = new List<int>();
-			Open((form, character) =>
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
-				SpiritControl control = AddSpirit(form);
+				SpiritControl control = SpiritForms.Add(form);
 				SetMagic(form, 2);
 				forces.Add(control.Force);
 				SetMagic(form, 5);
@@ -145,12 +143,11 @@ namespace Chummer.GoldenMaster.Tests
 			bool totalMagic, int magicianShare, int expected)
 		{
 			int maximum = 0;
-			Open((form, character) =>
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
-				character.AdeptEnabled = true;
-				character.MAGMagician = magicianShare;
-				maximum = AddSpirit(form).ForceMaximum;
+				SpiritForms.MysticAdept(character, magicianShare);
+				maximum = SpiritForms.Add(form).ForceMaximum;
 			});
 
 			Assert.Equal(expected, maximum);
@@ -176,7 +173,7 @@ namespace Chummer.GoldenMaster.Tests
 			Action<Form, Character> afterwards = null, List<string> preview = null)
 		{
 			Spirit[] added = null;
-			FormHost.Result result = Open((form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				if (before != null)
 					before(form, character);
@@ -191,35 +188,6 @@ namespace Chummer.GoldenMaster.Tests
 				text.Substring(text.LastIndexOf("-> ", StringComparison.Ordinal) + 3)));
 			Assert.Equal(KitSpirits().Length, added.Length);
 			return added;
-		}
-
-		// - rethrows what the form threw
-		// - without an answer every dialog fails the test: it would be dismissed unseen
-		private static FormHost.Result Open(Action<Form, Character> whileOpen, Func<Form, bool> answer = null)
-		{
-			FormHost.Result result = FormHost.Shared.Open(Fixture, (form, character) =>
-			{
-				whileOpen(form, character);
-				return null;
-			}, answer);
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
-			if (answer == null)
-				Assert.Empty(result.DialogTexts);
-			return result;
-		}
-
-		// The Add button on the Magician tab.
-		private static SpiritControl AddSpirit(Form form)
-		{
-			typeof(frmCreate).GetMethod("cmdAddSpirit_Click", BindingFlags.NonPublic | BindingFlags.Instance)
-				.Invoke(form, new object[] { null, EventArgs.Empty });
-			return SpiritControls(form).Last();
-		}
-
-		private static SpiritControl[] SpiritControls(Form form)
-		{
-			return FormHost.ControlField<Panel>(form, "panSpirits").Controls.Cast<SpiritControl>().ToArray();
 		}
 
 		// Through the field, as a user would: its handler updates the form.
@@ -251,9 +219,7 @@ namespace Chummer.GoldenMaster.Tests
 					FormHost.ControlField<ListBox>(dialog, "lstKits").SelectedValue = Kit;
 					TreeView contents = FormHost.ControlField<TreeView>(dialog, "treContents");
 					preview.AddRange(SpiritLines(contents));
-					MethodInfo ok = typeof(frmSelectPACKSKit).GetMethod(
-						"cmdOK_Click", BindingFlags.NonPublic | BindingFlags.Instance);
-					ok.Invoke(dialog, new object[] { null, EventArgs.Empty });
+					FormHost.Click(dialog, "cmdOK_Click");
 				}
 				catch
 				{

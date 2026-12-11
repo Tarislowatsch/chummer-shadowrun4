@@ -382,6 +382,35 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Sets the limit, then moves the saved Force into the field's range.
+		/// Returns whether the saved Force lay above the limit.
+		/// </summary>
+		public bool LoadForce(int intForce, int intMaximum)
+		{
+			// - the limit comes in here: a lowered maximum writes the spirit's Force back
+			// - a save from other settings may lie above the limit
+			// - an old career load dropped the force to 0: raising it repairs silently
+			ForceMaximum = intMaximum;
+			decimal decClamped = Math.Min(intForce, nudForce.Maximum);
+			int intLoaded = Convert.ToInt32(Math.Max(nudForce.Minimum, decClamped));
+			Force = intLoaded;
+			return intForce > intLoaded;
+		}
+
+		/// <summary>
+		/// One notice for a whole load, however many spirits it lowered to the limit.
+		/// </summary>
+		/// <param name="strFileName">Named in the title: the notice shows before its form.</param>
+		public static void ShowForceLowered(int intMaximum, string strFileName)
+		{
+			string strText = LanguageManager.Instance.GetString("Message_SpiritForceLowered")
+				.Replace("{0}", intMaximum.ToString());
+			string strTitle = LanguageManager.Instance.GetString("MessageTitle_SpiritForceLowered")
+				+ " - " + Path.GetFileName(strFileName);
+			MessageBox.Show(strText, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+		}
+
+		/// <summary>
 		/// Whether or not the Spirit is Bound.
 		/// </summary>
 		public bool Bound

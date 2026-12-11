@@ -251,6 +251,24 @@ namespace Chummer.GoldenMaster.Tests
 			}
 		}
 
+		// A limit of 0 lowers the field's value, which writes the spirit's Force.
+		[Fact]
+		public void LoadForceReportsTheSavedForceLoweredToALimitOfZero()
+		{
+			Spirit spirit = new Spirit(new Character());
+			spirit.Force = 3;
+			bool lowered;
+			using (SpiritControl control = new SpiritControl())
+			{
+				control.SpiritObject = spirit;
+				control.ForceChanged += sender => { };
+				lowered = control.LoadForce(spirit.Force, 0);
+			}
+
+			Assert.True(lowered);
+			Assert.Equal(0, spirit.Force);
+		}
+
 		// - the control binds its list only on a shown form
 		// - returns the list offered after the last tradition
 		private static string[] Rebuild(Character character, SpiritType type, string name,

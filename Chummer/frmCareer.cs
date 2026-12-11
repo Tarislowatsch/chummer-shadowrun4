@@ -336,13 +336,11 @@ namespace Chummer
 			MetatypeSelected();
 
 			// If the character is a Mystic Adept, set the values for the Mystic Adept NUD.
-			int intCharacterMAG = _objCharacter.MAG.TotalValue;
 			if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
 			{
 				nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
 				nudMysticAdeptMAGMagician.Value = _objCharacter.MAGMagician;
 				lblMysticAdeptMAGAdept.Text = _objCharacter.MAGAdept.ToString();
-				intCharacterMAG = _objCharacter.MAGMagician;
 
 				lblMysticAdeptAssignment.Visible = true;
 				lblMysticAdeptAssignmentAdept.Visible = true;
@@ -760,6 +758,7 @@ namespace Chummer
 
 			// Populate Magician Spirits.
 			i = -1;
+			bool blnForceLowered = false;
 			foreach (Spirit objSpirit in _objCharacter.Spirits)
 			{
 				if (objSpirit.EntityType == SpiritType.Spirit)
@@ -777,12 +776,9 @@ namespace Chummer
 
 					objSpiritControl.SpiritName = objSpirit.Name;
 					objSpiritControl.ServicesOwed = objSpirit.ServicesOwed;
-					if (_objOptions.SpiritForceBasedOnTotalMAG)
-						objSpiritControl.ForceMaximum = _objCharacter.MAG.TotalValue * 2;
-					else
-						objSpiritControl.ForceMaximum = intCharacterMAG * 2;
 					objSpiritControl.CritterName = objSpirit.CritterName;
-					objSpiritControl.Force = objSpirit.Force;
+					if (objSpiritControl.LoadForce(objSpirit.Force, SpiritForceMaximum()))
+						blnForceLowered = true;
 					objSpiritControl.Bound = objSpirit.Bound;
 					objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
 
@@ -790,6 +786,8 @@ namespace Chummer
 					panSpirits.Controls.Add(objSpiritControl);
 				}
 			}
+			if (blnForceLowered)
+				SpiritControl.ShowForceLowered(SpiritForceMaximum(), _objCharacter.FileName);
 
 			// Populate Technomancer Sprites.
 			i = -1;
@@ -1293,7 +1291,8 @@ namespace Chummer
 
 			UpdateCharacterInfo();
 
-			_blnIsDirty = false;
+			// A lowered spirit Force stays dirty: else closing never offers to save it.
+			_blnIsDirty = blnForceLowered;
 			UpdateWindowTitle(false);
 			RefreshPasteStatus();
 
@@ -5268,23 +5267,8 @@ namespace Chummer
 			objSpiritControl.DeleteSpirit += objSpirit_DeleteSpirit;
 			objSpiritControl.FileNameChanged += objSpirit_FileNameChanged;
 
-			int intMAG = Convert.ToInt32(_objCharacter.MAG.TotalValue);
-			if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
-			{
-				intMAG = _objCharacter.MAGMagician;
-			}
-			if (_objOptions.SpiritForceBasedOnTotalMAG)
-			{
-				objSpiritControl.ForceMaximum = _objCharacter.MAG.TotalValue * 2;
-				objSpiritControl.Force = _objCharacter.MAG.TotalValue;
-			}
-			else
-			{
-				if (intMAG == 0)
-					intMAG = 1;
-				objSpiritControl.ForceMaximum = intMAG * 2;
-				objSpiritControl.Force = intMAG;
-			}
+			objSpiritControl.ForceMaximum = SpiritForceMaximum();
+			objSpiritControl.Force = _objCharacter.SpiritForceMAG;
 			objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
 
 			objSpiritControl.Top = i * objSpiritControl.Height;
@@ -5292,6 +5276,14 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
+
+		/// <summary>
+		/// Highest Force a bound spirit may have in career: twice the magician's MAG.
+		/// </summary>
+		private int SpiritForceMaximum()
+		{
+			return _objCharacter.SpiritForceMAG * 2;
 		}
 
 		private void cmdAddSprite_Click(object sender, EventArgs e)
@@ -21937,27 +21929,17 @@ namespace Chummer
 				}
 
 				// Update the MAG pseudo-Attributes if applicable.
-				int intCharacterMAG = _objCharacter.MAG.TotalValue;
 				if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
 				{
 					_objCharacter.MAGAdept = Convert.ToInt32(_objCharacter.MAG.TotalValue - nudMysticAdeptMAGMagician.Value);
 					lblMysticAdeptMAGAdept.Text = _objCharacter.MAGAdept.ToString();
-					intCharacterMAG = _objCharacter.MAGMagician;
 				}
 
 				// Update the maximum Force for all Spirits.
+				int intMaximum = SpiritForceMaximum();
 				foreach (SpiritControl objSpiritControl in panSpirits.Controls)
 				{
-					if (_objOptions.SpiritForceBasedOnTotalMAG)
-						objSpiritControl.ForceMaximum = _objCharacter.MAG.TotalValue * 2;
-					else
-					{
-						int intLocalMAG = intCharacterMAG;
-						if (intLocalMAG == 0)
-							intLocalMAG = 1;
-
-						objSpiritControl.ForceMaximum = intLocalMAG * 2;
-					}
+					objSpiritControl.ForceMaximum = intMaximum;
 					objSpiritControl.RebuildSpiritList(_objCharacter.MagicTradition);
 				}
 
