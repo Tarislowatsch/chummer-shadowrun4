@@ -160,7 +160,7 @@ namespace Chummer.GoldenMaster.Tests
 			return character;
 		}
 
-		private static void ChangeEssence(Character character, int change)
+		internal static void ChangeEssence(Character character, int change)
 		{
 			new ImprovementManager(character).CreateImprovement(
 				"", Improvement.ImprovementSource.Custom, "probe",

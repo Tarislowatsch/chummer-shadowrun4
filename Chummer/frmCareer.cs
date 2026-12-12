@@ -336,10 +336,11 @@ namespace Chummer
 			MetatypeSelected();
 
 			// If the character is a Mystic Adept, set the values for the Mystic Adept NUD.
+			int intSavedShare = _objCharacter.MAGMagician;
 			if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
 			{
 				nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-				nudMysticAdeptMAGMagician.Value = _objCharacter.MAGMagician;
+				nudMysticAdeptMAGMagician.Value = Math.Min(_objCharacter.MAGMagician, _objCharacter.MAG.TotalValue);
 				lblMysticAdeptMAGAdept.Text = _objCharacter.MAGAdept.ToString();
 
 				lblMysticAdeptAssignment.Visible = true;
@@ -791,7 +792,7 @@ namespace Chummer
 
 			// Populate Technomancer Sprites.
 			i = -1;
-			int intSpriteMaximum = _objCharacter.RES.TotalValue * 2;
+			int intSpriteMaximum = SpriteRatingMaximum();
 			bool blnRatingLowered = false;
 			foreach (Spirit objSpirit in _objCharacter.Spirits)
 			{
@@ -1295,8 +1296,9 @@ namespace Chummer
 
 			UpdateCharacterInfo();
 
-			// A lowered spirit Force or sprite rating stays dirty: else closing never offers to save it.
-			_blnIsDirty = blnForceLowered || blnRatingLowered;
+			// - a lowered spirit Force, sprite rating or magician's share stays dirty
+			// - else closing never offers to save it
+			_blnIsDirty = blnForceLowered || blnRatingLowered || _objCharacter.MAGMagician < intSavedShare;
 			UpdateWindowTitle(false);
 			RefreshPasteStatus();
 
@@ -5290,6 +5292,14 @@ namespace Chummer
 			return _objCharacter.SpiritForceMAG * 2;
 		}
 
+		/// <summary>
+		/// Highest rating a registered sprite may have in career: twice the total RES.
+		/// </summary>
+		private int SpriteRatingMaximum()
+		{
+			return _objCharacter.RES.TotalValue * 2;
+		}
+
 		private void cmdAddSprite_Click(object sender, EventArgs e)
 		{
 			int i = panSprites.Controls.Count;
@@ -5308,8 +5318,8 @@ namespace Chummer
 			objSpriteControl.DeleteSpirit += objSprite_DeleteSpirit;
 			objSpriteControl.FileNameChanged += objSprite_FileNameChanged;
 
-			objSpriteControl.ForceMaximum = _objCharacter.RES.TotalValue * 2;
-			objSpriteControl.Force = Convert.ToInt32(_objCharacter.RES.Value);
+			objSpriteControl.ForceMaximum = SpriteRatingMaximum();
+			objSpriteControl.Force = _objCharacter.RES.TotalValue;
 			objSpriteControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
 
 			objSpriteControl.Top = i * objSpriteControl.Height;
@@ -21935,6 +21945,8 @@ namespace Chummer
 				// Update the MAG pseudo-Attributes if applicable.
 				if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
 				{
+					// Essence loss takes the adept's side first: the share drops only above MAG.
+					nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
 					_objCharacter.MAGAdept = Convert.ToInt32(_objCharacter.MAG.TotalValue - nudMysticAdeptMAGMagician.Value);
 					lblMysticAdeptMAGAdept.Text = _objCharacter.MAGAdept.ToString();
 				}
@@ -21985,7 +21997,7 @@ namespace Chummer
 				// Update the maximum Force for all Sprites.
 				foreach (SpiritControl objSpiritControl in panSprites.Controls)
 				{
-					objSpiritControl.ForceMaximum = _objCharacter.RES.TotalValue * 2;
+					objSpiritControl.ForceMaximum = SpriteRatingMaximum();
 					objSpiritControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
 				}
 

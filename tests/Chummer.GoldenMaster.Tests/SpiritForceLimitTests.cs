@@ -156,6 +156,115 @@ namespace Chummer.GoldenMaster.Tests
 				sprite.Force = rating;
 		}
 
+		// A RES bonus of 1 raises Technomancer's RES to 6.
+		[Theory]
+		[InlineData(0, "5/5")]
+		[InlineData(1, "6/6")]
+		public void CreationAddsASpriteAtResonance(int bonus, string expected)
+		{
+			string added = null;
+			FormHost.Shared.OpenChecked(SpriteCreation, (form, character) =>
+			{
+				if (bonus != 0)
+					new ImprovementManager(character).CreateImprovement("RES", Improvement.ImprovementSource.Custom,
+						"probe", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, bonus, bonus);
+				((frmCreate)form).UpdateCharacterInfo();
+				added = Describe(SpiritForms.AddSprite(form));
+			});
+
+			Assert.Equal(expected, added);
+		}
+
+		// An Essence loss of 5 lowers Nahimana's RES from 8 to 3.
+		[Theory]
+		[InlineData(0, "16/8")]
+		[InlineData(-5, "6/3")]
+		public void CareerAddsASpriteAtResonance(int essence, string expected)
+		{
+			string added = null;
+			FormHost.Shared.OpenChecked(SpriteCareer, (form, character) =>
+			{
+				if (essence != 0)
+					EssencePenaltyTests.ChangeEssence(character, essence);
+				((frmCareer)form).UpdateCharacterInfo();
+				added = Describe(SpiritForms.AddSprite(form));
+			});
+
+			Assert.Equal(expected, added);
+		}
+
+		[Theory]
+		[InlineData(0, "16/4", "16/5")]
+		[InlineData(-5, "6/4", "6/5")]
+		public void CareerUpdatesTheSpriteLimit(int essence, string first, string others)
+		{
+			string[] sprites = null;
+			FormHost.Shared.OpenChecked(SpriteCareer, (form, character) =>
+			{
+				if (essence != 0)
+					EssencePenaltyTests.ChangeEssence(character, essence);
+				((frmCareer)form).UpdateCharacterInfo();
+				sprites = SpiritForms.Sprites(form).Select(Describe).ToArray();
+			});
+
+			Assert.Equal(new[] { first, others, others, others }, sprites);
+		}
+
+		// - Bandril as a mystic adept: an Essence loss of 2 lowers MAG 6 to 4
+		// - the adept's side loses first: a share of 3 keeps its value
+		[Theory]
+		[InlineData(6, 4, "8/5")]
+		[InlineData(3, 3, "6/5")]
+		public void CareerEssenceLossLowersTheShareAboveMagic(int before, int after, string expected)
+		{
+			int share = 0;
+			string[] spirits = null;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				SetShare(form, character, before);
+				EssencePenaltyTests.ChangeEssence(character, -2);
+				((frmCareer)form).UpdateCharacterInfo();
+				share = character.MAGMagician;
+				spirits = Describe(form);
+			});
+
+			Assert.Equal(after, share);
+			Assert.Equal(new[] { expected, expected }, spirits);
+		}
+
+		// - updated: a save from before the fix, MAG 4 and share 6, which threw on load
+		// - not updated: the loss applies only on load, after the field is set
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void CareerLoadsAShareAboveMagicAtMagic(bool update)
+		{
+			Reloaded reloaded = Reopen(Career, (form, character) =>
+			{
+				SetShare(form, character, 6);
+				EssencePenaltyTests.ChangeEssence(character, -2);
+				if (update)
+				{
+					((frmCareer)form).UpdateCharacterInfo();
+					character.MAGMagician = 6;
+				}
+			});
+
+			Assert.Equal(4, reloaded.Share);
+			Assert.Equal(new[] { "8/5", "8/5" }, reloaded.Spirits);
+			Assert.Empty(reloaded.Notices);
+			Assert.True(reloaded.Dirty);
+		}
+
+		// Set through the field, as a player would: its handler updates the character.
+		private static void SetShare(Form form, Character character, int share)
+		{
+			SpiritForms.MysticAdept(character, share);
+			NumericUpDown field = FormHost.ControlField<NumericUpDown>(form, "nudMysticAdeptMAGMagician");
+			field.Maximum = character.MAG.TotalValue;
+			field.Value = share;
+		}
+
 		// - one notice for the whole load, naming the limit and the file
 		// - a lowered Force leaves the character unsaved: only a save keeps it
 		private static void AssertLowered(Reloaded reloaded, bool lowered, string expected,
@@ -176,6 +285,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			public string[] Spirits;
 			public string[] Sprites;
+			public int Share;
 			public string[] Notices;
 			public string[] Titles;
 			public bool Dirty;
@@ -201,6 +311,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					reloaded.Spirits = Describe(form);
 					reloaded.Sprites = SpiritForms.Sprites(form).Select(Describe).ToArray();
+					reloaded.Share = character.MAGMagician;
 					reloaded.Dirty = FormHost.IsDirty(form);
 				}, answer: dialog => false,
 					loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic);
