@@ -289,47 +289,13 @@ namespace Chummer
 				}
 			}
 
-			// Populate the Magician Traditions list.
-			objXmlDocument = XmlManager.Instance.Load("traditions.xml");
-			List<ListItem> lstTraditions = new List<ListItem>();
-			ListItem objBlank = new ListItem();
-			objBlank.Value = "";
-			objBlank.Name = "";
-			lstTraditions.Add(objBlank);
-			foreach (XmlNode objXmlTradition in objXmlDocument.SelectNodes("/chummer/traditions/tradition[" + _objOptions.BookXPath() + "]"))
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlTradition["name"].InnerText;
-				if (objXmlTradition["translate"] != null)
-					objItem.Name = objXmlTradition["translate"].InnerText;
-				else
-					objItem.Name = objXmlTradition["name"].InnerText;
-				lstTraditions.Add(objItem);
-			}
-			SortListItem objSort = new SortListItem();
-			lstTraditions.Sort(objSort.Compare);
+			// Populate the Magician Traditions and Technomancer Streams lists.
 			cboTradition.ValueMember = "Value";
 			cboTradition.DisplayMember = "Name";
-			cboTradition.DataSource = lstTraditions;
-
-			// Populate the Technomancer Streams list.
-			objXmlDocument = XmlManager.Instance.Load("streams.xml");
-			List<ListItem> lstStreams = new List<ListItem>();
-			lstStreams.Add(objBlank);
-			foreach (XmlNode objXmlTradition in objXmlDocument.SelectNodes("/chummer/traditions/tradition[" + _objOptions.BookXPath() + "]"))
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlTradition["name"].InnerText;
-				if (objXmlTradition["translate"] != null)
-					objItem.Name = objXmlTradition["translate"].InnerText;
-				else
-					objItem.Name = objXmlTradition["name"].InnerText;
-				lstStreams.Add(objItem);
-			}
-			lstStreams.Sort(objSort.Compare);
+			cboTradition.DataSource = TraditionList.Of("traditions.xml", _objOptions, _objCharacter.MagicTradition);
 			cboStream.ValueMember = "Value";
 			cboStream.DisplayMember = "Name";
-			cboStream.DataSource = lstStreams;
+			cboStream.DataSource = TraditionList.Of("streams.xml", _objOptions, _objCharacter.TechnomancerStream);
 
 			// Load the Metatype information before going anywhere else. Doing this later causes the Attributes to get messed up because of calls
 			// to UpdateCharacterInformation();
