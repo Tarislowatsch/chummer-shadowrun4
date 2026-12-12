@@ -5740,8 +5740,8 @@ namespace Chummer
 			objSpriteControl.DeleteSpirit += objSprite_DeleteSpirit;
 			objSpriteControl.FileNameChanged += objSprite_FileNameChanged;
 
-			objSpriteControl.ForceMaximum = Convert.ToInt32(nudRES.Value);
-			objSpriteControl.Force = Convert.ToInt32(nudRES.Value);
+			objSpriteControl.ForceMaximum = _objCharacter.RES.TotalValue;
+			objSpriteControl.Force = _objCharacter.RES.TotalValue;
 			objSpriteControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
 
 			objSpriteControl.Top = i * objSpriteControl.Height;

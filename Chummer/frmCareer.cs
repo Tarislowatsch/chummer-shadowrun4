@@ -792,7 +792,7 @@ namespace Chummer
 
 			// Populate Technomancer Sprites.
 			i = -1;
-			int intSpriteMaximum = _objCharacter.RES.TotalValue * 2;
+			int intSpriteMaximum = SpriteRatingMaximum();
 			bool blnRatingLowered = false;
 			foreach (Spirit objSpirit in _objCharacter.Spirits)
 			{
@@ -5292,6 +5292,14 @@ namespace Chummer
 			return _objCharacter.SpiritForceMAG * 2;
 		}
 
+		/// <summary>
+		/// Highest rating a registered sprite may have in career: twice the total RES.
+		/// </summary>
+		private int SpriteRatingMaximum()
+		{
+			return _objCharacter.RES.TotalValue * 2;
+		}
+
 		private void cmdAddSprite_Click(object sender, EventArgs e)
 		{
 			int i = panSprites.Controls.Count;
@@ -5310,7 +5318,7 @@ namespace Chummer
 			objSpriteControl.DeleteSpirit += objSprite_DeleteSpirit;
 			objSpriteControl.FileNameChanged += objSprite_FileNameChanged;
 
-			objSpriteControl.ForceMaximum = _objCharacter.RES.TotalValue * 2;
+			objSpriteControl.ForceMaximum = SpriteRatingMaximum();
 			objSpriteControl.Force = Convert.ToInt32(_objCharacter.RES.Value);
 			objSpriteControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
 
@@ -21989,7 +21997,7 @@ namespace Chummer
 				// Update the maximum Force for all Sprites.
 				foreach (SpiritControl objSpiritControl in panSprites.Controls)
 				{
-					objSpiritControl.ForceMaximum = _objCharacter.RES.TotalValue * 2;
+					objSpiritControl.ForceMaximum = SpriteRatingMaximum();
 					objSpiritControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
 				}
 

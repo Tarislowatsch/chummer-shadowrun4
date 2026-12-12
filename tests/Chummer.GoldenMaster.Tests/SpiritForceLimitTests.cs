@@ -160,7 +160,7 @@ namespace Chummer.GoldenMaster.Tests
 		// A RES bonus of 1 raises Technomancer's RES to 6.
 		[Theory]
 		[InlineData(0, "5/5")]
-		[InlineData(1, "5/5")]
+		[InlineData(1, "6/6")]
 		public void CreationAddsASpriteAtResonance(int bonus, string expected)
 		{
 			string added = null;
