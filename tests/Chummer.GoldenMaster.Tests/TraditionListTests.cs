@@ -39,19 +39,19 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Creation, Tradition, "Aztec", AllBooks, "Aztec | WIL + CHA | clean")]
 		[InlineData(Creation, Tradition, "Hermetic", "SM", "Hermetic | WIL + LOG | clean")]
 		[InlineData(Creation, Tradition, "Aztec", "SM", "Aztec | WIL + CHA | clean")]
-		[InlineData(Creation, Tradition, "Foo", AllBooks, "NullReferenceException in frmCreate.cboTradition_SelectedIndexChanged")]
+		[InlineData(Creation, Tradition, "Foo", AllBooks, "Foo |  | clean")]
 		[InlineData(Career, Tradition, "Aztec", AllBooks, "Aztec | WIL + CHA | clean")]
 		[InlineData(Career, Tradition, "Hermetic", "SM", "Hermetic | WIL + LOG | clean")]
 		[InlineData(Career, Tradition, "Aztec", "SM", "Aztec | WIL + CHA | clean")]
-		[InlineData(Career, Tradition, "Foo", AllBooks, "NullReferenceException in frmCareer.frmCareer_Load")]
+		[InlineData(Career, Tradition, "Foo", AllBooks, "Foo |  | clean")]
 		[InlineData(StreamCreation, Stream, "Cyberadepts", AllBooks, "Cyberadepts | WIL + RES | clean")]
 		[InlineData(StreamCreation, Stream, "Default", "UN", "Default | WIL + RES | clean")]
 		[InlineData(StreamCreation, Stream, "Cyberadepts", "UN", "Cyberadepts | WIL + RES | clean")]
-		[InlineData(StreamCreation, Stream, "Foo", AllBooks, "NullReferenceException in frmCreate.cboStream_SelectedIndexChanged")]
+		[InlineData(StreamCreation, Stream, "Foo", AllBooks, "Foo |  | clean")]
 		[InlineData(StreamCareer, Stream, "Cyberadepts", AllBooks, "Cyberadepts | WIL + RES | clean")]
 		[InlineData(StreamCareer, Stream, "Default", "UN", "Default | WIL + RES | clean")]
 		[InlineData(StreamCareer, Stream, "Cyberadepts", "UN", "Cyberadepts | WIL + RES | clean")]
-		[InlineData(StreamCareer, Stream, "Foo", AllBooks, "NullReferenceException in frmCareer.frmCareer_Load")]
+		[InlineData(StreamCareer, Stream, "Foo", AllBooks, "Foo |  | clean")]
 		public void ASavedNameOpens(string fixture, string kind, string name, string inactiveBook, string expected)
 		{
 			string shown = null;
@@ -75,17 +75,22 @@ namespace Chummer.GoldenMaster.Tests
 
 		// The print evaluates the drain without a try.
 		[Theory]
-		[InlineData(Creation, Tradition)]
-		[InlineData(StreamCreation, Stream)]
-		public void AnUnknownNamePrints(string fixture, string kind)
+		[InlineData(Creation, Tradition, "Hermetic", "WIL + LOG (8)")]
+		[InlineData(Creation, Tradition, "Foo", null)]
+		[InlineData(StreamCreation, Stream, "Default", "WIL + RES (8)")]
+		[InlineData(StreamCreation, Stream, "Foo", null)]
+		public void OnlyAKnownNamePrintsADrain(string fixture, string kind, string name, string drain)
 		{
 			Character character = Fixtures.Load(fixture, new RecordingMugshotStore());
 			if (kind == Tradition)
-				character.MagicTradition = "Foo";
+				character.MagicTradition = name;
 			else
-				character.TechnomancerStream = "Foo";
+				character.TechnomancerStream = name;
 
-			Assert.Throws<NullReferenceException>(() => Fixtures.PrintLoaded(character));
+			XmlDocument print = new XmlDocument();
+			print.LoadXml(Fixtures.PrintLoaded(character));
+			Assert.Equal(name, print.SelectSingleNode("/characters/character/" + kind).InnerText);
+			Assert.Equal(drain, print.SelectSingleNode("/characters/character/drain")?.InnerText);
 		}
 
 		private static string Describe(Form form, Character character, string kind)

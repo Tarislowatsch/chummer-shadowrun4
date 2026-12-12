@@ -56,7 +56,7 @@ namespace Chummer.Tests.Consumption.Expressions
 			FailureReport.AssertNoneInFull("Attribute chains and the consumer table disagree", differences);
 		}
 
-		// - each read feeds either PrintToStream or a label the form chains evaluate
+		// - the one read feeds PrintToStream and the labels the form chains evaluate
 		// - a new read is a cue to find its evaluation and list it
 		[Fact]
 		public void OnlyTheKnownSitesReadDrain()
@@ -65,14 +65,7 @@ namespace Chummer.Tests.Consumption.Expressions
 			Assert.Equal(
 				new[]
 				{
-					new SourceAnchor("clsCharacter.cs", "Character.PrintToStream", read, 1, 2),
-					new SourceAnchor("clsCharacter.cs", "Character.PrintToStream", read, 2, 2),
-					new SourceAnchor("frmCareer.cs", "frmCareer.frmCareer_Load", read, 1, 2),
-					new SourceAnchor("frmCareer.cs", "frmCareer.frmCareer_Load", read, 2, 2),
-					new SourceAnchor("frmCareer.cs", "frmCareer.cboTradition_SelectedIndexChanged", read),
-					new SourceAnchor("frmCareer.cs", "frmCareer.cboStream_SelectedIndexChanged", read),
-					new SourceAnchor("frmCreate.cs", "frmCreate.cboTradition_SelectedIndexChanged", read),
-					new SourceAnchor("frmCreate.cs", "frmCreate.cboStream_SelectedIndexChanged", read),
+					new SourceAnchor("clsTraditionList.cs", "TraditionList.DrainOf", read),
 				}.Select(SiteOf),
 				DrainExpressions.DrainReadSites());
 		}

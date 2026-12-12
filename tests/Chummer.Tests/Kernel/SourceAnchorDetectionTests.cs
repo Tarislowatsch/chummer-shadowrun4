@@ -59,6 +59,27 @@ namespace Chummer.Tests.Kernel
 		}
 
 		[Fact]
+		public void AMemberOfAStaticClassResolves()
+		{
+			SourceLines source = SourceLines.Of(new[]
+			{
+				"public static class TraditionList",
+				"{",
+				"	public static string DrainOf(string strFile)",
+				"	{",
+				"		return objNode[\"drain\"].InnerText;",
+				"	}",
+				"}",
+			});
+
+			SourceAnchors.Resolution resolution =
+				SourceAnchors.Resolve(new SourceAnchor("x.cs", "TraditionList.DrainOf", "[\"drain\"]"), source);
+
+			Assert.Null(resolution.Failure);
+			Assert.Equal(5, resolution.Line);
+		}
+
+		[Fact]
 		public void ASnippetTwiceInItsMemberNeedsAnOccurrence()
 		{
 			Assert.Contains("2 times", Resolve("Gear.Load", "objNode[\"name\"]").Failure);

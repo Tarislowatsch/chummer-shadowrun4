@@ -9,7 +9,7 @@ namespace Chummer.Tests.Kernel
 	public static class SourceMembers
 	{
 		private static readonly Regex AnyClass =
-			new Regex(@"^\s*public\s+(?:(?:sealed|partial|abstract)\s+)*class\s+(\w+)", RegexOptions.Compiled);
+			new Regex(@"^\s*public\s+(?:(?:static|sealed|partial|abstract)\s+)*class\s+(\w+)", RegexOptions.Compiled);
 
 		private static readonly Regex MemberDeclaration = new Regex(
 			@"^\s*(?:public|private|protected|internal)\s+(?:(?:static|virtual|override|new)\s+)*[\w<>\[\]]+\s+(\w+)\s*(?:\(|$)",

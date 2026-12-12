@@ -24,6 +24,16 @@ namespace Chummer
 			return lstItems;
 		}
 
+		// Empty for a name no data file knows.
+		public static string DrainOf(string strFile, string strName)
+		{
+			// Load copies the whole document: skip it when there is no name.
+			if (strName == "")
+				return "";
+			XmlNode objXmlTradition = Find(XmlManager.Instance.Load(strFile), strName);
+			return objXmlTradition == null ? "" : objXmlTradition["drain"].InnerText;
+		}
+
 		private static XmlNode Find(XmlDocument objXmlDocument, string strName)
 		{
 			return objXmlDocument.SelectSingleNode("/chummer/traditions/tradition[name = " + XPathLiteral.Of(strName) + "]");
