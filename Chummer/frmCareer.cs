@@ -289,47 +289,13 @@ namespace Chummer
 				}
 			}
 
-			// Populate the Magician Traditions list.
-			objXmlDocument = XmlManager.Instance.Load("traditions.xml");
-			List<ListItem> lstTraditions = new List<ListItem>();
-			ListItem objBlank = new ListItem();
-			objBlank.Value = "";
-			objBlank.Name = "";
-			lstTraditions.Add(objBlank);
-			foreach (XmlNode objXmlTradition in objXmlDocument.SelectNodes("/chummer/traditions/tradition[" + _objOptions.BookXPath() + "]"))
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlTradition["name"].InnerText;
-				if (objXmlTradition["translate"] != null)
-					objItem.Name = objXmlTradition["translate"].InnerText;
-				else
-					objItem.Name = objXmlTradition["name"].InnerText;
-				lstTraditions.Add(objItem);
-			}
-			SortListItem objSort = new SortListItem();
-			lstTraditions.Sort(objSort.Compare);
+			// Populate the Magician Traditions and Technomancer Streams lists.
 			cboTradition.ValueMember = "Value";
 			cboTradition.DisplayMember = "Name";
-			cboTradition.DataSource = lstTraditions;
-
-			// Populate the Technomancer Streams list.
-			objXmlDocument = XmlManager.Instance.Load("streams.xml");
-			List<ListItem> lstStreams = new List<ListItem>();
-			lstStreams.Add(objBlank);
-			foreach (XmlNode objXmlTradition in objXmlDocument.SelectNodes("/chummer/traditions/tradition[" + _objOptions.BookXPath() + "]"))
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlTradition["name"].InnerText;
-				if (objXmlTradition["translate"] != null)
-					objItem.Name = objXmlTradition["translate"].InnerText;
-				else
-					objItem.Name = objXmlTradition["name"].InnerText;
-				lstStreams.Add(objItem);
-			}
-			lstStreams.Sort(objSort.Compare);
+			cboTradition.DataSource = TraditionList.Of("traditions.xml", _objOptions, _objCharacter.MagicTradition);
 			cboStream.ValueMember = "Value";
 			cboStream.DisplayMember = "Name";
-			cboStream.DataSource = lstStreams;
+			cboStream.DataSource = TraditionList.Of("streams.xml", _objOptions, _objCharacter.TechnomancerStream);
 
 			// Load the Metatype information before going anywhere else. Doing this later causes the Attributes to get messed up because of calls
 			// to UpdateCharacterInformation();
@@ -985,14 +951,12 @@ namespace Chummer
 
 			if (_objCharacter.MagicTradition != "")
 			{
-				objXmlDocument = XmlManager.Instance.Load("traditions.xml");
-				XmlNode objXmlTradition = objXmlDocument.SelectSingleNode("/chummer/traditions/tradition[name = \"" + _objCharacter.MagicTradition + "\"]");
-				lblDrainAttributes.Text = objXmlTradition["drain"].InnerText;
+				lblDrainAttributes.Text = TraditionList.DrainOf("traditions.xml", _objCharacter.MagicTradition);
 
 				// Update the Drain Attribute Value.
 				try
 				{
-					XPathNavigator nav = objXmlDocument.CreateNavigator();
+					XPathNavigator nav = new XmlDocument().CreateNavigator();
 					string strDrain = lblDrainAttributes.Text.Replace(LanguageManager.Instance.GetString("String_AttributeBODShort"), _objCharacter.BOD.Value.ToString());
 					strDrain = strDrain.Replace(LanguageManager.Instance.GetString("String_AttributeAGIShort"), _objCharacter.AGI.Value.ToString());
 					strDrain = strDrain.Replace(LanguageManager.Instance.GetString("String_AttributeREAShort"), _objCharacter.REA.Value.ToString());
@@ -1014,14 +978,12 @@ namespace Chummer
 
 			if (_objCharacter.TechnomancerStream != "")
 			{
-				objXmlDocument = XmlManager.Instance.Load("streams.xml");
-				XmlNode objXmlTradition = objXmlDocument.SelectSingleNode("/chummer/traditions/tradition[name = \"" + _objCharacter.TechnomancerStream + "\"]");
-				lblFadingAttributes.Text = objXmlTradition["drain"].InnerText;
+				lblFadingAttributes.Text = TraditionList.DrainOf("streams.xml", _objCharacter.TechnomancerStream);
 
 				// Update the Fading Attribute Value.
 				try
 				{
-					XPathNavigator nav = objXmlDocument.CreateNavigator();
+					XPathNavigator nav = new XmlDocument().CreateNavigator();
 					string strFading = lblFadingAttributes.Text.Replace(LanguageManager.Instance.GetString("String_AttributeBODShort"), _objCharacter.BOD.Value.ToString());
 					strFading = strFading.Replace(LanguageManager.Instance.GetString("String_AttributeAGIShort"), _objCharacter.AGI.Value.ToString());
 					strFading = strFading.Replace(LanguageManager.Instance.GetString("String_AttributeREAShort"), _objCharacter.REA.Value.ToString());
@@ -19664,10 +19626,7 @@ namespace Chummer
 			if (_blnLoading || cboTradition.SelectedValue.ToString() == string.Empty)
 				return;
 
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("traditions.xml");
-
-			XmlNode objXmlTradition = objXmlDocument.SelectSingleNode("/chummer/traditions/tradition[name = \"" + cboTradition.SelectedValue + "\"]");
-			lblDrainAttributes.Text = objXmlTradition["drain"].InnerText;
+			lblDrainAttributes.Text = TraditionList.DrainOf("traditions.xml", cboTradition.SelectedValue.ToString());
 			lblDrainAttributes.Text = lblDrainAttributes.Text.Replace("BOD", LanguageManager.Instance.GetString("String_AttributeBODShort"));
 			lblDrainAttributes.Text = lblDrainAttributes.Text.Replace("AGI", LanguageManager.Instance.GetString("String_AttributeAGIShort"));
 			lblDrainAttributes.Text = lblDrainAttributes.Text.Replace("REA", LanguageManager.Instance.GetString("String_AttributeREAShort"));
@@ -19701,10 +19660,7 @@ namespace Chummer
 			if (_blnLoading || cboStream.SelectedValue.ToString() == string.Empty)
 				return;
 
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("streams.xml");
-
-			XmlNode objXmlTradition = objXmlDocument.SelectSingleNode("/chummer/traditions/tradition[name = \"" + cboStream.SelectedValue + "\"]");
-			lblFadingAttributes.Text = objXmlTradition["drain"].InnerText;
+			lblFadingAttributes.Text = TraditionList.DrainOf("streams.xml", cboStream.SelectedValue.ToString());
 			lblFadingAttributes.Text = lblFadingAttributes.Text.Replace("BOD", LanguageManager.Instance.GetString("String_AttributeBODShort"));
 			lblFadingAttributes.Text = lblFadingAttributes.Text.Replace("AGI", LanguageManager.Instance.GetString("String_AttributeAGIShort"));
 			lblFadingAttributes.Text = lblFadingAttributes.Text.Replace("REA", LanguageManager.Instance.GetString("String_AttributeREAShort"));

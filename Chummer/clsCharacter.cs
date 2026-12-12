@@ -1665,17 +1665,11 @@ namespace Chummer
 			objWriter.WriteElementString("tradition", _strMagicTradition);
 			// <stream />
 			objWriter.WriteElementString("stream", _strTechnomancerStream);
-			// <drain />
-			if (_strMagicTradition != "")
+			// <drain />, none for a name no data file knows
+			string strDrainAtt = TraditionList.DrainOf("traditions.xml", _strMagicTradition);
+			if (strDrainAtt != "")
 			{
-				string strDrainAtt = "";
-				objXmlDocument = new XmlDocument();
-				objXmlDocument = XmlManager.Instance.Load("traditions.xml");
-
-				XmlNode objXmlTradition = objXmlDocument.SelectSingleNode("/chummer/traditions/tradition[name = \"" + _strMagicTradition + "\"]");
-				strDrainAtt = objXmlTradition["drain"].InnerText;
-
-				XPathNavigator nav = objXmlDocument.CreateNavigator();
+				XPathNavigator nav = new XmlDocument().CreateNavigator();
 				string strDrain = strDrainAtt.Replace("BOD", _attBOD.TotalValue.ToString());
 				strDrain = strDrain.Replace("AGI", _attAGI.TotalValue.ToString());
 				strDrain = strDrain.Replace("REA", _attREA.TotalValue.ToString());
@@ -1692,16 +1686,10 @@ namespace Chummer
 
 				objWriter.WriteElementString("drain", strDrainAtt + " (" + intDrain.ToString() + ")");
 			}
-			if (_strTechnomancerStream != "")
+			strDrainAtt = TraditionList.DrainOf("streams.xml", _strTechnomancerStream);
+			if (strDrainAtt != "")
 			{
-				string strDrainAtt = "";
-				objXmlDocument = new XmlDocument();
-				objXmlDocument = XmlManager.Instance.Load("streams.xml");
-
-				XmlNode objXmlTradition = objXmlDocument.SelectSingleNode("/chummer/traditions/tradition[name = \"" + _strTechnomancerStream + "\"]");
-				strDrainAtt = objXmlTradition["drain"].InnerText;
-
-				XPathNavigator nav = objXmlDocument.CreateNavigator();
+				XPathNavigator nav = new XmlDocument().CreateNavigator();
 				string strDrain = strDrainAtt.Replace("BOD", _attBOD.TotalValue.ToString());
 				strDrain = strDrain.Replace("AGI", _attAGI.TotalValue.ToString());
 				strDrain = strDrain.Replace("REA", _attREA.TotalValue.ToString());
