@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Windows.Forms;
 using Xunit;
 
@@ -154,6 +155,106 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			foreach (Spirit sprite in character.Spirits.Where(s => s.EntityType == SpiritType.Sprite))
 				sprite.Force = rating;
+		}
+
+		// A RES bonus of 1 raises Technomancer's RES to 6.
+		[Theory]
+		[InlineData(0, "5/5")]
+		[InlineData(1, "5/5")]
+		public void CreationAddsASpriteAtResonance(int bonus, string expected)
+		{
+			string added = null;
+			FormHost.Shared.OpenChecked(SpriteCreation, (form, character) =>
+			{
+				if (bonus != 0)
+					new ImprovementManager(character).CreateImprovement("RES", Improvement.ImprovementSource.Custom,
+						"probe", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, bonus, bonus);
+				((frmCreate)form).UpdateCharacterInfo();
+				added = Describe(SpiritForms.AddSprite(form));
+			});
+
+			Assert.Equal(expected, added);
+		}
+
+		// An Essence loss of 5 lowers Nahimana's RES from 8 to 3.
+		[Fact]
+		public void CareerAddsASpriteAtResonance()
+		{
+			string added = null;
+			FormHost.Shared.OpenChecked(SpriteCareer, (form, character) => added = Describe(SpiritForms.AddSprite(form)));
+
+			Assert.Equal("16/8", added);
+		}
+
+		[Fact]
+		public void CareerAddThrowsAfterAnEssenceLoss()
+		{
+			Exception error = Assert.Throws<TargetInvocationException>(() =>
+				FormHost.Shared.OpenChecked(SpriteCareer, (form, character) =>
+				{
+					EssencePenaltyTests.ChangeEssence(character, -5);
+					((frmCareer)form).UpdateCharacterInfo();
+					SpiritForms.AddSprite(form);
+				}));
+
+			Assert.IsType<ArgumentOutOfRangeException>(error.InnerException);
+		}
+
+		[Theory]
+		[InlineData(0, "16/4", "16/5")]
+		[InlineData(-5, "6/4", "6/5")]
+		public void CareerUpdatesTheSpriteLimit(int essence, string first, string others)
+		{
+			string[] sprites = null;
+			FormHost.Shared.OpenChecked(SpriteCareer, (form, character) =>
+			{
+				if (essence != 0)
+					EssencePenaltyTests.ChangeEssence(character, essence);
+				((frmCareer)form).UpdateCharacterInfo();
+				sprites = SpiritForms.Sprites(form).Select(Describe).ToArray();
+			});
+
+			Assert.Equal(new[] { first, others, others, others }, sprites);
+		}
+
+		// - Bandril as a mystic adept with all of MAG 6 on the magician's side
+		// - an Essence loss of 2 lowers MAG to 4
+		[Fact]
+		public void CareerEssenceLossKeepsTheShare()
+		{
+			int share = 0;
+			string[] spirits = null;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				WholeShare(form, character);
+				EssencePenaltyTests.ChangeEssence(character, -2);
+				((frmCareer)form).UpdateCharacterInfo();
+				share = character.MAGMagician;
+				spirits = Describe(form);
+			});
+
+			Assert.Equal(6, share);
+			Assert.Equal(new[] { "12/5", "12/5" }, spirits);
+		}
+
+		[Fact]
+		public void CareerLoadThrowsOnAShareAboveMagic()
+		{
+			Assert.Throws<ArgumentOutOfRangeException>(() => Reopen(Career, (form, character) =>
+			{
+				WholeShare(form, character);
+				EssencePenaltyTests.ChangeEssence(character, -2);
+				((frmCareer)form).UpdateCharacterInfo();
+			}));
+		}
+
+		// Set through the field, as a player would: its handler updates the character.
+		private static void WholeShare(Form form, Character character)
+		{
+			SpiritForms.MysticAdept(character, 6);
+			NumericUpDown field = FormHost.ControlField<NumericUpDown>(form, "nudMysticAdeptMAGMagician");
+			field.Maximum = character.MAG.TotalValue;
+			field.Value = 6;
 		}
 
 		// - one notice for the whole load, naming the limit and the file
