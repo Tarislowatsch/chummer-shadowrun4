@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -18,6 +19,9 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Tradition = "tradition";
 		private const string Stream = "stream";
 		private const string AllBooks = null;
+		private const string WithoutSM = "|Egyptian|Hermetic|Poisoner|Psionic|Rastafarian|Shamanic";
+		private const string AllStreams = "|Cyberadepts|Default|Dronomancers|E-scapists|Info Savants"
+			+ "|Networkers|Singularitarians|Sourcerors|Technoshamans";
 
 		private static readonly string SettingsDirectory = Path.Combine(AppHost.AppDirectory, "settings");
 
@@ -55,9 +59,48 @@ namespace Chummer.GoldenMaster.Tests
 		public void ASavedNameOpens(string fixture, string kind, string name, string inactiveBook, string expected)
 		{
 			string shown = null;
-			FormHost.Result result = FormHost.Shared.Open(fixture, (form, character) =>
+			FormHost.Result result = Open(fixture, kind, name, inactiveBook, (form, character) =>
 			{
 				shown = Describe(form, character, kind);
+			});
+
+			Assert.Empty(result.DialogTitles);
+			Assert.Equal(expected, result.Error == null ? shown : Describe(result.Error));
+		}
+
+		// - the data files are sorted already: only an appended saved name shows the sort
+		// - without UN only the saved Default is left: the stream cases use all books
+		[Theory]
+		[InlineData(Creation, Tradition, "Hermetic", "SM", WithoutSM)]
+		[InlineData(Creation, Tradition, "Aztec", "SM", "|Aztec" + WithoutSM)]
+		[InlineData(Career, Tradition, "Hermetic", "SM", WithoutSM)]
+		[InlineData(Career, Tradition, "Aztec", "SM", "|Aztec" + WithoutSM)]
+		[InlineData(StreamCreation, Stream, "Default", AllBooks, AllStreams)]
+		[InlineData(StreamCreation, Stream, "Cyberadepts", "UN", "|Cyberadepts|Default")]
+		[InlineData(StreamCareer, Stream, "Default", AllBooks, AllStreams)]
+		[InlineData(StreamCareer, Stream, "Cyberadepts", "UN", "|Cyberadepts|Default")]
+		public void TheListShowsTheActiveBooksInOrder(string fixture, string kind, string name,
+			string inactiveBook, string expected)
+		{
+			string shown = null;
+			FormHost.Result result = Open(fixture, kind, name, inactiveBook, (form, character) =>
+			{
+				ComboBox list = FormHost.ControlField<ComboBox>(form,
+					kind == Tradition ? "cboTradition" : "cboStream");
+				shown = string.Join("|", list.Items.Cast<ListItem>().Select(item => item.Name));
+			});
+
+			Assert.Empty(result.DialogTitles);
+			Assert.Null(result.Error);
+			Assert.Equal(expected, shown);
+		}
+
+		private static FormHost.Result Open(string fixture, string kind, string name,
+			string inactiveBook, Action<Form, Character> whileOpen)
+		{
+			return FormHost.Shared.Open(fixture, (form, character) =>
+			{
+				whileOpen(form, character);
 				return null;
 			}, loaded: character =>
 			{
@@ -68,9 +111,6 @@ namespace Chummer.GoldenMaster.Tests
 				else
 					character.TechnomancerStream = name;
 			});
-
-			Assert.Empty(result.DialogTitles);
-			Assert.Equal(expected, result.Error == null ? shown : Describe(result.Error));
 		}
 
 		// The print evaluates the drain without a try.
