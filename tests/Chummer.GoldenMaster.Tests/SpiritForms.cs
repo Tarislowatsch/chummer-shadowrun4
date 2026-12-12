@@ -3,12 +3,17 @@ using System.Windows.Forms;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// Bound spirits on the Magician tab, in frmCreate and frmCareer alike.
+	// Bound spirits and registered sprites, in frmCreate and frmCareer alike.
 	internal static class SpiritForms
 	{
 		internal static SpiritControl[] Controls(Form form)
 		{
-			return FormHost.ControlField<Panel>(form, "panSpirits").Controls.Cast<SpiritControl>().ToArray();
+			return Panel(form, "panSpirits");
+		}
+
+		internal static SpiritControl[] Sprites(Form form)
+		{
+			return Panel(form, "panSprites");
 		}
 
 		// The Add button: returns the new spirit's control.
@@ -16,6 +21,17 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			FormHost.Click(form, "cmdAddSpirit_Click");
 			return Controls(form).Last();
+		}
+
+		internal static SpiritControl AddSprite(Form form)
+		{
+			FormHost.Click(form, "cmdAddSprite_Click");
+			return Sprites(form).Last();
+		}
+
+		private static SpiritControl[] Panel(Form form, string name)
+		{
+			return FormHost.ControlField<Panel>(form, name).Controls.Cast<SpiritControl>().ToArray();
 		}
 
 		internal const int NoShare = -1;

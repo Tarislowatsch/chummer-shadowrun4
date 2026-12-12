@@ -8,12 +8,14 @@ namespace Chummer.GoldenMaster.Tests
 {
 	// - the Force limit of bound spirits: creation MAG, career 2 × MAG
 	// - a mystic adept counts the magician's share, the house rule the total MAG
-	// - each spirit reads as "maximum/force"
+	// - sprites keep a rating in the same field: creation RES, career 2 × RES
 	[Collection(AppHost.Collection)]
 	public class SpiritForceLimitTests
 	{
 		private const string Creation = @"examples\Combat Mage.chum";
 		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
+		private const string SpriteCreation = @"examples\Technomancer.chum";
+		private const string SpriteCareer = @"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
 		private const int NoShare = SpiritForms.NoShare;
 
 		private readonly string scratchDirectory = Scratch.Fresh("SpiritForceLimit");
@@ -102,6 +104,73 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { expected, expected }, spirits);
 		}
 
+		[Theory]
+		[InlineData(false, 1)]
+		[InlineData(true, 0)]
+		public void MagicOfZeroGivesTheLimit(bool totalMagic, int expected)
+		{
+			Character character = new Character();
+			character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
+			character.MAG.MetatypeMaximum = 0;
+
+			Assert.Equal(0, character.MAG.TotalValue);
+			Assert.Equal(expected, character.SpiritForceMAG);
+		}
+
+		// - Technomancer has RES 5 and no sprite: the test adds one
+		// - creation sets every sprite's rating to RES
+		[Theory]
+		[InlineData(3, "5/5")]
+		[InlineData(5, "5/5")]
+		public void CreationLoadsASavedSprite(int rating, string expected)
+		{
+			Reloaded reloaded = Reopen(SpriteCreation, (form, character) =>
+			{
+				SpiritForms.AddSprite(form);
+				character.Spirits.Last().Force = rating;
+			});
+
+			Assert.Equal(new[] { expected }, reloaded.Sprites);
+		}
+
+		[Theory]
+		[InlineData(6)]
+		[InlineData(0)]
+		public void CreationLoadThrowsOnASpriteOutsideTheField(int rating)
+		{
+			Assert.Throws<ArgumentOutOfRangeException>(() => Reopen(SpriteCreation, (form, character) =>
+			{
+				SpiritForms.AddSprite(form);
+				character.Spirits.Last().Force = rating;
+			}));
+		}
+
+		// Nahimana Three-Fires has RES 8 and four sprites.
+		[Theory]
+		[InlineData(3, "16/3")]
+		[InlineData(16, "16/16")]
+		public void CareerLoadsASavedSprite(int rating, string expected)
+		{
+			Reloaded reloaded = Reopen(SpriteCareer, (form, character) => SetSprites(character, rating));
+
+			Assert.Equal(Enumerable.Repeat(expected, 4), reloaded.Sprites);
+		}
+
+		[Theory]
+		[InlineData(17)]
+		[InlineData(0)]
+		public void CareerLoadThrowsOnASpriteOutsideTheField(int rating)
+		{
+			Assert.Throws<ArgumentOutOfRangeException>(
+				() => Reopen(SpriteCareer, (form, character) => SetSprites(character, rating)));
+		}
+
+		private static void SetSprites(Character character, int rating)
+		{
+			foreach (Spirit sprite in character.Spirits.Where(s => s.EntityType == SpiritType.Sprite))
+				sprite.Force = rating;
+		}
+
 		// - one notice for the whole load, naming the limit and the file
 		// - a lowered Force leaves the character unsaved: only a save keeps it
 		private static void AssertLowered(Reloaded reloaded, bool lowered, string expected)
@@ -117,6 +186,7 @@ namespace Chummer.GoldenMaster.Tests
 		private class Reloaded
 		{
 			public string[] Spirits;
+			public string[] Sprites;
 			public string[] Notices;
 			public string[] Titles;
 			public bool Dirty;
@@ -141,6 +211,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Result reopened = FormHost.Shared.OpenChecked(saved, (form, character) =>
 				{
 					reloaded.Spirits = Describe(form);
+					reloaded.Sprites = SpiritForms.Sprites(form).Select(Describe).ToArray();
 					reloaded.Dirty = FormHost.IsDirty(form);
 				}, answer: dialog => false,
 					loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic);
