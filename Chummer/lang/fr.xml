@@ -1098,6 +1098,14 @@
 			<text>Puissance de l'esprit</text>
 		</string>
 		<string>
+			<key>Message_SpriteRatingLowered</key>
+			<text>Au moins un sprite avait un Indice supérieur à la limite de {0} : il a été réduit à {0}.</text>
+		</string>
+		<string>
+			<key>MessageTitle_SpriteRatingLowered</key>
+			<text>Indice du sprite</text>
+		</string>
+		<string>
 			<key>Message_SpriteServices</key>
 			<text>Le nombre de tâches dûes par un sprite ne peut dépasser votre indice de compétence de Compilation.</text>
 		</string>

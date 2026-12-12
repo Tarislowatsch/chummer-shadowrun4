@@ -1102,6 +1102,14 @@
 			<text>Spirit Force</text>
 		</string>
 		<string>
+			<key>Message_SpriteRatingLowered</key>
+			<text>One or more sprites had a rating above the limit of {0}: it has been lowered to {0}.</text>
+		</string>
+		<string>
+			<key>MessageTitle_SpriteRatingLowered</key>
+			<text>Sprite Rating</text>
+		</string>
+		<string>
 			<key>Message_SpriteServices</key>
 			<text>A Sprite cannot owe more tasks than your current Compiling Skill Rating.</text>
 		</string>

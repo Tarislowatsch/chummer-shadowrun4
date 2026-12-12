@@ -120,9 +120,11 @@ namespace Chummer.GoldenMaster.Tests
 		// - Technomancer has RES 5 and no sprite: the test adds one
 		// - creation sets every sprite's rating to RES
 		[Theory]
-		[InlineData(3, "5/5")]
-		[InlineData(5, "5/5")]
-		public void CreationLoadsASavedSprite(int rating, string expected)
+		[InlineData(3, "5/5", false)]
+		[InlineData(5, "5/5", false)]
+		[InlineData(6, "5/5", true)]
+		[InlineData(0, "5/5", false)]
+		public void CreationLoadsASavedSprite(int rating, string expected, bool lowered)
 		{
 			Reloaded reloaded = Reopen(SpriteCreation, (form, character) =>
 			{
@@ -131,38 +133,21 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			Assert.Equal(new[] { expected }, reloaded.Sprites);
-		}
-
-		[Theory]
-		[InlineData(6)]
-		[InlineData(0)]
-		public void CreationLoadThrowsOnASpriteOutsideTheField(int rating)
-		{
-			Assert.Throws<ArgumentOutOfRangeException>(() => Reopen(SpriteCreation, (form, character) =>
-			{
-				SpiritForms.AddSprite(form);
-				character.Spirits.Last().Force = rating;
-			}));
+			AssertLowered(reloaded, lowered, expected, SpiritType.Sprite);
 		}
 
 		// Nahimana Three-Fires has RES 8 and four sprites.
 		[Theory]
-		[InlineData(3, "16/3")]
-		[InlineData(16, "16/16")]
-		public void CareerLoadsASavedSprite(int rating, string expected)
+		[InlineData(3, "16/3", false)]
+		[InlineData(16, "16/16", false)]
+		[InlineData(17, "16/16", true)]
+		[InlineData(0, "16/1", false)]
+		public void CareerLoadsASavedSprite(int rating, string expected, bool lowered)
 		{
 			Reloaded reloaded = Reopen(SpriteCareer, (form, character) => SetSprites(character, rating));
 
 			Assert.Equal(Enumerable.Repeat(expected, 4), reloaded.Sprites);
-		}
-
-		[Theory]
-		[InlineData(17)]
-		[InlineData(0)]
-		public void CareerLoadThrowsOnASpriteOutsideTheField(int rating)
-		{
-			Assert.Throws<ArgumentOutOfRangeException>(
-				() => Reopen(SpriteCareer, (form, character) => SetSprites(character, rating)));
+			AssertLowered(reloaded, lowered, expected, SpiritType.Sprite);
 		}
 
 		private static void SetSprites(Character character, int rating)
@@ -173,13 +158,17 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - one notice for the whole load, naming the limit and the file
 		// - a lowered Force leaves the character unsaved: only a save keeps it
-		private static void AssertLowered(Reloaded reloaded, bool lowered, string expected)
+		private static void AssertLowered(Reloaded reloaded, bool lowered, string expected,
+			SpiritType type = SpiritType.Spirit)
 		{
+			bool sprite = type == SpiritType.Sprite;
 			string limit = expected.Substring(expected.IndexOf('/') + 1);
-			string text = "One or more spirits had a Force above the limit of " + limit + ":";
+			string text = (sprite ? "One or more sprites had a rating" : "One or more spirits had a Force")
+				+ " above the limit of " + limit + ":";
+			string heading = (sprite ? "Sprite Rating" : "Spirit Force") + " - " + reloaded.FileName;
 			Assert.Equal(lowered ? 1 : 0, reloaded.Notices.Length);
 			Assert.All(reloaded.Notices, notice => Assert.Contains(text, notice));
-			Assert.All(reloaded.Titles, title => Assert.Equal("Spirit Force - " + reloaded.FileName, title));
+			Assert.All(reloaded.Titles, title => Assert.Equal(heading, title));
 			Assert.Equal(lowered, reloaded.Dirty);
 		}
 
