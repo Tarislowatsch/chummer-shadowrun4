@@ -219,6 +219,7 @@ namespace Chummer.GoldenMaster.Tests
 			return SpiritForms.Controls(form).Select(Describe).ToArray();
 		}
 
+		// Reads as "maximum/force", for spirits and sprites alike.
 		private static string Describe(SpiritControl control)
 		{
 			return control.ForceMaximum + "/" + control.Force;

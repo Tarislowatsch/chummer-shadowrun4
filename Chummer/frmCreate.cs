@@ -734,6 +734,7 @@ namespace Chummer
 
 			// Populate Technomancer Sprites.
 			i = -1;
+			int intSpriteMaximum = _objCharacter.RES.TotalValue;
 			bool blnRatingLowered = false;
 			foreach (Spirit objSpirit in _objCharacter.Spirits)
 			{
@@ -754,7 +755,7 @@ namespace Chummer
 					objSpiritControl.SpiritName = objSpirit.Name;
 					objSpiritControl.ServicesOwed = objSpirit.ServicesOwed;
 					objSpiritControl.CritterName = objSpiritControl.CritterName;
-					if (objSpiritControl.LoadForce(objSpirit.Force, _objCharacter.RES.TotalValue))
+					if (objSpiritControl.LoadForce(objSpirit.Force, intSpriteMaximum))
 						blnRatingLowered = true;
 					objSpiritControl.Bound = objSpirit.Bound;
 					objSpiritControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
@@ -764,7 +765,7 @@ namespace Chummer
 				}
 			}
 			if (blnRatingLowered)
-				SpiritControl.ShowForceLowered(SpiritType.Sprite, _objCharacter.RES.TotalValue, _objCharacter.FileName);
+				SpiritControl.ShowForceLowered(SpiritType.Sprite, intSpriteMaximum, _objCharacter.FileName);
 
 			// Populate Technomancer Complex Forms/Programs.
 			foreach (TechProgram objProgram in _objCharacter.TechPrograms)
