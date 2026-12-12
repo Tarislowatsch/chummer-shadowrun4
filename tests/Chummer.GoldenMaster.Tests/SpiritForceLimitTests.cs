@@ -217,44 +217,59 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { first, others, others, others }, sprites);
 		}
 
-		// - Bandril as a mystic adept with all of MAG 6 on the magician's side
-		// - an Essence loss of 2 lowers MAG to 4
-		[Fact]
-		public void CareerEssenceLossKeepsTheShare()
+		// - Bandril as a mystic adept: an Essence loss of 2 lowers MAG 6 to 4
+		// - the adept's side loses first: a share of 3 keeps its value
+		[Theory]
+		[InlineData(6, 4, "8/5")]
+		[InlineData(3, 3, "6/5")]
+		public void CareerEssenceLossLowersTheShareAboveMagic(int before, int after, string expected)
 		{
 			int share = 0;
 			string[] spirits = null;
 			FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
-				WholeShare(form, character);
+				SetShare(form, character, before);
 				EssencePenaltyTests.ChangeEssence(character, -2);
 				((frmCareer)form).UpdateCharacterInfo();
 				share = character.MAGMagician;
 				spirits = Describe(form);
 			});
 
-			Assert.Equal(6, share);
-			Assert.Equal(new[] { "12/5", "12/5" }, spirits);
+			Assert.Equal(after, share);
+			Assert.Equal(new[] { expected, expected }, spirits);
 		}
 
-		[Fact]
-		public void CareerLoadThrowsOnAShareAboveMagic()
+		// - updated: a save from before the fix, MAG 4 and share 6, which threw on load
+		// - not updated: the loss applies only on load, after the field is set
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void CareerLoadsAShareAboveMagicAtMagic(bool update)
 		{
-			Assert.Throws<ArgumentOutOfRangeException>(() => Reopen(Career, (form, character) =>
+			Reloaded reloaded = Reopen(Career, (form, character) =>
 			{
-				WholeShare(form, character);
+				SetShare(form, character, 6);
 				EssencePenaltyTests.ChangeEssence(character, -2);
-				((frmCareer)form).UpdateCharacterInfo();
-			}));
+				if (update)
+				{
+					((frmCareer)form).UpdateCharacterInfo();
+					character.MAGMagician = 6;
+				}
+			});
+
+			Assert.Equal(4, reloaded.Share);
+			Assert.Equal(new[] { "8/5", "8/5" }, reloaded.Spirits);
+			Assert.Empty(reloaded.Notices);
+			Assert.True(reloaded.Dirty);
 		}
 
 		// Set through the field, as a player would: its handler updates the character.
-		private static void WholeShare(Form form, Character character)
+		private static void SetShare(Form form, Character character, int share)
 		{
-			SpiritForms.MysticAdept(character, 6);
+			SpiritForms.MysticAdept(character, share);
 			NumericUpDown field = FormHost.ControlField<NumericUpDown>(form, "nudMysticAdeptMAGMagician");
 			field.Maximum = character.MAG.TotalValue;
-			field.Value = 6;
+			field.Value = share;
 		}
 
 		// - one notice for the whole load, naming the limit and the file
@@ -277,6 +292,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			public string[] Spirits;
 			public string[] Sprites;
+			public int Share;
 			public string[] Notices;
 			public string[] Titles;
 			public bool Dirty;
@@ -302,6 +318,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					reloaded.Spirits = Describe(form);
 					reloaded.Sprites = SpiritForms.Sprites(form).Select(Describe).ToArray();
+					reloaded.Share = character.MAGMagician;
 					reloaded.Dirty = FormHost.IsDirty(form);
 				}, answer: dialog => false,
 					loaded: character => character.Options.SpiritForceBasedOnTotalMAG = totalMagic);
