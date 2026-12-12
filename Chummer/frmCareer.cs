@@ -5319,7 +5319,7 @@ namespace Chummer
 			objSpriteControl.FileNameChanged += objSprite_FileNameChanged;
 
 			objSpriteControl.ForceMaximum = SpriteRatingMaximum();
-			objSpriteControl.Force = Convert.ToInt32(_objCharacter.RES.Value);
+			objSpriteControl.Force = _objCharacter.RES.TotalValue;
 			objSpriteControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
 
 			objSpriteControl.Top = i * objSpriteControl.Height;

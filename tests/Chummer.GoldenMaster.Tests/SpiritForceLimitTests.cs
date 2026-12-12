@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Windows.Forms;
 using Xunit;
 
@@ -177,27 +176,21 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// An Essence loss of 5 lowers Nahimana's RES from 8 to 3.
-		[Fact]
-		public void CareerAddsASpriteAtResonance()
+		[Theory]
+		[InlineData(0, "16/8")]
+		[InlineData(-5, "6/3")]
+		public void CareerAddsASpriteAtResonance(int essence, string expected)
 		{
 			string added = null;
-			FormHost.Shared.OpenChecked(SpriteCareer, (form, character) => added = Describe(SpiritForms.AddSprite(form)));
+			FormHost.Shared.OpenChecked(SpriteCareer, (form, character) =>
+			{
+				if (essence != 0)
+					EssencePenaltyTests.ChangeEssence(character, essence);
+				((frmCareer)form).UpdateCharacterInfo();
+				added = Describe(SpiritForms.AddSprite(form));
+			});
 
-			Assert.Equal("16/8", added);
-		}
-
-		[Fact]
-		public void CareerAddThrowsAfterAnEssenceLoss()
-		{
-			Exception error = Assert.Throws<TargetInvocationException>(() =>
-				FormHost.Shared.OpenChecked(SpriteCareer, (form, character) =>
-				{
-					EssencePenaltyTests.ChangeEssence(character, -5);
-					((frmCareer)form).UpdateCharacterInfo();
-					SpiritForms.AddSprite(form);
-				}));
-
-			Assert.IsType<ArgumentOutOfRangeException>(error.InnerException);
+			Assert.Equal(expected, added);
 		}
 
 		[Theory]
