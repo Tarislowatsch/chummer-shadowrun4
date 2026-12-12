@@ -787,10 +787,12 @@ namespace Chummer
 				}
 			}
 			if (blnForceLowered)
-				SpiritControl.ShowForceLowered(SpiritForceMaximum(), _objCharacter.FileName);
+				SpiritControl.ShowForceLowered(SpiritType.Spirit, SpiritForceMaximum(), _objCharacter.FileName);
 
 			// Populate Technomancer Sprites.
 			i = -1;
+			int intSpriteMaximum = _objCharacter.RES.TotalValue * 2;
+			bool blnRatingLowered = false;
 			foreach (Spirit objSpirit in _objCharacter.Spirits)
 			{
 				if (objSpirit.EntityType == SpiritType.Sprite)
@@ -809,9 +811,9 @@ namespace Chummer
 
 					objSpiritControl.SpiritName = objSpirit.Name;
 					objSpiritControl.ServicesOwed = objSpirit.ServicesOwed;
-					objSpiritControl.ForceMaximum = _objCharacter.RES.TotalValue * 2;
 					objSpiritControl.CritterName = objSpirit.CritterName;
-					objSpiritControl.Force = objSpirit.Force;
+					if (objSpiritControl.LoadForce(objSpirit.Force, intSpriteMaximum))
+						blnRatingLowered = true;
 					objSpiritControl.Bound = objSpirit.Bound;
 					objSpiritControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
 
@@ -819,6 +821,8 @@ namespace Chummer
 					panSprites.Controls.Add(objSpiritControl);
 				}
 			}
+			if (blnRatingLowered)
+				SpiritControl.ShowForceLowered(SpiritType.Sprite, intSpriteMaximum, _objCharacter.FileName);
 
 			// Populate Technomancer Complex Forms/Programs.
 			foreach (TechProgram objProgram in _objCharacter.TechPrograms)
@@ -1291,8 +1295,8 @@ namespace Chummer
 
 			UpdateCharacterInfo();
 
-			// A lowered spirit Force stays dirty: else closing never offers to save it.
-			_blnIsDirty = blnForceLowered;
+			// A lowered spirit Force or sprite rating stays dirty: else closing never offers to save it.
+			_blnIsDirty = blnForceLowered || blnRatingLowered;
 			UpdateWindowTitle(false);
 			RefreshPasteStatus();
 

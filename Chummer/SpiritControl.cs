@@ -398,16 +398,25 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// One notice for a whole load, however many spirits it lowered to the limit.
+		/// One notice for a whole load, however many spirits or sprites it lowered to the limit.
 		/// </summary>
 		/// <param name="strFileName">Named in the title: the notice shows before its form.</param>
-		public static void ShowForceLowered(int intMaximum, string strFileName)
+		public static void ShowForceLowered(SpiritType objType, int intMaximum, string strFileName)
 		{
-			string strText = LanguageManager.Instance.GetString("Message_SpiritForceLowered")
-				.Replace("{0}", intMaximum.ToString());
-			string strTitle = LanguageManager.Instance.GetString("MessageTitle_SpiritForceLowered")
-				+ " - " + Path.GetFileName(strFileName);
-			MessageBox.Show(strText, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			string strText;
+			string strTitle;
+			if (objType == SpiritType.Sprite)
+			{
+				strText = LanguageManager.Instance.GetString("Message_SpriteRatingLowered");
+				strTitle = LanguageManager.Instance.GetString("MessageTitle_SpriteRatingLowered");
+			}
+			else
+			{
+				strText = LanguageManager.Instance.GetString("Message_SpiritForceLowered");
+				strTitle = LanguageManager.Instance.GetString("MessageTitle_SpiritForceLowered");
+			}
+			MessageBox.Show(strText.Replace("{0}", intMaximum.ToString()),
+				strTitle + " - " + Path.GetFileName(strFileName), MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>
