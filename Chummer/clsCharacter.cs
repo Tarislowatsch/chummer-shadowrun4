@@ -1669,9 +1669,7 @@ namespace Chummer
 			string strDrainAtt = TraditionList.DrainOf("traditions.xml", _strMagicTradition);
 			if (strDrainAtt != "")
 			{
-				objXmlDocument = XmlManager.Instance.Load("traditions.xml");
-
-				XPathNavigator nav = objXmlDocument.CreateNavigator();
+				XPathNavigator nav = new XmlDocument().CreateNavigator();
 				string strDrain = strDrainAtt.Replace("BOD", _attBOD.TotalValue.ToString());
 				strDrain = strDrain.Replace("AGI", _attAGI.TotalValue.ToString());
 				strDrain = strDrain.Replace("REA", _attREA.TotalValue.ToString());
@@ -1691,9 +1689,7 @@ namespace Chummer
 			strDrainAtt = TraditionList.DrainOf("streams.xml", _strTechnomancerStream);
 			if (strDrainAtt != "")
 			{
-				objXmlDocument = XmlManager.Instance.Load("streams.xml");
-
-				XPathNavigator nav = objXmlDocument.CreateNavigator();
+				XPathNavigator nav = new XmlDocument().CreateNavigator();
 				string strDrain = strDrainAtt.Replace("BOD", _attBOD.TotalValue.ToString());
 				strDrain = strDrain.Replace("AGI", _attAGI.TotalValue.ToString());
 				strDrain = strDrain.Replace("REA", _attREA.TotalValue.ToString());

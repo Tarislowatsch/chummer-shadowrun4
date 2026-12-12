@@ -36,22 +36,22 @@ namespace Chummer.GoldenMaster.Tests
 		// - Aztec is from SM, Cyberadepts from UN, Hermetic and Default from SR4
 		// - "Foo" stands for a tradition from a custom file that is not installed
 		[Theory]
-		[InlineData(Creation, Tradition, "Aztec", AllBooks, "Aztec | WIL + CHA | clean")]
-		[InlineData(Creation, Tradition, "Hermetic", "SM", "Hermetic | WIL + LOG | clean")]
-		[InlineData(Creation, Tradition, "Aztec", "SM", "Aztec | WIL + CHA | clean")]
-		[InlineData(Creation, Tradition, "Foo", AllBooks, "Foo |  | clean")]
-		[InlineData(Career, Tradition, "Aztec", AllBooks, "Aztec | WIL + CHA | clean")]
-		[InlineData(Career, Tradition, "Hermetic", "SM", "Hermetic | WIL + LOG | clean")]
-		[InlineData(Career, Tradition, "Aztec", "SM", "Aztec | WIL + CHA | clean")]
-		[InlineData(Career, Tradition, "Foo", AllBooks, "Foo |  | clean")]
-		[InlineData(StreamCreation, Stream, "Cyberadepts", AllBooks, "Cyberadepts | WIL + RES | clean")]
-		[InlineData(StreamCreation, Stream, "Default", "UN", "Default | WIL + RES | clean")]
-		[InlineData(StreamCreation, Stream, "Cyberadepts", "UN", "Cyberadepts | WIL + RES | clean")]
-		[InlineData(StreamCreation, Stream, "Foo", AllBooks, "Foo |  | clean")]
-		[InlineData(StreamCareer, Stream, "Cyberadepts", AllBooks, "Cyberadepts | WIL + RES | clean")]
-		[InlineData(StreamCareer, Stream, "Default", "UN", "Default | WIL + RES | clean")]
-		[InlineData(StreamCareer, Stream, "Cyberadepts", "UN", "Cyberadepts | WIL + RES | clean")]
-		[InlineData(StreamCareer, Stream, "Foo", AllBooks, "Foo |  | clean")]
+		[InlineData(Creation, Tradition, "Aztec", AllBooks, "Aztec | WIL + CHA | 8 | clean")]
+		[InlineData(Creation, Tradition, "Hermetic", "SM", "Hermetic | WIL + LOG | 8 | clean")]
+		[InlineData(Creation, Tradition, "Aztec", "SM", "Aztec | WIL + CHA | 8 | clean")]
+		[InlineData(Creation, Tradition, "Foo", AllBooks, "Foo |  |  | clean")]
+		[InlineData(Career, Tradition, "Aztec", AllBooks, "Aztec | WIL + CHA | 9 | clean")]
+		[InlineData(Career, Tradition, "Hermetic", "SM", "Hermetic | WIL + LOG | 8 | clean")]
+		[InlineData(Career, Tradition, "Aztec", "SM", "Aztec | WIL + CHA | 9 | clean")]
+		[InlineData(Career, Tradition, "Foo", AllBooks, "Foo |  |  | clean")]
+		[InlineData(StreamCreation, Stream, "Cyberadepts", AllBooks, "Cyberadepts | WIL + RES | 8 | clean")]
+		[InlineData(StreamCreation, Stream, "Default", "UN", "Default | WIL + RES | 8 | clean")]
+		[InlineData(StreamCreation, Stream, "Cyberadepts", "UN", "Cyberadepts | WIL + RES | 8 | clean")]
+		[InlineData(StreamCreation, Stream, "Foo", AllBooks, "Foo |  |  | clean")]
+		[InlineData(StreamCareer, Stream, "Cyberadepts", AllBooks, "Cyberadepts | WIL + RES | 13 | clean")]
+		[InlineData(StreamCareer, Stream, "Default", "UN", "Default | WIL + RES | 13 | clean")]
+		[InlineData(StreamCareer, Stream, "Cyberadepts", "UN", "Cyberadepts | WIL + RES | 13 | clean")]
+		[InlineData(StreamCareer, Stream, "Foo", AllBooks, "Foo |  |  | clean")]
 		public void ASavedNameOpens(string fixture, string kind, string name, string inactiveBook, string expected)
 		{
 			string shown = null;
@@ -98,10 +98,11 @@ namespace Chummer.GoldenMaster.Tests
 			bool tradition = kind == Tradition;
 			ComboBox list = FormHost.ControlField<ComboBox>(form, tradition ? "cboTradition" : "cboStream");
 			Label drain = FormHost.ControlField<Label>(form, tradition ? "lblDrainAttributes" : "lblFadingAttributes");
+			Label value = FormHost.ControlField<Label>(form, tradition ? "lblDrainAttributesValue" : "lblFadingAttributesValue");
 			string saved = tradition ? character.MagicTradition : character.TechnomancerStream;
 			if (!Equals(list.SelectedValue, saved))
 				return "list shows '" + list.SelectedValue + "', the character has '" + saved + "'";
-			return list.Text + " | " + drain.Text + " | " + (FormHost.IsDirty(form) ? "dirty" : "clean");
+			return list.Text + " | " + drain.Text + " | " + value.Text + " | " + (FormHost.IsDirty(form) ? "dirty" : "clean");
 		}
 
 		// The first frame in the app names where the form threw.

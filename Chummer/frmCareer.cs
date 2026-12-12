@@ -951,13 +951,12 @@ namespace Chummer
 
 			if (_objCharacter.MagicTradition != "")
 			{
-				objXmlDocument = XmlManager.Instance.Load("traditions.xml");
 				lblDrainAttributes.Text = TraditionList.DrainOf("traditions.xml", _objCharacter.MagicTradition);
 
 				// Update the Drain Attribute Value.
 				try
 				{
-					XPathNavigator nav = objXmlDocument.CreateNavigator();
+					XPathNavigator nav = new XmlDocument().CreateNavigator();
 					string strDrain = lblDrainAttributes.Text.Replace(LanguageManager.Instance.GetString("String_AttributeBODShort"), _objCharacter.BOD.Value.ToString());
 					strDrain = strDrain.Replace(LanguageManager.Instance.GetString("String_AttributeAGIShort"), _objCharacter.AGI.Value.ToString());
 					strDrain = strDrain.Replace(LanguageManager.Instance.GetString("String_AttributeREAShort"), _objCharacter.REA.Value.ToString());
@@ -979,13 +978,12 @@ namespace Chummer
 
 			if (_objCharacter.TechnomancerStream != "")
 			{
-				objXmlDocument = XmlManager.Instance.Load("streams.xml");
 				lblFadingAttributes.Text = TraditionList.DrainOf("streams.xml", _objCharacter.TechnomancerStream);
 
 				// Update the Fading Attribute Value.
 				try
 				{
-					XPathNavigator nav = objXmlDocument.CreateNavigator();
+					XPathNavigator nav = new XmlDocument().CreateNavigator();
 					string strFading = lblFadingAttributes.Text.Replace(LanguageManager.Instance.GetString("String_AttributeBODShort"), _objCharacter.BOD.Value.ToString());
 					strFading = strFading.Replace(LanguageManager.Instance.GetString("String_AttributeAGIShort"), _objCharacter.AGI.Value.ToString());
 					strFading = strFading.Replace(LanguageManager.Instance.GetString("String_AttributeREAShort"), _objCharacter.REA.Value.ToString());
