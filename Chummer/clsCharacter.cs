@@ -3454,11 +3454,8 @@ namespace Chummer
 		{
 			get
 			{
-				if (_objOptions.SpiritForceBasedOnTotalMAG)
-					return MAG.TotalValue;
-
 				int intMAG = MAG.TotalValue;
-				if (AdeptEnabled && MagicianEnabled)
+				if (AdeptEnabled && MagicianEnabled && !_objOptions.SpiritForceBasedOnTotalMAG)
 					intMAG = MAGMagician;
 				if (intMAG == 0)
 					intMAG = 1;

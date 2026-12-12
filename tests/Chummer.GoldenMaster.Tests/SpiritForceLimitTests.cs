@@ -105,16 +105,16 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(false, 1)]
-		[InlineData(true, 0)]
-		public void MagicOfZeroGivesTheLimit(bool totalMagic, int expected)
+		[InlineData(false)]
+		[InlineData(true)]
+		public void MagicOfZeroGivesALimitOfOne(bool totalMagic)
 		{
 			Character character = new Character();
 			character.Options.SpiritForceBasedOnTotalMAG = totalMagic;
 			character.MAG.MetatypeMaximum = 0;
 
 			Assert.Equal(0, character.MAG.TotalValue);
-			Assert.Equal(expected, character.SpiritForceMAG);
+			Assert.Equal(1, character.SpiritForceMAG);
 		}
 
 		// - Technomancer has RES 5 and no sprite: the test adds one
