@@ -38,10 +38,15 @@ namespace Chummer.GoldenMaster.Tests
 		// - net48 is frozen: this private field cannot move
 		internal static void RedirectStartupPath()
 		{
+			SetStartupPath(AppDirectory);
+		}
+
+		internal static void SetStartupPath(string directory)
+		{
 			FieldInfo field = typeof(Application).GetField("startupPath", BindingFlags.NonPublic | BindingFlags.Static);
 			if (field == null)
 				throw new InvalidOperationException("System.Windows.Forms.Application has no static field 'startupPath'.");
-			field.SetValue(null, AppDirectory);
+			field.SetValue(null, directory);
 		}
 
 		// - HKCU maps to an empty volatile key for this process only

@@ -402,6 +402,14 @@
 			<key>MessageTitle_IncorrectGameVersion</key>
 			<text>Version incompatible du jeu</text>
 		</string>
+		<string>
+			<key>Message_InstallFolderReadOnly</key>
+			<text>Chummer ne peut pas écrire dans son dossier :\n{0}\n\nL'enregistrement des options, l'impression d'un personnage avec portrait et la sauvegarde avant le mode Carrière échoueront. Déplacez le dossier de Chummer vers un emplacement où vous pouvez écrire, par exemple dans Documents.</text>
+		</string>
+		<string>
+			<key>MessageTitle_InstallFolderReadOnly</key>
+			<text>Dossier protégé en écriture</text>
+		</string>
 		<!-- Attributes -->
 		<string>
 			<key>String_AttributeBODLong</key>
