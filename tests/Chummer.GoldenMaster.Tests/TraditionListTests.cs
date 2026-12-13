@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -18,6 +19,9 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Tradition = "tradition";
 		private const string Stream = "stream";
 		private const string AllBooks = null;
+		private const string WithoutSM = "|Egyptian|Hermetic|Poisoner|Psionic|Rastafarian|Shamanic";
+		private const string AllStreams = "|Cyberadepts|Default|Dronomancers|E-scapists"
+			+ "|Info Savants|Networkers|Singularitarians|Sourcerors|Technoshamans";
 
 		private static readonly string SettingsDirectory = Path.Combine(AppHost.AppDirectory, "settings");
 
@@ -54,23 +58,34 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(StreamCareer, Stream, "Foo", AllBooks, "Foo |  |  | clean")]
 		public void ASavedNameOpens(string fixture, string kind, string name, string inactiveBook, string expected)
 		{
-			string shown = null;
-			FormHost.Result result = FormHost.Shared.Open(fixture, (form, character) =>
-			{
-				shown = Describe(form, character, kind);
-				return null;
-			}, loaded: character =>
-			{
-				if (inactiveBook != null)
-					character.Options.Load(WriteSettingsWithout(inactiveBook));
-				if (kind == Tradition)
-					character.MagicTradition = name;
-				else
-					character.TechnomancerStream = name;
-			});
+			FormHost.Result result = Open(fixture, kind, name, inactiveBook,
+				(form, character) => Describe(form, character, kind));
 
 			Assert.Empty(result.DialogTitles);
-			Assert.Equal(expected, result.Error == null ? shown : Describe(result.Error));
+			Assert.Equal(expected, result.Error == null ? result.Output : Describe(result.Error));
+		}
+
+		// - the data files are sorted already: only an appended saved name shows the sort
+		// - without UN only Default is left: the stream content pin uses all books
+		[Theory]
+		[InlineData(Creation, Tradition, "Hermetic", "SM", WithoutSM)]
+		[InlineData(Creation, Tradition, "Aztec", "SM", "|Aztec" + WithoutSM)]
+		[InlineData(Career, Tradition, "Hermetic", "SM", WithoutSM)]
+		[InlineData(Career, Tradition, "Aztec", "SM", "|Aztec" + WithoutSM)]
+		[InlineData(StreamCreation, Stream, "Default", AllBooks, AllStreams)]
+		[InlineData(StreamCreation, Stream, "Cyberadepts", "UN", "|Cyberadepts|Default")]
+		[InlineData(StreamCareer, Stream, "Default", AllBooks, AllStreams)]
+		[InlineData(StreamCareer, Stream, "Cyberadepts", "UN", "|Cyberadepts|Default")]
+		public void TheListShowsTheActiveBooksInOrder(string fixture, string kind, string name,
+			string inactiveBook, string expected)
+		{
+			FormHost.Result result = Open(fixture, kind, name, inactiveBook, (form, character) =>
+				string.Join("|", ListOf(form, kind).Items.Cast<ListItem>()
+					.Select(item => item.Name)));
+
+			Assert.Empty(result.DialogTitles);
+			Assert.Null(result.Error);
+			Assert.Equal(expected, result.Output);
 		}
 
 		// The print evaluates the drain without a try.
@@ -82,10 +97,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void OnlyAKnownNamePrintsADrain(string fixture, string kind, string name, string drain)
 		{
 			Character character = Fixtures.Load(fixture, new RecordingMugshotStore());
-			if (kind == Tradition)
-				character.MagicTradition = name;
-			else
-				character.TechnomancerStream = name;
+			SetSaved(character, kind, name);
 
 			XmlDocument print = new XmlDocument();
 			print.LoadXml(Fixtures.PrintLoaded(character));
@@ -96,7 +108,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static string Describe(Form form, Character character, string kind)
 		{
 			bool tradition = kind == Tradition;
-			ComboBox list = FormHost.ControlField<ComboBox>(form, tradition ? "cboTradition" : "cboStream");
+			ComboBox list = ListOf(form, kind);
 			Label drain = FormHost.ControlField<Label>(form, tradition ? "lblDrainAttributes" : "lblFadingAttributes");
 			Label value = FormHost.ControlField<Label>(form, tradition ? "lblDrainAttributesValue" : "lblFadingAttributesValue");
 			string saved = tradition ? character.MagicTradition : character.TechnomancerStream;
@@ -126,6 +138,31 @@ namespace Chummer.GoldenMaster.Tests
 			books.RemoveChild(books.SelectSingleNode("book[. = '" + book + "']"));
 			settings.Save(Path.Combine(SettingsDirectory, name));
 			return name;
+		}
+
+		private static FormHost.Result Open(string fixture, string kind, string name,
+			string inactiveBook, Func<Form, Character, string> whileOpen)
+		{
+			return FormHost.Shared.Open(fixture, whileOpen, loaded: character =>
+			{
+				if (inactiveBook != null)
+					character.Options.Load(WriteSettingsWithout(inactiveBook));
+				SetSaved(character, kind, name);
+			});
+		}
+
+		private static ComboBox ListOf(Form form, string kind)
+		{
+			return FormHost.ControlField<ComboBox>(form,
+				kind == Tradition ? "cboTradition" : "cboStream");
+		}
+
+		private static void SetSaved(Character character, string kind, string name)
+		{
+			if (kind == Tradition)
+				character.MagicTradition = name;
+			else
+				character.TechnomancerStream = name;
 		}
 	}
 }
