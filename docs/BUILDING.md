@@ -298,15 +298,18 @@ CI uses it to split the net across parallel jobs.
 
 Everything outside the form net takes two to three minutes in one process,
 because the tests of one collection run one after another.
-[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs it in three
+[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs it in four
 processes at once, and CI uses it in both build jobs:
 
 ```
 .\tools\ci\GoldenMaster.ps1 -Configuration Debug
 ```
 
-- **The parts:** `PrintTests`, the three slowest language tests, and
-  the rest. The rest is defined as everything else, so a new test class lands
+- **The parts:** `PrintTests`, `SaveRoundTripTests`, the three slowest
+  language tests, and the rest. The round trip loads every fixture twice and
+  takes about as long as the prints, which would add up in the rest, already
+  the slowest part.
+  The rest is defined as everything else, so a new test class lands
   there without a change to the script.
 - **One output folder per part.** Some tests write `custom_*.xml` or
   `override_*.xml` into `data/` for a moment. `XmlManager.Load` reads every
@@ -338,8 +341,9 @@ processes at once, and CI uses it in both build jobs:
   driver out.
 - **`Platform` is passed explicitly**, so the build does not depend on how a
   given MSBuild version resolves a default.
-- **The golden master runs in three processes** within each build job, see
-  "Golden master in parts". That brings it from about 195 s to 60–110 s.
+- **The golden master runs in four processes** within each build job, see
+  "Golden master in parts". It then takes as long as its slowest part, not as
+  long as all parts in a row.
 - **The form net runs in its own job**, `form net`, split into three shards that
   run in parallel. It builds Debug only: Release runs the same form code.
 - **What crashed a test host** is reported in both jobs. When a job fails, CI
