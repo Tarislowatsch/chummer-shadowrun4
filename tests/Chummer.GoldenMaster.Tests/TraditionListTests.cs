@@ -20,8 +20,8 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Stream = "stream";
 		private const string AllBooks = null;
 		private const string WithoutSM = "|Egyptian|Hermetic|Poisoner|Psionic|Rastafarian|Shamanic";
-		private const string AllStreams = "|Cyberadepts|Default|Dronomancers|E-scapists|Info Savants"
-			+ "|Networkers|Singularitarians|Sourcerors|Technoshamans";
+		private const string AllStreams = "|Cyberadepts|Default|Dronomancers|E-scapists"
+			+ "|Info Savants|Networkers|Singularitarians|Sourcerors|Technoshamans";
 
 		private static readonly string SettingsDirectory = Path.Combine(AppHost.AppDirectory, "settings");
 
@@ -58,18 +58,15 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(StreamCareer, Stream, "Foo", AllBooks, "Foo |  |  | clean")]
 		public void ASavedNameOpens(string fixture, string kind, string name, string inactiveBook, string expected)
 		{
-			string shown = null;
-			FormHost.Result result = Open(fixture, kind, name, inactiveBook, (form, character) =>
-			{
-				shown = Describe(form, character, kind);
-			});
+			FormHost.Result result = Open(fixture, kind, name, inactiveBook,
+				(form, character) => Describe(form, character, kind));
 
 			Assert.Empty(result.DialogTitles);
-			Assert.Equal(expected, result.Error == null ? shown : Describe(result.Error));
+			Assert.Equal(expected, result.Error == null ? result.Output : Describe(result.Error));
 		}
 
 		// - the data files are sorted already: only an appended saved name shows the sort
-		// - without UN only the saved Default is left: the stream cases use all books
+		// - without UN only Default is left: the stream content pin uses all books
 		[Theory]
 		[InlineData(Creation, Tradition, "Hermetic", "SM", WithoutSM)]
 		[InlineData(Creation, Tradition, "Aztec", "SM", "|Aztec" + WithoutSM)]
@@ -82,35 +79,13 @@ namespace Chummer.GoldenMaster.Tests
 		public void TheListShowsTheActiveBooksInOrder(string fixture, string kind, string name,
 			string inactiveBook, string expected)
 		{
-			string shown = null;
 			FormHost.Result result = Open(fixture, kind, name, inactiveBook, (form, character) =>
-			{
-				ComboBox list = FormHost.ControlField<ComboBox>(form,
-					kind == Tradition ? "cboTradition" : "cboStream");
-				shown = string.Join("|", list.Items.Cast<ListItem>().Select(item => item.Name));
-			});
+				string.Join("|", ListOf(form, kind).Items.Cast<ListItem>()
+					.Select(item => item.Name)));
 
 			Assert.Empty(result.DialogTitles);
 			Assert.Null(result.Error);
-			Assert.Equal(expected, shown);
-		}
-
-		private static FormHost.Result Open(string fixture, string kind, string name,
-			string inactiveBook, Action<Form, Character> whileOpen)
-		{
-			return FormHost.Shared.Open(fixture, (form, character) =>
-			{
-				whileOpen(form, character);
-				return null;
-			}, loaded: character =>
-			{
-				if (inactiveBook != null)
-					character.Options.Load(WriteSettingsWithout(inactiveBook));
-				if (kind == Tradition)
-					character.MagicTradition = name;
-				else
-					character.TechnomancerStream = name;
-			});
+			Assert.Equal(expected, result.Output);
 		}
 
 		// The print evaluates the drain without a try.
@@ -136,7 +111,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static string Describe(Form form, Character character, string kind)
 		{
 			bool tradition = kind == Tradition;
-			ComboBox list = FormHost.ControlField<ComboBox>(form, tradition ? "cboTradition" : "cboStream");
+			ComboBox list = ListOf(form, kind);
 			Label drain = FormHost.ControlField<Label>(form, tradition ? "lblDrainAttributes" : "lblFadingAttributes");
 			Label value = FormHost.ControlField<Label>(form, tradition ? "lblDrainAttributesValue" : "lblFadingAttributesValue");
 			string saved = tradition ? character.MagicTradition : character.TechnomancerStream;
@@ -166,6 +141,26 @@ namespace Chummer.GoldenMaster.Tests
 			books.RemoveChild(books.SelectSingleNode("book[. = '" + book + "']"));
 			settings.Save(Path.Combine(SettingsDirectory, name));
 			return name;
+		}
+
+		private static FormHost.Result Open(string fixture, string kind, string name,
+			string inactiveBook, Func<Form, Character, string> whileOpen)
+		{
+			return FormHost.Shared.Open(fixture, whileOpen, loaded: character =>
+			{
+				if (inactiveBook != null)
+					character.Options.Load(WriteSettingsWithout(inactiveBook));
+				if (kind == Tradition)
+					character.MagicTradition = name;
+				else
+					character.TechnomancerStream = name;
+			});
+		}
+
+		private static ComboBox ListOf(Form form, string kind)
+		{
+			return FormHost.ControlField<ComboBox>(form,
+				kind == Tradition ? "cboTradition" : "cboStream");
 		}
 	}
 }
