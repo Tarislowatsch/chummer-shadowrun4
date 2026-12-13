@@ -1,6 +1,6 @@
 # Character fixtures
 
-398 saved characters (`.chum`) in 12 packs, plus 6 `custom_*.xml` data files that
+399 saved characters (`.chum`) in 13 packs, plus 6 `custom_*.xml` data files that
 belong to the *10 Mercs* pack and are required to load its characters.
 
 These files shipped with the application under `Chummer/bin/Debug/saves` and were
@@ -38,7 +38,21 @@ output directories (398 + 256); the number of distinct characters is 398.
 | The Way of the Samurai | 5 |
 | Another Rainy Night | 4 |
 | The Land of Promise | 3 |
+| constructed | 1 |
 
 Two files in *The Land of Promise* have non-ASCII names (`Tír …`). Anything
 enumerating this directory has to be encoding-safe; a naive shell glob over
 quoted `git` output will miss exactly those two.
+
+## Constructed fixtures
+
+`constructed/` holds characters that no shipped save covers, each built by
+Chummer's own form code and written by `Character.Save()`, never by hand.
+
+- `Thomas McAllister (stacked focus).chum`: the only stacked focus in the corpus.
+  It starts from `Another Rainy Night/Thomas McAllister.chum`, opened in
+  `frmCareer` through `FormHost`. Unchecking both Sustaining Foci in the foci
+  tree unbinds them, and `cmdCreateStackedFocus_Click` stacks them, picking both
+  in the item dialog. The stack is not bonded: the character lacks the karma.
+  The unbind confirmation was skipped with `_blnSkipRefresh`, because `FormHost`
+  cannot answer a message box with Yes.
