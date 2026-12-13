@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Security;
 using Microsoft.Win32;
 
 namespace Chummer
@@ -10,8 +8,6 @@ namespace Chummer
 	// - omaepassword holds the Omae password in plain Base64
 	public static class ObsoleteRegistryValues
 	{
-		private const string ChummerKey = "Software\\Chummer";
-
 		public static IReadOnlyList<string> Names { get; } = new[]
 		{
 			"omaeusername",
@@ -27,13 +23,13 @@ namespace Chummer
 		{
 			try
 			{
-				using (RegistryKey key = Registry.CurrentUser.OpenSubKey(ChummerKey, true))
+				using (RegistryKey key = Registry.CurrentUser.OpenSubKey(ChummerRegistry.Key, true))
 				{
 					if (key != null)
 						DeleteFrom(key);
 				}
 			}
-			catch (Exception ex) when (ex is SecurityException || ex is UnauthorizedAccessException || ex is IOException)
+			catch (Exception ex) when (ChummerRegistry.IsAccessFailure(ex))
 			{
 			}
 		}

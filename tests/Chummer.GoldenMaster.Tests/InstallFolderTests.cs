@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Linq;
 using System.Security.AccessControl;
 using System.Security.Principal;
@@ -8,7 +9,7 @@ using Xunit;
 namespace Chummer.GoldenMaster.Tests
 {
 	[Collection(AppHost.Collection)]
-	public class InstallFolderTests
+	public class InstallFolderTests : IDisposable
 	{
 		private const string ChummerKey = @"Software\Chummer";
 
@@ -17,10 +18,23 @@ namespace Chummer.GoldenMaster.Tests
 		// A No from an earlier test would silence the warning.
 		public InstallFolderTests()
 		{
-			Registry.CurrentUser.DeleteSubKeyTree("Software", false);
+			ClearChummerKey();
 		}
 
-		private static string SilencedValue()
+		public void Dispose()
+		{
+			ClearChummerKey();
+		}
+
+		// - DeleteSubKey takes only an empty key: a real HKCU\Software is never empty
+		// - AppHostTests expects the sandbox without Software
+		private static void ClearChummerKey()
+		{
+			Registry.CurrentUser.DeleteSubKeyTree(ChummerKey, false);
+			Registry.CurrentUser.DeleteSubKey("Software", false);
+		}
+
+		private static string StoredSilence()
 		{
 			using (RegistryKey key = Registry.CurrentUser.OpenSubKey(ChummerKey))
 				return key?.GetValue(InstallFolder.SilencedValue) as string;
@@ -105,7 +119,7 @@ namespace Chummer.GoldenMaster.Tests
 				+ " Move the Chummer folder to a place you can write to, for example into Documents."
 				+ "  Show this warning again at the next start?]";
 			Assert.Contains(expected, Assert.Single(result.DialogTexts));
-			Assert.Null(SilencedValue());
+			Assert.Null(StoredSilence());
 		}
 
 		[Fact]
@@ -119,7 +133,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Null(first.Error);
 			Assert.Single(first.DialogTitles);
-			Assert.Equal("True", SilencedValue());
+			Assert.Equal("True", StoredSilence());
 			Assert.Null(second.Error);
 			Assert.Empty(second.DialogTitles);
 		}
