@@ -9,7 +9,8 @@ namespace Chummer
 	// - a warning, not a stop: opening and printing without a portrait still work
 	public static class InstallFolder
 	{
-		// DeleteOnClose: the probe is gone even if the process dies right after.
+		// - DeleteOnClose: a killed start leaves no probe behind
+		// - a folder that denies deleting keeps the probe: a finally would not help either
 		public static bool IsWritable(string folder)
 		{
 			string probe = Path.Combine(folder, "write-check-" + Guid.NewGuid().ToString("N") + ".tmp");
@@ -35,7 +36,7 @@ namespace Chummer
 				return;
 			string text = LanguageManager.Instance.GetString("Message_InstallFolderReadOnly");
 			string title = LanguageManager.Instance.GetString("MessageTitle_InstallFolderReadOnly");
-			MessageBox.Show(string.Format(text, folder), title, MessageBoxButtons.OK,
+			MessageBox.Show(text.Replace("{0}", folder), title, MessageBoxButtons.OK,
 				MessageBoxIcon.Warning);
 		}
 	}

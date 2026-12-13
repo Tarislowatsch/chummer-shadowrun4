@@ -55,6 +55,12 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void AMissingFolderIsNotWritable()
+		{
+			Assert.False(InstallFolder.IsWritable(Path.Combine(folder, "missing")));
+		}
+
+		[Fact]
 		public void AWritableStartupPathShowsNoWarning()
 		{
 			FormHost.Result result = WarnFrom(folder);
