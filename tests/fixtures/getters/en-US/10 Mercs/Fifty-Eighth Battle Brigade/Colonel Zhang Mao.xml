@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Colonel Zhang Mao" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="11" ImpactArmorRating="10" BallisticArmorEncumbrance="-3" ImpactArmorEncumbrance="-2" Initiative="8 (6)" InitiativePasses="1 (2)" AstralInitiative="10" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+		<gear name="Signal 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+			<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		</gear>
+	</gear>
+	<gear name="Goggles" CalculatedCapacity="4" CapacityRemaining="0" CalculatedCost="200">
+		<gear name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Subvocal Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="180" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="96" />
+	<armor name="Full Body Armor" CalculatedCapacity="8" CapacityRemaining="8" />
+	<armor name="Helmet" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="AK-97 Carbine" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<weapon name="Colt Manhunter" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<weapon name="Defiance EX Shocker" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="Trustworthy (Skill Group)" MutantPoints="0" />
+	<quality name="The Speaker's Way" MutantPoints="0" />
+	<power name="Cool Resolve" DoubledPoints="0" />
+	<power name="Eidetic Sense Memory" DoubledPoints="0" />
+	<power name="Enhanced Perception" DoubledPoints="0" />
+	<power name="Improved Reflexes 1" DoubledPoints="0" />
+	<power name="Iron Will" DoubledPoints="0" />
+	<power name="Kinesics" DoubledPoints="0" />
+	<power name="Motion Sense" DoubledPoints="0" />
+	<power name="Multi-Tasking" DoubledPoints="0" />
+	<power name="Magic Sense" DoubledPoints="0" />
+	<power name="Analytics" DoubledPoints="0" />
+</getters>

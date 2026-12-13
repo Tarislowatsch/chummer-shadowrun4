@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="10" ImpactArmorRating="8" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="10 (11)" InitiativePasses="1 (3)" AstralInitiative="8" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="168" />
+	<armor name="Full Body Armor" CalculatedCapacity="8" CapacityRemaining="8" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Alpha" SlotsRemaining="4" AmmoSlots="2" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="Infected: Vampire" MutantPoints="0" />
+	<quality name="Distinctive Style" MutantPoints="0" />
+	<power name="Astral Perception" DoubledPoints="0" />
+	<power name="Critical Strike" DoubledPoints="0" />
+	<power name="Elemental Strike" DoubledPoints="0" />
+	<power name="Improved Reflexes 2" DoubledPoints="0" />
+	<power name="Killing Hands" DoubledPoints="0" />
+	<power name="Motion Sense" DoubledPoints="0" />
+	<power name="Mystic Armor" DoubledPoints="0" />
+	<power name="Pain Resistance" DoubledPoints="0" />
+	<power name="Smashing Blow" DoubledPoints="0" />
+</getters>

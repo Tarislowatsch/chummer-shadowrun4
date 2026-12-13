@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="6" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="7 (6)" InitiativePasses="1" AstralInitiative="6" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+			<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		</gear>
+	</gear>
+	<gear name="Contact Lenses" CalculatedCapacity="3" CapacityRemaining="0" CalculatedCost="150">
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<gear name="Counterspelling Focus (Combat)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="10000" />
+	<gear name="Psyche" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<armor name="Actioneer Business Clothes" CalculatedCapacity="8" CapacityRemaining="8" />
+	<armor name="Form-Fitting Full-Body Suit" CalculatedCapacity="9" CapacityRemaining="5">
+		<armormod name="Nonconductivity" CalculatedCapacity="[3]" Cost="800" />
+	</armor>
+	<armor name="SecureTech Vitals Protector" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Steyr TMP" SlotsRemaining="4" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Aspected Magician (Sorcerer)" MutantPoints="0" />
+	<quality name="Focused Concentration (Rating 1)" MutantPoints="0" />
+	<quality name="Geas" MutantPoints="0" />
+	<quality name="Magician" MutantPoints="0" />
+	<spell name="Armor" DicePool="13" />
+	<spell name="Boom" DicePool="15" />
+	<spell name="Flamethrower" DicePool="15" />
+	<spell name="Increase Reflexes" DicePool="13" />
+	<spell name="Heal" DicePool="13" />
+	<spell name="Laser" DicePool="15" />
+	<spell name="Lightning Bolt" DicePool="15" />
+	<spell name="Manabolt" DicePool="15" />
+	<spell name="Manaball" DicePool="15" />
+	<spell name="Powerbolt" DicePool="15" />
+	<spell name="Stunbolt" DicePool="15" />
+</getters>

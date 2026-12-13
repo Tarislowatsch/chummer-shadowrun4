@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="2.1" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (9)" InitiativePasses="1 (2)" AstralInitiative="6" />
+	<cyberware name="Synaptic Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Digestive Expansion" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Environmental Microadaptation, Pollution Tolerance" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Augmentation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Toner" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Hermes Ikon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000">
+		<gear name="Mangadyne Deva" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	</gear>
+	<gear name="Glasses" CalculatedCapacity="2" CapacityRemaining="0" CalculatedCost="50">
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="48" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="120" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ruger Super Warhawk" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+	</weapon>
+	<weapon name="Ruger Super Warhawk" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+	</weapon>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Thermographic Vision" MutantPoints="0" />
+</getters>

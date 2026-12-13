@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="3.92" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="5" ImpactArmorRating="3" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="10 (12)" InitiativePasses="1 (3)" AstralInitiative="10" />
+	<cyberware name="Bone Lacing (Kevlar)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cyberears" CalculatedCapacity="12" CapacityRemaining="4">
+		<cyberware name="Ear Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Sound Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Audio Enhancement" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Balance Augmenter" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Damper" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="12" CapacityRemaining="4">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Protective Covers" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="240" />
+	<gear name="Erika Elite" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="System 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+		<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		<gear name="Analyze" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Browse" CalculatedCapacity="3" CapacityRemaining="3" CalculatedCost="600">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Command" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="150">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Edit" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</gear>
+	<gear name="Flashlight" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Metal Restraints" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="20" />
+	<armor name="Actioneer Business Clothes" CalculatedCapacity="8" CapacityRemaining="8" />
+	<weapon name="Ares Predator IV" SlotsRemaining="3" AmmoSlots="1" ModMultiplier="1" />
+	<vehicle name="Ford Americar (Sedan)" SlotsUsed="5" MaxArmor="20">
+		<vehiclemod name="Engine Customization, Acceleration" />
+		<vehiclemod name="Engine Customization, Speed" />
+		<vehiclemod name="Improved Suspension" />
+		<gear name="Vehicle Sensor" CalculatedCapacity="12" CapacityRemaining="12" CalculatedCost="0" />
+	</vehicle>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Ambidextrous" MutantPoints="0" />
+	<quality name="College Education" MutantPoints="0" />
+	<quality name="Day Job (40 hrs/week)" MutantPoints="0" />
+	<quality name="SINner (Standard)" MutantPoints="0" />
+	<quality name="Will to Live (Rating 2)" MutantPoints="0" />
+</getters>

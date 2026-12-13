@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="3.40" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="8" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (9)" InitiativePasses="1 (2)" AstralInitiative="6" />
+	<cyberware name="Simrig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Obvious Lower Leg" CalculatedCapacity="12" CapacityRemaining="12">
+		<cyberware name="Modular Cyberlimb" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Raptor Cyberlegs" CalculatedCapacity="[0]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Obvious Lower Leg" CalculatedCapacity="12" CapacityRemaining="12">
+		<cyberware name="Modular Cyberlimb" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Raptor Cyberlegs" CalculatedCapacity="[0]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Biosculpting, Minor Modification" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Hermes Ikon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000">
+		<gear name="Mangadyne Deva" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="24" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<armor name="Vashon Island: Steampunk Corset/Vest (Ensemble)" CalculatedCapacity="7" CapacityRemaining="7" />
+	<armor name="Vashon Island: Steampunk Slacks or Knickers/Petticoat and Skirt" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ruger Super Warhawk" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+	</weapon>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Low-Light Vision" MutantPoints="0" />
+</getters>

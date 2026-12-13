@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Grassroots Politician" CyberwareEssence="0.1" BiowareEssence="0.75" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="6" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Sleep Regulator" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Tailored Pheromones" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Voice Modulator" CalculatedCapacity="0" CapacityRemaining="0" />
+</getters>

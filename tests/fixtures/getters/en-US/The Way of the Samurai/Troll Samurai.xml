@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="4.84" BiowareEssence="0.25" EssenceHole="0" BallisticArmorRating="9" ImpactArmorRating="11" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="-2" Initiative="7" InitiativePasses="1 (2)" AstralInitiative="8" />
+	<cyberware name="Obvious Full Arm" CalculatedCapacity="15" CapacityRemaining="4">
+		<cyberware name="Customized Body" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Strength" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Agility" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Armor" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Cyberarm Gyromount" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Strength" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Obvious Full Arm" CalculatedCapacity="15" CapacityRemaining="0">
+		<cyberware name="Customized Body" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Strength" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Agility" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Grenade Launcher" CalculatedCapacity="[15]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Single Cybereye" CalculatedCapacity="8/[4]" CapacityRemaining="1">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Eye Laser System" CalculatedCapacity="[3]" CapacityRemaining="0">
+			<cyberware name="Eye Laser Designator" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		</cyberware>
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Bone Lacing (Titanium)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Obvious Foot" CalculatedCapacity="4" CapacityRemaining="1">
+		<cyberware name="Foot Anchor" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Obvious Foot" CalculatedCapacity="4" CapacityRemaining="1">
+		<cyberware name="Foot Anchor" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Synaptic Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Dermal Plating" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Minigrenade: Flash-Bang" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1800" />
+	<gear name="CMT Clip" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300">
+		<gear name="Redcap Nix" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	</gear>
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Miniwelder" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Respirator" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Nitro" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+	<gear name="Minigrenade: High Explosive" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4050" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="120" />
+	<gear name="Rocket: Zapper" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1150" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="7">
+		<armormod name="Nonconductivity" CalculatedCapacity="[3]" Cost="1000" />
+	</armor>
+	<armor name="Riot Control Armor" CalculatedCapacity="6" CapacityRemaining="6">
+		<armormod name="Shock Frills" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Fire Resistance" CalculatedCapacity="[0]" Cost="0" />
+	</armor>
+	<armor name="Riot Control Helmet" CalculatedCapacity="6" CapacityRemaining="6">
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade Launcher" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Titanium Bone Lacing" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Foot Anchor" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Foot Anchor" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Minigrenade: Flash-Bang" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Shock Glove" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Combat Axe" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Stoner-Ares M202" SlotsRemaining="0" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="ArmTech MGL-12" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+		<accessory name="Airburst Link" />
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="ArmTech MGL-6" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+		<accessory name="Airburst Link" />
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<weapon name="Panther XXL" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Aztechnology Striker" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Minigrenade: High Explosive" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Rocket: Zapper" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<vehicle name="Harley-Davidson Scorpion (Chopper)" SlotsUsed="0" MaxArmor="20">
+		<gear name="Vehicle Sensor" CalculatedCapacity="12" CapacityRemaining="12" CalculatedCost="0" />
+	</vehicle>
+	<lifestyle name="Low" TotalCost="2000" TotalMonthlyCost="2000" />
+	<quality name="Thermographic Vision" MutantPoints="0" />
+	<quality name="Addiction (Moderate)" MutantPoints="0" />
+	<quality name="Allergy (Common, Severe)" MutantPoints="0" />
+	<quality name="Incompetent" MutantPoints="0" />
+	<quality name="Incompetent" MutantPoints="0" />
+	<quality name="Panzer" MutantPoints="0" />
+	<quality name="Restricted Gear (Rating 2)" MutantPoints="0" />
+</getters>

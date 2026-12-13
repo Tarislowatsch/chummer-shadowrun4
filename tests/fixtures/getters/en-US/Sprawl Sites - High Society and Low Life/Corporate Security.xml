@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="4.08" BiowareEssence="0.40" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="10" BallisticArmorEncumbrance="-2" ImpactArmorEncumbrance="-1" Initiative="8 (7)" InitiativePasses="1 (3)" AstralInitiative="8" />
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="12" CapacityRemaining="4">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Enhancement" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Dermal Plating" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Bone Lacing (Ceramic)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Augmentation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Toner" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Synthacardium" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+			<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		</gear>
+	</gear>
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="125" />
+	<gear name="Ammo: APDS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="588" />
+	<gear name="Grenade: Flash-Bang" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<armor name="Full Body Armor" CalculatedCapacity="8" CapacityRemaining="3">
+		<armormod name="Chemical Protection" CalculatedCapacity="[2]" Cost="1250" />
+		<armormod name="Nonconductivity" CalculatedCapacity="[3]" Cost="1000" />
+	</armor>
+	<armor name="Full Body Armor Helmet" CalculatedCapacity="7" CapacityRemaining="7" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ceramic Bone Lacing" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Stun Baton" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="HK 227-X" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+	</weapon>
+	<weapon name="Grenade: Flash-Bang" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

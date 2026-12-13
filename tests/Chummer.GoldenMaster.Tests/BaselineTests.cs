@@ -42,6 +42,16 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void GetterBaselinesExistForExactlyTheFixtures()
+		{
+			IEnumerable<string> cultures = Directory.GetFileSystemEntries(Baselines.GetterRoot)
+				.Select(Path.GetFileName);
+			Assert.Equal(new[] { Fixtures.Baseline.Name }, cultures);
+			AssertSameFiles(Fixtures.RelativePaths(),
+				Baselines.Files(Baselines.GetterRoot, Fixtures.Baseline));
+		}
+
+		[Fact]
 		public void FormatKeepsEveryTextNode()
 		{
 			string print = Fixtures.Print(MultiLineFixture);

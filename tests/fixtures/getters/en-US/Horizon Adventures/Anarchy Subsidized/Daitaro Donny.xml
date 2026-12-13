@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0.5" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="6" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="4" CapacityRemaining="0">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Vision Enhancement" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Magnification" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0">
+		<gear name="Transys Avalon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000">
+			<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+			<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		</gear>
+	</cyberware>
+	<gear name="Smart Jammer, Directional" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="20" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Fichetti Tiffani Self-Defender" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

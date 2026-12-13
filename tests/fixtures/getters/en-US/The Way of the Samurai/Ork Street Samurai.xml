@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="2.40" BiowareEssence="0.85" EssenceHole="0" BallisticArmorRating="9" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9 (11)" InitiativePasses="1 (3)" AstralInitiative="10" />
+	<cyberware name="Attention Coprocessor" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cyberears" CalculatedCapacity="4" CapacityRemaining="0">
+		<cyberware name="Ear Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Sound Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Audio Enhancement" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Damper" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="12" CapacityRemaining="1">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Enhancement" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Muscle Augmentation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Toner" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Reflex Recorder (Skill)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Spur" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	<cyberware name="Synaptic Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Certified Credstick, Standard" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="425" />
+	<gear name="Spare Clip" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="10" />
+	<gear name="Spare Clip" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="10" />
+	<gear name="Ammo: Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="360" />
+	<gear name="Ammo: Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="140" />
+	<gear name="DocWagon Contract: Basic" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Hermes Ikon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000">
+		<gear name="Iris Orb" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+		<gear name="Analyze" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Browse" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Command" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="100">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Edit" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</gear>
+	<armor name="Actioneer Business Clothes" CalculatedCapacity="8" CapacityRemaining="8" />
+	<armor name="Form-Fitting Half-Body Suit" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Spur" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="AK-97" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1" />
+	<vehicle name="Mercury Comet (Sedan)" SlotsUsed="0" MaxArmor="20">
+		<gear name="Vehicle Sensor" CalculatedCapacity="12" CapacityRemaining="12" CalculatedCost="0" />
+	</vehicle>
+	<lifestyle name="Middle" TotalCost="5000" TotalMonthlyCost="5000" />
+	<quality name="Low-Light Vision" MutantPoints="0" />
+	<quality name="Aptitude" MutantPoints="0" />
+	<quality name="Bodyguard" MutantPoints="0" />
+	<quality name="Guts" MutantPoints="1" />
+	<quality name="Media Junkie (Mild)" MutantPoints="0" />
+	<quality name="Records on File" MutantPoints="0" />
+	<quality name="Sensitive System" MutantPoints="-1" />
+	<quality name="SINner (Standard)" MutantPoints="0" />
+</getters>

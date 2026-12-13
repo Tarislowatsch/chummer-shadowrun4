@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="12" />
+	<gear name="Erika Elite" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500">
+		<gear name="Iris Orb" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	</gear>
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Changeling (Class I SURGE)" MutantPoints="0" />
+	<quality name="Distinctive Style" MutantPoints="0" />
+	<quality name="Functional Tail (Thagomizer)" MutantPoints="0" />
+	<quality name="Third Eye" MutantPoints="0" />
+</getters>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="6" />
+	<armor name="Armor Vest" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

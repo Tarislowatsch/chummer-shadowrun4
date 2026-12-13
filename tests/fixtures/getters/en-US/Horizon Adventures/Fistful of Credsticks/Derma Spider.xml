@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="1.05" BiowareEssence="0.1" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Cerebral Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0">
+		<gear name="Erika Elite" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500">
+			<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+			<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+			<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+			<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+			<gear name="Analyze" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="500">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Armor" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="4000">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Attack" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="4000">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Biofeedback Filter" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="4000">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Black Hammer" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="4000">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Browse" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="500">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Command" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="500">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Decrypt" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="1500">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Edit" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="500">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Encrypt" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Scan" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="500">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Stealth" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="4000">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+			<gear name="Track" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="4000">
+				<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+				<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			</gear>
+		</gear>
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Encephalon Rating 1" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Contact Lenses" CalculatedCapacity="3" CapacityRemaining="0" CalculatedCost="150">
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

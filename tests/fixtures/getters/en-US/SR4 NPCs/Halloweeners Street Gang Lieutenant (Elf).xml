@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Halloweeners Street Gang Lieutenant" CyberwareEssence="1.3" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7" InitiativePasses="1" AstralInitiative="6" />
+	<cyberware name="Dermal Plating" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Spur" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	<gear name="Meta Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Renraku Ichi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+		<gear name="Response 2" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="750" />
+	</gear>
+	<gear name="Molotov Cocktail" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="30" />
+	<gear name="Cram" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="10" />
+	<gear name="Jazz" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="75" />
+	<weapon name="Spur" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Remington Roomsweeper" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+</getters>

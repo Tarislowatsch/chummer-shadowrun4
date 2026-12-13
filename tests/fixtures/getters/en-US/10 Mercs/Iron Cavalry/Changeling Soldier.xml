@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Changeling Soldier" CyberwareEssence="0" BiowareEssence="1.2" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="12" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="10 (12)" InitiativePasses="1 (2)" AstralInitiative="8" />
+	<cyberware name="Suprathyroid Gland" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Synaptic Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Monocle" CalculatedCapacity="4" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Microphone" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Ammunition Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Smart Pouch System, Combat Load Vest" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Smart Pouch System, Ration Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Smart Canteen" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Deathdealer" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2880" />
+	<gear name="Ammo: Deathdealer" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="450" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="40" />
+	<armor name="Light Military Armor" CalculatedCapacity="10" CapacityRemaining="0">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Fire Resistance" CalculatedCapacity="[1]" Cost="200" />
+		<armormod name="Mobility Upgrade" CalculatedCapacity="[4]" Cost="5000" />
+		<armormod name="Quick Release" CalculatedCapacity="[2]" Cost="500" />
+		<armormod name="Thermal Damping" CalculatedCapacity="[3]" Cost="1500" />
+	</armor>
+	<armor name="Military Helmet (Rating 5)" CalculatedCapacity="5" CapacityRemaining="5">
+		<gear name="Camera" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Flare Compensation" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Smartlink" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Signal 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Encrypt" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Raptor Beak" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Onotari Arms Punisher" SlotsRemaining="4" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Imaging Scope">
+			<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+			<gear name="Vision Enhancement" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="200" />
+		</accessory>
+	</weapon>
+	<weapon name="Onotari Arms Violator" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Changeling (Class II SURGE)" MutantPoints="0" />
+	<quality name="Distinctive Style" MutantPoints="0" />
+	<quality name="Third Eye" MutantPoints="0" />
+	<quality name="Feathers" MutantPoints="0" />
+	<quality name="Celerity" MutantPoints="0" />
+	<quality name="Magnetosense" MutantPoints="0" />
+	<quality name="Raptor Beak" MutantPoints="0" />
+</getters>

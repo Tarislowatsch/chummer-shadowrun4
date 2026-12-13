@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Simsense Star" CyberwareEssence="0.5" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="6" InitiativePasses="1" AstralInitiative="6" />
+	<cyberware name="Simrig" CalculatedCapacity="0" CapacityRemaining="0" />
+</getters>

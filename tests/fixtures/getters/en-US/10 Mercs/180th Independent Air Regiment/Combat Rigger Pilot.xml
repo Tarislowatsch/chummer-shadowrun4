@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Combat Rigger/Pilot" CyberwareEssence="1.4" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="2" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9 (11)" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Control Rig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Sim Module" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+		<gear name="Signal 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+			<gear name="System 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+		</gear>
+		<gear name="Sim Module (Hot)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="40" />
+	<armor name="Form-Fitting Full-Body Suit" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Walther PB-120" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

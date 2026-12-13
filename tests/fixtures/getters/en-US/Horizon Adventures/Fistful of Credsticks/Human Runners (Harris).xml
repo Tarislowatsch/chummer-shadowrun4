@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="2" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="5" InitiativePasses="1 (2)" AstralInitiative="4" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Erika Elite" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	</gear>
+	<gear name="Contact Lenses" CalculatedCapacity="3" CapacityRemaining="0" CalculatedCost="150">
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Grenade: Gas" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="20">
+		<gear name="CS/Tear Gas" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="20" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="64" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Stun Baton" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Colt Manhunter" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<weapon name="Grenade: Gas" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

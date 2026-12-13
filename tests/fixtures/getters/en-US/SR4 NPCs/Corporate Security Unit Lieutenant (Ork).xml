@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Corporate Security Unit Lieutenant" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="5" InitiativePasses="1" AstralInitiative="4" />
+	<gear name="Transys Avalon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+	</gear>
+	<gear name="Mage Sight Goggles" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	<gear name="Spellcasting Focus" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="30000" />
+	<armor name="Armor Vest" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Fichetti Security 600" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+		<accessory name="Laser Sight" />
+	</weapon>
+	<quality name="Magician" MutantPoints="0" />
+	<spell name="Detect Life" DicePool="7" />
+	<spell name="Light" DicePool="7" />
+	<spell name="Physical Barrier" DicePool="7" />
+	<spell name="Powerbolt" DicePool="7" />
+	<spell name="Silence" DicePool="7" />
+	<spell name="Stunball" DicePool="7" />
+</getters>

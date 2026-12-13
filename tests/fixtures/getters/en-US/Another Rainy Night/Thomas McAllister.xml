@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="10" />
+	<gear name="Cavalier Arms Personal Defense Sprayer" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500">
+		<gear name="Weaponized Sawdust" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	</gear>
+	<gear name="Contact Lenses" CalculatedCapacity="3" CapacityRemaining="0" CalculatedCost="150">
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Earbuds" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="10" />
+	<gear name="AR Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Ammo: Flechette Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Ammo: Wooden Sliver Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Hermes Ikon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Sustaining Focus (Manipulation)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="30000" />
+	<gear name="Sustaining Focus (Health)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="20000" />
+	<gear name="Power Focus" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="75000" />
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Ares Viper Slivergun" SlotsRemaining="3" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Magician" MutantPoints="0" />
+	<quality name="Analytical Mind" MutantPoints="0" />
+	<quality name="College Education" MutantPoints="0" />
+	<quality name="Day Job (10 hrs/week)" MutantPoints="0" />
+	<quality name="Reduced Sense (Complete)" MutantPoints="-1" />
+	<quality name="Simsense Vertigo" MutantPoints="0" />
+	<quality name="SINner (Standard)" MutantPoints="0" />
+	<quality name="Mentor Spirit" MutantPoints="0" />
+	<spell name="Alleviate Addiction" DicePool="18" />
+	<spell name="Alleviate Allergy" DicePool="18" />
+	<spell name="Antidote" DicePool="18" />
+	<spell name="Armor" DicePool="18" />
+	<spell name="Bind" DicePool="18" />
+	<spell name="Confusion" DicePool="18" />
+	<spell name="Cure Disease" DicePool="18" />
+	<spell name="Detect Individual" DicePool="18" />
+	<spell name="Detect Life, Extended" DicePool="18" />
+	<spell name="Detox" DicePool="18" />
+	<spell name="Diagnose" DicePool="18" />
+	<spell name="Fix" DicePool="18" />
+	<spell name="Fling" DicePool="18" />
+	<spell name="Foreboding" DicePool="18" />
+	<spell name="Heal" DicePool="18" />
+	<spell name="Healthy Glow" DicePool="18" />
+	<spell name="Increase Reflexes" DicePool="18" />
+	<spell name="Levitate" DicePool="18" />
+	<spell name="Light" DicePool="18" />
+	<spell name="Magic Fingers" DicePool="18" />
+	<spell name="Manabolt" DicePool="18" />
+	<spell name="Night Vision" DicePool="18" />
+	<spell name="Preserve" DicePool="18" />
+	<spell name="Prophylaxis" DicePool="18" />
+	<spell name="Resist Pain" DicePool="18" />
+	<spell name="Shatter" DicePool="18" />
+	<spell name="Stabilize" DicePool="18" />
+	<spell name="Sterilize" DicePool="18" />
+	<spell name="Stunball" DicePool="18" />
+	<spell name="Stunbolt" DicePool="18" />
+</getters>

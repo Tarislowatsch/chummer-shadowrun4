@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="11" InitiativePasses="1" AstralInitiative="8" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Distinctive Style" MutantPoints="0" />
+	<quality name="Uneducated" MutantPoints="0" />
+	<quality name="Magician" MutantPoints="0" />
+	<quality name="Mentor Spirit" MutantPoints="0" />
+	<spell name="Agony" DicePool="13" />
+	<spell name="Detect Enemies" DicePool="15" />
+	<spell name="Heal" DicePool="13" />
+	<spell name="Mass Agony" DicePool="13" />
+	<spell name="Physical Mask" DicePool="13" />
+	<spell name="[Sense] Removal" DicePool="13" />
+	<spell name="Silence" DicePool="13" />
+	<spell name="Stealth" DicePool="13" />
+	<spell name="Wreck [Object]" DicePool="12" />
+	<spell name="Wreck [Object]" DicePool="12" />
+</getters>

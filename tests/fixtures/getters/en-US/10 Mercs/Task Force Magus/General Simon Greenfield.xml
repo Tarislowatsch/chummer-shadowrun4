@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="General Simon Greenfield" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="8" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="9 (8)" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+		<gear name="Signal 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+			<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		</gear>
+	</gear>
+	<gear name="Glasses" CalculatedCapacity="3" CapacityRemaining="0" CalculatedCost="75">
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Power Focus" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="75000" />
+	<gear name="Task Force Magus Mobile Lodge" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50000" />
+	<gear name="Smart Pouch System, Ammunition Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Smart Pouch System, Combat Load Vest" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Smart Pouch System, Ration Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Smart Canteen" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5" />
+	<gear name="Subvocal Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Ammo: APDS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="525" />
+	<gear name="Ammo: APDS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="210" />
+	<armor name="Camouflage Suit" CalculatedCapacity="12" CapacityRemaining="12" />
+	<armor name="Form-Fitting Full-Body Suit" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Shiawase Arms Tactical Model 71" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Low-Light Vision" MutantPoints="0" />
+	<quality name="Magician" MutantPoints="0" />
+	<quality name="Toughness" MutantPoints="1" />
+	<quality name="Focused Concentration (Rating 1)" MutantPoints="0" />
+	<spell name="Acid Stream" DicePool="16" />
+	<spell name="Armor" DicePool="16" />
+	<spell name="Ball Lightning" DicePool="16" />
+	<spell name="Combat Sense" DicePool="16" />
+	<spell name="Control Actions" DicePool="16" />
+	<spell name="Control Emotions" DicePool="16" />
+	<spell name="Control Thoughts" DicePool="16" />
+	<spell name="Flamethrower" DicePool="16" />
+	<spell name="Heal" DicePool="16" />
+	<spell name="Improved Invisibility" DicePool="16" />
+	<spell name="Increase Reflexes" DicePool="16" />
+	<spell name="Levitate" DicePool="16" />
+	<spell name="Lightning Bolt" DicePool="16" />
+	<spell name="Magic Fingers" DicePool="16" />
+	<spell name="Manabolt" DicePool="16" />
+	<spell name="Manaball" DicePool="16" />
+	<spell name="Physical Barrier" DicePool="16" />
+	<spell name="Powerbolt" DicePool="16" />
+	<spell name="Powerball" DicePool="16" />
+	<spell name="Punch" DicePool="16" />
+	<spell name="Shatter" DicePool="16" />
+</getters>

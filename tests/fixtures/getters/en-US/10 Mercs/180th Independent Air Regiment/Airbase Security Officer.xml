@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Airbase Security Officer" CyberwareEssence="2.5" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (11)" InitiativePasses="1 (2)" AstralInitiative="8" />
+	<cyberware name="Cyberears" CalculatedCapacity="4" CapacityRemaining="-1">
+		<cyberware name="Ear Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Sound Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Audio Enhancement" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Select Sound Filter" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Spatial Recognizer" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="8" CapacityRemaining="-1">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smart Articulation" CalculatedCapacity="0" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Ultrasound Sensor" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Magnification" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+			<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		</gear>
+	</gear>
+	<gear name="Grenade: Flash-Bang" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="120" />
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Antidote Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Tranq Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="120" />
+	<gear name="Trauma Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="840" />
+	<gear name="Ammo: APDS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="840" />
+	<gear name="Ammo: Stick-n-Shock" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="320" />
+	<armor name="Victory: Globetrotter Camouflage Jacket" CalculatedCapacity="9" CapacityRemaining="9" />
+	<armor name="SecureTech Vitals Protector" CalculatedCapacity="6" CapacityRemaining="6" />
+	<armor name="SecureTech Leg and Arm Casings" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade: Flash-Bang" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Alpha" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<weapon name="Ares Alpha Grenade Launcher" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	</weapon>
+	<weapon name="Enfield GL-67 Grenade Launcher" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Airburst Link" />
+		<accessory name="Stock" />
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="Ares Crusader" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="AZ-150 Stun Baton" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

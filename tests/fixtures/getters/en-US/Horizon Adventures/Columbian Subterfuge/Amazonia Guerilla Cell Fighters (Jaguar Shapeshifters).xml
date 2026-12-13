@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="10" ImpactArmorRating="8" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="6" />
+	<gear name="Plastic Explosive" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2400" />
+	<gear name="Pressure Detonator" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Radio Detonator" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="160" />
+	<gear name="Shockwave Detonator" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<gear name="Minigrenade: Fragmentation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="210" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="168" />
+	<armor name="Full Body Armor" CalculatedCapacity="8" CapacityRemaining="8" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Alpha" SlotsRemaining="4" AmmoSlots="2" ModMultiplier="1">
+		<weapon name="Ares Alpha Grenade Launcher" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	</weapon>
+	<weapon name="Minigrenade: Fragmentation" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Distinctive Style" MutantPoints="0" />
+</getters>

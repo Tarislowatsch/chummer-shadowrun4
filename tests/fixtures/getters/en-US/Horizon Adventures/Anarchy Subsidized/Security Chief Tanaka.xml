@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="4" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="10" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="10 (11)" InitiativePasses="1 (2)" AstralInitiative="8" />
+	<cyberware name="Muscle Replacement" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="24" />
+	<gear name="Grenade: Gas" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="40">
+		<gear name="Neuro-Stun" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	</gear>
+	<armor name="Light Military Armor" CalculatedCapacity="10" CapacityRemaining="10">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Katana" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ruger Super Warhawk" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade: Gas" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

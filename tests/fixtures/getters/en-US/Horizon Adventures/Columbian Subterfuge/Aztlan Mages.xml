@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="12" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Sustaining Focus (Health)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="30000" />
+	<armor name="Light Military Armor" CalculatedCapacity="10" CapacityRemaining="6">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Chemical Seal" CalculatedCapacity="[4]" Cost="5000" />
+	</armor>
+	<armor name="Military Helmet" CalculatedCapacity="5" CapacityRemaining="5">
+		<gear name="Camera" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Flare Compensation" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Smartlink" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Cougar Fineblade Knife, Long" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Thermographic Vision" MutantPoints="0" />
+	<quality name="Magician" MutantPoints="0" />
+	<spell name="Antidote" DicePool="13" />
+	<spell name="Blast" DicePool="13" />
+	<spell name="Cure Disease" DicePool="13" />
+	<spell name="Firewater" DicePool="13" />
+	<spell name="Flamethrower" DicePool="13" />
+	<spell name="Heal" DicePool="13" />
+	<spell name="Manabolt" DicePool="13" />
+	<spell name="Powerball" DicePool="13" />
+</getters>

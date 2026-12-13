@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Armorer" CyberwareEssence="0.6" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="4 (5)" InitiativePasses="1" AstralInitiative="6" />
+	<cyberware name="Olfactory Booster" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+</getters>

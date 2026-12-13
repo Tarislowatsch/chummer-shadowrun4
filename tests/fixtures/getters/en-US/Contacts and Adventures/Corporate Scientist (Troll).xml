@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Corporate Scientist" CyberwareEssence="0.1" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="6" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+</getters>

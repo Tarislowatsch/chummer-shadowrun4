@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Triad Posse Lieutenant" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9 (10)" InitiativePasses="1 (2)" AstralInitiative="8" />
+	<gear name="Transys Avalon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+	</gear>
+	<gear name="Weapon Focus" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="10000" />
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Remington Roomsweeper" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="Toughness" MutantPoints="0" />
+	<power name="Astral Perception" DoubledPoints="0" />
+	<power name="Critical Strike" DoubledPoints="0" />
+	<power name="Great Leap" DoubledPoints="0" />
+	<power name="Improved Reflexes 1" DoubledPoints="0" />
+	<power name="Killing Hands" DoubledPoints="0" />
+</getters>

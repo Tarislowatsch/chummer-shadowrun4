@@ -38,6 +38,9 @@ tests/fixtures/form-prints/** -text
 # - translated-load baselines, compared byte for byte like the prints
 tests/fixtures/translations/** -text
 
+# - getter baselines, compared byte for byte like the prints
+tests/fixtures/getters/** -text
+
 # - run on Linux and macOS: a CRLF checkout breaks the shebang and every line
 tools/mono/** text eol=lf
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0.2" EssenceHole="0" BallisticArmorRating="5" ImpactArmorRating="3" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="8 (7)" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Tailored Pheromones" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1250" />
+		<gear name="Signal 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+			<gear name="System 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+		</gear>
+	</gear>
+	<gear name="Ammo: Taser Dart" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="40" />
+	<armor name="Actioneer Business Clothes" CalculatedCapacity="8" CapacityRemaining="8" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Yamaha Pulsar" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

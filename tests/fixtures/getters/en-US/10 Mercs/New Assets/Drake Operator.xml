@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Drake Operator" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="7" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+		<gear name="Signal 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+			<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		</gear>
+	</gear>
+	<gear name="Earbuds" CalculatedCapacity="3" CapacityRemaining="1" CalculatedCost="30">
+		<gear name="Audio Enhancement" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="200" />
+		<gear name="Spatial Recognizer" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Glasses" CalculatedCapacity="4" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Vision Enhancement" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="200" />
+		<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="144" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="40" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<armor name="Drake Day Bag" CalculatedCapacity="8" CapacityRemaining="5">
+		<armormod name="Fire Resistance" CalculatedCapacity="[1]" Cost="300" />
+		<armormod name="Chemical Protection" CalculatedCapacity="[2]" Cost="500" />
+	</armor>
+	<armor name="Form-Fitting Half-Body Suit" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="HK Urban Combat" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="HK Urban Fighter" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Silencer, HK Urban Fighter" />
+	</weapon>
+	<weapon name="Blacktooth Dagger" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Drake" MutantPoints="0" />
+	<quality name="Distinctive Style" MutantPoints="0" />
+</getters>

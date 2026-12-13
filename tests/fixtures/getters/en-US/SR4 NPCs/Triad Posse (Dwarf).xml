@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Triad Posse" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Novatech Airware" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1250">
+		<gear name="Iris Orb" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	</gear>
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Ceska Black Scorpion" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+	</weapon>
+	<weapon name="Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Sword" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+</getters>

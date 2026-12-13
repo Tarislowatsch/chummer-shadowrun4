@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="11 (14)" InitiativePasses="1 (2)" AstralInitiative="10" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	</gear>
+	<armor name="Clothing" CalculatedCapacity="6" CapacityRemaining="6" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="Infected: Vampire" MutantPoints="0" />
+	<quality name="Distinctive Style" MutantPoints="0" />
+	<quality name="Animal Empathy" MutantPoints="0" />
+	<quality name="Bilingual" MutantPoints="0" />
+	<quality name="Delusion" MutantPoints="0" />
+	<quality name="Fangs" MutantPoints="0" />
+	<quality name="First Impression" MutantPoints="0" />
+	<quality name="Reality Impaired" MutantPoints="0" />
+	<quality name="The Warrior's Way" MutantPoints="0" />
+	<power name="Animal Empathy" DoubledPoints="0" />
+	<power name="Astral Perception" DoubledPoints="0" />
+	<power name="Improved Ability (Combat)" DoubledPoints="0" />
+	<power name="Mystic Armor" DoubledPoints="0" />
+	<power name="Pain Resistance" DoubledPoints="0" />
+	<power name="Swift and Terrible" DoubledPoints="0" />
+</getters>

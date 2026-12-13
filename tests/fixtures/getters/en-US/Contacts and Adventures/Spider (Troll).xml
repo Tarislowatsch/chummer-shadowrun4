@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Spider" CyberwareEssence="1.3" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="5" InitiativePasses="1" AstralInitiative="4" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Control Rig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Simrig" CalculatedCapacity="0" CapacityRemaining="0" />
+</getters>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="High Stakes Negotiator" CyberwareEssence="0.75" BiowareEssence="0.3" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Attention Coprocessor" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Math SPU" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Tailored Pheromones" CalculatedCapacity="0" CapacityRemaining="0" />
+</getters>

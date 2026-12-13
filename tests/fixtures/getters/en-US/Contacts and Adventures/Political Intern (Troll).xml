@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Political Intern" CyberwareEssence="0.2" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="5" InitiativePasses="1" AstralInitiative="4" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Data Lock" CalculatedCapacity="[1]" CapacityRemaining="0" />
+</getters>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Lone Star Police Squad" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7" InitiativePasses="1" AstralInitiative="6" />
+	<gear name="Jazz" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Novatech Airware" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1250">
+		<gear name="Iris Orb" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	</gear>
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Colt America L36" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Defiance EX Shocker" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Stun Baton" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+</getters>

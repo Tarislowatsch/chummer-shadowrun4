@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Enforcer" CyberwareEssence="3.1" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="6 (8)" InitiativePasses="1 (3)" AstralInitiative="6" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Wired Reflexes Rating 2" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Ammo: Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Ammo: Flechette Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="BTL Recording" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Linguasoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Transys Avalon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000">
+		<gear name="Renraku Ichi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	</gear>
+	<gear name="Sim Module (Hot)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="AR Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Glasses" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50">
+		<gear name="Image Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<weapon name="Remington 990 w/ flechettes" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Imaging Scope" />
+		<accessory name="Stock" />
+		<accessory name="Shock Pad" />
+		<accessory name="Smartgun System, Internal" />
+	</weapon>
+	<weapon name="Monofilament Sword" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Shock Glove" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Middle" TotalCost="5000" TotalMonthlyCost="5000" />
+	<quality name="Addiction (Mild)" MutantPoints="0" />
+	<quality name="Scorched" MutantPoints="0" />
+	<quality name="Uncouth" MutantPoints="0" />
+	<quality name="Home Ground" MutantPoints="0" />
+	<quality name="Toughness" MutantPoints="0" />
+</getters>
