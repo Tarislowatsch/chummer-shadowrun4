@@ -52,12 +52,18 @@ namespace Chummer.GoldenMaster.Tests
 		// - UI culture stays untouched: Chummer ships no satellite resources
 		public static string Print(string relativePath, IMugshotStore mugshots = null, CultureInfo culture = null)
 		{
+			return InCulture(culture ?? Baseline,
+				() => PrintLoaded(Load(relativePath, mugshots ?? new RecordingMugshotStore())));
+		}
+
+		internal static T InCulture<T>(CultureInfo culture, Func<T> body)
+		{
 			Thread thread = Thread.CurrentThread;
 			CultureInfo ambient = thread.CurrentCulture;
-			thread.CurrentCulture = culture ?? Baseline;
+			thread.CurrentCulture = culture;
 			try
 			{
-				return PrintLoaded(Load(relativePath, mugshots ?? new RecordingMugshotStore()));
+				return body();
 			}
 			finally
 			{
@@ -67,11 +73,17 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal static Character Load(string relativePath, IMugshotStore mugshots)
 		{
+			return LoadFile(Path.Combine(CharactersDir, relativePath), mugshots);
+		}
+
+		internal static Character LoadFile(string path, IMugshotStore mugshots)
+		{
 			Character character = new Character();
 			character.MugshotStore = mugshots;
-			character.FileName = Path.Combine(CharactersDir, relativePath);
+			character.FileName = path;
 			if (!character.Load())
-				throw new InvalidOperationException("Character.Load returned false for " + relativePath + ".");
+				throw new InvalidOperationException("Character.Load returned false for " + path
+					+ ".");
 			return character;
 		}
 
