@@ -6040,6 +6040,14 @@
 			<text>Falsche Spiel-Edition</text>
 		</string>
 		<string>
+			<key>Message_InstallFolderReadOnly</key>
+			<text>Chummer kann nicht in seinen Ordner schreiben:\n{0}\n\nDas Speichern der Optionen, das Drucken eines Charakters mit Bild und die Sicherung vor dem Karrieremodus schlagen fehl. Verschieben Sie den Chummer-Ordner an einen Ort, an dem Sie schreiben dürfen, zum Beispiel in die Dokumente.\n\nDiese Warnung beim nächsten Start wieder anzeigen?</text>
+		</string>
+		<string>
+			<key>MessageTitle_InstallFolderReadOnly</key>
+			<text>Ordner nicht beschreibbar</text>
+		</string>
+		<string>
 			<key>String_SpellExtended</key>
 			<text>Ausgedehnt</text>
 		</string>

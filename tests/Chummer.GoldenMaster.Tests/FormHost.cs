@@ -39,6 +39,9 @@ namespace Chummer.GoldenMaster.Tests
 			// - false leaves the dialog to Dismiss
 			internal Func<Form, bool> Answer;
 
+			// MessageBox buttons in the order Dismiss tries them.
+			internal int[] Buttons = { IDCANCEL, IDNO, IDOK };
+
 			// The test thread reads these while a hung run may still write them.
 			private readonly object gate = new object();
 			private readonly List<string> titles = new List<string>();
@@ -154,7 +157,7 @@ namespace Chummer.GoldenMaster.Tests
 				bool answered = dialog != null && respond != null && respond(dialog);
 				if (answered)
 					answeredWindows.Add(wParam);
-				string answer = answered ? "answered" : Dismiss(wParam);
+				string answer = answered ? "answered" : Dismiss(wParam, result.Buttons);
 				if (dismissed.Add(wParam))
 					result.AddDialog(WindowText(wParam), Describe(wParam) + " -> " + answer);
 				// Nonzero refuses the activation.
@@ -186,12 +189,12 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - a MessageBox without a Cancel button ignores WM_CLOSE
-		// - Cancel, then No, then OK: the answer that changes the least
-		private static string Dismiss(IntPtr hwnd)
+		// - Cancel, then No, then OK by default: the answer that changes the least
+		private static string Dismiss(IntPtr hwnd, int[] buttons)
 		{
 			if (ClassName(hwnd) == DialogClass)
 			{
-				foreach (int id in new[] { IDCANCEL, IDNO, IDOK })
+				foreach (int id in buttons)
 				{
 					IntPtr button = GetDlgItem(hwnd, id);
 					if (button == IntPtr.Zero)
@@ -360,6 +363,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int WM_COMMAND = 0x111;
 		private const int IDOK = 1;
 		private const int IDCANCEL = 2;
+		internal const int IDYES = 6;
 		private const int IDNO = 7;
 		private const uint SWP_NOSIZE = 0x1;
 		private const uint SWP_NOZORDER = 0x4;
