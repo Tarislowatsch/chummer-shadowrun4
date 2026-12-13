@@ -41,6 +41,9 @@ tests/fixtures/translations/** -text
 # - getter baselines, compared byte for byte like the prints
 tests/fixtures/getters/** -text
 
+# - build point baselines, compared byte for byte like the prints
+tests/fixtures/form-build-points/** -text
+
 # - run on Linux and macOS: a CRLF checkout breaks the shebang and every line
 tools/mono/** text eol=lf
 

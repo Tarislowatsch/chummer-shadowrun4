@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<buildpoints>
+	<lblContactsBP>26 Karma</lblContactsBP>
+	<lblEnemiesBP>0 Karma</lblEnemiesBP>
+	<lblPositiveQualitiesBP>50 Karma</lblPositiveQualitiesBP>
+	<lblNegativeQualitiesBP>-90 Karma</lblNegativeQualitiesBP>
+	<lblAttributesBP>315 Karma</lblAttributesBP>
+	<lblSpecialAttributesBP>10 Karma</lblSpecialAttributesBP>
+	<lblSkillGroupsBP>70 Karma</lblSkillGroupsBP>
+	<lblActiveSkillsBP>76 Karma</lblActiveSkillsBP>
+	<lblKnowledgeSkillsBP>49 Karma</lblKnowledgeSkillsBP>
+	<lblNuyenBP>99 Karma</lblNuyenBP>
+	<lblSpellsBP>0 Karma</lblSpellsBP>
+	<lblFociBP>0 Karma</lblFociBP>
+	<lblSpiritsBP>0 Karma</lblSpiritsBP>
+	<lblSpritesBP>0 Karma</lblSpritesBP>
+	<lblComplexFormsBP>0 Karma</lblComplexFormsBP>
+	<lblManeuversBP>0 Karma</lblManeuversBP>
+	<lblInitiationBP>0 Karma</lblInitiationBP>
+	<tssBP>750</tssBP>
+	<tssBPRemain>145</tssBPRemain>
+</buildpoints>

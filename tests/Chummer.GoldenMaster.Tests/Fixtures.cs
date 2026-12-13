@@ -112,6 +112,13 @@ namespace Chummer.GoldenMaster.Tests
 				return save.ReadToFollowing("mugshot") && save.ReadElementContentAsString() != "";
 		}
 
+		// The form choice in FormHost follows this flag: read like HasMugshot.
+		public static bool IsCreated(string relativePath)
+		{
+			using (XmlReader save = XmlReader.Create(Path.Combine(CharactersDir, relativePath)))
+				return save.ReadToFollowing("created") && bool.Parse(save.ReadElementContentAsString());
+		}
+
 		private static string FindRepoRoot()
 		{
 			DirectoryInfo dir = new DirectoryInfo(AppContext.BaseDirectory);

@@ -298,7 +298,10 @@ the character for some fixtures, and the plain load never runs that code.
   expected dialogs and errors. Every list is exact.
 - `FormSaveTests` also saves each opened fixture that has spirits. The saved
   spirit names must match the fixture's.
-- The net takes about four minutes, so its tests carry the trait
+- `FormBuildPointTests` opens each fixture that opens in `frmCreate` again and
+  reads the build point labels that `CalculateBP` fills. Its baselines are in
+  `tests/fixtures/form-build-points/`, and the accept variable writes them too.
+- The net takes about six minutes, so its tests carry the trait
   `Category=FormPrint`. To run everything else:
 
 ```

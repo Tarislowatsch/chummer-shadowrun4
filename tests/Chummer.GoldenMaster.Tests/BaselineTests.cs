@@ -43,6 +43,12 @@ namespace Chummer.GoldenMaster.Tests
 			AssertOnlyBaselineCulture(Baselines.GetterRoot, Fixtures.RelativePaths());
 		}
 
+		[Fact]
+		public void BuildPointBaselinesExistForExactlyTheCreationFixtures()
+		{
+			AssertOnlyBaselineCulture(Baselines.BuildPointRoot, FormBuildPointTests.CreationFixtures());
+		}
+
 		private static void AssertOnlyBaselineCulture(string root, IEnumerable<string> expected)
 		{
 			IEnumerable<string> cultures = Directory.GetFileSystemEntries(root)

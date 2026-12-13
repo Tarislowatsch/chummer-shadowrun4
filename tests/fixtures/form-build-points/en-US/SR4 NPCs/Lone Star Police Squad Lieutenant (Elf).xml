@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<buildpoints>
+	<lblContactsBP>0 BP</lblContactsBP>
+	<lblEnemiesBP>0 BP</lblEnemiesBP>
+	<lblPositiveQualitiesBP>0 BP</lblPositiveQualitiesBP>
+	<lblNegativeQualitiesBP>0 BP</lblNegativeQualitiesBP>
+	<lblAttributesBP>230 BP</lblAttributesBP>
+	<lblSpecialAttributesBP>0 BP</lblSpecialAttributesBP>
+	<lblSkillGroupsBP>40 BP</lblSkillGroupsBP>
+	<lblActiveSkillsBP>60 BP</lblActiveSkillsBP>
+	<lblKnowledgeSkillsBP>0 BP</lblKnowledgeSkillsBP>
+	<lblNuyenBP>0 BP</lblNuyenBP>
+	<lblSpellsBP>0 BP</lblSpellsBP>
+	<lblFociBP>0 BP</lblFociBP>
+	<lblSpiritsBP>0 BP</lblSpiritsBP>
+	<lblSpritesBP>0 BP</lblSpritesBP>
+	<lblComplexFormsBP>0 BP</lblComplexFormsBP>
+	<lblManeuversBP>0 BP</lblManeuversBP>
+	<lblInitiationBP>0 BP</lblInitiationBP>
+	<tssBP>400</tssBP>
+	<tssBPRemain>40</tssBPRemain>
+</buildpoints>
