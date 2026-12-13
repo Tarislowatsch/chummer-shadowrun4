@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="weapons.xml /chummer/mods/mod">
+	<record name="Additional Clip" TotalCost="350" TotalAvail="10R" />
+	<record name="Additional Clip, Pistol" TotalCost="350" TotalAvail="10R" />
+	<record name="Advanced Safety, Basic System" TotalCost="100" TotalAvail="0" />
+	<record name="Advanced Safety, Immobilizer" TotalCost="200" TotalAvail="6" />
+	<record name="Advanced Safety, Self-Destruct" TotalCost="300" TotalAvail="8F" />
+	<record name="Advanced Safety, Explosive Self-Destruct" TotalCost="400" TotalAvail="10F" />
+	<record name="Advanced Safety, Glue Trap" TotalCost="400" TotalAvail="8" />
+	<record name="Advanced Safety, Spring Trigger Spike" TotalCost="300" TotalAvail="8" />
+	<record name="Advanced Safety, Electro Shocker" TotalCost="500" TotalAvail="8R" />
+	<record name="Advanced Safety, Pain Inducer" TotalCost="2000" TotalAvail="8R" />
+	<record name="Ammo Skip System" TotalCost="250" TotalAvail="8R" />
+	<record name="Barrel Extension" TotalCost="350" TotalAvail="8R" />
+	<record name="Barrel Reduction" TotalCost="20" TotalAvail="4R" />
+	<record name="Bayonet Mount" TotalCost="20" TotalAvail="2" />
+	<record name="Camera Upgrade, Low Light" TotalCost="100" TotalAvail="6" />
+	<record name="Camera Upgrade, Flare Compensation" TotalCost="50" TotalAvail="6" />
+	<record name="Camera Upgrade, Image Link" TotalCost="25" TotalAvail="6" />
+	<record name="Camera Upgrade, Smarlink" TotalCost="500" TotalAvail="6" />
+	<record name="Camera Upgrade, Thermographic" TotalCost="100" TotalAvail="6" />
+	<record name="Camera Upgrade, Ultrasound" TotalCost="1000" TotalAvail="6" />
+	<record name="Camera Upgrade, Vision Enhancement Rating 1" TotalCost="100" TotalAvail="6" />
+	<record name="Camera Upgrade, Vision Enhancement Rating 2" TotalCost="200" TotalAvail="6" />
+	<record name="Camera Upgrade, Vision Enhancement Rating 3" TotalCost="300" TotalAvail="6" />
+	<record name="Camera Upgrade, Vision Magnification" TotalCost="100" TotalAvail="6" />
+	<record name="Camouflage Ghillie Shroud" TotalCost="100" TotalAvail="4" />
+	<record name="Ceramic Components Rating 1" TotalCost="700" TotalAvail="12F" />
+	<record name="Ceramic Components Rating 2" TotalCost="1050" TotalAvail="16F" />
+	<record name="Ceramic Components Rating 3" TotalCost="2100" TotalAvail="20F" />
+	<record name="Chameleon Coating" TotalCost="1000" TotalAvail="10R" />
+	<record name="Custom Look Rating 1" TotalCost="100" TotalAvail="2" />
+	<record name="Custom Look Rating 2" TotalCost="1000" TotalAvail="8" />
+	<record name="Easy Breakdown, Manual" TotalCost="350" TotalAvail="8R" />
+	<record name="Easy Breakdown, Powered" TotalCost="550" TotalAvail="10R" />
+	<record name="Electronic Firing" TotalCost="1000" TotalAvail="10R" />
+	<record name="Endoscope" TotalCost="300" TotalAvail="8" />
+	<record name="Extended Clip" TotalCost="500" TotalAvail="4R" />
+	<record name="Extended Clip, 50 Drum" TotalCost="1000" TotalAvail="6R" />
+	<record name="Extended Clip, 100 Drum" TotalCost="1000" TotalAvail="6R" />
+	<record name="Extreme Environment Mod Rating 1" TotalCost="100" TotalAvail="8R" />
+	<record name="Extreme Environment Mod Rating 2" TotalCost="1050" TotalAvail="16R" />
+	<record name="Firing Selection Change, Small Mod (SS)" TotalCost="300" TotalAvail="4R" />
+	<record name="Firing Selection Change, Small Mod (SA)" TotalCost="300" TotalAvail="4R" />
+	<record name="Firing Selection Change, Small Mod (BF)" TotalCost="300" TotalAvail="4R" />
+	<record name="Firing Selection Change, Small Mod (FA)" TotalCost="300" TotalAvail="4R" />
+	<record name="Firing Selection Change, Large Mod (BF)" TotalCost="2350" TotalAvail="12F" />
+	<record name="Firing Selection Change, Large Mod (FA)" TotalCost="2350" TotalAvail="12F" />
+	<record name="Flashlight, Infrared" TotalCost="400" TotalAvail="0" />
+	<record name="Flashlight, Low-Light" TotalCost="200" TotalAvail="0" />
+	<record name="Flashlight, Standard" TotalCost="50" TotalAvail="0" />
+	<record name="Lucifer Lamp" TotalCost="150" TotalAvail="10" />
+	<record name="Folding Stock" TotalCost="30" TotalAvail="2" />
+	<record name="Folding Stock, Powered" TotalCost="100" TotalAvail="6" />
+	<record name="Foregrip" TotalCost="50" TotalAvail="0" />
+	<record name="Gas Vent 2" TotalCost="200" TotalAvail="4R" />
+	<record name="Gas Vent 3" TotalCost="400" TotalAvail="6R" />
+	<record name="Gecko Grip" TotalCost="100" TotalAvail="6" />
+	<record name="Heavy Barrel" TotalCost="350" TotalAvail="6R" />
+	<record name="High-Power Chambering" TotalCost="350" TotalAvail="7R" />
+	<record name="High Velocity" TotalCost="700" TotalAvail="8R" />
+	<record name="Improved Range Finder" TotalCost="1000" TotalAvail="6" />
+	<record name="Increased Cylinder" TotalCost="500" TotalAvail="4R" />
+	<record name="Internal Bipod" TotalCost="400" TotalAvail="4" />
+	<record name="Laser Sight" TotalCost="100" TotalAvail="2" />
+	<record name="Melee Hardening" TotalCost="300" TotalAvail="4" />
+	<record name="Metahuman Customization" TotalCost="50" TotalAvail="0" />
+	<record name="Personalized Grip" TotalCost="100" TotalAvail="2" />
+	<record name="Personalized Grip, Melee" TotalCost="100" TotalAvail="2" />
+	<record name="Pilot Upgrade Rating 1" TotalCost="1000" TotalAvail="3R" />
+	<record name="Pilot Upgrade Rating 2" TotalCost="2000" TotalAvail="6R" />
+	<record name="Pilot Upgrade Rating 3" TotalCost="3000" TotalAvail="9R" />
+	<record name="Pilot Upgrade Rating 4" TotalCost="10000" TotalAvail="12R" />
+	<record name="Pilot Upgrade Rating 5" TotalCost="12500" TotalAvail="15R" />
+	<record name="Pilot Upgrade Rating 6" TotalCost="15000" TotalAvail="18R" />
+	<record name="Plasteel Components Rating 1" TotalCost="700" TotalAvail="12F" />
+	<record name="Plasteel Components Rating 2" TotalCost="1050" TotalAvail="16F" />
+	<record name="Plasteel Components Rating 3" TotalCost="2100" TotalAvail="20F" />
+	<record name="Powered Slide Mount" TotalCost="3500" TotalAvail="8" />
+	<record name="Propulsion System, Limping" TotalCost="3000" TotalAvail="10F" />
+	<record name="Propulsion System, Crawling" TotalCost="10000" TotalAvail="14F" />
+	<record name="Propulsion System, Flying" TotalCost="20000" TotalAvail="18F" />
+	<record name="Reduced Weight" TotalCost="350" TotalAvail="6" />
+	<record name="Redundant Process Manufacturing" TotalCost="0" TotalAvail="14R" />
+	<record name="Revolver Silencer" TotalCost="2500" TotalAvail="16F" />
+	<record name="Safe Target System" TotalCost="200" TotalAvail="4" />
+	<record name="Silencer" TotalCost="400" TotalAvail="8F" />
+	<record name="Sound Suppressor" TotalCost="600" TotalAvail="12F" />
+	<record name="Skinlink" TotalCost="50" TotalAvail="6" />
+	<record name="Sling" TotalCost="10" TotalAvail="0" />
+	<record name="Smartgun System" TotalCost="350" TotalAvail="6R" />
+	<record name="Thermal Suppressor" TotalCost="200" TotalAvail="6F" />
+	<record name="Tracker" TotalCost="150" TotalAvail="0" />
+	<record name="Trigger Removal" TotalCost="50" TotalAvail="2" />
+	<record name="Underbarrel Weight" TotalCost="25" TotalAvail="6" />
+	<record name="Underbarrel Weight, Auto-Adjusting" TotalCost="150" TotalAvail="10" />
+	<record name="Voice Activation/Response" TotalCost="50" TotalAvail="2" />
+	<record name="Vintage" TotalCost="0" TotalAvail="0" />
+	<record name="Incompatible" TotalCost="0" TotalAvail="0" />
+	<record name="Weapon Focus" TotalCost="0" TotalAvail="0" />
+	<record name="DP Penalty" TotalCost="0" TotalAvail="0" />
+</create>

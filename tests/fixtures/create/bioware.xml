@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="bioware.xml /chummer/biowares/bioware">
+	<record name="Essence Hole" TotalCost="0" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.01" />
+	<record name="Adrenaline Pump" TotalCost="30000" TotalAvail="6F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.75" />
+	<record name="Bone Density Augmentation" TotalCost="20000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<improvement type="UnarmedDV" source="Bioware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="UnarmedDVPhysical" source="Bioware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="DamageResistance" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="damageresistance" addtorating="False" />
+	</record>
+	<record name="Booster" TotalCost="30000" TotalAvail="16" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Carapace" TotalCost="30000" TotalAvail="16" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="BallisticArmor" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Cat's Eyes" TotalCost="7500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Cerebral Booster" TotalCost="10000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Attribute" source="Bioware" name="LOG" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Chameleon Skin" TotalCost="4000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Chemical Gland" TotalCost="0" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<dialog>Select a Number</dialog>
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Chemical Gland: Exhalation Spray" TotalCost="5000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Chemical Gland: Internal Release" TotalCost="1000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Chemical Gland: Spit" TotalCost="3000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Chemical Gland: Weapon Reservoir" TotalCost="2000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Clean Metabolism" TotalCost="2500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Chloroplast Skin" TotalCost="2500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Damage Compensators" TotalCost="15000" TotalAvail="3F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="CMThresholdOffset" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Dietware" TotalCost="2500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Digester" TotalCost="20000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Digestive Expansion" TotalCost="20000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Dynamic Chameleon Skin" TotalCost="7000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Echolocation" TotalCost="15000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Elastic Joints" TotalCost="15000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<improvement type="Skill" source="Bioware" name="Escape Artist" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Electroreceptor" TotalCost="20000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Enhanced Articulation" TotalCost="40000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<improvement type="EnhancedArticulation" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Pheromone Receptors" TotalCost="5000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Extended Volume" TotalCost="4000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="False Front" TotalCost="12000" TotalAvail="4R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Skill" source="Bioware" name="Disguise" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="precedence2" addtorating="False" />
+	</record>
+	<record name="False Front with Mimic Option" TotalCost="22000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Skill" source="Bioware" name="Disguise" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="precedence2" addtorating="False" />
+	</record>
+	<record name="Gecko Hands" TotalCost="12000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Gills" TotalCost="12000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Glow" TotalCost="40000" TotalAvail="16" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Hair Growth" TotalCost="500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Hand and Foot Webbing" TotalCost="6000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="Skill" source="Bioware" name="Swimming" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Hearing Enhancement" TotalCost="5000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Mender" TotalCost="40000" TotalAvail="16" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Metabolic Arrester" TotalCost="10000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Mnemonic Enhancer" TotalCost="7500" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="SkillCategory" source="Bioware" name="Academic" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillCategory" source="Bioware" name="Language" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillCategory" source="Bioware" name="Professional" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillCategory" source="Bioware" name="Street" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Muscle Augmentation" TotalCost="7000" TotalAvail="5R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Attribute" source="Bioware" name="STR" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Muscle Toner" TotalCost="8000" TotalAvail="5R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Attribute" source="Bioware" name="AGI" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Nephritic Screen" TotalCost="10000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Nictitating Membrane" TotalCost="2000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Orthoskin" TotalCost="30000" TotalAvail="4R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.25">
+		<improvement type="BallisticArmor" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Orthoskin Upgrade: Dragon's Hide" TotalCost="7000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Orthoskin Upgrade: Electroshock" TotalCost="25000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.25" />
+	<record name="Orthoskin Upgrade: Sharkskin" TotalCost="5000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Orthoskin Upgrade: Smart Insulation" TotalCost="12000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Pain Editor" TotalCost="40000" TotalAvail="18F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Pathogenic Defense" TotalCost="10000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Platelet Factories" TotalCost="25000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Quills" TotalCost="2500" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.25">
+		<weapon>Quills</weapon>
+	</record>
+	<record name="Reception Enhancer" TotalCost="20000" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Skill" source="Bioware" name="Perception" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Reflex Recorder (Skill Group)" TotalCost="25000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<dialog>Choose a Skill Group</dialog>
+	</record>
+	<record name="Reflex Recorder (Skill)" TotalCost="10000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<dialog>Choose a Skill</dialog>
+	</record>
+	<record name="Sac" TotalCost="30000" TotalAvail="24" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Sensitive Skin" TotalCost="2500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Slimworm" TotalCost="1000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Silky Skin" TotalCost="1500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Skin Pigmentation + Biotattoos" TotalCost="1500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Skin Pocket" TotalCost="5000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Sleep Regulator" TotalCost="10000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.15" />
+	<record name="Spidersilk Gland" TotalCost="40000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Stalwart" TotalCost="30000" TotalAvail="16" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Suprathyroid Gland" TotalCost="45000" TotalAvail="20F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.7">
+		<improvement type="Attribute" source="Bioware" name="BOD" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="AGI" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="REA" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="STR" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Symbiotes" TotalCost="10000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Synaptic Booster" TotalCost="80000" TotalAvail="6R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<improvement type="Attribute" source="Bioware" name="REA" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="InitiativePass" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Synthacardium" TotalCost="10000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="SkillGroup" source="Bioware" name="Athletics" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Tactile Sensitivity" TotalCost="4000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Tailored Critter Pheromones" TotalCost="15000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Tailored Pheromones" TotalCost="15000" TotalAvail="4F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="SkillCategory" source="Bioware" name="Social Active" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Thermosense Organs" TotalCost="15000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Toxin Extractor" TotalCost="20000" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Tracheal Filter" TotalCost="15000" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Trauma Damper" TotalCost="40000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Troll's Eyes" TotalCost="8000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Vocal Range Enhancer" TotalCost="12000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Age Rejuvenation, Léonization" TotalCost="400000" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Age Rejuvenation, Life-span Expansion" TotalCost="250000" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Age Rejuvenation, Physical Vigor" TotalCost="250000" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Age Rejuvenation, Maintenance Session" TotalCost="50000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Augmented Healing" TotalCost="15000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Augmented Healing, Cellular Repair" TotalCost="15000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Corrective Therapies" TotalCost="15000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Revitalization" TotalCost="95000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="-0.1" />
+	<record name="DNA Masking, Genewipe" TotalCost="45000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="DNA Masking, Masque" TotalCost="25000" TotalAvail="10F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="DNA Masking, Reprint" TotalCost="30000" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="DNA Masking, Shuffle" TotalCost="30000" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Genetic Optimization" TotalCost="45000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<dialog>Choose an Attribute</dialog>
+	</record>
+	<record name="Phenotypic Alteration" TotalCost="0" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Phenotypic Alteration, Ethnicity Alteration" TotalCost="40000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Phenotypic Alteration, Print Removal" TotalCost="25000" TotalAvail="8F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Phenotypic Alteration, Metaposeur" TotalCost="40000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Enhanced Protein Exchange, Adapsin" TotalCost="30000" TotalAvail="16" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Adapsin" source="Bioware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="adapsin" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, Daredrenaline" TotalCost="25000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="SkillAttribute" source="Bioware" name="WIL" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="DrainResistance" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, Double Elastin" TotalCost="12000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="ImpactArmor" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, Dynomitan" TotalCost="25000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="SkillAttribute" source="Bioware" name="INT" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, Hyper-Glucagon" TotalCost="20000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="LifestyleCost" source="Bioware" name="" value="10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, Magnesense" TotalCost="20000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Enhanced Protein Exchange, Neo-EPO" TotalCost="25000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="SkillGroup" source="Bioware" name="Athletics" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, PuSHeD" TotalCost="15000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="SkillAttribute" source="Bioware" name="LOG" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, Qualia" TotalCost="25000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.4">
+		<improvement type="SkillAttribute" source="Bioware" name="INT" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, Reakt" TotalCost="30000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.4" />
+	<record name="Enhanced Protein Exchange, Synch" TotalCost="30000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<improvement type="Skill" source="Bioware" name="Perception" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Protein Exchange, Vasocon" TotalCost="25000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Enhanced Protein Exchange, Vegsin" TotalCost="15000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="LifestyleCost" source="Bioware" name="" value="-10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Environmental Microadaptation, Cold Adaptation" TotalCost="40000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Environmental Microadaptation, Heat Adaptation" TotalCost="40000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Environmental Microadaptation, Low Oxygen Tolerance" TotalCost="35000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<improvement type="LifestyleCost" source="Bioware" name="" value="10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Environmental Microadaptation, Microgravity Adaptation" TotalCost="30000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Environmental Microadaptation, Pollution Tolerance" TotalCost="35000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Environmental Microadaptation, Radiation Tolerance" TotalCost="35000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Immunization, Basic Immunity" TotalCost="20000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Immunization, Allergy Immunization" TotalCost="5000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Immunization, Neurotoxin Immunization" TotalCost="30000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Immunization, Soft-Nanite Immunization" TotalCost="25000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Transgenic Alteration" TotalCost="0" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Transgenic Alteration, Alien Look" TotalCost="40000" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Transgenic Alteration, Animal Features" TotalCost="0" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Adrenal Regulator" TotalCost="9000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="MPC Bridge" TotalCost="14000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Braveheart" TotalCost="1000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.4">
+		<improvement type="Attribute" source="Bioware" name="WIL" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="INT" value="0" rating="1" min="0" max="0" aug="-1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Bioware" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Endure" TotalCost="1000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.4">
+		<improvement type="SkillGroup" source="Bioware" name="Athletics" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Inspiration" TotalCost="1000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.4">
+		<improvement type="Attribute" source="Bioware" name="LOG" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="INT" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="WIL" value="0" rating="1" min="0" max="0" aug="-1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Sideways" TotalCost="1000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.4">
+		<improvement type="Skill" source="Bioware" name="Perception" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillCategory" source="Bioware" name="Combat Active" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Biosculpting, Minor Modification" TotalCost="0" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Biosculpting, Moderate Modification" TotalCost="0" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Biosculpting, Severe Modification (0.3)" TotalCost="0" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Biosculpting, Severe Modification (0.4)" TotalCost="0" TotalAvail="9" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.4">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Biosculpting, Severe Modification (0.5)" TotalCost="0" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Biosculpting, Metatype Change" TotalCost="25000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Biosculpting, Sex Change" TotalCost="20000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Eye" TotalCost="4000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Organ (Type O)" TotalCost="6000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Organ (Cultured)" TotalCost="9000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Hand" TotalCost="8000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Foot" TotalCost="8000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Full Limb (Type O)" TotalCost="21000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Full Limb (Cultured)" TotalCost="25000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Skin (Type O)" TotalCost="300" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Skin (Cultured)" TotalCost="500" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Hair (Type O)" TotalCost="300" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Hair (Cultured)" TotalCost="500" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Spinal Cord" TotalCost="70000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Full Body (Type O)" TotalCost="25000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Full Body (Cultured)" TotalCost="40000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Adrenaline Pump (2050)" TotalCost="50000" TotalAvail="10F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.75" />
+	<record name="Cerebral Booster (2050)" TotalCost="55000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Attribute" source="Bioware" name="LOG" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Damage Compensators (2050)" TotalCost="50000" TotalAvail="10F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="CMThresholdOffset" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Enhanced Articulation (2050)" TotalCost="40000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<improvement type="EnhancedArticulation" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Mnemonic Enhancer (2050)" TotalCost="15000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="SkillCategory" source="Bioware" name="Academic" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillCategory" source="Bioware" name="Language" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillCategory" source="Bioware" name="Professional" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillCategory" source="Bioware" name="Street" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Memory" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Muscle Augmentation (2050)" TotalCost="20000" TotalAvail="5R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Attribute" source="Bioware" name="STR" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Muscle Toner (2050)" TotalCost="25000" TotalAvail="5R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Attribute" source="Bioware" name="AGI" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Nephritic Screen (2050)" TotalCost="24000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Orthoskin (2050)" TotalCost="30000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.25">
+		<improvement type="BallisticArmor" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Pain Editor (2050)" TotalCost="60000" TotalAvail="6F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Platelet Factories (2050)" TotalCost="30000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Reflex Recorder (Skill Group) (2050)" TotalCost="25000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<dialog>Choose a Skill Group</dialog>
+	</record>
+	<record name="Reflex Recorder (Skill) (2050)" TotalCost="10000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<dialog>Choose a Skill</dialog>
+	</record>
+	<record name="Suprathyroid Gland (2050)" TotalCost="50000" TotalAvail="8F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.7">
+		<improvement type="Attribute" source="Bioware" name="BOD" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="AGI" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="REA" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="Attribute" source="Bioware" name="STR" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="LifestyleCost" source="Bioware" name="" value="10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Symbiotes (2050)" TotalCost="20000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Synaptic Accelerator (2050)" TotalCost="100000" TotalAvail="6R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<improvement type="Attribute" source="Bioware" name="REA" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="InitiativePass" source="Bioware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Synthacardium (2050)" TotalCost="10000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1">
+		<improvement type="SkillGroup" source="Bioware" name="Athletics" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Tailored Pheromones (2050)" TotalCost="22000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="SkillCategory" source="Bioware" name="Social Active" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Tracheal Filter (2050)" TotalCost="30000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+</create>

@@ -58,3 +58,6 @@ tools/mono/** text eol=lf
 # Diff driver only. This does not imply the `text` attribute and changes
 # nothing about how the files are stored.
 *.cs diff=csharp
+
+# - Create() baselines, compared byte for byte like the prints
+tests/fixtures/create/** -text

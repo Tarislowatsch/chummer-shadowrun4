@@ -34,6 +34,10 @@ namespace Chummer.GoldenMaster.Tests
 		public static string BuildPointRoot =>
 			Path.Combine(Fixtures.RepoRoot, "tests", "fixtures", "form-build-points");
 
+		// Every record of a data list built through Create(), one file per list.
+		public static string CreateRoot =>
+			Path.Combine(Fixtures.RepoRoot, "tests", "fixtures", "create");
+
 		public static string PathFor(string relativePath, CultureInfo culture)
 		{
 			return PathFor(Root, relativePath, culture);

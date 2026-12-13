@@ -1,4 +1,4 @@
-# Runs the golden master without the form net in four test processes at once.
+# Runs the golden master without the form net in five test processes at once.
 # - runs under Windows PowerShell 5.1 and PowerShell 7
 # - docs/BUILDING.md, "Golden master in parts"
 
@@ -25,8 +25,9 @@ try {
         print     = $in + 'PrintTests.'
         roundtrip = $in + 'SaveRoundTripTests.'
         languages = ($languageTests | ForEach-Object { $in + $_ }) -join '|'
+        create    = $in + 'CreateBaselineTests.'
         rest      = (@('Category!=FormPrint', ($notIn + 'PrintTests.'),
-                       ($notIn + 'SaveRoundTripTests.')) +
+                       ($notIn + 'SaveRoundTripTests.'), ($notIn + 'CreateBaselineTests.')) +
                      ($languageTests | ForEach-Object { $notIn + $_ })) -join '&'
     }
 

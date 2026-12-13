@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="armor.xml /chummer/armors/armor">
+	<record name="Clothing" TotalCost="0" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Feedback Clothing" TotalCost="500" TotalBallistic="0" TotalImpact="0" TotalAvail="8" CalculatedCapacity="6" />
+	<record name="Leather Jacket" TotalCost="200" TotalBallistic="2" TotalImpact="2" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Mortimer of London: Berwick Suit Jacket" TotalCost="1500" TotalBallistic="3" TotalImpact="2" TotalAvail="12" CalculatedCapacity="6" />
+	<record name="Mortimer of London: Berwick Dinner Jacket" TotalCost="1750" TotalBallistic="2" TotalImpact="2" TotalAvail="12" CalculatedCapacity="6" />
+	<record name="Mortimer of London: Berwick Skirt/Trousers" TotalCost="800" TotalBallistic="1" TotalImpact="1" TotalAvail="12" CalculatedCapacity="6" />
+	<record name="Mortimer of London: Berwick Blouse/Shirt" TotalCost="550" TotalBallistic="1" TotalImpact="0" TotalAvail="12" CalculatedCapacity="6" />
+	<record name="Mortimer of London: Greatcoat Line" TotalCost="3000" TotalBallistic="6" TotalImpact="5" TotalAvail="8" CalculatedCapacity="9">
+		<improvement type="Concealability" source="Armor" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Mortimer of London: Ulysses Line" TotalCost="2800" TotalBallistic="6" TotalImpact="4" TotalAvail="8" CalculatedCapacity="9">
+		<improvement type="Concealability" source="Armor" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Vashon Island: Aces High Jacket Line" TotalCost="1250" TotalBallistic="3" TotalImpact="3" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Vashon Island: Steampunk Overcoat" TotalCost="1000" TotalBallistic="3" TotalImpact="3" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Vashon Island: Steampunk Corset/Vest" TotalCost="600" TotalBallistic="2" TotalImpact="2" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Vashon Island: Steampunk Slacks or Knickers/Petticoat and Skirt" TotalCost="400" TotalBallistic="1" TotalImpact="1" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Vashon Island: Steampunk Blouse/Shirt" TotalCost="250" TotalBallistic="1" TotalImpact="1" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Vashon Island: Steampunk Dressing Gown" TotalCost="750" TotalBallistic="1" TotalImpact="0" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Vashon Island: Synergist Suit Jacket" TotalCost="800" TotalBallistic="3" TotalImpact="2" TotalAvail="8" CalculatedCapacity="6">
+		<improvement type="Concealability" source="Armor" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Vashon Island: Synergist Short Jacket" TotalCost="500" TotalBallistic="2" TotalImpact="2" TotalAvail="8" CalculatedCapacity="6" />
+	<record name="Vashon Island: Synergist Skirt/Slacks" TotalCost="400" TotalBallistic="1" TotalImpact="1" TotalAvail="8" CalculatedCapacity="6" />
+	<record name="Vashon Island: Synergist High-collar Shirt" TotalCost="300" TotalBallistic="1" TotalImpact="0" TotalAvail="8" CalculatedCapacity="6" />
+	<record name="Vashon Island: Synergist Longcoat" TotalCost="1300" TotalBallistic="4" TotalImpact="2" TotalAvail="8" CalculatedCapacity="6">
+		<improvement type="Concealability" source="Armor" name="" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Victory: Globetrotter Camouflage Jacket" TotalCost="1000" TotalBallistic="6" TotalImpact="4" TotalAvail="5" CalculatedCapacity="9" />
+	<record name="Victory: Globetrotter Camouflage Jumpsuit" TotalCost="750" TotalBallistic="5" TotalImpact="3" TotalAvail="5" CalculatedCapacity="8" />
+	<record name="Victory: Globetrotter Camouflage Vest" TotalCost="400" TotalBallistic="3" TotalImpact="3" TotalAvail="5" CalculatedCapacity="6" />
+	<record name="Victory: Globetrotter Light Armor Clothing" TotalCost="400" TotalBallistic="3" TotalImpact="0" TotalAvail="5" CalculatedCapacity="6" />
+	<record name="Victory: Globetrotter Heavy Armor Clothing" TotalCost="600" TotalBallistic="4" TotalImpact="2" TotalAvail="5" CalculatedCapacity="6" />
+	<record name="Victory: Globetrotter Fatigues" TotalCost="500" TotalBallistic="3" TotalImpact="0" TotalAvail="5" CalculatedCapacity="6" />
+	<record name="Victory: Industrious Jumpsuit" TotalCost="700" TotalBallistic="4" TotalImpact="2" TotalAvail="4" CalculatedCapacity="6" />
+	<record name="Victory: Industrious Coverall" TotalCost="900" TotalBallistic="5" TotalImpact="4" TotalAvail="4" CalculatedCapacity="8" />
+	<record name="Victory: Industrious Winterized Coverall" TotalCost="1000" TotalBallistic="6" TotalImpact="5" TotalAvail="4" CalculatedCapacity="9" />
+	<record name="Victory: Industrious Hard Hat" TotalCost="50" TotalBallistic="0" TotalImpact="2" TotalAvail="4" CalculatedCapacity="6" />
+	<record name="Zoé: Executive Suite Long Jacket" TotalCost="1000" TotalBallistic="4" TotalImpact="1" TotalAvail="9" CalculatedCapacity="6" />
+	<record name="Zoé: Executive Suite Short Jacket" TotalCost="750" TotalBallistic="3" TotalImpact="1" TotalAvail="9" CalculatedCapacity="6" />
+	<record name="Zoé: Executive Suite Plain Blouse/Shirt" TotalCost="400" TotalBallistic="1" TotalImpact="0" TotalAvail="9" CalculatedCapacity="6" />
+	<record name="Zoé: Executive Suite Skirt/Trousers" TotalCost="550" TotalBallistic="1" TotalImpact="1" TotalAvail="9" CalculatedCapacity="6" />
+	<record name="Zoé: Moonsilver Evening Gown" TotalCost="7500" TotalBallistic="4" TotalImpact="1" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Zoé: Moonsilver Cocktail Dress" TotalCost="5000" TotalBallistic="3" TotalImpact="1" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Zoé: Moonsilver Scarf" TotalCost="0" TotalBallistic="1" TotalImpact="0" TotalAvail="10" CalculatedCapacity="6">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Zoé: Second Skin" TotalCost="5000" TotalBallistic="4" TotalImpact="1" TotalAvail="12" CalculatedCapacity="6" />
+	<record name="Clockwork Vest" TotalCost="200" TotalBallistic="1" TotalImpact="1" TotalAvail="6" CalculatedCapacity="6" />
+	<record name="Tiffany Dress" TotalCost="8500" TotalBallistic="4" TotalImpact="3" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Strict-9 Jacket" TotalCost="2200" TotalBallistic="4" TotalImpact="1" TotalAvail="8" CalculatedCapacity="6" />
+	<record name="Teg-mentum" TotalCost="3000" TotalBallistic="4" TotalImpact="1" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="H-jumpsuit" TotalCost="2500" TotalBallistic="3" TotalImpact="2" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Holo Gloves" TotalCost="500" TotalBallistic="0" TotalImpact="0" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Holo Hood" TotalCost="475" TotalBallistic="0" TotalImpact="0" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Livingware Coat" TotalCost="8000" TotalBallistic="1" TotalImpact="3" TotalAvail="15" CalculatedCapacity="6" />
+	<record name="Symbiote Earrings" TotalCost="2000" TotalBallistic="0" TotalImpact="0" TotalAvail="12" CalculatedCapacity="6" />
+	<record name="Symbiote Anemone Ring" TotalCost="2300" TotalBallistic="0" TotalImpact="0" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Symbiote Pendant" TotalCost="1800" TotalBallistic="0" TotalImpact="0" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Anielski-Joop Reconquista Overcoat" TotalCost="2000" TotalBallistic="3" TotalImpact="2" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Anielski-Joop Reconquista Waistcoat" TotalCost="1250" TotalBallistic="1" TotalImpact="1" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Anielski-Joop Reconquista Frock-Coat/Trousers" TotalCost="850" TotalBallistic="1" TotalImpact="0" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Anielski-Joop Reconquista Boots" TotalCost="500" TotalBallistic="0" TotalImpact="1" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="dressCODE CYBERPIRATE Jacket" TotalCost="500" TotalBallistic="3" TotalImpact="2" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="dressCODE CYBERPIRATE T-Shirt/Tube Top" TotalCost="200" TotalBallistic="1" TotalImpact="0" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="dressCODE CYBERPIRATE Trousers/Skirt" TotalCost="300" TotalBallistic="1" TotalImpact="1" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="dressCODE CYBERPIRATE Hotpants" TotalCost="200" TotalBallistic="1" TotalImpact="0" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="dressCODE CYBERPIRATE Hotpants with Chaps" TotalCost="350" TotalBallistic="1" TotalImpact="1" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Rheingold zeitloS Aurora Overcoat" TotalCost="2000" TotalBallistic="3" TotalImpact="2" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Rheingold zeitloS Aurora Blazer" TotalCost="1250" TotalBallistic="1" TotalImpact="1" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Rheingold zeitloS Aurora Blouse/Shirt" TotalCost="850" TotalBallistic="1" TotalImpact="0" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Rheingold zeitloS Aurora Trousers/Skirt" TotalCost="500" TotalBallistic="0" TotalImpact="1" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Actioneer Business Clothes" TotalCost="1500" TotalBallistic="5" TotalImpact="3" TotalAvail="8" CalculatedCapacity="8">
+		<improvement type="Concealability" source="Armor" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Armor Clothing" TotalCost="500" TotalBallistic="4" TotalImpact="0" TotalAvail="2" CalculatedCapacity="6" />
+	<record name="Armor Jacket" TotalCost="900" TotalBallistic="8" TotalImpact="6" TotalAvail="2" CalculatedCapacity="12" />
+	<record name="Armor Vest" TotalCost="600" TotalBallistic="6" TotalImpact="4" TotalAvail="4" CalculatedCapacity="9" />
+	<record name="Bike Racing Armor" TotalCost="500" TotalBallistic="4" TotalImpact="7" TotalAvail="6" CalculatedCapacity="6" />
+	<record name="Body Armor Bag" TotalCost="750" TotalBallistic="6" TotalImpact="2" TotalAvail="8" CalculatedCapacity="9" />
+	<record name="Bunker Gear" TotalCost="2500" TotalBallistic="3" TotalImpact="6" TotalAvail="6" CalculatedCapacity="4" />
+	<record name="Camouflage Suit" TotalCost="1200" TotalBallistic="8" TotalImpact="6" TotalAvail="4" CalculatedCapacity="12" />
+	<record name="Chain Shirt" TotalCost="900" TotalBallistic="2" TotalImpact="7" TotalAvail="8" CalculatedCapacity="11" />
+	<record name="Chameleon Suit" TotalCost="8000" TotalBallistic="6" TotalImpact="4" TotalAvail="10R" CalculatedCapacity="9" />
+	<record name="Form-Fitting Shirt" TotalCost="500" TotalBallistic="3" TotalImpact="0" TotalAvail="6" CalculatedCapacity="6" />
+	<record name="Form-Fitting Half-Body Suit" TotalCost="900" TotalBallistic="4" TotalImpact="1" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Form-Fitting Full-Body Suit" TotalCost="1600" TotalBallistic="6" TotalImpact="2" TotalAvail="8" CalculatedCapacity="9" />
+	<record name="Full Body Armor" TotalCost="6000" TotalBallistic="10" TotalImpact="8" TotalAvail="14R" CalculatedCapacity="8" />
+	<record name="Lined Coat" TotalCost="700" TotalBallistic="6" TotalImpact="4" TotalAvail="2" CalculatedCapacity="9">
+		<improvement type="Concealability" source="Armor" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Padded Leather Armor" TotalCost="600" TotalBallistic="2" TotalImpact="5" TotalAvail="8" CalculatedCapacity="8" />
+	<record name="Paper Armor" TotalCost="100" TotalBallistic="1" TotalImpact="4" TotalAvail="4" CalculatedCapacity="6" />
+	<record name="Riot Control Armor" TotalCost="3000" TotalBallistic="6" TotalImpact="9" TotalAvail="10R" CalculatedCapacity="6" />
+	<record name="SWAT Armor" TotalCost="8000" TotalBallistic="12" TotalImpact="10" TotalAvail="16R" CalculatedCapacity="8" />
+	<record name="Urban Explorer Jumpsuit" TotalCost="500" TotalBallistic="6" TotalImpact="6" TotalAvail="8" CalculatedCapacity="6" />
+	<record name="Diving Armor" TotalCost="1750" TotalBallistic="5" TotalImpact="4" TotalAvail="6" CalculatedCapacity="3" />
+	<record name="Evo HEL Suit" TotalCost="3000" TotalBallistic="4" TotalImpact="6" TotalAvail="10" CalculatedCapacity="5" />
+	<record name="Mitsuhama EE Suit" TotalCost="1500" TotalBallistic="3" TotalImpact="3" TotalAvail="4" CalculatedCapacity="5" />
+	<record name="Polar Survival Suit" TotalCost="1000" TotalBallistic="1" TotalImpact="3" TotalAvail="8" CalculatedCapacity="6">
+		<improvement type="Skill" source="Armor" name="Climbing" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Security Spacesuit" TotalCost="25000" TotalBallistic="12" TotalImpact="12" TotalAvail="24" CalculatedCapacity="8" />
+	<record name="Spacesuit" TotalCost="12000" TotalBallistic="6" TotalImpact="8" TotalAvail="16" CalculatedCapacity="4" />
+	<record name="SK Myrmidon Armor" TotalCost="32500" TotalBallistic="16" TotalImpact="14" TotalAvail="18F" CalculatedCapacity="24" />
+	<record name="Light Military Armor" TotalCost="12000" TotalBallistic="12" TotalImpact="10" TotalAvail="16F" CalculatedCapacity="10" />
+	<record name="Medium Military Armor" TotalCost="16000" TotalBallistic="14" TotalImpact="12" TotalAvail="18F" CalculatedCapacity="15" />
+	<record name="Heavy Military Armor" TotalCost="20000" TotalBallistic="16" TotalImpact="14" TotalAvail="20F" CalculatedCapacity="20" />
+	<record name="Oyoroi Armor" TotalCost="11000" TotalBallistic="11" TotalImpact="11" TotalAvail="18F" CalculatedCapacity="11" />
+	<record name="Red Samurai Armor" TotalCost="15000" TotalBallistic="13" TotalImpact="13" TotalAvail="20F" CalculatedCapacity="12">
+		<improvement type="Skill" source="ArmorMod" name="Running" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ArmorEncumbrancePenalty" source="ArmorMod" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Helmet" TotalCost="100" TotalBallistic="1" TotalImpact="2" TotalAvail="2" CalculatedCapacity="6" />
+	<record name="Ballistic Shield" TotalCost="1500" TotalBallistic="6" TotalImpact="4" TotalAvail="12R" CalculatedCapacity="9" />
+	<record name="Riot Shield" TotalCost="200" TotalBallistic="2" TotalImpact="6" TotalAvail="6R" CalculatedCapacity="9" />
+	<record name="Taser Shield" TotalCost="750" TotalBallistic="2" TotalImpact="6" TotalAvail="10R" CalculatedCapacity="9" />
+	<record name="Riot Control Helmet" TotalCost="1000" TotalBallistic="1" TotalImpact="2" TotalAvail="10R" CalculatedCapacity="6" />
+	<record name="SWAT Helmet" TotalCost="1200" TotalBallistic="2" TotalImpact="2" TotalAvail="16R" CalculatedCapacity="4">
+		<improvement type="Smartlink" source="Gear" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="smartlink" addtorating="False" />
+	</record>
+	<record name="Urban Explorer Helmet" TotalCost="50" TotalBallistic="0" TotalImpact="2" TotalAvail="8" CalculatedCapacity="5" />
+	<record name="Military Helmet (Rating 4)" TotalCost="10000" TotalBallistic="2" TotalImpact="2" TotalAvail="16F" CalculatedCapacity="5">
+		<improvement type="Smartlink" source="Gear" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="smartlink" addtorating="False" />
+	</record>
+	<record name="Military Helmet (Rating 5)" TotalCost="12500" TotalBallistic="2" TotalImpact="2" TotalAvail="16F" CalculatedCapacity="5">
+		<improvement type="Smartlink" source="Gear" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="smartlink" addtorating="False" />
+	</record>
+	<record name="Military Helmet (Rating 6)" TotalCost="18500" TotalBallistic="2" TotalImpact="2" TotalAvail="16F" CalculatedCapacity="5">
+		<improvement type="Smartlink" source="Gear" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="smartlink" addtorating="False" />
+	</record>
+	<record name="Kabuto Helmet" TotalCost="10000" TotalBallistic="2" TotalImpact="2" TotalAvail="18F" CalculatedCapacity="4" />
+	<record name="SK Myrmidon Helmet" TotalCost="15000" TotalBallistic="2" TotalImpact="2" TotalAvail="24F" CalculatedCapacity="6" />
+	<record name="Bike Racing Helmet" TotalCost="200" TotalBallistic="1" TotalImpact="2" TotalAvail="6" CalculatedCapacity="6" />
+	<record name="Bunker Gear Helmet" TotalCost="750" TotalBallistic="1" TotalImpact="2" TotalAvail="6" CalculatedCapacity="3" />
+	<record name="Full Body Armor Helmet" TotalCost="1000" TotalBallistic="2" TotalImpact="2" TotalAvail="14R" CalculatedCapacity="7" />
+	<record name="Ballistic Mask" TotalCost="130" TotalBallistic="2" TotalImpact="1" TotalAvail="7" CalculatedCapacity="6" />
+	<record name="Death Mask" TotalCost="275" TotalBallistic="0" TotalImpact="1" TotalAvail="2" CalculatedCapacity="6">
+		<improvement type="Skill" source="Armor" name="Intimidation" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="6 Tees casualwear (Horizon)" TotalCost="20" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="6 Tees urban fashion (Horizon)" TotalCost="150" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Ami Feather designer fashion" TotalCost="7000" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Armanté designer fashion" TotalCost="5000" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Aston designer fashion" TotalCost="5000" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Beaux Retail casualwear (Mitsuhama)" TotalCost="20" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Beaux Retail businesswear (Mitsuhama)" TotalCost="100" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Berwick businesswear (Mortimer of London)" TotalCost="1000" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Berwick designer fashion (Mortimer of London)" TotalCost="5000" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Bodyline casualwear(Spinrad Industries)" TotalCost="30" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Bodyline urban fashion (Spinrad Industries)" TotalCost="50" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Brilliance businesswear (Horizon)" TotalCost="100" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Brilliance formalwear (Horizon)" TotalCost="285" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="CD/Common Denominator (Evo)" TotalCost="20" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="De Button (Aztechnology)" TotalCost="85" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="DressCode (Amalgamated Studios)" TotalCost="60" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Europa (Renraku)" TotalCost="90" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Furba (NeoNET)" TotalCost="55" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Jean-Paul designer fashion" TotalCost="7000" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="KoGo (Wuxing)" TotalCost="205" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Laurentine de Lion (Proteus)" TotalCost="250" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Lyric of Portland (Telestrian)" TotalCost="50" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="ME MetaL casualwear (Evo)" TotalCost="45" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="ME MetaL urban fashion(Evo)" TotalCost="60" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="MetaTribe (Evo)" TotalCost="85" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="NuZoot casualwear (Monobe)" TotalCost="150" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="NuZoot urban fashion (Monobe)" TotalCost="110" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="RhineGold (Saeder-Krupp)" TotalCost="300" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Ripon of Mumbai designer fashion" TotalCost="5000" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Soul of Seoul (Proteus)" TotalCost="300" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Très Chic Clothing casualwear (Aztechnology)" TotalCost="175" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Très Chic Clothing formalwear (Aztechnology)" TotalCost="300" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Tribale (Aztechnology)" TotalCost="75" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Tropicaliente (UO)" TotalCost="50" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Vashon Island casualwear (Shiawase Fashion)" TotalCost="100" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Vashon Island businesswear (Shiawase Fashion)" TotalCost="500" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Victory (Ares)" TotalCost="25" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Wellington Bros (Shiawase Fashion)" TotalCost="250" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Zoë businesswear (Zoë)" TotalCost="500" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Zoë de Paris" TotalCost="10000" TotalBallistic="0" TotalImpact="0" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="SecureTech Forearm Guards" TotalCost="200" TotalBallistic="0" TotalImpact="1" TotalAvail="6" CalculatedCapacity="6" />
+	<record name="SecureTech Helmet" TotalCost="100" TotalBallistic="0" TotalImpact="2" TotalAvail="4" CalculatedCapacity="6" />
+	<record name="SecureTech Arm Casings" TotalCost="175" TotalBallistic="0" TotalImpact="1" TotalAvail="6" CalculatedCapacity="6" />
+	<record name="SecureTech Leg Casings" TotalCost="175" TotalBallistic="0" TotalImpact="1" TotalAvail="6" CalculatedCapacity="6" />
+	<record name="SecureTech Leg and Arm Casings" TotalCost="350" TotalBallistic="1" TotalImpact="1" TotalAvail="6" CalculatedCapacity="6" />
+	<record name="SecureTech Shin Guards" TotalCost="150" TotalBallistic="0" TotalImpact="1" TotalAvail="5" CalculatedCapacity="6" />
+	<record name="SecureTech Vitals Protector" TotalCost="200" TotalBallistic="1" TotalImpact="1" TotalAvail="4" CalculatedCapacity="6" />
+	<record name="Mortimer of London: Berwick Suit Jacket (Ensemble)" TotalCost="2850" TotalBallistic="5" TotalImpact="3" TotalAvail="12" CalculatedCapacity="18" />
+	<record name="Mortimer of London: Berwick Dinner Jacket (Ensemble)" TotalCost="3100" TotalBallistic="4" TotalImpact="3" TotalAvail="12" CalculatedCapacity="18" />
+	<record name="Vashon Island: Steampunk Corset/Vest (Ensemble)" TotalCost="2250" TotalBallistic="7" TotalImpact="7" TotalAvail="7" CalculatedCapacity="24" />
+	<record name="Vashon Island: Steampunk Dressing Gown (Ensemble)" TotalCost="2400" TotalBallistic="6" TotalImpact="5" TotalAvail="7" CalculatedCapacity="24" />
+	<record name="Vashon Island: Synergist Suit Jacket (Ensemble)" TotalCost="1500" TotalBallistic="5" TotalImpact="3" TotalAvail="8" CalculatedCapacity="18" />
+	<record name="Vashon Island: Synergist Short Jacket (Ensemble)" TotalCost="1200" TotalBallistic="4" TotalImpact="3" TotalAvail="8" CalculatedCapacity="18" />
+	<record name="Vashon Island: Synergist Longcoat (Ensemble)" TotalCost="2000" TotalBallistic="6" TotalImpact="3" TotalAvail="8" CalculatedCapacity="18" />
+	<record name="Zoé: Executive Suite Long Jacket (Ensemble)" TotalCost="1950" TotalBallistic="6" TotalImpact="2" TotalAvail="9" CalculatedCapacity="18" />
+	<record name="Zoé: Executive Suite Short Jacket (Ensemble)" TotalCost="1700" TotalBallistic="5" TotalImpact="2" TotalAvail="9" CalculatedCapacity="18" />
+	<record name="Anielski-Joop Reconquista (Ensemble)" TotalCost="4600" TotalBallistic="5" TotalImpact="4" TotalAvail="10" CalculatedCapacity="24" />
+	<record name="dressCODE CYBERPIRATE Trousers/Skirt (Ensemble)" TotalCost="1000" TotalBallistic="5" TotalImpact="3" TotalAvail="7" CalculatedCapacity="18" />
+	<record name="dressCODE CYBERPIRATE Hotpants (Ensemble)" TotalCost="900" TotalBallistic="5" TotalImpact="2" TotalAvail="7" CalculatedCapacity="18" />
+	<record name="dressCODE CYBERPIRATE Hotpants w/ Chaps (Ensemble)" TotalCost="1050" TotalBallistic="5" TotalImpact="3" TotalAvail="7" CalculatedCapacity="18" />
+	<record name="Rheingold zeitloS Aurora Overcoat (Ensemble)" TotalCost="3350" TotalBallistic="4" TotalImpact="3" TotalAvail="10" CalculatedCapacity="18" />
+	<record name="Rheingold zeitloS Aurora Blazer (Ensemble)" TotalCost="2600" TotalBallistic="2" TotalImpact="2" TotalAvail="10" CalculatedCapacity="18" />
+	<record name="Runflat Sandals" TotalCost="20" TotalBallistic="0" TotalImpact="0" TotalAvail="2" CalculatedCapacity="6" />
+	<record name="SecureTech PPP Armor (Ensemble with Helmet)" TotalCost="1000" TotalBallistic="2" TotalImpact="6" TotalAvail="6" CalculatedCapacity="30" />
+	<record name="SecureTech PPP Armor (Ensemble)" TotalCost="900" TotalBallistic="2" TotalImpact="4" TotalAvail="6" CalculatedCapacity="24" />
+	<record name="Arctic Diver Suit" TotalCost="3000" TotalBallistic="0" TotalImpact="1" TotalAvail="8" CalculatedCapacity="6" />
+	<record name="Ares Arctic Forces Suit" TotalCost="10000" TotalBallistic="12" TotalImpact="10" TotalAvail="18R" CalculatedCapacity="6">
+		<improvement type="Skill" source="Armor" name="Climbing" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Ares Armored Coldsuit" TotalCost="1000" TotalBallistic="6" TotalImpact="4" TotalAvail="6" CalculatedCapacity="9" />
+	<record name="Ares Armored Survivalist" TotalCost="1500" TotalBallistic="4" TotalImpact="4" TotalAvail="10" CalculatedCapacity="6" />
+	<record name="Ares Polar Sneak Suit" TotalCost="9000" TotalBallistic="1" TotalImpact="3" TotalAvail="10R" CalculatedCapacity="6" />
+	<record name="Evo Armadillo Armored Space Suit" TotalCost="35000" TotalBallistic="12" TotalImpact="12" TotalAvail="26F" CalculatedCapacity="8" />
+	<record name="Armor Jacket (2050)" TotalCost="900" TotalBallistic="8" TotalImpact="6" TotalAvail="3" CalculatedCapacity="12" />
+	<record name="Armor Vest (2050)" TotalCost="200" TotalBallistic="6" TotalImpact="4" TotalAvail="2" CalculatedCapacity="9" />
+	<record name="Form-Fitting Full Suit (2050)" TotalCost="500" TotalBallistic="2" TotalImpact="2" TotalAvail="5" CalculatedCapacity="6" />
+	<record name="Form-Fitting Half Suit (2050)" TotalCost="250" TotalBallistic="2" TotalImpact="1" TotalAvail="4" CalculatedCapacity="6" />
+	<record name="Form-Fitting Shirt (2050)" TotalCost="150" TotalBallistic="1" TotalImpact="0" TotalAvail="3" CalculatedCapacity="6" />
+	<record name="Heavy Armor, Full (2050)" TotalCost="20000" TotalBallistic="12" TotalImpact="10" TotalAvail="16R" CalculatedCapacity="18" />
+	<record name="Heavy Armor, Partial (2050)" TotalCost="10000" TotalBallistic="11" TotalImpact="9" TotalAvail="8R" CalculatedCapacity="17" />
+	<record name="Helmet (2050)" TotalCost="200" TotalBallistic="2" TotalImpact="2" TotalAvail="12" CalculatedCapacity="6" />
+	<record name="Leather, Real (2050)" TotalCost="750" TotalBallistic="2" TotalImpact="2" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Leather, Synthetic (2050)" TotalCost="250" TotalBallistic="1" TotalImpact="1" TotalAvail="0" CalculatedCapacity="6" />
+	<record name="Centaur Battle Harness, CBH-91" TotalCost="45000" TotalBallistic="12" TotalImpact="10" TotalAvail="24F" CalculatedCapacity="18" />
+	<record name="Drake Day Bag" TotalCost="500" TotalBallistic="8" TotalImpact="6" TotalAvail="24" CalculatedCapacity="8" />
+	<record name="Team Zero Body Bag" TotalCost="3000" TotalBallistic="3" TotalImpact="10" TotalAvail="24" CalculatedCapacity="15" />
+</create>

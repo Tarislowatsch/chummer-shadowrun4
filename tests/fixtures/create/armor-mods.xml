@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="armor.xml /chummer/mods/mod">
+	<record name="Auto-Injector" TotalCost="1500" TotalAvail="4" CalculatedCapacity="[2]" />
+	<record name="Chemical Protection" TotalCost="250" TotalAvail="9" CalculatedCapacity="[2]" />
+	<record name="Fire Resistance" TotalCost="100" TotalAvail="4" CalculatedCapacity="[1]" />
+	<record name="Gel Packs" TotalCost="1500" TotalAvail="8R" CalculatedCapacity="[1]" />
+	<record name="Insulation" TotalCost="150" TotalAvail="4" CalculatedCapacity="[1]" />
+	<record name="Nonconductivity" TotalCost="200" TotalAvail="6" CalculatedCapacity="[2]" />
+	<record name="Radiation Shielding" TotalCost="200" TotalAvail="8" CalculatedCapacity="[4]" />
+	<record name="Ruthenium Polymer Coating" TotalCost="7500" TotalAvail="12R" CalculatedCapacity="[1]" />
+	<record name="Shock Frills" TotalCost="200" TotalAvail="6R" CalculatedCapacity="[1]" />
+	<record name="Thermal Damping" TotalCost="500" TotalAvail="10F" CalculatedCapacity="[3]" />
+	<record name="Responsive Interface Gear (Helmet, Cold Sim)" TotalCost="2400" TotalAvail="8" CalculatedCapacity="[1]">
+		<improvement type="MatrixInitiativePass" source="ArmorMod" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="matrixinitiativepass" addtorating="False" />
+		<improvement type="SkillsoftAccess" source="ArmorMod" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Responsive Interface Gear (Helmet, Hot Sim)" TotalCost="2400" TotalAvail="8" CalculatedCapacity="[1]">
+		<improvement type="MatrixInitiative" source="ArmorMod" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="MatrixInitiativePass" source="ArmorMod" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="matrixinitiativepass" addtorating="False" />
+		<improvement type="SkillsoftAccess" source="ArmorMod" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Responsive Interface Gear (Armor)" TotalCost="2400" TotalAvail="8" CalculatedCapacity="[2]" />
+	<record name="Quizzel Dragon Wings" TotalCost="2000" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Quizzel Fairy Wings" TotalCost="2000" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Carbon-Boron" TotalCost="200" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Kevlar-Threading" TotalCost="100" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Delta-Amyloid" TotalCost="400" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="AR Enhanced" TotalCost="25" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Color Changing" TotalCost="175" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Natural Fiber" TotalCost="90" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Massaging Liners" TotalCost="800" TotalAvail="+2" CalculatedCapacity="[1]" />
+	<record name="Chemical Seal" TotalCost="5000" TotalAvail="+6" CalculatedCapacity="[4]" />
+	<record name="Environment Adaptation" TotalCost="2000" TotalAvail="+3" CalculatedCapacity="[3]" />
+	<record name="YNT SoftWeave" TotalCost="90" TotalAvail="+3" CalculatedCapacity="[1]">
+		<improvement type="SoftWeave" source="ArmorMod" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="softweave" addtorating="False" />
+	</record>
+	<record name="Pulse Weave" TotalCost="3000" TotalAvail="+8" CalculatedCapacity="[1]" />
+	<record name="Biomonitor" TotalCost="300" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Articulated Weapon Arm" TotalCost="3000" TotalAvail="16F" CalculatedCapacity="[8]" />
+	<record name="Flotation System" TotalCost="2000" TotalAvail="8" CalculatedCapacity="[8]" />
+	<record name="Foot Anchor" TotalCost="3000" TotalAvail="10" CalculatedCapacity="[3]" />
+	<record name="Gyromount" TotalCost="4000" TotalAvail="8F" CalculatedCapacity="[4]" />
+	<record name="Hydraulic Jacks" TotalCost="1500" TotalAvail="9" CalculatedCapacity="[2]" />
+	<record name="Integrated Weapon: Dartgun" TotalCost="1400" TotalAvail="12R" CalculatedCapacity="[3]">
+		<weapon>Dartgun</weapon>
+	</record>
+	<record name="Integrated Weapon: Grenade Launcher" TotalCost="4000" TotalAvail="20F" CalculatedCapacity="[15]">
+		<weapon>Grenade Launcher</weapon>
+	</record>
+	<record name="Integrated Weapon: Hand Blade" TotalCost="1500" TotalAvail="10F" CalculatedCapacity="[3]">
+		<weapon>Hand Blade</weapon>
+	</record>
+	<record name="Integrated Weapon: Hand Razors" TotalCost="900" TotalAvail="10F" CalculatedCapacity="[2]">
+		<weapon>Hand Razors</weapon>
+	</record>
+	<record name="Integrated Weapon: Heavy Pistol" TotalCost="3200" TotalAvail="16R" CalculatedCapacity="[6]">
+		<weapon>Heavy Pistol</weapon>
+	</record>
+	<record name="Integrated Weapon: Holdout Pistol" TotalCost="800" TotalAvail="12R" CalculatedCapacity="[2]">
+		<weapon>Holdout Pistol</weapon>
+	</record>
+	<record name="Integrated Weapon: Light Pistol" TotalCost="1500" TotalAvail="14R" CalculatedCapacity="[4]">
+		<weapon>Light Pistol</weapon>
+	</record>
+	<record name="Integrated Weapon: Machine Pistol" TotalCost="2000" TotalAvail="16R" CalculatedCapacity="[4]">
+		<weapon>Machine Pistol</weapon>
+	</record>
+	<record name="Integrated Weapon: Projectile Spur" TotalCost="2200" TotalAvail="12F" CalculatedCapacity="[4]">
+		<weapon>Projectile Spur</weapon>
+	</record>
+	<record name="Integrated Weapon: Shock Hand" TotalCost="1000" TotalAvail="8R" CalculatedCapacity="[3]">
+		<weapon>Shock Hand</weapon>
+	</record>
+	<record name="Integrated Weapon: Shotgun" TotalCost="2100" TotalAvail="20R" CalculatedCapacity="[11]">
+		<weapon>Shotgun</weapon>
+	</record>
+	<record name="Integrated Weapon: Spur" TotalCost="1800" TotalAvail="12F" CalculatedCapacity="[3]">
+		<weapon>Spur</weapon>
+	</record>
+	<record name="Integrated Weapon: Squirtgun" TotalCost="1250" TotalAvail="10R" CalculatedCapacity="[4]">
+		<weapon>Squirtgun</weapon>
+	</record>
+	<record name="Integrated Weapon: Submachine Gun" TotalCost="2500" TotalAvail="20R" CalculatedCapacity="[10]">
+		<weapon>Submachine Gun</weapon>
+	</record>
+	<record name="Integrated Weapon: Taser" TotalCost="1000" TotalAvail="8R" CalculatedCapacity="[3]">
+		<weapon>Taser</weapon>
+	</record>
+	<record name="Magnetic System" TotalCost="1000" TotalAvail="8" CalculatedCapacity="[2]" />
+	<record name="Mobility Upgrade" TotalCost="2500" TotalAvail="6R" CalculatedCapacity="[2]">
+		<improvement type="Skill" source="ArmorMod" name="Running" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ArmorEncumbrancePenalty" source="ArmorMod" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Quick Release" TotalCost="500" TotalAvail="8" CalculatedCapacity="[2]" />
+	<record name="Strength Upgrade" TotalCost="1500" TotalAvail="4R" CalculatedCapacity="[1]">
+		<improvement type="Attribute" source="ArmorMod" name="STR" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Feywear (Glamour)" TotalCost="150000" TotalAvail="0" CalculatedCapacity="[1]">
+		<improvement type="SkillCategory" source="ArmorMod" name="Social Active" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="Intimidation" unique="" addtorating="False" />
+	</record>
+	<record name="Feywear (Inspired)" TotalCost="50000" TotalAvail="0" CalculatedCapacity="[1]">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Feywear (Trustworthy, 1 Skill)" TotalCost="50000" TotalAvail="0" CalculatedCapacity="[1]">
+		<dialog>Choose a Skill</dialog>
+	</record>
+	<record name="Feywear (Trustworthy, Skill Group)" TotalCost="200000" TotalAvail="0" CalculatedCapacity="[1]">
+		<improvement type="SkillGroup" source="ArmorMod" name="Influence" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Feywear (Magic Resistance, Rating 1)" TotalCost="50000" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Feywear (Magic Resistance, Rating 2)" TotalCost="100000" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Feywear (Magic Resistance, Rating 3)" TotalCost="150000" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Feywear (Magic Resistance, Rating 4)" TotalCost="200000" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Transparent Ruthenium Polymer Coating" TotalCost="1000" TotalAvail="0" CalculatedCapacity="[1]" />
+	<record name="Transparent Ruthenium Polymer Coating (HP)" TotalCost="200" TotalAvail="4" CalculatedCapacity="[1]" />
+	<record name="Internal Air Tank" TotalCost="650" TotalAvail="4" CalculatedCapacity="[1]" />
+</create>

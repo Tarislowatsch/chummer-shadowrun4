@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="metatypes.xml /chummer/metatypes/metatype">
+	<record name="Human" MetatypeBP="0" Movement="10/25" MAGEnabled="False" RESEnabled="False" CritterEnabled="False" BOD="1/6 (9) 1" AGI="1/6 (9) 1" REA="1/6 (9) 1" STR="1/6 (9) 1" CHA="1/6 (9) 1" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="1/6 (9) 1" INI="2/12 (18) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="2/7 (7) 2" ESS="0/6 (6) 1" />
+	<record name="Ork" MetatypeBP="20" Movement="10/25" MAGEnabled="False" RESEnabled="False" CritterEnabled="False" BOD="4/9 (13) 4" AGI="1/6 (9) 1" REA="1/6 (9) 1" STR="3/8 (12) 3" CHA="1/5 (7) 1" INT="1/6 (9) 1" LOG="1/5 (7) 1" WIL="1/6 (9) 1" INI="2/12 (18) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<quality name="Low-Light Vision" extra="" />
+	</record>
+	<record name="Dwarf" MetatypeBP="25" Movement="8/20" MAGEnabled="False" RESEnabled="False" CritterEnabled="False" BOD="2/7 (10) 2" AGI="1/6 (9) 1" REA="1/5 (7) 1" STR="3/8 (12) 3" CHA="1/6 (9) 1" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="2/7 (10) 2" INI="2/11 (16) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<quality name="Thermographic Vision" extra="" />
+	</record>
+	<record name="Elf" MetatypeBP="30" Movement="10/25" MAGEnabled="False" RESEnabled="False" CritterEnabled="False" BOD="1/6 (9) 1" AGI="2/7 (10) 2" REA="1/6 (9) 1" STR="1/6 (9) 1" CHA="3/8 (12) 3" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="1/6 (9) 1" INI="2/12 (18) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<quality name="Low-Light Vision" extra="" />
+	</record>
+	<record name="Troll" MetatypeBP="40" Movement="15/35" MAGEnabled="False" RESEnabled="False" CritterEnabled="False" BOD="5/10 (15) 5" AGI="1/5 (7) 1" REA="1/6 (9) 1" STR="5/10 (15) 5" CHA="1/4 (6) 1" INT="1/5 (7) 1" LOG="1/5 (7) 1" WIL="1/6 (9) 1" INI="2/11 (16) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<quality name="Thermographic Vision" extra="" />
+		<improvement type="BallisticArmor" source="Metatype" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Metatype" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Reach" source="Metatype" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Centaur" MetatypeBP="30" Movement="20/100" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="2/7 (10) 2" AGI="1/6 (9) 1" REA="1/6 (9) 1" STR="2/7 (10) 2" CHA="1/6 (9) 1" INT="1/5 (7) 1" LOG="1/5 (7) 1" WIL="1/6 (9) 1" INI="2/11 (16) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/5 (5) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<quality name="Uncouth" extra="" />
+		<quality name="Uneducated" extra="" />
+		<power name="Enhanced Senses" extra="Low-Light Vision, Thermographic Vision" />
+		<power name="Magic Sense" extra="" />
+		<power name="Natural Weapon" extra="Kick: DV (STR/2)P, AP 0" />
+		<power name="Sapience" extra="" />
+		<improvement type="Attribute" source="Metatype" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metatype" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Reach" source="Metatype" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="LifestyleCost" source="Metatype" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Uncouth" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Uneducated" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Low-Light Vision, Thermographic Vision" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Kick: DV (STR/2)P, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Naga" MetatypeBP="30" Movement="5/20" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="3/8 (12) 3" AGI="1/4 (6) 1" REA="2/7 (10) 2" STR="4/9 (12) 4" CHA="2/7 (10) 2" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="2/7 (10) 2" INI="4/14 (19) 4" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/5 (5) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<quality name="Uneducated" extra="" />
+		<power name="Armor (Ballistic)" extra="2" />
+		<power name="Armor (Impact)" extra="3" />
+		<power name="Dual Natured" extra="" />
+		<power name="Guard" extra="" />
+		<power name="Natural Weapon" extra="Bite: DV (STR/2)P, AP 0" />
+		<power name="Sapience" extra="" />
+		<power name="Venom" extra="" />
+		<improvement type="Attribute" source="Metatype" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metatype" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="LifestyleCost" source="Metatype" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Uneducated" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="BallisticArmor" source="CritterPower" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="CritterPower" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Bite: DV (STR/2)P, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Pixie" MetatypeBP="35" Movement="1/4" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="1/3 (5) 1" AGI="3/8 (12) 3" REA="3/8 (12) 3" STR="1/3 (5) 1" CHA="3/8 (12) 3" INT="2/7 (10) 2" LOG="2/7 (10) 2" WIL="3/8 (12) 3" INI="5/15 (22) 5" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/7 (7) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<quality name="Uneducated" extra="" />
+		<power name="Concealment" extra="" />
+		<power name="Enhanced Senses" extra="Astral Perception" />
+		<power name="Sapience" extra="" />
+		<power name="Vanish" extra="" />
+		<improvement type="Attribute" source="Metatype" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metatype" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="LifestyleCost" source="Metatype" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Uneducated" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Astral Perception" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Sasquatch" MetatypeBP="40" Movement="15/35" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="6/11 (16) 6" AGI="1/6 (9) 1" REA="1/6 (9) 1" STR="5/10 (15) 5" CHA="1/6 (9) 1" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="1/6 (9) 1" INI="2/12 (18) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/5 (5) 1" ESS="0/6 (6) 1">
+		<quality name="Distinctive Style" extra="" />
+		<quality name="Uneducated" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Mimicry" extra="" />
+		<power name="Sapience" extra="" />
+		<improvement type="Attribute" source="Metatype" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metatype" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Reach" source="Metatype" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="LifestyleCost" source="Metatype" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Uneducated" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Fox Shapeshifter" MetatypeBP="50" Movement="12/30" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="1/5 (7) 1" AGI="2/7 (10) 2" REA="2/7 (10) 2" STR="1/4 (6) 1" CHA="1/6 (9) 1" INT="2/7 (10) 2" LOG="1/6 (9) 1" WIL="1/6 (9) 1" INI="4/14 (20) 4" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Hearing, Low Light Vision, Smell, Taste" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Reach" source="Metavariant" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Hearing, Low Light Vision, Smell, Taste" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Wolf Shapeshifter" MetatypeBP="55" Movement="15/50" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="1/6 (9) 1" AGI="1/6 (9) 1" REA="1/6 (9) 1" STR="1/6 (9) 1" CHA="1/6 (9) 1" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="1/6 (9) 1" INI="2/12 (18) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Hearing, Low Light Vision, Smell, Taste" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Hearing, Low Light Vision, Smell, Taste" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Eagle Shapeshifter" MetatypeBP="55" Movement="3/6" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="1/6 (9) 1" AGI="1/6 (9) 1" REA="1/6 (9) 1" STR="1/6 (9) 1" CHA="2/7 (10) 2" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="3/9 (13) 3" INI="2/12 (18) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Vision Enhancement (2), Vision Magnification" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Vision Enhancement (2), Vision Magnification" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Leopard Shapeshifter" MetatypeBP="65" Movement="15/80" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="3/8 (12) 3" AGI="5/8 (12) 5" REA="2/7 (10) 2" STR="2/7 (10) 2" CHA="1/5 (7) 1" INT="1/5 (7) 1" LOG="1/5 (7) 1" WIL="1/5 (7) 1" INI="3/12 (18) 3" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Hearing, Low Light Vision, Smell" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Hearing, Low Light Vision, Smell" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Jaguar Shapeshifter" MetatypeBP="65" Movement="15/80" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="3/8 (12) 3" AGI="5/8 (12) 5" REA="2/7 (10) 2" STR="2/7 (10) 2" CHA="1/5 (7) 1" INT="1/5 (7) 1" LOG="1/5 (7) 1" WIL="1/5 (7) 1" INI="3/12 (18) 3" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Hearing, Low Light Vision, Smell" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Hearing, Low Light Vision, Smell" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Seal Shapeshifter" MetatypeBP="70" Movement="3/6" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="4/9 (13) 4" AGI="4/9 (13) 4" REA="1/6 (9) 1" STR="2/7 (10) 2" CHA="1/6 (9) 1" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="1/5 (7) 1" INI="2/12 (18) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Low Light Vision" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Low Light Vision" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Tiger Shapeshifter" MetatypeBP="75" Movement="15/50" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="4/9 (13) 4" AGI="5/8 (12) 5" REA="2/7 (10) 2" STR="3/8 (12) 3" CHA="1/6 (9) 1" INT="1/5 (7) 1" LOG="1/5 (7) 1" WIL="1/5 (7) 1" INI="3/12 (18) 3" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Hearing, Low Light Vision, Smell" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Reach" source="Metavariant" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Hearing, Low Light Vision, Smell" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Lion Shapeshifter" MetatypeBP="75" Movement="15/50" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="4/9 (13) 4" AGI="5/8 (12) 5" REA="2/7 (10) 2" STR="3/8 (12) 3" CHA="1/6 (9) 1" INT="1/5 (7) 1" LOG="1/5 (7) 1" WIL="1/5 (7) 1" INI="3/12 (18) 3" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Hearing, Low Light Vision, Smell" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Reach" source="Metavariant" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Hearing, Low Light Vision, Smell" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Bear Shapeshifter" MetatypeBP="80" Movement="15/50" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="7/13 (19) 7" AGI="1/4 (6) 1" REA="1/5 (7) 1" STR="7/13 (19) 7" CHA="1/6 (9) 1" INT="1/5 (7) 1" LOG="1/5 (7) 1" WIL="1/5 (7) 1" INI="2/10 (16) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Smell" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Claws/Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Reach" source="Metavariant" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Smell" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Claws/Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Free Spirit" MetatypeBP="250" Movement="10/25" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="2/2 (2) 2" AGI="2/2 (2) 2" REA="2/2 (2) 2" STR="2/2 (2) 2" CHA="2/2 (2) 2" INT="2/2 (2) 2" LOG="2/2 (2) 2" WIL="2/2 (2) 2" INI="2/4 (4) 2" MAG="2/6 (6) 2" RES="0/0 (0) 0" EDG="2/2 (2) 2" ESS="0/2 (2) 1">
+		<dialog>Select a Value</dialog>
+		<quality name="Magician" extra="" />
+		<quality name="Distinctive Style" extra="" />
+		<power name="Astral Form" extra="" />
+		<power name="Banishing Resistance" extra="" />
+		<power name="Immunity" extra="Normal Weapons" />
+		<power name="Sapience" extra="" />
+		<power name="Spirit Pact" extra="" />
+		<improvement type="Attribute" source="Metatype" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metatype" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="SpecialTab" source="Metatype" name="Magician" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="InitiativePass" source="Metatype" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+		<improvement type="BasicLifestyleCost" source="Metatype" name="" value="-10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Magician" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Normal Weapons" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="A.I." MetatypeBP="110" Movement="Special" MAGEnabled="False" RESEnabled="False" CritterEnabled="False" BOD="0/0 (0) 0" AGI="0/0 (0) 0" REA="0/0 (0) 0" STR="0/0 (0) 0" CHA="1/6 (6) 1" INT="1/6 (6) 1" LOG="1/6 (6) 1" WIL="1/6 (6) 1" INI="2/12 (12) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/1 (1) 1" ESS="0/0 (0) 0">
+		<quality name="Distinctive Style" extra="" />
+	</record>
+	<record name="Anaconda Shapeshifter" MetatypeBP="60" Movement="5/10" MAGEnabled="True" RESEnabled="False" CritterEnabled="True" BOD="4/9 (12) 4" AGI="1/6 (9) 1" REA="1/5 (7) 1" STR="6/11 (16) 6" CHA="1/5 (7) 1" INT="1/6 (9) 1" LOG="1/6 (9) 1" WIL="1/6 (9) 1" INI="2/11 (16) 2" MAG="1/6 (6) 1" RES="1/6 (6) 1" EDG="1/6 (6) 1" ESS="0/6 (6) 1">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<quality name="Distinctive Style" extra="" />
+		<power name="Dual Natured" extra="" />
+		<power name="Regeneration" extra="" />
+		<power name="Sapience" extra="" />
+		<power name="Enhanced Senses" extra="Thermal" />
+		<power name="Allergy" extra="Silver, Severe" />
+		<power name="Vulnerability" extra="Silver" />
+		<power name="Natural Weapon" extra="Bite: DV STR/2 + 2, AP 0" />
+		<power name="Shift (Human)" extra="" />
+		<improvement type="Attribute" source="Metavariant" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Metavariant" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Reach" source="Metavariant" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Thermal" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver, Severe" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Silver" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="CritterPower" name="Bite: DV STR/2 + 2, AP 0" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+</create>

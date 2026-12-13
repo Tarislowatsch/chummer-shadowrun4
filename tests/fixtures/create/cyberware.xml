@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="cyberware.xml /chummer/cyberwares/cyberware">
+	<record name="Attention Coprocessor" TotalCost="3000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<improvement type="Skill" source="Cyberware" name="Perception" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Commlink" TotalCost="2000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2" />
+	<record name="Control Rig" TotalCost="10000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Cranial Bomb - Kink Bomb" TotalCost="2000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Cranial Bomb - Microbomb" TotalCost="5000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0" />
+	<record name="Cranial Bomb - Area Bomb" TotalCost="10000" TotalAvail="20F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0" />
+	<record name="Data Filter" TotalCost="2500" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Datajack" TotalCost="500" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1">
+		<improvement type="SkillsoftAccess" source="Cyberware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Data Lock" TotalCost="1000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Encephalon Rating 1" TotalCost="30000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.75">
+		<improvement type="SkillAttribute" source="Cyberware" name="LOG" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Encephalon Rating 2" TotalCost="75000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="1.5">
+		<improvement type="SkillGroup" source="Cyberware" name="Cracking" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillGroup" source="Cyberware" name="Electronics" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillAttribute" source="Cyberware" name="LOG" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Invoked Memory Stimulator" TotalCost="50000" TotalAvail="24" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Math SPU" TotalCost="4500" TotalAvail="9" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.15" />
+	<record name="Olfactory Booster" TotalCost="1000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2" />
+	<record name="Orientation System" TotalCost="1250" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.2">
+		<improvement type="Skill" source="Cyberware" name="Navigation" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Radar Sensor" TotalCost="3000" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.3" />
+	<record name="Sim Module" TotalCost="2000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2">
+		<improvement type="MatrixInitiativePass" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="matrixinitiativepass" addtorating="False" />
+		<improvement type="SkillsoftAccess" source="Cyberware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Sim Module (Hot-Sim Modified)" TotalCost="5000" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2">
+		<improvement type="MatrixInitiativePass" source="Cyberware" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="matrixinitiativepass" addtorating="False" />
+		<improvement type="SkillsoftAccess" source="Cyberware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Simsense Booster" TotalCost="65000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<improvement type="MatrixInitiativePass" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Taste Booster" TotalCost="1500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Tooth Storage Compartment" TotalCost="200" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Tooth Breakable Compartment" TotalCost="500" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Ultrasound Sensor" TotalCost="6000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.3" />
+	<record name="Voice Mask" TotalCost="3000" TotalAvail="7F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Voice Modulator" TotalCost="7500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Voice Modulator (Secondary Pattern)" TotalCost="5000" TotalAvail="3F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Cybereyes Basic System" TotalCost="500" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="4" CalculatedESS="0.2" />
+	<record name="Eye Laser Designator" TotalCost="1000" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Eye Laser Microphone" TotalCost="500" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Eye Laser Range Finder" TotalCost="1000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Eye Laser System" TotalCost="2000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0" />
+	<record name="Eye Light System" TotalCost="750" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.1" />
+	<record name="Eye Recording Unit" TotalCost="2000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[*]" CalculatedESS="0.1" />
+	<record name="Eye Tool Laser" TotalCost="2000" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[6]" CalculatedESS="0">
+		<weapon>Eye Tool Laser</weapon>
+	</record>
+	<record name="Eyeband" TotalCost="800" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="6" CalculatedESS="0.3" />
+	<record name="Flare Compensation" TotalCost="750" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Image Link" TotalCost="500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[*]" CalculatedESS="0.1" />
+	<record name="Low-Light Vision" TotalCost="1000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.1" />
+	<record name="Microscopic Vision" TotalCost="1300" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.2" />
+	<record name="Ocular Drone" TotalCost="3000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[6]" CalculatedESS="0" />
+	<record name="Protective Covers" TotalCost="100" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Retinal Duplication" TotalCost="15000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Single Cybereye" TotalCost="300" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="2/[1]" CalculatedESS="0.1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Smartlink" TotalCost="1000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.1">
+		<improvement type="Smartlink" source="Cyberware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="smartlink" addtorating="False" />
+	</record>
+	<record name="Thermographic Vision" TotalCost="1000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.1" />
+	<record name="Vision Enhancement" TotalCost="1500" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Vision Magnification" TotalCost="1000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.1" />
+	<record name="Cyberears" TotalCost="500" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="4" CalculatedESS="0.2" />
+	<record name="Audio Enhancement" TotalCost="1500" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Balance Augmenter" TotalCost="5000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.1" />
+	<record name="Damper" TotalCost="750" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Ear Recording Unit" TotalCost="500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[*]" CalculatedESS="0.1" />
+	<record name="Increased Sensitivity" TotalCost="1000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Select Sound Filter" TotalCost="1000" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Sound Link" TotalCost="250" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[*]" CalculatedESS="0.1" />
+	<record name="Spatial Recognizer" TotalCost="750" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.1" />
+	<record name="Essence Hole" TotalCost="0" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.01" />
+	<record name="Auto-Injector (One-shot)" TotalCost="700" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0.05" />
+	<record name="Auto-Injector (Reusable)" TotalCost="500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0.1" />
+	<record name="Balance Tail" TotalCost="5500" TotalAvail="9" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.5" />
+	<record name="Biomonitor" TotalCost="1000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.3" />
+	<record name="Blood Circuit Control System" TotalCost="30000" TotalAvail="15" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="1" />
+	<record name="Bone Lacing (Aluminum)" TotalCost="15000" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="1">
+		<weapon>Aluminum Bone Lacing</weapon>
+		<improvement type="ImpactArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="DamageResistance" source="Cyberware" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="damageresistance" addtorating="False" />
+	</record>
+	<record name="Bone Lacing (Ceramic)" TotalCost="22500" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="1.2">
+		<weapon>Ceramic Bone Lacing</weapon>
+		<improvement type="ImpactArmor" source="Cyberware" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="DamageResistance" source="Cyberware" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="damageresistance" addtorating="False" />
+	</record>
+	<record name="Bone Lacing (Kevlar)" TotalCost="10000" TotalAvail="10F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="1">
+		<improvement type="BallisticArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="DamageResistance" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="damageresistance" addtorating="False" />
+	</record>
+	<record name="Bone Lacing (Plastic)" TotalCost="5000" TotalAvail="8F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<weapon>Plastic Bone Lacing</weapon>
+		<improvement type="DamageResistance" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="damageresistance" addtorating="False" />
+	</record>
+	<record name="Bone Lacing (Titanium)" TotalCost="40000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="1.5">
+		<weapon>Titanium Bone Lacing</weapon>
+		<improvement type="BallisticArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="DamageResistance" source="Cyberware" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="damageresistance" addtorating="False" />
+	</record>
+	<record name="Cyber Safety" TotalCost="350" TotalAvail="7" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Cyberfins" TotalCost="3500" TotalAvail="9" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.3">
+		<improvement type="Skill" source="Cyberware" name="Swimming" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SwimPercent" source="Cyberware" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Dermal Plating" TotalCost="5000" TotalAvail="5R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<improvement type="BallisticArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Dermal Sheath" TotalCost="10000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.6">
+		<improvement type="BallisticArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Cyberware" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Dermal Sheath, Ruthenium Polymer Coating" TotalCost="2500" TotalAvail="+2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Dermal Sheath, Chameleon Modification" TotalCost="4000" TotalAvail="+4R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0.2" />
+	<record name="Fingertip Compartment" TotalCost="750" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Flex Hands" TotalCost="3500" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<improvement type="Skill" source="Cyberware" name="Escape Artist" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Foot Anchor" TotalCost="4000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.4">
+		<weapon>Foot Anchor</weapon>
+	</record>
+	<record name="Gastric Neurostimulator" TotalCost="2500" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Grapple Gun" TotalCost="1500" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[5]" CalculatedESS="0.5" />
+	<record name="Grip Feet" TotalCost="6000" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.3" />
+	<record name="Internal Air Tank" TotalCost="650" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.25" />
+	<record name="Magnetic System" TotalCost="1200" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.25" />
+	<record name="Move-by-Wire System" TotalCost="50000" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="2">
+		<improvement type="Attribute" source="Cyberware" name="REA" value="0" rating="1" min="0" max="0" aug="2" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="Skill" source="Cyberware" name="Dodge" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+		<improvement type="InitiativePass" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+		<improvement type="Skillwire" source="Cyberware" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Muscle Replacement" TotalCost="5000" TotalAvail="5R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="1">
+		<improvement type="Attribute" source="Cyberware" name="AGI" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Cyberware" name="STR" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="OXSYS Cybergill" TotalCost="4500" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.25" />
+	<record name="Reaction Enhancers" TotalCost="10000" TotalAvail="5R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3">
+		<improvement type="Attribute" source="Cyberware" name="REA" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+	</record>
+	<record name="Retractable Climbing Claws" TotalCost="2200" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2">
+		<weapon>Retractable Climbing Claws</weapon>
+		<improvement type="Skill" source="Cyberware" name="Climbing" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Simrig" TotalCost="5000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<improvement type="MatrixInitiativePass" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="matrixinitiativepass" addtorating="False" />
+	</record>
+	<record name="Skillwire Expert System" TotalCost="3000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Skillwires" TotalCost="2000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Skillwire" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Skinlink" TotalCost="50" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Smart Articulation" TotalCost="15000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.8">
+		<improvement type="Skill" source="Cyberware" name="Escape Artist" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Cyberware" name="Gymnastics" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Cyberware" name="Climbing" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Smuggling Compartment" TotalCost="1500" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2" />
+	<record name="Touch Link" TotalCost="1000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Wired Reflexes" TotalCost="11000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="2">
+		<improvement type="Attribute" source="Cyberware" name="REA" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="InitiativePass" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Fingerprint Morphing" TotalCost="10000" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0.2" />
+	<record name="Obvious Full Arm" TotalCost="15000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="15" CalculatedESS="1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Obvious Full Leg" TotalCost="15000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="20" CalculatedESS="1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Obvious Foot" TotalCost="5000" TotalAvail="2" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="4" CalculatedESS="0.25">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Obvious Hand" TotalCost="5000" TotalAvail="2" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="4" CalculatedESS="0.25">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Obvious Lower Arm" TotalCost="10000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="10" CalculatedESS="0.45">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Obvious Lower Leg" TotalCost="10000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="12" CalculatedESS="0.45">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Obvious Torso" TotalCost="20000" TotalAvail="12" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="10" CalculatedESS="1.5">
+		<improvement type="PhysicalCM" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Obvious Skull" TotalCost="10000" TotalAvail="16" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="4" CalculatedESS="0.75">
+		<improvement type="PhysicalCM" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Jigsaw Skull" TotalCost="15000" TotalAvail="13" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="4" CalculatedESS="0.6">
+		<improvement type="PhysicalCM" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Cyberware" name="Disguise" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="precedence2" addtorating="False" />
+	</record>
+	<record name="Synthetic Full Arm" TotalCost="20000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="8" CalculatedESS="1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Synthetic Full Leg" TotalCost="20000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="10" CalculatedESS="1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Synthetic Foot" TotalCost="6000" TotalAvail="2" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="2" CalculatedESS="0.25">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Synthetic Hand" TotalCost="6000" TotalAvail="2" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="2" CalculatedESS="0.25">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Synthetic Lower Arm" TotalCost="12000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="5" CalculatedESS="0.45">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Synthetic Lower Leg" TotalCost="12000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="6" CalculatedESS="0.45">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Synthetic Torso" TotalCost="25000" TotalAvail="12" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="5" CalculatedESS="1.5">
+		<improvement type="PhysicalCM" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Synthetic Skull" TotalCost="15000" TotalAvail="16" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="2" CalculatedESS="0.75">
+		<improvement type="PhysicalCM" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Armor" TotalCost="300" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="BallisticArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Bulk Modification" TotalCost="1000" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[-1]" CalculatedESS="0" />
+	<record name="Customized Body" TotalCost="-3000" TotalAvail="+-2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Strength" TotalCost="-3000" TotalAvail="+-2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Agility" TotalCost="-3000" TotalAvail="+-2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Enhanced Body" TotalCost="200" TotalAvail="3R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Enhanced Strength" TotalCost="250" TotalAvail="3R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Enhanced Agility" TotalCost="250" TotalAvail="3R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="MDS Subdermal Sheath" TotalCost="3000" TotalAvail="5F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Optimized: Body+Tech Verticalist" TotalCost="5000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="Skill" source="Cyberware" name="Climbing" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Optimized: Evo Kali" TotalCost="5000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="Skill" source="Cyberware" name="Blades" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Optimized: Ferrari Sprinter" TotalCost="5000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="Skill" source="Cyberware" name="Running" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Optimized: Louisville Slugger" TotalCost="5000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="Skill" source="Cyberware" name="Clubs" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Optimized: Nightengale Feet of Fury" TotalCost="5000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0" />
+	<record name="Optimized: Ultimate Champion" TotalCost="5000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="Skill" source="Cyberware" name="Unarmed Combat" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Optimized: Yankee Pitcher" TotalCost="5000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="Skill" source="Cyberware" name="Throwing Weapons" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Rotational Joints" TotalCost="5000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="Skill" source="Cyberware" name="Escape Artist" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Cyber Holster" TotalCost="2000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[7]" CalculatedESS="0" />
+	<record name="Cyberarm Gyromount" TotalCost="6000" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0" />
+	<record name="Cyberarm Slide" TotalCost="3000" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[8]" CalculatedESS="0" />
+	<record name="Cyberskates" TotalCost="325" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0">
+		<improvement type="MovementPercent" source="Cyberware" name="" value="25" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Hydraulic Jacks" TotalCost="1000" TotalAvail="9" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Large Smuggling Compartment" TotalCost="2000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[5]" CalculatedESS="0" />
+	<record name="Modular Cyberlimb" TotalCost="0" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Modular Plug-in Adaptation" TotalCost="500" TotalAvail="+2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Scanner System" TotalCost="500" TotalAvail="6R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0" />
+	<record name="Snake Fingers" TotalCost="1000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Telescoping Cyberlimb" TotalCost="2500" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0" />
+	<record name="Articulated Weapon-Arm" TotalCost="5000" TotalAvail="24F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[8]" CalculatedESS="0" />
+	<record name="Dartgun" TotalCost="1400" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.35">
+		<weapon>Dartgun</weapon>
+	</record>
+	<record name="External Clip Port" TotalCost="100" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="External Mount" TotalCost="2500" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[7]" CalculatedESS="0" />
+	<record name="Eye Dart" TotalCost="1500" TotalAvail="14R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.25">
+		<weapon>Eye Dart</weapon>
+	</record>
+	<record name="Fingertip Dartgun" TotalCost="2750" TotalAvail="16R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.45">
+		<weapon>Fingertip Dartgun</weapon>
+	</record>
+	<record name="Grenade Launcher" TotalCost="4000" TotalAvail="20F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[15]" CalculatedESS="1.5">
+		<weapon>Grenade Launcher</weapon>
+	</record>
+	<record name="Hand Blade" TotalCost="1500" TotalAvail="10F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.25">
+		<weapon>Hand Blade</weapon>
+	</record>
+	<record name="Hand Razors" TotalCost="900" TotalAvail="10F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2">
+		<weapon>Hand Razors</weapon>
+	</record>
+	<record name="Heavy Pistol" TotalCost="3200" TotalAvail="16R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[6]" CalculatedESS="0.6">
+		<weapon>Heavy Pistol</weapon>
+	</record>
+	<record name="Holdout Pistol" TotalCost="800" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.15">
+		<weapon>Holdout Pistol</weapon>
+	</record>
+	<record name="Laser Sight" TotalCost="100" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Light Pistol" TotalCost="1500" TotalAvail="14R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.35">
+		<weapon>Light Pistol</weapon>
+	</record>
+	<record name="Machine Pistol" TotalCost="2000" TotalAvail="16R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.4">
+		<weapon>Machine Pistol</weapon>
+	</record>
+	<record name="Oral Dart" TotalCost="1500" TotalAvail="14R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.25">
+		<weapon>Oral Dart</weapon>
+	</record>
+	<record name="Oral Gun" TotalCost="1600" TotalAvail="14R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.25">
+		<weapon>Oral Gun</weapon>
+	</record>
+	<record name="Projectile Spur" TotalCost="2200" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.3">
+		<weapon>Projectile Spur</weapon>
+	</record>
+	<record name="Oral Slasher" TotalCost="1500" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.25">
+		<weapon>Oral Slasher</weapon>
+	</record>
+	<record name="Shock Hand" TotalCost="1000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.25">
+		<weapon>Shock Hand</weapon>
+	</record>
+	<record name="Shotgun" TotalCost="2100" TotalAvail="20R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[11]" CalculatedESS="1.1">
+		<weapon>Shotgun</weapon>
+	</record>
+	<record name="Silencer" TotalCost="400" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2" />
+	<record name="Sound Suppressor" TotalCost="600" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.3" />
+	<record name="Spur" TotalCost="1800" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.3">
+		<weapon>Spur</weapon>
+	</record>
+	<record name="Squirtgun" TotalCost="1250" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.3">
+		<weapon>Squirtgun</weapon>
+	</record>
+	<record name="Submachine Gun" TotalCost="2500" TotalAvail="20R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[10]" CalculatedESS="1">
+		<weapon>Submachine Gun</weapon>
+	</record>
+	<record name="Taser" TotalCost="1000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.3">
+		<weapon>Taser</weapon>
+	</record>
+	<record name="Cybergland" TotalCost="500" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Cyberlimb Casemod Full Arm" TotalCost="400" TotalAvail="+2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Cyberlimb Casemod Full Leg" TotalCost="400" TotalAvail="+2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Cyberlimb Casemod Lower Arm" TotalCost="300" TotalAvail="+2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Cyberlimb Casemod Lower Leg" TotalCost="300" TotalAvail="+2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Cyberlimb Casemod Hand" TotalCost="250" TotalAvail="+3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Cyberlimb Casemod Foot" TotalCost="250" TotalAvail="+3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Cyberlimb Casemod Torso" TotalCost="1200" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Cyberlimb Casemod Skull" TotalCost="1000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Engraved Datajack" TotalCost="200" TotalAvail="+2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Eyemod" TotalCost="500" TotalAvail="+3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Shaped Dermal Plating" TotalCost="1200" TotalAvail="+5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Wet Sheath" TotalCost="1300" TotalAvail="+2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Breast Implants" TotalCost="3000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.25" />
+	<record name="Extendable Fang Implants" TotalCost="1200" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.15">
+		<weapon>Fang Implants</weapon>
+	</record>
+	<record name="Fang Implants" TotalCost="800" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1">
+		<weapon>Fang Implants</weapon>
+	</record>
+	<record name="Fiberoptic Hair" TotalCost="0" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Horn Implants" TotalCost="1500" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.15">
+		<weapon>Horn Implants</weapon>
+	</record>
+	<record name="Penile Implant" TotalCost="3000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.25" />
+	<record name="Retractable Horn Implants" TotalCost="2200" TotalAvail="10" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.25">
+		<weapon>Horn Implants</weapon>
+	</record>
+	<record name="Built-in Utility Kit" TotalCost="1500" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Built-in Medkit" TotalCost="1100" TotalAvail="7" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Drone Hand" TotalCost="3500" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Grapple Hand" TotalCost="3000" TotalAvail="12R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<weapon>Grapple Hand</weapon>
+	</record>
+	<record name="Hydraulic Press" TotalCost="5000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<weapon>Hydraulic Press (pinch)</weapon>
+		<weapon>Hydraulic Press (strike)</weapon>
+	</record>
+	<record name="Jackhammer" TotalCost="5000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<weapon>Jackhammer (drill)</weapon>
+		<weapon>Jackhammer (ram)</weapon>
+	</record>
+	<record name="Nail Pistol" TotalCost="900" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<weapon>Nail Pistol</weapon>
+	</record>
+	<record name="Raptor Cyberlegs" TotalCost="12500" TotalAvail="12" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<improvement type="Skill" source="Cyberware" name="Gymnastics" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="MovementPercent" source="Cyberware" name="" value="25" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Skimmer Discs" TotalCost="2500" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<improvement type="MovementPercent" source="Cyberware" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Vacuum Pump" TotalCost="4000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Waterjets" TotalCost="1500" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<improvement type="SwimPercent" source="Cyberware" name="" value="100" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Welding Laser" TotalCost="3000" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<weapon>Welding Laser</weapon>
+	</record>
+	<record name="CAST" TotalCost="25000" TotalAvail="25" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Orientation Goad" TotalCost="500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Stirrup Interface" TotalCost="45000" TotalAvail="15R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="2.5">
+		<improvement type="Attribute" source="Cyberware" name="REA" value="0" rating="1" min="0" max="0" aug="2" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="Skill" source="Cyberware" name="Dodge" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+		<improvement type="InitiativePass" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+		<improvement type="Skillwire" source="Cyberware" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="TRACES" TotalCost="25000" TotalAvail="25F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.75">
+		<improvement type="Skill" source="Cyberware" name="Dodge" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Cyberware" name="Unarmed Combat" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="SEIES" TotalCost="20000" TotalAvail="25F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.75" />
+	<record name="Dynamic Handprints" TotalCost="1000" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Flashback System" TotalCost="5000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Nano-Biomonitor" TotalCost="10000" TotalAvail="8" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.3" />
+	<record name="Nanohive" TotalCost="10000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.75" />
+	<record name="Retinal Adjusters" TotalCost="5000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Smart Skin" TotalCost="10000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Voice Mimic" TotalCost="3000" TotalAvail="16F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Freefall Balance Augmenter" TotalCost="5500" TotalAvail="10R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.25" />
+	<record name="Chipjack (2050)" TotalCost="2000" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Cortex Bomb (2050)" TotalCost="500000" TotalAvail="20F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Data Lock (2050)" TotalCost="1000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Datajack (2050)" TotalCost="1000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Memory (2050)" TotalCost="500" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="1" CalculatedESS="0.1" />
+	<record name="Radio (2050)" TotalCost="4000" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.75" />
+	<record name="Telephone (2050)" TotalCost="3700" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Cyberears (2050)" TotalCost="5000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="4" CalculatedESS="0.2" />
+	<record name="Cosmetic Modification, Cyberears (2050)" TotalCost="1000" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Damper (2050)" TotalCost="3500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Expanded Frequency (2050)" TotalCost="6000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.2" />
+	<record name="Hearing Amplification (2050)" TotalCost="3500" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.2" />
+	<record name="Radio (2050) (Earware)" TotalCost="4000" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.75" />
+	<record name="Sound Recorder (2050)" TotalCost="7000" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.3" />
+	<record name="Telephone (2050) (Earware)" TotalCost="3700" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.5" />
+	<record name="Cybereyes (2050)" TotalCost="5000" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="4" CalculatedESS="0.2" />
+	<record name="Camera (2050)" TotalCost="5000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Cosmetic Modifications, Cybereyes (2050)" TotalCost="1000" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Display Link (2050)" TotalCost="1000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Flare Compensation (2050)" TotalCost="2000" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Low-Light (2050)" TotalCost="3000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.2" />
+	<record name="Retinal Duplication (2050)" TotalCost="50000" TotalAvail="12F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Thermographic (2050)" TotalCost="3000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.2" />
+	<record name="Vision Magnification (2050)" TotalCost="8500" TotalAvail="5" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2" />
+	<record name="Boosted Reflexes (2050)" TotalCost="20000" TotalAvail="3R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.9">
+		<improvement type="Initiative" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="InitiativePass" source="Cyberware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Obvious Full Arm (2050)" TotalCost="45000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="15" CalculatedESS="1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Obvious Full Leg (2050)" TotalCost="45000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="20" CalculatedESS="1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Synthetic Full Arm (2050)" TotalCost="50000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="8" CalculatedESS="1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Synthetic Full Leg (2050)" TotalCost="50000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="10" CalculatedESS="1">
+		<dialog>Select a Side</dialog>
+	</record>
+	<record name="Customized Body (2050)" TotalCost="2000" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Strength (2050)" TotalCost="2000" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Agility (2050)" TotalCost="2000" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Enhanced Body (2050)" TotalCost="300" TotalAvail="1R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Enhanced Strength (2050)" TotalCost="350" TotalAvail="1R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Enhanced Agility (2050)" TotalCost="400" TotalAvail="1R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
+	<record name="Armor (2050)" TotalCost="500" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0">
+		<improvement type="BallisticArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Cosmetic Modifications, Bodyware (2050)" TotalCost="0" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Dermal Plating (2050)" TotalCost="5000" TotalAvail="4R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5">
+		<improvement type="BallisticArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Filtration System, Air (2050)" TotalCost="15000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.1" />
+	<record name="Filtration System, Blood (2050)" TotalCost="10000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Filtration System, Cybergill (2050)" TotalCost="60000" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.5" />
+	<record name="Fingertip Compartment (2050)" TotalCost="3000" TotalAvail="3" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1" />
+	<record name="Hand Razors (2050)" TotalCost="4500" TotalAvail="3F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1">
+		<weapon>Hand Razors</weapon>
+	</record>
+	<record name="Hand Razors, Retractable (2050)" TotalCost="9000" TotalAvail="5F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.2">
+		<weapon>Hand Razors</weapon>
+	</record>
+	<record name="Olfactory Booster (2050)" TotalCost="1000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0.2" />
+	<record name="Muscle Replacement (2050)" TotalCost="20000" TotalAvail="4R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="1">
+		<improvement type="Attribute" source="Cyberware" name="AGI" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Cyberware" name="STR" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Skillwires (2050)" TotalCost="50000" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2">
+		<improvement type="Skillwire" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Smartlink (2050)" TotalCost="2500" TotalAvail="3R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0.5">
+		<improvement type="Smartlink" source="Cyberware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="smartlink" addtorating="False" />
+	</record>
+	<record name="Spur (2050)" TotalCost="7000" TotalAvail="3F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0.1">
+		<weapon>Spur</weapon>
+	</record>
+	<record name="Spur, Retractable (2050)" TotalCost="11500" TotalAvail="5F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[3]" CalculatedESS="0.3">
+		<weapon>Spur</weapon>
+	</record>
+	<record name="Vehicle Control Rig (2050)" TotalCost="12000" TotalAvail="6" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="2" />
+	<record name="Voice Modulator (2050)" TotalCost="50000" TotalAvail="2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Voice Modulator, Playback Feature (2050)" TotalCost="40000" TotalAvail="4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.2" />
+	<record name="Voice Modulator, Second Voiceprint" TotalCost="50000" TotalAvail="6F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0" />
+	<record name="Wired Reflexes (2050)" TotalCost="55000" TotalAvail="4R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="2">
+		<improvement type="Attribute" source="Cyberware" name="REA" value="0" rating="1" min="0" max="0" aug="1" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="InitiativePass" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Holdout Pistol (2050)" TotalCost="250" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[2]" CalculatedESS="0.15">
+		<weapon>Holdout Pistol</weapon>
+	</record>
+	<record name="Light Pistol (2050)" TotalCost="650" TotalAvail="8F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.35">
+		<weapon>Light Pistol</weapon>
+	</record>
+	<record name="Machine Pistol (2050)" TotalCost="900" TotalAvail="8F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.4">
+		<weapon>Machine Pistol</weapon>
+	</record>
+	<record name="Heavy Pistol (2050)" TotalCost="800" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[6]" CalculatedESS="0.6">
+		<weapon>Heavy Pistol</weapon>
+	</record>
+	<record name="Submachine Gun (2050)" TotalCost="1800" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[10]" CalculatedESS="1">
+		<weapon>Submachine Gun</weapon>
+	</record>
+	<record name="Shotgun (2050)" TotalCost="1200" TotalAvail="8R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[11]" CalculatedESS="1.1">
+		<weapon>Shotgun</weapon>
+	</record>
+	<record name="Boosted Reflexes" TotalCost="15000" TotalAvail="2R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0.9">
+		<improvement type="Initiative" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="precedence1" addtorating="False" />
+		<improvement type="InitiativePass" source="Cyberware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Arm Blade" TotalCost="3500" TotalAvail="14F" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[4]" CalculatedESS="0.5">
+		<weapon>Arm Blade</weapon>
+	</record>
+	<record name="Cranial Containment Unit" TotalCost="0" TotalAvail="0" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="0" CalculatedESS="0">
+		<improvement type="CMThresholdOffset" source="Cyberware" name="" value="6" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="MatrixInitiativePass" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="CyborgEssence" source="Cyberware" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+</create>
