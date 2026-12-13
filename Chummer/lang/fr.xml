@@ -404,7 +404,7 @@
 		</string>
 		<string>
 			<key>Message_InstallFolderReadOnly</key>
-			<text>Chummer ne peut pas écrire dans son dossier :\n{0}\n\nL'enregistrement des options, l'impression d'un personnage avec portrait et la sauvegarde avant le mode Carrière échoueront. Déplacez le dossier de Chummer vers un emplacement où vous pouvez écrire, par exemple dans Documents.</text>
+			<text>Chummer ne peut pas écrire dans son dossier :\n{0}\n\nL'enregistrement des options, l'impression d'un personnage avec portrait et la sauvegarde avant le mode Carrière échoueront. Déplacez le dossier de Chummer vers un emplacement où vous pouvez écrire, par exemple dans Documents.\n\nAfficher de nouveau cet avertissement au prochain démarrage ?</text>
 		</string>
 		<string>
 			<key>MessageTitle_InstallFolderReadOnly</key>

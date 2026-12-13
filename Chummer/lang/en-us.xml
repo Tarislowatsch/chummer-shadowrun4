@@ -408,7 +408,7 @@
 		</string>
 		<string>
 			<key>Message_InstallFolderReadOnly</key>
-			<text>Chummer cannot write to its folder:\n{0}\n\nSaving the options, printing a character with a portrait and the backup before Career Mode will fail. Move the Chummer folder to a place you can write to, for example into Documents.</text>
+			<text>Chummer cannot write to its folder:\n{0}\n\nSaving the options, printing a character with a portrait and the backup before Career Mode will fail. Move the Chummer folder to a place you can write to, for example into Documents.\n\nShow this warning again at the next start?</text>
 		</string>
 		<string>
 			<key>MessageTitle_InstallFolderReadOnly</key>
