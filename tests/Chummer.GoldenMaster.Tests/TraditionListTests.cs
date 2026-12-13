@@ -97,10 +97,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void OnlyAKnownNamePrintsADrain(string fixture, string kind, string name, string drain)
 		{
 			Character character = Fixtures.Load(fixture, new RecordingMugshotStore());
-			if (kind == Tradition)
-				character.MagicTradition = name;
-			else
-				character.TechnomancerStream = name;
+			SetSaved(character, kind, name);
 
 			XmlDocument print = new XmlDocument();
 			print.LoadXml(Fixtures.PrintLoaded(character));
@@ -150,10 +147,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				if (inactiveBook != null)
 					character.Options.Load(WriteSettingsWithout(inactiveBook));
-				if (kind == Tradition)
-					character.MagicTradition = name;
-				else
-					character.TechnomancerStream = name;
+				SetSaved(character, kind, name);
 			});
 		}
 
@@ -161,6 +155,14 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return FormHost.ControlField<ComboBox>(form,
 				kind == Tradition ? "cboTradition" : "cboStream");
+		}
+
+		private static void SetSaved(Character character, string kind, string name)
+		{
+			if (kind == Tradition)
+				character.MagicTradition = name;
+			else
+				character.TechnomancerStream = name;
 		}
 	}
 }
