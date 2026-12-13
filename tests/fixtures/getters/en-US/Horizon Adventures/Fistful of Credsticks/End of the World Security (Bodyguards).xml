@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="2.7" BiowareEssence="0.05" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (9)" InitiativePasses="1 (2)" AstralInitiative="6" />
+	<cyberware name="Bone Lacing (Kevlar)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="8" CapacityRemaining="8">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Biosculpting, Moderate Modification" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Erika Elite" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+		<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

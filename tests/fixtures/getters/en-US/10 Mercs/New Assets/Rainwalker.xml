@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Rainwalker" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="37" InitiativePasses="1 (2)" AstralInitiative="44" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Magician" MutantPoints="0" />
+	<quality name="Quick Healer" MutantPoints="1" />
+	<spell name="Acid Stream" DicePool="30" />
+	<spell name="Analyze Truth" DicePool="30" />
+	<spell name="Astral Clairvoyance" DicePool="30" />
+	<spell name="Blast" DicePool="30" />
+	<spell name="Clairaudience" DicePool="30" />
+	<spell name="Clairvoyance" DicePool="30" />
+	<spell name="Control Actions" DicePool="30" />
+	<spell name="Death Touch" DicePool="30" />
+	<spell name="Decrease Reflexes" DicePool="30" />
+	<spell name="Detect Enemies, Extended" DicePool="30" />
+	<spell name="Detect Individual" DicePool="30" />
+	<spell name="Detect Life, Extended" DicePool="30" />
+	<spell name="Detect Magic" DicePool="30" />
+	<spell name="Enhance Aim" DicePool="30" />
+	<spell name="Firewater" DicePool="30" />
+	<spell name="Hawkeye" DicePool="30" />
+	<spell name="Heal" DicePool="30" />
+	<spell name="Improved Invisibility" DicePool="30" />
+	<spell name="Increase Reflexes" DicePool="30" />
+	<spell name="Levitate" DicePool="30" />
+	<spell name="Manaball" DicePool="30" />
+	<spell name="Mana Barrier" DicePool="30" />
+	<spell name="Manabolt" DicePool="30" />
+	<spell name="Mindnet" DicePool="30" />
+	<spell name="Mob Control" DicePool="30" />
+	<spell name="Mind Probe" DicePool="30" />
+	<spell name="Napalm" DicePool="30" />
+	<spell name="Lightning Bolt" DicePool="30" />
+	<spell name="Ball Lightning" DicePool="30" />
+	<spell name="Physical Barrier" DicePool="30" />
+	<spell name="Shattershield" DicePool="30" />
+	<spell name="Silence" DicePool="30" />
+	<spell name="Slay [Metatype/Species]" DicePool="30" />
+	<spell name="Slay [Metatype/Species]" DicePool="30" />
+	<spell name="Slay [Metatype/Species]" DicePool="30" />
+	<spell name="Stabilize" DicePool="30" />
+	<spell name="Stunbolt" DicePool="30" />
+	<spell name="Stunball" DicePool="30" />
+</getters>

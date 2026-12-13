@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Line Soldier" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="10" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+			<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		</gear>
+	</gear>
+	<gear name="Goggles" CalculatedCapacity="5" CapacityRemaining="0" CalculatedCost="250">
+		<gear name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Antidote Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="900" />
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="450" />
+	<gear name="Tranq Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Trauma Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Subvocal Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="152" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="40" />
+	<armor name="Light Military Armor" CalculatedCapacity="10" CapacityRemaining="7">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Chemical Protection" CalculatedCapacity="[2]" Cost="500" />
+		<armormod name="Fire Resistance" CalculatedCapacity="[1]" Cost="200" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="AK-97" SlotsRemaining="4" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="Browning Ultra-Power" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

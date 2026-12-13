@@ -4815,7 +4815,8 @@ namespace Chummer
 						decPenalty *= -1;
 						// Include an Armor Encumbrance Penalty modifiers.
 						decPenalty -= _objImprovementManager.ValueOf(Improvement.ImprovementType.ArmorEncumbrancePenalty);
-						return Convert.ToInt32(decPenalty);
+						// A penalty modifier such as Mobility Upgrade never turns the penalty into a bonus.
+						return Math.Min(0, Convert.ToInt32(decPenalty));
 					}
 				}
 				else
@@ -4899,7 +4900,7 @@ namespace Chummer
 						decPenalty *= -1;
 						// Include an Armor Encumbrance Penalty modifiers.
 						decPenalty -= _objImprovementManager.ValueOf(Improvement.ImprovementType.ArmorEncumbrancePenalty);
-						return Convert.ToInt32(decPenalty);
+						return Math.Min(0, Convert.ToInt32(decPenalty));
 					}
 				}
 				else

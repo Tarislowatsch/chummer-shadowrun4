@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Adept Operator" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="12" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9 (11)" InitiativePasses="1 (3)" AstralInitiative="8" />
+	<gear name="Goggles" CalculatedCapacity="6" CapacityRemaining="0" CalculatedCost="300">
+		<gear name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Grenade: Fragmentation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="70" />
+	<gear name="Grenade: High Explosive" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="90" />
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Smart Pouch System, Ammunition Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Smart Pouch System, Combat Load Vest" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Smart Pouch System, Ration Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Smart Canteen" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5" />
+	<gear name="Subvocal Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="160" />
+	<gear name="Ammo: APDS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="196" />
+	<gear name="Ammo: Subsonic Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="112" />
+	<armor name="Light Military Armor" CalculatedCapacity="10" CapacityRemaining="0">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Chemical Protection" CalculatedCapacity="[2]" Cost="500" />
+		<armormod name="Fire Resistance" CalculatedCapacity="[1]" Cost="200" />
+		<armormod name="Mobility Upgrade" CalculatedCapacity="[2]" Cost="2500" />
+		<armormod name="Quick Release" CalculatedCapacity="[2]" Cost="500" />
+		<armormod name="Thermal Damping" CalculatedCapacity="[3]" Cost="1500" />
+	</armor>
+	<armor name="Military Helmet (Rating 6)" CalculatedCapacity="5" CapacityRemaining="5">
+		<gear name="Camera" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Flare Compensation" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Smartlink" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Firewall 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Response 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Signal 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="System 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Encrypt" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade: Fragmentation" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade: High Explosive" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Colt M23" SlotsRemaining="-1" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Imaging Scope">
+			<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+			<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+			<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		</accessory>
+	</weapon>
+	<weapon name="Colt Government 2066TC" SlotsRemaining="4" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Quick-Draw Holster" />
+	</weapon>
+	<weapon name="Cougar Fineblade Knife, Long" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="The Warrior's Way" MutantPoints="0" />
+	<power name="Attribute Boost" DoubledPoints="0" />
+	<power name="Astral Perception" DoubledPoints="0" />
+	<power name="Combat Sense" DoubledPoints="0" />
+	<power name="Critical Strike" DoubledPoints="0" />
+	<power name="Improved Physical Attribute" DoubledPoints="0" />
+	<power name="Improved Reflexes 2" DoubledPoints="0" />
+	<power name="Killing Hands" DoubledPoints="0" />
+	<power name="Traceless Walk" DoubledPoints="0" />
+</getters>

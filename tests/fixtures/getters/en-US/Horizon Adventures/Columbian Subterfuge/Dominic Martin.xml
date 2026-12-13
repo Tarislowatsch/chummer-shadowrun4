@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0.6" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="8 (7)" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Tailored Pheromones" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Fairlight Caliban" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	</gear>
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Linguist" MutantPoints="0" />
+	<quality name="Trustworthy (Skill Group)" MutantPoints="0" />
+</getters>

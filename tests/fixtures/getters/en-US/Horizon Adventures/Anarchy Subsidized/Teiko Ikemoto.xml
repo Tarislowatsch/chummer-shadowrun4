@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0.60" BiowareEssence="1.23" EssenceHole="0" BallisticArmorRating="4" ImpactArmorRating="3" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Attention Coprocessor" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cyberears" CalculatedCapacity="4" CapacityRemaining="0">
+		<cyberware name="Ear Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Sound Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Balance Augmenter" CalculatedCapacity="[4]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="4" CapacityRemaining="0">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Enhancement" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Encephalon Rating 2" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Enhanced Articulation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Enhanced Pheromone Receptors" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0">
+		<gear name="Transys Avalon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000">
+			<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+			<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		</gear>
+	</cyberware>
+	<cyberware name="Reception Enhancer" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Silky Skin" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Sleep Regulator" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Synthacardium" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Tailored Pheromones" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Toxin Extractor" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Vocal Range Enhancer" CalculatedCapacity="0" CapacityRemaining="0" />
+	<armor name="Tiffany Dress" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Covert Ops Specialist" CyberwareEssence="1.3" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="-5" ImpactArmorEncumbrance="-3" Initiative="9 (5)" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Cybereyes Basic System Rating 3" CalculatedCapacity="12" CapacityRemaining="2">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Magnification" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Spur" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<gear name="Hermes Ikon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	</gear>
+	<gear name="Sim Module (Cold)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Trodes" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="AR Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Linguasoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Grenade: Flash-Pak" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Grenade: Smoke" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Jammer, Area" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	<gear name="White Noise Generator" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<gear name="Gas Mask" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<gear name="Nanopaste Disguise (Small Container)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Grapple Gun" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Climbing Gear" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<gear name="Stealth Rope (100 m)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="170" />
+	<gear name="Catalyst Stick" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="120" />
+	<gear name="Rappelling Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="70" />
+	<gear name="Gecko Tape Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Autopicker" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	<gear name="Wire Clippers" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Maglock Passkey" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+	<gear name="Monofilament Chainsaw" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Keycard Copier" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1200" />
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<armor name="Chameleon Suit" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Spur" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Monofilament Sword" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Shock Glove" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ingram Smartgun X" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Gas-Vent 2 System" />
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Sound Suppressor" />
+		<accessory name="Stock" />
+	</weapon>
+	<weapon name="Grenade: Flash-Pak" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade: Smoke" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="High" TotalCost="10000" TotalMonthlyCost="10000" />
+	<quality name="Blandness" MutantPoints="0" />
+	<quality name="Double Jointed" MutantPoints="0" />
+	<quality name="Murky Link" MutantPoints="0" />
+	<quality name="Incompetent" MutantPoints="0" />
+	<quality name="Weak Immune System" MutantPoints="0" />
+	<quality name="Allergy (Uncommon, Mild)" MutantPoints="0" />
+</getters>

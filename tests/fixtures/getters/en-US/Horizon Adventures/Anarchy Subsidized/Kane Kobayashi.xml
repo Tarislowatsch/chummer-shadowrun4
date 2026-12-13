@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="1.05" BiowareEssence="0.4" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="12" />
+	<cyberware name="Attention Coprocessor" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cerebral Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="8" CapacityRemaining="2">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Vision Enhancement" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Vision Magnification" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0">
+		<gear name="Fairlight Caliban" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000">
+			<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+			<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+			<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+			<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		</gear>
+	</cyberware>
+	<cyberware name="Math SPU" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Mnemonic Enhancer" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Ammo: Taser Dart" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Yamaha Pulsar" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

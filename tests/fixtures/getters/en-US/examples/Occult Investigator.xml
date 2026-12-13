@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Occult Investigator" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Sony Emperor" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="700">
+		<gear name="Renraku Ichi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	</gear>
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Glasses" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Image Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Low Light" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Flare Compensation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Thermographic" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Earbuds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="30">
+		<gear name="Audio Enhancement" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+		<gear name="Select Sound Filter" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	</gear>
+	<gear name="AR Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Radio Signal Scanner" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="75" />
+	<gear name="Security Tags" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Directional Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Lockpick Set" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Camera, Micro" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Autopicker" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Magical Lodge Materials" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Mage Sight Goggles" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	<gear name="Maglock Passkey" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<lifestyle name="Low" TotalCost="4000" TotalMonthlyCost="2000" />
+	<quality name="Magician" MutantPoints="0" />
+	<quality name="Addiction (Mild)" MutantPoints="0" />
+	<quality name="Bad Luck" MutantPoints="0" />
+	<spell name="Ignite" DicePool="7" />
+	<spell name="Improved Invisibility" DicePool="7" />
+	<spell name="Influence" DicePool="7" />
+	<spell name="Mind Probe" DicePool="7" />
+	<spell name="Stunbolt" DicePool="7" />
+</getters>

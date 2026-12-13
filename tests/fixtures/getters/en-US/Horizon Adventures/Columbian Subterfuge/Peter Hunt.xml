@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="11" InitiativePasses="1" AstralInitiative="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Analytical Mind" MutantPoints="0" />
+	<quality name="Erased (1 Week)" MutantPoints="0" />
+	<quality name="First Impression" MutantPoints="0" />
+</getters>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Drone Rigger" CyberwareEssence="1.5" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="9 (10)" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Control Rig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cybereyes Basic System Rating 2" CalculatedCapacity="8" CapacityRemaining="3">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Ammo: Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Transys Avalon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000">
+		<gear name="Vector Xim" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	</gear>
+	<gear name="Sim Module (Hot)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Scan" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="ECCM" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Encrypt" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Stealth" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Tool Shop" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Autopicker" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<gear name="Maglock Passkey" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+	<gear name="Tool Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="HK MP-5 TX" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Gas-Vent 2 System" />
+		<accessory name="Laser Sight" />
+		<accessory name="Stock" />
+	</weapon>
+	<vehicle name="GMC Bulldog Step-Van (Van)" SlotsUsed="1" MaxArmor="32">
+		<vehiclemod name="Rigger Adaptation" />
+	</vehicle>
+	<vehicle name="Lockheed Optic-X (Small)" SlotsUsed="0" MaxArmor="4">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+	</vehicle>
+	<vehicle name="GM-Nissan Doberman (Medium)" SlotsUsed="1" MaxArmor="6">
+		<vehiclemod name="Walker Mode" />
+		<vehiclemod name="Weapon Mount (Normal, External, Fixed, Remote)">
+			<weapon name="Ingram White Knight" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+				<accessory name="Stock" />
+			</weapon>
+		</vehiclemod>
+		<vehiclemod name="Weapon Mount (Normal, External, Fixed, Remote)">
+			<weapon name="Ingram White Knight" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+				<accessory name="Stock" />
+			</weapon>
+		</vehiclemod>
+	</vehicle>
+	<vehicle name="MCT-Nissan Roto-drone (Medium)" SlotsUsed="1" MaxArmor="6">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+		<vehiclemod name="Weapon Mount (Normal, External, Fixed, Remote)">
+			<weapon name="HK 227-X" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+				<accessory name="Stock" />
+				<accessory name="Smartgun System, Internal" />
+				<accessory name="Sound Suppressor" />
+			</weapon>
+		</vehiclemod>
+	</vehicle>
+	<vehicle name="MCT-Nissan Roto-drone (Medium)" SlotsUsed="1" MaxArmor="6">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+		<vehiclemod name="Weapon Mount (Normal, External, Fixed, Remote)">
+			<weapon name="HK 227-X" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+				<accessory name="Stock" />
+				<accessory name="Smartgun System, Internal" />
+				<accessory name="Sound Suppressor" />
+			</weapon>
+		</vehiclemod>
+	</vehicle>
+	<vehicle name="Shiawase Kanmushi (Microdrone)" SlotsUsed="0" MaxArmor="0">
+		<vehiclemod name="Gecko Tips" />
+	</vehicle>
+	<vehicle name="Lone Star iBall (Minidrone)" SlotsUsed="0" MaxArmor="2">
+		<vehiclemod name="Limited Maneuverability" />
+	</vehicle>
+	<lifestyle name="Low" TotalCost="2000" TotalMonthlyCost="2000" />
+	<quality name="Aptitude" MutantPoints="0" />
+	<quality name="Low Pain Tolerance" MutantPoints="0" />
+	<quality name="Allergy (Uncommon, Moderate)" MutantPoints="0" />
+	<quality name="Weak Immune System" MutantPoints="0" />
+</getters>

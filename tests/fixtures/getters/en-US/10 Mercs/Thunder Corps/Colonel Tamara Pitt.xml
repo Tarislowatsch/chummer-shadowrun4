@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Colonel Tamara Pitt, Corps Executive Officer/CO Air Support Forces" CyberwareEssence="2.9" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="13" ImpactArmorRating="7" BallisticArmorEncumbrance="-2" ImpactArmorEncumbrance="0" Initiative="8 (9)" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Control Rig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="12" CapacityRemaining="5">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Skillwires" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="40000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+		<gear name="Signal 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+			<gear name="System 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+		</gear>
+		<gear name="Sim Module (Hot)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="128" />
+	<armor name="Form-Fitting Full-Body Suit" CalculatedCapacity="9" CapacityRemaining="9" />
+	<armor name="Military Helmet (Rating 6)" CalculatedCapacity="5" CapacityRemaining="5">
+		<gear name="Camera" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Flare Compensation" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Smartlink" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Firewall 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Response 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Signal 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="System 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Encrypt" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</armor>
+	<armor name="Victory: Globetrotter Camouflage Jumpsuit" CalculatedCapacity="8" CapacityRemaining="8" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Colt Cobra TZ-118" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+	</weapon>
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Low-Light Vision" MutantPoints="0" />
+	<quality name="Guts" MutantPoints="1" />
+	<quality name="SINner (Standard)" MutantPoints="0" />
+</getters>

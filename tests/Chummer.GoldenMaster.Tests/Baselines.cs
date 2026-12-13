@@ -26,6 +26,10 @@ namespace Chummer.GoldenMaster.Tests
 		public static string FormRoot =>
 			Path.Combine(Fixtures.RepoRoot, "tests", "fixtures", "form-prints");
 
+		// Getters the print does not show, one file per fixture.
+		public static string GetterRoot =>
+			Path.Combine(Fixtures.RepoRoot, "tests", "fixtures", "getters");
+
 		public static string PathFor(string relativePath, CultureInfo culture)
 		{
 			return PathFor(Root, relativePath, culture);

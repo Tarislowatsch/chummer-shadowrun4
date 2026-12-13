@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Rebecca Oswick" CyberwareEssence="0.7" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="2" ImpactArmorRating="1" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="6" InitiativePasses="1" AstralInitiative="6" />
+	<cyberware name="Simrig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Voice Modulator" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Biosculpting, Minor Modification" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Fairlight Caliban" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	</gear>
+	<gear name="Glasses" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="25" />
+	<armor name="Mortimer of London: Berwick Blouse/Shirt" CalculatedCapacity="6" CapacityRemaining="6" />
+	<armor name="Mortimer of London: Berwick Skirt/Trousers" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Born Rich" MutantPoints="0" />
+	<quality name="Fame (Global)" MutantPoints="0" />
+	<quality name="Ambidextrous" MutantPoints="0" />
+	<quality name="SINner (Standard)" MutantPoints="0" />
+	<quality name="Distinctive Style (10 pts)" MutantPoints="0" />
+</getters>

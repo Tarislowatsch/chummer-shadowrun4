@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Gambler" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="5" InitiativePasses="1" AstralInitiative="8" />
+</getters>

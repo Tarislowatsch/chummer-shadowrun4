@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Tir Ghost" CyberwareEssence="0" BiowareEssence="2.1" EssenceHole="0" BallisticArmorRating="10" ImpactArmorRating="8" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="11 (12)" InitiativePasses="1 (3)" AstralInitiative="12" />
+	<cyberware name="Muscle Augmentation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Toner" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Synthacardium" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Synaptic Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Grapple Gun" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Contact Lenses" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50">
+		<gear name="Flare Compensation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Smartlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<gear name="Grenade: Smoke" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<gear name="Grenade: Thermal Smoke" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="70" />
+	<gear name="Fairlight Caliban" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+		<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+		<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000" />
+	</gear>
+	<armor name="Full Body Armor" CalculatedCapacity="15" CapacityRemaining="15" />
+	<weapon name="HK 227-X" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Sound Suppressor" />
+	</weapon>
+	<weapon name="Grenade: Smoke" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade: Thermal Smoke" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+</getters>

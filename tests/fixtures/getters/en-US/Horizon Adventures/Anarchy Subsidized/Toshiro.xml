@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="2" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="8" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1 (2)" AstralInitiative="8" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<armor name="Form-Fitting Full-Body Suit" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Nitama NeMax" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+	</weapon>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

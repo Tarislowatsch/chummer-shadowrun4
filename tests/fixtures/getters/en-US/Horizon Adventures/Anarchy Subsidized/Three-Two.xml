@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="2.3" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Bone Lacing (Aluminum)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="8" CapacityRemaining="0">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Enhancement" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Muscle Replacement" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Aluminum Bone Lacing" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Eichiro Hatamoto II" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+	</weapon>
+	<weapon name="Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Savalette Guardian" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Thermographic Vision" MutantPoints="0" />
+</getters>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Combat Mage" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7" InitiativePasses="1" AstralInitiative="6" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Magical Lodge Materials" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+	<gear name="Mage Sight Goggles" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Novatech Airware" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1250">
+		<gear name="Mangadyne Deva" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	</gear>
+	<gear name="Sim Module (Hot)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Simrig" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Katana" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Yamaha Sakura Fubuki" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+		<accessory name="Quick-Draw Holster" />
+	</weapon>
+	<lifestyle name="Low" TotalCost="4000" TotalMonthlyCost="2000" />
+	<quality name="Magician" MutantPoints="0" />
+	<quality name="Allergy (Common, Mild)" MutantPoints="0" />
+	<quality name="Addiction (Mild)" MutantPoints="0" />
+	<quality name="Addiction (Mild)" MutantPoints="0" />
+	<quality name="Sensitive System" MutantPoints="0" />
+	<spell name="Armor" DicePool="10" />
+	<spell name="Clout" DicePool="10" />
+	<spell name="Increase [Attribute]" DicePool="10" />
+	<spell name="Levitate" DicePool="10" />
+	<spell name="Lightning Bolt" DicePool="10" />
+	<spell name="Manaball" DicePool="10" />
+	<spell name="Manabolt" DicePool="10" />
+	<spell name="Physical Barrier" DicePool="10" />
+</getters>

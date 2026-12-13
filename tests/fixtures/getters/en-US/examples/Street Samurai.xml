@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Street Samurai" CyberwareEssence="4.72" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7 (9)" InitiativePasses="1 (3)" AstralInitiative="6" />
+	<cyberware name="Wired Reflexes Rating 2" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cybereyes Basic System Rating 3" CalculatedCapacity="12" CapacityRemaining="4">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Protective Covers" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Obvious Full Arm" CalculatedCapacity="15" CapacityRemaining="0">
+		<cyberware name="Armor" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Agility" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Strength" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Spur" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Shock Hand" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Obvious Full Arm" CalculatedCapacity="15" CapacityRemaining="4">
+		<cyberware name="Armor" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Agility" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Strength" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smuggling Compartment" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<gear name="Hermes Ikon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000">
+		<gear name="Redcap Nix" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	</gear>
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="AR Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Tool Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="DocWagon Contract: Gold" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25000" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Ammo: Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	<armor name="Armor Vest" CalculatedCapacity="9" CapacityRemaining="8">
+		<armormod name="Nonconductivity" CalculatedCapacity="[0]" Cost="200" />
+	</armor>
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<weapon name="Ingram Smartgun X" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Gas-Vent 2 System" />
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Sound Suppressor" />
+		<accessory name="Stock" />
+	</weapon>
+	<weapon name="Katana" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Stoner-Ares M202" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+	</weapon>
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Spur" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Shock Hand" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<vehicle name="Suzuki Mirage (Racing Bike)" SlotsUsed="0" MaxArmor="12" />
+	<lifestyle name="Low" TotalCost="6000" TotalMonthlyCost="2000" />
+	<quality name="Guts" MutantPoints="0" />
+	<quality name="High Pain Tolerance (Rating 2)" MutantPoints="0" />
+	<quality name="Addiction (Mild)" MutantPoints="0" />
+	<quality name="Incompetent" MutantPoints="0" />
+	<quality name="Allergy (Uncommon, Mild)" MutantPoints="0" />
+</getters>

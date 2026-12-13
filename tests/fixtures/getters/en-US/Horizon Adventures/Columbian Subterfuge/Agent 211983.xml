@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="10" BallisticArmorEncumbrance="-2" ImpactArmorEncumbrance="-1" Initiative="10 (7)" InitiativePasses="1" AstralInitiative="10" />
+	<gear name="Fairlight Caliban" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="Biometric Lock" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	</gear>
+	<armor name="Light Military Armor" CalculatedCapacity="10" CapacityRemaining="10">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="Erased (1 Week)" MutantPoints="0" />
+	<quality name="First Impression" MutantPoints="0" />
+	<quality name="Perceptive (+1 Bonus)" MutantPoints="0" />
+	<power name="Combat Sense" DoubledPoints="0" />
+	<power name="Enhanced Perception" DoubledPoints="0" />
+	<power name="Facial Sculpt" DoubledPoints="0" />
+	<power name="Improved Physical Attribute" DoubledPoints="0" />
+	<power name="Kinesics" DoubledPoints="0" />
+	<power name="Mystic Armor" DoubledPoints="0" />
+	<power name="Rapid Healing" DoubledPoints="0" />
+	<power name="Voice Control" DoubledPoints="0" />
+</getters>

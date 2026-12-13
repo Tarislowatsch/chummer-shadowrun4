@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Smuggler" CyberwareEssence="2.6" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="7" ImpactArmorRating="6" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="10 (11)" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Bone Lacing (Plastic)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Control Rig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Cybereyes Basic System Rating 3" CalculatedCapacity="12" CapacityRemaining="4">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Smuggling Compartment" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Smuggling Compartment" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Touch Link" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Fairlight Caliban" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000">
+		<gear name="Vector Xim" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	</gear>
+	<gear name="Sim Module (Hot)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Tool Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Tool Shop" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="ECCM" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Encrypt" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Scan" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Stealth" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Autosoft" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="8">
+		<armormod name="Helmet" CalculatedCapacity="[0]" Cost="100" />
+	</armor>
+	<weapon name="Plastic Bone Lacing" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<vehicle name="Eurocar Westwind 3K (Sports Car)" SlotsUsed="1" MaxArmor="20">
+		<vehiclemod name="Turbocharger" />
+		<vehiclemod name="Passenger Protection" />
+		<vehiclemod name="Anti-Theft" />
+		<vehiclemod name="Rigger Adaptation" />
+		<vehiclemod name="Pilot Program Rating 4" />
+		<vehiclemod name="Firewall 4" />
+		<vehiclemod name="Signal 4" />
+		<vehiclemod name="Response 4" />
+	</vehicle>
+	<vehicle name="GMC Bulldog Step-Van (Van)" SlotsUsed="2" MaxArmor="32">
+		<vehiclemod name="Rigger Adaptation" />
+		<vehiclemod name="Weapon Mount (Normal, External, Fixed, Remote)">
+			<weapon name="Ingram White Knight" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+				<accessory name="Stock" />
+			</weapon>
+		</vehiclemod>
+	</vehicle>
+	<lifestyle name="Low" TotalCost="2000" TotalMonthlyCost="2000" />
+	<quality name="Elf Poser" MutantPoints="0" />
+	<quality name="Low Pain Tolerance" MutantPoints="0" />
+	<quality name="Allergy (Common, Moderate)" MutantPoints="0" />
+</getters>

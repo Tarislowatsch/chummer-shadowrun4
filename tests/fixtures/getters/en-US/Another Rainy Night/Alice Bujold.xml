@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="2.72" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="5" ImpactArmorRating="3" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (9)" InitiativePasses="1 (2)" AstralInitiative="8" />
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="8" CapacityRemaining="0">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Synthetic Full Leg" CalculatedCapacity="10" CapacityRemaining="10">
+		<cyberware name="Customized Body" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Agility" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Strength" CalculatedCapacity="[0]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	</gear>
+	<gear name="Metal Restraints" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="20" />
+	<armor name="Actioneer Business Clothes" CalculatedCapacity="8" CapacityRemaining="8" />
+	<weapon name="Ares Predator IV" SlotsRemaining="2" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Low-Light Vision" MutantPoints="0" />
+	<quality name="Mania/Phobia (Common, Mild)" MutantPoints="0" />
+	<quality name="College Education" MutantPoints="0" />
+	<quality name="Day Job (40 hrs/week)" MutantPoints="0" />
+	<quality name="Guts" MutantPoints="1" />
+	<quality name="High Pain Tolerance (Rating 1)" MutantPoints="1" />
+	<quality name="Magic Resistance (Rating 1)" MutantPoints="0" />
+	<quality name="SINner (Standard)" MutantPoints="0" />
+</getters>

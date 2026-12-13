@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Standard Soldier" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="9" ImpactArmorRating="8" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="7 (6)" InitiativePasses="1" AstralInitiative="6" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1250" />
+		<gear name="Signal 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+			<gear name="System 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+		</gear>
+	</gear>
+	<gear name="Garbage Bomb" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+	<gear name="Goggles" CalculatedCapacity="4" CapacityRemaining="0" CalculatedCost="200">
+		<gear name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Subvocal Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Ammunition Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Smart Pouch System, Combat Load Vest" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Smart Pouch System, Ration Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Smart Canteen" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="152" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="120" />
+	<armor name="Victory: Globetrotter Camouflage Jacket" CalculatedCapacity="9" CapacityRemaining="9" />
+	<armor name="SecureTech Vitals Protector" CalculatedCapacity="6" CapacityRemaining="6" />
+	<armor name="SecureTech Leg and Arm Casings" CalculatedCapacity="6" CapacityRemaining="6" />
+	<armor name="Helmet" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="AK-97" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<weapon name="Steyr TMP" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

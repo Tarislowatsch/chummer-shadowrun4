@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Mystic Adept Combat Medic" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="12" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Biomonitor" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Goggles" CalculatedCapacity="6" CapacityRemaining="0" CalculatedCost="300">
+		<gear name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Antidote Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="750" />
+	<gear name="Tranq Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Trauma Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+	<gear name="Smart Pouch System, Ammunition Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Smart Pouch System, Combat Load Vest" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Smart Pouch System, Ration Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Smart Canteen" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5" />
+	<gear name="Subvocal Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="56" />
+	<armor name="Light Military Armor" CalculatedCapacity="10" CapacityRemaining="0">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Chemical Protection" CalculatedCapacity="[2]" Cost="500" />
+		<armormod name="Fire Resistance" CalculatedCapacity="[1]" Cost="200" />
+		<armormod name="Mobility Upgrade" CalculatedCapacity="[2]" Cost="2500" />
+		<armormod name="Quick Release" CalculatedCapacity="[2]" Cost="500" />
+		<armormod name="Thermal Damping" CalculatedCapacity="[3]" Cost="1500" />
+	</armor>
+	<armor name="Military Helmet (Rating 6)" CalculatedCapacity="5" CapacityRemaining="5">
+		<gear name="Camera" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Flare Compensation" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Smartlink" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Firewall 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Response 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Signal 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="System 6" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Encrypt" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Colt Government 2066TC" SlotsRemaining="3" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Quick-Draw Holster" />
+	</weapon>
+	<weapon name="Cougar Fineblade Knife, Long" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Low-Light Vision" MutantPoints="0" />
+	<quality name="Mystic Adept" MutantPoints="0" />
+	<power name="Astral Perception" DoubledPoints="0" />
+	<power name="Enhanced Perception" DoubledPoints="0" />
+	<power name="Pain Relief" DoubledPoints="0" />
+	<power name="Spell Resistance" DoubledPoints="0" />
+	<spell name="Antidote" DicePool="10" />
+	<spell name="Awaken" DicePool="10" />
+	<spell name="Cure Disease" DicePool="10" />
+	<spell name="Enhance Aim" DicePool="10" />
+	<spell name="Heal" DicePool="10" />
+	<spell name="Increase Reflexes" DicePool="10" />
+	<spell name="Magic Fingers" DicePool="10" />
+	<spell name="Manaball" DicePool="10" />
+	<spell name="Manabolt" DicePool="10" />
+	<spell name="Stabilize" DicePool="10" />
+	<spell name="Stunball" DicePool="10" />
+	<spell name="Stunbolt" DicePool="10" />
+</getters>

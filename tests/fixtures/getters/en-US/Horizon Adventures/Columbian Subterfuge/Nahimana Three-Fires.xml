@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="12" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="8" />
+	<armor name="Light Military Armor" CalculatedCapacity="10" CapacityRemaining="10">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+	</armor>
+	<armor name="Military Helmet" CalculatedCapacity="5" CapacityRemaining="5">
+		<gear name="Camera" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Flare Compensation" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Smartlink" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Exceptional Attribute" MutantPoints="0" />
+	<quality name="Technomancer" MutantPoints="0" />
+</getters>

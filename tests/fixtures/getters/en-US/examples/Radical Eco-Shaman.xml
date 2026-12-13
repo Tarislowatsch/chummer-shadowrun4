@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Radical Eco-Shaman" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="-4" ImpactArmorEncumbrance="-2" Initiative="7 (5)" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Sony Emperor" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="700">
+		<gear name="Renraku Ichi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	</gear>
+	<gear name="Tranq Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Trauma Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Magical Lodge Materials" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+	<gear name="Foam Explosive" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000">
+		<gear name="Detonator Cap" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="75" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<armor name="Armor Vest" CalculatedCapacity="9" CapacityRemaining="9" />
+	<armor name="Camouflage Suit" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Colt Manhunter" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Laser Sight" />
+	</weapon>
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Low" TotalCost="2000" TotalMonthlyCost="2000" />
+	<quality name="Magician" MutantPoints="0" />
+	<quality name="Mentor Spirit" MutantPoints="0" />
+	<quality name="Allergy (Common, Moderate)" MutantPoints="0" />
+	<quality name="Spirit Bane" MutantPoints="0" />
+	<quality name="Low Pain Tolerance" MutantPoints="0" />
+	<spell name="Chaotic World" DicePool="8" />
+	<spell name="Critter Form [Critter]" DicePool="8" />
+	<spell name="Flamethrower" DicePool="8" />
+	<spell name="Heal" DicePool="8" />
+	<spell name="Manabolt" DicePool="8" />
+	<spell name="Mob Mood" DicePool="8" />
+</getters>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="1.05" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="5" ImpactArmorRating="3" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Attention Coprocessor" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Encephalon Rating 1" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+			<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		</gear>
+	</gear>
+	<gear name="Ammo: Taser Dart" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="30" />
+	<armor name="Actioneer Business Clothes" CalculatedCapacity="8" CapacityRemaining="8" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Defiance Protector" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Blandness" MutantPoints="0" />
+</getters>

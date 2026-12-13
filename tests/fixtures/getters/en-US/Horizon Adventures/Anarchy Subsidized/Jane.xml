@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="4.96" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="7 (8)" InitiativePasses="1 (3)" AstralInitiative="6" />
+	<cyberware name="Dermal Plating" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Hand Razors" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Muscle Replacement" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Hand Razors" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="High Pain Tolerance (Rating 1)" MutantPoints="1" />
+</getters>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="4.9" BiowareEssence="0.6" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (10)" InitiativePasses="1 (3)" AstralInitiative="8" />
+	<cyberware name="Bone Density Augmentation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Obvious Full Arm" CalculatedCapacity="15" CapacityRemaining="0">
+		<cyberware name="Customized Body" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Agility" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Strength" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Armor" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Strength" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Agility" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Body" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Obvious Full Arm" CalculatedCapacity="15" CapacityRemaining="0">
+		<cyberware name="Customized Body" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Agility" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Customized Strength" CalculatedCapacity="[0]" CapacityRemaining="0" />
+		<cyberware name="Armor" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Strength" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Agility" CalculatedCapacity="[4]" CapacityRemaining="0" />
+		<cyberware name="Enhanced Body" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="12" CapacityRemaining="2">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Enhancement" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Platelet Factories" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Reflex Recorder (Skill Group)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Synthacardium" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Wired Reflexes" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Grenade: Fragmentation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="350" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="380" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="286" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="334" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1200" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1750" />
+	<gear name="Ammo: Flechette Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1400" />
+	<gear name="Betameth" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Certified Credstick, Standard" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1100" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Goggles" CalculatedCapacity="3" CapacityRemaining="1" CalculatedCost="150">
+		<gear name="Ultrasound" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="1000" />
+		<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Meta Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Vector Xim" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	</gear>
+	<gear name="Miniwelder" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Respirator" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<armor name="Form-Fitting Full-Body Suit" CalculatedCapacity="9" CapacityRemaining="3">
+		<armormod name="Nonconductivity" CalculatedCapacity="[3]" Cost="1200" />
+	</armor>
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Sap" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Extendable Baton" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Stun Baton" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="AZ-150 Stun Baton" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Combat Axe" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Crusader" SlotsRemaining="3" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<weapon name="Uzi IV" SlotsRemaining="0" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<weapon name="FN HAR" SlotsRemaining="4" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="Defiance T-250, Short-Barrel" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="Enfield AS-7" SlotsRemaining="4" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="Grenade: Fragmentation" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<vehicle name="Indian Pathfinder (Racing Bike)" SlotsUsed="0" MaxArmor="20">
+		<gear name="Vehicle Sensor" CalculatedCapacity="12" CapacityRemaining="12" CalculatedCost="0" />
+	</vehicle>
+	<lifestyle name="Low" TotalCost="2000" TotalMonthlyCost="2000" />
+	<quality name="Thermographic Vision" MutantPoints="0" />
+	<quality name="Addiction (Mild)" MutantPoints="0" />
+	<quality name="In Debt (30,000¥)" MutantPoints="0" />
+	<quality name="Merc" MutantPoints="0" />
+	<quality name="Poor Self Control (Vindictive)" MutantPoints="0" />
+</getters>

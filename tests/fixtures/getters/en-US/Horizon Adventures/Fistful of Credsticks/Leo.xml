@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0.55" BiowareEssence="1.3" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="5" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (9)" InitiativePasses="1 (2)" AstralInitiative="6" />
+	<cyberware name="Fang Implants" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Transgenic Alteration, Animal Features" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Augmentation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0">
+		<gear name="Transys Avalon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000">
+			<gear name="Iris Orb" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+			<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+			<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		</gear>
+	</cyberware>
+	<cyberware name="Cybereyes Basic System" CalculatedCapacity="8" CapacityRemaining="1">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Low-Light Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Bone Density Augmentation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Synaptic Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Simrig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<armor name="Mortimer of London: Greatcoat Line" CalculatedCapacity="9" CapacityRemaining="5">
+		<armormod name="Chemical Protection" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Insulation" CalculatedCapacity="[0]" Cost="0" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Fang Implants" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Katana" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Low-Light Vision" MutantPoints="0" />
+</getters>

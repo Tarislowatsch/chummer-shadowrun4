@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0.25" BiowareEssence="0.9" EssenceHole="0" BallisticArmorRating="10" ImpactArmorRating="5" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (9)" InitiativePasses="1 (2)" AstralInitiative="8" />
+	<cyberware name="Bone Lacing (Plastic)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Toner" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Synaptic Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+		<gear name="Signal 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+			<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		</gear>
+	</gear>
+	<gear name="Glasses" CalculatedCapacity="4" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="56" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="112" />
+	<armor name="Armor Vest" CalculatedCapacity="9" CapacityRemaining="3">
+		<armormod name="Nonconductivity" CalculatedCapacity="[3]" Cost="1200" />
+	</armor>
+	<armor name="Form-Fitting Half-Body Suit" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Plastic Bone Lacing" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Colt Government 2066" SlotsRemaining="2" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<weapon name="HK 227-X" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+	</weapon>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Guts" MutantPoints="1" />
+	<quality name="Home Ground" MutantPoints="0" />
+</getters>

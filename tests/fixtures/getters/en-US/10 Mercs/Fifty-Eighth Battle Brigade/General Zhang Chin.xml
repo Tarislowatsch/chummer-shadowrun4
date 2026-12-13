@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="General Zhang Chin" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="11" ImpactArmorRating="10" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="8 (9)" InitiativePasses="1 (3)" AstralInitiative="6" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+			<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+		</gear>
+	</gear>
+	<gear name="Garbage Bomb" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+	<gear name="Goggles" CalculatedCapacity="1" CapacityRemaining="-3" CalculatedCost="50">
+		<gear name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Subvocal Microphone" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="228" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<armor name="Full Body Armor" CalculatedCapacity="8" CapacityRemaining="8" />
+	<armor name="Helmet" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="AK-97" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<weapon name="Izom RP-71" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<weapon name="Hardliner Gloves" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="Addiction (Mild)" MutantPoints="0" />
+	<quality name="The Warrior's Way" MutantPoints="0" />
+	<power name="Improved Ability (Combat)" DoubledPoints="0" />
+	<power name="Improved Reflexes 2" DoubledPoints="0" />
+	<power name="Killing Hands" DoubledPoints="0" />
+	<power name="Nerve Strike" DoubledPoints="0" />
+	<power name="Penetrating Strike" DoubledPoints="0" />
+	<power name="Inertia Strike" DoubledPoints="0" />
+</getters>

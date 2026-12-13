@@ -34,11 +34,21 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void FormBaselinesExistForExactlyTheKnownFormDifferences()
 		{
-			IEnumerable<string> cultures = Directory.GetFileSystemEntries(Baselines.FormRoot)
+			AssertOnlyBaselineCulture(Baselines.FormRoot, FormPrintTests.KnownFormDifferences);
+		}
+
+		[Fact]
+		public void GetterBaselinesExistForExactlyTheFixtures()
+		{
+			AssertOnlyBaselineCulture(Baselines.GetterRoot, Fixtures.RelativePaths());
+		}
+
+		private static void AssertOnlyBaselineCulture(string root, IEnumerable<string> expected)
+		{
+			IEnumerable<string> cultures = Directory.GetFileSystemEntries(root)
 				.Select(Path.GetFileName);
 			Assert.Equal(new[] { Fixtures.Baseline.Name }, cultures);
-			AssertSameFiles(FormPrintTests.KnownFormDifferences,
-				Baselines.Files(Baselines.FormRoot, Fixtures.Baseline));
+			AssertSameFiles(expected, Baselines.Files(root, Fixtures.Baseline));
 		}
 
 		[Fact]

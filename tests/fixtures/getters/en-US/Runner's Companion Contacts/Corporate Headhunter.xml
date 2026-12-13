@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Corporate Headhunter" CyberwareEssence="0.6" BiowareEssence="0.1" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Attention Coprocessor" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Tailored Pheromones" CalculatedCapacity="0" CapacityRemaining="0" />
+</getters>

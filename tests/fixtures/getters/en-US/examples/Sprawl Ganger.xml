@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Sprawl Ganger" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="6" InitiativePasses="1" AstralInitiative="6" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Sony Emperor" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="700">
+		<gear name="Redcap Nix" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	</gear>
+	<gear name="Sim Module (Hot)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Glasses" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25">
+		<gear name="Image Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	</gear>
+	<gear name="AR Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Miracle Shooter" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="VR Game" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Virtual Pet" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Flechette Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Combat Axe" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Extendable Baton" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Remington Roomsweeper w/ flechettes" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<vehicle name="Harley-Davidson Scorpion (Chopper)" SlotsUsed="0" MaxArmor="16" />
+	<lifestyle name="Low" TotalCost="4000" TotalMonthlyCost="2000" />
+	<quality name="Guts" MutantPoints="0" />
+	<quality name="Scorched" MutantPoints="0" />
+	<quality name="Uneducated" MutantPoints="0" />
+	<quality name="Home Ground" MutantPoints="0" />
+	<quality name="Toughness" MutantPoints="0" />
+</getters>

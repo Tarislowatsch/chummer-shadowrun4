@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="2" InitiativePasses="1" AstralInitiative="2" />
+	<cyberware name="Biosculpting, Minor Modification" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Hermes Ikon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000">
+		<gear name="Mangadyne Deva" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	</gear>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Thermographic Vision" MutantPoints="0" />
+	<quality name="First Impression" MutantPoints="0" />
+	<quality name="Hawk Eye" MutantPoints="0" />
+	<quality name="Fame (National)" MutantPoints="0" />
+	<quality name="SINner (Standard)" MutantPoints="0" />
+	<quality name="College Education" MutantPoints="0" />
+</getters>

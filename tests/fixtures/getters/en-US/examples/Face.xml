@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Face" CyberwareEssence="0.3" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="4" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="10" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<gear name="Transys Avalon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000">
+		<gear name="Iris Orb" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	</gear>
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="AR Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="DocWagon Contract: Basic" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Jammer, Area" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2000" />
+	<gear name="Certified Credstick" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<armor name="Armor Clothing" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Fichetti Security 600" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+		<accessory name="Laser Sight" />
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<vehicle name="Mercury Comet (Sedan)" SlotsUsed="0" MaxArmor="20" />
+	<lifestyle name="High" TotalCost="10000" TotalMonthlyCost="10000" />
+	<quality name="Exceptional Attribute" MutantPoints="0" />
+	<quality name="First Impression" MutantPoints="0" />
+	<quality name="Combat Paralysis" MutantPoints="0" />
+	<quality name="Gremlins (Rating 2)" MutantPoints="0" />
+</getters>

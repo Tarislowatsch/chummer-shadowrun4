@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Gunslinger Adept" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (10)" InitiativePasses="1 (3)" AstralInitiative="6" />
+	<gear name="Hermes Ikon" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000">
+		<gear name="Mangadyne Deva" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	</gear>
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Contact Lenses" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Smartlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Image Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	</gear>
+	<gear name="AR Gloves" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Autopicker" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Ammo: Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Ammo: Flechette Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Colt Manhunter" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Laser Sight" />
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Quick-Draw Holster" />
+	</weapon>
+	<weapon name="Colt Manhunter" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Laser Sight" />
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Quick-Draw Holster" />
+	</weapon>
+	<weapon name="Raecor Sting" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<vehicle name="Chrysler-Nissan Patrol-1 (Patrol Car)" SlotsUsed="0" MaxArmor="20" />
+	<lifestyle name="Low" TotalCost="6000" TotalMonthlyCost="2000" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="Ambidextrous" MutantPoints="0" />
+	<quality name="Allergy (Common, Mild)" MutantPoints="0" />
+	<quality name="SINner (Standard)" MutantPoints="0" />
+	<power name="Attribute Boost" DoubledPoints="0" />
+	<power name="Combat Sense" DoubledPoints="0" />
+	<power name="Improved Ability (Combat)" DoubledPoints="0" />
+	<power name="Improved Reflexes 2" DoubledPoints="0" />
+</getters>

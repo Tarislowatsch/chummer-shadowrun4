@@ -270,6 +270,20 @@ an accepting run is never green. Run once more without the variable before
 committing. A new fixture gets its baseline the same way. A baseline without a
 printing fixture fails `BaselinesExistForExactlyThePrintingFixtures`.
 
+`SaveRoundTripTests` saves each fixture, loads the saved file again and
+compares its print with the same baseline. It never writes a baseline.
+
+### Getter baselines
+
+`GetterBaselineTests` writes a second baseline per fixture into
+`tests/fixtures/getters/en-US/`. It holds the getters that the forms read but
+no print shows, such as capacities, essence, armor encumbrance and initiative.
+
+- The list of getters and its rules live in `GetterBaseline.cs`.
+- The accept variable above writes these files too. Review them with
+  `git diff tests/fixtures/getters`.
+- `AnEncumbranceOptionChangesThePenalty` covers the armor encumbrance options.
+
 ### Form net
 
 `FormPrintTests` opens each printing fixture in `frmCreate` or `frmCareer`, as

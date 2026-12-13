@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="5.5" BiowareEssence="0.25" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="6" BallisticArmorEncumbrance="-2" ImpactArmorEncumbrance="0" Initiative="10 (12)" InitiativePasses="1 (3)" AstralInitiative="10" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Enhanced Articulation" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Move-by-Wire System" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Muscle Replacement" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Reflex Recorder (Skill)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Smartlink" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	<cyberware name="Spur" CalculatedCapacity="[3]" CapacityRemaining="0" />
+	<cyberware name="Synthacardium" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Activesoft" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="20000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Activesoft" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="20000">
+		<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+	</gear>
+	<gear name="Certified Credstick, Standard" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="310" />
+	<gear name="Spare Clip" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="10" />
+	<gear name="Spare Clip" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="10" />
+	<gear name="Spare Clip" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="10" />
+	<gear name="DocWagon Contract: Basic" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5000" />
+	<gear name="CMT Clip" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300">
+		<gear name="Redcap Nix" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="400" />
+		<gear name="Analyze" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="100">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Browse" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="100">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Command" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="50">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Edit" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="100">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</gear>
+	<gear name="Foam Explosive" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Detonator Cap" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="75" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Knight Errant Self-Defence" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="14400">
+		<gear name="Activesoft" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Activesoft" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="240" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="240" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="120" />
+	<armor name="Form-Fitting Full-Body Suit" CalculatedCapacity="9" CapacityRemaining="5">
+		<armormod name="Ruthenium Polymer Coating" CalculatedCapacity="[1]" Cost="7500" />
+		<armormod name="Thermal Damping" CalculatedCapacity="[3]" Cost="1500" />
+	</armor>
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="5">
+		<armormod name="Nonconductivity" CalculatedCapacity="[3]" Cost="800" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Spur" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ingram Smartgun X" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+	</weapon>
+	<weapon name="FN HAR" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Katana" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ceramic Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ceramic Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Low" TotalCost="4000" TotalMonthlyCost="2000" />
+	<quality name="Low-Light Vision" MutantPoints="0" />
+	<quality name="Allergy (Common, Moderate)" MutantPoints="0" />
+	<quality name="Catlike" MutantPoints="1" />
+	<quality name="Poor Self Control (Compulsive - Low Danger)" MutantPoints="0" />
+	<quality name="Prejudiced (Common, Outspoken)" MutantPoints="0" />
+	<quality name="Restricted Gear (Rating 1)" MutantPoints="0" />
+	<quality name="Street Ninja" MutantPoints="0" />
+	<quality name="Poor Self Control (Vindictive)" MutantPoints="0" />
+</getters>

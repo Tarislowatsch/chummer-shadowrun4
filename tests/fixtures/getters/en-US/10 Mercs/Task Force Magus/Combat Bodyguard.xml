@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Combat Bodyguard" CyberwareEssence="4.4" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="18" ImpactArmorRating="16" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8 (11)" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Muscle Replacement" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Bone Lacing (Titanium)" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Monocle" CalculatedCapacity="3" CapacityRemaining="1" CalculatedCost="75">
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<armor name="Heavy Military Armor" CalculatedCapacity="20" CapacityRemaining="7">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Fire Resistance" CalculatedCapacity="[2]" Cost="500" />
+		<armormod name="Mobility Upgrade" CalculatedCapacity="[6]" Cost="7500" />
+		<armormod name="Nonconductivity" CalculatedCapacity="[3]" Cost="800" />
+		<armormod name="Quick Release" CalculatedCapacity="[2]" Cost="500" />
+	</armor>
+	<armor name="Military Helmet (Rating 4)" CalculatedCapacity="5" CapacityRemaining="5">
+		<gear name="Camera" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Flare Compensation" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Smartlink" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Firewall 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Response 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Signal 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="System 4" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Encrypt" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Titanium Bone Lacing" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Panther XXL" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Mossberg AM-CMDT" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Combat Axe" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Thermographic Vision" MutantPoints="0" />
+</getters>

@@ -19,7 +19,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void FixtureCountIsPinned()
 		{
-			Assert.Equal(398, Fixtures.RelativePaths().Count());
+			Assert.Equal(399, Fixtures.RelativePaths().Count());
 		}
 
 		[Fact]

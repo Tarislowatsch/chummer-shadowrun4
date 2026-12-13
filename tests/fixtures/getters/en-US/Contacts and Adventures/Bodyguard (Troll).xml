@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Bodyguard" CyberwareEssence="2.3" BiowareEssence="0.375" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="5 (6)" InitiativePasses="1 (2)" AstralInitiative="4" />
+	<cyberware name="Cybereyes Basic System Rating 2" CalculatedCapacity="8" CapacityRemaining="3">
+		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />
+		<cyberware name="Flare Compensation" CalculatedCapacity="[1]" CapacityRemaining="0" />
+		<cyberware name="Thermographic Vision" CalculatedCapacity="[2]" CapacityRemaining="0" />
+		<cyberware name="Vision Magnification" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	</cyberware>
+	<cyberware name="Wired Reflexes Rating 1" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Orthoskin" CalculatedCapacity="0" CapacityRemaining="0" />
+</getters>

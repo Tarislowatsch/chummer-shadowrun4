@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0.5" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="0" ImpactArmorRating="0" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="7" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Commlink" CalculatedCapacity="[2]" CapacityRemaining="0" />
+	<cyberware name="Datajack" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Voice Modulator" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1250" />
+		<gear name="Signal 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="150" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+			<gear name="System 3" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+		</gear>
+	</gear>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

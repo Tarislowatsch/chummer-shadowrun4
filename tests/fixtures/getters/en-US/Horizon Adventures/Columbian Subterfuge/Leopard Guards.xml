@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="12" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="10" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<armor name="Medium Military Armor" CalculatedCapacity="15" CapacityRemaining="11">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Nonconductivity" CalculatedCapacity="[2]" Cost="600" />
+		<armormod name="Mobility Upgrade" CalculatedCapacity="[2]" Cost="2500" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Cougar Fineblade Knife, Long" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Nitama NeMax" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+	</weapon>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Animal Empathy" MutantPoints="0" />
+	<quality name="Tough as Nails (Rating 2)" MutantPoints="2" />
+	<quality name="Adept" MutantPoints="0" />
+	<power name="Astral Perception" DoubledPoints="0" />
+	<power name="Combat Sense" DoubledPoints="0" />
+	<power name="Counterstrike" DoubledPoints="0" />
+	<power name="Critical Strike" DoubledPoints="0" />
+	<power name="Elemental Strike" DoubledPoints="0" />
+	<power name="Empathic Healing" DoubledPoints="0" />
+	<power name="Mystic Armor" DoubledPoints="0" />
+	<power name="Nerve Strike" DoubledPoints="0" />
+</getters>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Fire Team Trooper" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="16" ImpactArmorRating="14" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="8" />
+	<gear name="Grenade: Fragmentation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="140" />
+	<gear name="Goggles" CalculatedCapacity="4" CapacityRemaining="0" CalculatedCost="200">
+		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Image Link" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+	</gear>
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Microphone" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Ammunition Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+	<gear name="Smart Pouch System, Combat Load Vest" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Smart Pouch System, Ration Pouch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Smart Pouch System, Smart Canteen" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="5" />
+	<gear name="Survival Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="480" />
+	<gear name="Minigrenade: Fragmentation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="80" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<armor name="Medium Military Armor" CalculatedCapacity="15" CapacityRemaining="3">
+		<armormod name="Biomonitor" CalculatedCapacity="[0]" Cost="0" />
+		<armormod name="Chemical Protection" CalculatedCapacity="[2]" Cost="250" />
+		<armormod name="Fire Resistance" CalculatedCapacity="[1]" Cost="200" />
+		<armormod name="Mobility Upgrade" CalculatedCapacity="[4]" Cost="5000" />
+		<armormod name="Quick Release" CalculatedCapacity="[2]" Cost="500" />
+		<armormod name="Thermal Damping" CalculatedCapacity="[3]" Cost="1500" />
+	</armor>
+	<armor name="Military Helmet (Rating 5)" CalculatedCapacity="5" CapacityRemaining="5">
+		<gear name="Camera" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Flare Compensation" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Image Link" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Smartlink" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Signal 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+		<gear name="Encrypt" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade: Fragmentation" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Colt M23" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Imaging Scope">
+			<gear name="Thermographic" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+			<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+			<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		</accessory>
+	</weapon>
+	<weapon name="Colt M22A3" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Imaging Scope">
+			<gear name="Smartlink" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="500" />
+			<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		</accessory>
+		<weapon name="Colt M22A3 Grenade Launcher" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	</weapon>
+	<weapon name="Enfield GL-67 Grenade Launcher" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Airburst Link" />
+		<accessory name="Stock" />
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="Ares MP-LMG" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Hip Pad Bracing System" />
+		<accessory name="Smartgun System, External" />
+	</weapon>
+	<weapon name="SIG Sauer 574" SlotsRemaining="5" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Bipod" />
+		<accessory name="Imaging Scope">
+			<gear name="Vision Magnification" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
+		</accessory>
+	</weapon>
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Cougar Fineblade Knife, Long" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Minigrenade: Fragmentation" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+</getters>

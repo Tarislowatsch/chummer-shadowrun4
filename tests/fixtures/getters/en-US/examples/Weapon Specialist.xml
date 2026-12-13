@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Weapon Specialist" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="7 (6)" InitiativePasses="1" AstralInitiative="6" />
+	<gear name="Grenade: Flash-Pak" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1000" />
+	<gear name="Tool Facility" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100000" />
+	<gear name="Tool Kit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="3000" />
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Novatech Airware" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1250">
+		<gear name="Renraku Ichi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	</gear>
+	<gear name="Sim Module (Cold)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Contact Lenses" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Image Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="25" />
+		<gear name="Smartlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	</gear>
+	<gear name="Analyze" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Browse" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Command" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Edit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Ammo: Bolt" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Grenade: Fragmentation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="350" />
+	<gear name="Ammo: Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="240" />
+	<gear name="Throwing: Shuriken" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Throwing: Throwing Knife" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<weapon name="Grenade: Flash-Pak" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Combat Axe" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Katana" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Katana" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Medium Crossbow" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Grenade: Fragmentation" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Quick-Draw Holster" />
+	</weapon>
+	<weapon name="Yamaha Sakura Fubuki" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Stock" />
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Concealable Holster" />
+	</weapon>
+	<weapon name="Walter MA-2100" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Stock" />
+		<accessory name="Shock Pad" />
+	</weapon>
+	<weapon name="Aztechnology Striker" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Survival Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Stun Baton" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Shuriken" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Throwing Knife" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Middle" TotalCost="5000" TotalMonthlyCost="5000" />
+	<quality name="Guts" MutantPoints="0" />
+	<quality name="Lucky" MutantPoints="0" />
+	<quality name="Addiction (Mild)" MutantPoints="0" />
+	<quality name="Allergy (Common, Mild)" MutantPoints="0" />
+</getters>

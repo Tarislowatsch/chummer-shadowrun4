@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Azadeh" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="8" ImpactArmorRating="6" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="11 (14)" InitiativePasses="1 (4)" AstralInitiative="10" />
+	<gear name="Minigrenade: Fragmentation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="70" />
+	<gear name="Minigrenade: High Explosive" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="90" />
+	<gear name="Minigrenade: Flash-Bang" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0" />
+	<gear name="Ammo: EX-Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="380" />
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="144" />
+	<gear name="Ammo: Explosive Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="330" />
+	<gear name="Ammo: Gel Rounds" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Ammo: Stick-n-Shock" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="800" />
+	<gear name="Spare Clip" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+	<gear name="Biomonitor" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="300" />
+	<gear name="Fairlight Caliban" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="8000">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500">
+			<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+			<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		</gear>
+		<gear name="Nanopaste Trodes" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+		<gear name="Satellite Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+		<gear name="Analyze" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Browse" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Command" CalculatedCapacity="1" CapacityRemaining="1" CalculatedCost="100">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Edit" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="400">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</gear>
+	<gear name="Custom Commlink" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+		<gear name="Response 1" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="250" />
+		<gear name="Signal 2" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="50" />
+		<gear name="Custom Commlink OS" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Firewall 1" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+			<gear name="System 1" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+		</gear>
+	</gear>
+	<gear name="Fake License" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="6000" />
+	<gear name="Medkit" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="600" />
+	<gear name="Medkit Supplies" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<gear name="Nanopaste Disguise (Small Container)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
+	<gear name="Stimulant Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1200" />
+	<gear name="Tranq Patch" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1280" />
+	<armor name="Armor Jacket" CalculatedCapacity="12" CapacityRemaining="12" />
+	<armor name="Chameleon Suit" CalculatedCapacity="9" CapacityRemaining="3">
+		<armormod name="Thermal Damping" CalculatedCapacity="[5]" Cost="3000" />
+	</armor>
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Alpha" SlotsRemaining="-1" AmmoSlots="1" ModMultiplier="1">
+		<weapon name="Ares Alpha Grenade Launcher" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	</weapon>
+	<weapon name="HK Urban Combat" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Colt Government 2066" SlotsRemaining="3" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Blacktooth Dagger" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Shock Glove" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Minigrenade: Fragmentation" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Minigrenade: High Explosive" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Minigrenade: Flash-Bang" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Adept" MutantPoints="0" />
+	<quality name="Common Sense" MutantPoints="0" />
+	<quality name="Drake" MutantPoints="0" />
+	<quality name="Distinctive Style" MutantPoints="0" />
+	<quality name="First Impression" MutantPoints="0" />
+	<quality name="Guts" MutantPoints="1" />
+	<quality name="Trustworthy (Skill Group)" MutantPoints="0" />
+	<quality name="Will to Live (Rating 1)" MutantPoints="0" />
+	<quality name="Magic Resistance (Rating 2)" MutantPoints="0" />
+	<quality name="The Warrior's Way" MutantPoints="0" />
+	<power name="Improved Reflexes 3" DoubledPoints="0" />
+	<power name="Combat Sense" DoubledPoints="0" />
+	<power name="Counterstrike" DoubledPoints="0" />
+	<power name="Critical Strike" DoubledPoints="0" />
+	<power name="Killing Hands" DoubledPoints="0" />
+	<power name="Magic Sense" DoubledPoints="0" />
+	<power name="Motion Sense" DoubledPoints="0" />
+	<power name="Traceless Walk" DoubledPoints="0" />
+</getters>

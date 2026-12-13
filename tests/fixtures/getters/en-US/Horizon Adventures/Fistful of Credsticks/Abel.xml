@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="" CyberwareEssence="1.74" BiowareEssence="0.2" EssenceHole="0" BallisticArmorRating="7" ImpactArmorRating="7" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="-1" Initiative="9" InitiativePasses="1" AstralInitiative="8" />
+	<cyberware name="Cerebral Booster" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Control Rig" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Encephalon Rating 1" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Orientation System" CalculatedCapacity="[1]" CapacityRemaining="0" />
+	<cyberware name="Reaction Enhancers" CalculatedCapacity="0" CapacityRemaining="0" />
+	<cyberware name="Touch Link" CalculatedCapacity="0" CapacityRemaining="0" />
+	<gear name="Erika Elite" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500">
+		<gear name="Novatech Navi" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="1500" />
+		<gear name="System 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		<gear name="Response 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+		<gear name="Firewall 5" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="2500" />
+		<gear name="Armor" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Attack" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Biofeedback Filter" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Black Hammer" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Blackout" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Corrupt" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Data Bomb" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Decrypt" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Defuse" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Disarm" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Exploit" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Medic" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Nuke" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Sniffer" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+		<gear name="Spoof" CalculatedCapacity="2" CapacityRemaining="2" CalculatedCost="5000">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="60" />
+	<armor name="SecureTech Leg and Arm Casings" CalculatedCapacity="6" CapacityRemaining="6" />
+	<armor name="Urban Explorer Jumpsuit" CalculatedCapacity="6" CapacityRemaining="6" />
+	<weapon name="Unarmed Attack" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<weapon name="Ares Predator IV" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1" />
+	<vehicle name="Cyberspace Designs Dragonfly (Minidrone)" SlotsUsed="0" MaxArmor="20">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+		<gear name="Minidrone Sensor" CalculatedCapacity="3" CapacityRemaining="3" CalculatedCost="0" />
+		<gear name="Targeting" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</vehicle>
+	<vehicle name="Cyberspace Designs Dragonfly (Minidrone)" SlotsUsed="0" MaxArmor="20">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+		<gear name="Minidrone Sensor" CalculatedCapacity="3" CapacityRemaining="3" CalculatedCost="0" />
+		<gear name="Targeting" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</vehicle>
+	<vehicle name="Cyberspace Designs Dragonfly (Minidrone)" SlotsUsed="0" MaxArmor="20">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+		<gear name="Minidrone Sensor" CalculatedCapacity="3" CapacityRemaining="3" CalculatedCost="0" />
+		<gear name="Targeting" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</vehicle>
+	<vehicle name="Cyberspace Designs Dragonfly (Minidrone)" SlotsUsed="0" MaxArmor="20">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+		<gear name="Minidrone Sensor" CalculatedCapacity="3" CapacityRemaining="3" CalculatedCost="0" />
+		<gear name="Targeting" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</vehicle>
+	<vehicle name="Cyberspace Designs Dragonfly (Minidrone)" SlotsUsed="0" MaxArmor="20">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+		<gear name="Minidrone Sensor" CalculatedCapacity="3" CapacityRemaining="3" CalculatedCost="0" />
+		<gear name="Targeting" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</vehicle>
+	<vehicle name="Cyberspace Designs Dragonfly (Minidrone)" SlotsUsed="0" MaxArmor="20">
+		<vehiclemod name="Improved Takeoff and Landing Level 2" />
+		<gear name="Minidrone Sensor" CalculatedCapacity="3" CapacityRemaining="3" CalculatedCost="0" />
+		<gear name="Targeting" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="0">
+			<gear name="Copy Protection" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+			<gear name="Registration" CalculatedCapacity="[0]" CapacityRemaining="0" CalculatedCost="0" />
+		</gear>
+	</vehicle>
+	<vehicle name="Toyota Gopher (Heavy-Duty Pickup)" SlotsUsed="0" MaxArmor="20">
+		<gear name="Vehicle Sensor" CalculatedCapacity="12" CapacityRemaining="12" CalculatedCost="0" />
+	</vehicle>
+	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
+	<quality name="Black Market Pipeline" MutantPoints="0" />
+	<quality name="Gearhead (Vehicle)" MutantPoints="0" />
+	<quality name="Media Junkie (Mild)" MutantPoints="0" />
+	<quality name="SINner (Criminal)" MutantPoints="0" />
+</getters>
