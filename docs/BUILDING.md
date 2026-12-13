@@ -279,14 +279,10 @@ compares its print with the same baseline. It never writes a baseline.
 `tests/fixtures/getters/en-US/`. It holds the getters that the forms read but
 no print shows, such as capacities, essence, armor encumbrance and initiative.
 
-- The list of getters is kept by hand in `GetterBaseline.cs`. A getter with a
-  dialog or a side effect must stay out of it.
-- A getter that throws is written as `throws <exception type>`, so the
-  baseline pins it instead of failing.
+- The list of getters and its rules live in `GetterBaseline.cs`.
 - The accept variable above writes these files too. Review them with
   `git diff tests/fixtures/getters`.
-- No fixture turns on an armor encumbrance option, so
-  `AnEncumbranceOptionChangesThePenalty` switches each one on after loading.
+- `AnEncumbranceOptionChangesThePenalty` covers the armor encumbrance options.
 
 ### Form net
 
