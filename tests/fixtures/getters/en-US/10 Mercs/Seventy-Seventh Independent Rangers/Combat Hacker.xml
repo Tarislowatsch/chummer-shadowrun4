@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <getters>
-	<character name="" CyberwareEssence="1.7" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="12" BallisticArmorEncumbrance="1" ImpactArmorEncumbrance="0" Initiative="9 (11)" InitiativePasses="1" AstralInitiative="8" />
+	<character name="" CyberwareEssence="1.7" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="14" ImpactArmorRating="12" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9 (11)" InitiativePasses="1" AstralInitiative="8" />
 	<cyberware name="Cybereyes Basic System" CalculatedCapacity="8" CapacityRemaining="1">
 		<cyberware name="Eye Recording Unit" CalculatedCapacity="[*]" CapacityRemaining="0" />
 		<cyberware name="Image Link" CalculatedCapacity="[*]" CapacityRemaining="0" />

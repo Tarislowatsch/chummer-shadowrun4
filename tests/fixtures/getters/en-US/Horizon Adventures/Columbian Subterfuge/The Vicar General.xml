@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <getters>
-	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="10" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="1" Initiative="9" InitiativePasses="1" AstralInitiative="10" />
+	<character name="" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="12" ImpactArmorRating="10" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="9" InitiativePasses="1" AstralInitiative="10" />
 	<gear name="Blood Fetish" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="500" />
 	<gear name="Sustaining Focus (Health)" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="20000" />
 	<gear name="Weapon Focus" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="40000" />

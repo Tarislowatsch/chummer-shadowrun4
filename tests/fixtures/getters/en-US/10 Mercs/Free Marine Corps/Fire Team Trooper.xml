@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <getters>
-	<character name="Fire Team Trooper" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="16" ImpactArmorRating="14" BallisticArmorEncumbrance="1" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="8" />
+	<character name="Fire Team Trooper" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="16" ImpactArmorRating="14" BallisticArmorEncumbrance="0" ImpactArmorEncumbrance="0" Initiative="8" InitiativePasses="1" AstralInitiative="8" />
 	<gear name="Grenade: Fragmentation" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="140" />
 	<gear name="Goggles" CalculatedCapacity="4" CapacityRemaining="0" CalculatedCost="200">
 		<gear name="Low Light" CalculatedCapacity="[1]" CapacityRemaining="0" CalculatedCost="100" />
