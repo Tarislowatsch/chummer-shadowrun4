@@ -30,6 +30,10 @@ namespace Chummer.GoldenMaster.Tests
 		public static string GetterRoot =>
 			Path.Combine(Fixtures.RepoRoot, "tests", "fixtures", "getters");
 
+		// The build point labels of frmCreate, one file per fixture that opens there.
+		public static string BuildPointRoot =>
+			Path.Combine(Fixtures.RepoRoot, "tests", "fixtures", "form-build-points");
+
 		public static string PathFor(string relativePath, CultureInfo culture)
 		{
 			return PathFor(Root, relativePath, culture);
