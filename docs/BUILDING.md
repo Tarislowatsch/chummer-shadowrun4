@@ -342,7 +342,8 @@ processes at once, and CI uses it in both build jobs:
 - **`Platform` is passed explicitly**, so the build does not depend on how a
   given MSBuild version resolves a default.
 - **The golden master runs in four processes** within each build job, see
-  "Golden master in parts". That brings it from about 195 s to 60–110 s.
+  "Golden master in parts". It then takes as long as its slowest part, not as
+  long as all parts in a row.
 - **The form net runs in its own job**, `form net`, split into three shards that
   run in parallel. It builds Debug only: Release runs the same form code.
 - **What crashed a test host** is reported in both jobs. When a job fails, CI

@@ -82,8 +82,8 @@ namespace Chummer.GoldenMaster.Tests
 			character.MugshotStore = mugshots;
 			character.FileName = path;
 			if (!character.Load())
-				throw new InvalidOperationException("Character.Load returned false for " + path
-					+ ".");
+				throw new InvalidOperationException("Character.Load returned false for "
+					+ path + ".");
 			return character;
 		}
 

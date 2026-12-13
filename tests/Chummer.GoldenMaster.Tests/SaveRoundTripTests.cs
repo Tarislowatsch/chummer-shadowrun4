@@ -15,6 +15,10 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(Fixtures.Characters), MemberType = typeof(Fixtures))]
 		public void ASavedFixturePrintsLikeItsBaseline(string relativePath)
 		{
+			// PrintTests pins a known print failure: the round trip could only throw on it.
+			if (PrintTests.KnownPrintFailures.ContainsKey(relativePath))
+				return;
+
 			string saved = Path.Combine(scratchDirectory, Guid.NewGuid().ToString("N") + ".chum");
 			try
 			{
