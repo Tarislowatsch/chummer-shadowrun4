@@ -2131,45 +2131,9 @@ namespace Chummer
 				int intModifier = 0;
 				foreach (Improvement objImprovement in _objCharacter.Improvements)
 				{
-					if (objImprovement.AddToRating && objImprovement.Enabled)
-					{
-						// Improvement for an individual Skill.
-						if (!_blnExoticSkill)
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName)
-								intModifier += objImprovement.Value;
-						}
-						else
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName + " (" + _strSkillSpec + ")")
-								intModifier += objImprovement.Value;
-						}
-
-						// Improvement for a Skill Group.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillGroup && objImprovement.ImprovedName == _strSkillGroup)
-						{
-							if (!objImprovement.Exclude.Contains(_strName) && !objImprovement.Exclude.Contains(_strSkillCategory))
-								intModifier += objImprovement.Value;
-						}
-						// Improvement for a Skill Category.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillCategory && objImprovement.ImprovedName == _strSkillCategory)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-								intModifier += objImprovement.Value;
-						}
-						// Improvement for a Skill linked to an Attribute.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillAttribute && objImprovement.ImprovedName == _strAttribute)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-								intModifier += objImprovement.Value;
-						}
-						// Improvement for Enhanced Articulation
-						if (_strSkillCategory == "Physical Active" && (_strAttribute == "BOD" || _strAttribute == "AGI" || _strAttribute == "REA" || _strAttribute == "STR"))
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.EnhancedArticulation)
-								intModifier += objImprovement.Value;
-						}
-					}
+					bool blnGroups;
+					if (objImprovement.AddToRating && objImprovement.Enabled && AppliesToSkill(objImprovement, false, true, out blnGroups))
+						intModifier += objImprovement.Value;
 				}
 
 				return intModifier;
@@ -2215,14 +2179,15 @@ namespace Chummer
 				if (objImprovement.AddToRating || !objImprovement.Enabled || objImprovement.Custom != blnCustom)
 					continue;
 				bool blnGroups;
-				if (AppliesToDicePool(objImprovement, blnCustom, out blnGroups))
+				if (AppliesToSkill(objImprovement, blnCustom, false, out blnGroups))
 					objRule.Add(objImprovement, objImprovement.Value, blnGroups ? objImprovement.UniqueName : "");
 			}
 			return objRule.Apply(blnCustom ? StackingRule.Mode.GroupsDropped : StackingRule.Mode.PrecedenceReplaces, _objCharacter.Options);
 		}
 
-		// Only these targets group: the custom pass groups the skill itself alone.
-		private bool AppliesToDicePool(Improvement objImprovement, bool blnCustom, out bool blnGroups)
+		// - only these targets group: the custom pass groups the skill itself alone
+		// - only the rating drops a skill group by the skill's category
+		private bool AppliesToSkill(Improvement objImprovement, bool blnCustom, bool blnRating, out bool blnGroups)
 		{
 			blnGroups = false;
 			switch (objImprovement.ImproveType)
@@ -2233,7 +2198,8 @@ namespace Chummer
 					blnGroups = true;
 					return objImprovement.ImprovedName == _strName;
 				case Improvement.ImprovementType.SkillGroup:
-					return objImprovement.ImprovedName == _strSkillGroup && !objImprovement.Exclude.Contains(_strName);
+					return objImprovement.ImprovedName == _strSkillGroup && !objImprovement.Exclude.Contains(_strName)
+						&& !(blnRating && objImprovement.Exclude.Contains(_strSkillCategory));
 				case Improvement.ImprovementType.SkillCategory:
 					blnGroups = !blnCustom;
 					return objImprovement.ImprovedName == _strSkillCategory && !objImprovement.Exclude.Contains(_strName);

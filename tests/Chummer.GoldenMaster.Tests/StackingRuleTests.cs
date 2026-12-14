@@ -341,6 +341,14 @@ namespace Chummer.GoldenMaster.Tests
 				Skill skill = entry.Value(character);
 				foreach (Improvement improvement in character.Improvements)
 					improvement.AddToRating = true;
+				// - a dice pool entry and a disabled one on the skill itself: neither counts
+				Improvement own = character.Improvements[0];
+				Improvement pool = T(own.ImproveType, own.ImprovedName, 8);
+				Improvement disabled = T(own.ImproveType, own.ImprovedName, 16);
+				disabled.AddToRating = true;
+				disabled.Enabled = false;
+				character.Improvements.Add(pool);
+				character.Improvements.Add(disabled);
 				actual.Add(entry.Key, skill.RatingModifiers.ToString(CultureInfo.InvariantCulture));
 			}
 
