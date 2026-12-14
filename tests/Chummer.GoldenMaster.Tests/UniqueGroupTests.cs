@@ -39,13 +39,8 @@ namespace Chummer.GoldenMaster.Tests
 				{ "ToolTip precedence1", "REA (1) + Booster1 (1) + Booster3 (3) + Ballistic Encumbrance (-1) + Impact Encumbrance (-2)" },
 				{ "AttributeModifiers A", "2" },
 				{ "ToolTip A", "REA (1) + Other2 (2) + Booster3 (3) + Ballistic Encumbrance (-1) + Impact Encumbrance (-2)" },
-				// two ungrouped bonuses (+2, +1) against one booster (+1)
-				{ "AttributeModifiers precedence0 below ungrouped", "3" },
-				{ "AttributeModifiers precedence1 below ungrouped", "3" },
-				{ "AttributeValueModifiers precedence0 below ungrouped", "3" },
-				{ "AttributeValueModifiers precedence1 below ungrouped", "3" },
-				{ "ToolTip precedence0 below ungrouped", "REA (1) + Other2 (2) + Other1 (1)" },
-				{ "ToolTip precedence1 below ungrouped", "REA (1) + Other2 (2) + Other1 (1)" },
+				// - two ungrouped bonuses (+2, +1) against one booster (+1)
+				// - without the house rule: StackingRuleTests, "precedence0/1 below ungrouped"
 				{ "AttributeModifiers precedence0 below ungrouped, house rule", "1" },
 				{ "AttributeModifiers precedence1 below ungrouped, house rule", "1" },
 				{ "AttributeValueModifiers precedence0 below ungrouped, house rule", "1" },
@@ -89,15 +84,14 @@ namespace Chummer.GoldenMaster.Tests
 				actual.Add("AttributeModifiers " + group, character.REA.AttributeModifiers.ToString());
 				actual.Add("ToolTip " + group, character.REA.ToolTip());
 			}
-			foreach (bool houseRule in new[] { false, true })
 			foreach (string group in new[] { "precedence0", "precedence1" })
 			{
-				string key = group + " below ungrouped" + (houseRule ? ", house rule" : "");
-				Character character = NextToUngrouped(group, "REA", houseRule, 2, 1);
+				string key = group + " below ungrouped, house rule";
+				Character character = NextToUngrouped(group, "REA", true, 2, 1);
 				actual.Add("AttributeModifiers " + key, character.REA.AttributeModifiers.ToString());
 				actual.Add("ToolTip " + key, character.REA.ToolTip());
 				actual.Add("AttributeValueModifiers " + key,
-					NextToUngrouped(group, "REABase", houseRule, 2, 1).REA.AttributeValueModifiers.ToString());
+					NextToUngrouped(group, "REABase", true, 2, 1).REA.AttributeValueModifiers.ToString());
 			}
 			foreach (string group in new[] { "precedence0", "precedence1" })
 				actual.Add("ToolTip " + group + " tie", NextToUngrouped(group, "REA", false, 1).REA.ToolTip());
