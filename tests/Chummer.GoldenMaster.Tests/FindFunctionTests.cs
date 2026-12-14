@@ -115,6 +115,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "node beside a node", "null" },
 				// - Tag.ToString() on a node without a tag
 				{ "node after an untagged node", "throws NullReferenceException" },
+				{ "node below an untagged node", "throws NullReferenceException" },
 			};
 
 		private static readonly IReadOnlyDictionary<string, Func<Tree, string>> Cases =
@@ -216,6 +217,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "node below a node", t => Label(t.Find.FindNode("N1a-i", t.Nodes.Nodes[0])) },
 				{ "node beside a node", t => Label(t.Find.FindNode("N2", t.Nodes.Nodes[0])) },
 				{ "node after an untagged node", t => Throws(() => Label(t.Find.FindNode("N3", t.UntaggedNodes))) },
+				{ "node below an untagged node", t => Throws(() => Label(t.Find.FindNode("N4a", t.UntaggedChildParent))) },
 			};
 
 		public static IEnumerable<object[]> CaseNames()
@@ -287,6 +289,7 @@ namespace Chummer.GoldenMaster.Tests
 			internal readonly string WeaponId = Guid.NewGuid().ToString();
 			internal readonly TreeView Nodes = new TreeView();
 			internal readonly TreeView UntaggedNodes = new TreeView();
+			internal TreeNode UntaggedChildParent;
 
 			internal Tree()
 			{
@@ -316,7 +319,7 @@ namespace Chummer.GoldenMaster.Tests
 				NewGear("V1-Mod-W-Acc-G", NewAccessory("V1-Mod-W-Acc", v1ModWeapon).Gear);
 				Named("V1-Mod-W-Mod", new WeaponMod(_character), v1ModWeapon.WeaponMods);
 				Cyberware v1ModCyberware = NewCyberware("V1-Mod-C", v1Mod.Cyberware);
-				Named("V1-Mod-C-c", new Cyberware(_character), v1ModCyberware.Children);
+				NewCyberware("V1-Mod-C-c", v1ModCyberware.Children);
 				NewGear("V1-Mod-C-G", v1ModCyberware.Gear);
 				Vehicle v2 = Named("V2", new Vehicle(_character), Vehicles);
 				NewGear("V2-G", v2.Gear);
@@ -324,10 +327,9 @@ namespace Chummer.GoldenMaster.Tests
 				NewAccessory("V2-W-Acc", v2Weapon);
 				Named("V2-W-Mod", new WeaponMod(_character), v2Weapon.WeaponMods);
 				VehicleMod v2Mod = Named("V2-Mod", new VehicleMod(_character), v2.Mods);
-				Named("V2-Mod-C", new Cyberware(_character), v2Mod.Cyberware);
+				NewCyberware("V2-Mod-C", v2Mod.Cyberware);
 				// - a mod without cyberware: FindCyberwareGear returns a nameless Gear
-				VehicleMod v2Mount = Named("V2-Mount", new VehicleMod(_character), v2.Mods);
-				NewWeapon("V2-Mount-W", v2Mount.Weapons);
+				Named("V2-Bare", new VehicleMod(_character), v2.Mods);
 
 				Armor a1 = Named("A1", new Armor(_character), Armor);
 				NewGear("A1-G-c", NewGear("A1-G", a1.Gear).Children);
@@ -335,12 +337,12 @@ namespace Chummer.GoldenMaster.Tests
 				Named("A2-Mod", new ArmorMod(_character), a2.ArmorMods);
 				NewGear("A2-G", a2.Gear);
 
-				Cyberware c1 = Named("C1", new Cyberware(_character), Cyberware);
-				Cyberware c1Child = Named("C1-Child", new Cyberware(_character), c1.Children);
-				Cyberware c1Grand = Named("C1-Grand", new Cyberware(_character), c1Child.Children);
+				Cyberware c1 = NewCyberware("C1", Cyberware);
+				Cyberware c1Child = NewCyberware("C1-Child", c1.Children);
+				Cyberware c1Grand = NewCyberware("C1-Grand", c1Child.Children);
 				NewGear("C1-Child-G", c1Child.Gear);
 				NewGear("C1-Grand-G", c1Grand.Gear);
-				Cyberware c2 = Named("C2", new Cyberware(_character), Cyberware);
+				Cyberware c2 = NewCyberware("C2", Cyberware);
 				NewGear("C2-G", c2.Gear);
 
 				Weapon w1 = NewWeapon("W1", Weapons);
@@ -384,6 +386,9 @@ namespace Chummer.GoldenMaster.Tests
 				NewNode("N2", Nodes.Nodes);
 				UntaggedNodes.Nodes.Add(new TreeNode { Name = "untagged" });
 				NewNode("N3", UntaggedNodes.Nodes);
+				UntaggedChildParent = NewNode("N4", UntaggedNodes.Nodes);
+				UntaggedChildParent.Nodes.Add(new TreeNode { Name = "untagged child" });
+				NewNode("N4a", UntaggedChildParent.Nodes);
 			}
 
 			private static TreeNode NewNode(string name, TreeNodeCollection holder)
