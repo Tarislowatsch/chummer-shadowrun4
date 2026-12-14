@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Chummer
 {
@@ -67,7 +68,7 @@ namespace Chummer
 		}
 
 		// The entries that make up Value, in the order a tooltip lists them.
-		public List<Entry> Listed
+		public IReadOnlyList<Entry> Listed
 		{
 			get
 			{
@@ -108,6 +109,10 @@ namespace Chummer
 					if (_lstGroups.Contains("precedence0"))
 						Replace(Highest("precedence0"));
 					break;
+				case Mode.GroupsDropped:
+					break;
+				default:
+					throw new ArgumentOutOfRangeException("eMode", eMode, "A new mode needs its own case.");
 			}
 			_intValue += Sum(_lstKept);
 			_lstListed.AddRange(_lstKept);
@@ -169,18 +174,20 @@ namespace Chummer
 			return objPicked;
 		}
 
-		// The first of equal highest entries is the one listed.
+		// - the first of equal highest entries is the one listed
+		// - a group without entries adds nothing
 		private Picked Highest(string strGroup)
 		{
-			Entry objHighest = null;
+			Picked objPicked = new Picked();
 			foreach (KeyValuePair<string, Entry> objPair in _lstGrouped)
 			{
-				if (objPair.Key == strGroup && (objHighest == null || objPair.Value.Value > objHighest.Value))
-					objHighest = objPair.Value;
+				if (objPair.Key == strGroup && (objPicked.Entries.Count == 0 || objPair.Value.Value > objPicked.Value))
+				{
+					objPicked.Value = objPair.Value.Value;
+					objPicked.Entries.Clear();
+					objPicked.Entries.Add(objPair.Value);
+				}
 			}
-			Picked objPicked = new Picked();
-			objPicked.Value = objHighest.Value;
-			objPicked.Entries.Add(objHighest);
 			return objPicked;
 		}
 

@@ -323,8 +323,8 @@ namespace Chummer.GoldenMaster.Tests
 			sums.AssertOnlyKnownApart();
 		}
 
-		// - Gymnastics: AGI, Physical Active, Athletics, so Enhanced Articulation applies
-		// - Disguise: INT, so it does not
+		// - Gymnastics: AGI, Physical Active, Athletics
+		// - Disguise: INT
 		private static readonly KeyValuePair<string, Func<Character, Skill>>[] SkillTargetCases =
 		{
 			Target("zero bonus", Gymnastics, T(Improvement.ImprovementType.Skill, "Gymnastics", 0)),
