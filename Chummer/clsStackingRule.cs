@@ -109,7 +109,7 @@ namespace Chummer
 				case Mode.GroupsDropped:
 					break;
 				default:
-					throw new ArgumentOutOfRangeException("eMode", eMode, "A new mode needs its own case.");
+					throw new ArgumentOutOfRangeException("eMode");
 			}
 			_intValue += Sum(_lstKept);
 			_lstListed.AddRange(_lstKept);

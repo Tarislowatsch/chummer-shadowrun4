@@ -89,6 +89,11 @@ namespace Chummer.GoldenMaster.Tests
 				{ "armor penalty on base, precedence0", "3" },
 				// - the custom pass spares none either: it stays where the loop met it
 				{ "armor penalty custom, tooltip", "REA (1) + -1 (-1) + A2 (2)" },
+				// - the tooltip lists no base entry
+				{ "value and base, tooltip", "REA (1) + 1 (1)" },
+				{ "armor penalty, precedence0", "2 | REA (1) + precedence03 (3) + -1 (-1)" },
+				// - a tie goes to precedence
+				{ "precedence0 tie with ungrouped, tooltip", "REA (1) + precedence02 (2)" },
 			};
 
 		// - ValueOf alone: its parameters and its special cases
@@ -206,6 +211,12 @@ namespace Chummer.GoldenMaster.Tests
 			Read = character => character.REA.AttributeModifiers.ToString(),
 		};
 
+		private static readonly Copy AttributeValueModifiers = new Copy
+		{
+			Type = Improvement.ImprovementType.Attribute, Target = "REABase",
+			Read = character => character.REA.AttributeValueModifiers.ToString(),
+		};
+
 		private static readonly Copy DicePoolModifiers = new Copy
 		{
 			Type = Improvement.ImprovementType.Skill, Target = "Disguise",
@@ -220,11 +231,7 @@ namespace Chummer.GoldenMaster.Tests
 				Read = character => new ImprovementManager(character).ValueOf(Reach, false, "Pistols").ToString(),
 			},
 			AttributeModifiers,
-			new Copy
-			{
-				Type = Improvement.ImprovementType.Attribute, Target = "REABase",
-				Read = character => character.REA.AttributeValueModifiers.ToString(),
-			},
+			AttributeValueModifiers,
 			DicePoolModifiers,
 		};
 
@@ -322,6 +329,48 @@ namespace Chummer.GoldenMaster.Tests
 			PinnedLines.AssertEqual("Skill targets differ from the pin", PinnedSkillTargets, actual);
 			sums.AssertOnlyKnownApart();
 		}
+
+		[Fact]
+		public void SkillRatingTargetsArePinned()
+		{
+			Dictionary<string, string> actual = new Dictionary<string, string>(StringComparer.Ordinal);
+			foreach (KeyValuePair<string, Func<Character, Skill>> entry in SkillTargetCases)
+			{
+				Character character = new Character();
+				Skill skill = entry.Value(character);
+				foreach (Improvement improvement in character.Improvements)
+					improvement.AddToRating = true;
+				actual.Add(entry.Key, skill.RatingModifiers.ToString(CultureInfo.InvariantCulture));
+			}
+
+			PinnedLines.AssertEqual("Skill rating targets differ from the pin", PinnedSkillRatings, actual);
+		}
+
+		// - case -> RatingModifiers, with every entry of the case added to the rating
+		private static readonly IReadOnlyDictionary<string, string> PinnedSkillRatings =
+			new Dictionary<string, string>(StringComparer.Ordinal)
+			{
+				{ "zero bonus", "1" },
+				{ "skill group", "3" },
+				{ "skill group excluded", "1" },
+				// - the dice pool keeps this group: it checks the skill name only
+				{ "skill group excluded by category", "1" },
+				{ "skill group grouped", "3" },
+				{ "skill category", "3" },
+				{ "skill category excluded", "1" },
+				{ "skill category grouped", "3" },
+				{ "skill attribute", "3" },
+				{ "skill attribute excluded", "1" },
+				{ "skill attribute grouped", "3" },
+				// - the rating stacks no group
+				{ "precedence0 tie", "5" },
+				{ "enhanced articulation", "3" },
+				{ "enhanced articulation, BOD skill", "3" },
+				{ "enhanced articulation, REA skill", "3" },
+				{ "enhanced articulation, STR skill", "3" },
+				{ "enhanced articulation, INT skill", "1" },
+				{ "exotic", "3" },
+			};
 
 		// - Gymnastics: AGI, Physical Active, Athletics
 		// - Disguise: INT
@@ -460,8 +509,24 @@ namespace Chummer.GoldenMaster.Tests
 			Character customArmor = With(true, Entry(AttributeType, -1, name: "REA", source: Armor),
 				Entry(AttributeType, 2, "A", "REA"));
 			actual.Add("armor penalty custom, tooltip", customArmor.REA.ToolTip());
+			actual.Add("value and base, tooltip", both.REA.ToolTip());
+
+			Character armor = With(false, Entry(AttributeType, -1, name: "REA", source: Armor),
+				Entry(AttributeType, 3, "precedence0", "REA"));
+			actual.Add("armor penalty, precedence0", armor.REA.AttributeModifiers + " | " + armor.REA.ToolTip());
+
+			Character tie = With(false, Entry(AttributeType, 2, name: "REA"), Entry(AttributeType, 2, "precedence0", "REA"));
+			actual.Add("precedence0 tie with ungrouped, tooltip", tie.REA.ToolTip());
 
 			PinnedLines.AssertEqual("Attribute parts differ from the pin", PinnedAttributeParts, actual);
+		}
+
+		[Fact]
+		public void UnknownModeThrows()
+		{
+			ArgumentOutOfRangeException thrown = Assert.Throws<ArgumentOutOfRangeException>(
+				() => new StackingRule().Apply((StackingRule.Mode)99, null));
+			Assert.Equal("eMode", thrown.ParamName);
 		}
 
 		private const Improvement.ImprovementType AttributeType = Improvement.ImprovementType.Attribute;
