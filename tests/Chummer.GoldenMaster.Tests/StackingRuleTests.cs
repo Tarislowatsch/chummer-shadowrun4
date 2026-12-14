@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -16,7 +18,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const Improvement.ImprovementType Category = Improvement.ImprovementType.SpellCategory;
 		private const Improvement.ImprovementSource Gear = Improvement.ImprovementSource.Gear;
 		private const Improvement.ImprovementSource Cyberware = Improvement.ImprovementSource.Cyberware;
-		private const Improvement.ImprovementSource Other = Improvement.ImprovementSource.Custom;
+		private const Improvement.ImprovementSource Source = Improvement.ImprovementSource.Custom;
 
 		// - case -> ValueOf, AttributeModifiers, AttributeValueModifiers, DicePoolModifiers
 		// - the entries of each case stand in Cases below
@@ -93,7 +95,7 @@ namespace Chummer.GoldenMaster.Tests
 				// - Pistols 1, Blades 2
 				{ "improved name null", "3" },
 				{ "improved name null custom", "3" },
-				// - ungrouped 1, precedence1 3 and 2: a plain group, the sum would give 5
+				// - SpellCategory treats precedence1 as a plain group: summing would give 5
 				{ "spell category precedence1", "4" },
 			};
 
@@ -104,6 +106,13 @@ namespace Chummer.GoldenMaster.Tests
 			internal Func<Character, string> Read;
 		}
 
+		// The tooltip reads the same improvements: it builds them through this copy.
+		private static readonly Copy AttributeModifiers = new Copy
+		{
+			Type = Improvement.ImprovementType.Attribute, Target = "REA",
+			Read = character => character.REA.AttributeModifiers.ToString(),
+		};
+
 		private static readonly Copy[] Copies =
 		{
 			new Copy
@@ -111,11 +120,7 @@ namespace Chummer.GoldenMaster.Tests
 				Type = Reach, Target = "Pistols",
 				Read = character => new ImprovementManager(character).ValueOf(Reach, false, "Pistols").ToString(),
 			},
-			new Copy
-			{
-				Type = Improvement.ImprovementType.Attribute, Target = "REA",
-				Read = character => character.REA.AttributeModifiers.ToString(),
-			},
+			AttributeModifiers,
 			new Copy
 			{
 				Type = Improvement.ImprovementType.Attribute, Target = "REABase",
@@ -127,12 +132,6 @@ namespace Chummer.GoldenMaster.Tests
 				Read = character => ProbeObjects.NewSkill(character, "Disguise", "INT", false, 1, "")
 					.DicePoolModifiers.ToString(),
 			},
-		};
-
-		private static readonly Copy ToolTip = new Copy
-		{
-			Type = Improvement.ImprovementType.Attribute, Target = "REA",
-			Read = character => character.REA.ToolTip(),
 		};
 
 		private sealed class Spec
@@ -184,14 +183,28 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Dictionary<string, string> actual = new Dictionary<string, string>(StringComparer.Ordinal);
 			Dictionary<string, string> toolTips = new Dictionary<string, string>(StringComparer.Ordinal);
+			List<string> sumsApart = new List<string>();
 			foreach (KeyValuePair<string, Spec[]> entry in Cases.Concat(CustomCases()))
 			{
-				actual.Add(entry.Key, string.Join(" ", Copies.Select(copy => Read(copy, entry.Value))));
-				toolTips.Add(entry.Key, Read(ToolTip, entry.Value));
+				actual.Add(entry.Key, string.Join(" ", Copies.Select(copy => copy.Read(Built(copy, entry.Value)))));
+				Attribute reaction = Built(AttributeModifiers, entry.Value).REA;
+				string toolTip = reaction.ToolTip();
+				toolTips.Add(entry.Key, toolTip);
+				if (ListedSum(toolTip) != reaction.AttributeModifiers)
+					sumsApart.Add(entry.Key + ": " + toolTip + " against " + reaction.AttributeModifiers);
 			}
 
 			PinnedLines.AssertEqual("Stacking copies differ from the pin", Pinned, actual);
+			// - value and text must not drift apart when the four copies are merged
+			Assert.True(sumsApart.Count == 0, "Tooltip entries do not add up:\n" + string.Join("\n", sumsApart));
 			PinnedLines.AssertEqual("Attribute tooltips differ from the pin", PinnedToolTips, toolTips);
+		}
+
+		// The first number is the attribute's own value, the rest are the listed modifiers.
+		private static int ListedSum(string toolTip)
+		{
+			return Regex.Matches(toolTip, @"\((-?\d+)\)").Cast<Match>().Skip(1)
+				.Sum(match => int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture));
 		}
 
 		[Fact]
@@ -225,19 +238,19 @@ namespace Chummer.GoldenMaster.Tests
 				entry.Value.Select(spec => spec.With(custom => custom.Custom = true)).ToArray()));
 		}
 
-		private static string Read(Copy copy, Spec[] specs)
+		private static Character Built(Copy copy, Spec[] specs)
 		{
 			Character character = new Character();
 			foreach (Spec spec in specs)
 			{
 				Improvement improvement = ProbeObjects.NewImprovement(spec.OtherType ? Initiative : copy.Type,
-					spec.OtherName ? "Other" : copy.Target, spec.Unique, spec.Value, Other,
+					spec.OtherName ? "Other" : copy.Target, spec.Unique, spec.Value, Source,
 					(spec.Unique == "" ? "Ungrouped" : spec.Unique) + spec.Value, spec.Custom);
 				improvement.Enabled = !spec.Disabled;
 				improvement.AddToRating = spec.AddToRating;
 				character.Improvements.Add(improvement);
 			}
-			return copy.Read(character);
+			return character;
 		}
 
 		private static KeyValuePair<string, Spec[]> Case(string name, params Spec[] specs)
@@ -258,7 +271,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		private static Improvement Entry(Improvement.ImprovementType type, int value, string unique = "",
-			string name = "", Improvement.ImprovementSource source = Other)
+			string name = "", Improvement.ImprovementSource source = Source)
 		{
 			return ProbeObjects.NewImprovement(type, name, unique, value, source, unique + value, false);
 		}
