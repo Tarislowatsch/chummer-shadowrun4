@@ -184,149 +184,7 @@ namespace Chummer
 		{
 			get
 			{
-				List<string> lstUniqueName = new List<string>();
-				List<string[,]> lstUniquePair = new List<string[,]>();
-				int intModifier = 0;
-				// A penalty, not an augmentation: no precedence group may drop it.
-				int intArmorEncumbrance = 0;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.Enabled && !objImprovement.Custom)
-					{
-						if (objImprovement.UniqueName != "" && objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev)
-						{
-							// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-							bool blnFound = false;
-							foreach (string strName in lstUniqueName)
-							{
-								if (strName == objImprovement.UniqueName)
-								{
-									blnFound = true;
-									break;
-								}
-							}
-							if (!blnFound)
-								lstUniqueName.Add(objImprovement.UniqueName);
-
-							// Add the values to the UniquePair List so we can check them later.
-							string[,] strValues = new string[,] { { objImprovement.UniqueName, (objImprovement.Augmented * objImprovement.Rating).ToString() } };
-							lstUniquePair.Add(strValues);
-						}
-						else
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev)
-							{
-								if (objImprovement.ImproveSource == Improvement.ImprovementSource.ArmorEncumbrance)
-									intArmorEncumbrance += objImprovement.Augmented * objImprovement.Rating;
-								else
-									intModifier += objImprovement.Augmented * objImprovement.Rating;
-							}
-						}
-					}
-				}
-
-				if (lstUniqueName.Contains("precedence0"))
-				{
-					// Retrieve only the highest precedence0 value.
-					// Run through the list of UniqueNames and pick out the highest value for each one.
-					int intHighest = -999;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "precedence0")
-						{
-							if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-								intHighest = Convert.ToInt32(strValues[0, 1]);
-						}
-					}
-					if (!UngroupedWins(intModifier, intHighest))
-						intModifier = intHighest;
-				}
-				else if (lstUniqueName.Contains("precedence1"))
-				{
-					// Sum the precedence1 items.
-					int intPrecedence = 0;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "precedence1")
-							intPrecedence += Convert.ToInt32(strValues[0, 1]);
-					}
-					if (!UngroupedWins(intModifier, intPrecedence))
-						intModifier = intPrecedence;
-				}
-				else
-				{
-					// Run through the list of UniqueNames and pick out the highest value for each one.
-					foreach (string strName in lstUniqueName)
-					{
-						int intHighest = -999;
-						foreach (string[,] strValues in lstUniquePair)
-						{
-							if (strValues[0, 0] == strName)
-							{
-								if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-									intHighest = Convert.ToInt32(strValues[0, 1]);
-							}
-						}
-						intModifier += intHighest;
-					}
-				}
-				intModifier += intArmorEncumbrance;
-
-				// Factor in Custom Improvements.
-				lstUniqueName = new List<string>();
-				lstUniquePair = new List<string[,]>();
-				int intCustomModifier = 0;
-				if (_strAbbrev == "REA")
-				{
-				}
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.Enabled && objImprovement.Custom)
-					{
-						if (objImprovement.UniqueName != "" && objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev)
-						{
-							// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-							bool blnFound = false;
-							foreach (string strName in lstUniqueName)
-							{
-								if (strName == objImprovement.UniqueName)
-								{
-									blnFound = true;
-									break;
-								}
-							}
-							if (!blnFound)
-								lstUniqueName.Add(objImprovement.UniqueName);
-
-							// Add the values to the UniquePair List so we can check them later.
-							string[,] strValues = new string[,] { { objImprovement.UniqueName, (objImprovement.Augmented * objImprovement.Rating).ToString() } };
-							lstUniquePair.Add(strValues);
-						}
-						else
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev)
-								intCustomModifier += objImprovement.Augmented * objImprovement.Rating;
-						}
-					}
-				}
-
-				// Run through the list of UniqueNames and pick out the highest value for each one.
-				foreach (string strName in lstUniqueName)
-				{
-					int intHighest = -999;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == strName)
-						{
-							if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-								intHighest = Convert.ToInt32(strValues[0, 1]);
-						}
-					}
-					intCustomModifier += intHighest;
-				}
-
-				intModifier += AttributeValueModifiers + intCustomModifier;
-				return intModifier;
+				return ModifierPass().Value + AttributeValueModifiers + CustomModifierPass().Value;
 			}
 		}
 
@@ -337,93 +195,37 @@ namespace Chummer
 		{
 			get
 			{
-				List<string> lstUniqueName = new List<string>();
-				List<string[,]> lstUniquePair = new List<string[,]>();
-				int intModifier = 0;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.Enabled)
-					{
-						if (objImprovement.UniqueName != "" && objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev + "Base")
-						{
-							// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-							bool blnFound = false;
-							foreach (string strName in lstUniqueName)
-							{
-								if (strName == objImprovement.UniqueName)
-								{
-									blnFound = true;
-									break;
-								}
-							}
-							if (!blnFound)
-								lstUniqueName.Add(objImprovement.UniqueName);
-
-							// Add the values to the UniquePair List so we can check them later.
-							string[,] strValues = new string[,] { { objImprovement.UniqueName, (objImprovement.Augmented * objImprovement.Rating).ToString() } };
-							lstUniquePair.Add(strValues);
-						}
-						else
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev + "Base")
-								intModifier += objImprovement.Augmented * objImprovement.Rating;
-						}
-					}
-				}
-
-				if (lstUniqueName.Contains("precedence0"))
-				{
-					// Retrieve only the highest precedence0 value.
-					// Run through the list of UniqueNames and pick out the highest value for each one.
-					int intHighest = -999;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "precedence0")
-						{
-							if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-								intHighest = Convert.ToInt32(strValues[0, 1]);
-						}
-					}
-					if (!UngroupedWins(intModifier, intHighest))
-						intModifier = intHighest;
-				}
-				else if (lstUniqueName.Contains("precedence1"))
-				{
-					// Sum the precedence1 items.
-					int intPrecedence = 0;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "precedence1")
-							intPrecedence += Convert.ToInt32(strValues[0, 1]);
-					}
-					if (!UngroupedWins(intModifier, intPrecedence))
-						intModifier = intPrecedence;
-				}
-				else
-				{
-					// Run through the list of UniqueNames and pick out the highest value for each one.
-					foreach (string strName in lstUniqueName)
-					{
-						int intHighest = -999;
-						foreach (string[,] strValues in lstUniquePair)
-						{
-							if (strValues[0, 0] == strName)
-							{
-								if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-									intHighest = Convert.ToInt32(strValues[0, 1]);
-							}
-						}
-						intModifier += intHighest;
-					}
-				}
-
-				return intModifier;
+				return AttributePass(_strAbbrev + "Base", null, false).Apply(StackingRule.Mode.PrecedenceOrGroups, _objCharacter.Options).Value;
 			}
 		}
 
-		private bool UngroupedWins(int intUngrouped, int intPrecedence)
+		private StackingRule ModifierPass()
 		{
-			return ImprovementManager.UngroupedWins(_objCharacter.Options, intUngrouped, intPrecedence);
+			return AttributePass(_strAbbrev, false, true).Apply(StackingRule.Mode.PrecedenceOrGroups, _objCharacter.Options);
+		}
+
+		private StackingRule CustomModifierPass()
+		{
+			return AttributePass(_strAbbrev, true, false).Apply(StackingRule.Mode.Groups, _objCharacter.Options);
+		}
+
+		// blnCustom null: AttributeValueModifiers has no custom pass of its own.
+		private StackingRule AttributePass(string strImprovedName, bool? blnCustom, bool blnKeepArmor)
+		{
+			StackingRule objRule = new StackingRule();
+			foreach (Improvement objImprovement in _objCharacter.Improvements)
+			{
+				if (!objImprovement.Enabled || (blnCustom.HasValue && objImprovement.Custom != blnCustom.Value))
+					continue;
+				if (objImprovement.ImproveType != Improvement.ImprovementType.Attribute || objImprovement.ImprovedName != strImprovedName)
+					continue;
+				int intValue = objImprovement.Augmented * objImprovement.Rating;
+				if (blnKeepArmor && objImprovement.UniqueName == "" && objImprovement.ImproveSource == Improvement.ImprovementSource.ArmorEncumbrance)
+					objRule.Keep(objImprovement, intValue);
+				else
+					objRule.Add(objImprovement, intValue, objImprovement.UniqueName);
+			}
+			return objRule;
 		}
 
 		/// <summary>
@@ -703,163 +505,10 @@ namespace Chummer
 			string strReturn = "";
 			strReturn += _strAbbrev + " (" + _intValue.ToString() + ")";
 			string strModifier = "";
-			int intUngrouped = 0;
-			string strArmorEncumbrance = "";
-
-			List<string> lstUniqueName = new List<string>();
-			List<string[,]> lstUniquePair = new List<string[,]>();
-			foreach (Improvement objImprovement in _objCharacter.Improvements)
-			{
-				if (objImprovement.Enabled && !objImprovement.Custom)
-				{
-					if (objImprovement.UniqueName != "" && objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev)
-					{
-						// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-						bool blnFound = false;
-						foreach (string strName in lstUniqueName)
-						{
-							if (strName == objImprovement.UniqueName)
-							{
-								blnFound = true;
-								break;
-							}
-						}
-						if (!blnFound)
-							lstUniqueName.Add(objImprovement.UniqueName);
-
-						// Add the values to the UniquePair List so we can check them later.
-						string[,] strValues = new string[,] { { objImprovement.UniqueName, (objImprovement.Augmented * objImprovement.Rating).ToString(), _objCharacter.GetObjectName(objImprovement) } };
-						lstUniquePair.Add(strValues);
-					}
-					else
-					{
-						if (objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev)
-						{
-							string strEntry = " + " + _objCharacter.GetObjectName(objImprovement) + " (" + (objImprovement.Augmented * objImprovement.Rating).ToString() + ")";
-							if (objImprovement.ImproveSource == Improvement.ImprovementSource.ArmorEncumbrance)
-								strArmorEncumbrance += strEntry;
-							else
-							{
-								strModifier += strEntry;
-								intUngrouped += objImprovement.Augmented * objImprovement.Rating;
-							}
-						}
-					}
-				}
-			}
-
-			if (lstUniqueName.Contains("precedence0"))
-			{
-				// Retrieve only the highest precedence0 value.
-				// Run through the list of UniqueNames and pick out the highest value for each one.
-				int intHighest = -999;
-				string strHighest = "";
-
-				foreach (string[,] strValues in lstUniquePair)
-				{
-					if (strValues[0, 0] == "precedence0")
-					{
-						if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-						{
-							intHighest = Convert.ToInt32(strValues[0, 1]);
-							strHighest = " + " + strValues[0, 2] + " (" + strValues[0, 1] + ")";
-						}
-					}
-				}
-				if (!UngroupedWins(intUngrouped, intHighest))
-					strModifier = strHighest;
-			}
-			else if (lstUniqueName.Contains("precedence1"))
-			{
-				// Sum the precedence1 items.
-				int intPrecedence = 0;
-				string strPrecedence = "";
-				foreach (string[,] strValues in lstUniquePair)
-				{
-					if (strValues[0, 0] == "precedence1")
-					{
-						intPrecedence += Convert.ToInt32(strValues[0, 1]);
-						strPrecedence += " + " + strValues[0, 2] + " (" + strValues[0, 1] + ")";
-					}
-				}
-				if (!UngroupedWins(intUngrouped, intPrecedence))
-					strModifier = strPrecedence;
-			}
-			else
-			{
-				// Run through the list of UniqueNames and pick out the highest value for each one.
-				foreach (string strName in lstUniqueName)
-				{
-					int intHighest = -999;
-					string strHighest = "";
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == strName)
-						{
-							if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-							{
-								intHighest = Convert.ToInt32(strValues[0, 1]);
-								strHighest = " + " + strValues[0, 2] + " (" + strValues[0, 1] + ")";
-							}
-						}
-					}
-					strModifier += strHighest;
-				}
-			}
-			strModifier += strArmorEncumbrance;
-
-			// Factor in Custom Improvements.
-			lstUniqueName = new List<string>();
-			lstUniquePair = new List<string[,]>();
-			foreach (Improvement objImprovement in _objCharacter.Improvements)
-			{
-				if (objImprovement.Enabled && objImprovement.Custom)
-				{
-					if (objImprovement.UniqueName != "" && objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev)
-					{
-						// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-						bool blnFound = false;
-						foreach (string strName in lstUniqueName)
-						{
-							if (strName == objImprovement.UniqueName)
-							{
-								blnFound = true;
-								break;
-							}
-						}
-						if (!blnFound)
-							lstUniqueName.Add(objImprovement.UniqueName);
-
-						// Add the values to the UniquePair List so we can check them later.
-						string[,] strValues = new string[,] { { objImprovement.UniqueName, (objImprovement.Augmented * objImprovement.Rating).ToString(), _objCharacter.GetObjectName(objImprovement) } };
-						lstUniquePair.Add(strValues);
-					}
-					else
-					{
-						if (objImprovement.ImproveType == Improvement.ImprovementType.Attribute && objImprovement.ImprovedName == _strAbbrev)
-							strModifier += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + (objImprovement.Augmented * objImprovement.Rating).ToString() + ")";
-					}
-				}
-			}
-
-			// Run through the list of UniqueNames and pick out the highest value for each one.
-			foreach (string strName in lstUniqueName)
-			{
-				int intHighest = -999;
-				string strHighest = "";
-				foreach (string[,] strValues in lstUniquePair)
-				{
-					if (strValues[0, 0] == strName)
-					{
-						if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-						{
-							intHighest = Convert.ToInt32(strValues[0, 1]);
-							strHighest = " + " + strValues[0, 2] + " (" + strValues[0, 1] + ")";
-						}
-					}
-				}
-				strModifier += strHighest;
-			}
+			List<StackingRule.Entry> lstEntries = new List<StackingRule.Entry>(ModifierPass().Listed);
+			lstEntries.AddRange(CustomModifierPass().Listed);
+			foreach (StackingRule.Entry objEntry in lstEntries)
+				strModifier += " + " + _objCharacter.GetObjectName(objEntry.Improvement) + " (" + objEntry.Value.ToString() + ")";
 
 			// If this is AGI, BOD, or STR, factor in any Cyberlimbs.
 			string strCyberlimb = "";
@@ -2528,269 +2177,7 @@ namespace Chummer
 		{
 			get
 			{
-				List<string> lstUniqueName = new List<string>();
-				List<string[,]> lstUniquePair = new List<string[,]>();
-
-				int intModifier = 0;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (!objImprovement.AddToRating && objImprovement.Enabled && !objImprovement.Custom)
-					{
-						// Improvement for an individual Skill.
-						if (!_blnExoticSkill)
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName)
-							{
-								if (objImprovement.UniqueName != "")
-								{
-									// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-									bool blnFound = false;
-									foreach (string strName in lstUniqueName)
-									{
-										if (strName == objImprovement.UniqueName)
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-										lstUniqueName.Add(objImprovement.UniqueName);
-
-									// Add the values to the UniquePair List so we can check them later.
-									string[,] strValues = new string[,] { { objImprovement.UniqueName, objImprovement.Value.ToString() } };
-									lstUniquePair.Add(strValues);
-								}
-								else
-									intModifier += objImprovement.Value;
-							}
-						}
-						else
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName + " (" + _strSkillSpec + ")")
-								intModifier += objImprovement.Value;
-						}
-
-						// Improvement for a Skill Group.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillGroup && objImprovement.ImprovedName == _strSkillGroup)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-								intModifier += objImprovement.Value;
-						}
-
-						// Improvement for a Skill Category.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillCategory && objImprovement.ImprovedName == _strSkillCategory)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-							{
-								if (objImprovement.UniqueName != "")
-								{
-									// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-									bool blnFound = false;
-									foreach (string strName in lstUniqueName)
-									{
-										if (strName == objImprovement.UniqueName)
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-										lstUniqueName.Add(objImprovement.UniqueName);
-
-									// Add the values to the UniquePair List so we can check them later.
-									string[,] strValues = new string[,] { { objImprovement.UniqueName, objImprovement.Value.ToString() } };
-									lstUniquePair.Add(strValues);
-								}
-								else
-									intModifier += objImprovement.Value;
-							}
-						}
-
-						// Improvement for a Skill linked to an Attribute.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillAttribute && objImprovement.ImprovedName == _strAttribute)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-							{
-								if (objImprovement.UniqueName != "")
-								{
-									// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-									bool blnFound = false;
-									foreach (string strName in lstUniqueName)
-									{
-										if (strName == objImprovement.UniqueName)
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-										lstUniqueName.Add(objImprovement.UniqueName);
-
-									// Add the values to the UniquePair List so we can check them later.
-									string[,] strValues = new string[,] { { objImprovement.UniqueName, objImprovement.Value.ToString() } };
-									lstUniquePair.Add(strValues);
-								}
-								else
-									intModifier += objImprovement.Value;
-							}
-						}
-
-						// Improvement for Enhanced Articulation
-						if (_strSkillCategory == "Physical Active" && (_strAttribute == "BOD" || _strAttribute == "AGI" || _strAttribute == "REA" || _strAttribute == "STR"))
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.EnhancedArticulation)
-								intModifier += objImprovement.Value;
-						}
-					}
-				}
-
-				// Run through the list of UniqueNames and pick out the highest value for each one.
-				foreach (string strName in lstUniqueName)
-				{
-					int intHighest = -999;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "" || (strValues[0, 0] == strName && !strName.StartsWith("precedence")))
-						{
-							if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-								intHighest = Convert.ToInt32(strValues[0, 1]);
-						}
-					}
-					if (intHighest == -999)
-						intHighest = 0;
-					intModifier += intHighest;
-				}
-
-				if (lstUniqueName.Contains("precedence2"))
-				{
-					int intHighest = -999;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "precedence2")
-						{
-							if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-								intHighest = Convert.ToInt32(strValues[0, 1]);
-						}
-					}
-					intModifier += intHighest;
-				}
-
-				if (lstUniqueName.Contains("precedence1"))
-				{
-					intModifier = 0;
-					// Retrieve all of the items that are precedence1 and nothing else.
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "precedence1")
-							intModifier += Convert.ToInt32(strValues[0, 1]);
-					}
-				}
-
-				if (lstUniqueName.Contains("precedence0"))
-				{
-					// Retrieve only the highest precedence0 value.
-					// Run through the list of UniqueNames and pick out the highest value for each one.
-					int intHighest = -999;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "precedence0")
-						{
-							if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-								intHighest = Convert.ToInt32(strValues[0, 1]);
-						}
-					}
-					intModifier = intHighest;
-				}
-
-				// Factor in Custom Improvements.
-				lstUniqueName = new List<string>();
-				lstUniquePair = new List<string[,]>();
-
-				int intCustomModifier = 0;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (!objImprovement.AddToRating && objImprovement.Enabled && objImprovement.Custom)
-					{
-						// Improvement for an individual Skill.
-						if (!_blnExoticSkill)
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName)
-							{
-								if (objImprovement.UniqueName != "")
-								{
-									// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-									bool blnFound = false;
-									foreach (string strName in lstUniqueName)
-									{
-										if (strName == objImprovement.UniqueName)
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-										lstUniqueName.Add(objImprovement.UniqueName);
-
-									// Add the values to the UniquePair List so we can check them later.
-									string[,] strValues = new string[,] { { objImprovement.UniqueName, objImprovement.Value.ToString() } };
-									lstUniquePair.Add(strValues);
-								}
-								else
-									intCustomModifier += objImprovement.Value;
-							}
-						}
-						else
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName + " (" + _strSkillSpec + ")")
-								intCustomModifier += objImprovement.Value;
-						}
-
-						// Improvement for a Skill Group.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillGroup && objImprovement.ImprovedName == _strSkillGroup)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-								intCustomModifier += objImprovement.Value;
-						}
-						// Improvement for a Skill Category.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillCategory && objImprovement.ImprovedName == _strSkillCategory)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-								intCustomModifier += objImprovement.Value;
-						}
-						// Improvement for a Skill linked to an Attribute.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillAttribute && objImprovement.ImprovedName == _strAttribute)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-								intCustomModifier += objImprovement.Value;
-						}
-
-						// Improvement for Enhanced Articulation
-						if (_strSkillCategory == "Physical Active" && (_strAttribute == "BOD" || _strAttribute == "AGI" || _strAttribute == "REA" || _strAttribute == "STR"))
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.EnhancedArticulation)
-								intCustomModifier += objImprovement.Value;
-						}
-					}
-				}
-
-				// Run through the list of UniqueNames and pick out the highest value for each one.
-				foreach (string strName in lstUniqueName)
-				{
-					int intHighest = -999;
-					foreach (string[,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0] == "")
-						{
-							if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-								intHighest = Convert.ToInt32(strValues[0, 1]);
-						}
-					}
-					if (intHighest == -999)
-						intHighest = 0;
-					intCustomModifier += intHighest;
-				}
-
-				return intModifier + intCustomModifier;
+				return DicePoolPass(false).Value + DicePoolPass(true).Value;
 			}
 		}
 
@@ -2801,362 +2188,56 @@ namespace Chummer
 		{
 			get
 			{
-				List<string> lstUniqueName = new List<string>();
-				List<string[,,]> lstUniquePair = new List<string[,,]>();
-
 				string strReturn = "";
-				int intModifier = 0;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
+				foreach (bool blnCustom in new[] { false, true })
 				{
-					if (!objImprovement.AddToRating && objImprovement.Enabled && !objImprovement.Custom)
+					foreach (StackingRule.Entry objEntry in DicePoolPass(blnCustom).Listed)
 					{
-						// Improvement for an individual Skill.
-						if (!_blnExoticSkill)
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName)
-							{
-								if (objImprovement.UniqueName != "")
-								{
-									// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-									bool blnFound = false;
-									foreach (string strName in lstUniqueName)
-									{
-										if (strName == objImprovement.UniqueName)
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-										lstUniqueName.Add(objImprovement.UniqueName);
-
-									// Add the values to the UniquePair List so we can check them later.
-									string[, ,] strValues = new string[,,] { { { objImprovement.UniqueName, objImprovement.Value.ToString(), objImprovement.SourceName } } };
-									lstUniquePair.Add(strValues);
-								}
-								else
-								{
-									intModifier += objImprovement.Value;
-									if (objImprovement.Value != 0)
-										strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-								}
-							}
-						}
-						else
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName + " (" + _strSkillSpec + ")")
-							{
-								intModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
-
-						// Improvement for a Skill Group.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillGroup && objImprovement.ImprovedName == _strSkillGroup)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-							{
-								intModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
-
-						// Improvement for a Skill Category.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillCategory && objImprovement.ImprovedName == _strSkillCategory)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-							{
-								if (objImprovement.UniqueName != "")
-								{
-									// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-									bool blnFound = false;
-									foreach (string strName in lstUniqueName)
-									{
-										if (strName == objImprovement.UniqueName)
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-										lstUniqueName.Add(objImprovement.UniqueName);
-
-									// Add the values to the UniquePair List so we can check them later.
-									string[,,] strValues = new string[,,] { { { objImprovement.UniqueName, objImprovement.Value.ToString(), objImprovement.SourceName } } };
-									lstUniquePair.Add(strValues);
-								}
-								else
-								{
-									intModifier += objImprovement.Value;
-									if (objImprovement.Value != 0)
-										strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-								}
-							}
-						}
-
-						// Improvement for a Skill linked to an Attribute.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillAttribute && objImprovement.ImprovedName == _strAttribute)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-							{
-								intModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
-
-						// Improvement for Enhanced Articulation
-						if (_strSkillCategory == "Physical Active" && (_strAttribute == "BOD" || _strAttribute == "AGI" || _strAttribute == "REA" || _strAttribute == "STR"))
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.EnhancedArticulation)
-							{
-								intModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
+						if (objEntry.Value != 0)
+							strReturn += " + " + _objCharacter.GetObjectName(objEntry.Improvement) + " (" + objEntry.Value.ToString() + ")";
 					}
 				}
-
-				// Run through the list of UniqueNames and pick out the highest value for each one.
-				foreach (string strName in lstUniqueName)
-				{
-					string strHighestName = "";
-					int intHighest = -999;
-					foreach (string[,,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0, 0] == "" || (strValues[0, 0, 0] == strName && !strName.StartsWith("precedence")))
-						{
-							if (Convert.ToInt32(strValues[0, 1, 0]) > intHighest)
-							{
-								intHighest = Convert.ToInt32(strValues[0, 0, 1]);
-								strHighestName = strValues[0, 0, 2];
-							}
-						}
-					}
-					if (intHighest == -999)
-						intHighest = 0;
-					intModifier += intHighest;
-
-					if (intHighest != 0)
-					{
-						foreach (Improvement objImprovement in _objCharacter.Improvements)
-						{
-							if (objImprovement.SourceName == strHighestName)
-							{
-								strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + intHighest.ToString() + ")";
-								break;
-							}
-						}
-					}
-				}
-
-				if (lstUniqueName.Contains("precedence2"))
-				{
-					string strHighestName = "";
-					int intHighest = -999;
-					foreach (string[,,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0, 0] == "precedence2")
-						{
-							if (Convert.ToInt32(strValues[0, 0, 1]) > intHighest)
-							{
-								intHighest = Convert.ToInt32(strValues[0, 0, 1]);
-								strHighestName = strValues[0, 0, 2];
-							}
-						}
-					}
-					intModifier += intHighest;
-
-					if (intHighest != 0)
-					{
-						foreach (Improvement objImprovement in _objCharacter.Improvements)
-						{
-							if (objImprovement.SourceName == strHighestName)
-							{
-								strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + intHighest.ToString() + ")";
-								break;
-							}
-						}
-					}
-				}
-
-				if (lstUniqueName.Contains("precedence1"))
-				{
-					intModifier = 0;
-					// Retrieve all of the items that are precedence1 and nothing else.
-					foreach (string[,,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0, 0] == "precedence1")
-							intModifier += Convert.ToInt32(strValues[0, 0, 1]);
-					}
-				}
-
-				if (lstUniqueName.Contains("precedence0"))
-				{
-					// Retrieve only the highest precedence0 value.
-					// Run through the list of UniqueNames and pick out the highest value for each one.
-					string strHighestName = "";
-					int intHighest = -999;
-					foreach (string[,,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0, 0] == "precedence0")
-						{
-							if (Convert.ToInt32(strValues[0, 0, 1]) > intHighest)
-							{
-								intHighest = Convert.ToInt32(strValues[0, 0, 1]);
-								strHighestName = strValues[0, 0, 2];
-							}
-						}
-					}
-					intModifier = intHighest;
-
-					if (intHighest != 0)
-					{
-						foreach (Improvement objImprovement in _objCharacter.Improvements)
-						{
-							if (objImprovement.SourceName == strHighestName)
-							{
-								strReturn = " + " + _objCharacter.GetObjectName(objImprovement) + " (" + intHighest.ToString() + ")";
-								break;
-							}
-						}
-					}
-					else
-						strReturn = "";
-				}
-
-				// Factor in Custom Improvements.
-				lstUniqueName = new List<string>();
-				lstUniquePair = new List<string[,,]>();
-
-				int intCustomModifier = 0;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (!objImprovement.AddToRating && objImprovement.Enabled && objImprovement.Custom)
-					{
-						// Improvement for an individual Skill.
-						if (!_blnExoticSkill)
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName)
-							{
-								if (objImprovement.UniqueName != "")
-								{
-									// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-									bool blnFound = false;
-									foreach (string strName in lstUniqueName)
-									{
-										if (strName == objImprovement.UniqueName)
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-										lstUniqueName.Add(objImprovement.UniqueName);
-
-									// Add the values to the UniquePair List so we can check them later.
-									string[,,] strValues = new string[,,] { { { objImprovement.UniqueName, objImprovement.Value.ToString(), objImprovement.SourceName } } };
-									lstUniquePair.Add(strValues);
-								}
-								else
-								{
-									intCustomModifier += objImprovement.Value;
-									if (objImprovement.Value != 0)
-										strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-								}
-							}
-						}
-						else
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.Skill && objImprovement.ImprovedName == _strName + " (" + _strSkillSpec + ")")
-							{
-								intCustomModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
-
-						// Improvement for a Skill Group.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillGroup && objImprovement.ImprovedName == _strSkillGroup)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-							{
-								intCustomModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
-						// Improvement for a Skill Category.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillCategory && objImprovement.ImprovedName == _strSkillCategory)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-							{
-								intCustomModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
-						// Improvement for a Skill linked to an Attribute.
-						if (objImprovement.ImproveType == Improvement.ImprovementType.SkillAttribute && objImprovement.ImprovedName == _strAttribute)
-						{
-							if (!objImprovement.Exclude.Contains(_strName))
-							{
-								intCustomModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
-
-						// Improvement for Enhanced Articulation
-						if (_strSkillCategory == "Physical Active" && (_strAttribute == "BOD" || _strAttribute == "AGI" || _strAttribute == "REA" || _strAttribute == "STR"))
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.EnhancedArticulation)
-							{
-								intCustomModifier += objImprovement.Value;
-								if (objImprovement.Value != 0)
-									strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + objImprovement.Value.ToString() + ")";
-							}
-						}
-					}
-				}
-
-				// Run through the list of UniqueNames and pick out the highest value for each one.
-				foreach (string strName in lstUniqueName)
-				{
-					string strHighestName = "";
-					int intHighest = -999;
-					foreach (string[,,] strValues in lstUniquePair)
-					{
-						if (strValues[0, 0, 0] == "")
-						{
-							if (Convert.ToInt32(strValues[0, 0, 1]) > intHighest)
-							{
-								intHighest = Convert.ToInt32(strValues[0, 0, 1]);
-								strHighestName = strValues[0, 0, 2];
-							}
-						}
-					}
-					if (intHighest == -999)
-						intHighest = 0;
-					intCustomModifier += intHighest;
-
-					if (intHighest != 0)
-					{
-						foreach (Improvement objImprovement in _objCharacter.Improvements)
-						{
-							if (objImprovement.SourceName == strHighestName)
-							{
-								strReturn += " + " + _objCharacter.GetObjectName(objImprovement) + " (" + intHighest.ToString() + ")";
-								break;
-							}
-						}
-					}
-				}
-
 				return strReturn;
+			}
+		}
+
+		private StackingRule DicePoolPass(bool blnCustom)
+		{
+			StackingRule objRule = new StackingRule();
+			foreach (Improvement objImprovement in _objCharacter.Improvements)
+			{
+				if (objImprovement.AddToRating || !objImprovement.Enabled || objImprovement.Custom != blnCustom)
+					continue;
+				bool blnGroups;
+				if (AppliesToDicePool(objImprovement, blnCustom, out blnGroups))
+					objRule.Add(objImprovement, objImprovement.Value, blnGroups ? objImprovement.UniqueName : "");
+			}
+			return objRule.Apply(blnCustom ? StackingRule.Mode.GroupsDropped : StackingRule.Mode.PrecedenceReplaces, _objCharacter.Options);
+		}
+
+		// Only these targets group: the custom pass groups the skill itself alone.
+		private bool AppliesToDicePool(Improvement objImprovement, bool blnCustom, out bool blnGroups)
+		{
+			blnGroups = false;
+			switch (objImprovement.ImproveType)
+			{
+				case Improvement.ImprovementType.Skill:
+					if (_blnExoticSkill)
+						return objImprovement.ImprovedName == _strName + " (" + _strSkillSpec + ")";
+					blnGroups = true;
+					return objImprovement.ImprovedName == _strName;
+				case Improvement.ImprovementType.SkillGroup:
+					return objImprovement.ImprovedName == _strSkillGroup && !objImprovement.Exclude.Contains(_strName);
+				case Improvement.ImprovementType.SkillCategory:
+					blnGroups = !blnCustom;
+					return objImprovement.ImprovedName == _strSkillCategory && !objImprovement.Exclude.Contains(_strName);
+				case Improvement.ImprovementType.SkillAttribute:
+					blnGroups = !blnCustom;
+					return objImprovement.ImprovedName == _strAttribute && !objImprovement.Exclude.Contains(_strName);
+				case Improvement.ImprovementType.EnhancedArticulation:
+					return _strSkillCategory == "Physical Active" && (_strAttribute == "BOD" || _strAttribute == "AGI" || _strAttribute == "REA" || _strAttribute == "STR");
+				default:
+					return false;
 			}
 		}
 

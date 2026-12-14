@@ -100,11 +100,10 @@ namespace Chummer.GoldenMaster.Tests
 			};
 
 		// - case -> Skill.DicePoolModifiersTooltip, the text twin of DicePoolModifiers
-		// - a plain group reads the array out of range: the data sets no unique on skills
 		private static readonly IReadOnlyDictionary<string, string> PinnedSkillToolTips =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				{ "two groups", "throws IndexOutOfRangeException" },
+				{ "two groups", " + Ungrouped1 (1) + A3 (3) + B4 (4)" },
 				{ "two groups custom", " + Ungrouped1 (1)" },
 				{ "disabled", " + Ungrouped1 (1)" },
 				{ "disabled custom", " + Ungrouped1 (1)" },
@@ -112,17 +111,16 @@ namespace Chummer.GoldenMaster.Tests
 				{ "add to rating custom", " + Ungrouped2 (2)" },
 				{ "other name", " + Ungrouped1 (1)" },
 				{ "other name custom", " + Ungrouped1 (1)" },
-				{ "other type", "throws IndexOutOfRangeException" },
+				{ "other type", " + Ungrouped1 (1) + A2 (2)" },
 				{ "other type custom", " + Ungrouped1 (1)" },
-				{ "negative group", "throws IndexOutOfRangeException" },
+				{ "negative group", " + A-1 (-1)" },
 				{ "negative group custom", "" },
 				{ "precedence0 below ungrouped", " + precedence01 (1)" },
-				// - precedence1 sets the value, not the text
-				{ "precedence1 below ungrouped", " + Ungrouped2 (2) + Ungrouped1 (1)" },
+				{ "precedence1 below ungrouped", " + precedence11 (1)" },
 				{ "precedence0 and precedence1", " + precedence04 (4)" },
 				{ "precedence0 and precedence1 custom", " + Ungrouped1 (1)" },
-				{ "precedence0 beside a group", "throws IndexOutOfRangeException" },
-				{ "precedence1 beside a group", "throws IndexOutOfRangeException" },
+				{ "precedence0 beside a group", " + precedence03 (3)" },
+				{ "precedence1 beside a group", " + precedence13 (3)" },
 				{ "precedence2", " + Ungrouped1 (1) + precedence23 (3)" },
 				{ "precedence beside custom", " + precedence03 (3) + Ungrouped2 (2)" },
 			};
@@ -154,9 +152,11 @@ namespace Chummer.GoldenMaster.Tests
 				{ "skill attribute custom", "3 | + Skill1 (1) + SkillAttribute2 (2)" },
 				{ "skill attribute excluded", "1 | + Skill1 (1)" },
 				{ "skill attribute excluded custom", "1 | + Skill1 (1)" },
-				// - the value groups, the text does not: the Power Focus with one more bonus
-				{ "skill attribute grouped", "2 | + Skill1 (1) + SkillAttribute2 (2)" },
+				{ "skill attribute grouped", "2 | + SkillAttribute2 (2)" },
 				{ "skill attribute grouped custom", "3 | + Skill1 (1) + SkillAttribute2 (2)" },
+				// - of equal entries the first is listed
+				{ "precedence0 tie", "2 | + SkillCategory2 (2)" },
+				{ "precedence0 tie custom", "5 | + Skill1 (1) + SkillCategory2 (2) + SkillAttribute2 (2)" },
 				{ "enhanced articulation", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
 				{ "enhanced articulation custom", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
 				{ "enhanced articulation, INT skill", "1 | + Skill1 (1)" },
@@ -166,11 +166,10 @@ namespace Chummer.GoldenMaster.Tests
 				{ "exotic custom", "3 | + Skill1 (1) + Skill2 (2)" },
 			};
 
-		// - tooltips whose entries do not add up to the value today
-		// - each must stay apart: a merge that heals one updates this list deliberately
+		// - tooltips whose entries do not add up to the value: none since the copies share one pass
+		// - an entry here must stay apart, or the guard fails
 		private static readonly string[] KnownSumsApart =
 		{
-			"skill precedence1 below ungrouped", "skill attribute grouped",
 		};
 
 		private sealed class Copy
@@ -269,7 +268,7 @@ namespace Chummer.GoldenMaster.Tests
 				sums.Check(entry.Key, toolTip, 1, reaction.AttributeModifiers);
 
 				Skill disguise = Disguise(Built(DicePoolModifiers, entry.Value));
-				string skillToolTip = TextOf(() => disguise.DicePoolModifiersTooltip);
+				string skillToolTip = disguise.DicePoolModifiersTooltip;
 				skillToolTips.Add(entry.Key, skillToolTip);
 				sums.Check("skill " + entry.Key, skillToolTip, 0, disguise.DicePoolModifiers);
 			}
@@ -294,7 +293,7 @@ namespace Chummer.GoldenMaster.Tests
 					Skill skill = entry.Value(character);
 					foreach (Improvement improvement in character.Improvements)
 						improvement.Custom = custom;
-					string toolTip = TextOf(() => skill.DicePoolModifiersTooltip);
+					string toolTip = skill.DicePoolModifiersTooltip;
 					actual.Add(name, skill.DicePoolModifiers + " |" + toolTip);
 					sums.Check(name, toolTip, 0, skill.DicePoolModifiers);
 				}
@@ -320,6 +319,8 @@ namespace Chummer.GoldenMaster.Tests
 			Target("skill attribute", Gymnastics, T(SkillAttribute, "AGI", 2), T(SkillAttribute, "INT", 4)),
 			Target("skill attribute excluded", Gymnastics, T(SkillAttribute, "AGI", 2, exclude: "Gymnastics")),
 			Target("skill attribute grouped", Gymnastics, T(SkillAttribute, "AGI", 2, "precedence0")),
+			Target("precedence0 tie", Gymnastics, T(SkillCategory, "Physical Active", 2, "precedence0"),
+				T(SkillAttribute, "AGI", 2, "precedence0")),
 			Target("enhanced articulation", Gymnastics, T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
 			Target("enhanced articulation, INT skill", character => Disguise(character),
 				T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
@@ -381,30 +382,15 @@ namespace Chummer.GoldenMaster.Tests
 			return skill;
 		}
 
-		private static string TextOf(Func<string> read)
-		{
-			try
-			{
-				return read();
-			}
-			catch (Exception exception)
-			{
-				return "throws " + exception.GetType().Name;
-			}
-		}
-
-		// Value and text must not drift apart when the copies are merged.
+		// Value and text come from one pass: the listed entries add up to the value.
 		private sealed class SumCheck
 		{
 			private readonly List<string> _checked = new List<string>();
 			private readonly List<string> _apart = new List<string>();
 
-			// - skip: the attribute tooltip opens with the attribute's own value
-			// - a tooltip that throws is pinned as such, it has no sum
+			// The attribute tooltip opens with the attribute's own value: skip it.
 			internal void Check(string name, string toolTip, int skip, int value)
 			{
-				if (toolTip.StartsWith("throws ", StringComparison.Ordinal))
-					return;
 				_checked.Add(name);
 				int listed = Regex.Matches(toolTip, @"\((-?\d+)\)").Cast<Match>().Skip(skip)
 					.Sum(match => int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture));
