@@ -195,9 +195,10 @@ namespace Chummer.GoldenMaster.Tests
 			}
 
 			PinnedLines.AssertEqual("Stacking copies differ from the pin", Pinned, actual);
-			// - value and text must not drift apart when the four copies are merged
-			Assert.True(sumsApart.Count == 0, "Tooltip entries do not add up:\n" + string.Join("\n", sumsApart));
 			PinnedLines.AssertEqual("Attribute tooltips differ from the pin", PinnedToolTips, toolTips);
+			// - value and text must not drift apart when the four copies are merged
+			// - last: a changed tooltip first shows its ready-made pin lines
+			Assert.True(sumsApart.Count == 0, "Tooltip entries do not add up:\n" + string.Join("\n", sumsApart));
 		}
 
 		// The first number is the attribute's own value, the rest are the listed modifiers.
