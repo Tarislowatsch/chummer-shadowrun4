@@ -90,16 +90,8 @@ namespace Chummer.GoldenMaster.Tests
 			Character character = new Character();
 			character.Options.PrecedenceReplacesUngrouped = houseRule;
 			foreach (KeyValuePair<string, int> entry in entries)
-			{
-				Improvement improvement = new Improvement();
-				improvement.ImproveType = type;
-				improvement.ImproveSource = Improvement.ImprovementSource.Custom;
-				improvement.ImprovedName = improvedName ?? "";
-				improvement.SourceName = entry.Key + entry.Value;
-				improvement.UniqueName = entry.Key;
-				improvement.Value = entry.Value;
-				character.Improvements.Add(improvement);
-			}
+				character.Improvements.Add(ProbeObjects.NewImprovement(type, improvedName ?? "", entry.Key,
+					entry.Value, Improvement.ImprovementSource.Custom, entry.Key + entry.Value, false));
 
 			return new ImprovementManager(character).ValueOf(type, false, improvedName).ToString();
 		}

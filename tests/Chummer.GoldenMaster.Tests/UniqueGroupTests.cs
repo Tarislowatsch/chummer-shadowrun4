@@ -80,12 +80,12 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (string group in new[] { "precedence0", "precedence1", "A" })
 			{
 				Character character = new Character();
-				character.Improvements.Add(Create(attribute, "REA", group, 1, other, "Booster1", false));
-				character.Improvements.Add(Create(attribute, "REA", group, 3, other, "Booster3", false));
-				character.Improvements.Add(Create(attribute, "REA", "", -1, armor, "Ballistic Encumbrance", false));
-				character.Improvements.Add(Create(attribute, "REA", "", -2, armor, "Impact Encumbrance", false));
+				character.Improvements.Add(ProbeObjects.NewImprovement(attribute, "REA", group, 1, other, "Booster1", false));
+				character.Improvements.Add(ProbeObjects.NewImprovement(attribute, "REA", group, 3, other, "Booster3", false));
+				character.Improvements.Add(ProbeObjects.NewImprovement(attribute, "REA", "", -1, armor, "Ballistic Encumbrance", false));
+				character.Improvements.Add(ProbeObjects.NewImprovement(attribute, "REA", "", -2, armor, "Impact Encumbrance", false));
 				// An ungrouped bonus like Lightning Reflexes.
-				character.Improvements.Add(Create(attribute, "REA", "", 2, other, "Other2", false));
+				character.Improvements.Add(ProbeObjects.NewImprovement(attribute, "REA", "", 2, other, "Other2", false));
 				actual.Add("AttributeModifiers " + group, character.REA.AttributeModifiers.ToString());
 				actual.Add("ToolTip " + group, character.REA.ToolTip());
 			}
@@ -112,9 +112,9 @@ namespace Chummer.GoldenMaster.Tests
 			Improvement.ImprovementSource other = Improvement.ImprovementSource.Custom;
 			Character character = new Character();
 			character.Options.PrecedenceReplacesUngrouped = houseRule;
-			character.Improvements.Add(Create(attribute, improvedName, group, 1, other, "Booster1", false));
+			character.Improvements.Add(ProbeObjects.NewImprovement(attribute, improvedName, group, 1, other, "Booster1", false));
 			foreach (int value in ungrouped)
-				character.Improvements.Add(Create(attribute, improvedName, "", value, other, "Other" + value, false));
+				character.Improvements.Add(ProbeObjects.NewImprovement(attribute, improvedName, "", value, other, "Other" + value, false));
 			return character;
 		}
 
@@ -124,26 +124,10 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (KeyValuePair<string, int> group in Groups)
 			{
 				string sourceName = (group.Key == "" ? "Ungrouped" : group.Key) + group.Value;
-				character.Improvements.Add(Create(type, improvedName, group.Key, group.Value,
+				character.Improvements.Add(ProbeObjects.NewImprovement(type, improvedName, group.Key, group.Value,
 					Improvement.ImprovementSource.Custom, sourceName, custom));
 			}
 			return character;
-		}
-
-		// Value feeds ValueOf, Augmented times Rating feeds the attribute.
-		private static Improvement Create(Improvement.ImprovementType type, string improvedName, string unique, int value,
-			Improvement.ImprovementSource source, string sourceName, bool custom)
-		{
-			Improvement improvement = new Improvement();
-			improvement.ImproveType = type;
-			improvement.ImproveSource = source;
-			improvement.ImprovedName = improvedName;
-			improvement.SourceName = sourceName;
-			improvement.UniqueName = unique;
-			improvement.Value = value;
-			improvement.Augmented = value;
-			improvement.Custom = custom;
-			return improvement;
 		}
 	}
 }

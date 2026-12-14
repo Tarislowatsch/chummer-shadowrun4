@@ -35,6 +35,22 @@ namespace Chummer.GoldenMaster.Tests
 			return weapon;
 		}
 
+		// Value feeds ValueOf, Augmented times Rating feeds the attribute.
+		internal static Improvement NewImprovement(Improvement.ImprovementType type, string improvedName,
+			string unique, int value, Improvement.ImprovementSource source, string sourceName, bool custom)
+		{
+			Improvement improvement = new Improvement();
+			improvement.ImproveType = type;
+			improvement.ImproveSource = source;
+			improvement.ImprovedName = improvedName;
+			improvement.SourceName = sourceName;
+			improvement.UniqueName = unique;
+			improvement.Value = value;
+			improvement.Augmented = value;
+			improvement.Custom = custom;
+			return improvement;
+		}
+
 		internal static Skill NewSkill(Character character, string name, string attribute, bool exotic, int rating, string spec)
 		{
 			return new Skill(character)
