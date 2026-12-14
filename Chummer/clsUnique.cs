@@ -195,8 +195,13 @@ namespace Chummer
 		{
 			get
 			{
-				return AttributePass(_strAbbrev + "Base", null, false).Apply(StackingRule.Mode.PrecedenceOrGroups, _objCharacter.Options).Value;
+				return BasePass().Value;
 			}
+		}
+
+		private StackingRule.Result BasePass()
+		{
+			return AttributePass(_strAbbrev + "Base", null, false).Apply(StackingRule.Mode.PrecedenceOrGroups, _objCharacter.Options);
 		}
 
 		private StackingRule.Result ModifierPass()
@@ -506,6 +511,7 @@ namespace Chummer
 			strReturn += _strAbbrev + " (" + _intValue.ToString() + ")";
 			string strModifier = "";
 			List<StackingRule.Entry> lstEntries = new List<StackingRule.Entry>(ModifierPass().Listed);
+			lstEntries.AddRange(BasePass().Listed);
 			lstEntries.AddRange(CustomModifierPass().Listed);
 			foreach (StackingRule.Entry objEntry in lstEntries)
 				strModifier += " + " + _objCharacter.GetObjectName(objEntry.Improvement) + " (" + objEntry.Value.ToString() + ")";

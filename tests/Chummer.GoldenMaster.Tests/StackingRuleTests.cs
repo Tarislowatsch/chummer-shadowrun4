@@ -89,8 +89,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "armor penalty on base, precedence0", "3" },
 				// - the custom pass spares none either: it stays where the loop met it
 				{ "armor penalty custom, tooltip", "REA (1) + -1 (-1) + A2 (2)" },
-				// - the tooltip lists no base entry
-				{ "value and base, tooltip", "REA (1) + 1 (1)" },
+				{ "value and base, tooltip", "REA (1) + 1 (1) + 2 (2)" },
 				{ "armor penalty, precedence0", "2 | REA (1) + precedence03 (3) + -1 (-1)" },
 				// - a tie goes to precedence
 				{ "precedence0 tie with ungrouped, tooltip", "REA (1) + precedence02 (2)" },
@@ -293,6 +292,8 @@ namespace Chummer.GoldenMaster.Tests
 				string toolTip = reaction.ToolTip();
 				toolTips.Add(entry.Key, toolTip);
 				sums.Check(entry.Key, toolTip, 1, reaction.AttributeModifiers);
+				Attribute baseReaction = Built(AttributeValueModifiers, entry.Value).REA;
+				sums.Check("base " + entry.Key, baseReaction.ToolTip(), 1, baseReaction.AttributeModifiers);
 
 				Skill disguise = Disguise(Built(DicePoolModifiers, entry.Value));
 				string skillToolTip = disguise.DicePoolModifiersTooltip;
