@@ -86,7 +86,7 @@ namespace Chummer.GoldenMaster.Tests
 			Of("vehicle-mods", "vehicles.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
 				VehicleMod mod = new VehicleMod(character);
-				mod.Create(node, new TreeNode(), LowestRating(node, false, false));
+				mod.Create(node, new TreeNode(), LowestRating(node, anyRatingIsRated: false, readsMinRating: false));
 				return new[]
 				{
 					Value("TotalCost", () => mod.TotalCost), Value("TotalAvail", () => mod.TotalAvail),
@@ -210,7 +210,8 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Cyberware cyberware = new Cyberware(character);
 			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
-				LowestRating(node, true, true), new TreeNode(), weapons, new List<TreeNode>());
+				LowestRating(node, anyRatingIsRated: true, readsMinRating: true),
+				new TreeNode(), weapons, new List<TreeNode>());
 			return new[]
 			{
 				Value("TotalCost", () => cyberware.TotalCost), Value("TotalAvail", () => cyberware.TotalAvail),
@@ -240,7 +241,7 @@ namespace Chummer.GoldenMaster.Tests
 			List<Weapon> weapons, FormHost.Result run)
 		{
 			Gear gear;
-			int rating = LowestRating(node, false, true);
+			int rating = LowestRating(node, anyRatingIsRated: false, readsMinRating: true);
 			switch (node["category"].InnerText)
 			{
 				case "Commlink":
