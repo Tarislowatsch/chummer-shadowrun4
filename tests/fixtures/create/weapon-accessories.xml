@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="weapons.xml /chummer/accessories/accessory">
+	<record name="Advanced Safety System" TotalCost="600" TotalAvail="4" />
+	<record name="Airburst Link" TotalCost="500" TotalAvail="6R" />
+	<record name="Ammo Drum/Box" TotalCost="25" TotalAvail="4" />
+	<record name="Bayonet" TotalCost="40" TotalAvail="3" />
+	<record name="Bipod" TotalCost="100" TotalAvail="2" />
+	<record name="Blade Bayonet" TotalCost="60" TotalAvail="5" />
+	<record name="Concealable Holster" TotalCost="75" TotalAvail="2" />
+	<record name="Device Mount" TotalCost="60" TotalAvail="0" />
+	<record name="Flashlight, Infrared" TotalCost="400" TotalAvail="6" />
+	<record name="Flashlight, Low-Light" TotalCost="200" TotalAvail="4" />
+	<record name="Flashlight, Standard" TotalCost="50" TotalAvail="2" />
+	<record name="Lucifer Lamp" TotalCost="150" TotalAvail="10" />
+	<record name="Flick Bayonet" TotalCost="1500" TotalAvail="15R" />
+	<record name="Foregrip" TotalCost="100" TotalAvail="2" />
+	<record name="Gas-Vent 2 System" TotalCost="200" TotalAvail="4R" />
+	<record name="Gas-Vent 3 System" TotalCost="400" TotalAvail="6R" />
+	<record name="Guncam" TotalCost="375" TotalAvail="5" />
+	<record name="Gyro Stabilization" TotalCost="3000" TotalAvail="7" />
+	<record name="Hidden Gun Arm Slide" TotalCost="350" TotalAvail="4" />
+	<record name="Hip Pad Bracing System" TotalCost="200" TotalAvail="4" />
+	<record name="Imaging Scope" TotalCost="300" TotalAvail="3" />
+	<record name="Laser Designator Rating 1" TotalCost="50" TotalAvail="6" />
+	<record name="Laser Designator Rating 2" TotalCost="100" TotalAvail="6" />
+	<record name="Laser Designator Rating 3" TotalCost="150" TotalAvail="6" />
+	<record name="Laser Designator Rating 4" TotalCost="200" TotalAvail="6" />
+	<record name="Laser Designator Rating 5" TotalCost="250" TotalAvail="6" />
+	<record name="Laser Designator Rating 6" TotalCost="300" TotalAvail="6" />
+	<record name="Laser Sight" TotalCost="100" TotalAvail="2" />
+	<record name="Microwave Designator Rating 1" TotalCost="200" TotalAvail="8" />
+	<record name="Microwave Designator Rating 2" TotalCost="400" TotalAvail="8" />
+	<record name="Microwave Designator Rating 3" TotalCost="600" TotalAvail="8" />
+	<record name="Microwave Designator Rating 4" TotalCost="800" TotalAvail="8" />
+	<record name="Microwave Designator Rating 5" TotalCost="1000" TotalAvail="8" />
+	<record name="Microwave Designator Rating 6" TotalCost="1200" TotalAvail="8" />
+	<record name="Periscope" TotalCost="50" TotalAvail="3" />
+	<record name="Quick-Draw Holster" TotalCost="100" TotalAvail="4" />
+	<record name="Radar Designator Rating 1" TotalCost="200" TotalAvail="8" />
+	<record name="Radar Designator Rating 2" TotalCost="400" TotalAvail="8" />
+	<record name="Radar Designator Rating 3" TotalCost="600" TotalAvail="8" />
+	<record name="Radar Designator Rating 4" TotalCost="800" TotalAvail="8" />
+	<record name="Radar Designator Rating 5" TotalCost="1000" TotalAvail="8" />
+	<record name="Radar Designator Rating 6" TotalCost="1200" TotalAvail="8" />
+	<record name="Safe Target System" TotalCost="750" TotalAvail="6" />
+	<record name="Safe Target System, Additional Data" TotalCost="75" TotalAvail="2" />
+	<record name="Safe Target System, Additional Image" TotalCost="5" TotalAvail="8" />
+	<record name="Safe Target System, Image Recognition Software" TotalCost="200" TotalAvail="8" />
+	<record name="Shock Pad" TotalCost="50" TotalAvail="2" />
+	<record name="Silencer" TotalCost="200" TotalAvail="8F" />
+	<record name="Silencer, Ares Light Fire 70" TotalCost="250" TotalAvail="8F" />
+	<record name="Silencer, HK Urban Fighter" TotalCost="500" TotalAvail="8F" />
+	<record name="Sling" TotalCost="15" TotalAvail="0" />
+	<record name="Smart Firing Platform" TotalCost="2000" TotalAvail="12F" />
+	<record name="Smartgun System, Internal" TotalCost="350" TotalAvail="6R" />
+	<record name="Smartgun System, External" TotalCost="400" TotalAvail="4R" />
+	<record name="Sound Suppressor" TotalCost="300" TotalAvail="12F" />
+	<record name="Spare Clips" TotalCost="5" TotalAvail="4" />
+	<record name="Speed Loader" TotalCost="25" TotalAvail="2" />
+	<record name="Stock" TotalCost="150" TotalAvail="4" />
+	<record name="Tripod" TotalCost="300" TotalAvail="4" />
+	<record name="Underbarrel Bola Launcher" TotalCost="350" TotalAvail="8R" />
+	<record name="Underbarrel Flamethrower" TotalCost="200" TotalAvail="2" />
+	<record name="Underbarrel Grapple Gun" TotalCost="550" TotalAvail="10R" />
+	<record name="Underbarrel Weight" TotalCost="75" TotalAvail="2" />
+	<record name="Weapon Commlink" TotalCost="1000" TotalAvail="0" />
+	<record name="Weapon Personality" TotalCost="250" TotalAvail="8" />
+	<record name="Red Dot Sight" TotalCost="200" TotalAvail="3" />
+	<record name="Cyber Safety" TotalCost="200" TotalAvail="6" />
+	<record name="Bipod (2050)" TotalCost="400" TotalAvail="2" />
+	<record name="Concealable Holster (2050)" TotalCost="100" TotalAvail="2" />
+	<record name="Gas-Vent 2 System (2050)" TotalCost="450" TotalAvail="2R" />
+	<record name="Gas-Vent 3 System (2050)" TotalCost="700" TotalAvail="2R" />
+	<record name="Gyro Stabilization, Deluxe (2050)" TotalCost="6000" TotalAvail="4" />
+	<record name="Gyro Stabilization, Standard (2050)" TotalCost="2500" TotalAvail="4" />
+	<record name="Imaging Scope (2050)" TotalCost="500" TotalAvail="3" />
+	<record name="Laser Sight (2050)" TotalCost="500" TotalAvail="6" />
+	<record name="Shock Pad (2050)" TotalCost="200" TotalAvail="2" />
+	<record name="Silencer (2050)" TotalCost="500" TotalAvail="4F" />
+	<record name="Smart Goggles (2050)" TotalCost="3000" TotalAvail="3R" />
+	<record name="Smartgun System, External (2050)" TotalCost="600" TotalAvail="4R" />
+	<record name="Sound Suppressor (2050)" TotalCost="750" TotalAvail="6F" />
+	<record name="Spare Clips (2050)" TotalCost="5" TotalAvail="2" />
+	<record name="Speed Loader (2050)" TotalCost="10" TotalAvail="2" />
+	<record name="Tripod (2050)" TotalCost="600" TotalAvail="10" />
+</create>

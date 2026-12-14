@@ -1,0 +1,1145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="qualities.xml /chummer/qualities/quality">
+	<record name="360-degree Eyesight" BP="10" Extra="" />
+	<record name="Adept" BP="5" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Adept" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+	</record>
+	<record name="Adrenaline Surge" BP="15" Extra="" />
+	<record name="Ambidextrous" BP="5" Extra="" />
+	<record name="Analytical Mind" BP="5" Extra="">
+		<improvement type="Skill" source="Quality" name="Data Search" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Software" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Animal Empathy" BP="10" Extra="">
+		<improvement type="SkillGroup" source="Quality" name="Animal Husbandry" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Animal Pelage (Quills)" BP="10" Extra="" />
+	<record name="Animal Pelage (Insulating Pelt)" BP="5" Extra="" />
+	<record name="Animal Pelage (Camo Fur)" BP="5" Extra="" />
+	<record name="Aptitude" BP="10" Extra="">
+		<dialog>Choose a Skill</dialog>
+	</record>
+	<record name="Arcane Arrester" BP="25" Extra="" />
+	<record name="Astral Chameleon" BP="5" Extra="" />
+	<record name="Astral Sight" BP="5" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Banishing" value="0" rating="1" min="0" max="-6" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Binding" value="0" rating="1" min="0" max="-6" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Counterspelling" value="0" rating="1" min="0" max="-6" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Enchanting" value="0" rating="1" min="0" max="-6" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Ritual Spellcasting" value="0" rating="1" min="0" max="-6" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Spellcasting" value="0" rating="1" min="0" max="-6" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Summoning" value="0" rating="1" min="0" max="-6" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Authority" BP="10" Extra="" />
+	<record name="Balance Receptor" BP="5" Extra="" />
+	<record name="Beak" BP="5" Extra="">
+		<improvement type="LifestyleCost" source="Quality" name="" value="-10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Bicardiac" BP="10" Extra="" />
+	<record name="Bilingual" BP="5" Extra="" />
+	<record name="Biocompatability (Bioware)" BP="10" Extra="">
+		<improvement type="BiowareEssCost" source="Quality" name="" value="90" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Biocompatability (Cyberware)" BP="10" Extra="">
+		<improvement type="CyberwareEssCost" source="Quality" name="" value="90" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Biosonar" BP="25" Extra="" />
+	<record name="Black Market Pipeline" BP="10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Blandness" BP="10" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Bone Spikes" BP="5" Extra="">
+		<improvement type="UnarmedDV" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Born Rich" BP="10" Extra="">
+		<improvement type="NuyenMaxBP" source="Quality" name="" value="60" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Broad Auditory System (Infrasound)" BP="5" Extra="" />
+	<record name="Broad Auditory System (Ultrasound)" BP="5" Extra="" />
+	<record name="Camouflage" BP="5" Extra="" />
+	<record name="Catlike" BP="10" Extra="">
+		<improvement type="Skill" source="Quality" name="Infiltration" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+		<improvement type="Skill" source="Quality" name="Shadowing" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Celerity" BP="5" Extra="">
+		<improvement type="MovementPercent" source="Quality" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Changeling (Class I SURGE)" BP="5" Extra="">
+		<improvement type="FreePositiveQualities" source="Quality" name="" value="10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FreeNegativeQualities" source="Quality" name="" value="-5" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Changeling (Class II SURGE)" BP="10" Extra="">
+		<improvement type="FreePositiveQualities" source="Quality" name="" value="20" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FreeNegativeQualities" source="Quality" name="" value="-10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Changeling (Class III SURGE)" BP="15" Extra="">
+		<improvement type="FreePositiveQualities" source="Quality" name="" value="30" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FreeNegativeQualities" source="Quality" name="" value="-15" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Chatty" BP="10" Extra="" />
+	<record name="Claws" BP="5" Extra="">
+		<weapon>Digging Claws</weapon>
+	</record>
+	<record name="Climate Adaptation (Arctic)" BP="10" Extra="" />
+	<record name="Climate Adaptation (Desert)" BP="10" Extra="" />
+	<record name="Code Flux" BP="5" Extra="" />
+	<record name="Code of Conduct: Assassin's Creed" BP="5" Extra="" />
+	<record name="Code of Conduct: Bushido" BP="5" Extra="" />
+	<record name="Code of Conduct: Courier's Rulz" BP="5" Extra="" />
+	<record name="Code of Conduct: Mercenary Credo" BP="5" Extra="">
+		<improvement type="JudgeIntentions" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Composure" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Code of Conduct: Semper Paratis" BP="5" Extra="">
+		<improvement type="Skill" source="Quality" name="Intimidation" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Code of Conduct: Sworn Soldier" BP="5" Extra="" />
+	<record name="Codivore" BP="0" Extra="" />
+	<record name="Codeslinger" BP="10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="College Education" BP="5" Extra="">
+		<improvement type="SkillCategory" source="Quality" name="Academic" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Common Sense" BP="5" Extra="" />
+	<record name="Corrosive Spit" BP="10" Extra="" />
+	<record name="Deep Cover (1 Trigger Known)" BP="5" Extra="" />
+	<record name="Deep Cover (2 Triggers Known)" BP="10" Extra="" />
+	<record name="Dermal Alteration (Bark Skin)" BP="10" Extra="">
+		<improvement type="ImpactArmor" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Dermal Alteration (Blubber)" BP="5" Extra="" />
+	<record name="Dermal Alteration (Dragon Skin)" BP="10" Extra="" />
+	<record name="Dermal Alteration (Granite Shell)" BP="15" Extra="">
+		<improvement type="BallisticArmor" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Dermal Alteration (Rhino Hide)" BP="10" Extra="">
+		<improvement type="BallisticArmor" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Quality" name="" value="5" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Dermal Deposits" BP="10" Extra="">
+		<improvement type="BallisticArmor" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Defensive Secretion" BP="5" Extra="" />
+	<record name="Designer" BP="0" Extra="" />
+	<record name="Digital Doppelganger" BP="10" Extra="" />
+	<record name="Dormant Metagenetics (Human)" BP="5" Extra="" />
+	<record name="Dormant Metagenetics (Non-Human)" BP="10" Extra="" />
+	<record name="Double Jointed" BP="5" Extra="">
+		<improvement type="Skill" source="Quality" name="Escape Artist" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Drake" BP="65" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="FlySpeed" source="Quality" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Drone Pilot" BP="0" Extra="" />
+	<record name="Dynamic Coloration" BP="10" Extra="" />
+	<record name="Electrosense" BP="10" Extra="" />
+	<record name="Elongated Limbs" BP="5" Extra="">
+		<improvement type="Reach" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emulate" BP="0" Extra="" />
+	<record name="Erased (1 Week)" BP="5" Extra="" />
+	<record name="Erased (24 Hours)" BP="10" Extra="" />
+	<record name="Escaped Clone" BP="5" Extra="" />
+	<record name="Exceptional Attribute" BP="20" Extra="">
+		<dialog>Choose an Attribute</dialog>
+	</record>
+	<record name="Fame (Local)" BP="5" Extra="" />
+	<record name="Fame (National)" BP="10" Extra="" />
+	<record name="Fame (Global)" BP="20" Extra="" />
+	<record name="Fangs" BP="5" Extra="">
+		<weapon>Fangs</weapon>
+	</record>
+	<record name="First Impression" BP="5" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Focused Concentration (Rating 1)" BP="10" Extra="">
+		<improvement type="DrainResistance" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Focused Concentration (Rating 2)" BP="20" Extra="">
+		<improvement type="DrainResistance" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Frog Tongue" BP="10" Extra="" />
+	<record name="Functional Tail (Balance)" BP="5" Extra="" />
+	<record name="Functional Tail (Paddle)" BP="5" Extra="">
+		<improvement type="Skill" source="Quality" name="Swimming" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SwimPercent" source="Quality" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Functional Tail (Prehensile)" BP="10" Extra="" />
+	<record name="Functional Tail (Thagomizer)" BP="15" Extra="">
+		<weapon>Functional Tail (Thagomizer)</weapon>
+	</record>
+	<record name="Gearhead (Vehicle)" BP="5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Gearhead (Category)" BP="10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Genecrafted" BP="5" Extra="">
+		<improvement type="GenetechCostMultiplier" source="Quality" name="" value="80" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Genetic Heritage" BP="10" Extra="">
+		<improvement type="TransgenicsBiowareCost" source="Quality" name="" value="80" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Gills" BP="5" Extra="" />
+	<record name="Glamour" BP="15" Extra="">
+		<improvement type="SkillCategory" source="Quality" name="Social Active" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="Intimidation" unique="" addtorating="False" />
+	</record>
+	<record name="Greasy Skin" BP="10" Extra="" />
+	<record name="Goring Horns" BP="5" Extra="">
+		<weapon>Goring Horns</weapon>
+	</record>
+	<record name="Guts" BP="5" Extra="" />
+	<record name="Hawk Eye" BP="5" Extra="" />
+	<record name="High Pain Tolerance (Rating 1)" BP="5" Extra="">
+		<improvement type="CMThresholdOffset" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="precedence0" addtorating="False" />
+	</record>
+	<record name="High Pain Tolerance (Rating 2)" BP="10" Extra="">
+		<improvement type="CMThresholdOffset" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="precedence0" addtorating="False" />
+	</record>
+	<record name="High Pain Tolerance (Rating 3)" BP="15" Extra="">
+		<improvement type="CMThresholdOffset" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="precedence0" addtorating="False" />
+	</record>
+	<record name="Home Ground" BP="10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Human-Looking" BP="5" Extra="" />
+	<record name="Inspired" BP="5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Improved Realignment" BP="0" Extra="" />
+	<record name="Infected: Bandersnatch" BP="30" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="LOG" value="0" rating="1" min="-1" max="-1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Infected: Banshee" BP="65" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="INT" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Dzoo-Noo-Qua" BP="80" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-1" max="-1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="BallisticArmor" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Fomóraig" BP="45" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="3" max="3" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="3" max="3" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="BallisticArmor" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Infected: Ghoul" BP="35" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="4" max="4" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="3" max="3" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="LOG" value="0" rating="1" min="-1" max="-1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Infected: Goblin" BP="35" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="LOG" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Loup-Garou" BP="35" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="4" max="4" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="LOG" value="0" rating="1" min="-1" max="-1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="-1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Infected: Nosferatu" BP="150" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="AGI" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="INT" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="LOG" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Vampire" BP="100" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="AGI" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="INT" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Swimming" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Wendigo" BP="100" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Magician" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="AGI" value="0" rating="1" min="-1" max="-1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Abat" BP="100" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="AGI" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="INT" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Swimming" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Amalanhig" BP="100" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="AGI" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="INT" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Swimming" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Busaw" BP="35" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="4" max="4" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="3" max="3" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="LOG" value="0" rating="1" min="-1" max="-1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="BallisticArmor" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="ImpactArmor" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Infected: Gaki" BP="35" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="4" max="4" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="3" max="3" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="LOG" value="0" rating="1" min="-1" max="-1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Infected: Penanggalan" BP="100" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="AGI" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="INT" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Swimming" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Infected: Sasobonsam" BP="35" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="BOD" value="0" rating="1" min="4" max="4" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="STR" value="0" rating="1" min="3" max="3" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="-2" max="-2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="LOG" value="0" rating="1" min="-1" max="-1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Reach" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Infected: Sukuyan" BP="100" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="AGI" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="CHA" value="0" rating="1" min="2" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="INT" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="WIL" value="0" rating="1" min="1" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Initiative" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="InitiativePass" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="initiativepass" addtorating="False" />
+	</record>
+	<record name="Intuitive Hacking" BP="5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Juryrigger" BP="10" Extra="" />
+	<record name="Keen-Eared" BP="5" Extra="" />
+	<record name="Larger Tusks" BP="10" Extra="" />
+	<record name="Latent Awakening" BP="5" Extra="" />
+	<record name="Latent Dracomorphosis" BP="5" Extra="" />
+	<record name="Latent Technomancer" BP="5" Extra="" />
+	<record name="Legendary" BP="50" Extra="" />
+	<record name="Linguist" BP="5" Extra="">
+		<improvement type="SkillCategory" source="Quality" name="Language" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Lightning Reflexes" BP="15" Extra="">
+		<improvement type="Attribute" source="Quality" name="REA" value="0" rating="1" min="0" max="0" aug="2" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Low-Light Vision" BP="5" Extra="" />
+	<record name="Lucky" BP="20" Extra="">
+		<improvement type="Attribute" source="Quality" name="EDG" value="0" rating="1" min="0" max="1" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Made Man" BP="10" Extra="" />
+	<record name="Magician" BP="15" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Magician" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+	</record>
+	<record name="Magic Resistance (Rating 1)" BP="5" Extra="" />
+	<record name="Magic Resistance (Rating 2)" BP="10" Extra="" />
+	<record name="Magic Resistance (Rating 3)" BP="15" Extra="" />
+	<record name="Magic Resistance (Rating 4)" BP="20" Extra="" />
+	<record name="Magnetosense" BP="5" Extra="" />
+	<record name="Marsupial Pouch" BP="5" Extra="" />
+	<record name="Mentor Spirit" BP="5" Extra="">
+		<dialog>Select a Mentor Spirit</dialog>
+	</record>
+	<record name="Metagenetic Improvement" BP="20" Extra="">
+		<dialog>Choose an Attribute</dialog>
+	</record>
+	<record name="Metahuman Traits" BP="5" Extra="" />
+	<record name="Mistaken Identity" BP="10" Extra="" />
+	<record name="Monkey Paws" BP="5" Extra="" />
+	<record name="More than Metahuman" BP="5" Extra="" />
+	<record name="Murky Link" BP="10" Extra="" />
+	<record name="Mystic Adept" BP="10" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Magician" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Adept" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+	</record>
+	<record name="Nasty Vibe" BP="5" Extra="">
+		<improvement type="Skill" source="Quality" name="Intimidation" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Natural Athlete" BP="10" Extra="">
+		<improvement type="Skill" source="Quality" name="Running" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+		<improvement type="Skill" source="Quality" name="Gymnastics" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Natural Hardening" BP="10" Extra="">
+		<improvement type="LivingPersonaBiofeedback" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Natural Immunity (Natural)" BP="5" Extra="" />
+	<record name="Natural Immunity (Synthetic)" BP="15" Extra="" />
+	<record name="Natural Venom" BP="10" Extra="" />
+	<record name="Night Vision" BP="5" Extra="" />
+	<record name="Obscure" BP="5" Extra="" />
+	<record name="Ogre Stomach" BP="5" Extra="">
+		<improvement type="LifestyleCost" source="Quality" name="" value="-20" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Outdoorsman" BP="10" Extra="">
+		<improvement type="SkillGroup" source="Quality" name="Outdoors" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Paragon" BP="5" Extra="">
+		<dialog>Select a Paragon</dialog>
+	</record>
+	<record name="Perceptive (+1 Bonus)" BP="5" Extra="">
+		<improvement type="Skill" source="Quality" name="Assensing" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Perception" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Perceptive (+2 Bonus)" BP="10" Extra="">
+		<improvement type="Skill" source="Quality" name="Assensing" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Perception" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Perfect Time" BP="5" Extra="" />
+	<record name="Photographic Memory" BP="10" Extra="" />
+	<record name="Photometabolism" BP="5" Extra="">
+		<improvement type="LifestyleCost" source="Quality" name="" value="-10" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Piloting Origin (Rating 1)" BP="5" Extra="" />
+	<record name="Piloting Origin (Rating 2)" BP="10" Extra="">
+		<improvement type="Skillwire" source="Quality" name="" value="6" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Privileged Family Name" BP="5" Extra="" />
+	<record name="Proboscis" BP="10" Extra="" />
+	<record name="Quick Healer" BP="10" Extra="" />
+	<record name="Raptor Beak" BP="10" Extra="">
+		<weapon>Raptor Beak</weapon>
+	</record>
+	<record name="Redundancy" BP="5" Extra="">
+		<improvement type="PhysicalCM" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Resistance to Pathogens" BP="5" Extra="" />
+	<record name="Resistance to Toxins" BP="5" Extra="" />
+	<record name="Resistance to Pathogens and Toxins" BP="10" Extra="" />
+	<record name="Resonance Bond (1 EDG)" BP="5" Extra="" />
+	<record name="Resonance Bond (2 EDG)" BP="10" Extra="" />
+	<record name="Resonance Bond (3 EDG)" BP="15" Extra="" />
+	<record name="Resonance Bond (4 EDG)" BP="20" Extra="" />
+	<record name="Resonance Bond (5 EDG)" BP="25" Extra="" />
+	<record name="Resonance Bond (6 EDG)" BP="30" Extra="" />
+	<record name="Restricted Gear (Rating 1)" BP="5" Extra="">
+		<improvement type="RestrictedItemCount" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Restricted Gear (Rating 2)" BP="10" Extra="">
+		<improvement type="RestrictedItemCount" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Restricted Gear (Rating 3)" BP="15" Extra="">
+		<improvement type="RestrictedItemCount" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Retractable Claws" BP="10" Extra="">
+		<weapon>Retractable Claws</weapon>
+	</record>
+	<record name="Rootkit" BP="10" Extra="" />
+	<record name="Sapient Education" BP="20" Extra="" />
+	<record name="Sapper" BP="5" Extra="" />
+	<record name="Satyr Legs" BP="10" Extra="">
+		<improvement type="Skill" source="Quality" name="Gymnastics" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="MovementPercent" source="Quality" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="School of Hard Knocks" BP="5" Extra="">
+		<improvement type="SkillCategory" source="Quality" name="Street" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Sense of Direction" BP="5" Extra="" />
+	<record name="Sensei" BP="5" Extra="" />
+	<record name="Setae" BP="10" Extra="" />
+	<record name="Shiva Arms" BP="15" Extra="" />
+	<record name="Snooper" BP="0" Extra="" />
+	<record name="Spawn" BP="0" Extra="" />
+	<record name="Speed Reading" BP="5" Extra="" />
+	<record name="Spell Knack" BP="5" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+	</record>
+	<record name="Spirit Affinity" BP="10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Spirit Knack" BP="5" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+	</record>
+	<record name="Synthetic Sympathy" BP="10" Extra="" />
+	<record name="Spirit Pact (1 EDG)" BP="5" Extra="" />
+	<record name="Spirit Pact (2 EDG)" BP="10" Extra="" />
+	<record name="Spirit Pact (3 EDG)" BP="15" Extra="" />
+	<record name="Spirit Pact (4 EDG)" BP="20" Extra="" />
+	<record name="Spirit Pact (5 EDG)" BP="25" Extra="" />
+	<record name="Spirit Pact (6 EDG)" BP="30" Extra="" />
+	<record name="Technical School Education" BP="5" Extra="">
+		<improvement type="SkillCategory" source="Quality" name="Professional" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Technomancer" BP="5" Extra="">
+		<improvement type="Attribute" source="Quality" name="RES" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Technomancer" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+	</record>
+	<record name="The Artisan's Way" BP="10" Extra="" />
+	<record name="The Artist's Way" BP="10" Extra="" />
+	<record name="The Athlete's Way" BP="10" Extra="" />
+	<record name="The Burnout's Way (Bioware)" BP="10" Extra="">
+		<improvement type="BiowareEssCost" source="Quality" name="" value="90" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="The Burnout's Way (Cyberware)" BP="10" Extra="">
+		<improvement type="CyberwareEssCost" source="Quality" name="" value="90" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="The Invisible Way" BP="10" Extra="" />
+	<record name="The Magician's Way" BP="10" Extra="" />
+	<record name="The Speaker's Way" BP="10" Extra="" />
+	<record name="The Totem's Way" BP="15" Extra="" />
+	<record name="The Warrior's Way" BP="10" Extra="" />
+	<record name="Thermal Sensitivity" BP="5" Extra="" />
+	<record name="Thermographic Vision" BP="5" Extra="" />
+	<record name="Tough as Nails (Rating 1)" BP="10" Extra="">
+		<improvement type="PhysicalCM" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Tough as Nails (Rating 2)" BP="20" Extra="">
+		<improvement type="PhysicalCM" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Tough as Nails (Rating 3)" BP="30" Extra="">
+		<improvement type="PhysicalCM" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Toughness" BP="10" Extra="">
+		<improvement type="DamageResistance" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="damageresistance" addtorating="False" />
+	</record>
+	<record name="Trust Fund (Medium Lifestyle)" BP="10" Extra="" />
+	<record name="Trust Fund (High Lifestyle)" BP="20" Extra="" />
+	<record name="Trustworthy (1 Skill)" BP="5" Extra="">
+		<dialog>Choose a Skill</dialog>
+	</record>
+	<record name="Trustworthy (Skill Group)" BP="20" Extra="">
+		<improvement type="SkillGroup" source="Quality" name="Influence" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Type O System" BP="30" Extra="">
+		<improvement type="BasicBiowareEssCost" source="Quality" name="" value="50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Underwater Vision" BP="5" Extra="" />
+	<record name="Vomeronasal Organ" BP="10" Extra="" />
+	<record name="Water Sprite" BP="5" Extra="">
+		<improvement type="Skill" source="Quality" name="Swimming" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Webbed Hands and Toes" BP="5" Extra="">
+		<improvement type="Skill" source="Quality" name="Swimming" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Wild Card Nano Prototype" BP="30" Extra="" />
+	<record name="Will to Live (Rating 1)" BP="5" Extra="">
+		<improvement type="CMOverflow" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Will to Live (Rating 2)" BP="10" Extra="">
+		<improvement type="CMOverflow" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Will to Live (Rating 3)" BP="15" Extra="">
+		<improvement type="CMOverflow" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Addiction (Mild)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Addiction (Moderate)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Addiction (Severe)" BP="-20" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Addiction (Burnout)" BP="-30" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Adiposis" BP="-15" Extra="">
+		<improvement type="Skill" source="Quality" name="Dodge" value="-3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillCategory" source="Quality" name="Physical Active" value="-3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="MovementPercent" source="Quality" name="" value="-50" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="AIPS (Rating 1)" BP="-5" Extra="" />
+	<record name="AIPS (Rating 2)" BP="-10" Extra="" />
+	<record name="AIPS (Rating 3)" BP="-15" Extra="" />
+	<record name="Albinism" BP="-10" Extra="" />
+	<record name="Allergy (Uncommon, Mild)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Allergy (Uncommon, Moderate)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Allergy (Uncommon, Severe)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Allergy (Common, Mild)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Allergy (Common, Moderate)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Allergy (Common, Severe)" BP="-20" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Amnesia (Past)" BP="-10" Extra="" />
+	<record name="Amnesia (Everything)" BP="-25" Extra="" />
+	<record name="Aspected Magician (Conjuror)" BP="-5" Extra="">
+		<improvement type="Skill" source="Quality" name="Assensing" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Astral Combat" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Enchanting" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Arcana" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillGroup" source="Quality" name="Sorcery" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Aspected Magician (Sorcerer)" BP="-5" Extra="">
+		<improvement type="Skill" source="Quality" name="Assensing" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Astral Combat" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Enchanting" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Arcana" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillGroup" source="Quality" name="Conjuring" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Aspected Magician (Spell Category)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Aspected Magician (Spirit)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Aspected Magician (Astral)" BP="-10" Extra="">
+		<improvement type="Skill" source="Quality" name="Enchanting" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Arcana" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillGroup" source="Quality" name="Sorcery" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillGroup" source="Quality" name="Conjuring" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Aspected Magician (Enchanter)" BP="-10" Extra="">
+		<improvement type="Skill" source="Quality" name="Assensing" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Skill" source="Quality" name="Astral Combat" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillGroup" source="Quality" name="Sorcery" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillGroup" source="Quality" name="Conjuring" value="-4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Assensing Rejection" BP="-10" Extra="" />
+	<record name="Asthma" BP="-15" Extra="" />
+	<record name="Astral Beacon" BP="-5" Extra="" />
+	<record name="Astral Hazing (non-Awakened)" BP="-10" Extra="" />
+	<record name="Astral Hazing (Awakened)" BP="-15" Extra="" />
+	<record name="Augmentation Addict" BP="-10" Extra="" />
+	<record name="Bad Luck" BP="-20" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Bad Rep" BP="-5" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Berserker" BP="-10" Extra="" />
+	<record name="Bi-Polar" BP="-10" Extra="" />
+	<record name="Big Regret" BP="-5" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Bioluminescence" BP="-5" Extra="" />
+	<record name="Biosystem Overstress" BP="-10" Extra="" />
+	<record name="Borrowed Time" BP="-20" Extra="" />
+	<record name="Buggy 'Ware (Rating 1)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Buggy 'Ware (Rating 2)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Buggy 'Ware (Rating 3)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Buggy 'Ware (Rating 4)" BP="-20" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Carrier" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Cephalopoidal Skull" BP="-10" Extra="" />
+	<record name="Chronic Dissociation Syndrome (CDS)" BP="-10" Extra="" />
+	<record name="Codeblock" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Combat Paralysis" BP="-20" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Computer Illiterate" BP="-5" Extra="" />
+	<record name="Corruptor" BP="0" Extra="" />
+	<record name="Cranial Bomb" BP="-10" Extra="" />
+	<record name="Critter Spook" BP="-5" Extra="">
+		<improvement type="SkillGroup" source="Quality" name="Animal Husbandry" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Cursed (Rating 1)" BP="-5" Extra="" />
+	<record name="Cursed (Rating 2)" BP="-10" Extra="" />
+	<record name="Cursed (Rating 3)" BP="-15" Extra="" />
+	<record name="Cursed (Rating 4)" BP="-20" Extra="" />
+	<record name="Cyberpsychosis" BP="-10" Extra="">
+		<improvement type="SkillCategory" source="Quality" name="Social Active" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Cyclopean Eye" BP="-10" Extra="" />
+	<record name="Data Shadow (Rating 1)" BP="-5" Extra="" />
+	<record name="Data Shadow (Rating 2)" BP="-10" Extra="" />
+	<record name="Data Shadow (Rating 3)" BP="-15" Extra="" />
+	<record name="Day Job (10 hrs/week)" BP="-5" Extra="" />
+	<record name="Day Job (20 hrs/week)" BP="-10" Extra="" />
+	<record name="Day Job (40 hrs/week)" BP="-15" Extra="" />
+	<record name="Deformity (5 BP)" BP="-5" Extra="" />
+	<record name="Deformity (25 BP)" BP="-25" Extra="" />
+	<record name="Delusion" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Dementia" BP="-20" Extra="" />
+	<record name="Dependent (Nuisance)" BP="-5" Extra="" />
+	<record name="Dependent (Inconvenience)" BP="-10" Extra="" />
+	<record name="Dependent (Demanding)" BP="-15" Extra="" />
+	<record name="Distinctive Style" BP="0" Extra="" />
+	<record name="Distinctive Style (5 pts)" BP="-5" Extra="" />
+	<record name="Distinctive Style (10 pts)" BP="-10" Extra="" />
+	<record name="Distinctive Style (15 pts)" BP="-15" Extra="" />
+	<record name="Distinctive Style (20 pts)" BP="-20" Extra="" />
+	<record name="Distinctive Style (25 pts)" BP="-25" Extra="" />
+	<record name="Distinctive Style (30 pts)" BP="-30" Extra="" />
+	<record name="Distinctive Style (35 pts)" BP="-35" Extra="" />
+	<record name="Elf Poser" BP="-5" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotion Leak" BP="-10" Extra="" />
+	<record name="Evil Twin" BP="-10" Extra="" />
+	<record name="Extravagant Eyes" BP="-5" Extra="" />
+	<record name="Feathers" BP="-5" Extra="" />
+	<record name="Fixated" BP="-5" Extra="" />
+	<record name="Flashbacks (Uncommon)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Flashbacks (Common)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Focus Addiction (Mild)" BP="-5" Extra="" />
+	<record name="Focus Addiction (Moderate)" BP="-10" Extra="" />
+	<record name="Focus Addiction (Severe)" BP="-20" Extra="" />
+	<record name="Focus Addiction (Burnout)" BP="-30" Extra="" />
+	<record name="Former Ally Spirit" BP="-15" Extra="" />
+	<record name="Fragmentation" BP="0" Extra="" />
+	<record name="Geas" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Gene Freak" BP="-10" Extra="">
+		<improvement type="Skill" source="Quality" name="Intimidation" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Ghost in the Machine" BP="-15" Extra="" />
+	<record name="Gremlins (Rating 1)" BP="-5" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Gremlins (Rating 2)" BP="-10" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Gremlins (Rating 3)" BP="-15" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Gremlins (Rating 4)" BP="-20" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Hallucinations" BP="-20" Extra="" />
+	<record name="High-Maintenance Implant" BP="-5" Extra="" />
+	<record name="Hung Out to Dry" BP="-10" Extra="" />
+	<record name="Illiterate" BP="-10" Extra="" />
+	<record name="Impaired Attribute" BP="-5" Extra="">
+		<dialog>Choose an Attribute</dialog>
+	</record>
+	<record name="Implant-Induced Immune Deficiency" BP="-10" Extra="" />
+	<record name="In Debt (5,000¥)" BP="-5" Extra="">
+		<improvement type="Nuyen" source="Quality" name="" value="5000" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="In Debt (10,000¥)" BP="-10" Extra="">
+		<improvement type="Nuyen" source="Quality" name="" value="10000" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="In Debt (15,000¥)" BP="-15" Extra="">
+		<improvement type="Nuyen" source="Quality" name="" value="15000" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="In Debt (20,000¥)" BP="-20" Extra="">
+		<improvement type="Nuyen" source="Quality" name="" value="20000" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="In Debt (25,000¥)" BP="-25" Extra="">
+		<improvement type="Nuyen" source="Quality" name="" value="25000" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="In Debt (30,000¥)" BP="-30" Extra="">
+		<improvement type="Nuyen" source="Quality" name="" value="30000" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Incompetent" BP="-5" Extra="">
+		<dialog>Choose a Skill</dialog>
+	</record>
+	<record name="Infertile Infected (No Infection Power)" BP="-5" Extra="" />
+	<record name="Infertile Infected (Infection Power)" BP="-10" Extra="" />
+	<record name="Infirm" BP="-20" Extra="">
+		<improvement type="Infirm" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Insectoid Features" BP="-5" Extra="" />
+	<record name="Judas" BP="-10" Extra="" />
+	<record name="Liar" BP="-5" Extra="" />
+	<record name="Lost Loved One" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Low Pain Tolerance" BP="-10" Extra="">
+		<improvement type="CMThreshold" source="Quality" name="" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Mania/Phobia (Uncommon, Mild)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Mania/Phobia (Uncommon, Moderate)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Mania/Phobia (Uncommon, Severe)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Mania/Phobia (Common, Mild)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Mania/Phobia (Common, Moderate)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Mania/Phobia (Common, Severe)" BP="-20" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Media Junkie (Mild)" BP="-5" Extra="" />
+	<record name="Media Junkie (Moderate)" BP="-10" Extra="" />
+	<record name="Media Junkie (Severe)" BP="-20" Extra="" />
+	<record name="Media Junkie (Burnout)" BP="-30" Extra="" />
+	<record name="Mental Handicap (Rating 1)" BP="-10" Extra="">
+		<improvement type="SkillAttribute" source="Quality" name="LOG" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillAttribute" source="Quality" name="WIL" value="-1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Mental Handicap (Rating 2)" BP="-20" Extra="">
+		<improvement type="SkillAttribute" source="Quality" name="LOG" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillAttribute" source="Quality" name="WIL" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Mental Handicap (Rating 3)" BP="-30" Extra="">
+		<improvement type="SkillAttribute" source="Quality" name="LOG" value="-3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="SkillAttribute" source="Quality" name="WIL" value="-3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Mood Hair" BP="-5" Extra="" />
+	<record name="Mysterious Implant (5 BP)" BP="-5" Extra="" />
+	<record name="Mysterious Implant (10 BP)" BP="-10" Extra="" />
+	<record name="Mysterious Implant (15 BP)" BP="-15" Extra="" />
+	<record name="Mysterious Implant (20 BP)" BP="-20" Extra="" />
+	<record name="Mysterious Implant (25 BP)" BP="-25" Extra="" />
+	<record name="Mystery Mod Noise" BP="-5" Extra="" />
+	<record name="Multiple Personality Disorder (MPD)" BP="-20" Extra="" />
+	<record name="Nano Intolerance" BP="-5" Extra="" />
+	<record name="Neoteny" BP="-10" Extra="">
+		<improvement type="PhysicalCM" source="Quality" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Night Blindness" BP="-5" Extra="" />
+	<record name="Nocturnal" BP="-10" Extra="" />
+	<record name="Oblivious" BP="-5" Extra="" />
+	<record name="Obsessive-Compulsive Disorder (OCD)" BP="-10" Extra="" />
+	<record name="Ork Poser" BP="-5" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Pacifist (Minor)" BP="-5" Extra="" />
+	<record name="Pacifist (Major)" BP="-10" Extra="" />
+	<record name="Paranoia" BP="-10" Extra="" />
+	<record name="Paraplegic" BP="-10" Extra="" />
+	<record name="Paraplegic (Upper)" BP="-15" Extra="" />
+	<record name="Paraplegic (Full Immersion)" BP="-5" Extra="" />
+	<record name="Paraplegic (Upper, Full Immersion)" BP="-10" Extra="" />
+	<record name="Poor Self Control (Braggart)" BP="-5" Extra="" />
+	<record name="Poor Self Control (Thrill Seeker)" BP="-5" Extra="" />
+	<record name="Poor Self Control (Compulsive - Low Danger)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Poor Self Control (Compulsive - Moderate Danger)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Poor Self Control (Compulsive - High Danger)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Poor Self Control (Vindictive)" BP="-10" Extra="" />
+	<record name="Poor Self Control (Combat Monster)" BP="-10" Extra="" />
+	<record name="Prejudiced (Common, Biased)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Prejudiced (Common, Outspoken)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Prejudiced (Common, Active)" BP="-20" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Prejudiced (Common, Radical)" BP="-25" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Prejudiced (Specific, Biased)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Prejudiced (Specific, Outspoken)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Prejudiced (Specific, Active)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Prejudiced (Specific, Radical)" BP="-20" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Progeria" BP="-30" Extra="" />
+	<record name="Quadriplegic" BP="-20" Extra="" />
+	<record name="Quadriplegic (Full Immersion)" BP="-10" Extra="" />
+	<record name="Real World Naivete" BP="0" Extra="" />
+	<record name="Reality Impaired" BP="-5" Extra="" />
+	<record name="Records on File" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Reduced Sense (Partial)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Reduced Sense (Partial, Neurological)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Reduced Sense (Complete)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Reduced Sense (Complete, Neurological)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Scales" BP="-5" Extra="" />
+	<record name="Scorched" BP="-5" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Scorched (Tech)" BP="-10" Extra="">
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Scent Glands" BP="-10" Extra="" />
+	<record name="Sensitive Neural Structure" BP="-5" Extra="" />
+	<record name="Sensitive Neural Structure (Tech)" BP="-10" Extra="" />
+	<record name="Sensitive System" BP="-15" Extra="">
+		<improvement type="SensitiveSystem" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="sensitivesystem" addtorating="False" />
+	</record>
+	<record name="Simsense Vertigo" BP="-10" Extra="" />
+	<record name="Simsense Vertigo (Tech)" BP="-15" Extra="" />
+	<record name="SINner (Standard)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="SINner (Criminal)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Slow Healer" BP="-10" Extra="" />
+	<record name="Sensory Overload Syndrome" BP="-10" Extra="" />
+	<record name="Signature" BP="-10" Extra="" />
+	<record name="Spammed" BP="-5" Extra="" />
+	<record name="Spirit Bane" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Striking Skin Pigmentation" BP="-5" Extra="" />
+	<record name="Stubby Arms" BP="-5" Extra="" />
+	<record name="Symbiosis" BP="-10" Extra="" />
+	<record name="Temporal Lobe Epilepsy" BP="-10" Extra="" />
+	<record name="Third Eye" BP="-5" Extra="" />
+	<record name="Thorns" BP="-10" Extra="">
+		<improvement type="UnarmedDV" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Uncontrolled Metastasis (Slow)" BP="-10" Extra="" />
+	<record name="Uncontrolled Metastasis (Fast)" BP="-20" Extra="" />
+	<record name="Uncouth" BP="-20" Extra="">
+		<improvement type="Uncouth" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Uneducated" BP="-20" Extra="">
+		<improvement type="Uneducated" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Notoriety" source="Quality" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Uneducated (Sapient)" BP="0" Extra="">
+		<improvement type="Uneducated" source="Quality" name="" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Unusual Hair" BP="-5" Extra="" />
+	<record name="Vendetta" BP="-5" Extra="" />
+	<record name="Vestigial Tail" BP="-5" Extra="" />
+	<record name="Virtual Personality (Rating 1)" BP="-5" Extra="" />
+	<record name="Virtual Personality (Rating 2)" BP="-10" Extra="" />
+	<record name="Virtual Personality (Rating 3)" BP="-15" Extra="" />
+	<record name="Wanted" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Weak Immune System" BP="-5" Extra="" />
+	<record name="Wild Technomancer" BP="-10" Extra="" />
+	<record name="Will to Die" BP="-10" Extra="" />
+	<record name="Animator" BP="0" Extra="" />
+	<record name="Datavore" BP="0" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Fnord" BP="0" Extra="" />
+	<record name="Nyetworking" BP="0" Extra="" />
+	<record name="Persnickety Renter" BP="0" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="POKEr" BP="0" Extra="" />
+	<record name="Teergrube" BP="0" Extra="" />
+	<record name="Uncertainty" BP="0" Extra="" />
+	<record name="Bodyguard" BP="10" Extra="">
+		<improvement type="Skill" source="Quality" name="Perception" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Merc" BP="10" Extra="" />
+	<record name="Panzer" BP="10" Extra="" />
+	<record name="Razerboy" BP="10" Extra="">
+		<improvement type="SkillCategory" source="Quality" name="Street" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="True" />
+	</record>
+	<record name="Ronin (Bioware)" BP="10" Extra="">
+		<improvement type="BasicBiowareEssCost" source="Quality" name="" value="90" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Ronin (Cyberware)" BP="10" Extra="">
+		<improvement type="CyberwareEssCost" source="Quality" name="" value="90" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Sharpshooter" BP="10" Extra="">
+		<improvement type="Skill" source="Quality" name="Infiltration" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Street Ninja" BP="10" Extra="" />
+	<record name="True Drake" BP="125" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="EDG" value="0" rating="1" min="0" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FlySpeed" source="Quality" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="True Drake (+1 Power)" BP="130" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="EDG" value="0" rating="1" min="0" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FlySpeed" source="Quality" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="True Drake (+2 Powers)" BP="135" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="EDG" value="0" rating="1" min="0" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FlySpeed" source="Quality" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="True Drake (+3 Powers)" BP="140" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="EDG" value="0" rating="1" min="0" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FlySpeed" source="Quality" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="True Drake (+4 Powers)" BP="145" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="EDG" value="0" rating="1" min="0" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FlySpeed" source="Quality" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="True Drake (+5 Powers)" BP="150" Extra="">
+		<improvement type="Attribute" source="Quality" name="MAG" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enableattribute" addtorating="False" />
+		<improvement type="SpecialTab" source="Quality" name="Critter" value="0" rating="0" min="0" max="0" aug="0" augmax="0" exclude="" unique="enabletab" addtorating="False" />
+		<improvement type="Attribute" source="Quality" name="EDG" value="0" rating="1" min="0" max="2" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Essence" source="Quality" name="" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="FlySpeed" source="Quality" name="" value="-2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Drug Tolerant" BP="5" Extra="" />
+	<record name="Blank Slate" BP="-10" Extra="" />
+	<record name="Dead Emotion" BP="-5" Extra="" />
+	<record name="Dry Addict (Mild)" BP="-5" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Dry Addict (Moderate)" BP="-10" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Dry Addict (Severe)" BP="-15" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Dry Addict (Burnout)" BP="-20" Extra="">
+		<dialog>Select a Value</dialog>
+	</record>
+	<record name="Family Curse" BP="-5" Extra="" />
+	<record name="Lightweight" BP="-10" Extra="" />
+</create>

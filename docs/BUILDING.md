@@ -284,6 +284,20 @@ no print shows, such as capacities, essence, armor encumbrance and initiative.
   `git diff tests/fixtures/getters`.
 - `AnEncumbranceOptionChangesThePenalty` covers the armor encumbrance options.
 
+### Create baselines
+
+`CreateBaselineTests` builds every record of the item lists, the metatypes and
+the critters through its real `Create()` and writes one file per list into
+`tests/fixtures/create/`. It holds the getters, the improvements and, for
+metatypes and critters, what the selection adds to the character.
+
+- The lists and their getters live in `CreateBaseline.cs`.
+- Each record gets the lowest rating its selection dialog offers.
+- A dialog that `Create()` opens is closed unanswered, and its title is
+  written into the record. The values are those after the cancelled dialog.
+- The accept variable above writes these files too. Review them with
+  `git diff tests/fixtures/create`.
+
 ### Form net
 
 `FormPrintTests` opens each printing fixture in `frmCreate` or `frmCareer`, as
@@ -315,7 +329,7 @@ CI uses it to split the net across parallel jobs.
 
 Everything outside the form net takes two to three minutes in one process,
 because the tests of one collection run one after another.
-[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs it in four
+[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs it in five
 processes at once, and CI uses it in both build jobs:
 
 ```
@@ -323,9 +337,11 @@ processes at once, and CI uses it in both build jobs:
 ```
 
 - **The parts:** `PrintTests`, `SaveRoundTripTests`, the three slowest
-  language tests, and the rest. The round trip loads every fixture twice and
-  takes about as long as the prints, which would add up in the rest, already
-  the slowest part.
+  language tests, `CreateBaselineTests`, and the rest. The round trip loads
+  every fixture twice and takes about as long as the prints, which would add up
+  in the rest, already the slowest part. `CreateBaselineTests` builds every
+  record of the data files and takes about five minutes, most of it for the
+  critters: `XmlManager.Load` copies the whole `critters.xml` on every call.
   The rest is defined as everything else, so a new test class lands
   there without a change to the script.
 - **One output folder per part.** Some tests write `custom_*.xml` or
@@ -358,7 +374,7 @@ processes at once, and CI uses it in both build jobs:
   driver out.
 - **`Platform` is passed explicitly**, so the build does not depend on how a
   given MSBuild version resolves a default.
-- **The golden master runs in four processes** within each build job, see
+- **The golden master runs in five processes** within each build job, see
   "Golden master in parts". It then takes as long as its slowest part, not as
   long as all parts in a row.
 - **The form net runs in its own job**, `form net`, split into three shards that

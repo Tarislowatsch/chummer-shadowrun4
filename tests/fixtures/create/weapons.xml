@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="weapons.xml /chummer/weapons/weapon">
+	<record name="Athame" TotalCost="500" TotalAP="-" TotalAvail="9R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P" />
+	<record name="Ares Bravo Vibrosword" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="Blade Bayonet" TotalCost="60" TotalAP="-1" TotalAvail="5" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="5P" />
+	<record name="Bayonet" TotalCost="40" TotalAP="-" TotalAvail="3" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Bottle" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Ceramic Knife" TotalCost="75" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Claymore" TotalCost="900" TotalAP="-1" TotalAvail="8R" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Combat Axe" TotalCost="600" TotalAP="-1" TotalAvail="8R" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Cougar Fineblade Knife, Short" TotalCost="550" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="4P" />
+	<record name="Cougar Fineblade Knife, Long" TotalCost="900" TotalAP="-1" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="5P" />
+	<record name="Flick Bayonet" TotalCost="0" TotalAP="-" TotalAvail="15R" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Forearm Snap-Blades" TotalCost="150" TotalAP="-" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="5P" />
+	<record name="Folding Spade" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="5P" />
+	<record name="Fork or Utensil" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="3P" />
+	<record name="Injection Dagger" TotalCost="750" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P" />
+	<record name="Katana" TotalCost="1000" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="6P" />
+	<record name="Katar" TotalCost="750" TotalAP="-2" TotalAvail="9R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="5P" />
+	<record name="Knife" TotalCost="20" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Kris" TotalCost="1000" TotalAP="-" TotalAvail="10R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Macauitl" TotalCost="3000" TotalAP="-" TotalAvail="14R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="5P" />
+	<record name="Monofilament Sword" TotalCost="750" TotalAP="-1" TotalAvail="8R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="6P" />
+	<record name="Nodachi" TotalCost="2500" TotalAP="-2" TotalAvail="12R" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Rapier" TotalCost="550" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="5P" />
+	<record name="Spear" TotalCost="150" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="5P" />
+	<record name="Survival Knife" TotalCost="50" TotalAP="-1" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Sword" TotalCost="350" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="6P" />
+	<record name="Gentleman's Cane Sword" TotalCost="0" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="-6" CalculatedDamage="6P" />
+	<record name="Sword Cane" TotalCost="750" TotalAP="-1" TotalAvail="11R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="5P" />
+	<record name="Tomahawk" TotalCost="150" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="5P" />
+	<record name="Vibro Knife" TotalCost="1000" TotalAP="-2" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="5P" />
+	<record name="Vibro Sword" TotalCost="2000" TotalAP="-2" TotalAvail="8F" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Victorinox Memory Blade" TotalCost="1250" TotalAP="-1" TotalAvail="14R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="5P" />
+	<record name="Ares Sierra Stun Baton" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="10" CalculatedConcealability="+4" CalculatedDamage="7S(e)" />
+	<record name="AZ-150 Stun Baton" TotalCost="800" TotalAP="-half" TotalAvail="4R" TotalRC="0" TotalReach="1" CalculatedAmmo="8" CalculatedConcealability="+2" CalculatedDamage="9S(e)" />
+	<record name="Baseball Bat" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="4P" />
+	<record name="Bottle (Clubs)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4S" />
+	<record name="Chair" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="5S" />
+	<record name="Club" TotalCost="30" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P" />
+	<record name="Extendable Baton" TotalCost="50" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Frying Pan" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P" />
+	<record name="Mace" TotalCost="120" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="Nunchaku" TotalCost="75" TotalAP="-" TotalAvail="6R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="5P" />
+	<record name="Pistol" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="3P" />
+	<record name="Pool Cue" TotalCost="0" TotalAP="+2" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="3P" />
+	<record name="Potted Plant" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="4P" />
+	<record name="Rattan Stick" TotalCost="20" TotalAP="+2" TotalAvail="4" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="3P" />
+	<record name="Rifle Butt" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P" />
+	<record name="Sap" TotalCost="30" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4S" />
+	<record name="Sledge Hammer" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="6P" />
+	<record name="Staff" TotalCost="50" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="5P" />
+	<record name="Steel Pipe" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P" />
+	<record name="Stun Baton" TotalCost="400" TotalAP="-half" TotalAvail="4R" TotalRC="0" TotalReach="1" CalculatedAmmo="10" CalculatedConcealability="+2" CalculatedDamage="8S(e)" />
+	<record name="Stun Staff" TotalCost="650" TotalAP="-half" TotalAvail="6R" TotalRC="0" TotalReach="2" CalculatedAmmo="15" CalculatedConcealability="+2" CalculatedDamage="8S(e)" />
+	<record name="Telescopic Staff" TotalCost="100" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Tonfa" TotalCost="50" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P" />
+	<record name="Victorinox SmartStaff" TotalCost="3150" TotalAP="-" TotalAvail="18R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="2" />
+	<record name="Victorinox SmartStaff: Baton" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="4P" />
+	<record name="Victorinox SmartStaff: Mace" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="6P" />
+	<record name="Victorinox SmartStaff: Pick" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="5P" />
+	<record name="Victorinox SmartStaff: Polearm" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="5P" />
+	<record name="Victorinox SmartStaff: Short Blade" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="5P" />
+	<record name="Victorinox SmartStaff: Spear" TotalCost="0" TotalAP="-1" TotalAvail="0" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="5P" />
+	<record name="Victorinox SmartStaff: Staff" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="5P" />
+	<record name="Victorinox SmartStaff: Sword" TotalCost="0" TotalAP="-1" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="-1" CalculatedDamage="6P" />
+	<record name="Chain" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="4P" />
+	<record name="Garrote" TotalCost="10" TotalAP="-" TotalAvail="0F" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="3P" />
+	<record name="Goblin Stompers" TotalCost="450" TotalAP="-half" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P(f)" />
+	<record name="Hardliner Gloves" TotalCost="100" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Kusarigama, Sickle" TotalCost="150" TotalAP="-" TotalAvail="8F" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Kusarigama, Weighted Chain" TotalCost="0" TotalAP="-" TotalAvail="8F" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Monofilament Garrote" TotalCost="2000" TotalAP="-4" TotalAvail="18F" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="10P" />
+	<record name="Monofilament Whip" TotalCost="3000" TotalAP="-4" TotalAvail="12F" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="10P" />
+	<record name="Pole Arm" TotalCost="1000" TotalAP="-2" TotalAvail="4R" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="5P" />
+	<record name="Sai" TotalCost="75" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P or S" />
+	<record name="Whip" TotalCost="100" TotalAP="+2" TotalAvail="3" TotalRC="0" TotalReach="2" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="3P" />
+	<record name="Grapple Gun" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+6" CalculatedDamage="7S" />
+	<record name="Ares Screech Sonic Rifle" TotalCost="8000" TotalAP="-" TotalAvail="16" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c) orexternal source" CalculatedConcealability="+6" CalculatedDamage="7S" />
+	<record name="Blowgun" TotalCost="10" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1(ml)" CalculatedConcealability="-4" CalculatedDamage="2" />
+	<record name="Bolas" TotalCost="75" TotalAP="-" TotalAvail="6" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="2" />
+	<record name="FN-AAL Gyrojet Pistol" TotalCost="1000" TotalAP="-1" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="8P" />
+	<record name="Monofilament Bolas" TotalCost="2500" TotalAP="-4" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="10P" />
+	<record name="Mortimer Trafalgar Gun Cane" TotalCost="750" TotalAP="-" TotalAvail="9R" TotalRC="0" TotalReach="0" CalculatedAmmo="1(b)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="SA Retiarius Net Gun" TotalCost="750" TotalAP="-" TotalAvail="9" TotalRC="0" TotalReach="0" CalculatedAmmo="4(b)" CalculatedConcealability="+4" CalculatedDamage="2" />
+	<record name="SA Retiarius Net Gun, Large" TotalCost="1000" TotalAP="-" TotalAvail="9" TotalRC="0" TotalReach="0" CalculatedAmmo="2(b)" CalculatedConcealability="+6" CalculatedDamage="2" />
+	<record name="Tesla Gloves" TotalCost="750" TotalAP="-half" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6S(e)" />
+	<record name="Tiffani Élégance Shooting Bracer" TotalCost="1250" TotalAP="-" TotalAvail="10R" TotalRC="0" TotalReach="0" CalculatedAmmo="1(b)" CalculatedConcealability="-5" CalculatedDamage="6P" />
+	<record name="Ares Shockbeam" TotalCost="14000" TotalAP="-half" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="5(c) orexternal source" CalculatedConcealability="+6" CalculatedDamage="10S(e)" />
+	<record name="Shock Glove" TotalCost="200" TotalAP="-half" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="10" CalculatedConcealability="+0" CalculatedDamage="7S(e)" />
+	<record name="Pocket Frills" TotalCost="100" TotalAP="-half" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="6S(e)" />
+	<record name="Bow (Rating 1)" TotalCost="100" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="5P" />
+	<record name="Bow (Rating 2)" TotalCost="200" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="6P" />
+	<record name="Bow (Rating 3)" TotalCost="300" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Bow (Rating 4)" TotalCost="400" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Bow (Rating 5)" TotalCost="500" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Bow (Rating 6)" TotalCost="600" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Bow (Rating 7)" TotalCost="700" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Bow (Rating 8)" TotalCost="800" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="12P" />
+	<record name="Collapsible Bow (Rating 1)" TotalCost="125" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="4P" />
+	<record name="Collapsible Bow (Rating 2)" TotalCost="250" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="5P" />
+	<record name="Collapsible Bow (Rating 3)" TotalCost="375" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="6P" />
+	<record name="Collapsible Bow (Rating 4)" TotalCost="500" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Collapsible Bow (Rating 5)" TotalCost="625" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Collapsible Bow (Rating 6)" TotalCost="750" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Collapsible Bow (Rating 7)" TotalCost="875" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Collapsible Bow (Rating 8)" TotalCost="1000" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="AquaDyne Harpoon Gun" TotalCost="600" TotalAP="-1" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Light Crossbow" TotalCost="300" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+2" CalculatedDamage="5P" />
+	<record name="Medium Crossbow" TotalCost="500" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Heavy Crossbow" TotalCost="750" TotalAP="-1" TotalAvail="8R" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Pistol Crossbow" TotalCost="250" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Slingshot" TotalCost="30" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="-4" CalculatedDamage="3P" />
+	<record name="Boomerang" TotalCost="50" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Mini Rocket Cigarette" TotalCost="0" TotalAP="-" TotalAvail="8F" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Harpoon/Javelin" TotalCost="0" TotalAP="-" TotalAvail="6" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="5P" />
+	<record name="Net" TotalCost="350" TotalAP="-" TotalAvail="6" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="2" />
+	<record name="Shuriken" TotalCost="0" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="3P" />
+	<record name="Throwing Knife" TotalCost="0" TotalAP="-" TotalAvail="2" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Cavalier SafeGuard" TotalCost="275" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="+0" CalculatedDamage="7S(e)" />
+	<record name="Defiance EX Shocker" TotalCost="150" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="+0" CalculatedDamage="10S(e)" />
+	<record name="Defiance EX Shocker Melee" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="+0" CalculatedDamage="10S(e)" />
+	<record name="Defiance Protector" TotalCost="300" TotalAP="-half" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="3(m)" CalculatedConcealability="+0" CalculatedDamage="8S(e)" />
+	<record name="Jupiter Taser Ranged" TotalCost="0" TotalAP="-half" TotalAvail="8" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+0" CalculatedDamage="8S(e)" />
+	<record name="Jupiter Taser Club" TotalCost="1200" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+0" CalculatedDamage="8S(e)" />
+	<record name="Yamaha Pulsar" TotalCost="150" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="+0" CalculatedDamage="8S(e)" />
+	<record name="Cavalier Scout" TotalCost="375" TotalAP="-" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="7(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Fichetti Tiffani Needler" TotalCost="500" TotalAP="+5" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="4(c)" CalculatedConcealability="-4" CalculatedDamage="10P(f)" />
+	<record name="Fichetti Tiffani Self-Defender" TotalCost="350" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="4(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Morrissey Élan" TotalCost="450" TotalAP="-" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Raecor Sting" TotalCost="350" TotalAP="+5" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(c)" CalculatedConcealability="-4" CalculatedDamage="8P(f)" />
+	<record name="Streetline Special" TotalCost="100" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Walther Palm Pistol" TotalCost="175" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="2(b)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Ares Light Fire 70" TotalCost="350" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="16(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="AS-113o Assassin" TotalCost="500" TotalAP="-" TotalAvail="9R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="-2" CalculatedDamage="5P" />
+	<record name="Beretta 101T" TotalCost="200" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Beretta 200ST" TotalCost="550" TotalAP="-" TotalAvail="7R" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Ceska vz/120" TotalCost="350" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="18(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Colt America L36" TotalCost="150" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="11(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Colt Asp" TotalCost="175" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(cy)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Fichetti Executive Action" TotalCost="700" TotalAP="-" TotalAvail="12R" TotalRC="0" TotalReach="0" CalculatedAmmo="18(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Fichetti Security 600" TotalCost="450" TotalAP="-" TotalAvail="6R" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Hammerli 620S" TotalCost="650" TotalAP="-" TotalAvail="8R" TotalRC="1" TotalReach="0" CalculatedAmmo="6(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="SA Puzzler" TotalCost="900" TotalAP="-" TotalAvail="15F" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Seco LD-120" TotalCost="250" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Taurus Multi-6" TotalCost="200" TotalAP="-" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(cy)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Walther PB-120" TotalCost="400" TotalAP="-" TotalAvail="9R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)/15(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Yamaha Sakura Fubuki" TotalCost="2000" TotalAP="-" TotalAvail="10R" TotalRC="1" TotalReach="0" CalculatedAmmo="4x10(ml)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Ares Predator IV" TotalCost="350" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Ares Viper Slivergun" TotalCost="500" TotalAP="+5" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+0" CalculatedDamage="10P(f)" />
+	<record name="Browning Ultra-Power" TotalCost="300" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Cavalier Deputy" TotalCost="225" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="7(cy)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Collapsible Heavy Pistol" TotalCost="1050" TotalAP="-1" TotalAvail="18R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Colt Government 2066" TotalCost="500" TotalAP="-1" TotalAvail="6R" TotalRC="2" TotalReach="0" CalculatedAmmo="14(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Colt Manhunter" TotalCost="300" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="16(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Eichiro Hatamoto II" TotalCost="800" TotalAP="-1" TotalAvail="10R" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+0" CalculatedDamage="9P" />
+	<record name="Enfield Merlin" TotalCost="625" TotalAP="-1" TotalAvail="9R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(cy)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="HK Urban Fighter" TotalCost="1400" TotalAP="-1" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Morrissey Alta" TotalCost="850" TotalAP="-1" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Morrissey Elite" TotalCost="450" TotalAP="-1" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(c)" CalculatedConcealability="-1" CalculatedDamage="7P" />
+	<record name="Nitama NeMax" TotalCost="1700" TotalAP="-1" TotalAvail="16R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="PSK-3 Collapsible Pistol" TotalCost="2300" TotalAP="-1" TotalAvail="18F" TotalRC="0" TotalReach="0" CalculatedAmmo="8(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Remington Roomsweeper" TotalCost="250" TotalAP="-1" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="8(m)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Ruger Super Warhawk" TotalCost="250" TotalAP="-2" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(cy)" CalculatedConcealability="+0" CalculatedDamage="8P" />
+	<record name="Ruger Thunderbolt" TotalCost="850" TotalAP="-1" TotalAvail="12R" TotalRC="2" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Ruger Thunderbolt w/ Smartgun" TotalCost="1150" TotalAP="-1" TotalAvail="12R" TotalRC="2" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Savalette Guardian" TotalCost="800" TotalAP="-1" TotalAvail="7R" TotalRC="1" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Walther Secura" TotalCost="300" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Walther Secura w/ Smartlink" TotalCost="450" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Walther Secura Kompakt" TotalCost="400" TotalAP="-1" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="9(c)" CalculatedConcealability="-1" CalculatedDamage="7P" />
+	<record name="Walther Secura Kompakt w/ Smartlink" TotalCost="600" TotalAP="-1" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="9(c)" CalculatedConcealability="-1" CalculatedDamage="7P" />
+	<record name="WW Infiltrator" TotalCost="1100" TotalAP="-1" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Zastava CZ49" TotalCost="250" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Ares Crusader" TotalCost="700" TotalAP="-" TotalAvail="7R" TotalRC="2" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="Ceska Black Scorpion" TotalCost="550" TotalAP="-" TotalAvail="8R" TotalRC="1" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="FN 5-7C" TotalCost="600" TotalAP="-" TotalAvail="8R" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="PPSK-4 Collapsible Machine Pistol" TotalCost="2800" TotalAP="-" TotalAvail="20F" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="Steyr TMP" TotalCost="600" TotalAP="-" TotalAvail="8R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="AK-97 Carbine" TotalCost="400" TotalAP="-" TotalAvail="4R" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="AK-147 Carbine" TotalCost="550" TotalAP="-" TotalAvail="5R" TotalRC="2" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Ares Executive Protector" TotalCost="1000" TotalAP="-" TotalAvail="9F" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Ares Executive Protector w/ Smartlink" TotalCost="1500" TotalAP="-" TotalAvail="9F" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Beretta Model 70" TotalCost="650" TotalAP="-" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Colt Cobra TZ-110" TotalCost="550" TotalAP="-" TotalAvail="5R" TotalRC="3" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Colt Cobra TZ-115" TotalCost="475" TotalAP="-" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Colt Cobra TZ-118" TotalCost="650" TotalAP="-" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Colt M24A3 Water Carbine" TotalCost="1200" TotalAP="-" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="FN P93 Praetor" TotalCost="650" TotalAP="-" TotalAvail="11F" TotalRC="2" TotalReach="0" CalculatedAmmo="50(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="FN P93 Praetor w/ Electronic Firing" TotalCost="850" TotalAP="-" TotalAvail="11F" TotalRC="3" TotalReach="0" CalculatedAmmo="50(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="HK 227-X" TotalCost="800" TotalAP="-" TotalAvail="8R" TotalRC="1" TotalReach="0" CalculatedAmmo="28(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="HK 229-X" TotalCost="1500" TotalAP="-1" TotalAvail="16F" TotalRC="1" TotalReach="0" CalculatedAmmo="28(c)" CalculatedConcealability="+4" CalculatedDamage="9P" />
+	<record name="HK MP-5 TX" TotalCost="550" TotalAP="-" TotalAvail="4R" TotalRC="3" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="HK Urban Combat" TotalCost="2400" TotalAP="-" TotalAvail="16F" TotalRC="2" TotalReach="0" CalculatedAmmo="36(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Ingram Smartgun X" TotalCost="650" TotalAP="-" TotalAvail="6R" TotalRC="3" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Ingram SuperMach 100, 40 Round" TotalCost="975" TotalAP="-" TotalAvail="9F" TotalRC="4" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+4" CalculatedDamage="6P" />
+	<record name="Ingram SuperMach 100, 60 Round" TotalCost="1000" TotalAP="-" TotalAvail="9F" TotalRC="4" TotalReach="0" CalculatedAmmo="60(c)" CalculatedConcealability="+5" CalculatedDamage="6P" />
+	<record name="Ingram Warrior-10" TotalCost="400" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Sandler TMP" TotalCost="350" TotalAP="-" TotalAvail="4R" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="SCK Model 100" TotalCost="750" TotalAP="-" TotalAvail="6R" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Uzi IV" TotalCost="500" TotalAP="-" TotalAvail="4R" TotalRC="1" TotalReach="0" CalculatedAmmo="24(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="AK-97" TotalCost="500" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="38(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="AK-98" TotalCost="1000" TotalAP="-1" TotalAvail="8F" TotalRC="0" TotalReach="0" CalculatedAmmo="38(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="AK-98 Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="8F" TotalRC="0" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="AK-127" TotalCost="3250" TotalAP="-1" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="2x50(d) or 2x100(d)" CalculatedConcealability="+8" CalculatedDamage="8P" />
+	<record name="AK-147" TotalCost="650" TotalAP="-1" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="38(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ares Alpha" TotalCost="1700" TotalAP="-1" TotalAvail="12F" TotalRC="2" TotalReach="0" CalculatedAmmo="42(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="Ares Alpha Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(c)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="Ares Bravo" TotalCost="2500" TotalAP="-1" TotalAvail="13F" TotalRC="2" TotalReach="0" CalculatedAmmo="42(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ares HVAR" TotalCost="2400" TotalAP="-" TotalAvail="11F" TotalRC="3" TotalReach="0" CalculatedAmmo="50(c)" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Ares Sierra" TotalCost="1900" TotalAP="-1" TotalAvail="13F" TotalRC="2" TotalReach="0" CalculatedAmmo="42(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Colt M22A3" TotalCost="1600" TotalAP="-1" TotalAvail="9R" TotalRC="1" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="Colt M22A3 Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="9R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="Colt M23" TotalCost="750" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="FN HAR" TotalCost="1000" TotalAP="-1" TotalAvail="8R" TotalRC="2" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="HK G12A3z" TotalCost="1750" TotalAP="-1" TotalAvail="9F" TotalRC="2" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="HK G12A4m" TotalCost="3000" TotalAP="-2" TotalAvail="18F" TotalRC="3" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="HK XM30" TotalCost="2500" TotalAP="-1" TotalAvail="15F" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="HK XM30 Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="-1" TotalReach="0" CalculatedAmmo="8(c)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="HK XM30 Shotgun" TotalCost="1000" TotalAP="+1" TotalAvail="0" TotalRC="1" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="HK XM30 Carbine" TotalCost="500" TotalAP="-" TotalAvail="0" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="HK XM30 Sniper" TotalCost="1000" TotalAP="-2" TotalAvail="0" TotalRC="1" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="HK XM30 LMG" TotalCost="1000" TotalAP="-1" TotalAvail="0" TotalRC="2" TotalReach="0" CalculatedAmmo="100(belt)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Nitama Optimum II" TotalCost="2200" TotalAP="-1" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="Nitama Optimum II Underbarrel Shotgun" TotalCost="0" TotalAP="-1" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Sernopal vz/88V" TotalCost="1650" TotalAP="-1" TotalAvail="8F" TotalRC="2" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Steyr AUG-CSL Assault Rifle" TotalCost="4000" TotalAP="-1" TotalAvail="13F" TotalRC="1" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Steyr AUG-CSL Rifle" TotalCost="0" TotalAP="-1" TotalAvail="0" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Steyr AUG-CSL Submachine Gun" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="2" TotalReach="0" CalculatedAmmo="25(c)" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Steyr AUG-CSL Light Machine Gun" TotalCost="0" TotalAP="-1" TotalAvail="0" TotalRC="2" TotalReach="0" CalculatedAmmo="50(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="AM-884" TotalCost="3000" TotalAP="-2" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ares HVBR" TotalCost="3600" TotalAP="-1" TotalAvail="12F" TotalRC="4" TotalReach="0" CalculatedAmmo="48(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="AVC-7.62" TotalCost="2800" TotalAP="-1" TotalAvail="4R" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="FN SCAR-H3" TotalCost="3500" TotalAP="-1" TotalAvail="10R" TotalRC="2" TotalReach="0" CalculatedAmmo="30(c) or 60(c)" CalculatedConcealability="+10" CalculatedDamage="9P" />
+	<record name="FN SCAR-H3 Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="HK G13A2w" TotalCost="3200" TotalAP="-1" TotalAvail="9R" TotalRC="2" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Mannlicher Wildhüter" TotalCost="1200" TotalAP="-1" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(c)" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Remington 750" TotalCost="500" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Remington 950" TotalCost="675" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Ruger 100" TotalCost="900" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="PJSS Elephant Rifle" TotalCost="6000" TotalAP="-1" TotalAvail="12R" TotalRC="0" TotalReach="0" CalculatedAmmo="2(b)" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Ares Desert Strike" TotalCost="3350" TotalAP="-3" TotalAvail="10F" TotalRC="1" TotalReach="0" CalculatedAmmo="14(c)" CalculatedConcealability="+7" CalculatedDamage="10P" />
+	<record name="Barrett Model 121" TotalCost="9000" TotalAP="-4" TotalAvail="18F" TotalRC="2" TotalReach="0" CalculatedAmmo="14(c)" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="HK PSG Enforcer" TotalCost="4800" TotalAP="-3" TotalAvail="12F" TotalRC="2" TotalReach="0" CalculatedAmmo="2x12(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ranger Arms SM-4" TotalCost="6200" TotalAP="-3" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Walther MA-2100" TotalCost="5000" TotalAP="-3" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="10(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Altmayr SP" TotalCost="500" TotalAP="-1" TotalAvail="8R" TotalRC="0" TotalReach="0" CalculatedAmmo="7(c)" CalculatedConcealability="+5" CalculatedDamage="9P" />
+	<record name="Auto-Assault 16" TotalCost="8000" TotalAP="-1" TotalAvail="18R" TotalRC="2" TotalReach="0" CalculatedAmmo="32(d)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Boyd &amp; Richards Desperado" TotalCost="1700" TotalAP="-1" TotalAvail="10R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Defiance T-250" TotalCost="475" TotalAP="-1" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Defiance T-250, Short-Barrel" TotalCost="475" TotalAP="-1" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+2" CalculatedDamage="7P" />
+	<record name="Enfield AS-7" TotalCost="1100" TotalAP="-1" TotalAvail="12R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c) or 24(d)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Franchi SPAS-22" TotalCost="1250" TotalAP="-1" TotalAvail="10R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Mossberg AM-CMDT" TotalCost="1000" TotalAP="+5" TotalAvail="12R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+6" CalculatedDamage="11P(f)" />
+	<record name="PJSS Model 55 Shotgun" TotalCost="1200" TotalAP="-1" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="2(b)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Remington 990" TotalCost="550" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="8(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Street Sweeper" TotalCost="175" TotalAP="+5" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="1(b)" CalculatedConcealability="+6" CalculatedDamage="9P(f)" />
+	<record name="Ares S-III Super Squirt" TotalCost="500" TotalAP="-" TotalAvail="4" TotalRC="0" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="-2" CalculatedDamage="Chemical" />
+	<record name="Fichetti Pain Inducer" TotalCost="2000" TotalAP="-half" TotalAvail="8R" TotalRC="0" TotalReach="0" CalculatedAmmo="Special" CalculatedConcealability="-2" CalculatedDamage="Special" />
+	<record name="Parashield Dart Pistol" TotalCost="600" TotalAP="-2" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(c)" CalculatedConcealability="+0" CalculatedDamage="As Drug/Toxin" />
+	<record name="Parashield Dart Rifle" TotalCost="1700" TotalAP="-2" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+6" CalculatedDamage="As Drug/Toxin" />
+	<record name="Ares MP-LMG" TotalCost="1500" TotalAP="-1" TotalAvail="12F" TotalRC="3" TotalReach="0" CalculatedAmmo="50(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="GE Vindicator Minigun" TotalCost="5500" TotalAP="-1" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="50(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ingram White Knight" TotalCost="2000" TotalAP="-1" TotalAvail="12F" TotalRC="6" TotalReach="0" CalculatedAmmo="50(c) or 100(belt)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="SA Nemesis LMG" TotalCost="3500" TotalAP="-1" TotalAvail="17F" TotalRC="2" TotalReach="0" CalculatedAmmo="60(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="FN MAG-5" TotalCost="5500" TotalAP="-2" TotalAvail="14F" TotalRC="8" TotalReach="0" CalculatedAmmo="50(box) orbelt" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ruhrmetall R506 Balmung" TotalCost="11000" TotalAP="-2" TotalAvail="18F" TotalRC="1" TotalReach="0" CalculatedAmmo="40(box) orbelt" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Stoner-Ares M202" TotalCost="4500" TotalAP="-2" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="50(c) or 100(belt)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ultimax MMG" TotalCost="4500" TotalAP="-2" TotalAvail="13F" TotalRC="6" TotalReach="0" CalculatedAmmo="40(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ruhrmetall SF20" TotalCost="6500" TotalAP="-3" TotalAvail="15F" TotalRC="4" TotalReach="0" CalculatedAmmo="40(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="RPK HMG" TotalCost="6000" TotalAP="-3" TotalAvail="16F" TotalRC="6" TotalReach="0" CalculatedAmmo="40(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Stoner-Ares M107" TotalCost="7500" TotalAP="-3" TotalAvail="15F" TotalRC="9" TotalReach="0" CalculatedAmmo="40(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ultimax HMG-2" TotalCost="7500" TotalAP="-3" TotalAvail="15F" TotalRC="9" TotalReach="0" CalculatedAmmo="50(c) or 100(belt)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ares Thunderstruck Gauss Rifle" TotalCost="13000" TotalAP="-4" TotalAvail="24F" TotalRC="1" TotalReach="0" CalculatedAmmo="10(c) +Energy" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Ares Vigorous Assault Cannon" TotalCost="4000" TotalAP="-5" TotalAvail="18F" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+6" CalculatedDamage="12P" />
+	<record name="Panther XXL" TotalCost="5500" TotalAP="-5" TotalAvail="20F" TotalRC="1" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+6" CalculatedDamage="12P" />
+	<record name="Ares Antioch-2" TotalCost="600" TotalAP="-" TotalAvail="8F" TotalRC="0" TotalReach="0" CalculatedAmmo="8(m)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="ArmTech MGL-6" TotalCost="1500" TotalAP="-" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="6(c)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="ArmTech MGL-12" TotalCost="2000" TotalAP="-" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="Enfield GL-67 Grenade Launcher" TotalCost="4000" TotalAP="-" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="20(d)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="ArmTech MGL-18" TotalCost="12000" TotalAP="-" TotalAvail="20F" TotalRC="1" TotalReach="0" CalculatedAmmo="18(c)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="ITS Gonryu" TotalCost="3000" TotalAP="-" TotalAvail="20F" TotalRC="0" TotalReach="0" CalculatedAmmo="50(belt)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="M-12 Portable Mortar System" TotalCost="2250" TotalAP="-" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="Mortar" />
+	<record name="Esprit MPML-3" TotalCost="2500" TotalAP="-" TotalAvail="18F" TotalRC="0" TotalReach="0" CalculatedAmmo="3(m)" CalculatedConcealability="+6" CalculatedDamage="Mortar" />
+	<record name="Arbelast II MAW" TotalCost="1200" TotalAP="Rocket" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="Rocket" />
+	<record name="Aztechnology Striker" TotalCost="1000" TotalAP="-" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="1(ml)" CalculatedConcealability="+6" CalculatedDamage="Missile" />
+	<record name="Ballista" TotalCost="7500" TotalAP="Missile" TotalAvail="19F" TotalRC="0" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="+6" CalculatedDamage="Missile" />
+	<record name="Great Dragon ATGM Launcher" TotalCost="1200" TotalAP="Missile" TotalAvail="17F" TotalRC="6" TotalReach="0" CalculatedAmmo="1(ml)" CalculatedConcealability="+6" CalculatedDamage="Missile" />
+	<record name="M79B1 LAW" TotalCost="750" TotalAP="-2/-6" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="14P" />
+	<record name="Mitsubishi Yakusoku MRL" TotalCost="12000" TotalAP="-" TotalAvail="20F" TotalRC="0" TotalReach="0" CalculatedAmmo="8(m)" CalculatedConcealability="+6" CalculatedDamage="Missile" />
+	<record name="Phalanx Vogeljäger" TotalCost="8750" TotalAP="Missile" TotalAvail="22F" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="Missile" />
+	<record name="Quills" TotalCost="0" TotalAP="+1" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Hand Blade" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Hand Razors" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Shock Hand" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="10" CalculatedConcealability="+0" CalculatedDamage="8S(e)" />
+	<record name="Spur" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Holdout Pistol" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="2(m)/6(c)" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Light Pistol" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="12(m)/12(c)" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Machine Pistol" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="1" TotalReach="0" CalculatedAmmo="12(m)/35(c)" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Heavy Pistol" TotalCost="0" TotalAP="-1" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="10(m)/10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Submachine Gun" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="2" TotalReach="0" CalculatedAmmo="12(m)/24(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Shotgun" TotalCost="0" TotalAP="-1" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="10(m)/10(cy)" CalculatedConcealability="+0" CalculatedDamage="9P" />
+	<record name="Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="2(m)/6(c)" CalculatedConcealability="+0" CalculatedDamage="Grenade" />
+	<record name="Fang Implants" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="-1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="3P" />
+	<record name="Horn Implants" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="-1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Eye Tool Laser" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="10(battery)" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Dartgun" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Eye Dart" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Oral Dart" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Fingertip Dartgun" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Oral Gun" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Oral Slasher" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Projectile Spur" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+0" CalculatedDamage="9P" />
+	<record name="Squirtgun" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="10(m)/15(c)" CalculatedConcealability="+0" CalculatedDamage="Chemical" />
+	<record name="Taser" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="+0" CalculatedDamage="8S(e)" />
+	<record name="Grapple Hand" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1(ml)" CalculatedConcealability="+0" CalculatedDamage="7S" />
+	<record name="Hydraulic Press (pinch)" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="12P" />
+	<record name="Hydraulic Press (strike)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Jackhammer (drill)" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="8P" />
+	<record name="Jackhammer (ram)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="8P" />
+	<record name="Nail Pistol" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Welding Laser" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="10(battery) or external" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Retractable Climbing Claws" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="3P" />
+	<record name="Plastic Bone Lacing" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Aluminum Bone Lacing" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Titanium Bone Lacing" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Ceramic Bone Lacing" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Aztechnology F3a" TotalCost="1800" TotalAP="-half" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="10" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Shiawase Blazer" TotalCost="1200" TotalAP="-half" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="4" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ares Redline" TotalCost="7500" TotalAP="-half" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c) orexternal source" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Ares MP Laser 3" TotalCost="12000" TotalAP="-half" TotalAvail="18F" TotalRC="0" TotalReach="0" CalculatedAmmo="2x5(c) orexternal source" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ares Heavy MP Laser" TotalCost="30000" TotalAP="-half" TotalAvail="24F" TotalRC="0" TotalReach="0" CalculatedAmmo="external source" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Grenade: Flash-Bang" TotalCost="0" TotalAP="-3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6S (10m Radius)" />
+	<record name="Grenade: Flash-Pak" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Grenade: Fragmentation" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="14P(f) (-1/m)" />
+	<record name="Grenade: High Explosive" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="12P (-2/m)" />
+	<record name="Grenade: Gas" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Chemical (10m Radius)" />
+	<record name="Grenade: Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="(10m Radius)" />
+	<record name="Grenade: Thermal Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="(10m Radius)" />
+	<record name="Grenade: Cluster" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="8P (10m Radius)" />
+	<record name="Grenade: Monofilament" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="10P (-3/m)" />
+	<record name="Grenade: Instant Snare" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Grenade: Slick" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Rocket: Anti-Vehicle" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-4/m)" />
+	<record name="Rocket: Fragmentation" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P(f) (-1/m)" />
+	<record name="Rocket: High Explosive" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-2/m)" />
+	<record name="Missile: Anti-Vehicle" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-4/m)" />
+	<record name="Missile: Fragmentation" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P(f) (-1/m)" />
+	<record name="Missile: High Explosive" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-2/m)" />
+	<record name="Grenade: Flare" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="2" />
+	<record name="Grenade: Flash" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Grenade: Incendiary" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Grenade: Ink" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="2" />
+	<record name="Grenade: Splash" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Chemical (10m Radius)" />
+	<record name="Grenade: White Phosphorus" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P (-1/m)" />
+	<record name="Mortar Round: Anti-Vehicle" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="18P (-4/m)" />
+	<record name="Mortar Round: Fragmentation" TotalCost="0" TotalAP="+2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="20P(f) (-1/m)" />
+	<record name="Mortar Round: Gas" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="Chemical (15m Radius)" />
+	<record name="Mortar Round: Splash" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="Chemical (15m Radius)" />
+	<record name="Mortar Round: High Explosive" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="17P (-2/m)" />
+	<record name="Mortar Round: Incendiary" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="15m Radius" />
+	<record name="Mortar Round: Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="15m Radius" />
+	<record name="Mortar Round: Solar" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="40m Radius" />
+	<record name="Mortar Round: Thermal Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="15m Radius" />
+	<record name="Mortar Round: White Phosphorus" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P (-1/m)" />
+	<record name="Rocket: Inferno" TotalCost="0" TotalAP="0/-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="3P (0/-2/m)" />
+	<record name="Rocket: MP Jabberwocky II" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="Special" />
+	<record name="Rocket: Zapper" TotalCost="0" TotalAP="0/-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="3S(e) (0/-4/m)" />
+	<record name="Rocket: Anti-Aircraft" TotalCost="0" TotalAP="-3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="3P (-1/m)" />
+	<record name="Rocket: Anti-Tank" TotalCost="0" TotalAP="-/-10" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="24P (-6/m)" />
+	<record name="Rocket: Mine" TotalCost="0" TotalAP="0/-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="6 mines (3D6 m)" />
+	<record name="Rocket: Sensor" TotalCost="0" TotalAP="0/-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="10P" />
+	<record name="Missile: Inferno" TotalCost="0" TotalAP="0/-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="3P (0/-2/m)" />
+	<record name="Missile: MP Jabberwocky II" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="Special" />
+	<record name="Missile: Zapper" TotalCost="0" TotalAP="0/-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="3S(e) (0/-4/m)" />
+	<record name="Missile: SAM" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="14P (-2/m)" />
+	<record name="Grenade: Esprit Petite Brume" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="5m Radius" />
+	<record name="Missile: Ballista Mk I" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-7/m)" />
+	<record name="Missile: Ballista Mk II" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-7/m)" />
+	<record name="Missile: Great Dragon Anti-Tank" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-4/m)" />
+	<record name="Missile: Anti-Aircraft" TotalCost="0" TotalAP="-3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="3P (-1/m)" />
+	<record name="Missile: Anti-Tank" TotalCost="0" TotalAP="-/-10" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="24P (-6/m)" />
+	<record name="Missile: Mine" TotalCost="0" TotalAP="0/-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="6 mines (3D6 m)" />
+	<record name="Missile: Sensor" TotalCost="0" TotalAP="0/-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="10P" />
+	<record name="Ares Firelance Vehicle Laser" TotalCost="400000" TotalAP="-half" TotalAvail="25F" TotalRC="0" TotalReach="0" CalculatedAmmo="100" CalculatedConcealability="+10" CalculatedDamage="14P" />
+	<record name="Ares Fogger Glop Cannon" TotalCost="10000" TotalAP="-" TotalAvail="15R" TotalRC="0" TotalReach="0" CalculatedAmmo="50(belt)" CalculatedConcealability="+10" CalculatedDamage="Special" />
+	<record name="Aztechnology Itzcóatl Gauss Cannon" TotalCost="600000" TotalAP="-10" TotalAvail="30F" TotalRC="0" TotalReach="0" CalculatedAmmo="50(belt)" CalculatedConcealability="+10" CalculatedDamage="20P (-2/m)" />
+	<record name="Fleche Hail Barrage Rocket Launcher" TotalCost="20000" TotalAP="Rocket" TotalAvail="25F" TotalRC="0" TotalReach="0" CalculatedAmmo="20" CalculatedConcealability="+10" CalculatedDamage="Rocket" />
+	<record name="GE Vigilant Light Autocannon" TotalCost="5000" TotalAP="-4" TotalAvail="15F" TotalRC="0" TotalReach="0" CalculatedAmmo="200(belt)" CalculatedConcealability="+10" CalculatedDamage="10P" />
+	<record name="GE Vanquisher Heavy Autocannon" TotalCost="20000" TotalAP="-6" TotalAvail="20F" TotalRC="0" TotalReach="0" CalculatedAmmo="200(belt)" CalculatedConcealability="+10" CalculatedDamage="13P" />
+	<record name="GM Light Cannon" TotalCost="50000" TotalAP="-6" TotalAvail="18F" TotalRC="0" TotalReach="0" CalculatedAmmo="50(belt)" CalculatedConcealability="+10" CalculatedDamage="15P (-1/m)" />
+	<record name="GM Heavy Cannon" TotalCost="100000" TotalAP="-8" TotalAvail="22F" TotalRC="0" TotalReach="0" CalculatedAmmo="50(belt)" CalculatedConcealability="+10" CalculatedDamage="19P (-1/m)" />
+	<record name="Lone Star FlashFlood Water Cannon" TotalCost="5000" TotalAP="-half" TotalAvail="10R" TotalRC="0" TotalReach="0" CalculatedAmmo="200(belt)" CalculatedConcealability="+10" CalculatedDamage="10S" />
+	<record name="Shiawase Microwave Cannon" TotalCost="25000" TotalAP="-half" TotalAvail="20R" TotalRC="0" TotalReach="0" CalculatedAmmo="100" CalculatedConcealability="+10" CalculatedDamage="Special" />
+	<record name="SK Taurus Light Gauss Cannon" TotalCost="200000" TotalAP="-8" TotalAvail="25F" TotalRC="0" TotalReach="0" CalculatedAmmo="50(belt)" CalculatedConcealability="+10" CalculatedDamage="16P (-2/m)" />
+	<record name="Winter Systems Mercury Ship Laser" TotalCost="1000000" TotalAP="-half" TotalAvail="30F" TotalRC="0" TotalReach="0" CalculatedAmmo="1000" CalculatedConcealability="+10" CalculatedDamage="18P" />
+	<record name="Ares Heavy Rail Gun" TotalCost="220000" TotalAP="-6" TotalAvail="25F" TotalRC="0" TotalReach="0" CalculatedAmmo="50(belt)" CalculatedConcealability="+10" CalculatedDamage="12P" />
+	<record name="Ares Fire Blossom Vehicle Laser" TotalCost="425000" TotalAP="-half" TotalAvail="25F" TotalRC="0" TotalReach="0" CalculatedAmmo="100" CalculatedConcealability="+10" CalculatedDamage="12P" />
+	<record name="Phalanx Rotary Cannon" TotalCost="40000" TotalAP="-4" TotalAvail="22F" TotalRC="0" TotalReach="0" CalculatedAmmo="250(belt)" CalculatedConcealability="+10" CalculatedDamage="14P" />
+	<record name="Terracotta Orochi Light Rail Gun" TotalCost="200000" TotalAP="-4" TotalAvail="24F" TotalRC="0" TotalReach="0" CalculatedAmmo="100(belt)" CalculatedConcealability="+10" CalculatedDamage="10P" />
+	<record name="Vehicle Missile: Aztechnology Series 5 Iron Bomb" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="24P(f) (-2/m)" />
+	<record name="Vehicle Missile: Cardeon Mark 78 Torpedo" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-2/m)" />
+	<record name="Vehicle Missile: Esprit Corail Depth Charge" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="14P (-1/m)" />
+	<record name="Vehicle Missile: Mitsubishi-GM Outlaw Block I" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (20m Radius)" />
+	<record name="Vehicle Missile: Mitsubishi-GM Outlaw Block II" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (20m Radius)" />
+	<record name="Vehicle Missile: Mitsubishi-GM Outlaw Block III" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-4/m)" />
+	<record name="Vehicle Missile: Mitsubishi-GM Outlaw Block IV" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-4/m)" />
+	<record name="Vehicle Missile: Mitsubishi-GM Outlaw Block V (Fragmentation)" TotalCost="0" TotalAP="+3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="3P(f) (-1/m)" />
+	<record name="Vehicle Missile: Mitsubishi-GM Outlaw Block V (HE)" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-2/m)" />
+	<record name="Vehicle Missile: Mitsubishi-GM Outlaw Block VI" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-2/m)" />
+	<record name="Vehicle Missile: Mærsk Fiske Supercavitating Torpedo" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="14P (-2/m)" />
+	<record name="Vehicle Missile: Proteus AG Piranha Mini-Torpedo" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="10P (-2/m)" />
+	<record name="Vehicle Missile: Saab-Saaker AIM-27 Sparrow Hawk" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="24P (-4/m)" />
+	<record name="Vehicle Missile: SS-N-49 Sirocco" TotalCost="0" TotalAP="-2/-10" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="32P (-6/m)" />
+	<record name="Vehicle Missile: Saab-Saaker AIM-11R" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-4/m)" />
+	<record name="Vehicle Missile: Krupp Phoenix Mk VI" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="26P (-4/m)" />
+	<record name="Vehicle Missile: Izom MT-87J Torpedo" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-2/m)" />
+	<record name="Vehicle Missile: Ares Demonfire" TotalCost="0" TotalAP="-2/-5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-2/m)" />
+	<record name="Vehicle Missile: Ares Mk 27 Incendiary Bomb" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="21P (-2/m)" />
+	<record name="Vehicle Missile: Ares Trailfire ADM" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="12P (-2/m)" />
+	<record name="Vehicle Missile: Dassault Lancia" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="30P (-2/m)" />
+	<record name="Vehicle Missile: Esprit Poignard" TotalCost="0" TotalAP="-3/-7" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="21P (-4/m)" />
+	<record name="Vehicle Missile: Esprit Cazador del Cielo" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-4/m)" />
+	<record name="Vehicle Missile: Esprit Delta IV Torpedo" TotalCost="0" TotalAP="-3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="12P (-4/m)" />
+	<record name="Vehicle Missile: Trafalgar Anti-Ship Missile" TotalCost="0" TotalAP="-20" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="52P (-5/m)" />
+	<record name="Mine: Ares Fireblossom" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="12P(f) (-1/m)" />
+	<record name="Mine: B-114 Anti-Personnel" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="14P (-2/m)" />
+	<record name="Mine: B-116 Chemical Mine" TotalCost="0" TotalAP="as chemical" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="as chemical (10m Radius)" />
+	<record name="Mine: CI Dragon Box Mine" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="2" />
+	<record name="Mine: E-121 Electrical Mine" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="14(e)" />
+	<record name="Mine: RWE Gang Feng" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="16P(f) (-1/m)" />
+	<record name="Mine: NA Anti-Tank" TotalCost="0" TotalAP="-10" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="20P (-9/m)" />
+	<record name="Mine: KM-18 Zweihänder" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+6" CalculatedDamage="16P(f) (-1/m)" />
+	<record name="Mortar Round: Anti-Aircraft" TotalCost="0" TotalAP="-3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="3P (-1/m)" />
+	<record name="Mortar Round: Anti-Tank" TotalCost="0" TotalAP="-/-10" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="24P (-6/m)" />
+	<record name="Mortar Round: Cluster" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="12P (-15m Radius)" />
+	<record name="Mortar Round: Drone" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="mini-drone" />
+	<record name="Mortar Round: ECM" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="2" />
+	<record name="Mortar Round: Mine" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="2 mines (2D6 m)" />
+	<record name="Mortar Round: Sensor" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="2" />
+	<record name="Esprit RMM-6" TotalCost="21000" TotalAP="-" TotalAvail="34F" TotalRC="0" TotalReach="0" CalculatedAmmo="6" CalculatedConcealability="+10" CalculatedDamage="as missile" />
+	<record name="FA XM-407" TotalCost="9000" TotalAP="-" TotalAvail="24F" TotalRC="0" TotalReach="0" CalculatedAmmo="100" CalculatedConcealability="+10" CalculatedDamage="as grenade" />
+	<record name="Heavy Mortar" TotalCost="18000" TotalAP="-" TotalAvail="28F" TotalRC="0" TotalReach="0" CalculatedAmmo="40" CalculatedConcealability="+10" CalculatedDamage="as round" />
+	<record name="Howitzer" TotalCost="30000" TotalAP="-" TotalAvail="32F" TotalRC="0" TotalReach="0" CalculatedAmmo="30" CalculatedConcealability="+10" CalculatedDamage="as round" />
+	<record name="Cruise Missile: Ares Penetrator" TotalCost="0" TotalAP="-20" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="66P (-5/m)" />
+	<record name="Cruise Missile: Aztechnology Sextillo" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="missile" />
+	<record name="Cruise Missile: Lockheed Bullpup" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="24P (60m Radius)" />
+	<record name="Cruise Missile: McDonnell-Douglas Mambele" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="34P (-2/m)" />
+	<record name="Cruise Missile: Mitsubishi-GM Renegade" TotalCost="0" TotalAP="special" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="special" />
+	<record name="Commlink: Stun Gas Deployment" TotalCost="0" TotalAP="-" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="Chemical" />
+	<record name="Commlink: Small Explosive Device" TotalCost="0" TotalAP="-2" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="5P (1m Radius)" />
+	<record name="Commlink: Flash-Pak" TotalCost="0" TotalAP="-2" TotalAvail="6" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="Special" />
+	<record name="Commlink: Mini Flamethrower" TotalCost="0" TotalAP="-half" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="10P" />
+	<record name="Commlink: Monofilament Garrote" TotalCost="0" TotalAP="-4" TotalAvail="18F" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-4" CalculatedDamage="10P" />
+	<record name="Minigrenade: Flash-Bang" TotalCost="0" TotalAP="-3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6S (10m Radius)" />
+	<record name="Minigrenade: Flash-Pak" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Minigrenade: Fragmentation" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="14P(f) (-1/m)" />
+	<record name="Minigrenade: High Explosive" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="12P (-2/m)" />
+	<record name="Minigrenade: Gas" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Chemical (10m Radius)" />
+	<record name="Minigrenade: Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="(10m Radius)" />
+	<record name="Minigrenade: Thermal Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="(10m Radius)" />
+	<record name="Minigrenade: Monofilament" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="10P (-3/m)" />
+	<record name="Minigrenade: Instant Snare" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Minigrenade: Slick" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Minigrenade: Flare" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="2" />
+	<record name="Minigrenade: Flash" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Minigrenade: Incendiary" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Special" />
+	<record name="Minigrenade: Ink" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="2" />
+	<record name="Minigrenade: Splash" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="Chemical (10m Radius)" />
+	<record name="Minigrenade: White Phosphorus" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P (-1/m)" />
+	<record name="Minigrenade: Esprit Petite Brume" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="5m Radius" />
+	<record name="SIG Sauer P298" TotalCost="400" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="7(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Enfield M1098" TotalCost="450" TotalAP="-" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="8(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Walther P99" TotalCost="375" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Beretta 92SL" TotalCost="400" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Nitama Sporter" TotalCost="1200" TotalAP="-" TotalAvail="3R" TotalRC="1" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Taurus Mark XXXI" TotalCost="525" TotalAP="-" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Colt Coralsnake" TotalCost="490" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(cy)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Ruger T-983" TotalCost="1400" TotalAP="-" TotalAvail="8R" TotalRC="1" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+3" CalculatedDamage="6P" />
+	<record name="B&amp;P MP9" TotalCost="800" TotalAP="-" TotalAvail="6F" TotalRC="2" TotalReach="0" CalculatedAmmo="25(c)" CalculatedConcealability="+3" CalculatedDamage="6P" />
+	<record name="Onotari Equalizer" TotalCost="750" TotalAP="-1" TotalAvail="8R" TotalRC="1" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="Ares Predator I" TotalCost="350" TotalAP="-1" TotalAvail="8R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Ares Predator II" TotalCost="550" TotalAP="-1" TotalAvail="8R" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="HK MK31" TotalCost="900" TotalAP="-1" TotalAvail="8F" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Beretta 97" TotalCost="750" TotalAP="-" TotalAvail="7F" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Walther P109" TotalCost="500" TotalAP="-1" TotalAvail="4R" TotalRC="1" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Ruger Bloodhawk" TotalCost="600" TotalAP="-1" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(cy)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Colt M1991" TotalCost="300" TotalAP="-1" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="7(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="M-4A1 Carbine" TotalCost="625" TotalAP="-" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="8P" />
+	<record name="M-4A1 Carbine w/ Powered Slide Mount" TotalCost="3850" TotalAP="-" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="8P" />
+	<record name="HK MP-5SD" TotalCost="900" TotalAP="-" TotalAvail="5F" TotalRC="2" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="HK MP-7" TotalCost="1450" TotalAP="-1" TotalAvail="9R" TotalRC="2" TotalReach="0" CalculatedAmmo="20(c) or 30(c)" CalculatedConcealability="+5" CalculatedDamage="7P" />
+	<record name="MAC-10" TotalCost="550" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="M-16" TotalCost="700" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="AK-112" TotalCost="800" TotalAP="-1" TotalAvail="6R" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="HK G-36" TotalCost="850" TotalAP="-1" TotalAvail="5R" TotalRC="2" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Jianshi QBZ-14" TotalCost="4625" TotalAP="-1" TotalAvail="9R" TotalRC="1" TotalReach="0" CalculatedAmmo="2x25(c)" CalculatedConcealability="+8" CalculatedDamage="8P" />
+	<record name="Jianshi QBZ-21" TotalCost="1850" TotalAP="-1" TotalAvail="9F" TotalRC="0" TotalReach="0" CalculatedAmmo="25(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="Jianshi QBZ-21 Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="9F" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="Onotari Xfactor III" TotalCost="2100" TotalAP="-1" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="2x30(c)" CalculatedConcealability="+12" CalculatedDamage="8P" />
+	<record name="Onotari Xfactor III Underbarrel Shotgun" TotalCost="0" TotalAP="-1" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="SIG Sauer 574" TotalCost="3000" TotalAP="-1" TotalAvail="9R" TotalRC="3" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ultimax 150" TotalCost="9600" TotalAP="-1" TotalAvail="10F" TotalRC="3" TotalReach="0" CalculatedAmmo="24(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ares Canadian Sportster" TotalCost="1100" TotalAP="-" TotalAvail="3R" TotalRC="2" TotalReach="0" CalculatedAmmo="8(c)" CalculatedConcealability="+7" CalculatedDamage="8P" />
+	<record name="Steyr Minotaur Anti-Material Rifle" TotalCost="12000" TotalAP="-3" TotalAvail="18F" TotalRC="2" TotalReach="0" CalculatedAmmo="14(c)" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Ogre Hammer SWS" TotalCost="38000" TotalAP="-4" TotalAvail="20F" TotalRC="2" TotalReach="0" CalculatedAmmo="6(c)" CalculatedConcealability="+6" CalculatedDamage="12P" />
+	<record name="Vehicle Heavy Mortar Round: Anti-Aircraft" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="28P (-1/m)" />
+	<record name="Vehicle Heavy Mortar Round: Anti-Tank" TotalCost="0" TotalAP="-/-10" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="38P (-8/m)" />
+	<record name="Vehicle Heavy Mortar Round: Anti-Vehicle" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="25P (-4/m)" />
+	<record name="Vehicle Heavy Mortar Round: Cluster" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="17P (20m radius)" />
+	<record name="Vehicle Heavy Mortar Round: Drone" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="small drone" />
+	<record name="Vehicle Heavy Mortar Round: ECM" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="2" />
+	<record name="Vehicle Heavy Mortar Round: Fragmentation" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="28P(f) (-1/m)" />
+	<record name="Vehicle Heavy Mortar Round: Gas" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="chemical" />
+	<record name="Vehicle Heavy Mortar Round: Splash" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="chemical" />
+	<record name="Vehicle Heavy Mortar Round: High Explosive" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="24P (-2/m)" />
+	<record name="Vehicle Heavy Mortar Round: Incendiary" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20m radius" />
+	<record name="Vehicle Heavy Mortar Round: Mine" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="4 mines (3D6 meters)" />
+	<record name="Vehicle Heavy Mortar Round: Sensor" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="2" />
+	<record name="Vehicle Heavy Mortar Round: Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20m radius" />
+	<record name="Vehicle Heavy Mortar Round: Solar" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="50m radius" />
+	<record name="Vehicle Heavy Mortar Round: Thermal Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20m radius" />
+	<record name="Vehicle Heavy Mortar Round: White Phosphorus" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="19P (-1/m)" />
+	<record name="Howitzer Round: Anti-Aircraft" TotalCost="0" TotalAP="-5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="40P (-1/m)" />
+	<record name="Howitzer Round: Anti-Tank" TotalCost="0" TotalAP="-/-10" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="54P (-13/m)" />
+	<record name="Howitzer Round: Anti-Vehicle" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="35P (-4/m)" />
+	<record name="Howitzer Round: Cluster" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="24P (30m radius)" />
+	<record name="Howitzer Round: Drone" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="medium drone" />
+	<record name="Howitzer Round: ECM" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="2" />
+	<record name="Howitzer Round: Fragmentation" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="40P(f) (-1/m)" />
+	<record name="Howitzer Round: Gas" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="chemical" />
+	<record name="Howitzer Round: Splash" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="chemical" />
+	<record name="Howitzer Round: High Explosive" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="34P (-2/m)" />
+	<record name="Howitzer Round: Incendiary" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="30m radius" />
+	<record name="Howitzer Round: Mine" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="10 mines (3D6 meters)" />
+	<record name="Howitzer Round: Sensor" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="2" />
+	<record name="Howitzer Round: Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="30m radius" />
+	<record name="Howitzer Round: Solar" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="75m radius" />
+	<record name="Howitzer Round: Thermal Smoke" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="30m radius" />
+	<record name="Howitzer Round: White Phosphorus" TotalCost="0" TotalAP="-half" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="26P (-1/m)" />
+	<record name="Foot Anchor" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Ares PLD" TotalCost="3400" TotalAP="-1" TotalAvail="15F" TotalRC="3" TotalReach="0" CalculatedAmmo="200(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Unarmed Attack" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="3S" />
+	<record name="Unarmed Attack (Smashing Blow)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6S" />
+	<record name="Raptor Beak" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="3P" />
+	<record name="Digging Claws" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="3P" />
+	<record name="Retractable Claws" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="3P" />
+	<record name="Fangs" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="-1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="2P" />
+	<record name="Functional Tail (Thagomizer)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="5P" />
+	<record name="Goring Horns" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="-1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4P" />
+	<record name="Ares Predator CW" TotalCost="1500" TotalAP="-1" TotalAvail="10R" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Ares Arctic Rifle" TotalCost="1800" TotalAP="-1" TotalAvail="12F" TotalRC="2" TotalReach="0" CalculatedAmmo="42(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="ArmTech SSG-69" TotalCost="4500" TotalAP="-" TotalAvail="25F" TotalRC="0" TotalReach="0" CalculatedAmmo="10" CalculatedConcealability="+6" CalculatedDamage="Toxin/7P(f)" />
+	<record name="FN CWAR" TotalCost="2500" TotalAP="-1" TotalAvail="8R" TotalRC="3" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="HK 247-Arctic" TotalCost="1500" TotalAP="-" TotalAvail="8R" TotalRC="2" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="HK Icethrower" TotalCost="800" TotalAP="-" TotalAvail="10R" TotalRC="0" TotalReach="0" CalculatedAmmo="external source" CalculatedConcealability="+6" CalculatedDamage="8S" />
+	<record name="Arctic Suppressor" TotalCost="9000" TotalAP="-3" TotalAvail="16F" TotalRC="5" TotalReach="0" CalculatedAmmo="50(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Izom Aphrodite" TotalCost="1600" TotalAP="-" TotalAvail="8F" TotalRC="2" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+8" CalculatedDamage="7P" />
+	<record name="Izom Aphrodite Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+5" CalculatedDamage="Grenade" />
+	<record name="Izom SS-374" TotalCost="850" TotalAP="-1" TotalAvail="3R" TotalRC="1" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Izom CSM-419" TotalCost="1700" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Izom PHP-131" TotalCost="650" TotalAP="-1" TotalAvail="11F" TotalRC="0" TotalReach="0" CalculatedAmmo="9(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Izom RP-71" TotalCost="600" TotalAP="-" TotalAvail="7R" TotalRC="1" TotalReach="0" CalculatedAmmo="25(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="Izom HP-49B" TotalCost="300" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Terracotta Arms Caravan" TotalCost="950" TotalAP="-1" TotalAvail="7R" TotalRC="1" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Terracotta Arms Mordred" TotalCost="950" TotalAP="-" TotalAvail="7R" TotalRC="2" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+5" CalculatedDamage="7P" />
+	<record name="Terracotta Arms Pup" TotalCost="550" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Terracotta Arms Pup w/ Silencer" TotalCost="750" TotalAP="-" TotalAvail="6F" TotalRC="0" TotalReach="0" CalculatedAmmo="5(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Terracotta Arms AM-47" TotalCost="8250" TotalAP="-3" TotalAvail="14F" TotalRC="3" TotalReach="0" CalculatedAmmo="18(c)" CalculatedConcealability="+7" CalculatedDamage="11P" />
+	<record name="Ultimax 47" TotalCost="3350" TotalAP="-1" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ultimax 68" TotalCost="1100" TotalAP="-1" TotalAvail="9R" TotalRC="1" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ultimax 83" TotalCost="650" TotalAP="-" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Nemesis Arms Spratley Stalwart" TotalCost="2300" TotalAP="-" TotalAvail="16F" TotalRC="2" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Nemesis Arms Praetorian" TotalCost="500" TotalAP="-1" TotalAvail="7R" TotalRC="1" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Shiawase Arms Tsunami" TotalCost="500" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="7(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Shiawase Arms Type K2072" TotalCost="475" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Shiawase Arms Copernicus" TotalCost="700" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="14(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Shiawase Arms Carp Hunter" TotalCost="970" TotalAP="-1" TotalAvail="4R" TotalRC="1" TotalReach="0" CalculatedAmmo="8(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Shiawase Arms Riot Guard" TotalCost="2300" TotalAP="-1" TotalAvail="10R" TotalRC="1" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Shiawase Arms Hearth Protector" TotalCost="550" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="7(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Shiawase Arms Light Tactical" TotalCost="1050" TotalAP="-" TotalAvail="7R" TotalRC="1" TotalReach="0" CalculatedAmmo="16(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Shiawase Arms Heavy Tactical" TotalCost="2800" TotalAP="-2" TotalAvail="17R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+0" CalculatedDamage="9P" />
+	<record name="Shiawase Arms Police Response" TotalCost="6100" TotalAP="-3" TotalAvail="12F" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Shiawase Arms Tactical Model 71" TotalCost="4750" TotalAP="-" TotalAvail="16F" TotalRC="3" TotalReach="0" CalculatedAmmo="25(c)" CalculatedConcealability="+5" CalculatedDamage="7P" />
+	<record name="Shiawase Arms Tactical Model 69" TotalCost="23500" TotalAP="-3" TotalAvail="18F" TotalRC="2" TotalReach="0" CalculatedAmmo="10(m)" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Shiawase Arms Tactical Model 73" TotalCost="2750" TotalAP="-" TotalAvail="12F" TotalRC="3" TotalReach="0" CalculatedAmmo="100(c)" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Onotari Arms Assault Laser" TotalCost="13000" TotalAP="-half" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="2x5(c) orexternal source" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Onotari Arms Room Sweeper" TotalCost="2100" TotalAP="-1" TotalAvail="10F" TotalRC="1" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Onotari Arms Violator" TotalCost="500" TotalAP="-1" TotalAvail="7R" TotalRC="1" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Onotari Arms Steadfast" TotalCost="350" TotalAP="-1" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="8(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Onotari Arms Security Special" TotalCost="625" TotalAP="-" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="11(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Onotari Arms Sierra Libra" TotalCost="1000" TotalAP="-1" TotalAvail="6R" TotalRC="3" TotalReach="0" CalculatedAmmo="7(m)" CalculatedConcealability="+7" CalculatedDamage="9P" />
+	<record name="Onotari Arms Rhino Hunter" TotalCost="5500" TotalAP="-3" TotalAvail="8R" TotalRC="2" TotalReach="0" CalculatedAmmo="7(m)" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Onotari Arms Punisher" TotalCost="1000" TotalAP="-1" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Onotari Arms Kali" TotalCost="700" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="JP-K49" TotalCost="3400" TotalAP="-1" TotalAvail="5R" TotalRC="2" TotalReach="0" CalculatedAmmo="25(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="L-493" TotalCost="4800" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="25(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Onotari Urban Hunter" TotalCost="6250" TotalAP="-3" TotalAvail="14F" TotalRC="1" TotalReach="0" CalculatedAmmo="25(c)" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Cavalier Arms Lancer" TotalCost="1250" TotalAP="-1" TotalAvail="9R" TotalRC="2" TotalReach="0" CalculatedAmmo="8(m)" CalculatedConcealability="+10" CalculatedDamage="9P" />
+	<record name="Cavalier Arms Lancer Grenade Launcher" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="Cavalier Arms Sheriff" TotalCost="500" TotalAP="-4" TotalAvail="7R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(cy)" CalculatedConcealability="+0" CalculatedDamage="10P" />
+	<record name="Cavalier Arms Dragoon" TotalCost="575" TotalAP="-" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="28(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Browning Mega-Power" TotalCost="550" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Marlin M-58" TotalCost="1400" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="7(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Charter Arms Curse" TotalCost="7500" TotalAP="-4" TotalAvail="24F" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+6" CalculatedDamage="11P" />
+	<record name="Type 84B" TotalCost="400" TotalAP="-" TotalAvail="4R" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+5" CalculatedDamage="7P" />
+	<record name="CZ-64" TotalCost="350" TotalAP="-1" TotalAvail="6R" TotalRC="1" TotalReach="0" CalculatedAmmo="14(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Krime Cannon" TotalCost="4400" TotalAP="-5" TotalAvail="20F" TotalRC="1" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="+7" CalculatedDamage="12P" />
+	<record name="Krime Stopper" TotalCost="900" TotalAP="-1" TotalAvail="11R" TotalRC="0" TotalReach="0" CalculatedAmmo="2(m)" CalculatedConcealability="-2" CalculatedDamage="9P" />
+	<record name="Barrens Special" TotalCost="150" TotalAP="-" TotalAvail="2R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(cy)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Barrens Special Melee" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="3P" />
+	<record name="Rocket: Basic HE Artillery" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-2/m)" />
+	<record name="AN-74" TotalCost="6000" TotalAP="-2" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="HK MG-14" TotalCost="2250" TotalAP="-1" TotalAvail="10F" TotalRC="4" TotalReach="0" CalculatedAmmo="60(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Ares Pulse Fire" TotalCost="20000" TotalAP="-half" TotalAvail="22F" TotalRC="0" TotalReach="0" CalculatedAmmo="2x5(c) orexternal source" CalculatedConcealability="+4" CalculatedDamage="8P" />
+	<record name="Vehicle Missile: Riptide Torpedo" TotalCost="0" TotalAP="-8" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="32P (-1/m)" />
+	<record name="Medusa Point Defense Laser" TotalCost="128000" TotalAP="-half" TotalAvail="28F" TotalRC="0" TotalReach="0" CalculatedAmmo="external source" CalculatedConcealability="+10" CalculatedDamage="11P" />
+	<record name="Vehicle Missile: Cranston Surface-to-Air Missile" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="11P (-3/m)" />
+	<record name="Rocket: Dagger Anti-Tank" TotalCost="0" TotalAP="-9" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-4/m)" />
+	<record name="Ribble" TotalCost="4800" TotalAP="-5/-2" TotalAvail="28F" TotalRC="0" TotalReach="0" CalculatedAmmo="1" CalculatedConcealability="+6" CalculatedDamage="18P (-2/m)" />
+	<record name="Vehicle Missile: SA-53 Surface-to-Air Missile" TotalCost="0" TotalAP="-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-2/m)" />
+	<record name="Vehicle Missile: Bulwark Surface-to-Air Missile" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-1/m)" />
+	<record name="Vehicle Missile: Stealth Shadow" TotalCost="0" TotalAP="-5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="38P (-4/m)" />
+	<record name="Cruise Missile: EMTACAR" TotalCost="0" TotalAP="-20" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="42P (-5/m)" />
+	<record name="Cruise Missile: Regulus 68" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="30P (60m Radius)" />
+	<record name="Missile: MTR Anti-Tank" TotalCost="0" TotalAP="-2/-8" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-4/m)" />
+	<record name="Rocket: Zuni IX" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-3/m)" />
+	<record name="Missile: Inferno Anti-Tank" TotalCost="0" TotalAP="-2/-7" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="17P (-3/m)" />
+	<record name="ArmTech SSG-67 Special Security Gun" TotalCost="3500" TotalAP="-" TotalAvail="10F" TotalRC="0" TotalReach="0" CalculatedAmmo="6(c)" CalculatedConcealability="+10" CalculatedDamage="Toxin/Grenade" />
+	<record name="Grenade: Concussion (2050)" TotalCost="0" TotalAP="-3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6S (10m Radius)" />
+	<record name="Grenade: Defensive (2050)" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="12P (-2/m)" />
+	<record name="Grenade: Offensive (2050)" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="14P(f) (-1/m)" />
+	<record name="Grenade: Smoke (2050)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="(10m Radius)" />
+	<record name="Minigrenade: Concussion (2050)" TotalCost="0" TotalAP="-3" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6S (10m Radius)" />
+	<record name="Minigrenade: Defensive (2050)" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="12P (-2/m)" />
+	<record name="Minigrenade: Offensive (2050)" TotalCost="0" TotalAP="+5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="14P(f) (-1/m)" />
+	<record name="Minigrenade: Smoke (2050)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="(10m Radius)" />
+	<record name="Club (2050)" TotalCost="10" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="4P" />
+	<record name="Monofilament Sword (2050)" TotalCost="1250" TotalAP="-1" TotalAvail="8R" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+4" CalculatedDamage="6P" />
+	<record name="Sap (2050)" TotalCost="10" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="4S" />
+	<record name="Shock Glove (2050)" TotalCost="950" TotalAP="-half" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="10" CalculatedConcealability="+0" CalculatedDamage="7S(e)" />
+	<record name="Survival Knife (2050)" TotalCost="550" TotalAP="-1" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="-2" CalculatedDamage="4P" />
+	<record name="Defiance Super Shock (2050)" TotalCost="1000" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="4(m)" CalculatedConcealability="+0" CalculatedDamage="10S(e)" />
+	<record name="Tiffani Self-Defense (2050)" TotalCost="450" TotalAP="-" TotalAvail="2R" TotalRC="0" TotalReach="0" CalculatedAmmo="4(c)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Walther Palm Pistol (2050)" TotalCost="200" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="2(b)" CalculatedConcealability="-4" CalculatedDamage="6P" />
+	<record name="Ares Light Fire 70 (2050)" TotalCost="475" TotalAP="-" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="16(c)" CalculatedConcealability="-3" CalculatedDamage="6P" />
+	<record name="Beretta 200ST (2050)" TotalCost="750" TotalAP="-" TotalAvail="5R" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Beretta 101T (2050)" TotalCost="350" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Colt America L36 (2050)" TotalCost="350" TotalAP="-" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="11(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Fichetti Security 500 (2050)" TotalCost="400" TotalAP="-" TotalAvail="6R" TotalRC="1" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Fichetti Security 500a (2050)" TotalCost="450" TotalAP="-" TotalAvail="3R" TotalRC="1" TotalReach="0" CalculatedAmmo="22(c)" CalculatedConcealability="-2" CalculatedDamage="6P" />
+	<record name="Ares Crusader MP 6 (2050)" TotalCost="950" TotalAP="-" TotalAvail="5F" TotalRC="2" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="Ceska Black Scorpion (2050)" TotalCost="850" TotalAP="-" TotalAvail="5F" TotalRC="1" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+2" CalculatedDamage="6P" />
+	<record name="Ares Predator (2050)" TotalCost="450" TotalAP="-1" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="15(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Ares Viper (2050)" TotalCost="600" TotalAP="+5" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+0" CalculatedDamage="10P(f)" />
+	<record name="Browning Max-Power (2050)" TotalCost="450" TotalAP="-1" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Remington Roomsweeper (2050)" TotalCost="300" TotalAP="+5" TotalAvail="4R" TotalRC="0" TotalReach="0" CalculatedAmmo="8(m)" CalculatedConcealability="+0" CalculatedDamage="9P(f)" />
+	<record name="Ruger Super Warhawk (2050)" TotalCost="300" TotalAP="-2" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="6(cy)" CalculatedConcealability="+0" CalculatedDamage="8P" />
+	<record name="AK-97 Carbine (2050)" TotalCost="800" TotalAP="-" TotalAvail="5F" TotalRC="1" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Beretta Model 70 (2050)" TotalCost="900" TotalAP="-" TotalAvail="5F" TotalRC="0" TotalReach="0" CalculatedAmmo="35(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="HK 227 (2050)" TotalCost="1500" TotalAP="-" TotalAvail="4F" TotalRC="1" TotalReach="0" CalculatedAmmo="28(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Ingram Smartgun (2050)" TotalCost="950" TotalAP="-" TotalAvail="4F" TotalRC="3" TotalReach="0" CalculatedAmmo="32(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="Uzi III (2050)" TotalCost="600" TotalAP="-" TotalAvail="4F" TotalRC="1" TotalReach="0" CalculatedAmmo="24(c)" CalculatedConcealability="+4" CalculatedDamage="7P" />
+	<record name="AK-97 (2050)" TotalCost="500" TotalAP="-1" TotalAvail="3F" TotalRC="0" TotalReach="0" CalculatedAmmo="22(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="AK-98 (2050)" TotalCost="2500" TotalAP="-1" TotalAvail="6F" TotalRC="0" TotalReach="0" CalculatedAmmo="22(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="AK-98 Grenade Launcher (2050)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="Colt M22A2 (2050)" TotalCost="1600" TotalAP="-1" TotalAvail="4F" TotalRC="2" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="Colt M22A2 Grenade Launcher (2050)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="FN HAR (2050)" TotalCost="1200" TotalAP="-1" TotalAvail="4F" TotalRC="2" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Steyr AUG-CSL Assault Rifle (2050)" TotalCost="4500" TotalAP="-" TotalAvail="10F" TotalRC="1" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Steyr AUG-CSL Carbine (2050)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="1" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Steyr AUG-CSL Submachine Gun (2050)" TotalCost="0" TotalAP="-" TotalAvail="0" TotalRC="1" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+6" CalculatedDamage="7P" />
+	<record name="Steyr AUG-CSL Light Machine Gun (2050)" TotalCost="0" TotalAP="-1" TotalAvail="0" TotalRC="1" TotalReach="0" CalculatedAmmo="40(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Remington 750 (2050)" TotalCost="600" TotalAP="-1" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Remington 950 (2050)" TotalCost="800" TotalAP="-1" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Ruger 100 (2050)" TotalCost="1300" TotalAP="-1" TotalAvail="3R" TotalRC="1" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Ranger Arms SM-3 (2050)" TotalCost="4000" TotalAP="-3" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="6(m)" CalculatedConcealability="+6" CalculatedDamage="10P" />
+	<record name="Walther MA-2100 (2050)" TotalCost="6500" TotalAP="-3" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="10(m)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Defiance T-250 (2050)" TotalCost="750" TotalAP="+5" TotalAvail="3R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(m)" CalculatedConcealability="+3" CalculatedDamage="11P(f)" />
+	<record name="Enfield AS-7 (2050)" TotalCost="1000" TotalAP="+5" TotalAvail="8R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c) or 24(d)" CalculatedConcealability="+6" CalculatedDamage="11P(f)" />
+	<record name="Mossberg CMDT (2050)" TotalCost="1500" TotalAP="+5" TotalAvail="8F" TotalRC="0" TotalReach="0" CalculatedAmmo="8(c)" CalculatedConcealability="+6" CalculatedDamage="11P(f)" />
+	<record name="Mossberg CMDT/SM (2050)" TotalCost="1900" TotalAP="+5" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="8(c)" CalculatedConcealability="+6" CalculatedDamage="11P(f)" />
+	<record name="ArmTech MGL-12 (2050)" TotalCost="2200" TotalAP="-" TotalAvail="6F" TotalRC="0" TotalReach="0" CalculatedAmmo="12(c)" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="Ingrma Valiant (2050)" TotalCost="1500" TotalAP="-1" TotalAvail="6F" TotalRC="3" TotalReach="0" CalculatedAmmo="50(c) or 100(belt)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="GE Vindicator Minigun (2050)" TotalCost="2500" TotalAP="-1" TotalAvail="24F" TotalRC="0" TotalReach="0" CalculatedAmmo="100(belt)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="FN-MAG 5 (2050)" TotalCost="3200" TotalAP="-2" TotalAvail="18F" TotalRC="2" TotalReach="0" CalculatedAmmo="50(box) or 100(belt)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Stoner-Ares M107 (2050)" TotalCost="5200" TotalAP="-3" TotalAvail="18F" TotalRC="3" TotalReach="0" CalculatedAmmo="50(c) or 100(belt)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Panther Assault Cannon (2050)" TotalCost="5500" TotalAP="-5" TotalAvail="16F" TotalRC="1" TotalReach="0" CalculatedAmmo="22(c)" CalculatedConcealability="+6" CalculatedDamage="12P" />
+	<record name="Aztechnology Striker (2050)" TotalCost="1000" TotalAP="-" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="1(ml)" CalculatedConcealability="+6" CalculatedDamage="Missile" />
+	<record name="Disposable Rocket Launcher (2050)" TotalCost="500" TotalAP="-" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="1(ml)" CalculatedConcealability="+6" CalculatedDamage="Rocket" />
+	<record name="Ares MP Laser (2050)" TotalCost="2500000" TotalAP="-half" TotalAvail="100F" TotalRC="1" TotalReach="0" CalculatedAmmo="20(battery)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Narcoject Pistol (2050)" TotalCost="600" TotalAP="-" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="5(c)" CalculatedConcealability="-2" CalculatedDamage="2" />
+	<record name="Narcoject Rifle (2050)" TotalCost="1700" TotalAP="-" TotalAvail="8R" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+6" CalculatedDamage="2" />
+	<record name="Autocannon (2050)" TotalCost="12000" TotalAP="-6" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="10(c)" CalculatedConcealability="+10" CalculatedDamage="15P" />
+	<record name="Launcher (2050)" TotalCost="15000" TotalAP="-" TotalAvail="15F" TotalRC="0" TotalReach="0" CalculatedAmmo="6(b)" CalculatedConcealability="+10" CalculatedDamage="Rocket" />
+	<record name="Water Cannon" TotalCost="20000" TotalAP="-half" TotalAvail="15R" TotalRC="0" TotalReach="0" CalculatedAmmo="200(belt)" CalculatedConcealability="+10" CalculatedDamage="10S" />
+	<record name="Arm Blade" TotalCost="0" TotalAP="-1" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="6P" />
+	<record name="Monofilament Chainsaw" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="1" CalculatedAmmo="0" CalculatedConcealability="+0" CalculatedDamage="7P" />
+	<record name="Missile: AIM-120 AMRAAM (Air-to-Air Missile System)" TotalCost="0" TotalAP="-2/-5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-4/m)" />
+	<record name="Missile: BGM-71 TOW" TotalCost="0" TotalAP="-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="14P (-4/m)" />
+	<record name="AGS-35" TotalCost="9000" TotalAP="-" TotalAvail="10F" TotalRC="6" TotalReach="0" CalculatedAmmo="30(c) orbelt" CalculatedConcealability="+6" CalculatedDamage="Grenade" />
+	<record name="AN-94" TotalCost="850" TotalAP="-1" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Missile: R-73 (AA-11 Archer)" TotalCost="0" TotalAP="-2/-7" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="17P (-3/m)" />
+	<record name="Missile: R-77 (AA-12 Adder)" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-4/m)" />
+	<record name="Missile: Kornet (AT-14 Spriggan)" TotalCost="0" TotalAP="-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-4/m)" />
+	<record name="Missile: Khrizantema (AT-15 Springer)" TotalCost="0" TotalAP="-7" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-4/m)" />
+	<record name="Missile: Vikhr (AT-16 Scallion)" TotalCost="0" TotalAP="-7" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="22P (-4/m)" />
+	<record name="Missile: Vikhr (AT-16 Scallion), Thermobaric" TotalCost="0" TotalAP="-6/-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-3/m)" />
+	<record name="Missile: Vikhr (AT-16 Scallion), Fragmentation" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-2/m)" />
+	<record name="Missile: Reflexes (AT-16 Sniper)" TotalCost="0" TotalAP="-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="22P (-5/m)" />
+	<record name="HK416" TotalCost="850" TotalAP="-1" TotalAvail="5R" TotalRC="2" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Missile: IRIS-T (Air-to-Air Missile)" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-4/m)" />
+	<record name="Missile: Meteor (Air-to-Air Missile)" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="19P (-5/m)" />
+	<record name="Cruise Missile: Taurus KEPD 400 (Cruise Missile)" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="22P (-5/m)" />
+	<record name="Missile: AGM-65 Maverick (Air-to-Air Missile)" TotalCost="0" TotalAP="-7" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-3/m)" />
+	<record name="AK-74" TotalCost="650" TotalAP="-1" TotalAvail="5R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="RPK-74" TotalCost="850" TotalAP="-1" TotalAvail="7F" TotalRC="2" TotalReach="0" CalculatedAmmo="30(c) or 45(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="G-3" TotalCost="900" TotalAP="-1" TotalAvail="7R" TotalRC="1" TotalReach="0" CalculatedAmmo="20(c)" CalculatedConcealability="+6" CalculatedDamage="9P" />
+	<record name="Missile: R-60 (AA-8 Aphid)" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="15P (-4/m)" />
+	<record name="Missile: Hellfire (Anti-Tank Missile)" TotalCost="0" TotalAP="-7" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-2/m)" />
+	<record name="Missile: GBU-39 (Glide Bomb)" TotalCost="0" TotalAP="-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="22P (-4/m)" />
+	<record name="Missile: AGM-154 JSOW (Glide Bomb)" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="27P (-2/m)" />
+	<record name="FAMAS" TotalCost="800" TotalAP="-1" TotalAvail="6R" TotalRC="0" TotalReach="0" CalculatedAmmo="30(c)" CalculatedConcealability="+6" CalculatedDamage="8P" />
+	<record name="Missile: ASRAAM (Air-to-Air Missile)" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="17P (-5/m)" />
+	<record name="Missile: Scorpion (Surface-to-Air Missile)" TotalCost="0" TotalAP="-2" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="12P (-5/m)" />
+	<record name="Missile: Brimstone (Air-to-Surface Missile)" TotalCost="0" TotalAP="-7" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="20P (-4/m)" />
+	<record name="Missile: Magic IV (Air-to-Air Missile)" TotalCost="0" TotalAP="-2/-6" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="16P (-4/m)" />
+	<record name="Missile: Aster 18 (Surface-to-Air Missile)" TotalCost="0" TotalAP="-4" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="18P (-4/m)" />
+	<record name="Cruise Missile: Storm Shadow" TotalCost="0" TotalAP="-5" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+10" CalculatedDamage="22P (-2/m)" />
+	<record name="120mm" TotalCost="33500" TotalAP="-6" TotalAvail="22F" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+10" CalculatedDamage="18P" />
+	<record name="125mm" TotalCost="31500" TotalAP="-5" TotalAvail="22F" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+10" CalculatedDamage="18P" />
+	<record name="105mm" TotalCost="27000" TotalAP="-5" TotalAvail="21F" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+10" CalculatedDamage="16P" />
+	<record name="100mm" TotalCost="20000" TotalAP="-3" TotalAvail="20F" TotalRC="0" TotalReach="0" CalculatedAmmo="1(m)" CalculatedConcealability="+10" CalculatedDamage="13P" />
+	<record name="35mm Auto Cannon" TotalCost="28000" TotalAP="-2" TotalAvail="17F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="11P" />
+	<record name="30mm Auto Cannon" TotalCost="5600" TotalAP="-4" TotalAvail="15F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="10P" />
+	<record name="25mm Rotary Cannon" TotalCost="11250" TotalAP="-4" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="11P" />
+	<record name="20mm Gatling Cannon" TotalCost="7800" TotalAP="-3" TotalAvail="16F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="10P" />
+	<record name="M-2HB" TotalCost="7500" TotalAP="-3" TotalAvail="15F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="9P" />
+	<record name="Kort" TotalCost="7150" TotalAP="-3" TotalAvail="15F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="9P" />
+	<record name="M-240" TotalCost="5500" TotalAP="-2" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="PKT" TotalCost="5100" TotalAP="-2" TotalAvail="13F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="MG3A1" TotalCost="7150" TotalAP="-2" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="MG4" TotalCost="4500" TotalAP="-1" TotalAvail="12F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="M-73" TotalCost="6250" TotalAP="-2" TotalAvail="14F" TotalRC="0" TotalReach="0" CalculatedAmmo="belt" CalculatedConcealability="+10" CalculatedDamage="8P" />
+	<record name="Colt Government 2066TC" TotalCost="2700" TotalAP="-1" TotalAvail="36R" TotalRC="2" TotalReach="0" CalculatedAmmo="14(c)" CalculatedConcealability="+1" CalculatedDamage="7P" />
+	<record name="Blacktooth Dagger" TotalCost="0" TotalAP="+1" TotalAvail="0" TotalRC="0" TotalReach="0" CalculatedAmmo="0" CalculatedConcealability="+2" CalculatedDamage="7P" />
+</create>

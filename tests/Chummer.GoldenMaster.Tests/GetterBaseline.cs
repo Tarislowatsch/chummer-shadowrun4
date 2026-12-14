@@ -158,7 +158,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - under the thread culture: the test runs the whole baseline in en-US
 		// - only the exception type: messages carry paths and change with the runtime
-		private static KeyValuePair<string, string> Value(string getter, Func<object> read)
+		internal static KeyValuePair<string, string> Value(string getter, Func<object> read)
 		{
 			string text;
 			try

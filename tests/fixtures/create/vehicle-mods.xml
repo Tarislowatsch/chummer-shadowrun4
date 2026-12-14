@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="vehicles.xml /chummer/mods/mod">
+	<record name="Additional Fuel Tank" TotalCost="1000" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Amenities, Squatter" TotalCost="100" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Amenities, Middle" TotalCost="100" TotalAvail="2" CalculatedSlots="1" />
+	<record name="Amenities, High" TotalCost="1000" TotalAvail="8" CalculatedSlots="2" />
+	<record name="Amenities, Luxury" TotalCost="10000" TotalAvail="16" CalculatedSlots="4" />
+	<record name="Ammo Bins" TotalCost="200" TotalAvail="6R" CalculatedSlots="1" />
+	<record name="Amphibious Operation Level 1" TotalCost="500" TotalAvail="6" CalculatedSlots="2" />
+	<record name="Amphibious Operation Level 2" TotalCost="2000" TotalAvail="12" CalculatedSlots="4" />
+	<record name="Anti-Theft" TotalCost="400" TotalAvail="6R" CalculatedSlots="2" />
+	<record name="Armor, Normal" TotalCost="200" TotalAvail="6R" CalculatedSlots="1" />
+	<record name="Armor, Concealed" TotalCost="1000" TotalAvail="12R" CalculatedSlots="2" />
+	<record name="Armor, Smart" TotalCost="2000" TotalAvail="16R" CalculatedSlots="2" />
+	<record name="Assembly Time Improvement" TotalCost="1000" TotalAvail="0" CalculatedSlots="1" />
+	<record name="Ballast Tanks Level 1" TotalCost="4000" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Ballast Tanks Level 2" TotalCost="20000" TotalAvail="16" CalculatedSlots="4" />
+	<record name="Body Stabilizer" TotalCost="3000" TotalAvail="3" CalculatedSlots="3" />
+	<record name="Chameleon Coating" TotalCost="2000" TotalAvail="12R" CalculatedSlots="1" />
+	<record name="Complete Skinlink" TotalCost="5000" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Cyborg Adaptation" TotalCost="265000" TotalAvail="18" CalculatedSlots="1" />
+	<record name="Drone Rack, Mini" TotalCost="500" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Drone Rack, Small" TotalCost="1000" TotalAvail="4" CalculatedSlots="2" />
+	<record name="Drone Rack, Small Landing" TotalCost="5000" TotalAvail="10" CalculatedSlots="3" />
+	<record name="Drone Rack, Large" TotalCost="4000" TotalAvail="6" CalculatedSlots="4" />
+	<record name="Drone Rack, Large Landing" TotalCost="20000" TotalAvail="12" CalculatedSlots="6" />
+	<record name="Drone Rack, Multilaunch" TotalCost="10000" TotalAvail="16" CalculatedSlots="5" />
+	<record name="Ducted Waterjet" TotalCost="400" TotalAvail="6R" CalculatedSlots="2" />
+	<record name="ECM" TotalCost="1000" TotalAvail="12F" CalculatedSlots="1" />
+	<record name="Ejection Seats" TotalCost="500" TotalAvail="8R" CalculatedSlots="1" />
+	<record name="Electromagnetic Shielding" TotalCost="2000" TotalAvail="4" CalculatedSlots="2" />
+	<record name="Engine Customization, Speed" TotalCost="0" TotalAvail="6" CalculatedSlots="2" />
+	<record name="Engine Customization, Acceleration" TotalCost="0" TotalAvail="6" CalculatedSlots="2" />
+	<record name="Enhanced Image Screens" TotalCost="200" TotalAvail="10R" CalculatedSlots="1" />
+	<record name="Extra Entry/Exit Points" TotalCost="5000" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Extreme Environment Mod" TotalCost="2000" TotalAvail="6" CalculatedSlots="1" />
+	<record name="Flotation" TotalCost="4000" TotalAvail="12" CalculatedSlots="4" />
+	<record name="Flying Fox Gliding System" TotalCost="7000" TotalAvail="16R" CalculatedSlots="3" />
+	<record name="Fuzzy Logic" TotalCost="2500" TotalAvail="12R" CalculatedSlots="1" />
+	<record name="Gecko Tips" TotalCost="300" TotalAvail="6" CalculatedSlots="1" />
+	<record name="GridLink" TotalCost="750" TotalAvail="4" CalculatedSlots="1" />
+	<record name="GridLink Override" TotalCost="2000" TotalAvail="8F" CalculatedSlots="1" />
+	<record name="Gun Port" TotalCost="500" TotalAvail="6R" CalculatedSlots="1" />
+	<record name="Gyro Link" TotalCost="5000" TotalAvail="12F" CalculatedSlots="1" />
+	<record name="Hovercraft Upgrade, Rebuild" TotalCost="2000" TotalAvail="12" CalculatedSlots="3" />
+	<record name="Hovercraft Upgrade, Add-on" TotalCost="4000" TotalAvail="12" CalculatedSlots="4" />
+	<record name="Hydrofoil Capability" TotalCost="4000" TotalAvail="10" CalculatedSlots="2" />
+	<record name="Improved Economy" TotalCost="0" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Improved Sensor Array" TotalCost="1000" TotalAvail="6" CalculatedSlots="1" />
+	<record name="Improved Suspension" TotalCost="10000" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Improved Takeoff and Landing Level 1" TotalCost="2000" TotalAvail="8" CalculatedSlots="4" />
+	<record name="Improved Takeoff and Landing Level 2" TotalCost="10000" TotalAvail="16" CalculatedSlots="6" />
+	<record name="Interior Cameras" TotalCost="200" TotalAvail="6R" CalculatedSlots="0" />
+	<record name="Life Support Level 1" TotalCost="1000" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Life Support Level 2" TotalCost="4000" TotalAvail="12" CalculatedSlots="3" />
+	<record name="Limited Maneuverability" TotalCost="100" TotalAvail="4" CalculatedSlots="-4" />
+	<record name="Lighter Than Air" TotalCost="800" TotalAvail="6" CalculatedSlots="1" />
+	<record name="Lock-On Countermeasures" TotalCost="5000" TotalAvail="10R" CalculatedSlots="1" />
+	<record name="Manual Control Override, Drive-by-Wire" TotalCost="500" TotalAvail="2" CalculatedSlots="1" />
+	<record name="Manual Control Override, Manual Controls" TotalCost="1000" TotalAvail="10" CalculatedSlots="4" />
+	<record name="Manual Control Override, Secondary Controls" TotalCost="1000" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Mechanical Arm" TotalCost="4000" TotalAvail="6" CalculatedSlots="2" />
+	<record name="Mechanical Grapple" TotalCost="1000" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Metahuman Adjustment" TotalCost="500" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Metahuman Adjustment, Troll" TotalCost="500" TotalAvail="0" CalculatedSlots="1" />
+	<record name="Mimic" TotalCost="5000" TotalAvail="3" CalculatedSlots="2" />
+	<record name="Missile Defense System" TotalCost="10000" TotalAvail="12R" CalculatedSlots="1" />
+	<record name="Morphing License Plate" TotalCost="1000" TotalAvail="8F" CalculatedSlots="0" />
+	<record name="Motorcycle Gyro Stabilization" TotalCost="600" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Multifuel Engine" TotalCost="2000" TotalAvail="12" CalculatedSlots="1" />
+	<record name="Nanomaintenance System" TotalCost="5000" TotalAvail="5R" CalculatedSlots="1" />
+	<record name="Nitrous Injection" TotalCost="2500" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Off-Road Suspension" TotalCost="0" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Off-Road Tires" TotalCost="400" TotalAvail="6" CalculatedSlots="0" />
+	<record name="Oil Slick Sprayer" TotalCost="500" TotalAvail="8F" CalculatedSlots="1" />
+	<record name="Passenger Protection" TotalCost="2000" TotalAvail="2" CalculatedSlots="2" />
+	<record name="Personal Armor" TotalCost="500" TotalAvail="1R" CalculatedSlots="2" />
+	<record name="Pilot Program Rating 1" TotalCost="1000" TotalAvail="3" CalculatedSlots="0" />
+	<record name="Pilot Program Rating 2" TotalCost="2000" TotalAvail="6" CalculatedSlots="0" />
+	<record name="Pilot Program Rating 3" TotalCost="3000" TotalAvail="9" CalculatedSlots="0" />
+	<record name="Pilot Program Rating 4" TotalCost="10000" TotalAvail="12" CalculatedSlots="0" />
+	<record name="Pilot Program Rating 5" TotalCost="12500" TotalAvail="15" CalculatedSlots="0" />
+	<record name="Pilot Program Rating 6" TotalCost="15000" TotalAvail="18" CalculatedSlots="0" />
+	<record name="Pimped Ride Level 1" TotalCost="100" TotalAvail="2" CalculatedSlots="1" />
+	<record name="Pimped Ride Level 2" TotalCost="1000" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Racing Tires" TotalCost="250" TotalAvail="6" CalculatedSlots="0" />
+	<record name="Rail Propulsion, Permanent" TotalCost="1000" TotalAvail="4" CalculatedSlots="0" />
+	<record name="Rail Propulsion, Temporary" TotalCost="1000" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Ram Plate" TotalCost="500" TotalAvail="6R" CalculatedSlots="1" />
+	<record name="Reflective Hull" TotalCost="600" TotalAvail="10" CalculatedSlots="1" />
+	<record name="Removed Manual Controls" TotalCost="200" TotalAvail="2" CalculatedSlots="1" />
+	<record name="Retrans Unit" TotalCost="4000" TotalAvail="12" CalculatedSlots="1" />
+	<record name="Rigger Adaptation" TotalCost="2500" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Rigger Cocoon, Basic" TotalCost="1500" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Rigger Cocoon, Enhanced" TotalCost="4000" TotalAvail="14R" CalculatedSlots="2" />
+	<record name="Road Strip Ejector" TotalCost="800" TotalAvail="12F" CalculatedSlots="1" />
+	<record name="Rocket Boosters" TotalCost="10000" TotalAvail="16F" CalculatedSlots="5" />
+	<record name="Run Flat Tires" TotalCost="250" TotalAvail="4" CalculatedSlots="0" />
+	<record name="Satellite Communication" TotalCost="500" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Searchlight" TotalCost="1200" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Self-Repair" TotalCost="3000" TotalAvail="16R" CalculatedSlots="1" />
+	<record name="Sidecar" TotalCost="1500" TotalAvail="6" CalculatedSlots="1" />
+	<record name="Signature Masking" TotalCost="2000" TotalAvail="14F" CalculatedSlots="1" />
+	<record name="Smart Tires" TotalCost="2500" TotalAvail="12" CalculatedSlots="0" />
+	<record name="Smoke Projector" TotalCost="700" TotalAvail="6R" CalculatedSlots="1" />
+	<record name="Smuggling Compartment, Normal" TotalCost="1500" TotalAvail="6F" CalculatedSlots="1" />
+	<record name="Smuggling Compartment, Shielded" TotalCost="0" TotalAvail="12F" CalculatedSlots="1">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Special Armor Mod, Chemical Protection" TotalCost="500" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Special Armor Mod, Fire Resistance" TotalCost="500" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Special Armor Mod, Insulation" TotalCost="500" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Special Armor Mod, Nonconductivity" TotalCost="500" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Special Armor Mod, Radiation" TotalCost="500" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Spike Strip" TotalCost="200" TotalAvail="8R" CalculatedSlots="0" />
+	<record name="Spoof Chip" TotalCost="500" TotalAvail="8F" CalculatedSlots="0" />
+	<record name="SunCell" TotalCost="1000" TotalAvail="6" CalculatedSlots="1" />
+	<record name="Termination System, Basic" TotalCost="500" TotalAvail="8R" CalculatedSlots="1" />
+	<record name="Termination System, Enhanced" TotalCost="700" TotalAvail="10R" CalculatedSlots="1" />
+	<record name="Termination System, Self-Destruct" TotalCost="1000" TotalAvail="12F" CalculatedSlots="2" />
+	<record name="Torpedo Launcher" TotalCost="2000" TotalAvail="12F" CalculatedSlots="1" />
+	<record name="Touch Sensors" TotalCost="1000" TotalAvail="8" CalculatedSlots="1" />
+	<record name="Tracked Vehicle, Permanent" TotalCost="2000" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Tracked Vehicle, Temporary" TotalCost="2000" TotalAvail="4" CalculatedSlots="2" />
+	<record name="Turbocharger" TotalCost="0" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Unstable Structural Agility" TotalCost="10000" TotalAvail="12R" CalculatedSlots="4" />
+	<record name="Valkyrie Module" TotalCost="2000" TotalAvail="10" CalculatedSlots="2" />
+	<record name="Vehicle Tag Eraser" TotalCost="500" TotalAvail="6F" CalculatedSlots="1" />
+	<record name="Walker Mode" TotalCost="1000" TotalAvail="4" CalculatedSlots="2" />
+	<record name="Winch, Standard" TotalCost="600" TotalAvail="2" CalculatedSlots="1" />
+	<record name="Winch, Enhanced" TotalCost="5000" TotalAvail="8" CalculatedSlots="2" />
+	<record name="Workshop" TotalCost="10000" TotalAvail="10" CalculatedSlots="1" />
+	<record name="Workshop Forge" TotalCost="50000" TotalAvail="20R" CalculatedSlots="1" />
+	<record name="Weapon Mount (Normal, External, Fixed, Manual)" TotalCost="1500" TotalAvail="8F" CalculatedSlots="2" />
+	<record name="Weapon Mount (Normal, External, Fixed, Armored)" TotalCost="3500" TotalAvail="10F" CalculatedSlots="3" />
+	<record name="Weapon Mount (Normal, External, Fixed, Remote)" TotalCost="2000" TotalAvail="10F" CalculatedSlots="1" />
+	<record name="Weapon Mount (Normal, External, Flexible, Manual)" TotalCost="3500" TotalAvail="10F" CalculatedSlots="3" />
+	<record name="Weapon Mount (Normal, External, Flexible, Armored)" TotalCost="5500" TotalAvail="12F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Normal, External, Flexible, Remote)" TotalCost="4000" TotalAvail="12F" CalculatedSlots="2" />
+	<record name="Weapon Mount (Normal, External, Turret, Manual)" TotalCost="6500" TotalAvail="14F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, External, Turret, Armored)" TotalCost="8500" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, External, Turret, Remote)" TotalCost="7000" TotalAvail="16F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Normal, External, Heavy Turret, Manual)" TotalCost="16500" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, External, Heavy Turret, Armored)" TotalCost="18500" TotalAvail="18F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Normal, External, Heavy Turret, Remote)" TotalCost="17000" TotalAvail="18F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, Internal, Fixed, Manual)" TotalCost="2500" TotalAvail="10F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Normal, Internal, Fixed, Armored)" TotalCost="4500" TotalAvail="12F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, Internal, Fixed, Remote)" TotalCost="3000" TotalAvail="12F" CalculatedSlots="3" />
+	<record name="Weapon Mount (Normal, Internal, Flexible, Manual)" TotalCost="4500" TotalAvail="12F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, Internal, Flexible, Armored)" TotalCost="6500" TotalAvail="14F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, Internal, Flexible, Remote)" TotalCost="5000" TotalAvail="14F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Normal, Internal, Turret, Manual)" TotalCost="7500" TotalAvail="16F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Normal, Internal, Turret, Armored)" TotalCost="9500" TotalAvail="18F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Normal, Internal, Turret, Remote)" TotalCost="8000" TotalAvail="18F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, Internal, Heavy Turret, Manual)" TotalCost="17500" TotalAvail="18F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Normal, Internal, Heavy Turret, Armored)" TotalCost="19500" TotalAvail="20F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Normal, Internal, Heavy Turret, Remote)" TotalCost="18000" TotalAvail="20F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Normal, Concealed, Fixed, Manual)" TotalCost="5500" TotalAvail="12F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, Concealed, Fixed, Armored)" TotalCost="7500" TotalAvail="14F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, Concealed, Fixed, Remote)" TotalCost="6000" TotalAvail="14F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Normal, Concealed, Flexible, Manual)" TotalCost="7500" TotalAvail="14F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, Concealed, Flexible, Armored)" TotalCost="9500" TotalAvail="16F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Normal, Concealed, Flexible, Remote)" TotalCost="8000" TotalAvail="16F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, Concealed, Turret, Manual)" TotalCost="10500" TotalAvail="18F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Normal, Concealed, Turret, Armored)" TotalCost="12500" TotalAvail="20F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Normal, Concealed, Turret, Remote)" TotalCost="11000" TotalAvail="20F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Normal, Concealed, Heavy Turret, Manual)" TotalCost="20500" TotalAvail="20F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Normal, Concealed, Heavy Turret, Armored)" TotalCost="22500" TotalAvail="22F" CalculatedSlots="10" />
+	<record name="Weapon Mount (Normal, Concealed, Heavy Turret, Remote)" TotalCost="21000" TotalAvail="22F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, External, Fixed, Manual)" TotalCost="4000" TotalAvail="10F" CalculatedSlots="3" />
+	<record name="Weapon Mount (Reinforced, External, Fixed, Armored)" TotalCost="6000" TotalAvail="12F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Reinforced, External, Fixed, Remote)" TotalCost="4500" TotalAvail="12F" CalculatedSlots="2" />
+	<record name="Weapon Mount (Reinforced, External, Flexible, Manual)" TotalCost="6000" TotalAvail="12F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Reinforced, External, Flexible, Armored)" TotalCost="8000" TotalAvail="14F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Reinforced, External, Flexible, Remote)" TotalCost="6500" TotalAvail="14F" CalculatedSlots="3" />
+	<record name="Weapon Mount (Reinforced, External, Turret, Manual)" TotalCost="9000" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, External, Turret, Armored)" TotalCost="11000" TotalAvail="18F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, External, Turret, Remote)" TotalCost="9500" TotalAvail="18F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Reinforced, External, Heavy Turret, Manual)" TotalCost="19000" TotalAvail="18F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, External, Heavy Turret, Armored)" TotalCost="21000" TotalAvail="20F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, External, Heavy Turret, Remote)" TotalCost="19500" TotalAvail="20F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, Internal, Fixed, Manual)" TotalCost="5000" TotalAvail="12F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Reinforced, Internal, Fixed, Armored)" TotalCost="7000" TotalAvail="14F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, Internal, Fixed, Remote)" TotalCost="5500" TotalAvail="14F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Reinforced, Internal, Flexible, Manual)" TotalCost="7000" TotalAvail="14F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, Internal, Flexible, Armored)" TotalCost="9000" TotalAvail="16F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, Internal, Flexible, Remote)" TotalCost="7500" TotalAvail="16F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Reinforced, Internal, Turret, Manual)" TotalCost="10000" TotalAvail="18F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, Internal, Turret, Armored)" TotalCost="12000" TotalAvail="20F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Reinforced, Internal, Turret, Remote)" TotalCost="10500" TotalAvail="20F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, Internal, Heavy Turret, Manual)" TotalCost="20000" TotalAvail="20F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Reinforced, Internal, Heavy Turret, Armored)" TotalCost="22000" TotalAvail="22F" CalculatedSlots="10" />
+	<record name="Weapon Mount (Reinforced, Internal, Heavy Turret, Remote)" TotalCost="20500" TotalAvail="22F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, Concealed, Fixed, Manual)" TotalCost="8000" TotalAvail="14F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, Concealed, Fixed, Armored)" TotalCost="10000" TotalAvail="16F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, Concealed, Fixed, Remote)" TotalCost="8500" TotalAvail="16F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Reinforced, Concealed, Flexible, Manual)" TotalCost="10000" TotalAvail="16F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, Concealed, Flexible, Armored)" TotalCost="12000" TotalAvail="18F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, Concealed, Flexible, Remote)" TotalCost="10500" TotalAvail="18F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, Concealed, Turret, Manual)" TotalCost="13000" TotalAvail="20F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Reinforced, Concealed, Turret, Armored)" TotalCost="15000" TotalAvail="22F" CalculatedSlots="10" />
+	<record name="Weapon Mount (Reinforced, Concealed, Turret, Remote)" TotalCost="13500" TotalAvail="22F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, Concealed, Heavy Turret, Manual)" TotalCost="23000" TotalAvail="22F" CalculatedSlots="10" />
+	<record name="Weapon Mount (Reinforced, Concealed, Heavy Turret, Armored)" TotalCost="25000" TotalAvail="24F" CalculatedSlots="11" />
+	<record name="Weapon Mount (Reinforced, Concealed, Heavy Turret, Remote)" TotalCost="23500" TotalAvail="24F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Normal, External, Fixed, Manual &amp; Remote)" TotalCost="2000" TotalAvail="10F" CalculatedSlots="2" />
+	<record name="Weapon Mount (Normal, External, Fixed, Armored &amp; Remote)" TotalCost="4000" TotalAvail="12F" CalculatedSlots="3" />
+	<record name="Weapon Mount (Normal, External, Flexible, Manual &amp; Remote)" TotalCost="4000" TotalAvail="12F" CalculatedSlots="3" />
+	<record name="Weapon Mount (Normal, External, Flexible, Armored &amp; Remote)" TotalCost="6000" TotalAvail="14F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Normal, External, Turret, Manual &amp; Remote)" TotalCost="7000" TotalAvail="16F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, External, Turret, Armored &amp; Remote)" TotalCost="9000" TotalAvail="18F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, External, Heavy Turret, Manual &amp; Remote)" TotalCost="17000" TotalAvail="18F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, External, Heavy Turret, Armored &amp; Remote)" TotalCost="19000" TotalAvail="20F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Normal, Internal, Fixed, Manual &amp; Remote)" TotalCost="3000" TotalAvail="12F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Normal, Internal, Fixed, Armored &amp; Remote)" TotalCost="5000" TotalAvail="14F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, Internal, Flexible, Manual &amp; Remote)" TotalCost="5000" TotalAvail="14F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, Internal, Flexible, Armored &amp; Remote)" TotalCost="7000" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, Internal, Turret, Manual &amp; Remote)" TotalCost="8000" TotalAvail="18F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Normal, Internal, Turret, Armored &amp; Remote)" TotalCost="10000" TotalAvail="20F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Normal, Internal, Heavy Turret, Manual &amp; Remote)" TotalCost="18000" TotalAvail="20F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Normal, Internal, Heavy Turret, Armored &amp; Remote)" TotalCost="20000" TotalAvail="22F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Normal, Concealed, Fixed, Manual &amp; Remote)" TotalCost="6000" TotalAvail="14F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Normal, Concealed, Fixed, Armored &amp; Remote)" TotalCost="8000" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, Concealed, Flexible, Manual &amp; Remote)" TotalCost="8000" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Normal, Concealed, Flexible, Armored &amp; Remote)" TotalCost="10000" TotalAvail="18F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Normal, Concealed, Turret, Manual &amp; Remote)" TotalCost="11000" TotalAvail="20F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Normal, Concealed, Turret, Armored &amp; Remote)" TotalCost="13000" TotalAvail="22F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Normal, Concealed, Heavy Turret, Manual &amp; Remote)" TotalCost="21000" TotalAvail="22F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Normal, Concealed, Heavy Turret, Armored &amp; Remote)" TotalCost="23000" TotalAvail="24F" CalculatedSlots="10" />
+	<record name="Weapon Mount (Reinforced, External, Fixed, Manual &amp; Remote)" TotalCost="4500" TotalAvail="12F" CalculatedSlots="3" />
+	<record name="Weapon Mount (Reinforced, External, Fixed, Armored &amp; Remote)" TotalCost="6500" TotalAvail="14F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Reinforced, External, Flexible, Manual &amp; Remote)" TotalCost="6500" TotalAvail="14F" CalculatedSlots="4" />
+	<record name="Weapon Mount (Reinforced, External, Flexible, Armored &amp; Remote)" TotalCost="8500" TotalAvail="16F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Reinforced, External, Turret, Manual &amp; Remote)" TotalCost="9500" TotalAvail="18F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, External, Turret, Armored &amp; Remote)" TotalCost="11500" TotalAvail="20F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, External, Heavy Turret, Manual &amp; Remote)" TotalCost="19500" TotalAvail="20F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, External, Heavy Turret, Armored &amp; Remote)" TotalCost="21500" TotalAvail="22F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, Internal, Fixed, Manual &amp; Remote)" TotalCost="5500" TotalAvail="14F" CalculatedSlots="5" />
+	<record name="Weapon Mount (Reinforced, Internal, Fixed, Armored &amp; Remote)" TotalCost="7500" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, Internal, Flexible, Manual &amp; Remote)" TotalCost="7500" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, Internal, Flexible, Armored &amp; Remote)" TotalCost="9500" TotalAvail="18F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, Internal, Turret, Manual &amp; Remote)" TotalCost="10500" TotalAvail="20F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, Internal, Turret, Armored &amp; Remote)" TotalCost="12500" TotalAvail="22F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Reinforced, Internal, Heavy Turret, Manual &amp; Remote)" TotalCost="20500" TotalAvail="22F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Reinforced, Internal, Heavy Turret, Armored &amp; Remote)" TotalCost="22500" TotalAvail="24F" CalculatedSlots="10" />
+	<record name="Weapon Mount (Reinforced, Concealed, Fixed, Manual &amp; Remote)" TotalCost="8500" TotalAvail="16F" CalculatedSlots="6" />
+	<record name="Weapon Mount (Reinforced, Concealed, Fixed, Armored &amp; Remote)" TotalCost="10500" TotalAvail="18F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, Concealed, Flexible, Manual &amp; Remote)" TotalCost="10500" TotalAvail="18F" CalculatedSlots="7" />
+	<record name="Weapon Mount (Reinforced, Concealed, Flexible, Armored &amp; Remote)" TotalCost="12500" TotalAvail="20F" CalculatedSlots="8" />
+	<record name="Weapon Mount (Reinforced, Concealed, Turret, Manual &amp; Remote)" TotalCost="13500" TotalAvail="22F" CalculatedSlots="9" />
+	<record name="Weapon Mount (Reinforced, Concealed, Turret, Armored &amp; Remote)" TotalCost="15500" TotalAvail="24F" CalculatedSlots="10" />
+	<record name="Weapon Mount (Reinforced, Concealed, Heavy Turret, Manual &amp; Remote)" TotalCost="23500" TotalAvail="24F" CalculatedSlots="10" />
+	<record name="Weapon Mount (Reinforced, Concealed, Heavy Turret, Armored &amp; Remote)" TotalCost="25500" TotalAvail="26F" CalculatedSlots="11" />
+	<record name="Zapper Strip" TotalCost="2500" TotalAvail="12R" CalculatedSlots="0" />
+	<record name="Obsolescent" TotalCost="0" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Obsolete" TotalCost="0" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Reduced Economy" TotalCost="0" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Sail Power" TotalCost="1000" TotalAvail="6" CalculatedSlots="2" />
+	<record name="Bridge Layer" TotalCost="90000" TotalAvail="14R" CalculatedSlots="14" />
+	<record name="Brush Cutter" TotalCost="11000" TotalAvail="10R" CalculatedSlots="8" />
+	<record name="Brush Cutter, Laser" TotalCost="23000" TotalAvail="19F" CalculatedSlots="9" />
+	<record name="Emergency Pumping System" TotalCost="110000" TotalAvail="8" CalculatedSlots="0" />
+	<record name="Mine Plough" TotalCost="7000" TotalAvail="10R" CalculatedSlots="8" />
+	<record name="Mine Roller" TotalCost="8000" TotalAvail="9R" CalculatedSlots="10" />
+	<record name="Redundant Process Manufacturing" TotalCost="0" TotalAvail="14R" CalculatedSlots="2" />
+	<record name="Self-Contained Personnel Compartment" TotalCost="60000" TotalAvail="12R" CalculatedSlots="3" />
+	<record name="Vertical Launch System, Standard" TotalCost="2100000" TotalAvail="48F" CalculatedSlots="0" />
+	<record name="Vertical Launch System, Automated" TotalCost="15300000" TotalAvail="76F" CalculatedSlots="0" />
+	<record name="Clean Car Coating" TotalCost="100" TotalAvail="4" CalculatedSlots="0" />
+	<record name="Modular Electronics" TotalCost="1000" TotalAvail="6" CalculatedSlots="1" />
+	<record name="Response 1" TotalCost="250" TotalAvail="4" CalculatedSlots="0" />
+	<record name="Response 2" TotalCost="750" TotalAvail="4" CalculatedSlots="0" />
+	<record name="Response 3" TotalCost="1250" TotalAvail="8" CalculatedSlots="0" />
+	<record name="Response 4" TotalCost="2000" TotalAvail="8" CalculatedSlots="0" />
+	<record name="Response 5" TotalCost="4000" TotalAvail="12" CalculatedSlots="0" />
+	<record name="Response 6" TotalCost="8000" TotalAvail="16" CalculatedSlots="0" />
+	<record name="Response 7" TotalCost="24000" TotalAvail="20F" CalculatedSlots="0" />
+	<record name="Response 8" TotalCost="48000" TotalAvail="26F" CalculatedSlots="0" />
+	<record name="Response 9" TotalCost="96000" TotalAvail="32F" CalculatedSlots="0" />
+	<record name="Response 10" TotalCost="192000" TotalAvail="40F" CalculatedSlots="0" />
+	<record name="Signal 1" TotalCost="10" TotalAvail="4" CalculatedSlots="0" />
+	<record name="Signal 2" TotalCost="50" TotalAvail="4" CalculatedSlots="0" />
+	<record name="Signal 3" TotalCost="150" TotalAvail="8" CalculatedSlots="0" />
+	<record name="Signal 4" TotalCost="500" TotalAvail="8" CalculatedSlots="0" />
+	<record name="Signal 5" TotalCost="1000" TotalAvail="12" CalculatedSlots="0" />
+	<record name="Signal 6" TotalCost="3000" TotalAvail="16" CalculatedSlots="0" />
+	<record name="Signal 7" TotalCost="3000" TotalAvail="20F" CalculatedSlots="0" />
+	<record name="Signal 8" TotalCost="8750" TotalAvail="26F" CalculatedSlots="0" />
+	<record name="Signal 9" TotalCost="12250" TotalAvail="32F" CalculatedSlots="0" />
+	<record name="Signal 10" TotalCost="17250" TotalAvail="40F" CalculatedSlots="0" />
+	<record name="Firewall 1" TotalCost="200" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Firewall 2" TotalCost="400" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Firewall 3" TotalCost="600" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Firewall 4" TotalCost="2000" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Firewall 5" TotalCost="2500" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Firewall 6" TotalCost="3000" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Firewall 7" TotalCost="24500" TotalAvail="28F" CalculatedSlots="0" />
+	<record name="Firewall 8" TotalCost="32000" TotalAvail="32F" CalculatedSlots="0" />
+	<record name="Firewall 9" TotalCost="40500" TotalAvail="36F" CalculatedSlots="0" />
+	<record name="Firewall 10" TotalCost="50000" TotalAvail="40F" CalculatedSlots="0" />
+	<record name="System 1" TotalCost="200" TotalAvail="0" CalculatedSlots="0" />
+	<record name="System 2" TotalCost="400" TotalAvail="0" CalculatedSlots="0" />
+	<record name="System 3" TotalCost="600" TotalAvail="0" CalculatedSlots="0" />
+	<record name="System 4" TotalCost="2000" TotalAvail="0" CalculatedSlots="0" />
+	<record name="System 5" TotalCost="2500" TotalAvail="0" CalculatedSlots="0" />
+	<record name="System 6" TotalCost="3000" TotalAvail="0" CalculatedSlots="0" />
+	<record name="System 7" TotalCost="24500" TotalAvail="28F" CalculatedSlots="0" />
+	<record name="System 8" TotalCost="32000" TotalAvail="32F" CalculatedSlots="0" />
+	<record name="System 9" TotalCost="40500" TotalAvail="36F" CalculatedSlots="0" />
+	<record name="System 10" TotalCost="50000" TotalAvail="40F" CalculatedSlots="0" />
+	<record name="Mercedes Commando Faux Frame" TotalCost="6500" TotalAvail="14R" CalculatedSlots="0" />
+	<record name="Pinto Canopy" TotalCost="250" TotalAvail="2" CalculatedSlots="1" />
+	<record name="Retrofit" TotalCost="0" TotalAvail="0" CalculatedSlots="0" />
+	<record name="Ares Doru Launch System" TotalCost="1600" TotalAvail="28F" CalculatedSlots="0" />
+	<record name="Rigger Adaptation (2050)" TotalCost="2800" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Remote Adaptation (2050)" TotalCost="2000" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Remote Control Deck (2050)" TotalCost="10000" TotalAvail="2" CalculatedSlots="1" />
+	<record name="Generic Mod" TotalCost="0" TotalAvail="0" CalculatedSlots="0">
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Drop Tank" TotalCost="1000" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Ejection Rack, Twin Rack" TotalCost="250" TotalAvail="6R" CalculatedSlots="0" />
+	<record name="Ejection Rack, Triple Rack" TotalCost="500" TotalAvail="6R" CalculatedSlots="0" />
+	<record name="Ejection Rack, Quad Rack" TotalCost="750" TotalAvail="8R" CalculatedSlots="0" />
+	<record name="Ejection Rack, Sextuple Rack" TotalCost="1500" TotalAvail="8F" CalculatedSlots="0" />
+	<record name="Ferry Tank" TotalCost="2200" TotalAvail="4" CalculatedSlots="1" />
+	<record name="Cruise Missile Aerial Launch System" TotalCost="1600" TotalAvail="28F" CalculatedSlots="0" />
+	<record name="Falconer TAC-C Command System Module, Mark I" TotalCost="5500" TotalAvail="0" CalculatedSlots="4" />
+</create>

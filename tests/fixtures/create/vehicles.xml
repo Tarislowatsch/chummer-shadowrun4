@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<create list="vehicles.xml /chummer/vehicles/vehicle">
+	<record name="Daiatsu-Caterpillar Horseman (PMV)" TotalCost="12000" TotalAccel="10/20" TotalArmor="4" TotalBody="4" TotalHandling="1" TotalSpeed="80" CalculatedAvail="4" />
+	<record name="Daiatsu-Caterpillar Horseman with passenger Module (PMV)" TotalCost="18000" TotalAccel="5/20" TotalArmor="4" TotalBody="6" TotalHandling="0" TotalSpeed="75" CalculatedAvail="6" />
+	<record name="Daiatsu-Caterpillar Horseman with Cargo Module (PMV)" TotalCost="15000" TotalAccel="5/20" TotalArmor="4" TotalBody="6" TotalHandling="-1" TotalSpeed="70" CalculatedAvail="4" />
+	<record name="Daiatsu-Caterpillar Horseman with Advanced Cargo Module (PMV)" TotalCost="17000" TotalAccel="10/20" TotalArmor="4" TotalBody="6" TotalHandling="1" TotalSpeed="75" CalculatedAvail="8" />
+	<record name="Daiatsu-Caterpillar Horseman with Drone Module (PMV)" TotalCost="16000" TotalAccel="10/20" TotalArmor="4" TotalBody="6" TotalHandling="0" TotalSpeed="75" CalculatedAvail="8" />
+	<record name="Ares-Segway Terrier (PMV)" TotalCost="4500" TotalAccel="5/15" TotalArmor="1" TotalBody="2" TotalHandling="2" TotalSpeed="40" CalculatedAvail="0" />
+	<record name="Icarus (PMV)" TotalCost="20000" TotalAccel="10/30" TotalArmor="2" TotalBody="3" TotalHandling="1" TotalSpeed="90" CalculatedAvail="12R" />
+	<record name="BMW 2065 Mjöllnir (Racing Bike)" TotalCost="10700" TotalAccel="20/45" TotalArmor="5" TotalBody="6" TotalHandling="2" TotalSpeed="200" CalculatedAvail="5" />
+	<record name="BMW 2065 Mjöllnir w/ Armor Upgrade (Racing Bike)" TotalCost="11250" TotalAccel="20/45" TotalArmor="8" TotalBody="6" TotalHandling="2" TotalSpeed="200" CalculatedAvail="8R" />
+	<record name="BMW Trollhammer (Chopper)" TotalCost="12250" TotalAccel="10/30" TotalArmor="5" TotalBody="8" TotalHandling="2" TotalSpeed="135" CalculatedAvail="0" />
+	<record name="BMW Trollhammer w/ Metahuman Adaptation (Chopper)" TotalCost="12500" TotalAccel="10/30" TotalArmor="5" TotalBody="8" TotalHandling="2" TotalSpeed="135" CalculatedAvail="0" />
+	<record name="Dodge Scoot (Scooter)" TotalCost="3000" TotalAccel="10/15" TotalArmor="2" TotalBody="4" TotalHandling="1" TotalSpeed="60" CalculatedAvail="0" />
+	<record name="Entertainment Systems Cyclops (Monocycle)" TotalCost="6500" TotalAccel="15/25" TotalArmor="2" TotalBody="4" TotalHandling="3" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Evo Falcon (Off-Road Bike)" TotalCost="10000" TotalAccel="10/30" TotalArmor="7" TotalBody="7" TotalHandling="0" TotalSpeed="80" CalculatedAvail="0" />
+	<record name="Harley-Davidson Scorpion (Chopper)" TotalCost="12000" TotalAccel="15/30" TotalArmor="4" TotalBody="8" TotalHandling="2" TotalSpeed="120" CalculatedAvail="0" />
+	<record name="Horizon-Doble Revolution (Enclosed Monocycle)" TotalCost="8000" TotalAccel="15/25" TotalArmor="6" TotalBody="6" TotalHandling="3" TotalSpeed="120" CalculatedAvail="4" />
+	<record name="Indian Pathfinder (Racing Bike)" TotalCost="6000" TotalAccel="25/40" TotalArmor="6" TotalBody="6" TotalHandling="2" TotalSpeed="160" CalculatedAvail="0" />
+	<record name="Thundercloud Contrail (Racing Bike)" TotalCost="5000" TotalAccel="20/40" TotalArmor="4" TotalBody="6" TotalHandling="1" TotalSpeed="180" CalculatedAvail="0" />
+	<record name="Yamaha Growler (Off-Road Bike)" TotalCost="5500" TotalAccel="15/40" TotalArmor="6" TotalBody="6" TotalHandling="1" TotalSpeed="150" CalculatedAvail="0" />
+	<record name="Suzuki Mirage (Racing Bike)" TotalCost="6500" TotalAccel="20/50" TotalArmor="4" TotalBody="6" TotalHandling="2" TotalSpeed="200" CalculatedAvail="0" />
+	<record name="Edgecrusher (Experimental Combat Bike)" TotalCost="28000" TotalAccel="20/40" TotalArmor="8" TotalBody="3" TotalHandling="4" TotalSpeed="160" CalculatedAvail="22F" />
+	<record name="BMW RV430 (Sedan)" TotalCost="38450" TotalAccel="20/50" TotalArmor="5" TotalBody="10" TotalHandling="2" TotalSpeed="195" CalculatedAvail="0" />
+	<record name="Eurocar President (Limousine)" TotalCost="112500" TotalAccel="15/25" TotalArmor="8" TotalBody="12" TotalHandling="-2" TotalSpeed="130" CalculatedAvail="0" />
+	<record name="Eurocar President /w Luxury Amenities (Limousine)" TotalCost="125000" TotalAccel="15/25" TotalArmor="8" TotalBody="12" TotalHandling="-2" TotalSpeed="130" CalculatedAvail="0" />
+	<record name="Mercedes IG310 Igel (ATV)" TotalCost="21000" TotalAccel="15/30" TotalArmor="7" TotalBody="10" TotalHandling="1" TotalSpeed="140" CalculatedAvail="0" />
+	<record name="Peugot 11e ElectroCar (Subcompact)" TotalCost="12750" TotalAccel="10/20" TotalArmor="2" TotalBody="6" TotalHandling="0" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Volkswagen Lingus (Station Wagon)" TotalCost="21500" TotalAccel="15/35" TotalArmor="6" TotalBody="10" TotalHandling="1" TotalSpeed="140" CalculatedAvail="0" />
+	<record name="Chrysler-Nissan Jackrabbit (Subcompact)" TotalCost="10500" TotalAccel="15/35" TotalArmor="2" TotalBody="8" TotalHandling="0" TotalSpeed="120" CalculatedAvail="0" />
+	<record name="Eurocar Westwind 3K (Sports Car)" TotalCost="85000" TotalAccel="20/60" TotalArmor="6" TotalBody="10" TotalHandling="3" TotalSpeed="240" CalculatedAvail="0" />
+	<record name="Ford Spiral 115Ti (Low-Cost Sports Car)" TotalCost="45000" TotalAccel="15/55" TotalArmor="6" TotalBody="10" TotalHandling="2" TotalSpeed="180" CalculatedAvail="0" />
+	<record name="Honda Spirit (Subcompact)" TotalCost="10000" TotalAccel="10/20" TotalArmor="6" TotalBody="8" TotalHandling="1" TotalSpeed="80" CalculatedAvail="0" />
+	<record name="Hyundai Shin-Hyung (Sedan)" TotalCost="17000" TotalAccel="20/45" TotalArmor="5" TotalBody="10" TotalHandling="2" TotalSpeed="160" CalculatedAvail="0" />
+	<record name="Mercury Comet (Sedan)" TotalCost="14000" TotalAccel="15/30" TotalArmor="6" TotalBody="10" TotalHandling="0" TotalSpeed="110" CalculatedAvail="0" />
+	<record name="Mitsubishi Nightsky (Limousine)" TotalCost="120000" TotalAccel="15/25" TotalArmor="10" TotalBody="12" TotalHandling="-2" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Rover 2068 (SUV)" TotalCost="25000" TotalAccel="20/35" TotalArmor="10" TotalBody="13" TotalHandling="1" TotalSpeed="140" CalculatedAvail="6" />
+	<record name="Thundercloud Morgan (ATV)" TotalCost="7500" TotalAccel="15/30" TotalArmor="4" TotalBody="8" TotalHandling="0" TotalSpeed="120" CalculatedAvail="0" />
+	<record name="Toyota Gopher (Heavy-Duty Pickup)" TotalCost="35000" TotalAccel="5/20" TotalArmor="8" TotalBody="14" TotalHandling="0" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Renault-Fiat 264 Fattorina (Delivery Van)" TotalCost="28475" TotalAccel="5/15" TotalArmor="6" TotalBody="16" TotalHandling="-1" TotalSpeed="90" CalculatedAvail="0" />
+	<record name="Scania VM 42 (Heavy Transport)" TotalCost="60000" TotalAccel="10/30" TotalArmor="10" TotalBody="16" TotalHandling="-1" TotalSpeed="125" CalculatedAvail="8" />
+	<record name="Ares Roadmaster (Transport)" TotalCost="48000" TotalAccel="10/30" TotalArmor="16" TotalBody="16" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="4" />
+	<record name="Conestoga Vista (Bus)" TotalCost="25000" TotalAccel="15/25" TotalArmor="4" TotalBody="20" TotalHandling="-3" TotalSpeed="90" CalculatedAvail="0" />
+	<record name="Ford-Canada Buffalo (RV)" TotalCost="55000" TotalAccel="10/20" TotalArmor="10" TotalBody="16" TotalHandling="-2" TotalSpeed="80" CalculatedAvail="0" />
+	<record name="GAZ P-179 (Pickup Truck)" TotalCost="12000" TotalAccel="15/30" TotalArmor="6" TotalBody="14" TotalHandling="-1" TotalSpeed="90" CalculatedAvail="0" />
+	<record name="GMC Bulldog Step-Van (Van)" TotalCost="35000" TotalAccel="5/10" TotalArmor="8" TotalBody="16" TotalHandling="0" TotalSpeed="90" CalculatedAvail="0" />
+	<record name="GMC Hermes Van (Delivery Van)" TotalCost="45000" TotalAccel="5/10" TotalArmor="6" TotalBody="17" TotalHandling="-1" TotalSpeed="100" CalculatedAvail="8" />
+	<record name="Nordkapp Zugmaschine (Tractor Trailer)" TotalCost="90000" TotalAccel="15/30" TotalArmor="8" TotalBody="18" TotalHandling="-1" TotalSpeed="110" CalculatedAvail="0" />
+	<record name="Nordkapp Zugmaschine with Trailer (Tractor Trailer)" TotalCost="110000" TotalAccel="5/20" TotalArmor="8" TotalBody="24" TotalHandling="-3" TotalSpeed="90" CalculatedAvail="0" />
+	<record name="Tata Hotspur (Off-Road Racing Truck)" TotalCost="60000" TotalAccel="20/50" TotalArmor="10" TotalBody="16" TotalHandling="1" TotalSpeed="200" CalculatedAvail="8" />
+	<record name="GMC Everglades (Hovercraft)" TotalCost="25000" TotalAccel="10/20" TotalArmor="6" TotalBody="14" TotalHandling="1" TotalSpeed="120" CalculatedAvail="4" />
+	<record name="Mostran KVP-27T (Hovercraft)" TotalCost="40000" TotalAccel="10/15" TotalArmor="8" TotalBody="8" TotalHandling="2" TotalSpeed="90" CalculatedAvail="4" />
+	<record name="Blohm &amp; Voss Spitzenreiter (Utility Watercraft)" TotalCost="22000" TotalAccel="10/20" TotalArmor="2" TotalBody="16" TotalHandling="-1" TotalSpeed="40" CalculatedAvail="0" />
+	<record name="Colorado Craft Sylph (Hydrofoil)" TotalCost="40000" TotalAccel="15/40" TotalArmor="4" TotalBody="8" TotalHandling="3" TotalSpeed="100" CalculatedAvail="4" />
+	<record name="Harland and Wolff Classique III (Yacht)" TotalCost="235000" TotalAccel="10/25" TotalArmor="8" TotalBody="24" TotalHandling="-1" TotalSpeed="35" CalculatedAvail="12" />
+	<record name="Krasnay Sormova Partisan (Sentry Submarine)" TotalCost="650000" TotalAccel="5/15" TotalArmor="15" TotalBody="20" TotalHandling="-1" TotalSpeed="40" CalculatedAvail="16F" />
+	<record name="Proteus Lamprey (Sea Sled)" TotalCost="14000" TotalAccel="10/15" TotalArmor="4" TotalBody="6" TotalHandling="0" TotalSpeed="35" CalculatedAvail="0" />
+	<record name="SeaDoo Bolt (Water Scooter)" TotalCost="6000" TotalAccel="15/25" TotalArmor="4" TotalBody="5" TotalHandling="2" TotalSpeed="45" CalculatedAvail="0" />
+	<record name="Zemlya-Poltava Crest (Speedboat)" TotalCost="35000" TotalAccel="10/30" TotalArmor="6" TotalBody="12" TotalHandling="2" TotalSpeed="80" CalculatedAvail="8" />
+	<record name="Artemis Industries Dawnglider (Glider)" TotalCost="55000" TotalAccel="10/20" TotalArmor="2" TotalBody="6" TotalHandling="0" TotalSpeed="60" CalculatedAvail="16R" />
+	<record name="Lockheed Sparrow (FPMV)" TotalCost="19500" TotalAccel="15/40" TotalArmor="2" TotalBody="4" TotalHandling="1" TotalSpeed="90" CalculatedAvail="12R" />
+	<record name="Moonlight Aerospace Phoenix (Glider)" TotalCost="16000" TotalAccel="15/30" TotalArmor="1" TotalBody="6" TotalHandling="1" TotalSpeed="80" CalculatedAvail="6" />
+	<record name="Cascade Skraacha (LAV)" TotalCost="475000" TotalAccel="40/160" TotalArmor="14" TotalBody="16" TotalHandling="0" TotalSpeed="600" CalculatedAvail="12F" />
+	<record name="MiG-67 (LAV)" TotalCost="950000" TotalAccel="50/200" TotalArmor="10" TotalBody="18" TotalHandling="2" TotalSpeed="800" CalculatedAvail="20F" />
+	<record name="Mercedes Multimog Greif (Command Vehicle)" TotalCost="88700" TotalAccel="10/25" TotalArmor="16" TotalBody="16" TotalHandling="-1" TotalSpeed="110" CalculatedAvail="22R" />
+	<record name="Mercedes PE Commando (Secure Delivery Van)" TotalCost="72500" TotalAccel="20/40" TotalArmor="15" TotalBody="16" TotalHandling="0" TotalSpeed="150" CalculatedAvail="17R" />
+	<record name="Ruhrmetall Wolf II (Wheeled APC)" TotalCost="72500" TotalAccel="10/30" TotalArmor="18" TotalBody="16" TotalHandling="0" TotalSpeed="105" CalculatedAvail="24F" />
+	<record name="Ares Citymaster (Riot Control Vehicle)" TotalCost="51200" TotalAccel="5/30" TotalArmor="20" TotalBody="16" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="20R" />
+	<record name="Aztechnology Aguilar-GX (Attack Helicopter)" TotalCost="1800000" TotalAccel="15/60" TotalArmor="16" TotalBody="16" TotalHandling="1" TotalSpeed="400" CalculatedAvail="20F" />
+	<record name="Celebrian Striker (Patrol Corvette)" TotalCost="2200000" TotalAccel="10/20" TotalArmor="20" TotalBody="30" TotalHandling="-2" TotalSpeed="50" CalculatedAvail="26F" />
+	<record name="Chrysler-Nissan Patrol-1 (Patrol Car)" TotalCost="22700" TotalAccel="10/45" TotalArmor="10" TotalBody="10" TotalHandling="3" TotalSpeed="180" CalculatedAvail="12R" />
+	<record name="DocWagon CRT Helicopter (Medical Helicopter)" TotalCost="1310000" TotalAccel="25/60" TotalArmor="10" TotalBody="20" TotalHandling="0" TotalSpeed="340" CalculatedAvail="20R" />
+	<record name="DocWagon SRT (Ambulance)" TotalCost="65000" TotalAccel="20/40" TotalArmor="10" TotalBody="14" TotalHandling="1" TotalSpeed="150" CalculatedAvail="12R" />
+	<record name="Dodge Guardian (Police Motorcycle)" TotalCost="14000" TotalAccel="20/35" TotalArmor="10" TotalBody="8" TotalHandling="2" TotalSpeed="100" CalculatedAvail="8R" />
+	<record name="Federated-Boeing Eagle-C (VSTOL Fighter-Bomber)" TotalCost="10000000" TotalAccel="60/240" TotalArmor="12" TotalBody="20" TotalHandling="2" TotalSpeed="1200" CalculatedAvail="26F" />
+	<record name="General Products COP (Police SUV)" TotalCost="18000" TotalAccel="10/35" TotalArmor="12" TotalBody="12" TotalHandling="1" TotalSpeed="120" CalculatedAvail="6R" />
+	<record name="GMC Beachcraft (Patrol Hovercraft)" TotalCost="63000" TotalAccel="10/40" TotalArmor="16" TotalBody="12" TotalHandling="2" TotalSpeed="160" CalculatedAvail="16R" />
+	<record name="Lone Star Black Mariah USPTV (Prisoner Transport)" TotalCost="55000" TotalAccel="5/25" TotalArmor="15" TotalBody="15" TotalHandling="-1" TotalSpeed="100" CalculatedAvail="18R" />
+	<record name="Lone Star Modified Honda 3240 Turbo (Pursuit Car)" TotalCost="107500" TotalAccel="20/50" TotalArmor="6" TotalBody="9" TotalHandling="2" TotalSpeed="220" CalculatedAvail="14R" />
+	<record name="Northup Yellowjacket PRC-44T (Military Helicopter)" TotalCost="122000" TotalAccel="15/30" TotalArmor="8" TotalBody="10" TotalHandling="0" TotalSpeed="130" CalculatedAvail="12F" />
+	<record name="Surfstar Marine Seacop (Harbor Patrol)" TotalCost="24000" TotalAccel="10/20" TotalArmor="14" TotalBody="14" TotalHandling="0" TotalSpeed="60" CalculatedAvail="12R" />
+	<record name="USS Boston Class (Patrol Submarine)" TotalCost="29000000" TotalAccel="5/15" TotalArmor="20" TotalBody="30" TotalHandling="-2" TotalSpeed="70" CalculatedAvail="30F" />
+	<record name="Morgan Cutlass (Patrol Boat)" TotalCost="90000" TotalAccel="15/30" TotalArmor="10" TotalBody="16" TotalHandling="2" TotalSpeed="60" CalculatedAvail="12R" />
+	<record name="MT Sea Nymph (Yacht)" TotalCost="170000" TotalAccel="10/20" TotalArmor="6" TotalBody="18" TotalHandling="-3" TotalSpeed="45" CalculatedAvail="0" />
+	<record name="SC Otter (Sport Cruiser)" TotalCost="12500" TotalAccel="5/10" TotalArmor="6" TotalBody="12" TotalHandling="1" TotalSpeed="45" CalculatedAvail="0" />
+	<record name="Vulkan Electronaut (Mini-sub)" TotalCost="158000" TotalAccel="5/10" TotalArmor="10" TotalBody="12" TotalHandling="0" TotalSpeed="30" CalculatedAvail="10" />
+	<record name="Cessna C750 (Twin-Prop Airplane)" TotalCost="164000" TotalAccel="20/90" TotalArmor="4" TotalBody="18" TotalHandling="-1" TotalSpeed="340" CalculatedAvail="8" />
+	<record name="Gulfstream Luxe V (Executive Jet)" TotalCost="1200000" TotalAccel="40/150" TotalArmor="10" TotalBody="14" TotalHandling="1" TotalSpeed="800" CalculatedAvail="18" />
+	<record name="Hawker-Siddley HS-950 Skytrain (Tilt-Wing Aircraft)" TotalCost="1500000" TotalAccel="30/120" TotalArmor="4" TotalBody="30" TotalHandling="0" TotalSpeed="550" CalculatedAvail="16" />
+	<record name="Piper Brat (Very Light Jet)" TotalCost="1000000" TotalAccel="30/150" TotalArmor="6" TotalBody="18" TotalHandling="1" TotalSpeed="650" CalculatedAvail="16" />
+	<record name="Renault-Fiat Fokker Tundra-9 (Amphibious Jet)" TotalCost="325000" TotalAccel="30/120" TotalArmor="8" TotalBody="18" TotalHandling="-1" TotalSpeed="500" CalculatedAvail="12" />
+	<record name="Ares Dragon (Cargo Helicopter)" TotalCost="495000" TotalAccel="10/40" TotalArmor="8" TotalBody="22" TotalHandling="-1" TotalSpeed="260" CalculatedAvail="12" />
+	<record name="Hughes Aerospace Emblem (Shuttle Helicopter)" TotalCost="640000" TotalAccel="15/50" TotalArmor="6" TotalBody="18" TotalHandling="-1" TotalSpeed="300" CalculatedAvail="14" />
+	<record name="Hughes Stallion (Utility Helicopter)" TotalCost="225000" TotalAccel="15/50" TotalArmor="8" TotalBody="14" TotalHandling="-1" TotalSpeed="190" CalculatedAvail="12" />
+	<record name="Mitsubishi Karura (Autogyro)" TotalCost="200000" TotalAccel="10/30" TotalArmor="6" TotalBody="12" TotalHandling="0" TotalSpeed="100" CalculatedAvail="14" />
+	<record name="Northrup Wasp (Autogyro)" TotalCost="106000" TotalAccel="15/30" TotalArmor="6" TotalBody="10" TotalHandling="0" TotalSpeed="130" CalculatedAvail="12R" />
+	<record name="Luftschiffbau LZ-2065 (Zeppelin)" TotalCost="800000" TotalAccel="5/10" TotalArmor="2" TotalBody="36" TotalHandling="-3" TotalSpeed="30" CalculatedAvail="16" />
+	<record name="GMC Banshee (Thunderbird)" TotalCost="2350000" TotalAccel="50/250" TotalArmor="18" TotalBody="20" TotalHandling="1" TotalSpeed="1000" CalculatedAvail="24F" />
+	<record name="Fed Boeing Commuter (Tilt-Wing Airplane)" TotalCost="320000" TotalAccel="10/30" TotalArmor="8" TotalBody="16" TotalHandling="-2" TotalSpeed="120" CalculatedAvail="16R" />
+	<record name="GMC MPUV (Utility Vehicle)" TotalCost="16000" TotalAccel="15/30" TotalArmor="6" TotalBody="14" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="8" />
+	<record name="Ferrari Appaloosa (Scout Vehicle)" TotalCost="98000" TotalAccel="20/50" TotalArmor="7" TotalBody="16" TotalHandling="0" TotalSpeed="125" CalculatedAvail="16R" />
+	<record name="LAV-98 Devil Rat (Armored Vehicle)" TotalCost="50000" TotalAccel="10/30" TotalArmor="10" TotalBody="16" TotalHandling="-2" TotalSpeed="75" CalculatedAvail="14R" />
+	<record name="LAV-103 Striker (Armored Vehicle)" TotalCost="72000" TotalAccel="10/30" TotalArmor="14" TotalBody="16" TotalHandling="-2" TotalSpeed="75" CalculatedAvail="16F" />
+	<record name="CAS/GD Stonewall (Battle Tank)" TotalCost="7875000" TotalAccel="20/100" TotalArmor="28" TotalBody="36" TotalHandling="0" TotalSpeed="400" CalculatedAvail="28F" />
+	<record name="BAE Centurion (Battle Tank)" TotalCost="7250000" TotalAccel="25/150" TotalArmor="24" TotalBody="32" TotalHandling="-1" TotalSpeed="480" CalculatedAvail="28F" />
+	<record name="Aztechnology Lobo (Scout LAV)" TotalCost="2300000" TotalAccel="40/200" TotalArmor="21" TotalBody="20" TotalHandling="0" TotalSpeed="850" CalculatedAvail="28F" />
+	<record name="GMC Harpy Scout (Scout)" TotalCost="2000000" TotalAccel="50/250" TotalArmor="15" TotalBody="20" TotalHandling="1" TotalSpeed="850" CalculatedAvail="24F" />
+	<record name="EFA Variants (Fighter)" TotalCost="7325000" TotalAccel="60/300" TotalArmor="8" TotalBody="20" TotalHandling="2" TotalSpeed="2000" CalculatedAvail="25F" />
+	<record name="Aztechnology Halcon (Fighter)" TotalCost="13500000" TotalAccel="60/240" TotalArmor="16" TotalBody="22" TotalHandling="1" TotalSpeed="1800" CalculatedAvail="28F" />
+	<record name="C-260 Titan (Transport)" TotalCost="2700000" TotalAccel="40/150" TotalArmor="5" TotalBody="30" TotalHandling="-2" TotalSpeed="600" CalculatedAvail="16R" />
+	<record name="Moonlight Avenger II (Ultralight)" TotalCost="950000" TotalAccel="30/90" TotalArmor="10" TotalBody="18" TotalHandling="2" TotalSpeed="200" CalculatedAvail="15" />
+	<record name="Federated-Boeing Unicorn (First-Strike)" TotalCost="215000" TotalAccel="40/200" TotalArmor="8" TotalBody="4" TotalHandling="2" TotalSpeed="1000" CalculatedAvail="20F" />
+	<record name="Ares Arbalest (Aerial Strike)" TotalCost="180000" TotalAccel="40/200" TotalArmor="7" TotalBody="4" TotalHandling="1" TotalSpeed="600" CalculatedAvail="12F" />
+	<record name="Saeder-Krupp Blitz (Remote Interceptor)" TotalCost="100000" TotalAccel="40/200" TotalArmor="9" TotalBody="4" TotalHandling="2" TotalSpeed="1200" CalculatedAvail="14F" />
+	<record name="Federated-Boeing Woodstock (Advance Manned Aircraft)" TotalCost="11500000" TotalAccel="60/240" TotalArmor="12" TotalBody="20" TotalHandling="1" TotalSpeed="1920" CalculatedAvail="28F" />
+	<record name="Nissan Hound (Transport Helicopter)" TotalCost="265000" TotalAccel="15/50" TotalArmor="16" TotalBody="15" TotalHandling="2" TotalSpeed="240" CalculatedAvail="13R" />
+	<record name="Hawker-Siddley Popocatepetl (Light Strike Aircraft)" TotalCost="6000" TotalAccel="10/25" TotalArmor="2" TotalBody="3" TotalHandling="0" TotalSpeed="60" CalculatedAvail="12F" />
+	<record name="Marine Technologies Ahuitzotl (Submarine)" TotalCost="7350000" TotalAccel="5/15" TotalArmor="20" TotalBody="25" TotalHandling="-1" TotalSpeed="50" CalculatedAvail="16F" />
+	<record name="Dassault Paynal (Light Vectored-Thrust)" TotalCost="2650000" TotalAccel="50/200" TotalArmor="17" TotalBody="21" TotalHandling="1" TotalSpeed="1000" CalculatedAvail="30F" />
+	<record name="Aztechnology Atlacamani (Corvette)" TotalCost="2600000" TotalAccel="15/25" TotalArmor="20" TotalBody="36" TotalHandling="-3" TotalSpeed="60" CalculatedAvail="28F" />
+	<record name="Esprit Camaxtli (Hover Tank)" TotalCost="6950000" TotalAccel="10/20" TotalArmor="24" TotalBody="36" TotalHandling="-2" TotalSpeed="100" CalculatedAvail="24F" />
+	<record name="Hawker-Siddley Mixcoatl (Roto-drone)" TotalCost="17000" TotalAccel="10/20" TotalArmor="6" TotalBody="3" TotalHandling="1" TotalSpeed="90" CalculatedAvail="9R" />
+	<record name="Hawker-Siddley Huitzilopochtli (Heavy Weapon Support)" TotalCost="10500" TotalAccel="15/30" TotalArmor="10" TotalBody="4" TotalHandling="1" TotalSpeed="120" CalculatedAvail="12F" />
+	<record name="Ares Ocelot (Assault Tank)" TotalCost="1000000" TotalAccel="10/20" TotalArmor="19" TotalBody="18" TotalHandling="3" TotalSpeed="80" CalculatedAvail="33F" />
+	<record name="Aztechnology Cuanmitztli (Main Battle Tank)" TotalCost="1400000" TotalAccel="5/10" TotalArmor="30" TotalBody="36" TotalHandling="3" TotalSpeed="50" CalculatedAvail="37F" />
+	<record name="CI-131 (Mobile Headquarters)" TotalCost="760000" TotalAccel="15/25" TotalArmor="17" TotalBody="24" TotalHandling="-2" TotalSpeed="90" CalculatedAvail="26R" />
+	<record name="KM-3103 Kreutzritter (Mobile Support Gun)" TotalCost="1900000" TotalAccel="5/10" TotalArmor="14" TotalBody="18" TotalHandling="1" TotalSpeed="50" CalculatedAvail="30F" />
+	<record name="Mitsuhama Okami (Infantry Fighting Vehicle)" TotalCost="1550000" TotalAccel="10/20" TotalArmor="22" TotalBody="16" TotalHandling="0" TotalSpeed="60" CalculatedAvail="27F" />
+	<record name="Shiawase Hephaestus A-2 (Fast Attack Vehicle)" TotalCost="140000" TotalAccel="15/30" TotalArmor="16" TotalBody="15" TotalHandling="0" TotalSpeed="100" CalculatedAvail="28F" />
+	<record name="Wuxing Ferret (Heavy Mortar Carrier)" TotalCost="1500000" TotalAccel="5/15" TotalArmor="16" TotalBody="20" TotalHandling="2" TotalSpeed="60" CalculatedAvail="32F" />
+	<record name="YNT Pushka Okne (Tank)" TotalCost="125000" TotalAccel="5/10" TotalArmor="22" TotalBody="20" TotalHandling="1" TotalSpeed="40" CalculatedAvail="24F" />
+	<record name="CI-89 Vicious (Fighter-Bomber)" TotalCost="1360000" TotalAccel="70/350" TotalArmor="15" TotalBody="17" TotalHandling="5" TotalSpeed="1500" CalculatedAvail="36F" />
+	<record name="GMC Thunderhawk (Ground Assault T-Bird)" TotalCost="2950000" TotalAccel="50/240" TotalArmor="20" TotalBody="21" TotalHandling="1" TotalSpeed="1000" CalculatedAvail="28F" />
+	<record name="Hawker-Siddeley Brennus (Transport Aircraft)" TotalCost="1600000" TotalAccel="30/120" TotalArmor="14" TotalBody="36" TotalHandling="-2" TotalSpeed="650" CalculatedAvail="18R" />
+	<record name="Izom Fantôme (Attack Helicopter)" TotalCost="2100000" TotalAccel="10/30" TotalArmor="20" TotalBody="17" TotalHandling="3" TotalSpeed="260" CalculatedAvail="32F" />
+	<record name="KM-33 (Jetwing)" TotalCost="950000" TotalAccel="40/90" TotalArmor="12" TotalBody="8" TotalHandling="3" TotalSpeed="450" CalculatedAvail="22F" />
+	<record name="Ruhrmetall Vogelhund (Air Defense Vehicle)" TotalCost="135000" TotalAccel="20/40" TotalArmor="10" TotalBody="14" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="26F" />
+	<record name="Walker (Aerial Refueling Plane)" TotalCost="10000000" TotalAccel="50/100" TotalArmor="10" TotalBody="30" TotalHandling="-2" TotalSpeed="800" CalculatedAvail="28R" />
+	<record name="Yamatetsu Tenshi (Assault Personnel Carrier)" TotalCost="800000" TotalAccel="10/50" TotalArmor="18" TotalBody="20" TotalHandling="1" TotalSpeed="320" CalculatedAvail="36F" />
+	<record name="YNT Kanyuk (Interceptor)" TotalCost="3000000" TotalAccel="90/500" TotalArmor="14" TotalBody="16" TotalHandling="4" TotalSpeed="1700" CalculatedAvail="38F" />
+	<record name="Exprit Foque (Amphibious Assault Craft)" TotalCost="340000" TotalAccel="10/20" TotalArmor="20" TotalBody="16" TotalHandling="1" TotalSpeed="100" CalculatedAvail="21F" />
+	<record name="Renraku Infiltrator (Microdrone)" TotalCost="3000" TotalAccel="2/10" TotalArmor="0" TotalBody="0" TotalHandling="1" TotalSpeed="10" CalculatedAvail="12F" />
+	<record name="Jena Robotnik Cyclone (Microdrone)" TotalCost="1250" TotalAccel="2/10" TotalArmor="0" TotalBody="0" TotalHandling="1" TotalSpeed="10" CalculatedAvail="10R" />
+	<record name="S-B Microskimmer (Microdrone)" TotalCost="1000" TotalAccel="2/10" TotalArmor="0" TotalBody="0" TotalHandling="1" TotalSpeed="10" CalculatedAvail="8" />
+	<record name="Shiawase Kanmushi (Microdrone)" TotalCost="1000" TotalAccel="2/10" TotalArmor="0" TotalBody="0" TotalHandling="1" TotalSpeed="10" CalculatedAvail="8" />
+	<record name="Stonebrooke Smokecloud (Minidrone)" TotalCost="1500" TotalAccel="2/10" TotalArmor="0" TotalBody="0" TotalHandling="1" TotalSpeed="10" CalculatedAvail="14R" />
+	<record name="Toyota MK-Centipede S&amp;R (Microdrone)" TotalCost="1000" TotalAccel="2/10" TotalArmor="1" TotalBody="0" TotalHandling="1" TotalSpeed="10" CalculatedAvail="4" />
+	<record name="Renraku Shrew (Minidrone)" TotalCost="3100" TotalAccel="10/20" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="60" CalculatedAvail="12R" />
+	<record name="Ares Heimdall (Minidrone)" TotalCost="1500" TotalAccel="0/0" TotalArmor="1" TotalBody="1" TotalHandling="1" TotalSpeed="3000" CalculatedAvail="14F" />
+	<record name="Bust-A-Move (Minidrone)" TotalCost="350" TotalAccel="3/10" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="10" CalculatedAvail="0" />
+	<record name="Cyberspace Designs Dragonfly (Minidrone)" TotalCost="2500" TotalAccel="3/15" TotalArmor="1" TotalBody="1" TotalHandling="1" TotalSpeed="30" CalculatedAvail="12R">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Exotic Melee Weapon" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Cyberspace Designs Dragonfly Anti-Vehicle (Minidrone)" TotalCost="2500" TotalAccel="3/15" TotalArmor="1" TotalBody="1" TotalHandling="1" TotalSpeed="30" CalculatedAvail="12R">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Close Combat" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Cyberspace Designs Dragonfly C-12 (Minidrone)" TotalCost="2500" TotalAccel="3/15" TotalArmor="1" TotalBody="1" TotalHandling="1" TotalSpeed="30" CalculatedAvail="12R">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Close Combat" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Ferret RPD-1X (Minidrone)" TotalCost="3000" TotalAccel="10/20" TotalArmor="2" TotalBody="1" TotalHandling="0" TotalSpeed="60" CalculatedAvail="8" />
+	<record name="Ferret RPD-V1 Perimeter Drone (Minidrone)" TotalCost="2000" TotalAccel="5/10" TotalArmor="1" TotalBody="1" TotalHandling="0" TotalSpeed="30" CalculatedAvail="6" />
+	<record name="Lone Star iBall (Minidrone)" TotalCost="1500" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="6" />
+	<record name="MCT Fly-Spy (Minidrone)" TotalCost="2000" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="6">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Ares Sentinel R Series (Small)" TotalCost="2000" TotalAccel="5/10" TotalArmor="6" TotalBody="2" TotalHandling="0" TotalSpeed="40" CalculatedAvail="4R" />
+	<record name="Aztechnology Armadillo (Small)" TotalCost="20000" TotalAccel="5/15" TotalArmor="6" TotalBody="2" TotalHandling="0" TotalSpeed="50" CalculatedAvail="12F" />
+	<record name="Aztechnology Crawler (Small)" TotalCost="1700" TotalAccel="5/20" TotalArmor="0" TotalBody="2" TotalHandling="0" TotalSpeed="50" CalculatedAvail="4" />
+	<record name="Ares Sentinel P Series (Small)" TotalCost="1900" TotalAccel="5/10" TotalArmor="5" TotalBody="2" TotalHandling="0" TotalSpeed="30" CalculatedAvail="4R" />
+	<record name="Aztechnology GCR-65S (Minidrone)" TotalCost="3500" TotalAccel="10/30" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="60" CalculatedAvail="6R" />
+	<record name="Aztechnology Hedgehog (Small)" TotalCost="3400" TotalAccel="5/20" TotalArmor="0" TotalBody="2" TotalHandling="0" TotalSpeed="15" CalculatedAvail="5R" />
+	<record name="Entertainment Systems Falcon (Small)" TotalCost="59000" TotalAccel="5/30" TotalArmor="2" TotalBody="2" TotalHandling="2" TotalSpeed="70" CalculatedAvail="16" />
+	<record name="GMC Sandal (Small)" TotalCost="3500" TotalAccel="10/25" TotalArmor="4" TotalBody="2" TotalHandling="0" TotalSpeed="60" CalculatedAvail="4" />
+	<record name="Knight Errant P4 (Small)" TotalCost="8000" TotalAccel="20/50" TotalArmor="2" TotalBody="2" TotalHandling="1" TotalSpeed="180" CalculatedAvail="10R" />
+	<record name="Lockheed Optic-X (Small)" TotalCost="1700" TotalAccel="5/20" TotalArmor="0" TotalBody="2" TotalHandling="0" TotalSpeed="75" CalculatedAvail="6" />
+	<record name="Modified GMC Chariot (Small)" TotalCost="4800" TotalAccel="10/25" TotalArmor="2" TotalBody="2" TotalHandling="0" TotalSpeed="40" CalculatedAvail="8F" />
+	<record name="Transys Steed (Small)" TotalCost="4000" TotalAccel="10/20" TotalArmor="2" TotalBody="2" TotalHandling="1" TotalSpeed="40" CalculatedAvail="0" />
+	<record name="Ruhrmetall Wolfsspinne (Medium)" TotalCost="7000" TotalAccel="10/30" TotalArmor="6" TotalBody="3" TotalHandling="2" TotalSpeed="50" CalculatedAvail="14F">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Evo Orderly (Medium)" TotalCost="2000" TotalAccel="5/20" TotalArmor="3" TotalBody="3" TotalHandling="0" TotalSpeed="40" CalculatedAvail="4" />
+	<record name="Federated-Boeing Kull (Medium)" TotalCost="10000" TotalAccel="30/150" TotalArmor="0" TotalBody="3" TotalHandling="1" TotalSpeed="300" CalculatedAvail="4" />
+	<record name="Ford LEBD-1 (Medium)" TotalCost="4500" TotalAccel="5/20" TotalArmor="6" TotalBody="3" TotalHandling="0" TotalSpeed="80" CalculatedAvail="6R" />
+	<record name="GM-Nissan Doberman (Medium)" TotalCost="3000" TotalAccel="10/25" TotalArmor="6" TotalBody="3" TotalHandling="0" TotalSpeed="75" CalculatedAvail="6">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="MCT-Nissan Roto-drone (Medium)" TotalCost="2000" TotalAccel="10/25" TotalArmor="2" TotalBody="3" TotalHandling="0" TotalSpeed="100" CalculatedAvail="6" />
+	<record name="Mitsuhama Akiyama (Medium)" TotalCost="250000" TotalAccel="3/15" TotalArmor="4" TotalBody="4" TotalHandling="3" TotalSpeed="40" CalculatedAvail="24R" />
+	<record name="Mitsuhama Otomo (Medium)" TotalCost="150000" TotalAccel="5/15" TotalArmor="0" TotalBody="6" TotalHandling="1" TotalSpeed="30" CalculatedAvail="24R" />
+	<record name="Renraku Evening Mist (Minidrone)" TotalCost="1500" TotalAccel="10/30" TotalArmor="0" TotalBody="2" TotalHandling="1" TotalSpeed="50" CalculatedAvail="4" />
+	<record name="Renraku Manservant-3 (Medium)" TotalCost="2500" TotalAccel="5/15" TotalArmor="0" TotalBody="3" TotalHandling="0" TotalSpeed="15" CalculatedAvail="0" />
+	<record name="Renraku Stormcloud (Medium)" TotalCost="2600" TotalAccel="5/10" TotalArmor="2" TotalBody="3" TotalHandling="-3" TotalSpeed="25" CalculatedAvail="6" />
+	<record name="Ares Auxilia Mk3 (Large)" TotalCost="8000" TotalAccel="10/30" TotalArmor="12" TotalBody="4" TotalHandling="-1" TotalSpeed="50" CalculatedAvail="10F" />
+	<record name="C-D Dalmatian (Large)" TotalCost="2200" TotalAccel="15/40" TotalArmor="2" TotalBody="4" TotalHandling="0" TotalSpeed="120" CalculatedAvail="9" />
+	<record name="CrashCart AutoDoc (Large)" TotalCost="4000" TotalAccel="5/10" TotalArmor="2" TotalBody="4" TotalHandling="0" TotalSpeed="30" CalculatedAvail="8R" />
+	<record name="GTS Tower (Large)" TotalCost="25000" TotalAccel="10/30" TotalArmor="2" TotalBody="4" TotalHandling="0" TotalSpeed="120" CalculatedAvail="12" />
+	<record name="Lockheed Vulcan (Large)" TotalCost="6000" TotalAccel="5/15" TotalArmor="4" TotalBody="4" TotalHandling="-1" TotalSpeed="30" CalculatedAvail="4">
+		<dialog>Choose a Skill</dialog>
+	</record>
+	<record name="McDonnell-Douglas Nimrod (Large)" TotalCost="75000" TotalAccel="40/200" TotalArmor="8" TotalBody="4" TotalHandling="2" TotalSpeed="800" CalculatedAvail="18F" />
+	<record name="Mesametric Beaver (Large)" TotalCost="4000" TotalAccel="5/15" TotalArmor="8" TotalBody="4" TotalHandling="-1" TotalSpeed="15" CalculatedAvail="0" />
+	<record name="Mitsuhama Tomino (Large)" TotalCost="350000" TotalAccel="5/15" TotalArmor="10" TotalBody="10" TotalHandling="2" TotalSpeed="35" CalculatedAvail="24R" />
+	<record name="Saeder-Krupp Mk-17D Neptune (Large)" TotalCost="22000" TotalAccel="5/20" TotalArmor="12" TotalBody="4" TotalHandling="-1" TotalSpeed="30" CalculatedAvail="10" />
+	<record name="Saeder-Krupp Schildkröte (Large)" TotalCost="8000" TotalAccel="5/20" TotalArmor="6" TotalBody="4" TotalHandling="-1" TotalSpeed="40" CalculatedAvail="10" />
+	<record name="Steel Lynx (Large)" TotalCost="5000" TotalAccel="15/40" TotalArmor="9" TotalBody="4" TotalHandling="0" TotalSpeed="120" CalculatedAvail="12R">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Wuxing Crimson Samurai (Large)" TotalCost="9500" TotalAccel="15/30" TotalArmor="12" TotalBody="4" TotalHandling="1" TotalSpeed="100" CalculatedAvail="10R" />
+	<record name="Yamatetsu Watcher 4890 (Small)" TotalCost="1350" TotalAccel="10/20" TotalArmor="0" TotalBody="2" TotalHandling="-1" TotalSpeed="75" CalculatedAvail="6" />
+	<record name="MCT Hachiman (Medium)" TotalCost="8500" TotalAccel="5/15" TotalArmor="8" TotalBody="4" TotalHandling="-1" TotalSpeed="30" CalculatedAvail="8F">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Aerodesign Systems Condor LDSD-23 (Large)" TotalCost="5000" TotalAccel="5/10" TotalArmor="1" TotalBody="3" TotalHandling="-4" TotalSpeed="60" CalculatedAvail="4" />
+	<record name="Aerodesign Systems Condor LDSD-41 (Large)" TotalCost="7500" TotalAccel="10/20" TotalArmor="5" TotalBody="4" TotalHandling="-3" TotalSpeed="75" CalculatedAvail="4" />
+	<record name="Aztechnology Liber Surveillance Pursuit RPV (Large)" TotalCost="19500" TotalAccel="60/240" TotalArmor="4" TotalBody="4" TotalHandling="-1" TotalSpeed="1620" CalculatedAvail="16F" />
+	<record name="CAS Wandjina (Large)" TotalCost="12500" TotalAccel="20/50" TotalArmor="8" TotalBody="4" TotalHandling="1" TotalSpeed="500" CalculatedAvail="12F" />
+	<record name="Eirrann-Tir Finsceal (Medium)" TotalCost="5500" TotalAccel="10/30" TotalArmor="1" TotalBody="3" TotalHandling="0" TotalSpeed="105" CalculatedAvail="9" />
+	<record name="Lockheed Kestrel (Small)" TotalCost="1900" TotalAccel="10/30" TotalArmor="1" TotalBody="2" TotalHandling="1" TotalSpeed="70" CalculatedAvail="8" />
+	<record name="Fed-Boeing Courier (Medium)" TotalCost="6000" TotalAccel="10/30" TotalArmor="0" TotalBody="3" TotalHandling="0" TotalSpeed="105" CalculatedAvail="6" />
+	<record name="Lone Star Strato-9 (Medium)" TotalCost="3500" TotalAccel="5/20" TotalArmor="1" TotalBody="3" TotalHandling="2" TotalSpeed="100" CalculatedAvail="8F" />
+	<record name="Ares Air-Supply (Large)" TotalCost="8500" TotalAccel="30/150" TotalArmor="2" TotalBody="6" TotalHandling="0" TotalSpeed="300" CalculatedAvail="8R" />
+	<record name="Ares Guardian (Medium)" TotalCost="10000" TotalAccel="10/20" TotalArmor="8" TotalBody="4" TotalHandling="1" TotalSpeed="60" CalculatedAvail="9R" />
+	<record name="Cyberspace Designs Wolfhound (Medium)" TotalCost="6000" TotalAccel="40/200" TotalArmor="1" TotalBody="3" TotalHandling="1" TotalSpeed="210" CalculatedAvail="8F" />
+	<record name="RQ-4 Global Hawk (Large)" TotalCost="50000" TotalAccel="40/200" TotalArmor="0" TotalBody="3" TotalHandling="-2" TotalSpeed="650" CalculatedAvail="18F" />
+	<record name="MQ-1 Predator (Medium)" TotalCost="10000" TotalAccel="30/150" TotalArmor="0" TotalBody="2" TotalHandling="-2" TotalSpeed="200" CalculatedAvail="12R" />
+	<record name="MQ-9 Reaper (Large)" TotalCost="22000" TotalAccel="30/150" TotalArmor="0" TotalBody="2" TotalHandling="-2" TotalSpeed="480" CalculatedAvail="12F" />
+	<record name="Taranis Mk IV (Large)" TotalCost="57000" TotalAccel="40/150" TotalArmor="0" TotalBody="4" TotalHandling="-2" TotalSpeed="650" CalculatedAvail="18F" />
+	<record name="A-47D Pegasus (Large)" TotalCost="51000" TotalAccel="40/160" TotalArmor="0" TotalBody="4" TotalHandling="-2" TotalSpeed="550" CalculatedAvail="16F" />
+	<record name="MIG Skate (Large)" TotalCost="48000" TotalAccel="40/150" TotalArmor="0" TotalBody="4" TotalHandling="-3" TotalSpeed="800" CalculatedAvail="20F" />
+	<record name="Dassault Electron (Medium)" TotalCost="62000" TotalAccel="60/240" TotalArmor="0" TotalBody="3" TotalHandling="-2" TotalSpeed="1100" CalculatedAvail="16F" />
+	<record name="EADS Talarion (Large)" TotalCost="60000" TotalAccel="50/200" TotalArmor="0" TotalBody="3" TotalHandling="-2" TotalSpeed="720" CalculatedAvail="20F" />
+	<record name="EADS Barrakuda (Large)" TotalCost="32000" TotalAccel="60/240" TotalArmor="0" TotalBody="3" TotalHandling="-2" TotalSpeed="1040" CalculatedAvail="18F" />
+	<record name="Black Knight (Large)" TotalCost="40000" TotalAccel="5/20" TotalArmor="2" TotalBody="14" TotalHandling="-4" TotalSpeed="75" CalculatedAvail="20F" />
+	<record name="M1216 MULE (Large)" TotalCost="20000" TotalAccel="5/10" TotalArmor="1" TotalBody="3" TotalHandling="-3" TotalSpeed="40" CalculatedAvail="10F" />
+	<record name="MQ-8 Fire Scout (Large)" TotalCost="35000" TotalAccel="15/30" TotalArmor="0" TotalBody="3" TotalHandling="-3" TotalSpeed="200" CalculatedAvail="12F" />
+	<record name="Ares Coyote (Medium)" TotalCost="4500" TotalAccel="10/35" TotalArmor="10" TotalBody="3" TotalHandling="2" TotalSpeed="45" CalculatedAvail="28F" />
+	<record name="Lockheed Arachne (Small)" TotalCost="1900" TotalAccel="2/5" TotalArmor="6" TotalBody="2" TotalHandling="4" TotalSpeed="5" CalculatedAvail="26F" />
+	<record name="Mitsuhama Chinpira (Large)" TotalCost="630000" TotalAccel="5/15" TotalArmor="14" TotalBody="4" TotalHandling="1" TotalSpeed="25" CalculatedAvail="30F" />
+	<record name="Wuxing Hussar (Large)" TotalCost="7500" TotalAccel="10/35" TotalArmor="18" TotalBody="4" TotalHandling="2" TotalSpeed="180" CalculatedAvail="32F" />
+	<record name="YNT Cuttlefish (Large)" TotalCost="8600" TotalAccel="5/15" TotalArmor="16" TotalBody="4" TotalHandling="0" TotalSpeed="45" CalculatedAvail="27F" />
+	<record name="Emotitoy Rating 1 (Nonmobile)" TotalCost="100" TotalAccel="0/0" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="0" CalculatedAvail="0">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 2 (Nonmobile)" TotalCost="200" TotalAccel="0/0" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="0" CalculatedAvail="0">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 3 (Nonmobile)" TotalCost="300" TotalAccel="0/0" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="0" CalculatedAvail="0">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 4 (Nonmobile)" TotalCost="400" TotalAccel="0/0" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="0" CalculatedAvail="0">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 5 (Nonmobile)" TotalCost="500" TotalAccel="0/0" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="0" CalculatedAvail="0">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="5" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 6 (Nonmobile)" TotalCost="600" TotalAccel="0/0" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="0" CalculatedAvail="0">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="6" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 1 (Minidrone)" TotalCost="2100" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="4">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 2 (Minidrone)" TotalCost="2200" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="4">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="2" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 3 (Minidrone)" TotalCost="2300" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="4">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="3" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 4 (Minidrone)" TotalCost="2400" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="4">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="4" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 5 (Minidrone)" TotalCost="2500" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="4">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="5" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Emotitoy Rating 6 (Minidrone)" TotalCost="2600" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="4">
+		<improvement type="SkillCategory" source="Gear" name="Social Active" value="6" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="BusyBuddy (Small)" TotalCost="2000" TotalAccel="5/15" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="15" CalculatedAvail="2" />
+	<record name="Horizon LeafMan (Medium)" TotalCost="4000" TotalAccel="3/10" TotalArmor="1" TotalBody="2" TotalHandling="0" TotalSpeed="10" CalculatedAvail="2" />
+	<record name="Aztechnology SafeNSound (Small)" TotalCost="3500" TotalAccel="5/20" TotalArmor="1" TotalBody="2" TotalHandling="0" TotalSpeed="40" CalculatedAvail="2" />
+	<record name="GM Mr. Fix-It 2071 (Medium)" TotalCost="6000" TotalAccel="5/15" TotalArmor="2" TotalBody="3" TotalHandling="0" TotalSpeed="15" CalculatedAvail="4" />
+	<record name="Flying Eye (Microdrone)" TotalCost="800" TotalAccel="2/10" TotalArmor="0" TotalBody="0" TotalHandling="1" TotalSpeed="10" CalculatedAvail="11" />
+	<record name="Blob (Minidrone)" TotalCost="4500" TotalAccel="5/10" TotalArmor="1" TotalBody="2" TotalHandling="2" TotalSpeed="30" CalculatedAvail="12R" />
+	<record name="Bloodhound Mk III (Medium)" TotalCost="35000" TotalAccel="10/25" TotalArmor="1" TotalBody="5" TotalHandling="0" TotalSpeed="80" CalculatedAvail="12R" />
+	<record name="Skyhook (Large)" TotalCost="9000" TotalAccel="5/15" TotalArmor="4" TotalBody="4" TotalHandling="0" TotalSpeed="15" CalculatedAvail="10R" />
+	<record name="Micro-Tapper Bug (Microdrone)" TotalCost="1000" TotalAccel="2/10" TotalArmor="0" TotalBody="0" TotalHandling="1" TotalSpeed="10" CalculatedAvail="8" />
+	<record name="Repeater Drone (Minidrone)" TotalCost="3000" TotalAccel="3/15" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="15" CalculatedAvail="6" />
+	<record name="Roving Hub (Medium)" TotalCost="13000" TotalAccel="10/25" TotalArmor="2" TotalBody="3" TotalHandling="0" TotalSpeed="75" CalculatedAvail="6" />
+	<record name="Steampunk Drone (Minidrone)" TotalCost="400" TotalAccel="2/10" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="10" CalculatedAvail="0" />
+	<record name="Embrear-Dasault Mistral (Personal Luxury Aircraft)" TotalCost="721000" TotalAccel="30/100" TotalArmor="5" TotalBody="18" TotalHandling="1" TotalSpeed="300" CalculatedAvail="12" />
+	<record name="Lear-Cessna Platium I (Personal Luxury Aircraft)" TotalCost="750000" TotalAccel="45/135" TotalArmor="5" TotalBody="17" TotalHandling="-2" TotalSpeed="350" CalculatedAvail="14" />
+	<record name="Lear-Cessna Platium II (Personal Luxury Aircraft)" TotalCost="1000000" TotalAccel="50/150" TotalArmor="6" TotalBody="18" TotalHandling="0" TotalSpeed="800" CalculatedAvail="15" />
+	<record name="Hawker-Siddley HS-895 Skytruck (Tactical Transport)" TotalCost="2000000" TotalAccel="30/120" TotalArmor="5" TotalBody="34" TotalHandling="-1" TotalSpeed="320" CalculatedAvail="14R" />
+	<record name="Ares TR-55 (Transport Plane)" TotalCost="1200500" TotalAccel="30/100" TotalArmor="5" TotalBody="28" TotalHandling="1" TotalSpeed="350" CalculatedAvail="17" />
+	<record name="Doc Wagon Osprey II (Transport Plane)" TotalCost="1450000" TotalAccel="25/90" TotalArmor="5" TotalBody="32" TotalHandling="1" TotalSpeed="380" CalculatedAvail="18F" />
+	<record name="Doc Wagon CRT Air Unit (Light Transport)" TotalCost="1600000" TotalAccel="30/120" TotalArmor="8" TotalBody="27" TotalHandling="2" TotalSpeed="350" CalculatedAvail="16F" />
+	<record name="Airbus A1570 HSCT (Passenger Plane)" TotalCost="10500000" TotalAccel="60/240" TotalArmor="8" TotalBody="40" TotalHandling="-2" TotalSpeed="3000" CalculatedAvail="24R" />
+	<record name="Lockheed Arrow HSCT (Passenger Plane)" TotalCost="9875000" TotalAccel="50/200" TotalArmor="6" TotalBody="38" TotalHandling="-2" TotalSpeed="2500" CalculatedAvail="23R" />
+	<record name="Artemis Industries Nightwing (Glider)" TotalCost="19000" TotalAccel="15/30" TotalArmor="0" TotalBody="3" TotalHandling="3" TotalSpeed="60" CalculatedAvail="8" />
+	<record name="Casa J-239 Raven (Tactical Aircraft)" TotalCost="260000" TotalAccel="30/100" TotalArmor="1" TotalBody="6" TotalHandling="2" TotalSpeed="400" CalculatedAvail="11R" />
+	<record name="Aerospatiale/S-K Grand Concorde (Medium Transport)" TotalCost="29275000" TotalAccel="100/1000" TotalArmor="12" TotalBody="42" TotalHandling="-2" TotalSpeed="1600" CalculatedAvail="28R" />
+	<record name="General Dynamics SV250 (Medium Transport)" TotalCost="28500000" TotalAccel="100/1000" TotalArmor="18" TotalBody="48" TotalHandling="-2" TotalSpeed="1400" CalculatedAvail="27R" />
+	<record name="Fed-Boeing China Clipper (Passenger Liner)" TotalCost="31380000" TotalAccel="100/1200" TotalArmor="20" TotalBody="40" TotalHandling="-4" TotalSpeed="8100" CalculatedAvail="24R" />
+	<record name="Ilyushin IL-159 Molniya (Medium Transport)" TotalCost="33000000" TotalAccel="100/1200" TotalArmor="21" TotalBody="42" TotalHandling="-4" TotalSpeed="9600" CalculatedAvail="25R" />
+	<record name="Hughes Aerospace Airstar 2050 (Cargo Helicopter)" TotalCost="380000" TotalAccel="10/30" TotalArmor="4" TotalBody="15" TotalHandling="1" TotalSpeed="200" CalculatedAvail="12" />
+	<record name="Agusta-Cierna Plutocrat (Utility Helicopter)" TotalCost="520000" TotalAccel="15/40" TotalArmor="8" TotalBody="16" TotalHandling="2" TotalSpeed="290" CalculatedAvail="14R" />
+	<record name="Eurocopter Tiger (Tactical Aircraft)" TotalCost="2100000" TotalAccel="10/30" TotalArmor="15" TotalBody="15" TotalHandling="1" TotalSpeed="300" CalculatedAvail="18F" />
+	<record name="Messerschmitt-Kawasaki Sperber (Tactical Aircraft)" TotalCost="2300000" TotalAccel="20/40" TotalArmor="16" TotalBody="18" TotalHandling="2" TotalSpeed="350" CalculatedAvail="20F" />
+	<record name="Luftschiffbau Zeppelin 2049 (Passenger Liner)" TotalCost="427000" TotalAccel="5/10" TotalArmor="3" TotalBody="28" TotalHandling="-4" TotalSpeed="30" CalculatedAvail="14" />
+	<record name="Luftschiffbau Zeppelin 2053-C (Jumbo Airliner)" TotalCost="650000" TotalAccel="5/10" TotalArmor="2" TotalBody="30" TotalHandling="-4" TotalSpeed="40" CalculatedAvail="15" />
+	<record name="Goodyear Commuter-47 LTA (Light Transport)" TotalCost="260000" TotalAccel="5/10" TotalArmor="2" TotalBody="18" TotalHandling="-2" TotalSpeed="45" CalculatedAvail="13" />
+	<record name="Airship Industries Skyswimmer (Light Transport)" TotalCost="180000" TotalAccel="5/10" TotalArmor="1" TotalBody="14" TotalHandling="-3" TotalSpeed="30" CalculatedAvail="12" />
+	<record name="Federated-Boeing 797 (Passenger Liner)" TotalCost="7250000" TotalAccel="50/150" TotalArmor="8" TotalBody="32" TotalHandling="-4" TotalSpeed="750" CalculatedAvail="20" />
+	<record name="Federated-Boeing 818 (Jumbo Aircraft)" TotalCost="5000000" TotalAccel="40/100" TotalArmor="7" TotalBody="34" TotalHandling="-4" TotalSpeed="600" CalculatedAvail="19" />
+	<record name="Lears-Cessna Rover (Light Transport)" TotalCost="629000" TotalAccel="20/100" TotalArmor="5" TotalBody="14" TotalHandling="0" TotalSpeed="200" CalculatedAvail="12" />
+	<record name="Ares Dakota (Transport Plane)" TotalCost="1125000" TotalAccel="20/80" TotalArmor="8" TotalBody="20" TotalHandling="-1" TotalSpeed="600" CalculatedAvail="15R" />
+	<record name="Saeder-Krupp Lakota (Cargo Helicopter)" TotalCost="625000" TotalAccel="15/40" TotalArmor="4" TotalBody="12" TotalHandling="2" TotalSpeed="250" CalculatedAvail="14R" />
+	<record name="Hawker-Siddley Firebrand (Light Transport)" TotalCost="740000" TotalAccel="20/100" TotalArmor="6" TotalBody="15" TotalHandling="1" TotalSpeed="290" CalculatedAvail="14" />
+	<record name="Evo Reckoner (Tactical Aircraft)" TotalCost="1600000" TotalAccel="40/150" TotalArmor="9" TotalBody="18" TotalHandling="2" TotalSpeed="750" CalculatedAvail="15R" />
+	<record name="MiG-63 (Tactical Aircraft)" TotalCost="3100000" TotalAccel="80/320" TotalArmor="12" TotalBody="18" TotalHandling="2" TotalSpeed="1200" CalculatedAvail="28F" />
+	<record name="SU-41 Fixer (Tactical Aircraft)" TotalCost="1950000" TotalAccel="60/240" TotalArmor="8" TotalBody="16" TotalHandling="3" TotalSpeed="1500" CalculatedAvail="24F" />
+	<record name="Suzuki Watersport (Water Scooter)" TotalCost="4000" TotalAccel="10/25" TotalArmor="2" TotalBody="5" TotalHandling="1" TotalSpeed="45" CalculatedAvail="0" />
+	<record name="GMS Wave Cutter (Water Scooter)" TotalCost="7800" TotalAccel="20/30" TotalArmor="3" TotalBody="5" TotalHandling="3" TotalSpeed="50" CalculatedAvail="0" />
+	<record name="Mitsubishi Water Home (Houseboat)" TotalCost="87000" TotalAccel="5/10" TotalArmor="4" TotalBody="16" TotalHandling="-2" TotalSpeed="20" CalculatedAvail="6" />
+	<record name="Zemlya-Poltava Swordsman (Utility)" TotalCost="25000" TotalAccel="10/20" TotalArmor="3" TotalBody="14" TotalHandling="0" TotalSpeed="75" CalculatedAvail="2" />
+	<record name="Marine Technologies Barracuda (Utility)" TotalCost="32000" TotalAccel="10/20" TotalArmor="7" TotalBody="14" TotalHandling="1" TotalSpeed="60" CalculatedAvail="4" />
+	<record name="Aztechnology Nightrunner (Utility)" TotalCost="27500" TotalAccel="10/20" TotalArmor="4" TotalBody="10" TotalHandling="2" TotalSpeed="75" CalculatedAvail="5" />
+	<record name="Mostrans Wave Glider (Speedboat)" TotalCost="350000" TotalAccel="15/25" TotalArmor="5" TotalBody="20" TotalHandling="0" TotalSpeed="90" CalculatedAvail="6" />
+	<record name="Colorado Craft Cigarette Hydroconvertable (Speedboat)" TotalCost="55000" TotalAccel="10/50" TotalArmor="3" TotalBody="8" TotalHandling="2" TotalSpeed="105" CalculatedAvail="4" />
+	<record name="Vulkan Delphin RQ7 (Minisub)" TotalCost="450000" TotalAccel="5/10" TotalArmor="18" TotalBody="22" TotalHandling="1" TotalSpeed="30" CalculatedAvail="14R" />
+	<record name="Aztech Profit Transport (Cargo Sub)" TotalCost="530000" TotalAccel="3/6" TotalArmor="5" TotalBody="22" TotalHandling="0" TotalSpeed="45" CalculatedAvail="8R" />
+	<record name="Dolphin II (Yacht)" TotalCost="280000" TotalAccel="10/20" TotalArmor="6" TotalBody="22" TotalHandling="-2" TotalSpeed="45" CalculatedAvail="13" />
+	<record name="Sendaku Marlin (Yacht)" TotalCost="58000" TotalAccel="5/10" TotalArmor="8" TotalBody="18" TotalHandling="-1" TotalSpeed="30" CalculatedAvail="8" />
+	<record name="Zeppelinwerke Elite Cruiser (Yacht)" TotalCost="5500000" TotalAccel="15/20" TotalArmor="8" TotalBody="24" TotalHandling="-2" TotalSpeed="60" CalculatedAvail="12" />
+	<record name="Wuxing Schooner (Yacht)" TotalCost="5500000" TotalAccel="15/20" TotalArmor="8" TotalBody="14" TotalHandling="-2" TotalSpeed="60" CalculatedAvail="12" />
+	<record name="Cartel Courier (Semi-Sub)" TotalCost="53000" TotalAccel="2/5" TotalArmor="4" TotalBody="17" TotalHandling="-3" TotalSpeed="30" CalculatedAvail="8R" />
+	<record name="GMC Riverine (Speedboat)" TotalCost="48000" TotalAccel="10/30" TotalArmor="10" TotalBody="16" TotalHandling="1" TotalSpeed="90" CalculatedAvail="13R" />
+	<record name="Aztechnology Tiburon (Corvette)" TotalCost="2400000" TotalAccel="10/30" TotalArmor="20" TotalBody="32" TotalHandling="-2" TotalSpeed="90" CalculatedAvail="29F" />
+	<record name="Blohm &amp; Voss River Commander (Corvette)" TotalCost="3500500" TotalAccel="10/25" TotalArmor="18" TotalBody="28" TotalHandling="-3" TotalSpeed="75" CalculatedAvail="30F" />
+	<record name="Cunard Princess Victoria Liner (Ocean Liner)" TotalCost="147000000" TotalAccel="1/4" TotalArmor="6" TotalBody="17" TotalHandling="-4" TotalSpeed="60" CalculatedAvail="30R" />
+	<record name="Maersk-Jorgenson Fast Freighter (Cargo Freighter)" TotalCost="11750000" TotalAccel="3/8" TotalArmor="12" TotalBody="15" TotalHandling="-2" TotalSpeed="80" CalculatedAvail="21R" />
+	<record name="Shiawase Aohana-Class Frigate (Frigate)" TotalCost="98000000" TotalAccel="8/12" TotalArmor="15" TotalBody="18" TotalHandling="1" TotalSpeed="70" CalculatedAvail="30F" />
+	<record name="Kravenor Triton-Class Submarine (Cargo Sub)" TotalCost="17250000" TotalAccel="2/5" TotalArmor="12" TotalBody="18" TotalHandling="-3" TotalSpeed="60" CalculatedAvail="28" />
+	<record name="Krasnaya Sormova Vaneyev-Class Submarine (Submarine)" TotalCost="47000000" TotalAccel="5/8" TotalArmor="25" TotalBody="20" TotalHandling="0" TotalSpeed="75" CalculatedAvail="33F" />
+	<record name="Red Wheel Type 68 Freighter (Freighter)" TotalCost="19000000" TotalAccel="1/4" TotalArmor="10" TotalBody="15" TotalHandling="-4" TotalSpeed="50" CalculatedAvail="24R" />
+	<record name="SK Subskimmer (Semi-Sub)" TotalCost="25000" TotalAccel="3/5" TotalArmor="2" TotalBody="8" TotalHandling="-2" TotalSpeed="20" CalculatedAvail="6" />
+	<record name="Lone Star Sea Eye (Minidrone)" TotalCost="2200" TotalAccel="3/10" TotalArmor="0" TotalBody="1" TotalHandling="1" TotalSpeed="12" CalculatedAvail="5" />
+	<record name="Triax Shallows Skiff (Small)" TotalCost="14000" TotalAccel="5/10" TotalArmor="1" TotalBody="2" TotalHandling="1" TotalSpeed="30" CalculatedAvail="6R" />
+	<record name="Automation Systems, Inc. Marine Crawler (Large)" TotalCost="51500" TotalAccel="4/10" TotalArmor="3" TotalBody="4" TotalHandling="1" TotalSpeed="20" CalculatedAvail="8R" />
+	<record name="Iron Will (Exoskeleton)" TotalCost="3500" TotalAccel="0/0" TotalArmor="4" TotalBody="6" TotalHandling="0" TotalSpeed="0" CalculatedAvail="14" />
+	<record name="Ares Abdullah (Submarine)" TotalCost="200000000" TotalAccel="2/5" TotalArmor="18" TotalBody="17" TotalHandling="0" TotalSpeed="50" CalculatedAvail="46F" />
+	<record name="CI Tortuga (Cruiser)" TotalCost="100000000" TotalAccel="2/5" TotalArmor="22" TotalBody="16" TotalHandling="0" TotalSpeed="50" CalculatedAvail="28F" />
+	<record name="H-W Blackjack (Destroyer)" TotalCost="110000000" TotalAccel="2/5" TotalArmor="20" TotalBody="16" TotalHandling="0" TotalSpeed="60" CalculatedAvail="21F" />
+	<record name="KM Jagdpferd (Missile Boat)" TotalCost="100500000" TotalAccel="5/10" TotalArmor="17" TotalBody="15" TotalHandling="0" TotalSpeed="75" CalculatedAvail="32F" />
+	<record name="K-M Haukhekker (Drone Carrier)" TotalCost="75000000" TotalAccel="2/5" TotalArmor="18" TotalBody="16" TotalHandling="0" TotalSpeed="40" CalculatedAvail="24F" />
+	<record name="MosTrans Colombo (Cargo Ship)" TotalCost="5500000" TotalAccel="1/2" TotalArmor="10" TotalBody="14" TotalHandling="0" TotalSpeed="35" CalculatedAvail="14" />
+	<record name="RWE Shayu (Cargo Submarine)" TotalCost="8500000" TotalAccel="2/5" TotalArmor="12" TotalBody="15" TotalHandling="0" TotalSpeed="40" CalculatedAvail="18" />
+	<record name="Shiawase Hikigaeru (Amphibious Assault Carrier)" TotalCost="82500000" TotalAccel="1/2" TotalArmor="16" TotalBody="15" TotalHandling="0" TotalSpeed="40" CalculatedAvail="27F" />
+	<record name="YNT Shibanokuji (Aircraft Carrier)" TotalCost="800000000" TotalAccel="1/2" TotalArmor="20" TotalBody="18" TotalHandling="0" TotalSpeed="45" CalculatedAvail="54F" />
+	<record name="Surfstar Marine SeaDoc" TotalCost="38000" TotalAccel="12/24" TotalArmor="14" TotalBody="14" TotalHandling="1" TotalSpeed="60" CalculatedAvail="12R" />
+	<record name="FBI Hughes Kestrel C" TotalCost="210000" TotalAccel="20/40" TotalArmor="18" TotalBody="14" TotalHandling="2" TotalSpeed="150" CalculatedAvail="18R" />
+	<record name="Messerschmitt-Kawasaki Wandervogel" TotalCost="395000" TotalAccel="15/35" TotalArmor="4" TotalBody="16" TotalHandling="-1" TotalSpeed="195" CalculatedAvail="16" />
+	<record name="MicroWeave Spider (Small)" TotalCost="500" TotalAccel="1/1" TotalArmor="0" TotalBody="1" TotalHandling="0" TotalSpeed="1" CalculatedAvail="5">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Clothing Repair" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Medusa Extensions (Small)" TotalCost="600" TotalAccel="0/0" TotalArmor="0" TotalBody="0" TotalHandling="0" TotalSpeed="1" CalculatedAvail="7" />
+	<record name="Vodianoi Assault Hovercraft (Hovercraft)" TotalCost="84000" TotalAccel="10/15" TotalArmor="10" TotalBody="16" TotalHandling="-2" TotalSpeed="150" CalculatedAvail="12F" />
+	<record name="Nizhinyi BMV-2 (Armored Personnel Carrier)" TotalCost="2550000" TotalAccel="40/180" TotalArmor="18" TotalBody="22" TotalHandling="0" TotalSpeed="750" CalculatedAvail="24F" />
+	<record name="Ruhrmetall Falkner Heavy Air Defense Vehicle (Armored Platform)" TotalCost="162500" TotalAccel="10/20" TotalArmor="10" TotalBody="22" TotalHandling="-3" TotalSpeed="90" CalculatedAvail="24F" />
+	<record name="Ruhrmetall KM 4 Keiler A5 (Assault Tank)" TotalCost="124000" TotalAccel="10/30" TotalArmor="16" TotalBody="22" TotalHandling="-2" TotalSpeed="120" CalculatedAvail="22F" />
+	<record name="Nissan Coda (Food Truck)" TotalCost="40000" TotalAccel="5/10" TotalArmor="5" TotalBody="16" TotalHandling="-3" TotalSpeed="80" CalculatedAvail="4R" />
+	<record name="Dodge Ram Industrial, Large Chassis (Municipal Vehicle)" TotalCost="51000" TotalAccel="15/30" TotalArmor="8" TotalBody="16" TotalHandling="-1" TotalSpeed="90" CalculatedAvail="4" />
+	<record name="Dodge Ram Industrial, Narrow Chassis (Municipal Vehicle)" TotalCost="50000" TotalAccel="15/30" TotalArmor="8" TotalBody="16" TotalHandling="-2" TotalSpeed="90" CalculatedAvail="4" />
+	<record name="Evo DSV-Mariana (Mini-sub)" TotalCost="170000" TotalAccel="10/25" TotalArmor="10" TotalBody="15" TotalHandling="-1" TotalSpeed="40" CalculatedAvail="10" />
+	<record name="Galactic Knight (Orbital/Suborbital Aircraft)" TotalCost="620000" TotalAccel="40/160" TotalArmor="10" TotalBody="12" TotalHandling="1" TotalSpeed="1000" CalculatedAvail="18" />
+	<record name="Krupp-Icarus (High-Altitude Aircraft)" TotalCost="1600000" TotalAccel="30/150" TotalArmor="5" TotalBody="18" TotalHandling="1" TotalSpeed="700" CalculatedAvail="14" />
+	<record name="Nissan EZ Eco (Forklift)" TotalCost="4500" TotalAccel="4/4" TotalArmor="0" TotalBody="5" TotalHandling="0" TotalSpeed="12" CalculatedAvail="0" />
+	<record name="Esprit le Four (Tugboat)" TotalCost="41000" TotalAccel="10/20" TotalArmor="12" TotalBody="16" TotalHandling="0" TotalSpeed="50" CalculatedAvail="2" />
+	<record name="Krupp-Thyssen Airdox (Heavy Mining Vehicle)" TotalCost="230000" TotalAccel="0/0" TotalArmor="15" TotalBody="20" TotalHandling="-4" TotalSpeed="0" CalculatedAvail="16" />
+	<record name="Mercury Oort (Wagon Sedan)" TotalCost="31000" TotalAccel="20/45" TotalArmor="6" TotalBody="11" TotalHandling="2" TotalSpeed="140" CalculatedAvail="0" />
+	<record name="Leyland-Rover Transport (Taxi)" TotalCost="23000" TotalAccel="20/40" TotalArmor="5" TotalBody="12" TotalHandling="1" TotalSpeed="140" CalculatedAvail="6" />
+	<record name="Leyland-Rover Transport, Large (Taxi)" TotalCost="23000" TotalAccel="20/40" TotalArmor="5" TotalBody="12" TotalHandling="1" TotalSpeed="140" CalculatedAvail="6" />
+	<record name="DocWagon HTR (HTR Ambulance)" TotalCost="80000" TotalAccel="20/40" TotalArmor="20" TotalBody="14" TotalHandling="2" TotalSpeed="150" CalculatedAvail="18R" />
+	<record name="Huitzilopochtli (Cyborg Bodyguard)" TotalCost="175000" TotalAccel="6/12" TotalArmor="15" TotalBody="7" TotalHandling="1" TotalSpeed="30" CalculatedAvail="24R" />
+	<record name="Ares Icebreaker (Utility Watercraft)" TotalCost="4500000" TotalAccel="10/15" TotalArmor="10" TotalBody="26" TotalHandling="-2" TotalSpeed="60" CalculatedAvail="12" />
+	<record name="Ares Snowstar 2070 (Cargo Helicopter)" TotalCost="450000" TotalAccel="15/30" TotalArmor="12" TotalBody="15" TotalHandling="1" TotalSpeed="250" CalculatedAvail="14" />
+	<record name="Aztechnology Ballena (Utility Watercraft)" TotalCost="2650000" TotalAccel="10/25" TotalArmor="20" TotalBody="34" TotalHandling="-3" TotalSpeed="85" CalculatedAvail="30F" />
+	<record name="Aztechnology Icerunner (Utility Watercraft)" TotalCost="35000" TotalAccel="10/20" TotalArmor="5" TotalBody="12" TotalHandling="1" TotalSpeed="75" CalculatedAvail="7" />
+	<record name="Chrysler-Nissan Patrol CW (Patrol Car)" TotalCost="27600" TotalAccel="10/40" TotalArmor="10" TotalBody="10" TotalHandling="2" TotalSpeed="90" CalculatedAvail="12R" />
+	<record name="Colorado Craft Icicle (Hydrocraft)" TotalCost="60000" TotalAccel="10/45" TotalArmor="4" TotalBody="8" TotalHandling="1" TotalSpeed="100" CalculatedAvail="4" />
+	<record name="GM-Nissan Catastrophic Rescue and Salvage Hardware (Medium)" TotalCost="50000" TotalAccel="5/10" TotalArmor="8" TotalBody="4" TotalHandling="1" TotalSpeed="20" CalculatedAvail="20F">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Space" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Hawker-Siddley Golem III Space-Combat Drone (Medium)" TotalCost="18000" TotalAccel="5/10" TotalArmor="6" TotalBody="4" TotalHandling="1" TotalSpeed="10" CalculatedAvail="25F">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Space" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Hawker-Siddley Golem IV Space-Combat Drone (Medium)" TotalCost="22000" TotalAccel="5/10" TotalArmor="10" TotalBody="8" TotalHandling="1" TotalSpeed="10" CalculatedAvail="25F">
+		<dialog>Select a Value</dialog>
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Space" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="MCT Fox (Pickup Truck)" TotalCost="40000" TotalAccel="5/15" TotalArmor="7" TotalBody="14" TotalHandling="0" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="MCT St. Bernard Space Recon Drone (Small)" TotalCost="17000" TotalAccel="5/10" TotalArmor="4" TotalBody="2" TotalHandling="1" TotalSpeed="20" CalculatedAvail="20F">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Space" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Patrol Snowski (Snowmobile)" TotalCost="12000" TotalAccel="15/25" TotalArmor="5" TotalBody="5" TotalHandling="2" TotalSpeed="180" CalculatedAvail="0" />
+	<record name="Renraku Polar Bear (Van)" TotalCost="40000" TotalAccel="5/10" TotalArmor="7" TotalBody="16" TotalHandling="-1" TotalSpeed="80" CalculatedAvail="0" />
+	<record name="PermaMarker (Medium)" TotalCost="2000" TotalAccel="0/0" TotalArmor="1" TotalBody="2" TotalHandling="-3" TotalSpeed="0" CalculatedAvail="8" />
+	<record name="Thundercloud Pinto (Off-Road Bike)" TotalCost="7250" TotalAccel="10/40" TotalArmor="2" TotalBody="8" TotalHandling="-1" TotalSpeed="85" CalculatedAvail="3" />
+	<record name="BMW Blitzen 2050 (Combat Bike)" TotalCost="14000" TotalAccel="20/50" TotalArmor="7" TotalBody="9" TotalHandling="1" TotalSpeed="220" CalculatedAvail="4" />
+	<record name="Honda Viking (Motorcycle)" TotalCost="19500" TotalAccel="10/30" TotalArmor="6" TotalBody="12" TotalHandling="1" TotalSpeed="120" CalculatedAvail="4" />
+	<record name="Entertainment Systems Papoose (Scooter)" TotalCost="3750" TotalAccel="5/15" TotalArmor="1" TotalBody="4" TotalHandling="1" TotalSpeed="90" CalculatedAvail="0" />
+	<record name="Yamaha Rapier (Racing Bike)" TotalCost="6800" TotalAccel="20/40" TotalArmor="4" TotalBody="6" TotalHandling="1" TotalSpeed="195" CalculatedAvail="0" />
+	<record name="Rolls Royce Phaeton (Limousine)" TotalCost="145000" TotalAccel="15/30" TotalArmor="12" TotalBody="16" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="3" />
+	<record name="Ford-Canada Bison (RV)" TotalCost="50000" TotalAccel="10/20" TotalArmor="8" TotalBody="14" TotalHandling="-3" TotalSpeed="135" CalculatedAvail="2" />
+	<record name="Rolls Royce Prairie Cat (RV)" TotalCost="72500" TotalAccel="15/30" TotalArmor="9" TotalBody="15" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="4" />
+	<record name="Lockheed-Chenowth LSV (ATV)" TotalCost="8500" TotalAccel="15/30" TotalArmor="0" TotalBody="8" TotalHandling="0" TotalSpeed="90" CalculatedAvail="4" />
+	<record name="Ford Americar (Sedan)" TotalCost="14000" TotalAccel="15/30" TotalArmor="6" TotalBody="10" TotalHandling="0" TotalSpeed="105" CalculatedAvail="0" />
+	<record name="Toyota Elite (Sedan)" TotalCost="18000" TotalAccel="20/30" TotalArmor="7" TotalBody="11" TotalHandling="0" TotalSpeed="120" CalculatedAvail="0" />
+	<record name="Gaz-Willies Nomad (Pickup Truck)" TotalCost="14000" TotalAccel="10/30" TotalArmor="2" TotalBody="16" TotalHandling="-2" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Land Rover Model 2046 (SUV)" TotalCost="22500" TotalAccel="10/30" TotalArmor="7" TotalBody="14" TotalHandling="-1" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Nissan-Holden Brumley (SUV)" TotalCost="21750" TotalAccel="10/20" TotalArmor="5" TotalBody="12" TotalHandling="0" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Honda-GM 3220 (Sports Car)" TotalCost="15000" TotalAccel="20/50" TotalArmor="5" TotalBody="10" TotalHandling="-1" TotalSpeed="160" CalculatedAvail="0" />
+	<record name="Saab Dynamit 778 TI (Sports Car)" TotalCost="82000" TotalAccel="25/50" TotalArmor="6" TotalBody="10" TotalHandling="3" TotalSpeed="250" CalculatedAvail="2" />
+	<record name="Leyland-Zil Tsarina (Subcompact)" TotalCost="10250" TotalAccel="20/40" TotalArmor="3" TotalBody="8" TotalHandling="1" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Mitsubishi Runabout (Subcompact)" TotalCost="11000" TotalAccel="20/35" TotalArmor="2" TotalBody="7" TotalHandling="0" TotalSpeed="75" CalculatedAvail="0" />
+	<record name="Volkswagen Elektro (Subcompact)" TotalCost="9500" TotalAccel="10/30" TotalArmor="1" TotalBody="7" TotalHandling="-1" TotalSpeed="75" CalculatedAvail="0" />
+	<record name="Conestoga Trailblazer (Tractor Trailer)" TotalCost="75000" TotalAccel="10/20" TotalArmor="6" TotalBody="14" TotalHandling="-3" TotalSpeed="90" CalculatedAvail="4" />
+	<record name="Conestoga Trailblazer with Trailer (Tractor Trailer)" TotalCost="95000" TotalAccel="5/15" TotalArmor="6" TotalBody="20" TotalHandling="-4" TotalSpeed="90" CalculatedAvail="4" />
+	<record name="GMC 4201 Series (Large Transport)" TotalCost="51500" TotalAccel="10/30" TotalArmor="8" TotalBody="15" TotalHandling="-3" TotalSpeed="85" CalculatedAvail="6" />
+	<record name="Ares Mobmaster (Security Vehicle)" TotalCost="53850" TotalAccel="10/30" TotalArmor="18" TotalBody="16" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="18R" />
+	<record name="Doc Wagon Citymaster (Ambulance)" TotalCost="60000" TotalAccel="5/30" TotalArmor="20" TotalBody="16" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="22R" />
+	<record name="Leyland-Rover Transport (Passenger Van)" TotalCost="15750" TotalAccel="10/20" TotalArmor="5" TotalBody="10" TotalHandling="0" TotalSpeed="105" CalculatedAvail="0" />
+	<record name="Renault-Fiat Eurovan (Passenger Van)" TotalCost="18500" TotalAccel="10/20" TotalArmor="6" TotalBody="10" TotalHandling="-2" TotalSpeed="105" CalculatedAvail="0" />
+	<record name="Volkswagen Supercombi III (Passenger Van)" TotalCost="18000" TotalAccel="15/25" TotalArmor="6" TotalBody="11" TotalHandling="1" TotalSpeed="105" CalculatedAvail="0" />
+	<record name="Shiawase Motors Shuriken" TotalCost="24600" TotalAccel="25/55" TotalArmor="2" TotalBody="5" TotalHandling="2" TotalSpeed="230" CalculatedAvail="0" />
+	<record name="BMW Sleipnir" TotalCost="9600" TotalAccel="10/30" TotalArmor="6" TotalBody="8" TotalHandling="2" TotalSpeed="120" CalculatedAvail="5" />
+	<record name="Mercedes CLK 170T" TotalCost="26600" TotalAccel="20/55" TotalArmor="2" TotalBody="8" TotalHandling="3" TotalSpeed="200" CalculatedAvail="0" />
+	<record name="BMW 550eco" TotalCost="36850" TotalAccel="15/30" TotalArmor="8" TotalBody="10" TotalHandling="1" TotalSpeed="160" CalculatedAvail="0" />
+	<record name="Mercedes R400 UEc" TotalCost="152000" TotalAccel="15/20" TotalArmor="10" TotalBody="14" TotalHandling="-2" TotalSpeed="125" CalculatedAvail="0" />
+	<record name="IZH Sputnik" TotalCost="19500" TotalAccel="5/10" TotalArmor="9" TotalBody="12" TotalHandling="0" TotalSpeed="70" CalculatedAvail="0" />
+	<record name="Volkswagen Urban Explorer" TotalCost="19500" TotalAccel="15/25" TotalArmor="5" TotalBody="14" TotalHandling="-1" TotalSpeed="90" CalculatedAvail="0" />
+	<record name="Eurocar Escape" TotalCost="105000" TotalAccel="10/20" TotalArmor="10" TotalBody="18" TotalHandling="-2" TotalSpeed="90" CalculatedAvail="0" />
+	<record name="MAN Dragon's City" TotalCost="37500" TotalAccel="15/25" TotalArmor="4" TotalBody="30" TotalHandling="-3" TotalSpeed="80" CalculatedAvail="0" />
+	<record name="MAN TGX-RT" TotalCost="95500" TotalAccel="15/25" TotalArmor="4" TotalBody="30" TotalHandling="-2" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="MAN TGX-ART" TotalCost="110000" TotalAccel="10/20" TotalArmor="4" TotalBody="30" TotalHandling="-4" TotalSpeed="80" CalculatedAvail="10R" />
+	<record name="XM-E3 (Large)" TotalCost="24000" TotalAccel="25/100" TotalArmor="4" TotalBody="4" TotalHandling="2" TotalSpeed="600" CalculatedAvail="12F" />
+	<record name="Tan Dem (Medium)" TotalCost="5900" TotalAccel="5/10" TotalArmor="2" TotalBody="3" TotalHandling="3" TotalSpeed="30" CalculatedAvail="16F">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="A70 (Small)" TotalCost="10000" TotalAccel="5/20" TotalArmor="1" TotalBody="2" TotalHandling="1" TotalSpeed="40" CalculatedAvail="14F" />
+	<record name="Blood Scythe (Medium)" TotalCost="18000" TotalAccel="10/20" TotalArmor="1" TotalBody="3" TotalHandling="2" TotalSpeed="60" CalculatedAvail="15F">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="A-74 MK 2 (Large)" TotalCost="650000" TotalAccel="10/40" TotalArmor="10" TotalBody="20" TotalHandling="-2" TotalSpeed="80" CalculatedAvail="20F">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Self" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="Nizhinyi BMV-3 (APC)" TotalCost="2900000" TotalAccel="40/180" TotalArmor="18" TotalBody="22" TotalHandling="1" TotalSpeed="800" CalculatedAvail="24F" />
+	<record name="M-173 (APC)" TotalCost="65000" TotalAccel="10/30" TotalArmor="15" TotalBody="19" TotalHandling="-1" TotalSpeed="110" CalculatedAvail="15R" />
+	<record name="GD Longstreet (Infantry Fighting Vehicle)" TotalCost="6500000" TotalAccel="20/100" TotalArmor="24" TotalBody="30" TotalHandling="0" TotalSpeed="400" CalculatedAvail="24F" />
+	<record name="Bridgette (Tactical Vehicle)" TotalCost="1600000" TotalAccel="10/30" TotalArmor="14" TotalBody="16" TotalHandling="1" TotalSpeed="120" CalculatedAvail="28F" />
+	<record name="Lockheed Mamba (Artillery Vehicle)" TotalCost="125000" TotalAccel="5/15" TotalArmor="15" TotalBody="20" TotalHandling="-3" TotalSpeed="50" CalculatedAvail="24F">
+		<dialog>Select a Value</dialog>
+		<improvement type="Text" source="Gear" name="Artillery Tactics" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
+	</record>
+	<record name="TR-73 (Transport Plane)" TotalCost="1550000" TotalAccel="30/120" TotalArmor="10" TotalBody="30" TotalHandling="1" TotalSpeed="360" CalculatedAvail="24R" />
+	<record name="B-6 LeMay (Tactical Aircraft)" TotalCost="21000000" TotalAccel="60/200" TotalArmor="14" TotalBody="28" TotalHandling="0" TotalSpeed="800" CalculatedAvail="36F" />
+	<record name="A-17 (Tactical Aircraft)" TotalCost="18000000" TotalAccel="50/200" TotalArmor="10" TotalBody="20" TotalHandling="2" TotalSpeed="1200" CalculatedAvail="28F" />
+	<record name="Dassault Zeta Bravo (Tactical Aircraft)" TotalCost="3800000" TotalAccel="100/500" TotalArmor="12" TotalBody="18" TotalHandling="3" TotalSpeed="1800" CalculatedAvail="38F" />
+	<record name="Hunt-Class Frigate (Corvette)" TotalCost="5200000" TotalAccel="5/10" TotalArmor="15" TotalBody="30" TotalHandling="-1" TotalSpeed="100" CalculatedAvail="30F" />
+	<record name="Florida-Class SSGN (Submarine)" TotalCost="160000000" TotalAccel="4/8" TotalArmor="20" TotalBody="22" TotalHandling="-1" TotalSpeed="60" CalculatedAvail="36F" />
+	<record name="Hensley-Class Destroyer (Destroyer)" TotalCost="125000000" TotalAccel="5/10" TotalArmor="15" TotalBody="20" TotalHandling="0" TotalSpeed="80" CalculatedAvail="30F" />
+	<record name="Mitsubishi Runabout (Subcompact) (2050)" TotalCost="10000" TotalAccel="10/20" TotalArmor="6" TotalBody="8" TotalHandling="-1" TotalSpeed="80" CalculatedAvail="0" />
+	<record name="Chrysler-Nissan Jackrabbit (Subcompact) (2050)" TotalCost="15000" TotalAccel="15/35" TotalArmor="2" TotalBody="8" TotalHandling="0" TotalSpeed="120" CalculatedAvail="0" />
+	<record name="Ford Americar (Sedan) (2050)" TotalCost="20000" TotalAccel="15/30" TotalArmor="6" TotalBody="10" TotalHandling="0" TotalSpeed="110" CalculatedAvail="0" />
+	<record name="Eurocar Westwind 2000 (Sports Car) (2050)" TotalCost="100000" TotalAccel="20/60" TotalArmor="6" TotalBody="10" TotalHandling="3" TotalSpeed="240" CalculatedAvail="0" />
+	<record name="Toyota Elite (Sedan) (2050)" TotalCost="125000" TotalAccel="20/45" TotalArmor="5" TotalBody="10" TotalHandling="2" TotalSpeed="160" CalculatedAvail="0" />
+	<record name="Mitsubishi Nightsky (Limousine) (2050)" TotalCost="250000" TotalAccel="15/25" TotalArmor="10" TotalBody="12" TotalHandling="-2" TotalSpeed="100" CalculatedAvail="0" />
+	<record name="Dodge Scoot (Scooter) (2050)" TotalCost="2000" TotalAccel="10/15" TotalArmor="2" TotalBody="4" TotalHandling="1" TotalSpeed="60" CalculatedAvail="0" />
+	<record name="Yamaha Rapier (Racing Bike) (2050)" TotalCost="10000" TotalAccel="20/50" TotalArmor="4" TotalBody="6" TotalHandling="2" TotalSpeed="200" CalculatedAvail="0" />
+	<record name="Harley-Davidson Scorpion (Chopper) (2050)" TotalCost="15000" TotalAccel="15/30" TotalArmor="4" TotalBody="8" TotalHandling="2" TotalSpeed="120" CalculatedAvail="0" />
+	<record name="SC Otter (Sport Cruiser) (2050)" TotalCost="20000" TotalAccel="5/10" TotalArmor="6" TotalBody="12" TotalHandling="1" TotalSpeed="45" CalculatedAvail="0" />
+	<record name="Aztechnology Nightrunner (Utility) (2050)" TotalCost="30000" TotalAccel="10/30" TotalArmor="6" TotalBody="12" TotalHandling="2" TotalSpeed="80" CalculatedAvail="4R" />
+	<record name="Sendanko Marlin (Yacht) (2050)" TotalCost="15000" TotalAccel="20/30" TotalArmor="4" TotalBody="14" TotalHandling="-2" TotalSpeed="30" CalculatedAvail="0" />
+	<record name="Cessna C750 (Twin-Prop Airplane) (2050)" TotalCost="200000" TotalAccel="20/90" TotalArmor="4" TotalBody="18" TotalHandling="-1" TotalSpeed="340" CalculatedAvail="4" />
+	<record name="Lear-Cessna Platinum 1 (Jet) (2050)" TotalCost="500000" TotalAccel="40/150" TotalArmor="10" TotalBody="14" TotalHandling="1" TotalSpeed="800" CalculatedAvail="8" />
+	<record name="Fed Boeing Commuter (Tilt-Wing Airplane) (2050)" TotalCost="625000" TotalAccel="10/30" TotalArmor="8" TotalBody="16" TotalHandling="-2" TotalSpeed="120" CalculatedAvail="8R" />
+	<record name="Hughes WK-2 Stallion (Utility Helicopter)" TotalCost="300000" TotalAccel="15/50" TotalArmor="8" TotalBody="14" TotalHandling="-1" TotalSpeed="190" CalculatedAvail="6" />
+	<record name="Ares Dragon (Cargo Helicopter) (2050)" TotalCost="600000" TotalAccel="10/40" TotalArmor="8" TotalBody="22" TotalHandling="-1" TotalSpeed="260" CalculatedAvail="6" />
+	<record name="Hughes Aerospace Airstar (Cargo Helicopter) (2050)" TotalCost="900000" TotalAccel="15/30" TotalArmor="6" TotalBody="18" TotalHandling="-1" TotalSpeed="300" CalculatedAvail="7" />
+	<record name="EFA Variant (Fighter) (2050)" TotalCost="5000000" TotalAccel="70/280" TotalArmor="16" TotalBody="18" TotalHandling="1" TotalSpeed="1600" CalculatedAvail="13F" />
+	<record name="GMC Banshee (Thunderbird) (2050)" TotalCost="1000000000" TotalAccel="50/250" TotalArmor="18" TotalBody="20" TotalHandling="1" TotalSpeed="1000" CalculatedAvail="99F" />
+	<record name="Ares Citymaster (Riot Control Vehicle) (2050)" TotalCost="500000" TotalAccel="5/30" TotalArmor="20" TotalBody="16" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="20R" />
+	<record name="Chrysler-Nissan Patrol-1 (Patrol Car) (2050)" TotalCost="100000" TotalAccel="10/45" TotalArmor="10" TotalBody="10" TotalHandling="3" TotalSpeed="180" CalculatedAvail="12R" />
+	<record name="GMC Beachcraft Patroller (Patrol Hovercraft) (2050)" TotalCost="750000" TotalAccel="10/40" TotalArmor="16" TotalBody="12" TotalHandling="2" TotalSpeed="160" CalculatedAvail="16R" />
+	<record name="GMC Riverine (Speedboat) (2050)" TotalCost="125000" TotalAccel="10/20" TotalArmor="16" TotalBody="12" TotalHandling="1" TotalSpeed="290" CalculatedAvail="16R" />
+	<record name="Northrup Wasp (Autogyro) (2050)" TotalCost="220000" TotalAccel="15/30" TotalArmor="6" TotalBody="10" TotalHandling="0" TotalSpeed="130" CalculatedAvail="12R" />
+	<record name="Northup PRC-44B Yellowjacket (Military Helicopter) (2050)" TotalCost="280000" TotalAccel="15/30" TotalArmor="8" TotalBody="10" TotalHandling="0" TotalSpeed="130" CalculatedAvail="12F" />
+	<record name="Federated Boeing Eagle (VSTOL Fighter-Bomber) (2050)" TotalCost="10000000" TotalAccel="60/240" TotalArmor="12" TotalBody="20" TotalHandling="2" TotalSpeed="1200" CalculatedAvail="26F" />
+	<record name="Surveillance Drone (Medium) (2050)" TotalCost="10000" TotalAccel="10/25" TotalArmor="2" TotalBody="3" TotalHandling="0" TotalSpeed="100" CalculatedAvail="6" />
+	<record name="Spotter Drone (Medium) (2050)" TotalCost="15000" TotalAccel="30/150" TotalArmor="0" TotalBody="3" TotalHandling="1" TotalSpeed="300" CalculatedAvail="4" />
+	<record name="Hunter Drone (Small) (2050)" TotalCost="20000" TotalAccel="5/20" TotalArmor="6" TotalBody="3" TotalHandling="0" TotalSpeed="90" CalculatedAvail="6R" />
+	<record name="Patrol Vehicle (Large) (2050)" TotalCost="10000" TotalAccel="10/25" TotalArmor="6" TotalBody="3" TotalHandling="0" TotalSpeed="75" CalculatedAvail="6R" />
+	<record name="Black Arrow (Large)" TotalCost="0" TotalAccel="50/250" TotalArmor="14" TotalBody="9" TotalHandling="4" TotalSpeed="1200" CalculatedAvail="0" />
+	<record name="Aztechnology Lockheed Skynight" TotalCost="0" TotalAccel="50/200" TotalArmor="17" TotalBody="20" TotalHandling="1" TotalSpeed="1000" CalculatedAvail="0" />
+	<record name="M-1A4 Abrams (Main Battle Tank)" TotalCost="5750000" TotalAccel="10/15" TotalArmor="15" TotalBody="22" TotalHandling="-3" TotalSpeed="70" CalculatedAvail="24F" />
+	<record name="M-2A4 Bradley (Infantry Fighting Vehicle)" TotalCost="3250000" TotalAccel="5/15" TotalArmor="10" TotalBody="18" TotalHandling="-2" TotalSpeed="70" CalculatedAvail="24F" />
+	<record name="M-1126A2 Stryker (APC)" TotalCost="1250000" TotalAccel="10/30" TotalArmor="8" TotalBody="16" TotalHandling="-1" TotalSpeed="80" CalculatedAvail="22R" />
+	<record name="HMMWV (Utility Vehicle)" TotalCost="14500" TotalAccel="10/30" TotalArmor="2" TotalBody="12" TotalHandling="0" TotalSpeed="90" CalculatedAvail="6" />
+	<record name="SLAMRAAM (Anti-Aircraft Missile System)" TotalCost="120000" TotalAccel="10/30" TotalArmor="2" TotalBody="12" TotalHandling="0" TotalSpeed="60" CalculatedAvail="25F" />
+	<record name="T-90UM (Main Battle Tank)" TotalCost="3675000" TotalAccel="5/10" TotalArmor="14" TotalBody="20" TotalHandling="-4" TotalSpeed="65" CalculatedAvail="26F" />
+	<record name="T-18 (Main Battle Tank)" TotalCost="5600000" TotalAccel="10/20" TotalArmor="20" TotalBody="25" TotalHandling="-3" TotalSpeed="250" CalculatedAvail="30F" />
+	<record name="BMP-5 IFV (Battle Tank)" TotalCost="2900000" TotalAccel="5/15" TotalArmor="12" TotalBody="19" TotalHandling="-3" TotalSpeed="70" CalculatedAvail="24F" />
+	<record name="BTR-20 (APC)" TotalCost="1750050" TotalAccel="10/20" TotalArmor="10" TotalBody="15" TotalHandling="0" TotalSpeed="100" CalculatedAvail="23F" />
+	<record name="ZSU-30-4 (Air Defense System)" TotalCost="4700000" TotalAccel="5/15" TotalArmor="12" TotalBody="15" TotalHandling="-2" TotalSpeed="70" CalculatedAvail="28F" />
+	<record name="MI-28 Havoc (Attack Helicopter)" TotalCost="5250000" TotalAccel="10/30" TotalArmor="10" TotalBody="15" TotalHandling="0" TotalSpeed="320" CalculatedAvail="20F" />
+	<record name="KA-50 Hokum (Attack Helicopter)" TotalCost="4100000" TotalAccel="15/30" TotalArmor="8" TotalBody="13" TotalHandling="2" TotalSpeed="315" CalculatedAvail="21F" />
+	<record name="KA-60 Hellion (Attack Helicopter)" TotalCost="3250000" TotalAccel="20/30" TotalArmor="8" TotalBody="15" TotalHandling="3" TotalSpeed="310" CalculatedAvail="24F" />
+	<record name="SU-27 Flanker (Tactical Aircraft)" TotalCost="6000000" TotalAccel="50/200" TotalArmor="2" TotalBody="15" TotalHandling="0" TotalSpeed="2500" CalculatedAvail="22F" />
+	<record name="SU-35 Flanker-E (Tactical Aircraft)" TotalCost="6800000" TotalAccel="60/240" TotalArmor="2" TotalBody="16" TotalHandling="1" TotalSpeed="2350" CalculatedAvail="24F" />
+	<record name="SU-45 Fantasy (Tactical Aircraft)" TotalCost="9250150" TotalAccel="80/320" TotalArmor="4" TotalBody="18" TotalHandling="2" TotalSpeed="2200" CalculatedAvail="25F" />
+	<record name="KMA7-C Leopard (Heavy Tank)" TotalCost="6750000" TotalAccel="5/15" TotalArmor="20" TotalBody="30" TotalHandling="-3" TotalSpeed="90" CalculatedAvail="26F" />
+	<record name="Leopard 2A8 (Main Battle Tank)" TotalCost="3850000" TotalAccel="5/20" TotalArmor="13" TotalBody="20" TotalHandling="-3" TotalSpeed="70" CalculatedAvail="28F" />
+	<record name="Leopard 3A1 (Main Battle Tank)" TotalCost="5000000" TotalAccel="5/15" TotalArmor="18" TotalBody="25" TotalHandling="-4" TotalSpeed="80" CalculatedAvail="30F" />
+	<record name="Puma (Infantry Fighting Vehicle)" TotalCost="850000" TotalAccel="10/30" TotalArmor="11" TotalBody="14" TotalHandling="-1" TotalSpeed="120" CalculatedAvail="22F" />
+	<record name="Marder IV (Infantry Fighting Vehicle)" TotalCost="1500000" TotalAccel="10/20" TotalArmor="12" TotalBody="18" TotalHandling="-3" TotalSpeed="100" CalculatedAvail="24F" />
+	<record name="Mantiss II (Air Defense System)" TotalCost="1500000" TotalAccel="10/20" TotalArmor="12" TotalBody="18" TotalHandling="-3" TotalSpeed="100" CalculatedAvail="24F" />
+	<record name="Eurofighter Tranche 2 (Tactical Aircraft)" TotalCost="8950000" TotalAccel="50/250" TotalArmor="2" TotalBody="18" TotalHandling="2" TotalSpeed="1800" CalculatedAvail="25F" />
+	<record name="NH90 (Utility Helicopter)" TotalCost="355000" TotalAccel="10/30" TotalArmor="6" TotalBody="16" TotalHandling="1" TotalSpeed="200" CalculatedAvail="14" />
+	<record name="Altay (Main Battle Tank)" TotalCost="4750000" TotalAccel="5/15" TotalArmor="15" TotalBody="23" TotalHandling="-3" TotalSpeed="70" CalculatedAvail="30F" />
+	<record name="M-48A5T3 (Main Battle Tank)" TotalCost="1925000" TotalAccel="5/10" TotalArmor="12" TotalBody="18" TotalHandling="-4" TotalSpeed="50" CalculatedAvail="22F" />
+	<record name="BMP-3 (Infantry Fighting Vehicle)" TotalCost="2300000" TotalAccel="5/10" TotalArmor="10" TotalBody="17" TotalHandling="-3" TotalSpeed="70" CalculatedAvail="22F" />
+	<record name="ZSU-30-2 (Anti-Aircraft System)" TotalCost="3100500" TotalAccel="5/10" TotalArmor="6" TotalBody="15" TotalHandling="-3" TotalSpeed="60" CalculatedAvail="25F" />
+	<record name="T-129 Mongoose (Attack Helicopter)" TotalCost="4250000" TotalAccel="10/30" TotalArmor="4" TotalBody="14" TotalHandling="2" TotalSpeed="260" CalculatedAvail="21F" />
+	<record name="MiG-29SMT Fulcrum (Tactical Aircraft)" TotalCost="5300000" TotalAccel="50/200" TotalArmor="3" TotalBody="15" TotalHandling="3" TotalSpeed="2400" CalculatedAvail="22F" />
+	<record name="Challenger III (Main Battle Tank)" TotalCost="6950000" TotalAccel="10/15" TotalArmor="22" TotalBody="32" TotalHandling="-4" TotalSpeed="90" CalculatedAvail="27F" />
+	<record name="Ariete C-4 (Main Battle Tank)" TotalCost="4675000" TotalAccel="10/15" TotalArmor="18" TotalBody="21" TotalHandling="-4" TotalSpeed="80" CalculatedAvail="26F" />
+	<record name="Sabre (Light Tank)" TotalCost="4200000" TotalAccel="5/15" TotalArmor="10" TotalBody="17" TotalHandling="-2" TotalSpeed="60" CalculatedAvail="23F" />
+	<record name="Warrior (Infantry Fighting Vehicle)" TotalCost="3150000" TotalAccel="5/15" TotalArmor="10" TotalBody="17" TotalHandling="-2" TotalSpeed="70" CalculatedAvail="24F" />
+	<record name="Boxer (Armored Personnel Carrier)" TotalCost="4200000" TotalAccel="5/15" TotalArmor="10" TotalBody="17" TotalHandling="-2" TotalSpeed="60" CalculatedAvail="23F" />
+	<record name="AIFV II (Infantry Fighting Vehicle)" TotalCost="385000" TotalAccel="10/15" TotalArmor="8" TotalBody="16" TotalHandling="-2" TotalSpeed="60" CalculatedAvail="20R" />
+	<record name="Piranha (Armored Personnel Carrier)" TotalCost="250000" TotalAccel="10/20" TotalArmor="10" TotalBody="16" TotalHandling="1" TotalSpeed="100" CalculatedAvail="18R" />
+	<record name="EH101 (Utility Helicopter)" TotalCost="415000" TotalAccel="10/20" TotalArmor="2" TotalBody="21" TotalHandling="1" TotalSpeed="300" CalculatedAvail="14R" />
+	<record name="WAH-64 Apache (Attack Helicopter)" TotalCost="5275000" TotalAccel="10/30" TotalArmor="9" TotalBody="16" TotalHandling="1" TotalSpeed="290" CalculatedAvail="21F" />
+	<record name="Wildcat (Utility Helicopter)" TotalCost="4700000" TotalAccel="10/20" TotalArmor="3" TotalBody="16" TotalHandling="2" TotalSpeed="290" CalculatedAvail="18F" />
+	<record name="V-22 Osprey (Transport Aircraft)" TotalCost="1785000" TotalAccel="30/100" TotalArmor="1" TotalBody="25" TotalHandling="1" TotalSpeed="500" CalculatedAvail="16R" />
+	<record name="Rafale (Tactical Aircraft)" TotalCost="7150000" TotalAccel="80/320" TotalArmor="1" TotalBody="15" TotalHandling="1" TotalSpeed="2100" CalculatedAvail="26F" />
+	<record name="Lockheed F-35A Lightning (Tactical Aircraft)" TotalCost="13250000" TotalAccel="100/400" TotalArmor="2" TotalBody="17" TotalHandling="1" TotalSpeed="1900" CalculatedAvail="28F" />
+	<record name="Nightwraith MK.1 (Tactical Aircraft)" TotalCost="21450000" TotalAccel="80/320" TotalArmor="3" TotalBody="19" TotalHandling="2" TotalSpeed="1500" CalculatedAvail="36F" />
+	<record name="FMS Iwo Jima (LHA-7)" TotalCost="0" TotalAccel="5/10" TotalArmor="22" TotalBody="22" TotalHandling="-2" TotalSpeed="70" CalculatedAvail="0">
+		<dialog>Select a Number</dialog>
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="FMS New Orleans (LPD-18)" TotalCost="0" TotalAccel="5/10" TotalArmor="20" TotalBody="20" TotalHandling="-2" TotalSpeed="70" CalculatedAvail="0">
+		<dialog>Select a Number</dialog>
+		<dialog>Select a Number</dialog>
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="FMS Green Bay (LPD-20)" TotalCost="0" TotalAccel="5/10" TotalArmor="20" TotalBody="20" TotalHandling="-2" TotalSpeed="70" CalculatedAvail="0">
+		<dialog>Select a Number</dialog>
+		<dialog>Select a Number</dialog>
+		<dialog>Select a Number</dialog>
+	</record>
+	<record name="Thunder Corps Battlecam (Small)" TotalCost="15000" TotalAccel="10/30" TotalArmor="10" TotalBody="10" TotalHandling="1" TotalSpeed="60" CalculatedAvail="14F" />
+	<record name="Jefferson Davis MBT (Main Battle Tank)" TotalCost="0" TotalAccel="30/100" TotalArmor="32" TotalBody="38" TotalHandling="1" TotalSpeed="390" CalculatedAvail="0" />
+</create>
