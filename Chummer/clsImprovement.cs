@@ -882,13 +882,6 @@ namespace Chummer
 
 		#region Helper Methods
 
-		// - the higher of the ungrouped sum and the precedence result counts
-		// - the house rule lets precedence always win
-		public static bool UngroupedWins(CharacterOptions objOptions, int intUngrouped, int intPrecedence)
-		{
-			return !objOptions.PrecedenceReplacesUngrouped && intUngrouped > intPrecedence;
-		}
-
 		/// <summary>
 		/// Retrieve the total Improvement value for the specified ImprovementType.
 		/// </summary>
@@ -900,173 +893,32 @@ namespace Chummer
 			if (_objCharacter == null)
 				return 0;
 
-			List<string> lstUniqueName = new List<string>();
-			List<string[,]> lstUniquePair = new List<string[,]>();
-			int intValue = 0;
-			foreach (Improvement objImprovement in _objCharacter.Improvements)
-			{
-				if (objImprovement.Enabled && !objImprovement.Custom)
-				{
-					bool blnAllowed = true;
-					// Technomancers cannot benefit from Gear-based Matrix Initiative Pass modifiers (Gear - Sim Modules).
-					if (_objCharacter.RESEnabled && objImprovement.ImproveSource == Improvement.ImprovementSource.Gear && objImprovementType == Improvement.ImprovementType.MatrixInitiativePass)
-						blnAllowed = false;
-					// Ignore items that apply to a Skill's Rating.
-					if (objImprovement.AddToRating != blnAddToRating)
-						blnAllowed = false;
-					// If an Improved Name has been passed, only retrieve values that have this Improved Name.
-					if (strImprovedName != null)
-					{
-						if (strImprovedName != objImprovement.ImprovedName)
-							blnAllowed = false;
-					}
-
-					if (blnAllowed)
-					{
-						if (objImprovement.UniqueName != "" && objImprovement.ImproveType == objImprovementType)
-						{
-							// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-							bool blnFound = false;
-							foreach (string strName in lstUniqueName)
-							{
-								if (strName == objImprovement.UniqueName)
-								{
-									blnFound = true;
-									break;
-								}
-							}
-							if (!blnFound)
-								lstUniqueName.Add(objImprovement.UniqueName);
-
-							// Add the values to the UniquePair List so we can check them later.
-							string[,] strValues = new string[,] { { objImprovement.UniqueName, objImprovement.Value.ToString() } };
-							lstUniquePair.Add(strValues);
-						}
-						else
-						{
-							if (objImprovement.ImproveType == objImprovementType)
-								intValue += objImprovement.Value;
-						}
-					}
-				}
-			}
-
-			int intUngrouped = intValue;
-			// Run through the list of UniqueNames and pick out the highest value for each one.
-			foreach (string strName in lstUniqueName)
-			{
-				int intHighest = -999;
-				foreach (string[,] strValues in lstUniquePair)
-				{
-					if (strValues[0, 0] == strName)
-					{
-						if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-							intHighest = Convert.ToInt32(strValues[0, 1]);
-					}
-				}
-				intValue += intHighest;
-			}
-
 			// - a focus adds to the mentor's spell category bonus: precedence only picks the highest focus
-			bool blnPrecedenceDecides = objImprovementType != Improvement.ImprovementType.SpellCategory;
-			if (blnPrecedenceDecides && lstUniqueName.Contains("precedence1"))
-			{
-				int intPrecedence = 0;
-				// Retrieve all of the items that are precedence1 and nothing else.
-				foreach (string[,] strValues in lstUniquePair)
-				{
-					if (strValues[0, 0] == "precedence1")
-						intPrecedence += Convert.ToInt32(strValues[0, 1]);
-				}
-				intValue = UngroupedWins(_objCharacter.Options, intUngrouped, intPrecedence)
-					? intUngrouped : intPrecedence;
-			}
+			StackingRule.Mode eMode = objImprovementType == Improvement.ImprovementType.SpellCategory
+				? StackingRule.Mode.Groups : StackingRule.Mode.GroupsThenPrecedence;
+			return ValueOfPass(objImprovementType, blnAddToRating, strImprovedName, false).Apply(eMode, _objCharacter.Options).Value
+				+ ValueOfPass(objImprovementType, blnAddToRating, strImprovedName, true).Apply(StackingRule.Mode.Groups, _objCharacter.Options).Value;
+		}
 
-			if (blnPrecedenceDecides && lstUniqueName.Contains("precedence0"))
-			{
-				// Retrieve only the highest precedence0 value.
-				// Run through the list of UniqueNames and pick out the highest value for each one.
-				int intHighest = -999;
-				foreach (string[,] strValues in lstUniquePair)
-				{
-					if (strValues[0, 0] == "precedence0")
-					{
-						if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-							intHighest = Convert.ToInt32(strValues[0, 1]);
-					}
-				}
-				intValue = UngroupedWins(_objCharacter.Options, intUngrouped, intHighest)
-					? intUngrouped : intHighest;
-			}
-
-			// Factor in Custom Improvements.
-			lstUniqueName = new List<string>();
-			lstUniquePair = new List<string[,]>();
-			int intCustomValue = 0;
+		private StackingRule ValueOfPass(Improvement.ImprovementType objImprovementType, bool blnAddToRating, string strImprovedName, bool blnCustom)
+		{
+			StackingRule objRule = new StackingRule();
 			foreach (Improvement objImprovement in _objCharacter.Improvements)
 			{
-				if (objImprovement.Enabled && objImprovement.Custom)
-				{
-					bool blnAllowed = true;
-					// Technomancers cannot benefit from Gear-based Matrix Initiative Pass modifiers (Gear - Sim Modules).
-					if (_objCharacter.RESEnabled && objImprovement.ImproveSource == Improvement.ImprovementSource.Gear && objImprovementType == Improvement.ImprovementType.MatrixInitiativePass)
-						blnAllowed = false;
-					// Ignore items that apply to a Skill's Rating.
-					if (objImprovement.AddToRating != blnAddToRating)
-						blnAllowed = false;
-					// If an Improved Name has been passed, only retrieve values that have this Improved Name.
-					if (strImprovedName != null)
-					{
-						if (strImprovedName != objImprovement.ImprovedName)
-							blnAllowed = false;
-					}
-
-					if (blnAllowed)
-					{
-						if (objImprovement.UniqueName != "" && objImprovement.ImproveType == objImprovementType)
-						{
-							// If this has a UniqueName, run through the current list of UniqueNames seen. If it is not already in the list, add it.
-							bool blnFound = false;
-							foreach (string strName in lstUniqueName)
-							{
-								if (strName == objImprovement.UniqueName)
-								{
-									blnFound = true;
-									break;
-								}
-							}
-							if (!blnFound)
-								lstUniqueName.Add(objImprovement.UniqueName);
-
-							// Add the values to the UniquePair List so we can check them later.
-							string[,] strValues = new string[,] { { objImprovement.UniqueName, objImprovement.Value.ToString() } };
-							lstUniquePair.Add(strValues);
-						}
-						else
-						{
-							if (objImprovement.ImproveType == objImprovementType)
-								intCustomValue += objImprovement.Value;
-						}
-					}
-				}
+				if (!objImprovement.Enabled || objImprovement.Custom != blnCustom || objImprovement.ImproveType != objImprovementType)
+					continue;
+				// Technomancers cannot benefit from Gear-based Matrix Initiative Pass modifiers (Gear - Sim Modules).
+				if (_objCharacter.RESEnabled && objImprovement.ImproveSource == Improvement.ImprovementSource.Gear && objImprovementType == Improvement.ImprovementType.MatrixInitiativePass)
+					continue;
+				// Ignore items that apply to a Skill's Rating.
+				if (objImprovement.AddToRating != blnAddToRating)
+					continue;
+				// If an Improved Name has been passed, only retrieve values that have this Improved Name.
+				if (strImprovedName != null && strImprovedName != objImprovement.ImprovedName)
+					continue;
+				objRule.Add(objImprovement, objImprovement.Value, objImprovement.UniqueName);
 			}
-
-			// Run through the list of UniqueNames and pick out the highest value for each one.
-			foreach (string strName in lstUniqueName)
-			{
-				int intHighest = -999;
-				foreach (string[,] strValues in lstUniquePair)
-				{
-					if (strValues[0, 0] == strName)
-					{
-						if (Convert.ToInt32(strValues[0, 1]) > intHighest)
-							intHighest = Convert.ToInt32(strValues[0, 1]);
-					}
-				}
-				intCustomValue += intHighest;
-			}
-
-			return intValue + intCustomValue;
+			return objRule;
 		}
 
 		/// <summary>

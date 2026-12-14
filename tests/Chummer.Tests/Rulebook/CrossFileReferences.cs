@@ -773,23 +773,23 @@ namespace Chummer.Tests.Rulebook
 
 			// - the handlers store the name as is: the consumer is where the improvement is summed
 			// - a miss there is a bonus or penalty that never applies, without a word
-			Rule("bonus specificskill", At("clsUnique.cs", "Skill.RatingModifiers",
-				"ImprovementType.Skill && objImprovement.ImprovedName == _strName", 1, 2),
+			Rule("bonus specificskill", At("clsUnique.cs", "Skill.AppliesToSkill",
+				"return objImprovement.ImprovedName == _strName;"),
 				AnyFile, Bonus("specificskill"), Skills, ByNameChild),
-			Rule("bonus skillgroup", At("clsUnique.cs", "Skill.RatingModifiers",
-				"ImprovementType.SkillGroup && objImprovement.ImprovedName == _strSkillGroup"),
+			Rule("bonus skillgroup", At("clsUnique.cs", "Skill.AppliesToSkill",
+				"objImprovement.ImprovedName == _strSkillGroup"),
 				AnyFile, Bonus("skillgroup"), GroupOfSkill, ByNameChildToText),
-			Rule("bonus skillcategory", At("clsUnique.cs", "Skill.RatingModifiers",
-				"ImprovementType.SkillCategory && objImprovement.ImprovedName == _strSkillCategory"),
+			Rule("bonus skillcategory", At("clsUnique.cs", "Skill.AppliesToSkill",
+				"objImprovement.ImprovedName == _strSkillCategory"),
 				AnyFile, Bonus("skillcategory"), CategoryOfAnySkill, ByNameChildToText),
 			// - the consumer's substring test also accepts an exact name: the rule is the stricter one
-			Rule("bonus skillcategory exclude", At("clsUnique.cs", "Skill.RatingModifiers",
+			Rule("bonus skillcategory exclude", At("clsUnique.cs", "Skill.AppliesToSkill",
 				"!objImprovement.Exclude.Contains(_strName)", 2, 3),
 				AnyFile, Bonus("skillcategory/exclude"), Skills),
-			Rule("bonus skillattribute", At("clsUnique.cs", "Skill.RatingModifiers",
-				"ImprovementType.SkillAttribute && objImprovement.ImprovedName == _strAttribute"),
+			Rule("bonus skillattribute", At("clsUnique.cs", "Skill.AppliesToSkill",
+				"objImprovement.ImprovedName == _strAttribute"),
 				AnyFile, Bonus("skillattribute"), AttributeOfSkill, ByNameChildToText),
-			Rule("bonus skillattribute exclude", At("clsUnique.cs", "Skill.RatingModifiers",
+			Rule("bonus skillattribute exclude", At("clsUnique.cs", "Skill.AppliesToSkill",
 				"!objImprovement.Exclude.Contains(_strName)", 3, 3),
 				AnyFile, Bonus("skillattribute/exclude"), Skills),
 			// - the "Cyberware " + name form is left out: no value needs it
