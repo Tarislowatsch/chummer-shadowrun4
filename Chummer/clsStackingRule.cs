@@ -40,6 +40,19 @@ namespace Chummer
 		private int _intValue;
 		private List<Entry> _lstListed = new List<Entry>();
 
+		public sealed class Result
+		{
+			public readonly int Value;
+			// The entries that make up Value, in the order a tooltip lists them.
+			public readonly IReadOnlyList<Entry> Listed;
+
+			internal Result(int intValue, List<Entry> lstListed)
+			{
+				Value = intValue;
+				Listed = lstListed.AsReadOnly();
+			}
+		}
+
 		public void Add(Improvement objImprovement, int intValue, string strGroup)
 		{
 			Entry objEntry = new Entry(objImprovement, intValue);
@@ -59,24 +72,8 @@ namespace Chummer
 			_lstKept.Add(new Entry(objImprovement, intValue));
 		}
 
-		public int Value
-		{
-			get
-			{
-				return _intValue;
-			}
-		}
-
-		// The entries that make up Value, in the order a tooltip lists them.
-		public IReadOnlyList<Entry> Listed
-		{
-			get
-			{
-				return _lstListed;
-			}
-		}
-
-		public StackingRule Apply(Mode eMode, CharacterOptions objOptions)
+		// Only the result is readable: no value exists before the mode is chosen.
+		public Result Apply(Mode eMode, CharacterOptions objOptions)
 		{
 			_intValue = Sum(_lstUngrouped);
 			_lstListed = new List<Entry>(_lstUngrouped);
@@ -116,7 +113,7 @@ namespace Chummer
 			}
 			_intValue += Sum(_lstKept);
 			_lstListed.AddRange(_lstKept);
-			return this;
+			return new Result(_intValue, new List<Entry>(_lstListed));
 		}
 
 		private void AddHighestOfEachGroup(bool blnSkipPrecedence)

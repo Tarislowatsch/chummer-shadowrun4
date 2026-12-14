@@ -77,7 +77,6 @@ namespace Chummer.GoldenMaster.Tests
 				{ "precedence beside custom", "REA (1) + precedence03 (3) + Ungrouped2 (2)" },
 			};
 
-		// - ValueOf alone: its parameters and its special cases
 		// - case -> the attribute part it reads
 		// - the armor cases are not in the data: they hold what the old copies did
 		private static readonly IReadOnlyDictionary<string, string> PinnedAttributeParts =
@@ -92,6 +91,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "armor penalty custom, tooltip", "REA (1) + -1 (-1) + A2 (2)" },
 			};
 
+		// - ValueOf alone: its parameters and its special cases
 		private static readonly IReadOnlyDictionary<string, string> PinnedValueOf =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{

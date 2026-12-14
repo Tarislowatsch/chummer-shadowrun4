@@ -199,12 +199,12 @@ namespace Chummer
 			}
 		}
 
-		private StackingRule ModifierPass()
+		private StackingRule.Result ModifierPass()
 		{
 			return AttributePass(_strAbbrev, false, true).Apply(StackingRule.Mode.PrecedenceOrGroups, _objCharacter.Options);
 		}
 
-		private StackingRule CustomModifierPass()
+		private StackingRule.Result CustomModifierPass()
 		{
 			return AttributePass(_strAbbrev, true, false).Apply(StackingRule.Mode.Groups, _objCharacter.Options);
 		}
@@ -2201,7 +2201,7 @@ namespace Chummer
 			}
 		}
 
-		private StackingRule DicePoolPass(bool blnCustom)
+		private StackingRule.Result DicePoolPass(bool blnCustom)
 		{
 			StackingRule objRule = new StackingRule();
 			foreach (Improvement objImprovement in _objCharacter.Improvements)
