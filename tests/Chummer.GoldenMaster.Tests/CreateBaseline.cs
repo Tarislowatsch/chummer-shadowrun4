@@ -86,7 +86,7 @@ namespace Chummer.GoldenMaster.Tests
 			Of("vehicle-mods", "vehicles.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
 				VehicleMod mod = new VehicleMod(character);
-				mod.Create(node, new TreeNode(), LowestRating(node, false));
+				mod.Create(node, new TreeNode(), LowestRating(node, false, false));
 				return new[]
 				{
 					Value("TotalCost", () => mod.TotalCost), Value("TotalAvail", () => mod.TotalAvail),
@@ -183,7 +183,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - mod and accessory costs refer to their carrier: the app never builds one without it
-		// - an ordinary carrier of each kind, fixed so a cost change shows in one place
+		// - one fixed, ordinary carrier of each kind
 		private static Weapon ParentWeapon(Character character)
 		{
 			Weapon weapon = new Weapon(character);
@@ -210,7 +210,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Cyberware cyberware = new Cyberware(character);
 			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
-				LowestRating(node, true), new TreeNode(), weapons, new List<TreeNode>());
+				LowestRating(node, true, true), new TreeNode(), weapons, new List<TreeNode>());
 			return new[]
 			{
 				Value("TotalCost", () => cyberware.TotalCost), Value("TotalAvail", () => cyberware.TotalAvail),
@@ -221,17 +221,18 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
-		// - frmSelectGear, frmSelectCyberware and frmSelectVehicleMod set these bounds
 		// - cyberware counts any <rating> as rated, even 0: its dialog then clamps to 1
+		// - frmSelectVehicleMod ignores minrating
 		// - armor mods stay at 1: their dialog's minimum is fixed in the designer
-		private static int LowestRating(XmlNode node, bool anyRatingIsRated)
+		private static int LowestRating(XmlNode node, bool anyRatingIsRated, bool readsMinRating)
 		{
 			XmlNode rating = node["rating"];
 			bool rated = rating != null
 				&& (anyRatingIsRated || rating.InnerText == "qty" || Convert.ToInt32(rating.InnerText) > 0);
 			if (!rated)
 				return 0;
-			return node["minrating"] == null ? 1 : Convert.ToInt32(node["minrating"].InnerText);
+			XmlNode minimum = readsMinRating ? node["minrating"] : null;
+			return minimum == null ? 1 : Convert.ToInt32(minimum.InnerText);
 		}
 
 		// The class follows the category, as in frmCreate's gear selection.
@@ -239,7 +240,7 @@ namespace Chummer.GoldenMaster.Tests
 			List<Weapon> weapons, FormHost.Result run)
 		{
 			Gear gear;
-			int rating = LowestRating(node, false);
+			int rating = LowestRating(node, false, true);
 			switch (node["category"].InnerText)
 			{
 				case "Commlink":
