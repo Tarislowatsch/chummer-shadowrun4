@@ -78,6 +78,20 @@ namespace Chummer.GoldenMaster.Tests
 			};
 
 		// - ValueOf alone: its parameters and its special cases
+		// - case -> the attribute part it reads
+		// - the armor cases are not in the data: they hold what the old copies did
+		private static readonly IReadOnlyDictionary<string, string> PinnedAttributeParts =
+			new Dictionary<string, string>(StringComparer.Ordinal)
+			{
+				{ "value and base, AttributeModifiers", "3" },
+				{ "value and base, AttributeValueModifiers", "2" },
+				{ "rating 2", "6" },
+				// - the base value spares no armor penalty: precedence drops it
+				{ "armor penalty on base, precedence0", "3" },
+				// - the custom pass spares none either: it stays where the loop met it
+				{ "armor penalty custom, tooltip", "REA (1) + -1 (-1) + A2 (2)" },
+			};
+
 		private static readonly IReadOnlyDictionary<string, string> PinnedValueOf =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
@@ -159,6 +173,12 @@ namespace Chummer.GoldenMaster.Tests
 				{ "precedence0 tie custom", "5 | + Skill1 (1) + SkillCategory2 (2) + SkillAttribute2 (2)" },
 				{ "enhanced articulation", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
 				{ "enhanced articulation custom", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
+				{ "enhanced articulation, BOD skill", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
+				{ "enhanced articulation, BOD skill custom", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
+				{ "enhanced articulation, REA skill", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
+				{ "enhanced articulation, REA skill custom", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
+				{ "enhanced articulation, STR skill", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
+				{ "enhanced articulation, STR skill custom", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
 				{ "enhanced articulation, INT skill", "1 | + Skill1 (1)" },
 				{ "enhanced articulation, INT skill custom", "1 | + Skill1 (1)" },
 				// - an exotic skill never groups
@@ -322,6 +342,12 @@ namespace Chummer.GoldenMaster.Tests
 			Target("precedence0 tie", Gymnastics, T(SkillCategory, "Physical Active", 2, "precedence0"),
 				T(SkillAttribute, "AGI", 2, "precedence0")),
 			Target("enhanced articulation", Gymnastics, T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
+			Target("enhanced articulation, BOD skill", character => Physical(character, "BOD"),
+				T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
+			Target("enhanced articulation, REA skill", character => Physical(character, "REA"),
+				T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
+			Target("enhanced articulation, STR skill", character => Physical(character, "STR"),
+				T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
 			Target("enhanced articulation, INT skill", character => Disguise(character),
 				T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
 			Target("exotic", Gyrojet, T(Improvement.ImprovementType.Skill, "Exotic Ranged Weapon", 4),
@@ -369,7 +395,12 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Skill Gymnastics(Character character)
 		{
-			Skill skill = ProbeObjects.NewSkill(character, "Gymnastics", "AGI", false, 1, "");
+			return Physical(character, "AGI");
+		}
+
+		private static Skill Physical(Character character, string attribute)
+		{
+			Skill skill = ProbeObjects.NewSkill(character, "Gymnastics", attribute, false, 1, "");
 			skill.SkillCategory = "Physical Active";
 			skill.SkillGroup = "Athletics";
 			return skill;
@@ -409,6 +440,32 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.True(healed.Count == 0, "Known apart, now adding up:\n" + string.Join("\n", healed));
 			}
 		}
+
+		[Fact]
+		public void AttributePartsArePinned()
+		{
+			Dictionary<string, string> actual = new Dictionary<string, string>(StringComparer.Ordinal);
+			Character both = With(false, Entry(AttributeType, 1, name: "REA"), Entry(AttributeType, 2, name: "REABase"));
+			actual.Add("value and base, AttributeModifiers", both.REA.AttributeModifiers.ToString());
+			actual.Add("value and base, AttributeValueModifiers", both.REA.AttributeValueModifiers.ToString());
+
+			Character rating = With(false, Entry(AttributeType, 3, name: "REA"));
+			rating.Improvements[0].Rating = 2;
+			actual.Add("rating 2", rating.REA.AttributeModifiers.ToString());
+
+			Character baseArmor = With(false, Entry(AttributeType, -1, name: "REABase", source: Armor),
+				Entry(AttributeType, 3, "precedence0", "REABase"));
+			actual.Add("armor penalty on base, precedence0", baseArmor.REA.AttributeValueModifiers.ToString());
+
+			Character customArmor = With(true, Entry(AttributeType, -1, name: "REA", source: Armor),
+				Entry(AttributeType, 2, "A", "REA"));
+			actual.Add("armor penalty custom, tooltip", customArmor.REA.ToolTip());
+
+			PinnedLines.AssertEqual("Attribute parts differ from the pin", PinnedAttributeParts, actual);
+		}
+
+		private const Improvement.ImprovementType AttributeType = Improvement.ImprovementType.Attribute;
+		private const Improvement.ImprovementSource Armor = Improvement.ImprovementSource.ArmorEncumbrance;
 
 		[Fact]
 		public void ValueOfParametersArePinned()
