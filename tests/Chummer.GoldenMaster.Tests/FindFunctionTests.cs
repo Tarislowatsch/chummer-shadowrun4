@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Windows.Forms;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -84,6 +85,8 @@ namespace Chummer.GoldenMaster.Tests
 				{ "weapon gear child", "W1-Acc-G-c / W1-Acc" },
 				{ "weapon gear underbarrel", "W1-UB-Acc-G / W1-UB-Acc" },
 				{ "weapon gear unknown", "null / null" },
+				// - a bare underbarrel last: the final return hands back the nameless Gear
+				{ "weapon gear unknown, last underbarrel bare", "empty / null" },
 				{ "weapon gear empty list", "empty / null" },
 				{ "lifestyle", "L2" },
 				{ "lifestyle unknown", "null" },
@@ -105,6 +108,13 @@ namespace Chummer.GoldenMaster.Tests
 				{ "maneuver", "MM2" },
 				{ "maneuver unknown", "null" },
 				{ "commlinks", "CL2, CL3, CL1" },
+				{ "node later sibling", "N2" },
+				{ "node grandchild", "N1a-i" },
+				{ "node unknown", "null" },
+				{ "node below a node", "N1a-i" },
+				{ "node beside a node", "null" },
+				// - Tag.ToString() on a node without a tag
+				{ "node after an untagged node", "throws NullReferenceException" },
 			};
 
 		private static readonly IReadOnlyDictionary<string, Func<Tree, string>> Cases =
@@ -175,6 +185,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "weapon gear child", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(t.Id("W1-Acc-G-c"), t.Weapons, out a), a); } },
 				{ "weapon gear underbarrel", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(t.Id("W1-UB-Acc-G"), t.Weapons, out a), a); } },
 				{ "weapon gear unknown", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(Unknown, t.Weapons, out a), a); } },
+				{ "weapon gear unknown, last underbarrel bare", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(Unknown, t.Weapons.Take(2).ToList(), out a), a); } },
 				{ "weapon gear empty list", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(Unknown, new List<Weapon>(), out a), a); } },
 
 				{ "lifestyle", t => Label(t.Find.FindLifestyle(t.Id("L2"), t.Lifestyles)) },
@@ -198,6 +209,13 @@ namespace Chummer.GoldenMaster.Tests
 				{ "maneuver unknown", t => Label(t.Find.FindMartialArtManeuver(Unknown, t.Maneuvers)) },
 
 				{ "commlinks", t => string.Join(", ", t.Find.FindCharacterCommlinks(t.CommlinkGear).Select(Label)) },
+
+				{ "node later sibling", t => Label(t.Find.FindNode("N2", t.Nodes)) },
+				{ "node grandchild", t => Label(t.Find.FindNode("N1a-i", t.Nodes)) },
+				{ "node unknown", t => Label(t.Find.FindNode(Unknown, t.Nodes)) },
+				{ "node below a node", t => Label(t.Find.FindNode("N1a-i", t.Nodes.Nodes[0])) },
+				{ "node beside a node", t => Label(t.Find.FindNode("N2", t.Nodes.Nodes[0])) },
+				{ "node after an untagged node", t => Throws(() => Label(t.Find.FindNode("N3", t.UntaggedNodes))) },
 			};
 
 		public static IEnumerable<object[]> CaseNames()
@@ -221,6 +239,18 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Empty(Pinned.Keys.Except(Cases.Keys));
 		}
 
+		private static string Throws(Func<string> call)
+		{
+			try
+			{
+				return call();
+			}
+			catch (Exception exception)
+			{
+				return "throws " + exception.GetType().Name;
+			}
+		}
+
 		private static string Pair(object found, object holder)
 		{
 			return Label(found) + " / " + Label(holder);
@@ -234,10 +264,9 @@ namespace Chummer.GoldenMaster.Tests
 			return name == "" ? "empty" : name;
 		}
 
-		// - names are unique across the tree, so Id(name) finds one object
 		private sealed class Tree
 		{
-			private readonly Dictionary<string, string> _ids = new Dictionary<string, string>(StringComparer.Ordinal);
+			private readonly Dictionary<string, string> _ids = new Dictionary<string, string>();
 			private readonly Character _character = new Character();
 
 			internal readonly CommonFunctions Find;
@@ -256,10 +285,13 @@ namespace Chummer.GoldenMaster.Tests
 			internal readonly List<MartialArt> MartialArts = new List<MartialArt>();
 			internal readonly List<MartialArtManeuver> Maneuvers = new List<MartialArtManeuver>();
 			internal readonly string WeaponId = Guid.NewGuid().ToString();
+			internal readonly TreeView Nodes = new TreeView();
+			internal readonly TreeView UntaggedNodes = new TreeView();
 
 			internal Tree()
 			{
 				Find = new CommonFunctions(_character);
+				BuildNodes();
 
 				Gear g1 = NewGear("G1", Gear);
 				Gear g1a = NewGear("G1a", g1.Children);
@@ -283,7 +315,7 @@ namespace Chummer.GoldenMaster.Tests
 				Weapon v1ModWeapon = NewWeapon("V1-Mod-W", v1Mod.Weapons);
 				NewGear("V1-Mod-W-Acc-G", NewAccessory("V1-Mod-W-Acc", v1ModWeapon).Gear);
 				Named("V1-Mod-W-Mod", new WeaponMod(_character), v1ModWeapon.WeaponMods);
-				Cyberware v1ModCyberware = Named("V1-Mod-C", new Cyberware(_character), v1Mod.Cyberware);
+				Cyberware v1ModCyberware = NewCyberware("V1-Mod-C", v1Mod.Cyberware);
 				Named("V1-Mod-C-c", new Cyberware(_character), v1ModCyberware.Children);
 				NewGear("V1-Mod-C-G", v1ModCyberware.Gear);
 				Vehicle v2 = Named("V2", new Vehicle(_character), Vehicles);
@@ -293,6 +325,9 @@ namespace Chummer.GoldenMaster.Tests
 				Named("V2-W-Mod", new WeaponMod(_character), v2Weapon.WeaponMods);
 				VehicleMod v2Mod = Named("V2-Mod", new VehicleMod(_character), v2.Mods);
 				Named("V2-Mod-C", new Cyberware(_character), v2Mod.Cyberware);
+				// - a mod without cyberware: FindCyberwareGear returns a nameless Gear
+				VehicleMod v2Mount = Named("V2-Mount", new VehicleMod(_character), v2.Mods);
+				NewWeapon("V2-Mount-W", v2Mount.Weapons);
 
 				Armor a1 = Named("A1", new Armor(_character), Armor);
 				NewGear("A1-G-c", NewGear("A1-G", a1.Gear).Children);
@@ -309,13 +344,18 @@ namespace Chummer.GoldenMaster.Tests
 				NewGear("C2-G", c2.Gear);
 
 				Weapon w1 = NewWeapon("W1", Weapons);
-				NewGear("W1-Acc-G-c", NewGear("W1-Acc-G", NewAccessory("W1-Acc", w1).Gear).Children);
+				Gear w1AccessoryGear = NewGear("W1-Acc-G", NewAccessory("W1-Acc", w1).Gear);
+				NewGear("W1-Acc-G-c", w1AccessoryGear.Children);
 				Weapon w1Underbarrel = NewWeapon("W1-UB", w1.UnderbarrelWeapons);
 				NewGear("W1-UB-Acc-G", NewAccessory("W1-UB-Acc", w1Underbarrel).Gear);
 				Named("W1-UB-Mod", new WeaponMod(_character), w1Underbarrel.WeaponMods);
 				Weapon w2 = NewWeapon("W2", Weapons);
 				NewGear("W2-Acc-G", NewAccessory("W2-Acc", w2).Gear);
 				Named("W2-Mod", new WeaponMod(_character), w2.WeaponMods);
+				// - an underbarrel without accessories: its recursion returns a nameless Gear
+				NewWeapon("W2-UB", w2.UnderbarrelWeapons);
+				// - W3 resets the result: only an early return keeps the nameless Gear
+				NewAccessory("W3-Acc", NewWeapon("W3", Weapons));
 
 				Named("L1", new Lifestyle(_character), Lifestyles);
 				Named("L2", new Lifestyle(_character), Lifestyles);
@@ -337,6 +377,22 @@ namespace Chummer.GoldenMaster.Tests
 				Named("MM2", new MartialArtManeuver(_character), Maneuvers);
 			}
 
+			private void BuildNodes()
+			{
+				TreeNode n1 = NewNode("N1", Nodes.Nodes);
+				NewNode("N1a-i", NewNode("N1a", n1.Nodes).Nodes);
+				NewNode("N2", Nodes.Nodes);
+				UntaggedNodes.Nodes.Add(new TreeNode { Name = "untagged" });
+				NewNode("N3", UntaggedNodes.Nodes);
+			}
+
+			private static TreeNode NewNode(string name, TreeNodeCollection holder)
+			{
+				TreeNode node = new TreeNode { Name = name, Tag = name };
+				holder.Add(node);
+				return node;
+			}
+
 			internal string Id(string name)
 			{
 				return _ids[name];
@@ -345,6 +401,11 @@ namespace Chummer.GoldenMaster.Tests
 			private Gear NewGear(string name, List<Gear> holder)
 			{
 				return Named(name, new Gear(_character), holder);
+			}
+
+			private Cyberware NewCyberware(string name, List<Cyberware> holder)
+			{
+				return Named(name, new Cyberware(_character), holder);
 			}
 
 			private Weapon NewWeapon(string name, List<Weapon> holder)
