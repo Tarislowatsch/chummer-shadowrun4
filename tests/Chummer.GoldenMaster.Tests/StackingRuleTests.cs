@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// - every case runs through the four copies of the stacking rule
+	// - every case runs through the copies of the stacking rule and their tooltips
 	// - each filter case keeps an entry that counts: a filter dropping everything fails too
 	[Collection(AppHost.Collection)]
 	public class StackingRuleTests
@@ -99,6 +99,80 @@ namespace Chummer.GoldenMaster.Tests
 				{ "spell category precedence1", "4" },
 			};
 
+		// - case -> Skill.DicePoolModifiersTooltip, the text twin of DicePoolModifiers
+		// - a plain group reads the array out of range: the data sets no unique on skills
+		private static readonly IReadOnlyDictionary<string, string> PinnedSkillToolTips =
+			new Dictionary<string, string>(StringComparer.Ordinal)
+			{
+				{ "two groups", "throws IndexOutOfRangeException" },
+				{ "two groups custom", " + Ungrouped1 (1)" },
+				{ "disabled", " + Ungrouped1 (1)" },
+				{ "disabled custom", " + Ungrouped1 (1)" },
+				{ "add to rating", " + Ungrouped2 (2)" },
+				{ "add to rating custom", " + Ungrouped2 (2)" },
+				{ "other name", " + Ungrouped1 (1)" },
+				{ "other name custom", " + Ungrouped1 (1)" },
+				{ "other type", "throws IndexOutOfRangeException" },
+				{ "other type custom", " + Ungrouped1 (1)" },
+				{ "negative group", "throws IndexOutOfRangeException" },
+				{ "negative group custom", "" },
+				{ "precedence0 below ungrouped", " + precedence01 (1)" },
+				// - precedence1 sets the value, not the text
+				{ "precedence1 below ungrouped", " + Ungrouped2 (2) + Ungrouped1 (1)" },
+				{ "precedence0 and precedence1", " + precedence04 (4)" },
+				{ "precedence0 and precedence1 custom", " + Ungrouped1 (1)" },
+				{ "precedence0 beside a group", "throws IndexOutOfRangeException" },
+				{ "precedence1 beside a group", "throws IndexOutOfRangeException" },
+				{ "precedence2", " + Ungrouped1 (1) + precedence23 (3)" },
+				{ "precedence beside custom", " + precedence03 (3) + Ungrouped2 (2)" },
+			};
+
+		// - case -> DicePoolModifiers | DicePoolModifiersTooltip, for the targets only skills know
+		// - every case starts with Skill 1 on the skill itself
+		private static readonly IReadOnlyDictionary<string, string> PinnedSkillTargets =
+			new Dictionary<string, string>(StringComparer.Ordinal)
+			{
+				// - the tooltip leaves out a bonus of 0
+				{ "zero bonus", "1 | + Skill1 (1)" },
+				{ "zero bonus custom", "1 | + Skill1 (1)" },
+				{ "skill group", "3 | + Skill1 (1) + SkillGroup2 (2)" },
+				{ "skill group custom", "3 | + Skill1 (1) + SkillGroup2 (2)" },
+				{ "skill group excluded", "1 | + Skill1 (1)" },
+				{ "skill group excluded custom", "1 | + Skill1 (1)" },
+				// - unlike RatingModifiers, the dice pool excludes by skill name only
+				{ "skill group excluded by category", "3 | + Skill1 (1) + SkillGroup2 (2)" },
+				{ "skill group excluded by category custom", "3 | + Skill1 (1) + SkillGroup2 (2)" },
+				{ "skill group grouped", "3 | + Skill1 (1) + SkillGroup2 (2)" },
+				{ "skill group grouped custom", "3 | + Skill1 (1) + SkillGroup2 (2)" },
+				{ "skill category", "3 | + Skill1 (1) + SkillCategory2 (2)" },
+				{ "skill category custom", "3 | + Skill1 (1) + SkillCategory2 (2)" },
+				{ "skill category excluded", "1 | + Skill1 (1)" },
+				{ "skill category excluded custom", "1 | + Skill1 (1)" },
+				{ "skill category grouped", "2 | + SkillCategory2 (2)" },
+				{ "skill category grouped custom", "3 | + Skill1 (1) + SkillCategory2 (2)" },
+				{ "skill attribute", "3 | + Skill1 (1) + SkillAttribute2 (2)" },
+				{ "skill attribute custom", "3 | + Skill1 (1) + SkillAttribute2 (2)" },
+				{ "skill attribute excluded", "1 | + Skill1 (1)" },
+				{ "skill attribute excluded custom", "1 | + Skill1 (1)" },
+				// - the value groups, the text does not: the Power Focus with one more bonus
+				{ "skill attribute grouped", "2 | + Skill1 (1) + SkillAttribute2 (2)" },
+				{ "skill attribute grouped custom", "3 | + Skill1 (1) + SkillAttribute2 (2)" },
+				{ "enhanced articulation", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
+				{ "enhanced articulation custom", "3 | + Skill1 (1) + EnhancedArticulation2 (2)" },
+				{ "enhanced articulation, INT skill", "1 | + Skill1 (1)" },
+				{ "enhanced articulation, INT skill custom", "1 | + Skill1 (1)" },
+				// - an exotic skill never groups
+				{ "exotic", "3 | + Skill1 (1) + Skill2 (2)" },
+				{ "exotic custom", "3 | + Skill1 (1) + Skill2 (2)" },
+			};
+
+		// - tooltips whose entries do not add up to the value today
+		// - each must stay apart: a merge that heals one updates this list deliberately
+		private static readonly string[] KnownSumsApart =
+		{
+			"skill precedence1 below ungrouped", "skill attribute grouped",
+		};
+
 		private sealed class Copy
 		{
 			internal Improvement.ImprovementType Type;
@@ -111,6 +185,12 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Type = Improvement.ImprovementType.Attribute, Target = "REA",
 			Read = character => character.REA.AttributeModifiers.ToString(),
+		};
+
+		private static readonly Copy DicePoolModifiers = new Copy
+		{
+			Type = Improvement.ImprovementType.Skill, Target = "Disguise",
+			Read = character => Disguise(character).DicePoolModifiers.ToString(),
 		};
 
 		private static readonly Copy[] Copies =
@@ -126,12 +206,7 @@ namespace Chummer.GoldenMaster.Tests
 				Type = Improvement.ImprovementType.Attribute, Target = "REABase",
 				Read = character => character.REA.AttributeValueModifiers.ToString(),
 			},
-			new Copy
-			{
-				Type = Improvement.ImprovementType.Skill, Target = "Disguise",
-				Read = character => ProbeObjects.NewSkill(character, "Disguise", "INT", false, 1, "")
-					.DicePoolModifiers.ToString(),
-			},
+			DicePoolModifiers,
 		};
 
 		private sealed class Spec
@@ -183,29 +258,170 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Dictionary<string, string> actual = new Dictionary<string, string>(StringComparer.Ordinal);
 			Dictionary<string, string> toolTips = new Dictionary<string, string>(StringComparer.Ordinal);
-			List<string> sumsApart = new List<string>();
+			Dictionary<string, string> skillToolTips = new Dictionary<string, string>(StringComparer.Ordinal);
+			SumCheck sums = new SumCheck();
 			foreach (KeyValuePair<string, Spec[]> entry in Cases.Concat(CustomCases()))
 			{
 				actual.Add(entry.Key, string.Join(" ", Copies.Select(copy => copy.Read(Built(copy, entry.Value)))));
 				Attribute reaction = Built(AttributeModifiers, entry.Value).REA;
 				string toolTip = reaction.ToolTip();
 				toolTips.Add(entry.Key, toolTip);
-				if (ListedSum(toolTip) != reaction.AttributeModifiers)
-					sumsApart.Add(entry.Key + ": " + toolTip + " against " + reaction.AttributeModifiers);
+				sums.Check(entry.Key, toolTip, 1, reaction.AttributeModifiers);
+
+				Skill disguise = Disguise(Built(DicePoolModifiers, entry.Value));
+				string skillToolTip = TextOf(() => disguise.DicePoolModifiersTooltip);
+				skillToolTips.Add(entry.Key, skillToolTip);
+				sums.Check("skill " + entry.Key, skillToolTip, 0, disguise.DicePoolModifiers);
 			}
 
 			PinnedLines.AssertEqual("Stacking copies differ from the pin", Pinned, actual);
 			PinnedLines.AssertEqual("Attribute tooltips differ from the pin", PinnedToolTips, toolTips);
-			// - value and text must not drift apart when the four copies are merged
-			// - last: a changed tooltip first shows its ready-made pin lines
-			Assert.True(sumsApart.Count == 0, "Tooltip entries do not add up:\n" + string.Join("\n", sumsApart));
+			PinnedLines.AssertEqual("Skill tooltips differ from the pin", PinnedSkillToolTips, skillToolTips);
+			sums.AssertOnlyKnownApart();
 		}
 
-		// The first number is the attribute's own value, the rest are the listed modifiers.
-		private static int ListedSum(string toolTip)
+		[Fact]
+		public void SkillTargetsArePinned()
 		{
-			return Regex.Matches(toolTip, @"\((-?\d+)\)").Cast<Match>().Skip(1)
-				.Sum(match => int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture));
+			Dictionary<string, string> actual = new Dictionary<string, string>(StringComparer.Ordinal);
+			SumCheck sums = new SumCheck();
+			foreach (bool custom in new[] { false, true })
+			{
+				foreach (KeyValuePair<string, Func<Character, Skill>> entry in SkillTargetCases)
+				{
+					string name = entry.Key + (custom ? " custom" : "");
+					Character character = new Character();
+					Skill skill = entry.Value(character);
+					foreach (Improvement improvement in character.Improvements)
+						improvement.Custom = custom;
+					string toolTip = TextOf(() => skill.DicePoolModifiersTooltip);
+					actual.Add(name, skill.DicePoolModifiers + " |" + toolTip);
+					sums.Check(name, toolTip, 0, skill.DicePoolModifiers);
+				}
+			}
+
+			PinnedLines.AssertEqual("Skill targets differ from the pin", PinnedSkillTargets, actual);
+			sums.AssertOnlyKnownApart();
+		}
+
+		// - Gymnastics: AGI, Physical Active, Athletics, so Enhanced Articulation applies
+		// - Disguise: INT, so it does not
+		private static readonly KeyValuePair<string, Func<Character, Skill>>[] SkillTargetCases =
+		{
+			Target("zero bonus", Gymnastics, T(Improvement.ImprovementType.Skill, "Gymnastics", 0)),
+			Target("skill group", Gymnastics, T(SkillGroup, "Athletics", 2), T(SkillGroup, "Stealth", 4)),
+			Target("skill group excluded", Gymnastics, T(SkillGroup, "Athletics", 2, exclude: "Gymnastics")),
+			Target("skill group excluded by category", Gymnastics,
+				T(SkillGroup, "Athletics", 2, exclude: "Physical Active")),
+			Target("skill group grouped", Gymnastics, T(SkillGroup, "Athletics", 2, "precedence0")),
+			Target("skill category", Gymnastics, T(SkillCategory, "Physical Active", 2), T(SkillCategory, "Combat Active", 4)),
+			Target("skill category excluded", Gymnastics, T(SkillCategory, "Physical Active", 2, exclude: "Gymnastics")),
+			Target("skill category grouped", Gymnastics, T(SkillCategory, "Physical Active", 2, "precedence0")),
+			Target("skill attribute", Gymnastics, T(SkillAttribute, "AGI", 2), T(SkillAttribute, "INT", 4)),
+			Target("skill attribute excluded", Gymnastics, T(SkillAttribute, "AGI", 2, exclude: "Gymnastics")),
+			Target("skill attribute grouped", Gymnastics, T(SkillAttribute, "AGI", 2, "precedence0")),
+			Target("enhanced articulation", Gymnastics, T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
+			Target("enhanced articulation, INT skill", character => Disguise(character),
+				T(Improvement.ImprovementType.EnhancedArticulation, "", 2)),
+			Target("exotic", Gyrojet, T(Improvement.ImprovementType.Skill, "Exotic Ranged Weapon", 4),
+				T(Improvement.ImprovementType.Skill, "Exotic Ranged Weapon (Gyrojet)", 2, "precedence0")),
+		};
+
+		private const Improvement.ImprovementType SkillGroup = Improvement.ImprovementType.SkillGroup;
+		private const Improvement.ImprovementType SkillCategory = Improvement.ImprovementType.SkillCategory;
+		private const Improvement.ImprovementType SkillAttribute = Improvement.ImprovementType.SkillAttribute;
+
+		private static KeyValuePair<string, Func<Character, Skill>> Target(string name, Func<Character, Skill> skill,
+			params Improvement[] entries)
+		{
+			return new KeyValuePair<string, Func<Character, Skill>>(name, character =>
+			{
+				Skill built = skill(character);
+				string own = built.ExoticSkill ? built.Name + " (" + built.Specialization + ")" : built.Name;
+				character.Improvements.Add(T(Improvement.ImprovementType.Skill, own, 1));
+				foreach (Improvement entry in entries)
+				{
+					Improvement copy = T(entry.ImproveType, entry.ImprovedName, entry.Value, entry.UniqueName, entry.Exclude);
+					copy.SourceName = entry.SourceName;
+					character.Improvements.Add(copy);
+				}
+				return built;
+			});
+		}
+
+		private static Improvement T(Improvement.ImprovementType type, string target, int value, string unique = "",
+			string exclude = "")
+		{
+			Improvement improvement = ProbeObjects.NewImprovement(type, target, unique, value, Source,
+				type.ToString() + value, false);
+			improvement.Exclude = exclude;
+			return improvement;
+		}
+
+		private static Skill Disguise(Character character)
+		{
+			Skill skill = ProbeObjects.NewSkill(character, "Disguise", "INT", false, 1, "");
+			skill.SkillCategory = "Physical Active";
+			skill.SkillGroup = "Stealth";
+			return skill;
+		}
+
+		private static Skill Gymnastics(Character character)
+		{
+			Skill skill = ProbeObjects.NewSkill(character, "Gymnastics", "AGI", false, 1, "");
+			skill.SkillCategory = "Physical Active";
+			skill.SkillGroup = "Athletics";
+			return skill;
+		}
+
+		private static Skill Gyrojet(Character character)
+		{
+			Skill skill = ProbeObjects.NewSkill(character, "Exotic Ranged Weapon", "AGI", true, 1, "Gyrojet");
+			skill.SkillCategory = "Combat Active";
+			return skill;
+		}
+
+		private static string TextOf(Func<string> read)
+		{
+			try
+			{
+				return read();
+			}
+			catch (Exception exception)
+			{
+				return "throws " + exception.GetType().Name;
+			}
+		}
+
+		// Value and text must not drift apart when the copies are merged.
+		private sealed class SumCheck
+		{
+			private readonly List<string> _checked = new List<string>();
+			private readonly List<string> _apart = new List<string>();
+
+			// - skip: the attribute tooltip opens with the attribute's own value
+			// - a tooltip that throws is pinned as such, it has no sum
+			internal void Check(string name, string toolTip, int skip, int value)
+			{
+				if (toolTip.StartsWith("throws ", StringComparison.Ordinal))
+					return;
+				_checked.Add(name);
+				int listed = Regex.Matches(toolTip, @"\((-?\d+)\)").Cast<Match>().Skip(skip)
+					.Sum(match => int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture));
+				if (listed != value)
+					_apart.Add(name + ": " + toolTip + " against " + value);
+			}
+
+			// Called last: a changed tooltip first shows its ready-made pin lines.
+			internal void AssertOnlyKnownApart()
+			{
+				List<string> unknown = _apart.Where(line => !KnownSumsApart.Any(known => line.StartsWith(known + ": ",
+					StringComparison.Ordinal))).ToList();
+				List<string> healed = KnownSumsApart.Where(known => _checked.Contains(known)
+					&& !_apart.Any(line => line.StartsWith(known + ": ", StringComparison.Ordinal))).ToList();
+				Assert.True(unknown.Count == 0, "Tooltip entries do not add up:\n" + string.Join("\n", unknown));
+				Assert.True(healed.Count == 0, "Known apart, now adding up:\n" + string.Join("\n", healed));
+			}
 		}
 
 		[Fact]
