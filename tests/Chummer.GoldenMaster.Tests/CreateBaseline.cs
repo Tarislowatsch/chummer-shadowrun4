@@ -34,7 +34,8 @@ namespace Chummer.GoldenMaster.Tests
 			return GetterBaseline.Value(getter, read);
 		}
 
-		// Rating 1 and the "Blades" value for gear: what frmTest passed.
+		// - each record at the lowest rating its selection dialog offers
+		// - the "Blades" value for gear is what frmTest passed
 		internal static readonly List[] Lists =
 		{
 			Of("armor", "armor.xml", "/chummer/armors/armor", (node, character, weapons, run) =>
@@ -85,7 +86,7 @@ namespace Chummer.GoldenMaster.Tests
 			Of("vehicle-mods", "vehicles.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
 				VehicleMod mod = new VehicleMod(character);
-				mod.Create(node, new TreeNode(), 1);
+				mod.Create(node, new TreeNode(), LowestRating(node, false));
 				return new[]
 				{
 					Value("TotalCost", () => mod.TotalCost), Value("TotalAvail", () => mod.TotalAvail),
@@ -208,8 +209,8 @@ namespace Chummer.GoldenMaster.Tests
 			List<Weapon> weapons, Improvement.ImprovementSource source)
 		{
 			Cyberware cyberware = new Cyberware(character);
-			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source, 1,
-				new TreeNode(), weapons, new List<TreeNode>());
+			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
+				LowestRating(node, true), new TreeNode(), weapons, new List<TreeNode>());
 			return new[]
 			{
 				Value("TotalCost", () => cyberware.TotalCost), Value("TotalAvail", () => cyberware.TotalAvail),
@@ -220,28 +221,42 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
+		// - frmSelectGear, frmSelectCyberware and frmSelectVehicleMod set these bounds
+		// - cyberware counts any <rating> as rated, even 0: its dialog then clamps to 1
+		// - armor mods stay at 1: their dialog's minimum is fixed in the designer
+		private static int LowestRating(XmlNode node, bool anyRatingIsRated)
+		{
+			XmlNode rating = node["rating"];
+			bool rated = rating != null
+				&& (anyRatingIsRated || rating.InnerText == "qty" || Convert.ToInt32(rating.InnerText) > 0);
+			if (!rated)
+				return 0;
+			return node["minrating"] == null ? 1 : Convert.ToInt32(node["minrating"].InnerText);
+		}
+
 		// The class follows the category, as in frmCreate's gear selection.
 		private static KeyValuePair<string, string>[] CreateGear(XmlNode node, Character character,
 			List<Weapon> weapons, FormHost.Result run)
 		{
 			Gear gear;
+			int rating = LowestRating(node, false);
 			switch (node["category"].InnerText)
 			{
 				case "Commlink":
 				case "Commlink Upgrade":
 					Commlink commlink = new Commlink(character);
-					commlink.Create(node, character, new TreeNode(), 1, false);
+					commlink.Create(node, character, new TreeNode(), rating);
 					gear = commlink;
 					break;
 				case "Commlink Operating System":
 				case "Commlink Operating System Upgrade":
 					OperatingSystem system = new OperatingSystem(character);
-					system.Create(node, character, new TreeNode(), 1, false);
+					system.Create(node, character, new TreeNode(), rating);
 					gear = system;
 					break;
 				default:
 					gear = new Gear(character);
-					gear.Create(node, character, new TreeNode(), 1, weapons, new List<TreeNode>(), "Blades");
+					gear.Create(node, character, new TreeNode(), rating, weapons, new List<TreeNode>(), "Blades");
 					break;
 			}
 			return new[]

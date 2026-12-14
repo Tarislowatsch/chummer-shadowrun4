@@ -308,7 +308,7 @@
 	<record name="System 8" TotalCost="32000" TotalAvail="32F" CalculatedSlots="0" />
 	<record name="System 9" TotalCost="40500" TotalAvail="36F" CalculatedSlots="0" />
 	<record name="System 10" TotalCost="50000" TotalAvail="40F" CalculatedSlots="0" />
-	<record name="Mercedes Commando Faux Frame" TotalCost="6500" TotalAvail="14R" CalculatedSlots="1" />
+	<record name="Mercedes Commando Faux Frame" TotalCost="6500" TotalAvail="14R" CalculatedSlots="0" />
 	<record name="Pinto Canopy" TotalCost="250" TotalAvail="2" CalculatedSlots="1" />
 	<record name="Retrofit" TotalCost="0" TotalAvail="0" CalculatedSlots="0" />
 	<record name="Ares Doru Launch System" TotalCost="1600" TotalAvail="28F" CalculatedSlots="0" />

@@ -234,9 +234,9 @@
 		<improvement type="ImpactArmor" source="Cyberware" name="" value="1" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
 	</record>
 	<record name="Bulk Modification" TotalCost="1000" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[-1]" CalculatedESS="0" />
-	<record name="Customized Body" TotalCost="-3000" TotalAvail="+-2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
-	<record name="Customized Strength" TotalCost="-3000" TotalAvail="+-2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
-	<record name="Customized Agility" TotalCost="-3000" TotalAvail="+-2" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Body" TotalCost="1500" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Strength" TotalCost="1500" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Agility" TotalCost="1500" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
 	<record name="Enhanced Body" TotalCost="200" TotalAvail="3R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
 	<record name="Enhanced Strength" TotalCost="250" TotalAvail="3R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
 	<record name="Enhanced Agility" TotalCost="250" TotalAvail="3R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
@@ -464,9 +464,9 @@
 	<record name="Synthetic Full Leg (2050)" TotalCost="50000" TotalAvail="4" TotalAgility="3" TotalBody="3" TotalStrength="3" CalculatedCapacity="10" CalculatedESS="1">
 		<dialog>Select a Side</dialog>
 	</record>
-	<record name="Customized Body (2050)" TotalCost="2000" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
-	<record name="Customized Strength (2050)" TotalCost="2000" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
-	<record name="Customized Agility (2050)" TotalCost="2000" TotalAvail="+1" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Body (2050)" TotalCost="8000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Strength (2050)" TotalCost="8000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
+	<record name="Customized Agility (2050)" TotalCost="8000" TotalAvail="+4" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[0]" CalculatedESS="0" />
 	<record name="Enhanced Body (2050)" TotalCost="300" TotalAvail="1R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
 	<record name="Enhanced Strength (2050)" TotalCost="350" TotalAvail="1R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />
 	<record name="Enhanced Agility (2050)" TotalCost="400" TotalAvail="1R" TotalAgility="0" TotalBody="0" TotalStrength="0" CalculatedCapacity="[1]" CalculatedESS="0" />

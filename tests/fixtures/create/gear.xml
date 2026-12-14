@@ -215,11 +215,11 @@
 		<dialog>Select a Value</dialog>
 		<improvement type="Text" source="Gear" name="Blades" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
 	</record>
-	<record name="Certified Credstick, Standard" Class="Gear" TotalCost="26" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="26" />
-	<record name="Certified Credstick, Silver" Class="Gear" TotalCost="26" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="26" />
-	<record name="Certified Credstick, Gold" Class="Gear" TotalCost="26" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="26" />
-	<record name="Certified Credstick, Platinum" Class="Gear" TotalCost="26" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="26" />
-	<record name="Certified Credstick, Ebony" Class="Gear" TotalCost="26" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="26" />
+	<record name="Certified Credstick, Standard" Class="Gear" TotalCost="25" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="25" />
+	<record name="Certified Credstick, Silver" Class="Gear" TotalCost="25" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="25" />
+	<record name="Certified Credstick, Gold" Class="Gear" TotalCost="25" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="25" />
+	<record name="Certified Credstick, Platinum" Class="Gear" TotalCost="25" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="25" />
+	<record name="Certified Credstick, Ebony" Class="Gear" TotalCost="25" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="25" />
 	<record name="Fake License" Class="Gear" TotalCost="100" TotalAvail="3F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="100">
 		<dialog>Select an Item</dialog>
 		<improvement type="Restricted" source="Gear" name="Blades" value="0" rating="1" min="0" max="0" aug="0" augmax="0" exclude="" unique="" addtorating="False" />
@@ -645,7 +645,7 @@
 	<record name="Inhaler" Class="Gear" TotalCost="5" TotalAvail="2R" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="5" />
 	<record name="Mule Log" Class="Gear" TotalCost="50" TotalAvail="3" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="50" />
 	<record name="Slap Patch" Class="Gear" TotalCost="1" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="1" />
-	<record name="Armor Debonder" Class="Gear" TotalCost="40" TotalAvail="16" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="40" />
+	<record name="Armor Debonder" Class="Gear" TotalCost="160" TotalAvail="16" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="160" />
 	<record name="Barrier Foam" Class="Gear" TotalCost="30" TotalAvail="7" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="30" />
 	<record name="MCT Gun Pit" Class="Gear" TotalCost="100" TotalAvail="9R" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="100" />
 	<record name="Backpack" Class="Gear" TotalCost="250" TotalAvail="0" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="250" />
@@ -1161,7 +1161,7 @@
 	<record name="Rocket: Zapper" Class="Gear" TotalCost="1150" TotalAvail="10R" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="1150">
 		<weapon>Rocket: Zapper</weapon>
 	</record>
-	<record name="Missile: Inferno" Class="Gear" TotalCost="2000" TotalAvail="29F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="2000">
+	<record name="Missile: Inferno" Class="Gear" TotalCost="1500" TotalAvail="29F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="1500">
 		<weapon>Missile: Inferno</weapon>
 	</record>
 	<record name="Missile: MP Jabberwocky II" Class="Gear" TotalCost="1800" TotalAvail="26F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="1800">
@@ -1337,13 +1337,13 @@
 		<weapon>Mortar Round: Sensor</weapon>
 	</record>
 	<record name="Commercial Explosive" Class="Gear" TotalCost="100" TotalAvail="8R" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="100" />
-	<record name="Foam Explosive" Class="Gear" TotalCost="100" TotalAvail="12F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="100" />
-	<record name="Plastic Explosive" Class="Gear" TotalCost="100" TotalAvail="16F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="100" />
+	<record name="Foam Explosive" Class="Gear" TotalCost="400" TotalAvail="12F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="400" />
+	<record name="Plastic Explosive" Class="Gear" TotalCost="400" TotalAvail="16F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="400" />
 	<record name="Bangalore Torpedo" Class="Gear" TotalCost="2500" TotalAvail="16F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="2500" />
-	<record name="Binary Explosive" Class="Gear" TotalCost="150" TotalAvail="18F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="150" />
+	<record name="Binary Explosive" Class="Gear" TotalCost="600" TotalAvail="18F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="600" />
 	<record name="Detonating Cord" Class="Gear" TotalCost="25" TotalAvail="10R" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="25" />
-	<record name="Linear Cutting Charge" Class="Gear" TotalCost="200" TotalAvail="14R" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="200" />
-	<record name="Liquid Explosive" Class="Gear" TotalCost="125" TotalAvail="16F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="125" />
+	<record name="Linear Cutting Charge" Class="Gear" TotalCost="800" TotalAvail="14R" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="800" />
+	<record name="Liquid Explosive" Class="Gear" TotalCost="500" TotalAvail="16F" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="500" />
 	<record name="Ammonium Nitrate" Class="Gear" TotalCost="60" TotalAvail="5" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="60" />
 	<record name="ANFO" Class="Gear" TotalCost="70" TotalAvail="6" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="70" />
 	<record name="Dynamite" Class="Gear" TotalCost="80" TotalAvail="9R" CalculatedCapacity="0" CalculatedArmorCapacity="0" CalculatedCost="80" />
