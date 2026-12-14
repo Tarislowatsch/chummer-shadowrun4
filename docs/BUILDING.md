@@ -284,6 +284,20 @@ no print shows, such as capacities, essence, armor encumbrance and initiative.
   `git diff tests/fixtures/getters`.
 - `AnEncumbranceOptionChangesThePenalty` covers the armor encumbrance options.
 
+### Create baselines
+
+`CreateBaselineTests` builds every record of the item lists, the metatypes and
+the critters through its real `Create()` and writes one file per list into
+`tests/fixtures/create/`. It holds the getters, the improvements and, for
+metatypes and critters, what the selection adds to the character.
+
+- The lists and their getters live in `CreateBaseline.cs`.
+- Each record gets the lowest rating its selection dialog offers.
+- A dialog that `Create()` opens is closed unanswered, and its title is
+  written into the record. The values are those after the cancelled dialog.
+- The accept variable above writes these files too. Review them with
+  `git diff tests/fixtures/create`.
+
 ### Form net
 
 `FormPrintTests` opens each printing fixture in `frmCreate` or `frmCareer`, as
