@@ -212,10 +212,8 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "Skill.Load", new Pin(Target.SaveFile, 1, "C832F1F736A45D3E") },
 				{ "Weapon.Load", new Pin(Target.SaveFile, 3, "36D8704A18F4F516") },
 
+				{ "frmCreate.cmdDeleteQuality_Click", new Pin(Target.Clone, 1, "C8A32E47C452E21F") },
 				{ "frmSelectQuality.frmSelectQuality_Load", new Pin(Target.Clone, 1, "6A35F0ABAEC842D7") },
-
-				// - empties the bonus of a quality in qualities.xml
-				{ "frmCreate.cmdDeleteQuality_Click", new Pin(Target.DataDocument, 1, "C8A32E47C452E21F") },
 			};
 
 		public static IReadOnlyList<Write> All => Cached.Value;

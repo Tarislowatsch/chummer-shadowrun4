@@ -26,6 +26,15 @@ namespace Chummer.Tests.Consumption.Fields
 			FailureReport.AssertNoneInFull("DOM writes differ from the pinned list", differences);
 		}
 
+		// XmlManager.Load may hand out its cache only while nothing writes to it.
+		[Fact]
+		public void NothingWritesToADataDocument()
+		{
+			Assert.Empty(DataDocumentWriters.Known
+				.Where(pin => pin.Value.Target == DataDocumentWriters.Target.DataDocument)
+				.Select(pin => pin.Key));
+		}
+
 		private static string Difference(string member, DataDocumentWriters.Write[] writes)
 		{
 			DataDocumentWriters.Known.TryGetValue(member, out DataDocumentWriters.Pin pin);

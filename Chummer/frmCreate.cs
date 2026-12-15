@@ -7874,6 +7874,8 @@ namespace Chummer
 					return;
 
 				// Remove any Improvements that the Quality might have.
+				// A clone keeps the emptied bonus out of the cached qualities.xml.
+				objXmlMetatypeQuality = objXmlMetatypeQuality.Clone();
 				if (objXmlMetatypeQuality["bonus"] != null)
 					objXmlMetatypeQuality["bonus"].InnerText = "";
 
