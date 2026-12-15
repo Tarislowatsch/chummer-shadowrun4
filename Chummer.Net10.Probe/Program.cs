@@ -19,7 +19,9 @@ static class Probe
 
 	static int Main(string[] args)
 	{
-		IsolateCurrentUserRegistry();
+		// Only Windows has a registry to isolate.
+		if (OperatingSystem.IsWindows())
+			IsolateCurrentUserRegistry();
 		string root = args[0];
 		string chars = Path.Combine(root, "tests", "fixtures", "characters");
 		string culture = Environment.GetEnvironmentVariable("PROBE_CULTURE") ?? "en-US";
