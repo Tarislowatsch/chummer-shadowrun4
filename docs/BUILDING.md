@@ -340,14 +340,14 @@ processes at once, and CI uses it in both build jobs:
   language tests, `CreateBaselineTests`, and the rest. The round trip loads
   every fixture twice and takes about as long as the prints, which would add up
   in the rest, already the slowest part. `CreateBaselineTests` builds every
-  record of the data files and takes about five minutes, most of it for the
-  critters: `XmlManager.Load` copies the whole `critters.xml` on every call.
-  The rest is defined as everything else, so a new test class lands
-  there without a change to the script.
+  record of the data files. Locally that took two minutes, 85 % of it for the
+  critters, which open `frmMetatype` once per record. The rest is defined as
+  everything else, so a new test class lands there without a change to the
+  script.
 - **One output folder per part.** Some tests write `custom_*.xml` or
-  `override_*.xml` into `data/` for a moment. `XmlManager.Load` reads every
-  custom file on each call and caches the override, so a shared folder would let
-  another process pick them up. Each part therefore runs from its own copy,
+  `override_*.xml` into `data/` for a moment. `XmlManager.Load` merges both
+  into its cache, so a shared folder would let another process pick them up.
+  Each part therefore runs from its own copy,
   `bin/<Configuration>/net48-<part>`, which also gives it its own registry
   sandbox. The copies stay until the next run replaces them.
 - **`--settings tests/.runsettings` is passed explicitly.** A run against the
@@ -357,6 +357,13 @@ processes at once, and CI uses it in both build jobs:
   that runs longer than 5 minutes is taken as hung: its host is killed, the
   test named, and a memory dump of about 200 MB written next to the sequence.
   If a host crashes or hangs, CI uploads those files as an artifact.
+- **After the last test of a process**, every document `XmlManager.Load`
+  cached is compared with a fresh build. Callers share the cached document,
+  so a write to it would last for the rest of the session. A difference
+  fails the process as `Test Collection Cleanup Failure (AppHost)` with a
+  `SharedDataDocumentWrittenException`, although every test passed. The
+  console names only the type: add `--logger "console;verbosity=detailed"`
+  to see the files.
 
 ### Performance probe
 

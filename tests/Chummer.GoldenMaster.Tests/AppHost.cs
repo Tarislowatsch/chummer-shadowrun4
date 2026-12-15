@@ -10,7 +10,7 @@ namespace Chummer.GoldenMaster.Tests
 {
 	// - xUnit builds this before the first test class of the collection runs
 	// - GlobalOptions reads the registry and StartupPath once, in its static constructor
-	public sealed class AppHost
+	public sealed class AppHost : IDisposable
 	{
 		public const string Collection = "AppHost";
 		public static string AppDirectory => AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
@@ -33,6 +33,12 @@ namespace Chummer.GoldenMaster.Tests
 			CrashLog.Register();
 			IsolateCurrentUserRegistry();
 			RedirectStartupPath();
+		}
+
+		// xUnit reports a throw here as a cleanup failure of the collection.
+		public void Dispose()
+		{
+			DataDocumentCache.AssertUnchanged();
 		}
 
 		// - StartupPath is the test host's directory inside the dotnet SDK
