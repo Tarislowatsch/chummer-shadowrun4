@@ -370,7 +370,7 @@ dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj -
 Remove-Item Env:CHUMMER_PROBE
 ```
 
-- It runs in en-us and de, each in its own AppDomain, and takes about four
+- It runs in en-us and de, each in its own AppDomain, and takes about five
   minutes. Build the solution in the same configuration first.
 - **Load and print:** every printing fixture, with total, mean and the
   slowest eight. The first fixture runs once more beforehand to fill the
@@ -378,8 +378,13 @@ Remove-Item Env:CHUMMER_PROBE
 - **Open the form:** the German print subset plus `Quicksilver` and `Abel`,
   through `FormHost`. The time runs from the end of `Character.Load` to the
   opened form. The thread culture is en-US in both languages.
-- Between two runs on the same machine, the sums differed by 1 to 2 %, and
-  single forms by up to 5 %. Compare runs from the same machine only.
+- Each form opens three times, and the median counts: a single opening
+  varied by up to 25 % between runs. Beforehand the first form of each kind
+  opens once more, because it pays for the JIT and the form's data files.
+  Its time is listed as the cold start.
+- Between two runs in a row, the sums differed by 1 to 2 %, and the forms by up
+  to 6 %. Across sessions the sums drifted by about 5 %. Compare a before and
+  an after measured back to back on the same machine.
 - `TheReportCoversEachPart` runs a small report in every test run, so the
   probe cannot break unnoticed.
 

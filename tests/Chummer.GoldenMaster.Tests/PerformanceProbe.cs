@@ -38,7 +38,7 @@ namespace Chummer.GoldenMaster.Tests
 		[ProbeFact]
 		public void Measure()
 		{
-			string[] fixtures = PrintableFixtures().ToArray();
+			string[] fixtures = FormPrintTests.OpenableFixtures().ToArray();
 			List<string> report = new List<string> { "# Performance probe", "" };
 			foreach (string language in Languages)
 				report.AddRange(TranslatedLoad.InLanguage<Worker>(language,
@@ -63,6 +63,8 @@ namespace Chummer.GoldenMaster.Tests
 				report.Where(line => line.StartsWith("#", StringComparison.Ordinal)));
 			Assert.All(fixtures, path => Assert.Single(report, line => IsRowOf(line, path)));
 			Assert.Single(report, line => IsRowOf(line, forms[0]));
+			Assert.Single(report, line => line.StartsWith("Cold start, not counted: " + forms[0] + " ",
+				StringComparison.Ordinal));
 			Assert.Contains(report, line =>
 				line.EndsWith("Measured: 2 of 2.", StringComparison.Ordinal));
 			Assert.DoesNotContain(report, line => line.Contains("failed"));
@@ -71,12 +73,6 @@ namespace Chummer.GoldenMaster.Tests
 		private static bool IsRowOf(string line, string path)
 		{
 			return line.StartsWith("| " + path + " | ", StringComparison.Ordinal);
-		}
-
-		internal static IEnumerable<string> PrintableFixtures()
-		{
-			return Fixtures.RelativePaths()
-				.Where(path => !PrintTests.KnownPrintFailures.ContainsKey(path));
 		}
 
 		// Report returns plain strings: they cross the domain boundary by value.
@@ -119,7 +115,16 @@ namespace Chummer.GoldenMaster.Tests
 
 				lines.AddRange(new[] { "", "### Open the form", "" });
 				lines.AddRange(new[] { "| Fixture | Open | Dialogs |", "|---|---|---|" });
+
+				// - JIT runs per domain: the first form of each kind pays for its class
+				// - the files only the form reads load on its first opening too
+				string[] cold = forms.GroupBy(Fixtures.IsCreated)
+					.Select(group => group.First()).ToArray();
+				string coldTimes = string.Join(", ",
+					cold.Select(path => path + " " + (Open(path, out double time, out _) ?? Ms(time))));
 				lines.AddRange(forms.Select(OpenRow));
+				lines.Add("");
+				lines.Add("Cold start, not counted: " + coldTimes + ".");
 				lines.Add("");
 				return lines.ToArray();
 			}
@@ -147,26 +152,58 @@ namespace Chummer.GoldenMaster.Tests
 				return timing;
 			}
 
+			// The median of three: one opening varied by up to 25 % between runs.
+			private string OpenRow(string path)
+			{
+				double[] times = new double[3];
+				int dialogs = 0;
+				for (int i = 0; i < times.Length; i++)
+				{
+					string failure = Open(path, out times[i], out dialogs);
+					if (failure != null)
+						return "| " + path + " | " + failure + " | " + dialogs + " |";
+				}
+
+				Array.Sort(times);
+				return "| " + path + " | " + Ms(times[1]) + " | " + dialogs + " |";
+			}
+
 			// - from the end of Character.Load to the opened form, Show and the form's Load included
 			// - a dialog during Load counts: FormHost dismisses it at once
-			// - culture en-US in every language: FormHost sets it on its thread
-			private static string OpenRow(string path)
+			// - null when the form opened, else why not
+			private string Open(string path, out double opened, out int dialogs)
 			{
-				Stopwatch watch = new Stopwatch();
-				double opened = 0;
-				FormHost.Result result = FormHost.Shared.Open(path,
-					(form, character) =>
-					{
-						opened = watch.Elapsed.TotalMilliseconds;
-						return null;
-					},
-					loaded: character => watch.Start());
+				opened = 0;
+				dialogs = 0;
+				if (hung)
+					return "not run: an earlier form hung";
 
-				string time = result.Error != null
-					? "failed: " + result.Error.GetType().Name
-					: Ms(opened);
-				return "| " + path + " | " + time + " | " + result.DialogTitles.Length + " |";
+				Stopwatch watch = new Stopwatch();
+				double elapsed = 0;
+				FormHost.Result result;
+				try
+				{
+					result = FormHost.Shared.Open(path,
+						(form, character) =>
+						{
+							elapsed = watch.Elapsed.TotalMilliseconds;
+							return null;
+						},
+						loaded: character => watch.Start());
+				}
+				// A hung form ends FormHost for this domain: the rest is reported, not thrown.
+				catch (TimeoutException)
+				{
+					hung = true;
+					return "failed: hung";
+				}
+
+				opened = elapsed;
+				dialogs = result.DialogTitles.Length;
+				return result.Error != null ? "failed: " + result.Error.GetType().Name : null;
 			}
+
+			private bool hung;
 
 			private static string Row(string label, double total, int count)
 			{
