@@ -1,6 +1,5 @@
 # Prints what the Windows event log and the golden master's crash log recorded about crashed test hosts.
 # - blame names the test, these entries name the faulting module or the managed stack
-# - the event log has no stack for an exception that killed a thread of an unloading domain
 # - runs under Windows PowerShell 5.1 and PowerShell 7
 
 param(

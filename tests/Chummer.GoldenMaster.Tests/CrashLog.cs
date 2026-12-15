@@ -57,7 +57,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 		}
 
-		// - mscoree.idl order: only the slots up to GetDefaultDomain matter
+		// mscoree.idl order: only the slots up to GetDefaultDomain matter.
 		[ComImport, Guid("CB2F6722-AB3A-11D2-9C40-00C04FA30A3E"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 		private interface ICorRuntimeHost
 		{
