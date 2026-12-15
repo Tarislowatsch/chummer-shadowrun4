@@ -23,6 +23,7 @@ namespace Chummer.Tests.Consumption.Fields
 
 			Assert.Equal("X.M", write.Member);
 			Assert.Equal(5, write.Line);
+			Assert.Equal("objNode[\"bonus\"].InnerText = \"\";", write.Text);
 		}
 
 		[Theory]
@@ -51,6 +52,20 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("objText.InsertData(0, \"x\");")]
 		[InlineData("objText.DeleteData(0, 1);")]
 		[InlineData("objText.ReplaceData(0, 1, \"x\");")]
+		[InlineData("objElement.RemoveAllAttributes();")]
+		[InlineData("objElement.IsEmpty = true;")]
+		[InlineData("objNavigator.OuterXml = \"<a/>\";")]
+		[InlineData("objNavigator.SetValue(\"x\");")]
+		[InlineData("objNavigator.SetTypedValue(1);")]
+		[InlineData("objNavigator.DeleteSelf();")]
+		[InlineData("objNavigator.DeleteRange(objLast);")]
+		[InlineData("objNavigator.ReplaceSelf(\"<a/>\");")]
+		[InlineData("objNavigator.ReplaceRange(objLast);")]
+		[InlineData("objNavigator.AppendChildElement(\"\", \"a\", \"\", \"x\");")]
+		[InlineData("objNavigator.PrependChildElement(\"\", \"a\", \"\", \"x\");")]
+		[InlineData("objNavigator.InsertElementAfter(\"\", \"a\", \"\", \"x\");")]
+		[InlineData("objNavigator.InsertElementBefore(\"\", \"a\", \"\", \"x\");")]
+		[InlineData("objNavigator.CreateAttributes();")]
 		public void FindsEachKindOfWrite(string line)
 		{
 			Assert.Single(Writes(line));
@@ -64,6 +79,9 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("objNode[\"name\"].Value = \"x\";")]
 		[InlineData("objNode.Attributes[\"select\"].Value = \"x\";")]
 		[InlineData("objQuality[\"name\"].Value = \"x\";")]
+		[InlineData("_nodBonus.Value = \"x\";")]
+		[InlineData("objXml.SelectSingleNode(\"x\").Value = \"x\";")]
+		[InlineData("((XmlAttribute)objNode).Value = \"x\";")]
 		public void FindsAValueOnAnXmlReceiver(string line)
 		{
 			Assert.Single(Writes(line));
@@ -74,6 +92,7 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("nudBPAttribute.Value = 10;")]
 		[InlineData("_objCharacter.BOD.Value += 1;")]
 		[InlineData("objNoneItem.Value = \"x\";")]
+		[InlineData("if (objXmlNode != null) nudBOD.Value = 1;")]
 		public void IgnoresAValueOnOtherReceivers(string line)
 		{
 			Assert.Empty(Writes(line));
@@ -84,7 +103,11 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("lstItems.RemoveAll(objItem => objItem.Value == \"\");")]
 		[InlineData("// objNode[\"bonus\"].InnerText = \"\";")]
 		[InlineData("string s = \"objNode.InnerText = x; objNode.AppendChild(y);\";")]
-		public void IgnoresReadsListsCommentsAndLiterals(string line)
+		[InlineData("objRegistry.SetValue(\"a\", \"b\");")]
+		[InlineData("key.SetValue(\"a\", \"b\");")]
+		[InlineData("lstItems.Remove(objItem);")]
+		[InlineData("lstItems.RemoveAt(0);")]
+		public void IgnoresReadsListsRegistryCommentsAndLiterals(string line)
 		{
 			Assert.Empty(Writes(line));
 		}
@@ -97,6 +120,24 @@ namespace Chummer.Tests.Consumption.Fields
 				"\t.InnerText = \"\";"));
 
 			Assert.Equal(6, write.Line);
+			Assert.Equal("objXmlMetatypeQuality[\"bonus\"] .InnerText = \"\";", write.Text);
+		}
+
+		[Fact]
+		public void FindsAWriteBrokenAfterTheDot()
+		{
+			Assert.Equal(5, Assert.Single(Writes("objNode.", "\tInnerText = \"\";")).Line);
+		}
+
+		[Fact]
+		public void FindsAValueSplitOverLines()
+		{
+			DataDocumentWriters.Write write = Assert.Single(Writes(
+				"objXmlDocument",
+				"	.SelectSingleNode(\"x\")",
+				"	.Value = \"x\";"));
+
+			Assert.Equal(7, write.Line);
 		}
 	}
 }
