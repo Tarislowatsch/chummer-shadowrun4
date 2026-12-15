@@ -54,7 +54,15 @@ Patch(language, "UpdateControls", @"UpdateControls\((\w+)\);", "UpdateControls($
 Patch("Program.cs", "registry at start", @"(ObsoleteRegistryValues\.DeleteFromCurrentUser|InstallFolder\.WarnIfReadOnly)\(\);",
 	"if (System.OperatingSystem.IsWindows()) $1();");
 
-string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start" };
+// - the recently-used list writes without a catch: off Windows it keeps nothing instead
+// - frmMain reads it on opening: without this the main window throws
+string options = Path.Combine("Infrastructure", "GlobalOptions.cs");
+Patch(options, "registry mru", @"(?m)^(\t+)(RegistryKey objRegistry = Registry\.CurrentUser\.CreateSubKey\(""Software\\\\Chummer""\);)(?=\r?\n\s*int i = 0;)",
+	"$1if (Registry.CurrentUser == null)\n$1\treturn;\n$1$2");
+Patch(options, "registry mru", @"(?m)^(\t+)(RegistryKey objRegistry = Registry\.CurrentUser\.CreateSubKey\(""Software\\\\Chummer""\);)(\r?\n)(\s*List<string> lstFiles = new List<string>\(\);)",
+	"$4$3$1if (Registry.CurrentUser == null)\n$1\treturn lstFiles;\n$1$2");
+
+string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start", "registry mru" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
 string missing = string.Join(", ", rules.Where(rule => !hits.ContainsKey(rule)));
