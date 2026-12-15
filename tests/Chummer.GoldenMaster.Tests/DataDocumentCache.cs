@@ -47,7 +47,7 @@ namespace Chummer.GoldenMaster.Tests
 		internal sealed class SharedDataDocumentWrittenException : Exception
 		{
 			public SharedDataDocumentWrittenException(string[] fileNames)
-				: base("Shared data documents differ from a fresh build, a write or a broken file: "
+				: base("Shared data documents differ from a fresh build (a write or a broken file): "
 					+ string.Join(", ", fileNames) + ".")
 			{
 			}
