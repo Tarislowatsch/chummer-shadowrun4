@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Spike: loads and prints every fixture with the net10 build, compares with the net48 baselines.
+       - usage in Program.cs
+       - the net10 build of Chummer/ is its reference -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Chummer.Net10\Chummer.Net10.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- XmlManager finds custom data only in its data directory, as in the golden master. -->
+    <Content Include="..\tests\fixtures\characters\10 Mercs\custom_*.xml" Link="data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

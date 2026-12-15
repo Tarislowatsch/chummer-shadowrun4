@@ -8,6 +8,13 @@
         "dotnet-stryker"
       ],
       "rollForward": false
+    },
+    "majorsilence.forms.migrator": {
+      "version": "26.11.20",
+      "commands": [
+        "majorsilence-migrate"
+      ],
+      "rollForward": false
     }
   }
 }

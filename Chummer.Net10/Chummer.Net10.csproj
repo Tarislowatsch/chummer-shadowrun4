@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Spike: Chummer/ on net10.0 with Majorsilence.Forms, without a maintained copy.
+       - each build translates Chummer/ into migrated/ with majorsilence-migrate, then PostMigrate.cs
+       - not part of ChummerCS.sln: the net48 build and CI stay untouched -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Chummer</RootNamespace>
+    <AssemblyName>Chummer</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <SourceDir>$(MSBuildThisFileDirectory)..\Chummer\</SourceDir>
+    <MigratedRoot>$(MSBuildThisFileDirectory)migrated\</MigratedRoot>
+    <MigratedDir>$(MigratedRoot)Chummer\</MigratedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Spike\**\*.cs" />
+    <PackageReference Include="Majorsilence.Forms" Version="26.11.20" />
+    <PackageReference Include="Majorsilence.Forms.Avalonia" Version="26.11.20" />
+    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- Runtime content as in Chummer.csproj, read from Application.StartupPath. -->
+  <ItemGroup>
+    <Content Include="$(SourceDir)data\**\*.xml;$(SourceDir)data\**\*.xsd" Link="data\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(SourceDir)lang\**\*.xml;$(SourceDir)lang\**\*.xsd" Link="lang\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(SourceDir)sheets\**\*.xsl;$(SourceDir)sheets\**\*.xslt" Link="sheets\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(SourceDir)export\**\*.xsl;$(SourceDir)export\**\*.xslt" Link="export\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(SourceDir)settings\**\*.xml" Link="settings\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(SourceDir)changelog.txt" Link="changelog.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- - a fresh copy each build: the migrator rewrites in place
+       - the icons travel along: Resources.resx links them by relative path -->
+  <Target Name="MigrateSources" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <_ChummerSource Include="$(SourceDir)**\*.cs;$(SourceDir)**\*.resx;$(SourceDir)**\*.png;$(SourceDir)**\*.settings;$(SourceDir)Chummer.csproj;$(SourceDir)app.config"
+                      Exclude="$(SourceDir)obj\**;$(SourceDir)bin\**" />
+    </ItemGroup>
+    <RemoveDir Directories="$(MigratedRoot)" />
+    <Copy SourceFiles="@(_ChummerSource)" DestinationFiles="@(_ChummerSource->'$(MigratedDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Exec Command="dotnet tool restore" WorkingDirectory="$(MSBuildThisFileDirectory).." StandardOutputImportance="low" />
+    <Exec Command="dotnet majorsilence-migrate &quot;$(MigratedDir)Chummer.csproj&quot; --engine roslyn --no-backup --no-report" StandardOutputImportance="high" />
+    <Exec Command="dotnet run --file &quot;$(MSBuildThisFileDirectory)build\PostMigrate.cs&quot; -- &quot;$(MigratedDir.TrimEnd('\'))&quot;" />
+    <ItemGroup>
+      <Compile Include="$(MigratedDir)**\*.cs" Exclude="$(MigratedDir)InheritedListView.cs;$(MigratedDir)obj\**" />
+      <EmbeddedResource Include="$(MigratedDir)**\*.resx" Exclude="$(MigratedDir)obj\**;$(MigratedDir)Properties\Resources.resx" />
+      <!-- - no Resources.cs beside it: the name would follow the path under migrated/ -->
+      <EmbeddedResource Include="$(MigratedDir)Properties\Resources.resx" LogicalName="Chummer.Properties.Resources.resources" />
+    </ItemGroup>
+  </Target>
+
+</Project>
