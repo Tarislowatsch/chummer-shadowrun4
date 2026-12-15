@@ -26,7 +26,7 @@ namespace Chummer.Tests.Consumption.Fields
 			DataDocument,
 		}
 
-		// - the target is classified by hand: it cannot be read off the source
+		// - the target is classified by hand: only a Clone target is checked against the code
 		// - the fingerprint fails when a classified write is swapped for another
 		public sealed class Pin
 		{
@@ -46,11 +46,12 @@ namespace Chummer.Tests.Consumption.Fields
 
 		public sealed class Write
 		{
-			public Write(string file, int line, string member, string text)
+			public Write(string file, int line, string member, string receiver, string text)
 			{
 				File = file;
 				Line = line;
 				Member = member;
+				Receiver = receiver;
 				Text = text;
 			}
 
@@ -59,6 +60,9 @@ namespace Chummer.Tests.Consumption.Fields
 			public int Line { get; }
 
 			public string Member { get; }
+
+			// Literals dropped, whitespace removed.
+			public string Receiver { get; }
 
 			// - the whole lines from receiver to write, literals kept, whitespace collapsed
 			// - any edit on those lines moves the fingerprint
@@ -131,9 +135,74 @@ namespace Chummer.Tests.Consumption.Fields
 				string text = Regex.Replace(
 					string.Join(" ", source.Code.Skip(first).Take(last - first + 1)), @"\s+", " ").Trim();
 
-				yield return new Write(fileName, last + 1, members[last], text);
+				yield return new Write(fileName, last + 1, members[last], receiver, text);
 			}
 		}
+
+		// - true when the last assignment to the receiver's variable in its member calls Clone()
+		// - that assignment must run on every path to the write: a branch reads as no clone
+		// - single-line assignments only: a wrapped one reads as no clone
+		public static bool WritesToAClone(SourceLines source, Write write)
+		{
+			Match root = ReceiverRoot.Match(write.Receiver);
+			if (!root.Success)
+				return false;
+
+			Regex assignment = new Regex(@"(?<![\w.])" + root.Groups[1].Value + @"\s*=(?!=)(?<value>[^;]*)");
+			string[] members = SourceMembers.EnclosingMembers(source);
+			int depth = 0;
+			for (int i = write.Line - 1; i >= 0 && members[i] == write.Member; i--)
+			{
+				string line = source.Bare[i];
+				Match match = assignment.Matches(line).Cast<Match>().LastOrDefault();
+				if (match != null)
+				{
+					string before = line.Substring(0, match.Index);
+					string value = match.Groups["value"].Value;
+					return depth + Nesting(line.Substring(match.Index)) <= 0
+						&& !ControlHeader.IsMatch(before)
+						&& !IsBracelessHeader(source.Bare, i)
+						&& !value.Contains("?")
+						&& CloneCall.IsMatch(value);
+				}
+
+				depth += Nesting(line);
+			}
+
+			return false;
+		}
+
+		// Blocks closed minus blocks opened: above zero, the text sits in a block the write is not in.
+		private static int Nesting(string text)
+		{
+			return text.Count(c => c == '}') - text.Count(c => c == '{');
+		}
+
+		// The nearest code line above is an if, else or loop without a brace of its own.
+		private static bool IsBracelessHeader(string[] lines, int index)
+		{
+			for (int i = index - 1; i >= 0; i--)
+			{
+				string line = lines[i].Trim();
+				if (line.Length == 0)
+					continue;
+				return ControlHeader.IsMatch(line) && !line.EndsWith("{") && !line.EndsWith(";")
+					&& !line.EndsWith("}");
+			}
+
+			return false;
+		}
+
+		private static readonly Regex ControlHeader =
+			new Regex(@"(?<![\w.])(?:if|else|for|foreach|while)(?!\w)", RegexOptions.Compiled);
+
+		// - a variable or an indexer below it: both stay inside the cloned subtree
+		// - a member like .ParentNode may leave it
+		private static readonly Regex ReceiverRoot =
+			new Regex(@"^(\w+)(?:\[\])*$", RegexOptions.Compiled);
+
+		private static readonly Regex CloneCall =
+			new Regex(@"\.Clone(?:Node)?\(\w*\)\s*$", RegexOptions.Compiled);
 
 		// - walks back over names, dots, line breaks around a dot and balanced (…) or […]
 		// - a cast like ((XmlAttribute)objNode).Value keeps its parentheses
@@ -212,10 +281,8 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "Skill.Load", new Pin(Target.SaveFile, 1, "C832F1F736A45D3E") },
 				{ "Weapon.Load", new Pin(Target.SaveFile, 3, "36D8704A18F4F516") },
 
+				{ "frmCreate.cmdDeleteQuality_Click", new Pin(Target.Clone, 1, "C8A32E47C452E21F") },
 				{ "frmSelectQuality.frmSelectQuality_Load", new Pin(Target.Clone, 1, "6A35F0ABAEC842D7") },
-
-				// - empties the bonus of a quality in qualities.xml
-				{ "frmCreate.cmdDeleteQuality_Click", new Pin(Target.DataDocument, 1, "C8A32E47C452E21F") },
 			};
 
 		public static IReadOnlyList<Write> All => Cached.Value;
