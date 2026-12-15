@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 string root = args[0];
 var hits = new Dictionary<string, int>();
 
-// Two rules also match the untranslated text: an idle migrator must fail here.
+// UpdateControls also matches the untranslated text: an idle migrator must fail here.
 if (!File.ReadAllText(Path.Combine(root, "Program.cs")).Contains("using Majorsilence.Forms;"))
 {
 	Console.Error.WriteLine("PostMigrate: Program.cs is not migrated, majorsilence-migrate did nothing");
@@ -28,6 +28,12 @@ void Patch(string relativePath, string rule, string pattern, string replacement)
 	hits[rule] = hits.GetValueOrDefault(rule) + count;
 }
 
+// - the migrator puts a using alias after top-level delegates, where C# rejects it
+foreach (string file in Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories))
+	Patch(Path.GetRelativePath(root, file), "late using alias",
+		@"\A((?:(?!namespace )[\s\S])*?\r?\n(?:public )?delegate [^\n]*\n[\s\S]*?)(using \w+ = [\w.]+;\r?\n)",
+		"$2$1");
+
 foreach (string file in Directory.EnumerateFiles(root, "*.Designer.cs", SearchOption.AllDirectories))
 {
 	string relative = Path.GetRelativePath(root, file);
@@ -43,11 +49,7 @@ Patch(language, "UpdateControls", @"private void UpdateControls\(Control objPare
 Patch(language, "UpdateControls", @"objParent\.Controls\.OfType", "objControls.OfType");
 Patch(language, "UpdateControls", @"UpdateControls\((\w+)\);", "UpdateControls($1.Controls);");
 
-// - the migrator misses the global:: spelling: images must come back as Majorsilence types
-Patch(Path.Combine("Properties", "Resources.Designer.cs"), "resource manager",
-	@"global::System\.Resources\.ResourceManager", "global::Majorsilence.Forms.ComponentResourceManager");
-
-string[] rules = { "check events", "UpdateControls", "resource manager" };
+string[] rules = { "late using alias", "check events", "UpdateControls" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
 string missing = string.Join(", ", rules.Where(rule => !hits.ContainsKey(rule)));

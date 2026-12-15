@@ -20,7 +20,7 @@ static class Probe
 	static int Main(string[] args)
 	{
 		// Only Windows has a registry to isolate.
-		if (OperatingSystem.IsWindows())
+		if (System.OperatingSystem.IsWindows())
 			IsolateCurrentUserRegistry();
 		string root = args[0];
 		string chars = Path.Combine(root, "tests", "fixtures", "characters");

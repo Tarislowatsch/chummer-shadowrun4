@@ -50,7 +50,7 @@
     <RemoveDir Directories="$(MigratedRoot)" />
     <Copy SourceFiles="@(_ChummerSource)" DestinationFiles="@(_ChummerSource->'$(MigratedDir)%(RecursiveDir)%(Filename)%(Extension)')" />
     <Exec Command="dotnet tool restore" WorkingDirectory="$(MSBuildThisFileDirectory).." StandardOutputImportance="low" />
-    <Exec Command="dotnet majorsilence-migrate &quot;$(MigratedDir)Chummer.csproj&quot; --engine roslyn --no-backup --no-report" StandardOutputImportance="high" />
+    <Exec Command="dotnet majorsilence-migrate &quot;$(MigratedDir)Chummer.csproj&quot; --no-backup --no-report" StandardOutputImportance="low" />
     <Exec Command="dotnet run --file &quot;$(MSBuildThisFileDirectory)build\PostMigrate.cs&quot; -- &quot;$(MigratedDir.TrimEnd('\'))&quot;" />
     <ItemGroup>
       <Compile Include="$(MigratedDir)**\*.cs" Exclude="$(MigratedDir)InheritedListView.cs;$(MigratedDir)obj\**" />
