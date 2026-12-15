@@ -6,6 +6,7 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
+	[Collection(AppHost.Collection)]
 	public class FormResourcesTests
 	{
 		// - ComponentResourceManager looks for "<type>.resources", the folder plays no part
