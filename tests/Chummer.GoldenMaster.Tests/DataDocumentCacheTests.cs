@@ -64,6 +64,23 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void ACustomEntryNamedLikeADataEntryIsDropped()
+		{
+			WriteCustomBook("Arsenal");
+			try
+			{
+				XmlNodeList arsenal = XmlManager.Instance.Load("books.xml").SelectNodes("/chummer/books/book[name = \"Arsenal\"]");
+
+				Assert.Equal(1, arsenal.Count);
+				Assert.Equal("AR", arsenal[0]["code"].InnerText);
+			}
+			finally
+			{
+				File.Delete(CustomBooksPath);
+			}
+		}
+
+		[Fact]
 		public void TheImprovementsFileTakesNoCustomFile()
 		{
 			File.WriteAllText(CustomImprovementsPath, "<chummer><improvements><improvement>"
