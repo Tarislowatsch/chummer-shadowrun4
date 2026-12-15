@@ -71,22 +71,6 @@ jobs:
       - name: Run tests
         run: dotnet test tests/Chummer.Tests/Chummer.Tests.csproj --configuration ${{ matrix.configuration }} --no-build --no-restore
 
-      - name: Enable test host crash dumps
-        shell: pwsh
-        run: ./tools/ci/EnableCrashDumps.ps1
-
-      - name: TEMPORARY dump self-test
-        shell: pwsh
-        run: |
-          ./tools/ci/EnableCrashDumps.ps1 -Processes powershell.exe
-          powershell.exe -NoProfile -Command "[Threading.Thread]::new([Threading.ThreadStart]{ throw 'probe' }).Start(); Start-Sleep 30"
-          Write-Host "powershell.exe exit $LASTEXITCODE"
-          Start-Sleep 15
-          Get-ChildItem $env:RUNNER_TEMP/crash-dumps | Format-Table Name, Length -AutoSize | Out-String | Write-Host
-          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-5) } -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -in 'Application Error', '.NET Runtime', 'Windows Error Reporting' } | Format-List TimeCreated, ProviderName, Id, Message | Out-String | Write-Host
-          if (-not (Get-ChildItem $env:RUNNER_TEMP/crash-dumps -Filter 'powershell.exe*.dmp')) { throw 'WER wrote no dump.' }
-          Remove-Item $env:RUNNER_TEMP/crash-dumps/powershell.exe*.dmp
-
       # - loads and prints every fixture character through the application
       # - four test processes at once: docs/BUILDING.md, "Golden master in parts"
       # - the form net runs in the form-net job below
@@ -117,14 +101,6 @@ jobs:
         with:
           name: golden-master-blame-${{ matrix.configuration }}
           path: tests/Chummer.GoldenMaster.Tests/bin/${{ matrix.configuration }}/net48-*-results/
-          if-no-files-found: ignore
-          retention-days: 14
-
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: test-host-dumps-${{ matrix.configuration }}
-          path: ${{ runner.temp }}/crash-dumps/
           if-no-files-found: ignore
           retention-days: 14
 
@@ -202,10 +178,6 @@ jobs:
       - name: Build
         run: msbuild ChummerCS.sln -restore /p:Configuration=Debug /p:Platform=x86 /nologo /verbosity:minimal /consoleloggerparameters:Summary
 
-      - name: Enable test host crash dumps
-        shell: pwsh
-        run: ./tools/ci/EnableCrashDumps.ps1
-
       # job-total is the shard count: the matrix above is its only source.
       - name: Run the form net
         env:
@@ -227,14 +199,6 @@ jobs:
         if: failure()
         shell: pwsh
         run: ./tools/ci/TestHostCrashes.ps1
-
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: test-host-dumps-form-net-${{ matrix.shard }}
-          path: ${{ runner.temp }}/crash-dumps/
-          if-no-files-found: ignore
-          retention-days: 14
 
   # Report only for now: docs/BUILDING.md, "Diff coverage"
   diff-coverage:
