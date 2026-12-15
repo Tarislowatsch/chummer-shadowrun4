@@ -6,7 +6,7 @@ using Chummer.Tests.Kernel;
 
 namespace Chummer.Tests.Consumption.Fields
 {
-	// - XmlManager.Load hands out its cache: a write to a data node lasts the whole session
+	// - XmlManager.Load shares its documents: see DataDocumentCache in the golden master
 	// - every DOM write in the app is pinned per member: a new one must be placed
 	// - blind to ".Value =" or SetValue on a receiver not named like XML
 	public static class DataDocumentWriters

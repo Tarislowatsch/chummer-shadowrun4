@@ -12,12 +12,15 @@ namespace Chummer.GoldenMaster.Tests
 			Path.Combine(AppHost.AppDirectory, "data", "custom_cachetest_books.xml");
 		private static readonly string CustomImprovementsPath =
 			Path.Combine(AppHost.AppDirectory, "data", "custom_cachetest_improvements.xml");
+		private static readonly string OverrideBooksPath =
+			Path.Combine(AppHost.AppDirectory, "data", "override_cachetest_books.xml");
 
 		// - a killed run skips the finally blocks below and leaves the files behind
 		public DataDocumentCacheTests()
 		{
 			File.Delete(CustomBooksPath);
 			File.Delete(CustomImprovementsPath);
+			File.Delete(OverrideBooksPath);
 		}
 
 		[Fact]
@@ -51,7 +54,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.NotNull(Book("Cache Test Old"));
 				DateTime written = File.GetLastWriteTimeUtc(CustomBooksPath);
 				WriteCustomBook("Cache Test New");
-				// Two writes can fall into one clock tick.
+				// Same length: only the write time tells the two apart.
 				File.SetLastWriteTimeUtc(CustomBooksPath, written.AddMinutes(1));
 
 				Assert.Null(Book("Cache Test Old"));
@@ -140,11 +143,67 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
-		public void AFailedLoadLeavesNoEntryToCheck()
+		public void AFailedLoadAddsNoEntry()
 		{
 			Assert.Throws<FileNotFoundException>(() => XmlManager.Instance.Load("cachetest_missing.xml"));
 
 			Assert.DoesNotContain("", DataDocumentCache.FileNames());
+		}
+
+		// A merge that throws comes after the base file: the entry must not exist before it.
+		[Fact]
+		public void ABrokenCustomFileAddsNoEntry()
+		{
+			DataDocumentCache.Forget("books.xml");
+			File.WriteAllText(CustomBooksPath, "<chummer><books>");
+			try
+			{
+				Assert.Throws<XmlException>(() => XmlManager.Instance.Load("books.xml"));
+
+				Assert.DoesNotContain("", DataDocumentCache.FileNames());
+			}
+			finally
+			{
+				File.Delete(CustomBooksPath);
+			}
+			Assert.NotNull(Book("Arsenal"));
+		}
+
+		[Fact]
+		public void AnOverrideFileStaysInTheDocumentUntilItIsRemoved()
+		{
+			Assert.Equal("AR", Book("Arsenal")["code"].InnerText);
+			File.WriteAllText(OverrideBooksPath, "<chummer><books><book><name>Arsenal</name>"
+				+ "<code>CACHETEST</code></book></books></chummer>");
+			try
+			{
+				Assert.Equal("CACHETEST", Book("Arsenal")["code"].InnerText);
+			}
+			finally
+			{
+				File.Delete(OverrideBooksPath);
+			}
+			Assert.Equal("AR", Book("Arsenal")["code"].InnerText);
+		}
+
+		[Fact]
+		public void ARewriteWithinOneTickIsSeenByItsLength()
+		{
+			WriteCustomBook("Cache Test");
+			try
+			{
+				Assert.NotNull(Book("Cache Test"));
+				DateTime written = File.GetLastWriteTimeUtc(CustomBooksPath);
+				WriteCustomBook("Cache Test Longer");
+				File.SetLastWriteTimeUtc(CustomBooksPath, written);
+
+				Assert.Null(Book("Cache Test"));
+				Assert.NotNull(Book("Cache Test Longer"));
+			}
+			finally
+			{
+				File.Delete(CustomBooksPath);
+			}
 		}
 
 		private static void WriteCustomBook(string name)

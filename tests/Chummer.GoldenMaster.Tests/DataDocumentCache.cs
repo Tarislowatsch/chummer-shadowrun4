@@ -43,10 +43,9 @@ namespace Chummer.GoldenMaster.Tests
 			}
 		}
 
-		// A load that threw leaves an entry without a name behind.
 		internal static string[] FileNames()
 		{
-			return Entries().Cast<object>().Select(FileName).Where(name => name != "").ToArray();
+			return Entries().Cast<object>().Select(FileName).ToArray();
 		}
 
 		internal static void Forget(string fileName)

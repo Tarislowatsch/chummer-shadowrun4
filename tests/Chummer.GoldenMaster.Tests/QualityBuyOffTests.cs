@@ -39,7 +39,6 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(0, outcome.ReplacementBonuses);
 		}
 
-		// XmlManager.Load shares the node: a write in the handler would last the session.
 		[Fact]
 		public void BuyingOffKeepsTheBonusInTheDataFile()
 		{

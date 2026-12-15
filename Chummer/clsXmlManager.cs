@@ -49,7 +49,7 @@ namespace Chummer
 			}
 
 			/// <summary>
-			/// XmlDocument that is created by merging the base data file, data translation file and custom files.
+			/// XmlDocument that is created by merging the base data file, override files, data translation file and custom files.
 			/// </summary>
 			public XmlDocument XmlContent
 			{
@@ -64,9 +64,9 @@ namespace Chummer
 			}
 
 			/// <summary>
-			/// Names and write times of the custom files merged into XmlContent.
+			/// Names, lengths and write times of the override and custom files merged into XmlContent.
 			/// </summary>
-			public string CustomFiles { get; set; }
+			public string MergedFiles { get; set; }
 		}
 		
 		static readonly XmlManager _objInstance = new XmlManager();
@@ -104,8 +104,9 @@ namespace Chummer
 			string strPath = Path.Combine(Application.StartupPath, "data");
 			strPath = Path.Combine(strPath, strFileName);
 			DateTime datDate = File.GetLastWriteTime(strPath);
-			string[] lstCustomFiles = CustomFiles(strFileName);
-			string strCustomStamp = Stamp(lstCustomFiles);
+			string[] lstOverrideFiles = MergedFiles("override", strFileName);
+			string[] lstCustomFiles = MergedFiles("custom", strFileName);
+			string strMergedStamp = Stamp(lstOverrideFiles) + Stamp(lstCustomFiles);
 
 			// Look to see if this XmlDocument is already loaded.
 			bool blnFound = false;
@@ -125,14 +126,13 @@ namespace Chummer
 			{
 				// The file was not found in the reference list, so it must be loaded.
 				blnLoadFile = true;
-				_lstXmlDocuments.Add(objReference);
 			}
 			else
 			{
-				// The file was found in the List, so check the last write time and the custom files.
-				if (datDate != objReference.FileDate || strCustomStamp != objReference.CustomFiles)
+				// The file was found in the List, so check the last write time and the merged files.
+				if (datDate != objReference.FileDate || strMergedStamp != objReference.MergedFiles)
 				{
-					// The last write time or the custom files do not match, so it must be reloaded.
+					// The last write time or the merged files do not match, so it must be reloaded.
 					blnLoadFile = true;
 				}
 			}
@@ -158,24 +158,20 @@ namespace Chummer
 					objDoc.DocumentElement.AppendChild(objImported);
 				}
 
-				// Load any override data files the user might have. Do not attempt this if we're loading the Improvements file.
-				if (strFileName != "improvements.xml")
+				// Load any override data files the user might have.
+				foreach (string strFile in lstOverrideFiles)
 				{
-					string strFilePath = Path.Combine(Application.StartupPath, "data");
-					foreach (string strFile in Directory.GetFiles(strFilePath, "override*_" + strFileName))
+					objXmlFile.Load(strFile);
+					objList = objXmlFile.SelectNodes("/chummer/*");
+					foreach (XmlNode objNode in objList)
 					{
-						objXmlFile.Load(strFile);
-						objList = objXmlFile.SelectNodes("/chummer/*");
-						foreach (XmlNode objNode in objList)
+						foreach (XmlNode objType in objNode.ChildNodes)
 						{
-							foreach (XmlNode objType in objNode.ChildNodes)
+							if (objType["name"] != null)
 							{
-								if (objType["name"] != null)
-								{
-									XmlNode objItem = objDoc.SelectSingleNode("/chummer/" + objNode.Name + "/" + objType.Name + "[name = \"" + objType["name"].InnerText.Replace("&amp;", "&") + "\"]");
-									if (objItem != null)
-										objItem.InnerXml = objType.InnerXml;
-								}
+								XmlNode objItem = objDoc.SelectSingleNode("/chummer/" + objNode.Name + "/" + objType.Name + "[name = \"" + objType["name"].InnerText.Replace("&amp;", "&") + "\"]");
+								if (objItem != null)
+									objItem.InnerXml = objType.InnerXml;
 							}
 						}
 					}
@@ -360,8 +356,11 @@ namespace Chummer
 				// Cache the merged document and its relevant information.
 				objReference.FileDate = datDate;
 				objReference.FileName = strFileName;
-				objReference.CustomFiles = strCustomStamp;
+				objReference.MergedFiles = strMergedStamp;
 				objReference.XmlContent = objDoc;
+				// Only now: a merge that threw must not leave an unnamed entry behind.
+				if (!blnFound)
+					_lstXmlDocuments.Add(objReference);
 			}
 
 			// Callers share this document: none may write to it.
@@ -369,21 +368,25 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// The custom data files merged into the given XML file. The Improvements file takes none.
+		/// The override or custom data files merged into the given XML file. The Improvements file takes none.
 		/// </summary>
-		private static string[] CustomFiles(string strFileName)
+		private static string[] MergedFiles(string strPrefix, string strFileName)
 		{
 			if (strFileName == "improvements.xml")
 				return new string[0];
-			return Directory.GetFiles(Path.Combine(Application.StartupPath, "data"), "custom*_" + strFileName);
+			return Directory.GetFiles(Path.Combine(Application.StartupPath, "data"), strPrefix + "*_" + strFileName);
 		}
 
-		// A changed, added or removed custom file invalidates the cached document.
+		// - a changed, added or removed file invalidates the cached document
+		// - a rewrite at the same length within one clock tick goes unseen
 		private static string Stamp(string[] lstFiles)
 		{
 			StringBuilder objStamp = new StringBuilder();
 			foreach (string strFile in lstFiles)
-				objStamp.Append(strFile).Append('|').Append(File.GetLastWriteTimeUtc(strFile).Ticks).Append('\n');
+			{
+				FileInfo objFile = new FileInfo(strFile);
+				objStamp.Append(strFile).Append('|').Append(objFile.Length).Append('|').Append(objFile.LastWriteTimeUtc.Ticks).Append('\n');
+			}
 			return objStamp.ToString();
 		}
 
