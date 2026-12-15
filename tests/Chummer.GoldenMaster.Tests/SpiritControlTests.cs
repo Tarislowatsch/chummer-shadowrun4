@@ -130,7 +130,6 @@ namespace Chummer.GoldenMaster.Tests
 		// - "Wasser" names no critter
 		[Theory]
 		[InlineData("", "Message_SelectCritterType")]
-		[InlineData("Spirit of Water", "file")]
 		[InlineData("Wasser", "Message_UnknownCritterType")]
 		[InlineData("Foo\"", "Message_UnknownCritterType")]
 		public void CreateCritterAfterTyping(string typed, string expected)
@@ -140,6 +139,19 @@ namespace Chummer.GoldenMaster.Tests
 
 			KeyValuePair<string, string>[] ui = UiTexts();
 			Assert.Equal(expected, string.Join(", ", outcome.Select(line => Classify(line, ui, typed))));
+		}
+
+		// - no worker domain: unloading one after the shell's save dialog crashed the test host
+		// - this domain must run en-us, like the worker above
+		[Fact]
+		public void CreateCritterAfterTypingAKnownKindAsksForTheFile()
+		{
+			Assert.Equal("en-us", GlobalOptions.Instance.Language);
+
+			string[] outcome = new TypingProbe().CreateCritterAfterTyping("Spirit of Water");
+
+			KeyValuePair<string, string>[] ui = UiTexts();
+			Assert.Equal("file", string.Join(", ", outcome.Select(line => Classify(line, ui, "Spirit of Water"))));
 		}
 
 		// - a Chummer message is named by its key, with {0} as the typed text

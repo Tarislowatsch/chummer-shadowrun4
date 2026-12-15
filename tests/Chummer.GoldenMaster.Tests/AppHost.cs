@@ -30,6 +30,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		public AppHost()
 		{
+			CrashLog.Register();
 			IsolateCurrentUserRegistry();
 			RedirectStartupPath();
 		}

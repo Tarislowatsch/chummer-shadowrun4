@@ -384,6 +384,10 @@ processes at once, and CI uses it in both build jobs:
   prints the event log entries about the test host: the faulting module and
   exception code of a native crash, or the stack of an unhandled managed
   exception. The blame sequence only names the test that was running.
+- **The golden master logs unhandled exceptions with their stack.** `CrashLog`
+  listens in the test host's default domain and appends to
+  `unhandled-exceptions.log` in the output folder. `TestHostCrashes.ps1` prints
+  every such log. Why the event log is not enough: `CrashLog.cs`.
 - **Required checks are job names.** Branch protection on `main` requires
   `build (Debug)`, `build (Release)` and `form net (0)` to `form net (2)`. The
   shard names come from the matrix. A change to the shard count must update
