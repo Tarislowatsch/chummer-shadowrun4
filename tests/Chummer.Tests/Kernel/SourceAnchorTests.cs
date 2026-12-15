@@ -30,13 +30,14 @@ namespace Chummer.Tests.Kernel
 		}
 
 		// - "test file name" -> uses, exact: each searches by name and survives a move into a folder
-		// - a new use in the same file, such as a fixed path, raises the count
+		// - a second use in the same file raises the count
+		// - blind to a path inside one literal, like "Chummer/Program.cs"
 		private static readonly IReadOnlyDictionary<string, int> KnownFileNames =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
-				// - finds Program.cs in any folder, and names it in the failure message
+				// - finds Program.cs in any folder
 				{ "CrashHandlerTests.cs Program.cs", 2 },
-				// - skips the list's own file, and proves the scan reached a real one
+				// - skips the list's own file
 				{ "ObsoleteRegistryValuesTests.cs clsObsoleteRegistryValues.cs", 1 },
 				{ "ObsoleteRegistryValuesTests.cs clsOptions.cs", 1 },
 			};
@@ -59,7 +60,7 @@ namespace Chummer.Tests.Kernel
 				.GroupBy(key => key, StringComparer.Ordinal)
 				.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal);
 
-			PinReport.AssertEqual("Application file names in test code (key by type or member)", 
+			PinReport.AssertEqual("Application file names in test code (key by type or member)",
 				KnownFileNames, names);
 		}
 

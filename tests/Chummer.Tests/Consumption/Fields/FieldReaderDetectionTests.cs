@@ -174,7 +174,7 @@ namespace Chummer.Tests.Consumption.Fields
 				"metamagics/metamagic", "required/allof", new SourceAnchor("frmSelectMetamagic.RequirementMet", "Read()"),
 				FieldReaders.ReadStyle.PathLiterals);
 
-			// - the type is the file's stem here, the consumer sits in its class's file
+			// - the type is the file's stem here
 			Assert.Equal(
 				new[] { "frmSelectMetamagic.cs:12", "frmSelectMetamagic.cs:20", "frmSelectSpell.cs:30",
 					"frmSelectSpell.cs:31", "frmCreate.cs:41", "clsLog.cs:51" },
@@ -187,6 +187,39 @@ namespace Chummer.Tests.Consumption.Fields
 						site => site.Substring(0, site.IndexOf('.')),
 						anchor => anchor.Member.Substring(0, anchor.Member.IndexOf('.')) + ".cs:1")
 					.Select(literal => literal.Site));
+		}
+
+		// - the consumer's class is nested: only the outermost type ties it to the literal
+		[Fact]
+		public void AConsumerInANestedClassListsItsOuterTypesLiterals()
+		{
+			SourceLines source = SourceLines.Of(new[]
+			{
+				"public class Outer",
+				"{",
+				"	public class Inner",
+				"	{",
+				"		public void Read(XmlNode objXmlQuality)",
+				"		{",
+				"			Check(objXmlQuality);",
+				"		}",
+				"	}",
+				"	public void Show()",
+				"	{",
+				"		string strPath = \"required/oneof/quality\";",
+				"	}",
+				"}",
+			});
+			SourceCorpus.SourceFile file = new SourceCorpus.SourceFile("x.cs", source);
+			string[] types = SourceMembers.OutermostTypes(source);
+			FieldReaders.RequirementReader reader = new FieldReaders.RequirementReader("qualities.xml",
+				"qualities/quality", "required/oneof", new SourceAnchor("Inner.Read", "Check(objXmlQuality)"),
+				FieldReaders.ReadStyle.NameDispatch);
+
+			Assert.Empty(FieldReaders.UnlistedRequirementLiterals(NameLookups.LiteralsIn("x.cs", source), new[] { reader },
+				new Dictionary<string, string>(),
+				site => types[int.Parse(site.Substring(site.IndexOf(':') + 1)) - 1],
+				anchor => SourceAnchors.Resolve(anchor, new[] { file }).Site));
 		}
 
 		private static readonly string[] ConsumerSource =

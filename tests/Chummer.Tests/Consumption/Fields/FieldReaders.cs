@@ -206,7 +206,7 @@ namespace Chummer.Tests.Consumption.Fields
 				.Any(mention => !IsListed(typeAt(literal.Site), mention, all, extraReaders)));
 		}
 
-		private static bool IsListed(string type, RequirementMention mention, 
+		private static bool IsListed(string type, RequirementMention mention,
 			(RequirementReader Reader, string Type)[] readers,
 			IReadOnlyDictionary<string, string> extraReaders)
 		{
