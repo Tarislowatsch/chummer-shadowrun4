@@ -174,10 +174,12 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.Equal("AR", Book("Arsenal")["code"].InnerText);
 			File.WriteAllText(OverrideBooksPath, "<chummer><books><book><name>Arsenal</name>"
-				+ "<code>CACHETEST</code></book></books></chummer>");
+				+ "<code>CACHETEST</code></book><book><name>Cache Test</name><code>CACHETEST</code></book></books></chummer>");
 			try
 			{
 				Assert.Equal("CACHETEST", Book("Arsenal")["code"].InnerText);
+				// An override only replaces: read as a custom file it would add this one.
+				Assert.Null(Book("Cache Test"));
 			}
 			finally
 			{
