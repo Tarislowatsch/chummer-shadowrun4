@@ -107,7 +107,7 @@ namespace Chummer.Tests.Consumption.Fields
 		public void EveryRequirementLiteralBelongsToAListedReader()
 		{
 			string[] unlisted = FieldReaders.UnlistedRequirementLiterals(NameLookups.AllLiterals,
-					FieldReaders.Readers, FieldReaders.KnownExtraReaders)
+					FieldReaders.Readers, FieldReaders.KnownExtraReaders, SourceCorpus.TypeAt)
 				.Select(literal => literal.Site + " \"" + literal.Text + "\"")
 				.ToArray();
 
@@ -119,7 +119,7 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			HashSet<string> read = new HashSet<string>(NameLookups.AllLiterals
 				.SelectMany(literal => FieldReaders.RequirementMentionsIn(literal.Text)
-					.Select(mention => literal.File + " " + mention.Display)), StringComparer.Ordinal);
+					.Select(mention => SourceCorpus.TypeAt(literal.Site) + " " + mention.Display)), StringComparer.Ordinal);
 			string[] stale = FieldReaders.KnownExtraReaders.Keys.Where(key => !read.Contains(key)).ToArray();
 
 			FailureReport.AssertNoneInFull("Remove from KnownExtraReaders", stale);
@@ -263,8 +263,8 @@ namespace Chummer.Tests.Consumption.Fields
 			HashSet<string> covered = new HashSet<string>(
 				FieldReaders.HandlerBranches.SelectMany(branch => branch.TextTestSites), StringComparer.Ordinal);
 
-			string[] outside = FieldReaders.TextTestSitesIn(BonusVocabulary.HandlerConsumerFile,
-					SourceCorpus.File(BonusVocabulary.HandlerConsumerFile).Source)
+			string[] outside = FieldReaders.TextTestSitesIn(BonusVocabulary.HandlerConsumer.Name,
+					BonusVocabulary.HandlerConsumer.Source)
 				.Where(site => !covered.Contains(site))
 				.ToArray();
 
@@ -307,12 +307,12 @@ namespace Chummer.Tests.Consumption.Fields
 			FailureReport.AssertNone("No comparison in the branch matches", unhandled);
 		}
 
-		// - key "file text": a line number would break on every unrelated edit above it
+		// - key "type text": a line number would break on every unrelated edit above it
 		// - Commlink prints its matrix condition monitor under the bonus handler's name
 		private static readonly IReadOnlyDictionary<string, int> KnownForeignHandlerLiterals =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
-				{ "clsEquipment.cs \"conditionmonitor\"", 1 },
+				{ "Commlink \"conditionmonitor\"", 1 },
 			};
 
 		[Fact]
@@ -322,7 +322,7 @@ namespace Chummer.Tests.Consumption.Fields
 				KnownForeignHandlerLiterals,
 				FieldReaders.HandlerBranches
 					.SelectMany(branch => FieldReaders.HandlerLiteralsOutsideBranch(NameLookups.AllLiterals, branch))
-					.GroupBy(literal => literal.File + " \"" + literal.Text + "\"", StringComparer.Ordinal)
+					.GroupBy(literal => SourceCorpus.TypeAt(literal.Site) + " \"" + literal.Text + "\"", StringComparer.Ordinal)
 					.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal));
 		}
 

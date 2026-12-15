@@ -13,7 +13,8 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			Dictionary<string, int> actual = ControlTextLookups.All
 				.Where(splice => splice.IsControlText)
-				.GroupBy(splice => splice.File + " " + splice.Expression, StringComparer.Ordinal)
+				.GroupBy(splice => SourceCorpus.TypeAt(splice.File + ":" + splice.Line) + " " + splice.Expression,
+					StringComparer.Ordinal)
 				.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal);
 
 			PinReport.AssertEqual("Control text spliced into XPath literals", ControlTextLookups.KnownControlTextSplices, actual);

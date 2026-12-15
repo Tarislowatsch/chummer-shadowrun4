@@ -81,7 +81,7 @@ namespace Chummer.Tests.Consumption.Fields
 			return Regex.Replace(expression, @"\s+", " ").Trim().Trim('+').Trim();
 		}
 
-		// "file expression" -> splices, exact: each is a '"' away from an XPathException
+		// "type expression" -> splices, exact: each is a '"' away from an XPathException
 		public static readonly IReadOnlyDictionary<string, int> KnownControlTextSplices =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{

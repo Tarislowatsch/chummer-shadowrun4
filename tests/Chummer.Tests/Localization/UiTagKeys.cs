@@ -44,9 +44,9 @@ namespace Chummer.Tests.Localization
 		// One GetString call that takes its key from a Tag.
 		public sealed class Lookup
 		{
-			public Lookup(string file, string argument, int calls, Type reads, string filter, Func<string, bool> accepts)
+			public Lookup(string type, string argument, int calls, Type reads, string filter, Func<string, bool> accepts)
 			{
-				File = file;
+				Class = type;
 				Argument = argument;
 				Calls = calls;
 				Reads = reads;
@@ -54,7 +54,8 @@ namespace Chummer.Tests.Localization
 				Accepts = accepts;
 			}
 
-			public string File { get; }
+			// - the outermost type holding the calls
+			public string Class { get; }
 
 			public string Argument { get; }
 
@@ -74,25 +75,25 @@ namespace Chummer.Tests.Localization
 		// - hand-written: the read type sits in the enclosing loop, not in the call
 		public static readonly IReadOnlyList<Lookup> Lookups = new[]
 		{
-			new Lookup("clsLanguageManager.cs", "lblLabel.Tag.ToString()", 1, typeof(Label), null, Always),
-			new Lookup("clsLanguageManager.cs", "cmdButton.Tag.ToString()", 1, typeof(Button), null, Always),
-			new Lookup("clsLanguageManager.cs", "chkCheckbox.Tag.ToString()", 1, typeof(CheckBox),
+			new Lookup("LanguageManager", "lblLabel.Tag.ToString()", 1, typeof(Label), null, Always),
+			new Lookup("LanguageManager", "cmdButton.Tag.ToString()", 1, typeof(Button), null, Always),
+			new Lookup("LanguageManager", "chkCheckbox.Tag.ToString()", 1, typeof(CheckBox),
 				"contains '_'", tag => tag.Contains("_")),
-			new Lookup("clsLanguageManager.cs", "objHeader.Tag.ToString()", 1, typeof(ColumnHeader), null, Always),
-			new Lookup("clsLanguageManager.cs", "tabPage.Tag.ToString()", 1, typeof(TabPage), null, Always),
+			new Lookup("LanguageManager", "objHeader.Tag.ToString()", 1, typeof(ColumnHeader), null, Always),
+			new Lookup("LanguageManager", "tabPage.Tag.ToString()", 1, typeof(TabPage), null, Always),
 			// - level-0 nodes only: the check takes every level
-			new Lookup("clsLanguageManager.cs", "objNode.Tag.ToString()", 1, typeof(TreeNode),
+			new Lookup("LanguageManager", "objNode.Tag.ToString()", 1, typeof(TreeNode),
 				"starts with 'Node_'", tag => tag.StartsWith("Node_", StringComparison.Ordinal)),
-			new Lookup("clsLanguageManager.cs", "objForm.Tag.ToString()", 1, typeof(Form), null, Always),
-			new Lookup("clsLanguageManager.cs", "tssLabel.Tag.ToString()", 1, typeof(ToolStripStatusLabel), null, Always),
-			new Lookup("ContactControl.cs", "objItem.Tag.ToString()", 1, typeof(ToolStripItem), null, Always),
-			new Lookup("PetControl.cs", "objItem.Tag.ToString()", 1, typeof(ToolStripItem), null, Always),
-			new Lookup("SpiritControl.cs", "objItem.Tag.ToString()", 1, typeof(ToolStripItem), null, Always),
+			new Lookup("LanguageManager", "objForm.Tag.ToString()", 1, typeof(Form), null, Always),
+			new Lookup("LanguageManager", "tssLabel.Tag.ToString()", 1, typeof(ToolStripStatusLabel), null, Always),
+			new Lookup("ContactControl", "objItem.Tag.ToString()", 1, typeof(ToolStripItem), null, Always),
+			new Lookup("PetControl", "objItem.Tag.ToString()", 1, typeof(ToolStripItem), null, Always),
+			new Lookup("SpiritControl", "objItem.Tag.ToString()", 1, typeof(ToolStripItem), null, Always),
 			// - two loops over menu items, two over every context-menu item
-			new Lookup("frmCareer.cs", "objItem.Tag.ToString()", 4, typeof(ToolStripItem), null, Always),
-			new Lookup("frmCreate.cs", "objItem.Tag.ToString()", 4, typeof(ToolStripItem), null, Always),
-			new Lookup("frmMain.cs", "objItem.Tag.ToString()", 3, typeof(ToolStripMenuItem), null, Always),
-			new Lookup("frmMain.cs", "objButton.Tag.ToString()", 3, typeof(ToolStripButton), null, Always),
+			new Lookup("frmCareer", "objItem.Tag.ToString()", 4, typeof(ToolStripItem), null, Always),
+			new Lookup("frmCreate", "objItem.Tag.ToString()", 4, typeof(ToolStripItem), null, Always),
+			new Lookup("frmMain", "objItem.Tag.ToString()", 3, typeof(ToolStripMenuItem), null, Always),
+			new Lookup("frmMain", "objButton.Tag.ToString()", 3, typeof(ToolStripButton), null, Always),
 		};
 
 		private static readonly Regex TagWrite = new Regex(@"(?<![\w.])(?:this\.)?(\w+)\.Tag\s*=(?!=)\s*([^;]*);");

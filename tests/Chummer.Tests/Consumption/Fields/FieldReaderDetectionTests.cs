@@ -55,7 +55,7 @@ namespace Chummer.Tests.Consumption.Fields
 			XmlDocument document = Xml.Parse("<chummer><metamagics><metamagic><name>M</name><required>"
 				+ "<oneof><quality>Q</quality></oneof></required></metamagic></metamagics></chummer>");
 			FieldReaders.RequirementReader powers = new FieldReaders.RequirementReader(
-				"powers.xml", "powers/power", "required/oneof", AnchorIn("frmSelectPower.cs"), FieldReaders.ReadStyle.PathLiterals);
+				"powers.xml", "powers/power", "required/oneof", AnyConsumer, FieldReaders.ReadStyle.PathLiterals);
 
 			FieldReaders.RequirementUse unread = Assert.Single(FieldReaders.UnreadRequirements(
 				FieldReaders.RequirementUsesIn("metamagic.xml", "metamagic.xml", document),
@@ -70,7 +70,7 @@ namespace Chummer.Tests.Consumption.Fields
 			XmlDocument document = Xml.Parse("<chummer><powers><power><name>P</name><required>"
 				+ "<oneof><quality>Q</quality></oneof></required></power></powers></chummer>");
 			FieldReaders.RequirementReader powers = new FieldReaders.RequirementReader(
-				"powers.xml", "powers/power", "required/oneof", AnchorIn("frmSelectPower.cs"), FieldReaders.ReadStyle.PathLiterals);
+				"powers.xml", "powers/power", "required/oneof", AnyConsumer, FieldReaders.ReadStyle.PathLiterals);
 
 			Assert.Empty(FieldReaders.UnreadRequirements(
 				FieldReaders.RequirementUsesIn("custom content/pack/custom_powers.xml", "powers.xml", document),
@@ -171,17 +171,20 @@ namespace Chummer.Tests.Consumption.Fields
 				new NameLookups.Literal("clsLog.cs:51", "required/allof/x"),
 			};
 			FieldReaders.RequirementReader metamagic = new FieldReaders.RequirementReader("metamagic.xml",
-				"metamagics/metamagic", "required/allof", AnchorIn("frmSelectMetamagic.cs"), FieldReaders.ReadStyle.PathLiterals);
+				"metamagics/metamagic", "required/allof", new SourceAnchor("frmSelectMetamagic.RequirementMet", "Read()"),
+				FieldReaders.ReadStyle.PathLiterals);
 
+			// - the type is the file's stem here
 			Assert.Equal(
 				new[] { "frmSelectMetamagic.cs:12", "frmSelectMetamagic.cs:20", "frmSelectSpell.cs:30",
 					"frmSelectSpell.cs:31", "frmCreate.cs:41", "clsLog.cs:51" },
 				FieldReaders.UnlistedRequirementLiterals(literals, new[] { metamagic },
 						new Dictionary<string, string>
 						{
-							{ "frmCreate.cs required/oneof/metatype", "why" },
-							{ "clsLog.cs required", "why" },
-						})
+							{ "frmCreate required/oneof/metatype", "why" },
+							{ "clsLog required", "why" },
+						},
+						site => site.Substring(0, site.IndexOf('.')))
 					.Select(literal => literal.Site));
 		}
 
@@ -211,15 +214,34 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			FieldReaders.RequirementReader reader = new FieldReaders.RequirementReader("qualities.xml",
 				"qualities/quality", "required/oneof",
-				new SourceAnchor("frmSelectQuality.cs", "frmSelectQuality.RequirementMet", snippet),
+				new SourceAnchor("frmSelectQuality.RequirementMet", snippet),
 				FieldReaders.ReadStyle.NameDispatch);
 
-			string actual = FieldReaders.ConsumerFailure(reader, SourceLines.Of(ConsumerSource));
+			string actual = FieldReaders.ConsumerFailure(reader,
+				new[] { new SourceCorpus.SourceFile("frmSelectQuality.cs", SourceLines.Of(ConsumerSource)) });
 
 			if (failure == null)
 				Assert.Null(actual);
 			else
 				Assert.EndsWith(failure, actual);
+		}
+
+		// - the consumer is found by member, in whichever file holds it
+		[Fact]
+		public void AConsumerInAFileUnderAFolderIsFound()
+		{
+			FieldReaders.RequirementReader reader = new FieldReaders.RequirementReader("qualities.xml",
+				"qualities/quality", "required/oneof",
+				new SourceAnchor("frmSelectQuality.RequirementMet", "SelectNodes(\"required/oneof\")"),
+				FieldReaders.ReadStyle.NameDispatch);
+			SourceCorpus.SourceFile other = new SourceCorpus.SourceFile("clsOther.cs",
+				SourceLines.Of(new[] { "public class Other", "{", "}" }));
+
+			Assert.Null(FieldReaders.ConsumerFailure(reader, new[]
+			{
+				other,
+				new SourceCorpus.SourceFile("Forms/frmSelectQuality.cs", SourceLines.Of(ConsumerSource)),
+			}));
 		}
 
 		[Fact]
@@ -599,14 +621,11 @@ namespace Chummer.Tests.Consumption.Fields
 				() => FieldReaders.BranchOf("addskill", "x.cs", SourceLines.Of(HandlerSource)));
 		}
 
-		private static SourceAnchor AnchorIn(string file)
-		{
-			return new SourceAnchor(file, "X.Read", "Read()");
-		}
+		private static readonly SourceAnchor AnyConsumer = new SourceAnchor("X.Read", "Read()");
 
 		private static FieldReaders.RequirementReader Reader(string group, FieldReaders.ReadStyle style)
 		{
-			return new FieldReaders.RequirementReader("qualities.xml", "qualities/quality", group, AnchorIn("frmSelectQuality.cs"), style);
+			return new FieldReaders.RequirementReader("qualities.xml", "qualities/quality", group, AnyConsumer, style);
 		}
 	}
 }

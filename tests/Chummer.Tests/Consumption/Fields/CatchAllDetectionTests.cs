@@ -1,4 +1,5 @@
-﻿using Chummer.Tests.Kernel;
+﻿using System.Linq;
+using Chummer.Tests.Kernel;
 using Xunit;
 
 namespace Chummer.Tests.Consumption.Fields
@@ -8,7 +9,7 @@ namespace Chummer.Tests.Consumption.Fields
 	{
 		private static int Count(params string[] lines)
 		{
-			return CatchAlls.CountIn(SourceLines.Of(lines));
+			return CatchAlls.TypesIn(SourceLines.Of(lines)).Count();
 		}
 
 		[Theory]
@@ -59,6 +60,32 @@ namespace Chummer.Tests.Consumption.Fields
 			Assert.Equal(2, Count(
 				"try { a(); } catch { }",
 				"try { b(); } catch (Exception) { }"));
+		}
+
+		// - the key a split keeps: a nested type's catch-all counts to its outer type
+		[Fact]
+		public void EachCatchAllCountsToItsOutermostType()
+		{
+			Assert.Equal(new[] { "Gear", "Gear", "Weapon" }, CatchAlls.TypesIn(SourceLines.Of(new[]
+			{
+				"namespace Chummer",
+				"{",
+				"	public class Gear",
+				"	{",
+				"		private class Cache",
+				"		{",
+				"			void A() { try { a(); } catch { } }",
+				"		}",
+				"		void B() { try { b(); }",
+				"			catch",
+				"			{ } }",
+				"	}",
+				"	internal static class Weapon",
+				"	{",
+				"		void C() { try { c(); } catch (Exception) { } }",
+				"	}",
+				"}",
+			})));
 		}
 	}
 }

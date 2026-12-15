@@ -91,8 +91,6 @@ namespace Chummer.Tests.Localization
 			public string Argument { get; }
 		}
 
-		private const string LanguageManagerFile = "clsLanguageManager.cs";
-
 		private static readonly Regex QualifiedCall = new Regex(@"\bLanguageManager\.Instance\.GetString\(");
 
 		// - inside LanguageManager the call has no receiver
@@ -106,7 +104,7 @@ namespace Chummer.Tests.Localization
 		public static IEnumerable<Call> CallsIn(string fileName, SourceLines source)
 		{
 			string[] code = source.Code;
-			Regex call = string.Equals(fileName, LanguageManagerFile, StringComparison.Ordinal)
+			Regex call = SourceMembers.DeclaredTypes(source).Contains("LanguageManager")
 				? BareCall
 				: QualifiedCall;
 
@@ -225,12 +223,12 @@ namespace Chummer.Tests.Localization
 					.Select(node => node.Name.ToUpperInvariant())),
 			// Contact.Print
 			Form("\"String_\" + _objContactType.ToString()", "String_", "",
-				"enum ContactType in clsUnique.cs",
-				() => EnumMembers(SourceCorpus.File("clsUnique.cs").Source.JoinedCode,
-					"ContactType")),
+				"enum ContactType",
+				() => EnumMembers(SourceCorpus.Declaring("ContactType").Source.JoinedCode, "ContactType")),
 			// - both inside a try that falls back to the raw value
 			Form("\"String_Attribute\" + _strExtra + \"Short\"", "String_Attribute", "Short",
-				"exempt: inside try, the DisplayName getters in clsUnique.cs", null),
+				"exempt: inside try, Power.FullName and DisplayName of Quality, Spell, TechProgram, TechProgramOption",
+				null),
 			Form("\"String_Attribute\" + _strLocation + \"Short\"", "String_Attribute", "Short",
 				"exempt: inside try, Cyberware.DisplayName", null),
 		};

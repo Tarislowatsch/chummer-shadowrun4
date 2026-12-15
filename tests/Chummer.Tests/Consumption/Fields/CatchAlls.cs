@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Chummer.Tests.Kernel;
@@ -16,51 +15,92 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly Regex CatchAll =
 			new Regex(@"\bcatch\s*(\(\s*(System\s*\.\s*)?Exception(\s+\w+)?\s*\)\s*)?\{");
 
+		// - the outermost type of each catch-all, null outside every type
 		// - public so the detection tests can drive it with hand-built source
-		public static int CountIn(SourceLines source)
+		public static IEnumerable<string> TypesIn(SourceLines source)
 		{
-			return CatchAll.Matches(string.Join("\n", source.Bare)).Count;
+			string bare = string.Join("\n", source.Bare);
+			string[] types = SourceMembers.OutermostTypes(source);
+			int line = 0;
+			int scanned = 0;
+			foreach (Match match in CatchAll.Matches(bare))
+			{
+				for (; scanned < match.Index; scanned++)
+				{
+					if (bare[scanned] == '\n')
+						line++;
+				}
+
+				yield return types[line];
+			}
 		}
 
-		// - "path under Chummer/" -> catch-alls, exact
+		// - outermost type -> catch-alls, exact
 		// - a new catch-all fails here, a removed one must lower its entry
 		public static readonly IReadOnlyDictionary<string, int> KnownCatchAlls =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
-				{ "SpiritControl.cs", 2 },
-				{ "clsCharacter.cs", 67 },
-				{ "clsCommon.cs", 2 },
-				{ "clsEquipment.cs", 221 },
-				{ "clsExpenses.cs", 2 },
-				{ "clsImprovement.cs", 9 },
-				{ "clsLanguageManager.cs", 12 },
-				{ "clsOptions.cs", 88 },
-				{ "clsUnique.cs", 62 },
-				{ "frmCareer.cs", 145 },
-				{ "frmCreate.cs", 175 },
-				{ "frmHistory.cs", 1 },
-				{ "frmMain.cs", 4 },
-				{ "frmMetatype.cs", 4 },
-				{ "frmOptions.cs", 71 },
-				{ "frmPrintMultiple.cs", 1 },
-				{ "frmSelectAdvancedLifestyle.cs", 1 },
-				{ "frmSelectArmor.cs", 5 },
-				{ "frmSelectArmorMod.cs", 1 },
-				{ "frmSelectCritterPower.cs", 3 },
-				{ "frmSelectCyberware.cs", 12 },
-				{ "frmSelectGear.cs", 14 },
-				{ "frmSelectItem.cs", 1 },
-				{ "frmSelectMentorSpirit.cs", 2 },
-				{ "frmSelectPACKSKit.cs", 1 },
-				{ "frmSelectPower.cs", 4 },
-				{ "frmSelectProgram.cs", 5 },
-				{ "frmSelectQuality.cs", 5 },
-				{ "frmSelectSpell.cs", 4 },
-				{ "frmSelectVehicle.cs", 5 },
-				{ "frmSelectVehicleMod.cs", 6 },
-				{ "frmSelectWeapon.cs", 6 },
-				{ "frmTest.cs", 53 },
-				{ "frmViewer.cs", 4 },
+				{ "Armor", 11 },
+				{ "ArmorMod", 11 },
+				{ "Character", 67 },
+				{ "CharacterOptions", 76 },
+				{ "Commlink", 15 },
+				{ "CommonFunctions", 2 },
+				{ "Contact", 7 },
+				{ "CritterPower", 4 },
+				{ "Cyberware", 23 },
+				{ "ExpenseLogEntry", 2 },
+				{ "Gear", 45 },
+				{ "GlobalOptions", 12 },
+				{ "Improvement", 8 },
+				{ "ImprovementManager", 1 },
+				{ "InitiationGrade", 1 },
+				{ "LanguageManager", 12 },
+				{ "Lifestyle", 9 },
+				{ "MartialArt", 1 },
+				{ "MartialArtAdvantage", 1 },
+				{ "MartialArtManeuver", 1 },
+				{ "Metamagic", 2 },
+				{ "OperatingSystem", 12 },
+				{ "Power", 7 },
+				{ "Quality", 4 },
+				{ "Skill", 2 },
+				{ "SkillGroup", 1 },
+				{ "Spell", 7 },
+				{ "Spirit", 6 },
+				{ "SpiritControl", 2 },
+				{ "TechProgram", 11 },
+				{ "TechProgramOption", 7 },
+				{ "Vehicle", 9 },
+				{ "VehicleMod", 15 },
+				{ "Weapon", 31 },
+				{ "WeaponAccessory", 9 },
+				{ "WeaponMod", 31 },
+				{ "frmCareer", 145 },
+				{ "frmCreate", 175 },
+				{ "frmHistory", 1 },
+				{ "frmMain", 4 },
+				{ "frmMetatype", 4 },
+				{ "frmOptions", 71 },
+				{ "frmPrintMultiple", 1 },
+				{ "frmSelectAdvancedLifestyle", 1 },
+				{ "frmSelectArmor", 5 },
+				{ "frmSelectArmorMod", 1 },
+				{ "frmSelectCritterPower", 3 },
+				{ "frmSelectCyberware", 12 },
+				{ "frmSelectGear", 14 },
+				{ "frmSelectItem", 1 },
+				{ "frmSelectMentorSpirit", 2 },
+				{ "frmSelectPACKSKit", 1 },
+				{ "frmSelectPower", 4 },
+				{ "frmSelectProgram", 5 },
+				{ "frmSelectQuality", 5 },
+				{ "frmSelectSpell", 4 },
+				{ "frmSelectVehicle", 5 },
+				{ "frmSelectVehicleMod", 6 },
+				{ "frmSelectWeapon", 6 },
+				{ "frmTest", 53 },
+				{ "frmViewer", 4 },
 			};
 
 		public static IReadOnlyDictionary<string, int> All => Cached.Value;
@@ -68,11 +108,12 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly Lazy<IReadOnlyDictionary<string, int>> Cached =
 			new Lazy<IReadOnlyDictionary<string, int>>(() =>
 			{
-				string root = Path.Combine(DataPaths.RepoRoot, "Chummer") + Path.DirectorySeparatorChar;
 				return SourceCorpus.Files
-					.Select(file => new { Key = file.Path.Substring(root.Length).Replace('\\', '/'), Count = CountIn(file.Source) })
-					.Where(file => file.Count > 0)
-					.ToDictionary(file => file.Key, file => file.Count, StringComparer.Ordinal);
+					.SelectMany(file => TypesIn(file.Source)
+						.Select(type => type
+							?? throw new InvalidOperationException(file.Name + " has a catch-all outside every type")))
+					.GroupBy(type => type, StringComparer.Ordinal)
+					.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal);
 			});
 	}
 }
