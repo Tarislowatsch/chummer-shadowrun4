@@ -39,7 +39,7 @@ namespace Chummer.Tests.Kernel
 				{ "CrashHandlerTests.cs Program.cs", 2 },
 				// - skips the list's own file
 				{ "ObsoleteRegistryValuesTests.cs clsObsoleteRegistryValues.cs", 1 },
-				{ "ObsoleteRegistryValuesTests.cs clsOptions.cs", 1 },
+				{ "ObsoleteRegistryValuesTests.cs GlobalOptions.cs", 1 },
 			};
 
 		// - a split or a move into a folder breaks a key by file: tables name a type or a member
