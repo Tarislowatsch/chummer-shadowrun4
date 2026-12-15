@@ -35,12 +35,6 @@ public delegate void BlackMarketEnabledChangedHandler(Object sender);
 
 namespace Chummer
 {
-	public enum CharacterBuildMethod
-	{
-		BP = 0,
-		Karma = 1,
-	}
-
 	/// <summary>
 	/// Class that holds all of the information that makes up a complete Character.
 	/// </summary>
