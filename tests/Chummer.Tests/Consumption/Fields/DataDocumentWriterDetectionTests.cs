@@ -130,6 +130,16 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		[Fact]
+		public void FindsAValueBrokenAfterADotInTheChain()
+		{
+			DataDocumentWriters.Write write = Assert.Single(Writes(
+				"objXmlDocument.",
+				"\tSelectSingleNode(\"x\").Value = \"x\";"));
+
+			Assert.Equal("objXmlDocument. SelectSingleNode(\"x\").Value = \"x\";", write.Text);
+		}
+
+		[Fact]
 		public void FindsAValueSplitOverLines()
 		{
 			DataDocumentWriters.Write write = Assert.Single(Writes(

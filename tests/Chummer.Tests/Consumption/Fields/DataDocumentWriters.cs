@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -60,7 +60,8 @@ namespace Chummer.Tests.Consumption.Fields
 
 			public string Member { get; }
 
-			// Code from the receiver to the write, literals kept, whitespace collapsed.
+			// - the whole lines from receiver to write, literals kept, whitespace collapsed
+			// - any edit on those lines moves the fingerprint
 			public string Text { get; }
 		}
 
@@ -79,6 +80,7 @@ namespace Chummer.Tests.Consumption.Fields
 			RegexOptions.Compiled);
 
 		// - Bare drops literals: node["name"] reads node[]
+		// - unanchored: GetControl(objXmlNode).Value is a loud false positive
 		private static readonly Regex XmlReceiver = new Regex(
 			@"obj(?:Xml|Node)|nod[A-Z]|\[\]", RegexOptions.Compiled);
 
@@ -133,7 +135,7 @@ namespace Chummer.Tests.Consumption.Fields
 			}
 		}
 
-		// - walks back over names, dots, line breaks and balanced (…) or […]
+		// - walks back over names, dots, line breaks around a dot and balanced (…) or […]
 		// - a cast like ((XmlAttribute)objNode).Value keeps its parentheses
 		private static int ReceiverStart(string text, int end)
 		{
@@ -160,6 +162,15 @@ namespace Chummer.Tests.Consumption.Fields
 					i--;
 					while (i >= 0 && char.IsWhiteSpace(text[i]))
 						i--;
+				}
+				else if (char.IsWhiteSpace(current))
+				{
+					int before = i;
+					while (before >= 0 && char.IsWhiteSpace(text[before]))
+						before--;
+					if (before < 0 || text[before] != '.')
+						break;
+					i = before;
 				}
 				else
 				{
