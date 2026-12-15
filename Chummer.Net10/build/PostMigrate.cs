@@ -49,7 +49,12 @@ Patch(language, "UpdateControls", @"private void UpdateControls\(Control objPare
 Patch(language, "UpdateControls", @"objParent\.Controls\.OfType", "objControls.OfType");
 Patch(language, "UpdateControls", @"UpdateControls\((\w+)\);", "UpdateControls($1.Controls);");
 
-string[] rules = { "late using alias", "check events", "UpdateControls" };
+// - off Windows Registry.CurrentUser is null: these two start steps would throw
+// - stand-in for the real fix in the sources (P8-07)
+Patch("Program.cs", "registry at start", @"(ObsoleteRegistryValues\.DeleteFromCurrentUser|InstallFolder\.WarnIfReadOnly)\(\);",
+	"if (System.OperatingSystem.IsWindows()) $1();");
+
+string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
 string missing = string.Join(", ", rules.Where(rule => !hits.ContainsKey(rule)));
