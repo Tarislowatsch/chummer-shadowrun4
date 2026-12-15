@@ -13,7 +13,7 @@ application has rules content to operate on, on the same basis Chummer has
 always shipped it.
 
 The application already carries this disclaimer at runtime
-(Chummer/frmAbout.cs):
+(Chummer/UI/Main/frmAbout.cs):
 
     Chummer is completely unofficial and is in no way endorsed by The Topps
     Company, Inc. or Catalyst Game Labs. The Topps Company, Inc. has sole

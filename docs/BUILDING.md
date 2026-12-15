@@ -185,11 +185,17 @@ project file itself:
   Anyone who removes the `<Compile Remove>` line is adding an unused type to
   the assembly, not fixing an oversight.
 
-The roughly 90 `.resx` files needed no per-file entries. The SDK pairs
-`frmX.resx` with `frmX.cs` by convention and derives the same manifest resource
-names the old file produced, and the one `.resx` without a same-named source
-file, `Properties\Resources.resx`, falls back to root namespace plus path —
-`Chummer.Properties.Resources`, exactly what `Resources.Designer.cs` asks for.
+The roughly 90 `.resx` files need no per-file entries, but only because
+`EmbeddedResourceUseDependentUponConvention` is switched on in the `.csproj`.
+With it, `frmX.resx` is named after the class in the `frmX.cs` next to it,
+`Chummer.frmX.resources`, which is what `ComponentResourceManager` looks for.
+The SDK switches it on by itself for .NET Core 3 and later, not for `net48`:
+without the line, a form in a subfolder such as `UI\Main` gets a name built
+from its folder, `Chummer.UI.Main.frmX.resources`, and throws when it opens.
+`FormResourcesTests` fails if that happens. The one `.resx` without a
+same-named source file, `Properties\Resources.resx`, falls back to root
+namespace plus path — `Chummer.Properties.Resources`, exactly what
+`Resources.Designer.cs` asks for.
 
 ## Platform configuration
 
