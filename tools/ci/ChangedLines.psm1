@@ -36,7 +36,8 @@ function Get-ChangedLines([string]$Base, [string]$Path) {
             $file = $null
         }
         elseif ($header -and $line.StartsWith('+++ ')) {
-            $name = ConvertFrom-GitQuotedName $line.Substring(4)
+            # git appends a tab to a name that contains a space.
+            $name = ConvertFrom-GitQuotedName $line.Substring(4).TrimEnd("`t")
             if ($name.StartsWith('b/') -and $name.Substring(2) -clike $Path) { $file = $name.Substring(2) }
         }
         elseif ($line -match '^@@ -\S+ \+(\d+)(?:,(\d+))? @@') {

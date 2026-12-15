@@ -12,14 +12,15 @@ function Invoke-Git {
     if ($LASTEXITCODE) { throw "git $args failed." }
 }
 
-# - the accented names make git quote them, written as escapes: Windows PowerShell reads scripts as ANSI
-# - Ze.xml sorts right after Tir.cs and changes another line: a misattributed hunk shows up
+# - accented names as escapes: Windows PowerShell reads scripts as ANSI
+# - Zé.xml follows Tír.cs in the diff: a misattributed hunk shows up
 # - the added '++ b/...' reads like a file header in the hunk: it must not switch the file
 $i = [char]0xED
 $e = [char]0xE9
 $before = [ordered]@{
     'Chummer/Root.cs'       = 'one', 'two', 'three'
     'Chummer/Sub/Nested.cs' = 'one'
+    'Chummer/Two words.cs'  = 'one'
     "Chummer/T${i}r.cs"     = 'one', 'two'
     "Chummer/Z${e}.xml"     = 'one', 'two', 'three', 'four', 'five', 'six'
     'Chummer/data.xml'      = 'one'
@@ -28,12 +29,13 @@ $before = [ordered]@{
 $after = @{
     'Chummer/Root.cs'       = 'one', '++ b/Chummer/Sub/Nested.cs', 'two', 'three', 'four'
     'Chummer/Sub/Nested.cs' = 'one', 'two'
+    'Chummer/Two words.cs'  = 'one', 'two'
     "Chummer/T${i}r.cs"     = 'one', 'two', 'three'
     "Chummer/Z${e}.xml"     = 'one', 'two', 'three', 'four', 'five', 'six', 'seven'
     'Chummer/data.xml'      = 'one', 'two'
     'Chummer/Case.CS'       = 'one', 'two'
 }
-$expected = "Chummer/Root.cs 2,5; Chummer/Sub/Nested.cs 2; Chummer/T${i}r.cs 3"
+$expected = "Chummer/Root.cs 2,5; Chummer/Sub/Nested.cs 2; Chummer/T${i}r.cs 3; Chummer/Two words.cs 2"
 
 $repo = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path (Join-Path $repo 'Chummer/Sub') | Out-Null
