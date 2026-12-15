@@ -140,6 +140,7 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		// - true when the last assignment to the receiver's variable in its member calls Clone()
+		// - that assignment must run on every path to the write: a branch reads as no clone
 		// - single-line assignments only: a wrapped one reads as no clone
 		public static bool WritesToAClone(SourceLines source, Write write)
 		{
@@ -149,15 +150,51 @@ namespace Chummer.Tests.Consumption.Fields
 
 			Regex assignment = new Regex(@"(?<![\w.])" + root.Groups[1].Value + @"\s*=(?!=)(?<value>[^;]*)");
 			string[] members = SourceMembers.EnclosingMembers(source);
+			int depth = 0;
 			for (int i = write.Line - 1; i >= 0 && members[i] == write.Member; i--)
 			{
-				Match match = assignment.Match(source.Bare[i]);
-				if (match.Success)
-					return CloneCall.IsMatch(match.Groups["value"].Value);
+				string line = source.Bare[i];
+				Match match = assignment.Matches(line).Cast<Match>().LastOrDefault();
+				if (match != null)
+				{
+					string before = line.Substring(0, match.Index);
+					string value = match.Groups["value"].Value;
+					return depth + Nesting(line.Substring(match.Index)) <= 0
+						&& !ControlHeader.IsMatch(before)
+						&& !IsBracelessHeader(source.Bare, i)
+						&& !value.Contains("?")
+						&& CloneCall.IsMatch(value);
+				}
+
+				depth += Nesting(line);
 			}
 
 			return false;
 		}
+
+		// Blocks closed minus blocks opened: above zero, the text sits in a block the write is not in.
+		private static int Nesting(string text)
+		{
+			return text.Count(c => c == '}') - text.Count(c => c == '{');
+		}
+
+		// The nearest code line above is an if, else or loop without a brace of its own.
+		private static bool IsBracelessHeader(string[] lines, int index)
+		{
+			for (int i = index - 1; i >= 0; i--)
+			{
+				string line = lines[i].Trim();
+				if (line.Length == 0)
+					continue;
+				return ControlHeader.IsMatch(line) && !line.EndsWith("{") && !line.EndsWith(";")
+					&& !line.EndsWith("}");
+			}
+
+			return false;
+		}
+
+		private static readonly Regex ControlHeader =
+			new Regex(@"(?<![\w.])(?:if|else|for|foreach|while)(?!\w)", RegexOptions.Compiled);
 
 		// - a variable or an indexer below it: both stay inside the cloned subtree
 		// - a member like .ParentNode may leave it

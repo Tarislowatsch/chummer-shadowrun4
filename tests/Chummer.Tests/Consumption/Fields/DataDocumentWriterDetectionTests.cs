@@ -210,6 +210,46 @@ namespace Chummer.Tests.Consumption.Fields
 				"bool blnSame = objNode == objOther.Clone();", "objNode.InnerText = \"\";"));
 		}
 
+		[Theory]
+		[InlineData("objNode = objNode.Clone();", "if (blnX)", "{", "objNode.InnerText = \"\";", "}")]
+		[InlineData("if (blnX)", "{", "objNode = objDoc.SelectSingleNode(\"x\");", "}",
+			"objNode = objNode.Clone();", "objNode.InnerText = \"\";")]
+		[InlineData("if (blnX) Foo();", "objNode = objNode.Clone();", "objNode.InnerText = \"\";")]
+		[InlineData("if (blnX) { Foo(); }", "objNode = objNode.Clone();", "objNode.InnerText = \"\";")]
+		[InlineData("if (blnX) {", "objNode = objNode.Clone();", "objNode.InnerText = \"\";", "}")]
+		[InlineData("motif = 1; objNode = objNode.Clone();", "objNode.InnerText = \"\";")]
+		[InlineData("format = 1; objNode = objNode.Clone();", "objNode.InnerText = \"\";")]
+		public void ACloneOnEveryPathCounts(params string[] body)
+		{
+			Assert.True(WritesToAClone(body));
+		}
+
+		[Theory]
+		[InlineData("if (blnX) objNode = objNode.Clone();", "objNode.InnerText = \"\";")]
+		[InlineData("if (blnX)", "\tobjNode = objNode.Clone();", "objNode.InnerText = \"\";")]
+		[InlineData("if (blnX)", "\t// why", "\tobjNode = objNode.Clone();",
+			"objNode.InnerText = \"\";")]
+		[InlineData("if (blnX)", "\tFoo();", "else", "\tobjNode = objNode.Clone();",
+			"objNode.InnerText = \"\";")]
+		[InlineData("foreach (XmlNode objChild in objList)", "\tobjNode = objNode.Clone();",
+			"objNode.InnerText = \"\";")]
+		[InlineData("if (blnX)", "{", "objNode = objNode.Clone();", "}", "objNode.InnerText = \"\";")]
+		[InlineData("if (blnX) { objNode = objNode.Clone(); }", "objNode.InnerText = \"\";")]
+		[InlineData("objNode = blnX ? objNode : objNode.Clone();", "objNode.InnerText = \"\";")]
+		[InlineData("Action a = () => { objNode = objNode.Clone(); };", "objNode.InnerText = \"\";")]
+		public void ACloneInABranchCountsAsNone(params string[] body)
+		{
+			Assert.False(WritesToAClone(body));
+		}
+
+		[Fact]
+		public void TheLastAssignmentOnALineDecides()
+		{
+			Assert.False(WritesToAClone(
+				"objNode = objNode.Clone(); objNode = objDoc.SelectSingleNode(\"x\");",
+				"objNode.InnerText = \"\";"));
+		}
+
 		[Fact]
 		public void ALongerNameIsAnotherVariable()
 		{
