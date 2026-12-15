@@ -94,7 +94,7 @@ namespace Chummer.Tests.Localization
 		}
 
 		// - updating the hash is only correct after re-reading Load and fixing the port
-		private const string PinnedLoadFingerprint = "53B0D0A073F3437E";
+		private const string PinnedLoadFingerprint = "FFE0FE2661C24197";
 
 		[Fact]
 		public void TranslationPassUnchangedSinceItsPortWasWritten()

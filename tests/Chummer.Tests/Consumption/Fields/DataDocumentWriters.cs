@@ -6,7 +6,7 @@ using Chummer.Tests.Kernel;
 
 namespace Chummer.Tests.Consumption.Fields
 {
-	// - once XmlManager.Load hands out its cache, a write to a data node lasts the whole session
+	// - XmlManager.Load hands out its cache: a write to a data node lasts the whole session
 	// - every DOM write in the app is pinned per member: a new one must be placed
 	// - blind to ".Value =" or SetValue on a receiver not named like XML
 	public static class DataDocumentWriters
@@ -274,7 +274,7 @@ namespace Chummer.Tests.Consumption.Fields
 		public static readonly IReadOnlyDictionary<string, Pin> Known =
 			new Dictionary<string, Pin>(StringComparer.Ordinal)
 			{
-				{ "XmlManager.Load", new Pin(Target.OwnDocument, 16, "6DCA163BA2BEBD69") },
+				{ "XmlManager.Load", new Pin(Target.OwnDocument, 16, "F892F19332D650A9") },
 
 				// - every caller passes a save or clipboard node
 				{ "Gear.Load", new Pin(Target.SaveFile, 1, "77561952BAEAFA2D") },

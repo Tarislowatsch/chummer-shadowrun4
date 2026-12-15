@@ -39,8 +39,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(0, outcome.ReplacementBonuses);
 		}
 
-		// - green with today's copying XmlManager.Load
-		// - with a shared cache it fails if the handler writes to the data node
+		// XmlManager.Load shares the node: a write in the handler would last the session.
 		[Fact]
 		public void BuyingOffKeepsTheBonusInTheDataFile()
 		{
