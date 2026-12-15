@@ -382,6 +382,9 @@ Remove-Item Env:CHUMMER_PROBE
   varied by up to 25 % between runs. Beforehand the first form of each kind
   opens once more, because it pays for the JIT and the form's data files.
   Its time is listed as the cold start.
+- A form that hangs for 60 seconds is reported in its row, and the forms after
+  it are marked as not run. Each language writes its section as soon as it is
+  done, so the report survives even if the hung domain cannot be unloaded.
 - Between two runs in a row, the sums differed by 1 to 2 %, and the forms by up
   to 6 %. Across sessions the sums drifted by about 5 %. Compare a before and
   an after measured back to back on the same machine.

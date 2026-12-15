@@ -38,15 +38,31 @@ namespace Chummer.GoldenMaster.Tests
 		[ProbeFact]
 		public void Measure()
 		{
-			string[] fixtures = FormPrintTests.OpenableFixtures().ToArray();
-			List<string> report = new List<string> { "# Performance probe", "" };
-			foreach (string language in Languages)
-				report.AddRange(TranslatedLoad.InLanguage<Worker>(language,
-					worker => worker.Report(language, fixtures, FormFixtures)));
-
 			string path = Path.GetFullPath(Environment.GetEnvironmentVariable(ReportVariable));
-			File.WriteAllLines(path, report, new UTF8Encoding(false));
+			Write(path, FormPrintTests.OpenableFixtures().ToArray(), FormFixtures);
 		}
+
+		// - each worker appends its own section: an unload failure discards its return value
+		// - a form hung in native code keeps its domain from unloading
+		internal static void Write(string path, string[] fixtures, string[] forms)
+		{
+			File.WriteAllLines(path, new[] { "# Performance probe", "" }, Utf8);
+			foreach (string language in Languages)
+			{
+				try
+				{
+					TranslatedLoad.InLanguage<Worker>(language,
+						worker => worker.Append(path, language, fixtures, forms));
+				}
+				catch (CannotUnloadAppDomainException)
+				{
+					string[] note = { "The " + language + " domain did not unload.", "" };
+					File.AppendAllLines(path, note, Utf8);
+				}
+			}
+		}
+
+		private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
 
 		// A small report in the test domain: the probe must not rot unseen.
 		[Fact]
@@ -86,6 +102,12 @@ namespace Chummer.GoldenMaster.Tests
 				public string Error;
 			}
 
+			public string[] Append(string path, string language, string[] fixtures, string[] forms)
+			{
+				File.AppendAllLines(path, Report(language, fixtures, forms), Utf8);
+				return new string[0];
+			}
+
 			public string[] Report(string language, string[] fixtures, string[] forms)
 			{
 				CultureInfo culture = language == "de" ? Fixtures.German : Fixtures.Baseline;
@@ -101,8 +123,9 @@ namespace Chummer.GoldenMaster.Tests
 				lines.Add(Row("Load", measured.Sum(timing => timing.Load), measured.Length));
 				lines.Add(Row("Print", measured.Sum(timing => timing.Print), measured.Length));
 				lines.Add("");
-				lines.Add("First pass, cache cold: load " + Ms(first.Load) + ", print " + Ms(first.Print)
-					+ " (" + first.Path + ")."
+				string firstPass = first.Error != null ? "failed: " + first.Error
+					: "load " + Ms(first.Load) + ", print " + Ms(first.Print);
+				lines.Add("First pass, cache cold: " + firstPass + " (" + first.Path + ")."
 					+ " Measured: " + measured.Length + " of " + fixtures.Length + ".");
 				lines.AddRange(timings.Where(timing => timing.Error != null)
 					.Select(timing => "- " + timing.Path + " failed: " + timing.Error));
@@ -116,8 +139,7 @@ namespace Chummer.GoldenMaster.Tests
 				lines.AddRange(new[] { "", "### Open the form", "" });
 				lines.AddRange(new[] { "| Fixture | Open | Dialogs |", "|---|---|---|" });
 
-				// - JIT runs per domain: the first form of each kind pays for its class
-				// - the files only the form reads load on its first opening too
+				// The first form of each kind opens once untimed: the cold start.
 				string[] cold = forms.GroupBy(Fixtures.IsCreated)
 					.Select(group => group.First()).ToArray();
 				string coldTimes = string.Join(", ",
@@ -152,7 +174,7 @@ namespace Chummer.GoldenMaster.Tests
 				return timing;
 			}
 
-			// The median of three: one opening varied by up to 25 % between runs.
+			// The median of three.
 			private string OpenRow(string path)
 			{
 				double[] times = new double[3];
@@ -191,9 +213,9 @@ namespace Chummer.GoldenMaster.Tests
 						},
 						loaded: character => watch.Start());
 				}
-				// A hung form ends FormHost for this domain: the rest is reported, not thrown.
 				catch (TimeoutException)
 				{
+					// A hung form ends FormHost for this domain: the rest is reported, not thrown.
 					hung = true;
 					return "failed: hung";
 				}
