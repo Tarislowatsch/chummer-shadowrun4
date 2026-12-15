@@ -60,7 +60,7 @@ namespace Chummer.GoldenMaster.Tests
 				.ToArray();
 
 			// An empty scan would pass vacuously.
-			Assert.Contains(files, path => Path.GetFileName(path) == "clsOptions.cs");
+			Assert.Contains(files, path => Path.GetFileName(path) == "GlobalOptions.cs");
 			string[] mentions = files
 				.Select(path => new { Name = Path.GetFileName(path), Text = File.ReadAllText(path) })
 				.SelectMany(file => ObsoleteRegistryValues.Names

@@ -34,6 +34,13 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <!-- - names frmX.resx after the class in frmX.cs, not after its folder
+         - the SDK turns this on for .NET Core 3+ only, not for net48
+         - without it a form in a subfolder misses its resources at run time -->
+    <EmbeddedResourceUseDependentUponConvention>true</EmbeddedResourceUseDependentUponConvention>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <!-- x86 only, as decided in P0-11: the application hosts the Internet
          Explorer ActiveX WebBrowser control and is 32-bit in practice.
          PlatformTarget is unconditional so that a build invoked without an
@@ -82,8 +89,7 @@
          them Visual Studio stops regenerating Resources.Designer.cs and
          Settings.Designer.cs when the .resx or the .settings file is edited,
          and the breakage is silent. The ~90 other DependentUpon entries are
-         obsolete: the SDK pairs frmX.resx with frmX.cs by convention and
-         derives the same manifest resource names the old file produced. -->
+         replaced by the convention set above. -->
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
