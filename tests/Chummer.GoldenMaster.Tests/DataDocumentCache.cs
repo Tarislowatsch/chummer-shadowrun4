@@ -31,8 +31,16 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			string[] changed = Changed(FileNames());
 			if (changed.Length > 0)
-				throw new InvalidOperationException("A test or the app wrote to the shared data documents of "
-					+ string.Join(", ", changed) + ".");
+				throw new SharedDataDocumentWrittenException(changed);
+		}
+
+		// The console names only the type of a cleanup failure: the name has to say it.
+		internal sealed class SharedDataDocumentWrittenException : Exception
+		{
+			public SharedDataDocumentWrittenException(string[] fileNames)
+				: base("A test or the app wrote to the shared data documents of " + string.Join(", ", fileNames) + ".")
+			{
+			}
 		}
 
 		// A load that threw leaves an entry without a name behind.

@@ -122,6 +122,14 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Contains("gear.xml", DataDocumentCache.FileNames());
 		}
 
+		[Fact]
+		public void AFailedLoadLeavesNoEntryToCheck()
+		{
+			Assert.Throws<FileNotFoundException>(() => XmlManager.Instance.Load("cachetest_missing.xml"));
+
+			Assert.DoesNotContain("", DataDocumentCache.FileNames());
+		}
+
 		private static void WriteCustomBook(string name)
 		{
 			File.WriteAllText(CustomBooksPath, "<chummer><books><book><name>" + name + "</name>"
