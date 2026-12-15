@@ -174,7 +174,7 @@ namespace Chummer.Tests.Consumption.Fields
 				"metamagics/metamagic", "required/allof", new SourceAnchor("frmSelectMetamagic.RequirementMet", "Read()"),
 				FieldReaders.ReadStyle.PathLiterals);
 
-			// - the type is the file's stem here
+			// - the type is the file's stem here, the consumer sits in its class's file
 			Assert.Equal(
 				new[] { "frmSelectMetamagic.cs:12", "frmSelectMetamagic.cs:20", "frmSelectSpell.cs:30",
 					"frmSelectSpell.cs:31", "frmCreate.cs:41", "clsLog.cs:51" },
@@ -184,7 +184,8 @@ namespace Chummer.Tests.Consumption.Fields
 							{ "frmCreate required/oneof/metatype", "why" },
 							{ "clsLog required", "why" },
 						},
-						site => site.Substring(0, site.IndexOf('.')))
+						site => site.Substring(0, site.IndexOf('.')),
+						anchor => anchor.Member.Substring(0, anchor.Member.IndexOf('.')) + ".cs:1")
 					.Select(literal => literal.Site));
 		}
 

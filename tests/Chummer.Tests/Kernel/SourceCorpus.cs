@@ -29,6 +29,9 @@ namespace Chummer.Tests.Kernel
 		// - the test project's own source, for the context graph
 		public static IReadOnlyList<SourceFile> TestProjectFiles => CachedTestProjectFiles.Value;
 
+		// - the golden master's source: its tests read application files too
+		public static IReadOnlyList<SourceFile> GoldenMasterFiles => CachedGoldenMasterFiles.Value;
+
 		// - Single: a file name shared by two folders must not pick a consumer silently
 		public static SourceFile File(string name)
 		{
@@ -104,6 +107,9 @@ namespace Chummer.Tests.Kernel
 
 		private static readonly Lazy<IReadOnlyList<SourceFile>> CachedTestProjectFiles =
 			new Lazy<IReadOnlyList<SourceFile>>(() => Lex(Path.Combine("tests", "Chummer.Tests")));
+
+		private static readonly Lazy<IReadOnlyList<SourceFile>> CachedGoldenMasterFiles =
+			new Lazy<IReadOnlyList<SourceFile>>(() => Lex(Path.Combine("tests", "Chummer.GoldenMaster.Tests")));
 
 		// - private: a scan that lists the files itself would read and lex them a second time
 		// - obj/ is generated and absent from a fresh clone: results would differ between here and CI

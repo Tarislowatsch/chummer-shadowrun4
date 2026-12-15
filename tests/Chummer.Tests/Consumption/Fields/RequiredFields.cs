@@ -398,7 +398,7 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		// - the helper's owner, declaration line and the parameter name at that argument index
-		// - its own file, else a base type's file: one declaration, or it fails loudly, never unwatched
+		// - its own file, else a base type's file: one declaration or a loud failure
 		private static (Owner Owner, int Line, string Name) HelperParameter(Owner caller,
 			Func<string, SourceLines> declaring, string method, int argument)
 		{

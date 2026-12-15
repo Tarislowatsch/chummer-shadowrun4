@@ -193,20 +193,25 @@ namespace Chummer.Tests.Consumption.Fields
 
 		// - keyed by group: a new oneof read in a file listed for allof must fail too
 		// - a bare block needs a reader of that block in the same type, or a known extra reader
-		// - typeAt names the outermost type at a literal's site
+		// - typeAt names the outermost type at a site: literal and consumer go through the same one
 		public static IEnumerable<NameLookups.Literal> UnlistedRequirementLiterals(
 			IEnumerable<NameLookups.Literal> literals, IEnumerable<RequirementReader> readers,
-			IReadOnlyDictionary<string, string> extraReaders, Func<string, string> typeAt)
+			IReadOnlyDictionary<string, string> extraReaders, Func<string, string> typeAt,
+			Func<SourceAnchor, string> siteOf)
 		{
-			RequirementReader[] all = readers.ToArray();
+			(RequirementReader Reader, string Type)[] all = readers
+				.Select(reader => (reader, typeAt(siteOf(reader.Consumer))))
+				.ToArray();
 			return literals.Where(literal => RequirementMentionsIn(literal.Text)
 				.Any(mention => !IsListed(typeAt(literal.Site), mention, all, extraReaders)));
 		}
 
-		private static bool IsListed(string type, RequirementMention mention, RequirementReader[] readers,
+		private static bool IsListed(string type, RequirementMention mention, 
+			(RequirementReader Reader, string Type)[] readers,
 			IReadOnlyDictionary<string, string> extraReaders)
 		{
-			IEnumerable<RequirementReader> inType = readers.Where(reader => reader.Consumer.Class == type);
+			IEnumerable<RequirementReader> inType = readers.Where(entry => entry.Type == type)
+				.Select(entry => entry.Reader);
 			bool read = mention.Group == null
 				? inType.Any(reader => reader.Group.Split('/')[0] == mention.Block)
 				: inType.Any(reader => reader.Group == mention.Group);
@@ -284,11 +289,21 @@ namespace Chummer.Tests.Consumption.Fields
 		// - the file the consumer resolves to: its whole text is the reader's scope
 		private static SourceCorpus.SourceFile ConsumerFile(RequirementReader reader)
 		{
-			SourceAnchors.Resolution resolution = SourceAnchors.Resolve(reader.Consumer);
-			if (resolution.Failure != null)
-				throw new InvalidOperationException(SourceAnchors.FailureOf(reader.Consumer, resolution));
+			return Resolved(reader.Consumer).File;
+		}
 
-			return resolution.File;
+		public static string ConsumerSite(SourceAnchor consumer)
+		{
+			return Resolved(consumer).Site;
+		}
+
+		private static SourceAnchors.Resolution Resolved(SourceAnchor consumer)
+		{
+			SourceAnchors.Resolution resolution = SourceAnchors.Resolve(consumer);
+			if (resolution.Failure != null)
+				throw new InvalidOperationException(SourceAnchors.FailureOf(consumer, resolution));
+
+			return resolution;
 		}
 
 		// One child of a requirement group, or of the block itself when it has no group.

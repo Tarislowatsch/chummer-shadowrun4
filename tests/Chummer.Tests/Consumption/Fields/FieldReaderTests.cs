@@ -107,7 +107,7 @@ namespace Chummer.Tests.Consumption.Fields
 		public void EveryRequirementLiteralBelongsToAListedReader()
 		{
 			string[] unlisted = FieldReaders.UnlistedRequirementLiterals(NameLookups.AllLiterals,
-					FieldReaders.Readers, FieldReaders.KnownExtraReaders, SourceCorpus.TypeAt)
+					FieldReaders.Readers, FieldReaders.KnownExtraReaders, SourceCorpus.TypeAt, FieldReaders.ConsumerSite)
 				.Select(literal => literal.Site + " \"" + literal.Text + "\"")
 				.ToArray();
 

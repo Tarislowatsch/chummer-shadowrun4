@@ -29,6 +29,18 @@ namespace Chummer.Tests.Kernel
 			FailureReport.AssertNone("Name these places with a SourceAnchor", pointers);
 		}
 
+		// - "test file name" -> uses, exact: each searches by name and survives a move into a folder
+		// - a new use in the same file, such as a fixed path, raises the count
+		private static readonly IReadOnlyDictionary<string, int> KnownFileNames =
+			new Dictionary<string, int>(StringComparer.Ordinal)
+			{
+				// - finds Program.cs in any folder, and names it in the failure message
+				{ "CrashHandlerTests.cs Program.cs", 2 },
+				// - skips the list's own file, and proves the scan reached a real one
+				{ "ObsoleteRegistryValuesTests.cs clsObsoleteRegistryValues.cs", 1 },
+				{ "ObsoleteRegistryValuesTests.cs clsOptions.cs", 1 },
+			};
+
 		// - a split or a move into a folder breaks a key by file: tables name a type or a member
 		// - detection tests are exempt: their files are hand-built
 		// - only names of real files under Chummer/: "DetectionTests.cs" is a test suffix
@@ -37,16 +49,18 @@ namespace Chummer.Tests.Kernel
 		{
 			HashSet<string> application = new HashSet<string>(SourceCorpus.Files.Select(file => file.Name),
 				StringComparer.Ordinal);
-			string[] names = SourceCorpus.TestProjectFiles
+			Dictionary<string, int> names = SourceCorpus.TestProjectFiles.Concat(SourceCorpus.GoldenMasterFiles)
 				.Where(file => !file.Name.EndsWith("DetectionTests.cs", StringComparison.Ordinal))
 				.SelectMany(file => file.Source.Code
-					.Select((line, index) => (File: file.Name, Number: index + 1, Line: line))
-					.Where(entry => FileName.Matches(entry.Line).Cast<Match>()
-						.Any(match => application.Contains(match.Groups[1].Value))))
-				.Select(entry => entry.File + ":" + entry.Number + " " + entry.Line.Trim())
-				.ToArray();
+					.SelectMany(line => FileName.Matches(line).Cast<Match>())
+					.Select(match => match.Groups[1].Value)
+					.Where(application.Contains)
+					.Select(name => file.Name + " " + name))
+				.GroupBy(key => key, StringComparer.Ordinal)
+				.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal);
 
-			FailureReport.AssertNone("Key these by type or member, not by file", names);
+			PinReport.AssertEqual("Application file names in test code (key by type or member)", 
+				KnownFileNames, names);
 		}
 
 		// - detection tests included: their comments cite real code

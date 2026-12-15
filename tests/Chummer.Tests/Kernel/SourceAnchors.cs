@@ -28,8 +28,6 @@ namespace Chummer.Tests.Kernel
 		// - "Class.Member" as SourceMembers.EnclosingMembers names it
 		public string Member { get; }
 
-		public string Class => Member.Substring(0, Member.IndexOf('.'));
-
 		// - comment-free code, literals kept
 		public string Snippet { get; }
 
