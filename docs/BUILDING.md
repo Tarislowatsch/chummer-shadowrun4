@@ -358,6 +358,31 @@ processes at once, and CI uses it in both build jobs:
   test named, and a memory dump of about 200 MB written next to the sequence.
   If a host crashes or hangs, CI uploads those files as an artifact.
 
+### Performance probe
+
+`PerformanceProbe.Measure` times the app for the performance tickets. It runs
+only when `CHUMMER_PROBE` names a report file, and never in CI, because CI
+machines vary too much to compare a before with an after.
+
+```
+$env:CHUMMER_PROBE = "$env:TEMP\probe.md"
+dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~PerformanceProbe.Measure"
+Remove-Item Env:CHUMMER_PROBE
+```
+
+- It runs in en-us and de, each in its own AppDomain, and takes about four
+  minutes. Build the solution in the same configuration first.
+- **Load and print:** every printing fixture, with total, mean and the
+  slowest eight. The first fixture runs once more beforehand to fill the
+  cache, and its time is listed separately.
+- **Open the form:** the German print subset plus `Quicksilver` and `Abel`,
+  through `FormHost`. The time runs from the end of `Character.Load` to the
+  opened form. The thread culture is en-US in both languages.
+- Between two runs on the same machine, the sums differed by 1 to 2 %, and
+  single forms by up to 5 %. Compare runs from the same machine only.
+- `TheReportCoversEachPart` runs a small report in every test run, so the
+  probe cannot break unnoticed.
+
 ## Continuous integration
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) builds on
