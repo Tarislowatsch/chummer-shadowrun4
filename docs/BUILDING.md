@@ -340,11 +340,14 @@ processes at once, and CI uses it in both build jobs:
   language tests, `CreateBaselineTests`, and the rest. The round trip loads
   every fixture twice and takes about as long as the prints, which would add up
   in the rest, already the slowest part. `CreateBaselineTests` builds every
-  record of the data files, most of it for the critters. The rest is defined as everything else, so a new test class lands
-  there without a change to the script.
+  record of the data files. Locally that took two minutes, 85 % of it for the
+  critters, which open `frmMetatype` once per record. The rest is defined as
+  everything else, so a new test class lands there without a change to the
+  script.
 - **One output folder per part.** Some tests write `custom_*.xml` or
   `override_*.xml` into `data/` for a moment. `XmlManager.Load` merges both
-  into its cache, so a shared folder would let another process pick them up. Each part therefore runs from its own copy,
+  into its cache, so a shared folder would let another process pick them up.
+  Each part therefore runs from its own copy,
   `bin/<Configuration>/net48-<part>`, which also gives it its own registry
   sandbox. The copies stay until the next run replaces them.
 - **`--settings tests/.runsettings` is passed explicitly.** A run against the
