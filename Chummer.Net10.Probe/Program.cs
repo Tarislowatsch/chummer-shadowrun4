@@ -23,6 +23,13 @@ static class Probe
 		if (System.OperatingSystem.IsWindows())
 			IsolateCurrentUserRegistry();
 		string root = args[0];
+		// - PROBE_MRU=1 only tries the recently-used list, which writes to the registry
+		if (Environment.GetEnvironmentVariable("PROBE_MRU") == "1")
+		{
+			try { GlobalOptions.Instance.AddToMRUList("probe.chum"); Console.WriteLine("mru ok"); }
+			catch (Exception e) { Console.WriteLine("mru throws " + e.GetType().Name + " @ " + (e.StackTrace ?? "").Split('\n')[0].Trim()); }
+			return 0;
+		}
 		string chars = Path.Combine(root, "tests", "fixtures", "characters");
 		string culture = Environment.GetEnvironmentVariable("PROBE_CULTURE") ?? "en-US";
 		string prints = Path.Combine(root, "tests", "fixtures", "prints", culture);
