@@ -1,5 +1,5 @@
 # Checks Get-ChangedLines against a scratch repository, on the platform it runs on.
-# - CI runs it on Linux: pwsh there expands wildcards passed to native commands
+# - CI runs it on Linux, the platform the note in ChangedLines.psm1 is about
 # - runs under Windows PowerShell 5.1 and PowerShell 7
 
 Set-StrictMode -Version 3.0

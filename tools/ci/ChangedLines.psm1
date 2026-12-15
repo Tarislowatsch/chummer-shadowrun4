@@ -1,14 +1,16 @@
 # Added line numbers per repo-relative path, from the hunk headers of a zero-context diff.
-# - $Path is a git pathspec, e.g. 'Chummer/*.cs'
+# - $Path is a case-sensitive wildcard, e.g. 'Chummer/*.cs': its `*` also matches '/'
+# - git gets no pathspec: pwsh on Linux expands one against the working tree first
 # - a file without added lines is left out
 function Get-ChangedLines([string]$Base, [string]$Path) {
-    $diff = & git diff --unified=0 --no-color --no-ext-diff "$Base...HEAD" -- $Path
+    $diff = & git diff --unified=0 --no-color --no-ext-diff "$Base...HEAD"
     if ($LASTEXITCODE) { throw "git diff against $Base failed." }
     $changed = [ordered]@{}
     $file = $null
     foreach ($line in $diff) {
         if ($line -match '^\+\+\+ (?:b/(.+)|/dev/null)$') {
             $file = $Matches[1]
+            if ($file -and $file -cnotlike $Path) { $file = $null }
         }
         elseif ($file -and $line -match '^@@ -\S+ \+(\d+)(?:,(\d+))? @@') {
             $start = [int]$Matches[1]

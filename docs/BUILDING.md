@@ -460,6 +460,12 @@ job is not a required check.
   `if (a && b)` has four.
 - **What the job shows.** Per file the line and branch rate, the lines that
   never ran and the lines with a missed branch, in the run's summary.
+- **Which files.** Every `.cs` file under `Chummer/`, subfolders included.
+  The job runs on Linux, where `pwsh` expands a wildcard argument itself
+  before a native command sees it. That is why the script hands git no
+  pathspec and filters the file names itself.
+  [`tools/ci/ChangedLines.Tests.ps1`](../tools/ci/ChangedLines.Tests.ps1)
+  checks this on a scratch repository before every report.
 - **Known limit: lambdas.** A lambda shares its line with the enclosing
   method. If the method ran but the lambda never did, the line still counts as
   run. For lines the result can therefore be too high. So far this occurs

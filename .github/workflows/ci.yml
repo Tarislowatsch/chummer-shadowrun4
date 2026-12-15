@@ -218,7 +218,7 @@ jobs:
           pattern: coverage-*
           path: coverage
 
-      # Runs on Linux: pwsh here expands wildcards for native commands.
+      # On Linux: see the note in tools/ci/ChangedLines.psm1.
       - name: Check the changed-lines helper
         shell: pwsh
         run: ./tools/ci/ChangedLines.Tests.ps1
