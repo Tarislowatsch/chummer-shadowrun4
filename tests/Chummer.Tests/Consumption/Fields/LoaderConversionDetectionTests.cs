@@ -10,7 +10,7 @@ namespace Chummer.Tests.Consumption.Fields
 	public class LoaderConversionDetectionTests
 	{
 		private static readonly LoaderConversions.Scope WholeFile =
-			new LoaderConversions.Scope("x.cs", null, LoaderConversions.CritterRoots);
+			new LoaderConversions.Scope("x", null, LoaderConversions.CritterRoots);
 
 		private static readonly string[] LoaderSource =
 		{
@@ -29,6 +29,13 @@ namespace Chummer.Tests.Consumption.Fields
 			"// z = Convert.ToInt32(objXmlFoo.InnerText);",
 		};
 
+		// - the file is named after the scope's type: the sites below read "x.cs:N"
+		private static IReadOnlyList<LoaderConversions.Conversion> Scan(LoaderConversions.Scope scope, string[] lines)
+		{
+			return LoaderConversions.ConversionsIn(scope,
+				new SourceCorpus.SourceFile(scope.Type + ".cs", SourceLines.Of(lines)));
+		}
+
 		private static string[] Describe(IEnumerable<LoaderConversions.Conversion> conversions)
 		{
 			return conversions.Select(conversion => conversion.Site + " " + conversion.Description).ToArray();
@@ -45,7 +52,7 @@ namespace Chummer.Tests.Consumption.Fields
 					"x.cs:9 critters: skills/knowledge/@rating",
 					"x.cs:11 critters: essmax (digit before D6)",
 				},
-				Describe(LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(LoaderSource))));
+				Describe(Scan(WholeFile, LoaderSource)));
 		}
 
 		// - placeholders keep each case name apart within the 50 characters xUnit shows
@@ -64,7 +71,7 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			string source = line.Replace("{essmax}", "objXmlMetatype[\"essmax\"]");
 
-			Assert.Throws<InvalidOperationException>(() => LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(new[] { source })));
+			Assert.Throws<InvalidOperationException>(() => Scan(WholeFile, new[] { source }));
 		}
 
 		[Theory]
@@ -73,7 +80,7 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("a = Int32.Parse(objXmlMetatype[\"essmax\"].InnerText);")]
 		public void AnIntegerConversionIsUnderstood(string line)
 		{
-			Assert.Equal("critters: essmax", Assert.Single(LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(new[] { line }))).Description);
+			Assert.Equal("critters: essmax", Assert.Single(Scan(WholeFile, new[] { line })).Description);
 		}
 
 		// - a later rebinding of any shape must not inherit the earlier binding
@@ -95,7 +102,7 @@ namespace Chummer.Tests.Consumption.Fields
 				"	a = Convert.ToInt32(objXmlPower.Attributes[\"points\"].InnerText);",
 			};
 
-			Assert.Throws<InvalidOperationException>(() => LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(source)));
+			Assert.Throws<InvalidOperationException>(() => Scan(WholeFile, source));
 		}
 
 		[Theory]
@@ -111,7 +118,7 @@ namespace Chummer.Tests.Consumption.Fields
 				"		intRating = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText);",
 			};
 
-			Assert.Equal(guarded, Assert.Single(LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(source))).Guarded);
+			Assert.Equal(guarded, Assert.Single(Scan(WholeFile, source)).Guarded);
 		}
 
 		// - the if must directly precede the conversion: no statement may end in between
@@ -132,7 +139,7 @@ namespace Chummer.Tests.Consumption.Fields
 					.Replace("{conv}", "r = Convert.ToInt32(objXmlPower.Attributes[\"rating\"].InnerText);"),
 			};
 
-			Assert.Equal(guarded, Assert.Single(LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(source))).Guarded);
+			Assert.Equal(guarded, Assert.Single(Scan(WholeFile, source)).Guarded);
 		}
 
 		[Fact]
@@ -146,7 +153,7 @@ namespace Chummer.Tests.Consumption.Fields
 			};
 
 			Assert.Equal(new[] { "x.cs:2 critters: skills/knowledge/@rating" },
-				Describe(LoaderConversions.ConversionsIn(WholeFile, SourceLines.Of(source))));
+				Describe(Scan(WholeFile, source)));
 		}
 
 		private static readonly string[] FormSource =
@@ -178,7 +185,7 @@ namespace Chummer.Tests.Consumption.Fields
 			"}",
 		};
 
-		private static readonly LoaderConversions.Scope PossessScope = new LoaderConversions.Scope("f.cs", "mnuPossess_Click",
+		private static readonly LoaderConversions.Scope PossessScope = new LoaderConversions.Scope("f", "mnuPossess_Click",
 			new Dictionary<string, LoaderConversions.Root>
 			{
 				{ "objSelected", new LoaderConversions.Root(LoaderConversions.Vessels, "") },
@@ -194,18 +201,18 @@ namespace Chummer.Tests.Consumption.Fields
 					"f.cs:9 vessels: bodmin",
 					"f.cs:12 vessels: powers/power/@rating (if present)",
 				},
-				Describe(LoaderConversions.ConversionsIn(PossessScope, SourceLines.Of(FormSource))));
+				Describe(Scan(PossessScope, FormSource)));
 		}
 
 		[Fact]
 		public void AMissingMethodThrows()
 		{
-			LoaderConversions.Scope renamed = new LoaderConversions.Scope("f.cs", "mnuGone_Click", PossessScope.Roots);
+			LoaderConversions.Scope renamed = new LoaderConversions.Scope("f", "mnuGone_Click", PossessScope.Roots);
 
-			Assert.Throws<InvalidOperationException>(() => LoaderConversions.ConversionsIn(renamed, SourceLines.Of(FormSource)));
+			Assert.Throws<InvalidOperationException>(() => Scan(renamed, FormSource));
 		}
 
-		private static readonly LoaderConversions.Scope KitScope = new LoaderConversions.Scope("k.cs", null,
+		private static readonly LoaderConversions.Scope KitScope = new LoaderConversions.Scope("k", null,
 			new Dictionary<string, LoaderConversions.Root> { { "objXmlKit", new LoaderConversions.Root(LoaderConversions.Kits, "") } },
 			foreign: new[] { "objXmlPowerNode" });
 
@@ -237,7 +244,7 @@ namespace Chummer.Tests.Consumption.Fields
 					"k.cs:6 kits: selectmartialart/@rating (if present)",
 					"k.cs:10 kits: powers/power/rating (if present)",
 				},
-				Describe(LoaderConversions.ConversionsIn(KitScope, SourceLines.Of(KitSource))));
+				Describe(Scan(KitScope, KitSource)));
 		}
 
 		// - only a child loop's variable is read as a whole: elsewhere ValuesIn could not say which node
@@ -247,7 +254,7 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("a = Convert.ToInt32(objXmlOther[\"levels\"].InnerText);")]
 		public void ANodeReadAsAWholeOutsideAChildLoopThrows(string line)
 		{
-			Assert.Throws<InvalidOperationException>(() => LoaderConversions.ConversionsIn(KitScope, SourceLines.Of(new[] { line })));
+			Assert.Throws<InvalidOperationException>(() => Scan(KitScope, new[] { line }));
 		}
 
 		// - an else, a "} else {" or a block closed before the conversion guards nothing
@@ -261,7 +268,7 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData(new[] { "if (objXmlKit[\"skills\"] != null)", "{", "	a = Convert.ToInt32(objXmlKit[\"nuyenbp\"].InnerText);", "}" }, false)]
 		public void AnIfOpeningABlockAroundTheConversionGuardsIt(string[] source, bool guarded)
 		{
-			Assert.Equal(guarded, Assert.Single(LoaderConversions.ConversionsIn(KitScope, SourceLines.Of(source))).Guarded);
+			Assert.Equal(guarded, Assert.Single(Scan(KitScope, source)).Guarded);
 		}
 
 		private static readonly string[] SwitchSource =
@@ -287,7 +294,7 @@ namespace Chummer.Tests.Consumption.Fields
 
 		private static LoaderConversions.Scope CaseScope(string label)
 		{
-			return new LoaderConversions.Scope("s.cs", "lstKits_SelectedIndexChanged",
+			return new LoaderConversions.Scope("s", "lstKits_SelectedIndexChanged",
 				new Dictionary<string, LoaderConversions.Root>
 				{
 					{ "objXmlItem", new LoaderConversions.Root(LoaderConversions.Kits, label) },
@@ -300,13 +307,13 @@ namespace Chummer.Tests.Consumption.Fields
 		public void ACaseScopeScansOnlyItsCase()
 		{
 			Assert.Equal(new[] { "s.cs:9 kits: attributes/*" },
-				Describe(LoaderConversions.ConversionsIn(CaseScope("attributes"), SourceLines.Of(SwitchSource))));
+				Describe(Scan(CaseScope("attributes"), SwitchSource)));
 		}
 
 		[Fact]
 		public void AMissingCaseThrows()
 		{
-			Assert.Throws<InvalidOperationException>(() => LoaderConversions.ConversionsIn(CaseScope("gone"), SourceLines.Of(SwitchSource)));
+			Assert.Throws<InvalidOperationException>(() => Scan(CaseScope("gone"), SwitchSource));
 		}
 
 		// - counted only outside the scanned lines, for a read of its own loop variable

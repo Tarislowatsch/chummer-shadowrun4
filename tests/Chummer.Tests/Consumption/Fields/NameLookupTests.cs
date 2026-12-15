@@ -22,13 +22,13 @@ namespace Chummer.Tests.Consumption.Fields
 				"These lookups match a name in any collection, so a same-named item elsewhere can answer", unanchored);
 		}
 
-		// - exact per file: a generic variable name like strXPath must not admit a new path elsewhere
+		// - exact per type: a generic variable name like strXPath must not admit a new path elsewhere
 		[Fact]
 		public void ComputedPathsMatchTheTracedTable()
 		{
 			string[] actual = NameLookups.All
 				.Where(lookup => lookup.IsComputed)
-				.GroupBy(lookup => lookup.File + " " + lookup.Path, StringComparer.Ordinal)
+				.GroupBy(lookup => SourceCorpus.TypeAt(lookup.Site) + " " + lookup.Path, StringComparer.Ordinal)
 				.Select(group => group.Key + " x" + group.Count())
 				.OrderBy(entry => entry, StringComparer.Ordinal)
 				.ToArray();
@@ -42,7 +42,7 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			string[] actual = NameLookups.AllLiterals
 				.Where(literal => NameLookups.IsUnanchoredLiteral(literal.Text))
-				.GroupBy(literal => literal.File + " " + literal.Text, StringComparer.Ordinal)
+				.GroupBy(literal => SourceCorpus.TypeAt(literal.Site) + " " + literal.Text, StringComparer.Ordinal)
 				.Select(group => group.Key + " x" + group.Count())
 				.OrderBy(entry => entry, StringComparer.Ordinal)
 				.ToArray();

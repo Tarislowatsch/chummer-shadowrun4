@@ -38,6 +38,9 @@ namespace Chummer.Tests.Localization
 				.Select(repeat => repeat.Key + " " + repeat.Count + " " + repeat.DistinctTexts));
 		}
 
+		// - the bare form counts in whichever file declares the class
+		private const string LanguageManager = "public sealed class LanguageManager";
+
 		private static string[] Arguments(string fileName, params string[] lines)
 		{
 			return UiStringKeys.CallsIn(fileName, SourceLines.Of(lines)).Select(call => call.Argument).ToArray();
@@ -69,13 +72,13 @@ namespace Chummer.Tests.Localization
 		public void CountsABareCallOnlyInsideTheLanguageManager()
 		{
 			Assert.Empty(Arguments("frmX.cs", "x = GetString(\"Label_A\");"));
-			Assert.Equal(new[] { "\"Label_A\"" }, Arguments("clsLanguageManager.cs", "x = GetString(\"Label_A\");"));
+			Assert.Equal(new[] { "\"Label_A\"" }, Arguments("y.cs", LanguageManager, "x = GetString(\"Label_A\");"));
 		}
 
 		[Fact]
 		public void SkipsTheDeclaration()
 		{
-			Assert.Empty(Arguments("clsLanguageManager.cs", "public string GetString(string strKey)"));
+			Assert.Empty(Arguments("y.cs", LanguageManager, "public string GetString(string strKey)"));
 		}
 
 		[Fact]

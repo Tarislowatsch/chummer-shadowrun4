@@ -428,6 +428,56 @@ namespace Chummer.Tests.Consumption.Fields
 				() => RequiredFields.FingerprintsIn(SourceLines.Of(lines)));
 		}
 
+		// - a split puts the inherited helper in the base type's file: the hash must not change
+		[Fact]
+		public void AHelperInTheBaseTypesFileJoinsTheHash()
+		{
+			string[] create =
+			{
+				"public class Sample : Base",
+				"{",
+				"	public void Create(XmlNode objXmlSample)",
+				"	{",
+				"		Fill(objXmlSample);",
+				"	}",
+				"}",
+			};
+			string[] helper =
+			{
+				"public class Base",
+				"{",
+				"	protected void Fill(XmlNode objXmlNode)",
+				"	{",
+				"		_name = objXmlNode[\"name\"].InnerText;",
+				"	}",
+				"}",
+			};
+			SourceLines baseSource = SourceLines.Of(helper);
+
+			string split = RequiredFields.FingerprintsIn(SourceLines.Of(create),
+				type => type == "Base" ? baseSource : null)["Sample"];
+
+			Assert.Equal(RequiredFields.FingerprintsIn(SourceLines.Of(create.Concat(helper).ToArray()))["Sample"], split);
+		}
+
+		[Fact]
+		public void AHelperNeitherHereNorInABaseIsRejected()
+		{
+			string[] lines =
+			{
+				"public class Sample : Base",
+				"{",
+				"	public void Create(XmlNode objXmlSample)",
+				"	{",
+				"		Fill(objXmlSample);",
+				"	}",
+				"}",
+			};
+
+			Assert.Throws<InvalidOperationException>(
+				() => RequiredFields.FingerprintsIn(SourceLines.Of(lines), type => null));
+		}
+
 		// - a second Create in one class would silently shadow the first under the pinned table's key
 		[Fact]
 		public void TwoCreatesInOneClassAreRejected()

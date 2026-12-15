@@ -64,6 +64,51 @@ namespace Chummer.Tests.Kernel
 				.ToArray();
 		}
 
+		// - any accessibility: an internal helper class is a type of its own too
+		private static readonly Regex AnyType = new Regex(
+			@"^\s*(?:(?:public|internal|private|protected|static|sealed|partial|abstract)\s+)*(?:class|struct|interface|enum)\s+(\w+)",
+			RegexOptions.Compiled);
+
+		// - every type declared in the source, nested ones included
+		public static IEnumerable<string> DeclaredTypes(SourceLines source)
+		{
+			return source.Code
+				.Select(line => AnyType.Match(line))
+				.Where(match => match.Success)
+				.Select(match => match.Groups[1].Value);
+		}
+
+		// - the outermost type around each line, null outside every type
+		// - a split moves whole outermost types: a key by them survives it
+		public static string[] OutermostTypes(SourceLines source)
+		{
+			string[] types = new string[source.Code.Length];
+			string current = null;
+			int typeDepth = 0;
+			bool opened = false;
+			int depth = 0;
+
+			for (int i = 0; i < source.Code.Length; i++)
+			{
+				if (current != null && opened && depth <= typeDepth)
+					current = null;
+
+				Match declaration = AnyType.Match(source.Code[i]);
+				if (current == null && declaration.Success)
+				{
+					current = declaration.Groups[1].Value;
+					typeDepth = depth;
+					opened = false;
+				}
+
+				types[i] = current;
+				depth += source.Bare[i].Count(c => c == '{') - source.Bare[i].Count(c => c == '}');
+				opened |= current != null && source.Bare[i].IndexOf('{') >= 0;
+			}
+
+			return types;
+		}
+
 		// - "Class.Member" of the last declaration above each line, null before the first
 		// - a constructor matches no declaration: its lines count to the member above
 		public static string[] EnclosingMembers(SourceLines source)

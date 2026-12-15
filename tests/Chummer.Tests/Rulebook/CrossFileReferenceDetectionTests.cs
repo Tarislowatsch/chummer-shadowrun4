@@ -10,7 +10,7 @@ namespace Chummer.Tests.Rulebook
 	// - each case mirrors one lookup shape a rule in CrossFileReferences relies on
 	public class CrossFileReferenceDetectionTests
 	{
-		private static readonly SourceAnchor NoConsumer = new SourceAnchor("x.cs", "X.Read", "Read()");
+		private static readonly SourceAnchor NoConsumer = new SourceAnchor("X.Read", "Read()");
 
 		private const string Weapons =
 			"<chummer><weapons>"

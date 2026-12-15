@@ -65,7 +65,8 @@ namespace Chummer.Tests.Consumption.Bonus
 		// - not //bonus: specificskill and friends carry a <bonus> value field of their own
 		public const string BonusRootXPath = "//bonus[not(ancestor::bonus)]";
 
-		public const string HandlerConsumerFile = "clsImprovement.cs";
+		// - the file declaring CreateImprovements, read whole
+		public static SourceCorpus.SourceFile HandlerConsumer => SourceCorpus.Declaring("ImprovementManager");
 
 		public static IReadOnlyCollection<string> CreateImprovementsTags => CachedCreateImprovementsTags.Value;
 
@@ -73,11 +74,11 @@ namespace Chummer.Tests.Consumption.Bonus
 
 		private static readonly Lazy<IReadOnlyCollection<string>> CachedCreateImprovementsTags =
 			new Lazy<IReadOnlyCollection<string>>(
-				() => HandledTagsIn(SourceCorpus.File(HandlerConsumerFile).Source));
+				() => HandledTagsIn(HandlerConsumer.Source));
 
 		private static readonly Lazy<IReadOnlyCollection<string>> CachedEnabledTabs =
 			new Lazy<IReadOnlyCollection<string>>(
-				() => EnabledTabsIn(SourceCorpus.File(HandlerConsumerFile).Source));
+				() => EnabledTabsIn(HandlerConsumer.Source));
 
 		public static IReadOnlyCollection<string> VocabularyFor(Consumer consumer)
 		{

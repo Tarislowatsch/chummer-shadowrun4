@@ -57,7 +57,7 @@ namespace Chummer.Tests.Localization
 		[Fact]
 		public void EverySpecLiteralNamesItsSkill()
 		{
-			Assert.Equal(0, SpecCategories.UnpairedLiteralSpecs(Code()));
+			Assert.Equal(0, SourceCorpus.Files.Sum(file => SpecCategories.UnpairedLiteralSpecs(file.Source.JoinedCode)));
 		}
 
 		// A literal its skill does not offer would miss in English too.
@@ -89,14 +89,14 @@ namespace Chummer.Tests.Localization
 				SourceMembers.Fingerprints(PinnedFingerprints.Keys.ToArray()));
 		}
 
+		// - every file: a split spreads the weapon code over several
 		private static IReadOnlyList<string> LiteralSpecs()
 		{
-			return SpecCategories.LiteralSpecs(Code());
-		}
-
-		private static string Code()
-		{
-			return SourceCorpus.File("clsEquipment.cs").Source.JoinedCode;
+			return SourceCorpus.Files
+				.SelectMany(file => SpecCategories.LiteralSpecs(file.Source.JoinedCode))
+				.Distinct(StringComparer.Ordinal)
+				.OrderBy(spec => spec, StringComparer.Ordinal)
+				.ToArray();
 		}
 	}
 }

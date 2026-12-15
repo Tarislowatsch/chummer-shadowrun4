@@ -65,7 +65,7 @@ namespace Chummer.Tests.Consumption.Expressions
 			Assert.Equal(
 				new[]
 				{
-					new SourceAnchor("clsTraditionList.cs", "TraditionList.DrainOf", read),
+					new SourceAnchor("TraditionList.DrainOf", read),
 				}.Select(SiteOf),
 				DrainExpressions.DrainReadSites());
 		}

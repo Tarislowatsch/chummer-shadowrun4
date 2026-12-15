@@ -27,9 +27,6 @@ namespace Chummer.Tests.Consumption.Expressions
 			public string DataFile { get; }
 		}
 
-		private const string Print = "clsCharacter.cs";
-		private const string Career = "frmCareer.cs";
-		private const string Create = "frmCreate.cs";
 		private const string PrintDrain = "string strDrain = strDrainAtt.Replace(";
 		private const string FormDrain = "string strDrain = lblDrainAttributes.Text.Replace(";
 		private const string FormFading = "string strFading = lblFadingAttributes.Text.Replace(";
@@ -38,16 +35,16 @@ namespace Chummer.Tests.Consumption.Expressions
 		// - the forms read the label filled from <drain>, not the node itself
 		public static readonly IReadOnlyList<Consumer> Consumers = new[]
 		{
-			new Consumer(new SourceAnchor(Print, "Character.PrintToStream", PrintDrain, 1, 2), "traditions.xml"),
-			new Consumer(new SourceAnchor(Print, "Character.PrintToStream", PrintDrain, 2, 2), "streams.xml"),
-			new Consumer(new SourceAnchor(Career, "frmCareer.frmCareer_Load", FormDrain), "traditions.xml"),
-			new Consumer(new SourceAnchor(Career, "frmCareer.frmCareer_Load", FormFading), "streams.xml"),
-			new Consumer(new SourceAnchor(Career, "frmCareer.treSpells_AfterSelect", FormDrain), "traditions.xml"),
-			new Consumer(new SourceAnchor(Career, "frmCareer.UpdateCharacterInfo", FormDrain), "traditions.xml"),
-			new Consumer(new SourceAnchor(Career, "frmCareer.UpdateCharacterInfo", FormFading), "streams.xml"),
-			new Consumer(new SourceAnchor(Create, "frmCreate.treSpells_AfterSelect", FormDrain), "traditions.xml"),
-			new Consumer(new SourceAnchor(Create, "frmCreate.UpdateCharacterInfo", FormDrain), "traditions.xml"),
-			new Consumer(new SourceAnchor(Create, "frmCreate.UpdateCharacterInfo", FormFading), "streams.xml"),
+			new Consumer(new SourceAnchor("Character.PrintToStream", PrintDrain, 1, 2), "traditions.xml"),
+			new Consumer(new SourceAnchor("Character.PrintToStream", PrintDrain, 2, 2), "streams.xml"),
+			new Consumer(new SourceAnchor("frmCareer.frmCareer_Load", FormDrain), "traditions.xml"),
+			new Consumer(new SourceAnchor("frmCareer.frmCareer_Load", FormFading), "streams.xml"),
+			new Consumer(new SourceAnchor("frmCareer.treSpells_AfterSelect", FormDrain), "traditions.xml"),
+			new Consumer(new SourceAnchor("frmCareer.UpdateCharacterInfo", FormDrain), "traditions.xml"),
+			new Consumer(new SourceAnchor("frmCareer.UpdateCharacterInfo", FormFading), "streams.xml"),
+			new Consumer(new SourceAnchor("frmCreate.treSpells_AfterSelect", FormDrain), "traditions.xml"),
+			new Consumer(new SourceAnchor("frmCreate.UpdateCharacterInfo", FormDrain), "traditions.xml"),
+			new Consumer(new SourceAnchor("frmCreate.UpdateCharacterInfo", FormFading), "streams.xml"),
 		};
 
 		private const string DrainTip = "strTip = lblDrainAttributes.Text.Replace(";
@@ -59,18 +56,18 @@ namespace Chummer.Tests.Consumption.Expressions
 		// - every other chain wide enough to look like a drain consumer
 		public static readonly IReadOnlyList<(SourceAnchor Start, string Reason)> OtherChains = new[]
 		{
-			(new SourceAnchor("clsImprovement.cs", "ImprovementManager.ValueToInt", "strValue = strValue.Replace(\"BOD\""),
+			(new SourceAnchor("ImprovementManager.ValueToInt", "strValue = strValue.Replace(\"BOD\""),
 				"ValueToInt bonus values"),
-			(new SourceAnchor(Career, "frmCareer.treSpells_AfterSelect", DrainTip), "drain tooltip text"),
-			(new SourceAnchor(Career, "frmCareer.cboTradition_SelectedIndexChanged", DrainLabel), "localizes the drain label"),
-			(new SourceAnchor(Career, "frmCareer.cboStream_SelectedIndexChanged", FadingLabel), "localizes the fading label"),
-			(new SourceAnchor(Career, "frmCareer.UpdateCharacterInfo", FadingTip), "fading tooltip text"),
-			(new SourceAnchor(Create, "frmCreate.treSpells_AfterSelect", DrainTip), "drain tooltip text"),
-			(new SourceAnchor(Create, "frmCreate.cboTradition_SelectedIndexChanged", DrainLabel), "localizes the drain label"),
-			(new SourceAnchor(Create, "frmCreate.UpdateCharacterInfo", FadingTip), "fading tooltip text"),
-			(new SourceAnchor("frmSelectQuality.cs", "frmSelectQuality.RequirementMet", AttributeTotal, 1, 2),
+			(new SourceAnchor("frmCareer.treSpells_AfterSelect", DrainTip), "drain tooltip text"),
+			(new SourceAnchor("frmCareer.cboTradition_SelectedIndexChanged", DrainLabel), "localizes the drain label"),
+			(new SourceAnchor("frmCareer.cboStream_SelectedIndexChanged", FadingLabel), "localizes the fading label"),
+			(new SourceAnchor("frmCareer.UpdateCharacterInfo", FadingTip), "fading tooltip text"),
+			(new SourceAnchor("frmCreate.treSpells_AfterSelect", DrainTip), "drain tooltip text"),
+			(new SourceAnchor("frmCreate.cboTradition_SelectedIndexChanged", DrainLabel), "localizes the drain label"),
+			(new SourceAnchor("frmCreate.UpdateCharacterInfo", FadingTip), "fading tooltip text"),
+			(new SourceAnchor("frmSelectQuality.RequirementMet", AttributeTotal, 1, 2),
 				"attributetotal requirements"),
-			(new SourceAnchor("frmSelectQuality.cs", "frmSelectQuality.RequirementMet", AttributeTotal, 2, 2),
+			(new SourceAnchor("frmSelectQuality.RequirementMet", AttributeTotal, 2, 2),
 				"attributetotal requirements"),
 		};
 

@@ -83,13 +83,13 @@ namespace Chummer.Tests.Localization
 		{
 			string[] actual = UiStringKeys.AllCalls
 				.Where(call => UiStringKeys.IsTagLookup(call.Argument))
-				.GroupBy(call => call.Site.Substring(0, call.Site.LastIndexOf(':')) + " " + call.Argument)
+				.GroupBy(call => SourceCorpus.TypeAt(call.Site) + " " + call.Argument)
 				.Select(group => group.Key + " x" + group.Count())
 				.OrderBy(entry => entry, StringComparer.Ordinal)
 				.ToArray();
 
 			string[] expected = UiTagKeys.Lookups
-				.Select(lookup => lookup.File + " " + lookup.Argument + " x" + lookup.Calls)
+				.Select(lookup => lookup.Class + " " + lookup.Argument + " x" + lookup.Calls)
 				.OrderBy(entry => entry, StringComparer.Ordinal)
 				.ToArray();
 

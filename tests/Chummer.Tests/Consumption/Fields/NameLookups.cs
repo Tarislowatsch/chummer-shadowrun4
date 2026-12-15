@@ -272,34 +272,36 @@ namespace Chummer.Tests.Consumption.Fields
 			return UnanchoredLiteral.IsMatch(literal);
 		}
 
-		// - "file path" -> calls, hand-traced: each resolves to one fixed collection and item step
+		// - "type path" -> calls, hand-traced: each resolves to one fixed collection and item step
 		public static readonly IReadOnlyDictionary<string, int> ComputedPaths =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
 				// cyberwares/cyberware or biowares/bioware
-				{ "clsEquipment.cs {strXPath}", 2 },
-				// skills or knowledgeskills, metamagics or echoes
-				{ "clsUnique.cs {strXPath}", 3 },
+				{ "Cyberware {strXPath}", 2 },
+				// metamagics or echoes
+				{ "Metamagic {strXPath}", 2 },
+				// skills or knowledgeskills
+				{ "Skill {strXPath}", 1 },
 				// override merge in XmlManager.Load, same collection as the override file
-				{ "clsXmlManager.cs /chummer/{objNode.Name}/{objType.Name}", 1 },
+				{ "XmlManager /chummer/{objNode.Name}/{objType.Name}", 1 },
 				// translation pass in Load and XmlManager.Verify, the file's own collections
-				{ "clsXmlManager.cs /chummer/{objType.Name}/{objChild.Name}", 6 },
+				{ "XmlManager /chummer/{objType.Name}/{objChild.Name}", 6 },
 				// translation pass for skill specs
-				{ "clsXmlManager.cs /chummer/{objType.Name}/skill", 1 },
+				{ "XmlManager /chummer/{objType.Name}/skill", 1 },
 				// custom-content merge, same collection
-				{ "clsXmlManager.cs /chummer/{objChild.ParentNode.Name}/{objChild.Name}", 1 },
+				{ "XmlManager /chummer/{objChild.ParentNode.Name}/{objChild.Name}", 1 },
 				// XmlManager.Verify, relative to the language root
-				{ "clsXmlManager.cs {objType.Name}/{objChild.Name}", 1 },
+				{ "XmlManager {objType.Name}/{objChild.Name}", 1 },
 				// cyberware or bioware
-				{ "frmCareer.cs /chummer/{strType}s/{strType}", 2 },
-				{ "frmCreate.cs /chummer/{strType}s/{strType}", 2 },
-				{ "frmSelectCyberware.cs /chummer/{_strNode}s/{_strNode}", 4 },
-				{ "frmSelectCyberwareSuite.cs /chummer/{_strType}s/{_strType}", 1 },
+				{ "frmCareer /chummer/{strType}s/{strType}", 2 },
+				{ "frmCreate /chummer/{strType}s/{strType}", 2 },
+				{ "frmSelectCyberware /chummer/{_strNode}s/{_strNode}", 4 },
+				{ "frmSelectCyberwareSuite /chummer/{_strType}s/{_strType}", 1 },
 				// metamagics/metamagic or echoes/echo
-				{ "frmSelectMetamagic.cs /chummer/{_strRoot}/{_strNode}", 1 },
-				{ "frmSelectMetamagic.cs /chummer/{strParent}/{strChild}", 2 },
+				{ "frmSelectMetamagic /chummer/{_strRoot}/{_strNode}", 1 },
+				{ "frmSelectMetamagic /chummer/{strParent}/{strChild}", 2 },
 				// - built apart, then used in "/chummer/skills/skill[" + strFilter + "]"
-				{ "frmSelectSkill.cs (filter built in strFilter)", 1 },
+				{ "frmSelectSkill (filter built in strFilter)", 1 },
 			};
 
 		public static IReadOnlyList<Lookup> All => Cached.Value;
@@ -335,14 +337,14 @@ namespace Chummer.Tests.Consumption.Fields
 			}
 		}
 
-		// - "file literal" -> count of "/*" steps that carry no name filter
+		// - "type literal" -> count of "/*" steps that carry no name filter
 		// - each walks every collection of a file on purpose: load, merge, kit editor
 		public static readonly IReadOnlyDictionary<string, int> KnownWildcardLiterals =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
-				{ "clsXmlManager.cs /chummer/*", 3 },
-				{ "frmCreatePACKSKit.cs /chummer/*", 1 },
-				{ "frmSelectPACKSKit.cs /chummer/packs/*", 1 },
+				{ "XmlManager /chummer/*", 3 },
+				{ "frmCreatePACKSKit /chummer/*", 1 },
+				{ "frmSelectPACKSKit /chummer/packs/*", 1 },
 			};
 
 		public static IReadOnlyList<Literal> AllLiterals => CachedLiterals.Value;

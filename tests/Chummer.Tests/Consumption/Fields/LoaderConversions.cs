@@ -71,20 +71,21 @@ namespace Chummer.Tests.Consumption.Fields
 			public string LoopPath { get; }
 		}
 
-		// Code that loads such an item: a whole file, one method of a larger form, or one case of it.
+		// Code that loads such an item: the whole file of a type, one method of a larger form, or one case of it.
 		public sealed class Scope
 		{
-			public Scope(string file, string method, IReadOnlyDictionary<string, Root> roots, string caseLabel = null,
+			public Scope(string type, string method, IReadOnlyDictionary<string, Root> roots, string caseLabel = null,
 				IReadOnlyCollection<string> foreign = null)
 			{
-				File = file;
+				Type = type;
 				Method = method;
 				Roots = roots;
 				CaseLabel = caseLabel;
 				Foreign = foreign ?? new string[0];
 			}
 
-			public string File { get; }
+			// - the file declaring it is scanned
+			public string Type { get; }
 
 			// - null for the whole file
 			public string Method { get; }
@@ -113,24 +114,24 @@ namespace Chummer.Tests.Consumption.Fields
 		// - one reading only root fields, like objSelected["bodmin"], stays invisible
 		public static readonly IReadOnlyList<Scope> Scopes = new[]
 		{
-			new Scope("SpiritControl.cs", null, CritterRoots),
-			new Scope("frmMetatype.cs", null, CritterRoots),
-			new Scope("frmTest.cs", null, CritterRoots),
-			new Scope("frmCareer.cs", "mnuSpecialPossessInanimate_Click",
+			new Scope("SpiritControl", null, CritterRoots),
+			new Scope("frmMetatype", null, CritterRoots),
+			new Scope("frmTest", null, CritterRoots),
+			new Scope("frmCareer", "mnuSpecialPossessInanimate_Click",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objSelected", new Root(Vessels, "") } }),
-			new Scope("frmCareer.cs", "cmdAddQuality_Click", QualityRoots),
-			new Scope("frmCreate.cs", "cmdAddQuality_Click", QualityRoots),
-			new Scope("frmCreate.cs", "AddPACKSKit",
+			new Scope("frmCareer", "cmdAddQuality_Click", QualityRoots),
+			new Scope("frmCreate", "cmdAddQuality_Click", QualityRoots),
+			new Scope("frmCreate", "AddPACKSKit",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlKit", new Root(Kits, "") } },
 				foreign: new[] { "objXmlPowerNode" }),
 
 			// - reached from every kit gear list: a superset of its callers' paths, checked strictly
-			new Scope("frmCreate.cs", "AddPACKSGear",
+			new Scope("frmCreate", "AddPACKSGear",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlGear", new Root(Kits, ".//gears/gear") } }),
-			new Scope("frmSelectPACKSKit.cs", "lstKits_SelectedIndexChanged",
+			new Scope("frmSelectPACKSKit", "lstKits_SelectedIndexChanged",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlItem", new Root(Kits, "attributes") } },
 				"attributes"),
-			new Scope("frmSelectPACKSKit.cs", "lstKits_SelectedIndexChanged",
+			new Scope("frmSelectPACKSKit", "lstKits_SelectedIndexChanged",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlItem", new Root(Kits, "selectmartialart") } },
 				"selectmartialart"),
 		};
@@ -152,8 +153,6 @@ namespace Chummer.Tests.Consumption.Fields
 
 			public string Site { get; }
 
-			public string File => Site.Substring(0, Site.LastIndexOf(':'));
-
 			public Corpus Corpus { get; }
 
 			// - e.g. "skills/knowledge/@rating" or "essmax"
@@ -174,13 +173,8 @@ namespace Chummer.Tests.Consumption.Fields
 
 		private static readonly Lazy<IReadOnlyList<Conversion>> CachedConversions =
 			new Lazy<IReadOnlyList<Conversion>>(() => Scopes
-				.SelectMany(scope => ConversionsIn(scope, SourceOf(scope.File)))
+				.SelectMany(scope => ConversionsIn(scope, SourceCorpus.Declaring(scope.Type)))
 				.ToArray());
-
-		private static SourceLines SourceOf(string fileName)
-		{
-			return SourceCorpus.File(fileName).Source;
-		}
 
 		private static readonly Regex Start = new Regex(@"\b(Convert\.To\w+|\w+\.(?:Try)?Parse)\(", RegexOptions.Compiled);
 
@@ -220,7 +214,7 @@ namespace Chummer.Tests.Consumption.Fields
 				+ Regex.Escape(scope.Method) + @"\s*\(");
 			int start = Array.FindIndex(source.Code, line => declaration.IsMatch(line));
 			if (start < 0)
-				throw new InvalidOperationException(scope.File + " has no method " + scope.Method + ": update Scopes.");
+				throw new InvalidOperationException(scope.Type + " has no method " + scope.Method + ": update Scopes.");
 
 			SourceLines method = source.BlockFrom(start);
 			return scope.CaseLabel == null ? (method, start) : CaseOf(scope, method, start);
@@ -232,7 +226,7 @@ namespace Chummer.Tests.Consumption.Fields
 			Regex label = new Regex(@"^(\s*)case\s+""" + Regex.Escape(scope.CaseLabel) + @"""\s*:\s*$");
 			int at = Array.FindIndex(method.Code, line => label.IsMatch(line));
 			if (at < 0)
-				throw new InvalidOperationException(scope.File + " " + scope.Method + " has no case " + scope.CaseLabel + ": update Scopes.");
+				throw new InvalidOperationException(scope.Type + " " + scope.Method + " has no case " + scope.CaseLabel + ": update Scopes.");
 
 			int indent = label.Match(method.Code[at]).Groups[1].Length;
 			int end = at + 1;
@@ -253,9 +247,9 @@ namespace Chummer.Tests.Consumption.Fields
 
 		// - public so the detection tests can drive it with hand-built source
 		// - a node read in a shape this scan does not know throws instead of dropping out
-		public static IReadOnlyList<Conversion> ConversionsIn(Scope scope, SourceLines source)
+		public static IReadOnlyList<Conversion> ConversionsIn(Scope scope, SourceCorpus.SourceFile file)
 		{
-			(SourceLines scoped, int offset) = Extent(scope, source);
+			(SourceLines scoped, int offset) = Extent(scope, file.Source);
 			string[] code = scoped.Code;
 			Dictionary<string, Root> bound = new Dictionary<string, Root>(StringComparer.Ordinal);
 			List<Conversion> conversions = new List<Conversion>();
@@ -287,7 +281,7 @@ namespace Chummer.Tests.Consumption.Fields
 
 				foreach (Match start in Start.Matches(code[i]))
 				{
-					string site = scope.File + ":" + (offset + i + 1);
+					string site = file.Name + ":" + (offset + i + 1);
 					string rest = string.Join(" ", code.Skip(i).Take(MaxCallLines)).Substring(start.Index + start.Length);
 					string argument = ArgumentAt(rest);
 					if (argument == null)
@@ -454,7 +448,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{
 					string fileName = file.Name;
 					IEnumerable<(int, int)> scanned = Scopes
-						.Where(scope => string.Equals(scope.File, fileName, StringComparison.Ordinal))
+						.Where(scope => SourceCorpus.Declaring(scope.Type) == file)
 						.Select(scope => RangeOf(scope, file.Source));
 					return UnscannedLoops(fileName, file.Source, paths, scanned);
 				})

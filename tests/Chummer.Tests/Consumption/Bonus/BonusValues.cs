@@ -660,14 +660,14 @@ namespace Chummer.Tests.Consumption.Bonus
 
 		private static readonly Lazy<IReadOnlyList<Call>> CachedCalls = new Lazy<IReadOnlyList<Call>>(() =>
 		{
-			SourceLines source = SourceCorpus.File(BonusVocabulary.HandlerConsumerFile).Source;
+			SourceLines source = BonusVocabulary.HandlerConsumer.Source;
 			return CallsIn(source, BonusVocabulary.HandledTagsIn(source));
 		});
 
 		// - "handler" -> hash of its branch, comment-free and whitespace-collapsed
 		public static IReadOnlyDictionary<string, string> BranchFingerprints(IEnumerable<string> handlers)
 		{
-			SourceLines source = SourceCorpus.File(BonusVocabulary.HandlerConsumerFile).Source;
+			SourceLines source = BonusVocabulary.HandlerConsumer.Source;
 			return handlers.ToDictionary(handler => handler,
 				handler => BonusVocabulary.HandlerBlock(handler, source).Block.CodeFingerprint(), StringComparer.Ordinal);
 		}

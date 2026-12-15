@@ -31,42 +31,42 @@ namespace Chummer.Tests.Consumption.Expressions
 				"a capacity calculator or its consumer fails on");
 		}
 
-		// - key "file Class.Member": literals "capacity" or "armorcapacity" in that member
+		// - key "Class.Member": literals "capacity" or "armorcapacity" in that member
 		// - Create, Load, Save and Print copy the text, the ported members evaluate it
 		// - a new member is a new reader: port it or say here why it only copies
 		private static readonly IReadOnlyDictionary<string, int> PinnedFieldReads =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
-				{ "clsEquipment.cs Armor.Create", 1 },
-				{ "clsEquipment.cs Armor.Load", 1 },
-				{ "clsEquipment.cs Armor.Save", 1 },
-				{ "clsEquipment.cs ArmorMod.Create", 1 },
-				{ "clsEquipment.cs ArmorMod.Load", 1 },
-				{ "clsEquipment.cs ArmorMod.Save", 1 },
-				{ "clsEquipment.cs Commlink.Create", 1 },
-				{ "clsEquipment.cs Commlink.Load", 1 },
-				{ "clsEquipment.cs Commlink.Save", 1 },
+				{ "Armor.Create", 1 },
+				{ "Armor.Load", 1 },
+				{ "Armor.Save", 1 },
+				{ "ArmorMod.Create", 1 },
+				{ "ArmorMod.Load", 1 },
+				{ "ArmorMod.Save", 1 },
+				{ "Commlink.Create", 1 },
+				{ "Commlink.Load", 1 },
+				{ "Commlink.Save", 1 },
 				// - the second read copies a "[*]" subsystem's capacity, the same field
-				{ "clsEquipment.cs Cyberware.Create", 2 },
-				{ "clsEquipment.cs Cyberware.Load", 1 },
-				{ "clsEquipment.cs Cyberware.Print", 1 },
-				{ "clsEquipment.cs Cyberware.Save", 1 },
-				{ "clsEquipment.cs Gear.Create", 2 },
+				{ "Cyberware.Create", 2 },
+				{ "Cyberware.Load", 1 },
+				{ "Cyberware.Print", 1 },
+				{ "Cyberware.Save", 1 },
+				{ "Gear.Create", 2 },
 				// - usegear/capacity, see EveryChildGearCapacityOverrideParses
-				{ "clsEquipment.cs Gear.CreateChildren", 2 },
-				{ "clsEquipment.cs Gear.Load", 2 },
-				{ "clsEquipment.cs Gear.Print", 1 },
-				{ "clsEquipment.cs Gear.Save", 2 },
-				{ "clsUnique.cs TechProgram.Create", 1 },
-				{ "clsUnique.cs TechProgram.Load", 1 },
-				{ "clsUnique.cs TechProgram.Save", 1 },
+				{ "Gear.CreateChildren", 2 },
+				{ "Gear.Load", 2 },
+				{ "Gear.Print", 1 },
+				{ "Gear.Save", 2 },
+				{ "TechProgram.Create", 1 },
+				{ "TechProgram.Load", 1 },
+				{ "TechProgram.Save", 1 },
 				// - shows the text verbatim, compares it to "" and "0" only
-				{ "frmSelectArmor.cs frmSelectArmor.lstArmor_SelectedIndexChanged", 3 },
-				{ "frmSelectArmorMod.cs frmSelectArmorMod.UpdateSelectedArmor", 1 },
-				{ "frmSelectCyberware.cs frmSelectCyberware.UpdateCyberwareInfo", 13 },
-				{ "frmSelectGear.cs frmSelectGear.UpdateGearInfo", 2 },
+				{ "frmSelectArmor.lstArmor_SelectedIndexChanged", 3 },
+				{ "frmSelectArmorMod.UpdateSelectedArmor", 1 },
+				{ "frmSelectCyberware.UpdateCyberwareInfo", 13 },
+				{ "frmSelectGear.UpdateGearInfo", 2 },
 				// - a null check that hides gear without armor capacity
-				{ "frmSelectGear.cs frmSelectGear.txtSearch_TextChanged", 1 },
+				{ "frmSelectGear.txtSearch_TextChanged", 1 },
 			};
 
 		[Fact]
@@ -80,7 +80,7 @@ namespace Chummer.Tests.Consumption.Expressions
 					.Where(literal => literal.Text == "capacity" || literal.Text == "armorcapacity"))
 				{
 					int line = int.Parse(literal.Site.Substring(literal.Site.LastIndexOf(':') + 1));
-					string key = file.Name + " " + (members[line - 1] ?? "(no member)");
+					string key = members[line - 1] ?? "(no member)";
 					actual[key] = actual.TryGetValue(key, out int count) ? count + 1 : 1;
 				}
 			}

@@ -228,26 +228,53 @@ namespace Chummer.Tests.Consumption.Fields
 
 			foreach (SourceCorpus.SourceFile file in SourceCorpus.Files)
 			{
-				foreach (KeyValuePair<string, string> entry in FingerprintsIn(file.Source))
+				foreach (KeyValuePair<string, string> entry in FingerprintsIn(file.Source, BaseSource))
 					AddFingerprint(fingerprints, entry.Key, entry.Value);
 			}
 
 			return fingerprints;
 		}
 
+		// - null for a framework base like Form
+		private static SourceLines BaseSource(string type)
+		{
+			return SourceCorpus.DeclaringOrNull(type)?.Source;
+		}
+
 		// - public so the detection tests can drive it with hand-built source
 		// - the real methods only show today's hashes, never that a deleted read would change one
 		public static IReadOnlyDictionary<string, string> FingerprintsIn(SourceLines source)
+		{
+			return FingerprintsIn(source, type => null);
+		}
+
+		// - declaring: the file of a base type, where an inherited helper lives once the file is split
+		public static IReadOnlyDictionary<string, string> FingerprintsIn(SourceLines source,
+			Func<string, SourceLines> declaring)
 		{
 			Dictionary<string, string> fingerprints = new Dictionary<string, string>(StringComparer.Ordinal);
 
 			foreach (EntityTypes.CreateMethod method in EntityTypes.CreateMethodsIn(source))
 			{
 				AddFingerprint(fingerprints, method.ClassName, SourceLines.Fingerprint(
-					ParameterLinesIn(source, method.LineIndex, method.Parameter)));
+					ParameterLinesIn(new Owner(source, method.ClassName), declaring, method.LineIndex, method.Parameter)));
 			}
 
 			return fingerprints;
+		}
+
+		// A class and the source that declares it.
+		private sealed class Owner
+		{
+			public Owner(SourceLines source, string className)
+			{
+				Source = source;
+				ClassName = className;
+			}
+
+			public SourceLines Source { get; }
+
+			public string ClassName { get; }
 		}
 
 		// - the class name is the pinned table's key, so a second Create would silently shadow the first
@@ -267,18 +294,19 @@ namespace Chummer.Tests.Consumption.Fields
 		// - any mention, not just param[: a read through a member or an alias starts there too
 		// - extent by brace depth: a nested type or lambda cannot end the method early
 		// - the signature names the parameter as well: lines up to its opening brace are skipped
-		private static IEnumerable<string> ParameterLinesIn(SourceLines source, int signatureLine,
-			string parameter)
+		private static IEnumerable<string> ParameterLinesIn(Owner owner, Func<string, SourceLines> declaring,
+			int signatureLine, string parameter)
 		{
-			return ParameterLinesIn(source, signatureLine, parameter,
-				new HashSet<string>(StringComparer.Ordinal) { signatureLine + " " + parameter });
+			return ParameterLinesIn(owner, declaring, signatureLine, parameter,
+				new HashSet<(SourceLines, int, string)> { (owner.Source, signatureLine, parameter) });
 		}
 
 		// - a helper handed the node whole reads it like the Create does: its lines join the hash
-		// - keyed by line and parameter: one helper can take the node at two positions
-		private static List<string> ParameterLinesIn(SourceLines source, int signatureLine,
-			string parameter, HashSet<string> followed)
+		// - keyed by source, line and parameter: one helper can take the node at two positions
+		private static List<string> ParameterLinesIn(Owner owner, Func<string, SourceLines> declaring,
+			int signatureLine, string parameter, HashSet<(SourceLines, int, string)> followed)
 		{
+			SourceLines source = owner.Source;
 			Regex mention = new Regex(@"\b" + Regex.Escape(parameter) + @"\b");
 			SourceLines method = source.BlockFrom(signatureLine);
 			int body = Array.FindIndex(method.Bare, line => line.IndexOf('{') >= 0) + 1;
@@ -294,9 +322,9 @@ namespace Chummer.Tests.Consumption.Fields
 			foreach (KeyValuePair<string, int> call in
 				CallsHandedTheNode(bareBody, mention, parameter))
 			{
-				KeyValuePair<int, string> helper = HelperParameter(source, call.Key, call.Value);
-				if (followed.Add(helper.Key + " " + helper.Value))
-					lines.AddRange(ParameterLinesIn(source, helper.Key, helper.Value, followed));
+				(Owner helperOwner, int line, string name) = HelperParameter(owner, declaring, call.Key, call.Value);
+				if (followed.Add((helperOwner.Source, line, name)))
+					lines.AddRange(ParameterLinesIn(helperOwner, declaring, line, name, followed));
 			}
 
 			return lines;
@@ -369,12 +397,21 @@ namespace Chummer.Tests.Consumption.Fields
 				: new KeyValuePair<string, int>(null, 0);
 		}
 
-		// - declaration line -> parameter name of the helper's argument at that index
-		// - same file only: a helper elsewhere or an overload fails loudly, never unwatched
-		private static KeyValuePair<int, string> HelperParameter(SourceLines source, string method,
-			int argument)
+		// - the helper's owner, declaration line and the parameter name at that argument index
+		// - its own file, else a base type's file: one declaration or a loud failure
+		private static (Owner Owner, int Line, string Name) HelperParameter(Owner caller,
+			Func<string, SourceLines> declaring, string method, int argument)
 		{
-			int[] declarations = SourceMembers.DeclarationLinesOf(source, method);
+			Owner owner = caller;
+			int[] declarations = SourceMembers.DeclarationLinesOf(owner.Source, method);
+			while (declarations.Length == 0 && BaseOf(owner) is string baseType
+				&& declaring(baseType) is SourceLines baseSource)
+			{
+				owner = new Owner(baseSource, baseType);
+				declarations = SourceMembers.DeclarationLinesOf(owner.Source, method);
+			}
+
+			SourceLines source = owner.Source;
 			string[] parameters = new string[0];
 			if (declarations.Length == 1)
 			{
@@ -386,13 +423,21 @@ namespace Chummer.Tests.Consumption.Fields
 			if (argument >= parameters.Length)
 			{
 				throw new InvalidOperationException("The node is handed to " + method
-					+ ", which this file does not declare exactly once with that many parameters. "
+					+ ", which neither this file nor a base type's declares exactly once with that many parameters. "
 					+ "The fingerprint cannot follow it.");
 			}
 
 			string name = Regex.Match(parameters[argument], @"(\w+)\s*(?:=[^=]*)?$")
 				.Groups[1].Value;
-			return new KeyValuePair<int, string>(declarations[0], name);
+			return (owner, declarations[0], name);
+		}
+
+		// - the first type after the colon of the class declaration, null without one
+		private static string BaseOf(Owner owner)
+		{
+			Regex declaration = new Regex(@"\bclass\s+" + Regex.Escape(owner.ClassName) + @"\s*:\s*(\w+)");
+			return owner.Source.Code.Select(line => declaration.Match(line))
+				.FirstOrDefault(match => match.Success)?.Groups[1].Value;
 		}
 
 		// - split at commas outside <>: a generic parameter type must not shift the index

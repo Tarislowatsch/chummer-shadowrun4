@@ -5,11 +5,12 @@ using System.Text.RegularExpressions;
 
 namespace Chummer.Tests.Kernel
 {
-	// - a place in the application that outlives shifted lines: file, member, code snippet
+	// - a place in the application that outlives shifted lines: member, code snippet
 	// - Phase 4 moves every line: a "file.cs:NNNN" pointer would go stale unseen
+	// - no file name: the member is found in whichever file holds it
 	public sealed class SourceAnchor
 	{
-		public SourceAnchor(string file, string member, string snippet, int occurrence = 0, int of = 0)
+		public SourceAnchor(string member, string snippet, int occurrence = 0, int of = 0)
 		{
 			if (string.IsNullOrEmpty(snippet))
 				throw new ArgumentException("An empty snippet matches every line of the member.", nameof(snippet));
@@ -18,14 +19,11 @@ namespace Chummer.Tests.Kernel
 			if (!unique && !(of >= 2 && occurrence >= 1 && occurrence <= of))
 				throw new ArgumentException("Occurrence " + occurrence + " of " + of + " picks no hit.", nameof(occurrence));
 
-			File = file;
 			Member = member;
 			Snippet = snippet;
 			Occurrence = occurrence;
 			Of = of;
 		}
-
-		public string File { get; }
 
 		// - "Class.Member" as SourceMembers.EnclosingMembers names it
 		public string Member { get; }
@@ -39,22 +37,25 @@ namespace Chummer.Tests.Kernel
 		// - the exact number of hits: an extra one would shift the pick unseen
 		public int Of { get; }
 
-		public string Display => File + " " + Member + (Occurrence > 0 ? " #" + Occurrence + "/" + Of : "");
+		public string Display => Member + (Occurrence > 0 ? " #" + Occurrence + "/" + Of : "");
 	}
 
 	public static class SourceAnchors
 	{
 		public sealed class Resolution
 		{
-			public Resolution(string site, int line, string failure)
+			public Resolution(SourceCorpus.SourceFile file, int line, string failure)
 			{
-				Site = site;
+				File = file;
 				Line = line;
 				Failure = failure;
 			}
 
+			// - null when the anchor does not resolve
+			public SourceCorpus.SourceFile File { get; }
+
 			// - "file.cs:line" as the lexer scans name their sites, never written into a table
-			public string Site { get; }
+			public string Site => File == null ? null : File.Name + ":" + Line;
 
 			// - 1-based, 0 when the anchor does not resolve
 			public int Line { get; }
@@ -63,19 +64,15 @@ namespace Chummer.Tests.Kernel
 			public string Failure { get; }
 		}
 
-		// - public so the detection tests can drive it with hand-built source
-		public static Resolution Resolve(SourceAnchor anchor, SourceLines source)
+		// - public so the detection tests can drive it with hand-built files
+		public static Resolution Resolve(SourceAnchor anchor, IEnumerable<SourceCorpus.SourceFile> files)
 		{
-			return Resolve(anchor, source, SourceMembers.EnclosingMembers(source));
+			return Resolve(anchor, MemberLines(files)[anchor.Member]);
 		}
 
 		public static Resolution Resolve(SourceAnchor anchor)
 		{
-			SourceCorpus.SourceFile[] files = SourceCorpus.Files.Where(file => file.Name == anchor.File).ToArray();
-			if (files.Length != 1)
-				return Unresolved(anchor, files.Length + " files named " + anchor.File + " under Chummer/");
-
-			return Resolve(anchor, files[0].Source, CachedMembers.Value[anchor.File]);
+			return Resolve(anchor, CachedMemberLines.Value[anchor.Member]);
 		}
 
 		// - null when the anchor resolves, otherwise "anchor (snippet): why"
@@ -89,29 +86,29 @@ namespace Chummer.Tests.Kernel
 			return resolution.Failure == null ? null : anchor.Display + " (" + anchor.Snippet + "): " + resolution.Failure;
 		}
 
-		private static Resolution Resolve(SourceAnchor anchor, SourceLines source, string[] members)
+		// - hits count over every file: a snippet in two files fails the exact count
+		private static Resolution Resolve(SourceAnchor anchor,
+			IEnumerable<(SourceCorpus.SourceFile File, int Index)> memberLines)
 		{
-			int[] memberLines = Enumerable.Range(0, members.Length)
-				.Where(i => members[i] == anchor.Member)
-				.ToArray();
-			if (memberLines.Length == 0)
-				return Unresolved(anchor, "no member " + anchor.Member);
+			(SourceCorpus.SourceFile File, int Index)[] lines = memberLines.ToArray();
+			if (lines.Length == 0)
+				return Unresolved("no member " + anchor.Member);
 
-			int[] hits = memberLines
-				.SelectMany(i => Offsets(source.Code[i], anchor.Snippet).Select(offset => i))
+			(SourceCorpus.SourceFile File, int Index)[] hits = lines
+				.SelectMany(line => Offsets(line.File.Source.Code[line.Index], anchor.Snippet).Select(offset => line))
 				.ToArray();
 			if (hits.Length == 0)
-				return Unresolved(anchor, "snippet not in " + anchor.Member);
+				return Unresolved("snippet not in " + anchor.Member);
 
 			int expected = Math.Max(anchor.Of, 1);
 			if (hits.Length != expected)
 			{
-				return Unresolved(anchor, "snippet " + hits.Length + (hits.Length == 1 ? " time" : " times")
+				return Unresolved("snippet " + hits.Length + (hits.Length == 1 ? " time" : " times")
 					+ " in " + anchor.Member + ", expected " + expected);
 			}
 
-			int line = hits[Math.Max(anchor.Occurrence, 1) - 1] + 1;
-			return new Resolution(anchor.File + ":" + line, line, null);
+			(SourceCorpus.SourceFile File, int Index) hit = hits[Math.Max(anchor.Occurrence, 1) - 1];
+			return new Resolution(hit.File, hit.Index + 1, null);
 		}
 
 		private static IEnumerable<int> Offsets(string code, string snippet)
@@ -123,13 +120,16 @@ namespace Chummer.Tests.Kernel
 			}
 		}
 
-		private static Resolution Unresolved(SourceAnchor anchor, string failure)
+		private static Resolution Unresolved(string failure)
 		{
-			return new Resolution(anchor.File, 0, failure);
+			return new Resolution(null, 0, failure);
 		}
 
 		// - a file name with a line number: one pattern for the code and the comment guard
 		public const string FileLinePattern = @"\w\.cs:\d";
+
+		// - a string literal opening with a file name, as a table key would: the name is group 1
+		public const string FileNamePattern = @"""([A-Za-z][\w.]*\.cs)\b";
 
 		// - comments also continue a pointer with a bare line number
 		private static readonly Regex CommentPointer =
@@ -144,12 +144,19 @@ namespace Chummer.Tests.Kernel
 				.Select(i => i + 1);
 		}
 
-		// - per file, once: over a hundred anchors share a few files of up to 27k lines
-		private static readonly Lazy<IReadOnlyDictionary<string, string[]>> CachedMembers =
-			new Lazy<IReadOnlyDictionary<string, string[]>>(() => SourceCorpus.Files
-				.GroupBy(file => file.Name, StringComparer.Ordinal)
-				.Where(group => group.Count() == 1)
-				.ToDictionary(group => group.Key, group => SourceMembers.EnclosingMembers(group.Single().Source),
-					StringComparer.Ordinal));
+		// - "Class.Member" -> its lines, in corpus order
+		private static ILookup<string, (SourceCorpus.SourceFile File, int Index)> MemberLines(
+			IEnumerable<SourceCorpus.SourceFile> files)
+		{
+			return files
+				.SelectMany(file => SourceMembers.EnclosingMembers(file.Source)
+					.Select((member, index) => (Member: member, Line: (File: file, Index: index))))
+				.Where(entry => entry.Member != null)
+				.ToLookup(entry => entry.Member, entry => entry.Line, StringComparer.Ordinal);
+		}
+
+		// - once: over a hundred anchors share files of up to 27k lines
+		private static readonly Lazy<ILookup<string, (SourceCorpus.SourceFile File, int Index)>> CachedMemberLines =
+			new Lazy<ILookup<string, (SourceCorpus.SourceFile File, int Index)>>(() => MemberLines(SourceCorpus.Files));
 	}
 }

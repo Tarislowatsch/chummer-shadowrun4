@@ -89,7 +89,9 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void MainInstallsTheHandlerFirst()
 		{
-			string[] lines = File.ReadAllLines(Path.Combine(Fixtures.RepoRoot, "Chummer", "Program.cs"));
+			// - searched, not a fixed path: a move into a folder must not break it
+			string[] lines = File.ReadAllLines(Directory.GetFiles(Path.Combine(Fixtures.RepoRoot, "Chummer"), "Program.cs",
+				SearchOption.AllDirectories).Single());
 			int main = Array.FindIndex(lines, line => line.Contains("static void Main("));
 			Assert.True(main >= 0, "Program.cs has no Main");
 
