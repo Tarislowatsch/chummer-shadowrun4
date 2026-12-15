@@ -384,6 +384,11 @@ processes at once, and CI uses it in both build jobs:
   prints the event log entries about the test host: the faulting module and
   exception code of a native crash, or the stack of an unhandled managed
   exception. The blame sequence only names the test that was running.
+- **A crashed test host leaves a full dump.** Before the golden master and the
+  form net, [`tools/ci/EnableCrashDumps.ps1`](../tools/ci/EnableCrashDumps.ps1)
+  lets Windows Error Reporting write one for `testhost.net48.x86.exe`. A failed
+  job uploads it as `test-host-dumps-*`. Unlike the event log, the dump holds
+  the stack of every thread.
 - **Required checks are job names.** Branch protection on `main` requires
   `build (Debug)`, `build (Release)` and `form net (0)` to `form net (2)`. The
   shard names come from the matrix. A change to the shard count must update
