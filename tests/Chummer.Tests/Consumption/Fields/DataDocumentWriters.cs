@@ -26,7 +26,7 @@ namespace Chummer.Tests.Consumption.Fields
 			DataDocument,
 		}
 
-		// - the target is classified by hand: it cannot be read off the source
+		// - the target is classified by hand: only a Clone target is checked against the code
 		// - the fingerprint fails when a classified write is swapped for another
 		public sealed class Pin
 		{
@@ -46,11 +46,12 @@ namespace Chummer.Tests.Consumption.Fields
 
 		public sealed class Write
 		{
-			public Write(string file, int line, string member, string text)
+			public Write(string file, int line, string member, string receiver, string text)
 			{
 				File = file;
 				Line = line;
 				Member = member;
+				Receiver = receiver;
 				Text = text;
 			}
 
@@ -59,6 +60,9 @@ namespace Chummer.Tests.Consumption.Fields
 			public int Line { get; }
 
 			public string Member { get; }
+
+			// Literals dropped, whitespace removed.
+			public string Receiver { get; }
 
 			// - the whole lines from receiver to write, literals kept, whitespace collapsed
 			// - any edit on those lines moves the fingerprint
@@ -131,9 +135,37 @@ namespace Chummer.Tests.Consumption.Fields
 				string text = Regex.Replace(
 					string.Join(" ", source.Code.Skip(first).Take(last - first + 1)), @"\s+", " ").Trim();
 
-				yield return new Write(fileName, last + 1, members[last], text);
+				yield return new Write(fileName, last + 1, members[last], receiver, text);
 			}
 		}
+
+		// - true when the last assignment to the receiver's variable in its member calls Clone()
+		// - single-line assignments only: a wrapped one reads as no clone
+		public static bool WritesToAClone(SourceLines source, Write write)
+		{
+			Match root = ReceiverRoot.Match(write.Receiver);
+			if (!root.Success)
+				return false;
+
+			Regex assignment = new Regex(@"(?<![\w.])" + root.Groups[1].Value + @"\s*=(?!=)(?<value>[^;]*)");
+			string[] members = SourceMembers.EnclosingMembers(source);
+			for (int i = write.Line - 1; i >= 0 && members[i] == write.Member; i--)
+			{
+				Match match = assignment.Match(source.Bare[i]);
+				if (match.Success)
+					return CloneCall.IsMatch(match.Groups["value"].Value);
+			}
+
+			return false;
+		}
+
+		// - a variable or an indexer below it: both stay inside the cloned subtree
+		// - a member like .ParentNode may leave it
+		private static readonly Regex ReceiverRoot =
+			new Regex(@"^(\w+)(?:\[\])*$", RegexOptions.Compiled);
+
+		private static readonly Regex CloneCall =
+			new Regex(@"\.Clone(?:Node)?\(\w*\)\s*$", RegexOptions.Compiled);
 
 		// - walks back over names, dots, line breaks around a dot and balanced (…) or […]
 		// - a cast like ((XmlAttribute)objNode).Value keeps its parentheses

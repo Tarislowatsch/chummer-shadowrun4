@@ -149,5 +149,72 @@ namespace Chummer.Tests.Consumption.Fields
 
 			Assert.Equal(7, write.Line);
 		}
+
+		private static bool WritesToAClone(params string[] body)
+		{
+			string[] lines = new[] { "public class X", "{", "public void M(XmlNode objNode)", "{" }
+				.Concat(body)
+				.Concat(new[] { "}", "}" })
+				.ToArray();
+			SourceLines source = SourceLines.Of(lines);
+			DataDocumentWriters.Write write = DataDocumentWriters.WritesIn("clsX.cs", source).Last();
+			return DataDocumentWriters.WritesToAClone(source, write);
+		}
+
+		[Theory]
+		[InlineData("XmlNode objCopy = objNode.Clone();", "objCopy[\"bonus\"].InnerText = \"\";")]
+		[InlineData("objNode = objNode.Clone();", "objNode[\"bonus\"].InnerText = \"\";")]
+		[InlineData("objNode = objNode.CloneNode(true);", "objNode.InnerText = \"\";")]
+		[InlineData("objNode = objNode.Clone();", "if (objNode != null)",
+			"objNode[\"a\"][\"b\"].InnerText = \"\";")]
+		public void ReadsACloneOffTheLastAssignment(params string[] body)
+		{
+			Assert.True(WritesToAClone(body));
+		}
+
+		[Theory]
+		[InlineData("objNode[\"bonus\"].InnerText = \"\";")]
+		[InlineData("objNode = objDoc.SelectSingleNode(\"x\");", "objNode.InnerText = \"\";")]
+		[InlineData("objNode = objNode.Clone();", "objNode = objDoc.SelectSingleNode(\"x\");",
+			"objNode.InnerText = \"\";")]
+		[InlineData("objCopy = objNode.Clone();", "objNode.InnerText = \"\";")]
+		[InlineData("objNode = objNode.Clone().FirstChild;", "objNode.InnerText = \"\";")]
+		[InlineData("objNode = objNode.Clone();", "objNode.ParentNode.InnerText = \"\";")]
+		[InlineData("objNode = objNode.Clone();", "((XmlNode)objNode).InnerText = \"\";")]
+		[InlineData("objNode = objNode", "\t.Clone();", "objNode.InnerText = \"\";")]
+		public void FindsNoCloneWithoutOne(params string[] body)
+		{
+			Assert.False(WritesToAClone(body));
+		}
+
+		[Fact]
+		public void ReadsNoAssignmentFromTheMemberAbove()
+		{
+			string[] lines =
+			{
+				"public class X", "{",
+				"public void A(XmlNode objNode)", "{", "objNode = objNode.Clone();", "}",
+				"public void B(XmlNode objNode)", "{", "objNode.InnerText = \"\";", "}",
+				"}",
+			};
+			SourceLines source = SourceLines.Of(lines);
+
+			Assert.False(DataDocumentWriters.WritesToAClone(
+				source, Assert.Single(DataDocumentWriters.WritesIn("clsX.cs", source))));
+		}
+
+		[Fact]
+		public void AComparisonIsNoAssignment()
+		{
+			Assert.False(WritesToAClone("objNode = objDoc.SelectSingleNode(\"x\");",
+				"bool blnSame = objNode == objOther.Clone();", "objNode.InnerText = \"\";"));
+		}
+
+		[Fact]
+		public void ALongerNameIsAnotherVariable()
+		{
+			Assert.False(WritesToAClone("objNode = objDoc.SelectSingleNode(\"x\");",
+				"_objNode = objNode.Clone();", "objNode.InnerText = \"\";"));
+		}
 	}
 }

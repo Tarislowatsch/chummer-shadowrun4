@@ -35,6 +35,21 @@ namespace Chummer.Tests.Consumption.Fields
 				.Select(pin => pin.Key));
 		}
 
+		// The target is set by hand: this reads the clone off the code.
+		[Fact]
+		public void EveryClonePinWritesToAClone()
+		{
+			string[] unproven = DataDocumentWriters.All
+				.Where(write => DataDocumentWriters.Known.TryGetValue(write.Member ?? write.File, out var pin)
+					&& pin.Target == DataDocumentWriters.Target.Clone)
+				.Where(write => !DataDocumentWriters.WritesToAClone(
+					SourceCorpus.File(write.File).Source, write))
+				.Select(write => write.File + ":" + write.Line + " " + write.Text)
+				.ToArray();
+
+			FailureReport.AssertNoneInFull("Clone pins whose receiver is not assigned a Clone()", unproven);
+		}
+
 		private static string Difference(string member, DataDocumentWriters.Write[] writes)
 		{
 			DataDocumentWriters.Known.TryGetValue(member, out DataDocumentWriters.Pin pin);
