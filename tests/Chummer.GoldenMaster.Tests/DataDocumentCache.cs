@@ -17,11 +17,20 @@ namespace Chummer.GoldenMaster.Tests
 			List<string> changed = new List<string>();
 			foreach (string fileName in fileNames.ToArray())
 			{
-				// Load first: a custom file a test has removed again must not count.
-				string cached = XmlManager.Instance.Load(fileName).OuterXml;
-				Forget(fileName);
-				if (XmlManager.Instance.Load(fileName).OuterXml != cached)
-					changed.Add(fileName);
+				// - Load first: a custom file a test has removed again must not count
+				// - a write followed by such a file change goes unseen
+				try
+				{
+					string cached = XmlManager.Instance.Load(fileName).OuterXml;
+					Forget(fileName);
+					if (XmlManager.Instance.Load(fileName).OuterXml != cached)
+						changed.Add(fileName);
+				}
+				catch (Exception e)
+				{
+					// A broken leftover file must not stop the check of the files after it.
+					changed.Add(fileName + " (rebuild threw " + e.GetType().Name + ": " + e.Message + ")");
+				}
 			}
 			return changed.ToArray();
 		}
@@ -38,7 +47,8 @@ namespace Chummer.GoldenMaster.Tests
 		internal sealed class SharedDataDocumentWrittenException : Exception
 		{
 			public SharedDataDocumentWrittenException(string[] fileNames)
-				: base("A test or the app wrote to the shared data documents of " + string.Join(", ", fileNames) + ".")
+				: base("Shared data documents differ from a fresh build, a write or a broken file: "
+					+ string.Join(", ", fileNames) + ".")
 			{
 			}
 		}

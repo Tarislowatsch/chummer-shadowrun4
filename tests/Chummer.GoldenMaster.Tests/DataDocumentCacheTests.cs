@@ -133,6 +133,29 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void ABrokenFileIsReportedAndTheCheckGoesOn()
+		{
+			XmlManager.Instance.Load("books.xml");
+			XmlDocument gear = XmlManager.Instance.Load("gear.xml");
+			File.WriteAllText(CustomBooksPath, "<chummer><books>");
+			try
+			{
+				gear.DocumentElement.AppendChild(gear.CreateElement("cachetest"));
+
+				string[] reported = DataDocumentCache.Changed(new[] { "books.xml", "gear.xml" });
+
+				Assert.Equal(2, reported.Length);
+				Assert.StartsWith("books.xml (rebuild threw XmlException", reported[0]);
+				Assert.Equal("gear.xml", reported[1]);
+			}
+			finally
+			{
+				File.Delete(CustomBooksPath);
+				DataDocumentCache.Forget("gear.xml");
+			}
+		}
+
+		[Fact]
 		public void EveryCachedFileIsListed()
 		{
 			XmlManager.Instance.Load("books.xml");

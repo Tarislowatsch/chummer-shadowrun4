@@ -367,9 +367,7 @@ namespace Chummer
 			return objReference.XmlContent;
 		}
 
-		/// <summary>
-		/// The override or custom data files merged into the given XML file. The Improvements file takes none.
-		/// </summary>
+		// The override or custom data files merged into the given XML file.
 		private static string[] MergedFiles(string strPrefix, string strFileName)
 		{
 			if (strFileName == "improvements.xml")
@@ -378,7 +376,7 @@ namespace Chummer
 		}
 
 		// - a changed, added or removed file invalidates the cached document
-		// - a rewrite at the same length within one clock tick goes unseen
+		// - a same-length rewrite within the write-time resolution goes unseen (FAT: 2 s)
 		private static string Stamp(string[] lstFiles)
 		{
 			StringBuilder objStamp = new StringBuilder();
