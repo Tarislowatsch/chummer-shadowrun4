@@ -99,6 +99,11 @@ Patch(viewer, "external browser", @"Platform\.IsMono\b", "Platform.UsesExternalB
 Patch(viewer, "external browser", @"(?m)^(\t+)Controls\.Remove\(webBrowser1\);",
 	"$0\n$1ClientSize = new System.Drawing.Size(ClientSize.Width, webBrowser1.Top);");
 
+// - the MDI area keeps a maximized child too tall: see Spike/MdiNoScroll.cs
+Patch(Path.Combine("UI", "Main", "frmMain.cs"), "mdi no scroll",
+	@"(?m)^(\t+)InitializeComponent\(\);(\r?\n)",
+	"$0$1InstallMdiNoScroll();$2");
+
 string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start", "registry mru", "registry options", "xslt include", "viewer document", "viewer refresh", "external browser", "status label size", "mdi no scroll" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
