@@ -85,6 +85,17 @@ Patch(viewer, "viewer document", @"webBrowser1\.DocumentStream = objStream;",
 Patch(viewer, "viewer refresh", @"objRefreshDelegate\.BeginInvoke\(null, null\);",
 	"BeginInvoke(objRefreshDelegate);");
 
+// - the Linux WebView backend (WPE WebKit) crashes in our process: use the system browser
+// - the Mono path already does this
+// - IsMono itself stays: frmCareer keys its charts on it
+Patch(Path.Combine("Infrastructure", "clsPlatform.cs"), "external browser",
+	@"(?m)^(\t+)(public static readonly bool IsMono = [^\r\n]*)(\r?\n)",
+	"$1$2$3$3$1/// <summary>\n$1/// True when the character sheet opens in the system browser instead of the embedded viewer.\n$1/// </summary>\n$1public static bool UsesExternalBrowser => IsMono || System.OperatingSystem.IsLinux();$3");
+Patch(viewer, "external browser", @"Platform\.IsMono\b", "Platform.UsesExternalBrowser");
+// - without the browser the viewer shrinks to its toolbar
+Patch(viewer, "external browser", @"(?m)^(\t+)Controls\.Remove\(webBrowser1\);",
+	"$0\n$1ClientSize = new System.Drawing.Size(ClientSize.Width, webBrowser1.Top);");
+
 string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start", "registry mru", "registry options", "xslt include", "viewer document", "viewer refresh", "external browser", "status label size", "mdi no scroll" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
