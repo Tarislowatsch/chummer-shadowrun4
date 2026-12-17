@@ -75,6 +75,11 @@ foreach (string form in new[] { "frmViewer.cs", "frmExport.cs" })
 		@"objXSLTransform\.Load\((Application\.StartupPath[^;]*?)\);",
 		"objXSLTransform.Load($1, System.Xml.Xsl.XsltSettings.Default, new System.Xml.XmlUrlResolver());");
 
+// - Majorsilence never shows DocumentStream: DocumentText does
+string viewer = Path.Combine("UI", "Main", "frmViewer.cs");
+Patch(viewer, "viewer document", @"webBrowser1\.DocumentStream = objStream;",
+	"webBrowser1.DocumentText = new StreamReader(objStream).ReadToEnd();");
+
 string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start", "registry mru", "registry options", "xslt include", "viewer document", "viewer refresh", "external browser", "status label size", "mdi no scroll" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
