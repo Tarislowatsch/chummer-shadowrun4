@@ -62,7 +62,13 @@ Patch(options, "registry mru", @"(?m)^(\t+)(RegistryKey objRegistry = Registry\.
 Patch(options, "registry mru", @"(?m)^(\t+)(RegistryKey objRegistry = Registry\.CurrentUser\.CreateSubKey\(""Software\\\\Chummer""\);)(\r?\n)(\s*List<string> lstFiles = new List<string>\(\);)",
 	"$4$3$1if (Registry.CurrentUser == null)\n$1\treturn lstFiles;\n$1$2");
 
-string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start", "registry mru" };
+// - the options dialog writes its settings without a catch: off Windows OK would throw
+// - GlobalOptions gets the values first: they still hold for the session
+Patch(Path.Combine("UI", "Main", "frmOptions.cs"), "registry options",
+	@"(?m)^(\t+)(RegistryKey objRegistry = Registry\.CurrentUser\.CreateSubKey\(""Software\\\\Chummer""\);)(?=\r?\n\s*objRegistry\.SetValue\(""language"")",
+	"$1if (Registry.CurrentUser == null)\n$1\treturn;\n$1$2");
+
+string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start", "registry mru", "registry options", "xslt include", "viewer document", "viewer refresh", "external browser", "status label size", "mdi no scroll" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
 string missing = string.Join(", ", rules.Where(rule => !hits.ContainsKey(rule)));
