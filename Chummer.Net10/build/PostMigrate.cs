@@ -40,6 +40,9 @@ foreach (string file in Directory.EnumerateFiles(root, "*.Designer.cs", SearchOp
 	// - Majorsilence types AfterCheck and BeforeCheck as EventHandler<T>
 	Patch(relative, "check events", @"\.(AfterCheck|BeforeCheck) \+= new Majorsilence\.Forms\.TreeView(Cancel)?EventHandler\(",
 		".$1 += new System.EventHandler<Majorsilence.Forms.TreeView$2EventArgs>(");
+	// - WinForms sizes status labels to their text: the recorded Size is stale
+	// - Majorsilence keeps it and cuts "BP Remaining" off
+	Patch(relative, "status label size", @"(?m)^[ \t]*this\.(?:tss\w+|toolStripStatusLabel\d+)\.Size = new System\.Drawing\.Size\(\d+, \d+\);\r?\n", "");
 }
 
 // - a Majorsilence Form is no Control: UpdateControls takes the child collection
