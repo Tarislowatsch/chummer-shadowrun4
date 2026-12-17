@@ -68,6 +68,13 @@ Patch(Path.Combine("UI", "Main", "frmOptions.cs"), "registry options",
 	@"(?m)^(\t+)(RegistryKey objRegistry = Registry\.CurrentUser\.CreateSubKey\(""Software\\\\Chummer""\);)(?=\r?\n\s*objRegistry\.SetValue\(""language"")",
 	"$1if (Registry.CurrentUser == null)\n$1\treturn;\n$1$2");
 
+// - .NET Core forbids xsl:include by default: every sheet includes its Base.xslt
+// - XsltSettings.Default as before: no document(), no script
+foreach (string form in new[] { "frmViewer.cs", "frmExport.cs" })
+	Patch(Path.Combine("UI", "Main", form), "xslt include",
+		@"objXSLTransform\.Load\((Application\.StartupPath[^;]*?)\);",
+		"objXSLTransform.Load($1, System.Xml.Xsl.XsltSettings.Default, new System.Xml.XmlUrlResolver());");
+
 string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start", "registry mru", "registry options", "xslt include", "viewer document", "viewer refresh", "external browser", "status label size", "mdi no scroll" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
