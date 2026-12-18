@@ -56,6 +56,8 @@ namespace Chummer.GoldenMaster.Tests
 						Value("DoubledPoints", () => power.DoubledPoints));
 				foreach (Spell spell in character.Spells)
 					WriteLeaf(writer, "spell", spell.Name, Value("DicePool", () => spell.DicePool));
+				foreach (TechProgram program in character.TechPrograms)
+					Write(writer, program);
 				writer.WriteEndElement();
 				writer.WriteEndDocument();
 				writer.Flush();
@@ -115,6 +117,19 @@ namespace Chummer.GoldenMaster.Tests
 			}
 			foreach (Weapon underbarrel in weapon.UnderbarrelWeapons)
 				Write(writer, underbarrel);
+			writer.WriteEndElement();
+		}
+
+		private static void Write(XmlTextWriter writer, TechProgram program)
+		{
+			Write(writer, "techprogram", program.Name,
+				Value("DisplayName", () => program.DisplayName),
+				Value("MaxRating", () => program.MaxRating),
+				Value("CalculatedCapacity", () => program.CalculatedCapacity));
+			foreach (TechProgramOption option in program.Options)
+				WriteLeaf(writer, "programoption", option.Name,
+					Value("DisplayName", () => option.DisplayName),
+					Value("MaxRating", () => option.MaxRating));
 			writer.WriteEndElement();
 		}
 

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Technomancer" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="9 (8)" InitiativePasses="1" AstralInitiative="10" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Meta Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Vector Xim" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Colt America L36" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Hidden Gun Arm Slide" />
+	</weapon>
+	<vehicle name="Dodge Scoot (Scooter)" SlotsUsed="0" MaxArmor="8">
+		<vehiclemod name="Improved Economy" />
+	</vehicle>
+	<lifestyle name="Low" TotalCost="6000" TotalMonthlyCost="2000" />
+	<quality name="Natural Hardening" MutantPoints="0" />
+	<quality name="Technomancer" MutantPoints="0" />
+	<quality name="Combat Paralysis" MutantPoints="0" />
+	<quality name="Weak Immune System" MutantPoints="0" />
+	<techprogram name="Analyze" DisplayName="Analyze (Rating 2)" MaxRating="0" CalculatedCapacity="1">
+		<programoption name="Copy Protection" DisplayName="Copy Protection (Rating 1)" MaxRating="6" />
+	</techprogram>
+	<techprogram name="Armor" DisplayName="Armor (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Browse" DisplayName="Browse (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Attack" DisplayName="Attack (Rating 4)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Decrypt" DisplayName="Decrypt (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Exploit" DisplayName="Exploit (Rating 5)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Edit" DisplayName="Edit (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Scan" DisplayName="Scan (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Stealth" DisplayName="Stealth (Rating 5)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Track" DisplayName="Track (Rating 4)" MaxRating="0" CalculatedCapacity="2" />
+</getters>

@@ -14,4 +14,15 @@
 	<lifestyle name="Street" TotalCost="0" TotalMonthlyCost="0" />
 	<quality name="Exceptional Attribute" MutantPoints="0" />
 	<quality name="Technomancer" MutantPoints="0" />
+	<techprogram name="Analyze" DisplayName="Analyze (Rating 5)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Armor" DisplayName="Armor (Rating 5)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Browse" DisplayName="Browse (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Attack" DisplayName="Attack (Rating 6)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Decrypt" DisplayName="Decrypt (Rating 6)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Defuse" DisplayName="Defuse (Rating 4)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Exploit" DisplayName="Exploit (Rating 4)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Edit" DisplayName="Edit (Rating 4)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Scan" DisplayName="Scan (Rating 2)" MaxRating="0" CalculatedCapacity="1" />
+	<techprogram name="Stealth" DisplayName="Stealth (Rating 5)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Track" DisplayName="Track (Rating 5)" MaxRating="0" CalculatedCapacity="3" />
 </getters>
