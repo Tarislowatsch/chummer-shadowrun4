@@ -575,15 +575,7 @@ namespace Chummer
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
-			try
-			{
-				objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			}
-			catch
-			{
-				objWriter.WriteElementString("source", _strSource);
-			}
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("rating", _intRating.ToString());
 			objWriter.WriteElementString("minrating", _intMinRating.ToString());
 			objWriter.WriteElementString("maxrating", _intMaxRating.ToString());

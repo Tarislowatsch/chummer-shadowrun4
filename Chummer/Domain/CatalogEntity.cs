@@ -7,7 +7,7 @@ namespace Chummer
 	// - Page and the translated names stay in the classes: they translate in two different ways
 	public abstract class CatalogEntity
 	{
-		protected Guid _guiID = new Guid();
+		protected Guid _guiID;
 		protected string _strName = "";
 		protected string _strSource = "";
 		protected string _strPage = "";
