@@ -576,7 +576,7 @@ namespace Chummer
 			Gear objGear = objFunctions.FindGearByWeaponID(_guiID.ToString(), _objCharacter.Gear);
 
 			objWriter.WriteStartElement("weapon");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
@@ -659,8 +659,7 @@ namespace Chummer
 
 			objWriter.WriteElementString("dicepool", DicePool);
 
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 
 			objWriter.WriteEndElement();
 		}

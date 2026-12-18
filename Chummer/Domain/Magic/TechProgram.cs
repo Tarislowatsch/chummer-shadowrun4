@@ -205,7 +205,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("techprogram");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("category", DisplayCategory);
 			if (!_objCharacter.Options.AlternateComplexFormCost)
 				objWriter.WriteElementString("rating", _intRating.ToString());
@@ -218,8 +218,7 @@ namespace Chummer
 			foreach (TechProgramOption objOption in _lstOptions)
 				objOption.Print(objWriter);
 			objWriter.WriteEndElement();
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

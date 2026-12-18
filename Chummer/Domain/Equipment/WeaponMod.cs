@@ -382,7 +382,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("weaponmod");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("slots", _intSlots.ToString());
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("rc", _strRC);
@@ -391,8 +391,7 @@ namespace Chummer
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			objWriter.WriteElementString("included", _blnIncludedInWeapon.ToString());
 			PrintSource(objWriter);
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

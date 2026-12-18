@@ -533,7 +533,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("vehicle");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("handling", TotalHandling.ToString());
 			objWriter.WriteElementString("accel", TotalAccel);
@@ -590,8 +590,7 @@ namespace Chummer
 			foreach (Weapon objWeapon in _lstWeapons)
 				objWeapon.Print(objWriter);
 			objWriter.WriteEndElement();
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

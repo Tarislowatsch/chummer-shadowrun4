@@ -245,7 +245,7 @@ namespace Chummer
 			if (_blnPrint)
 			{
 				objWriter.WriteStartElement("quality");
-				objWriter.WriteElementString("name", DisplayNameShort);
+				PrintName(objWriter, DisplayNameShort);
 				objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 				objWriter.WriteElementString("bp", _intBP.ToString());
 				string strQualityType = _objQualityType.ToString();
@@ -264,8 +264,7 @@ namespace Chummer
 				objWriter.WriteElementString("qualitytype_english", _objQualityType.ToString());
 				objWriter.WriteElementString("qualitysource", _objQualitySource.ToString());
 				PrintSource(objWriter);
-				if (_objCharacter.Options.PrintNotes)
-					objWriter.WriteElementString("notes", _strNotes);
+				PrintNotes(objWriter);
 				objWriter.WriteEndElement();
 			}
 		}

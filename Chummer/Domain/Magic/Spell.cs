@@ -204,9 +204,9 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("spell");
 			if (_blnLimited)
-				objWriter.WriteElementString("name", DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_SpellLimited") + ")");
+				PrintName(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_SpellLimited") + ")");
 			else
-				objWriter.WriteElementString("name", DisplayNameShort);
+				PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("descriptors", DisplayDescriptors);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("type", DisplayType);
@@ -216,8 +216,7 @@ namespace Chummer
 			objWriter.WriteElementString("dv", DisplayDV);
 			PrintSource(objWriter);
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

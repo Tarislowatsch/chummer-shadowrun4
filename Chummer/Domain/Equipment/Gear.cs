@@ -946,10 +946,10 @@ namespace Chummer
 			objWriter.WriteStartElement("gear");
 			if ((_strCategory == "Foci" || _strCategory == "Metamagic Foci") && _blnBonded)
 			{
-				objWriter.WriteElementString("name", DisplayNameShort + " (" + LanguageManager.Instance.GetString("Label_BondedFoci") + ")");
+				PrintName(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("Label_BondedFoci") + ")");
 			}
 			else
-				objWriter.WriteElementString("name", DisplayNameShort);
+				PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
@@ -1006,8 +1006,7 @@ namespace Chummer
 				objWriter.WriteElementString("weaponbonusdamage_english", WeaponBonusDamage(true));
 				objWriter.WriteElementString("weaponbonusap", WeaponBonusAP);
 			}
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

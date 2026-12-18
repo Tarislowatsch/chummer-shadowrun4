@@ -369,7 +369,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("mod");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("limit", _strLimit);
 			objWriter.WriteElementString("slots", _strSlots);
@@ -387,8 +387,7 @@ namespace Chummer
 			foreach (Cyberware objCyberware in _lstCyberware)
 				objCyberware.Print(objWriter);
 			objWriter.WriteEndElement();
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

@@ -82,6 +82,24 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Writes the name element that opens the print.
+		/// </summary>
+		/// <param name="strDisplayName">The class's own display name, translated.</param>
+		protected void PrintName(XmlTextWriter objWriter, string strDisplayName)
+		{
+			objWriter.WriteElementString("name", strDisplayName);
+		}
+
+		/// <summary>
+		/// Writes the notes element at the end of the print, if the options ask for it.
+		/// </summary>
+		protected void PrintNotes(XmlTextWriter objWriter)
+		{
+			if (_objCharacter.Options.PrintNotes)
+				objWriter.WriteElementString("notes", _strNotes);
+		}
+
+		/// <summary>
 		/// Writes the sourcebook and page elements of the print.
 		/// </summary>
 		protected void PrintSource(XmlTextWriter objWriter)

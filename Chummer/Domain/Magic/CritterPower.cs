@@ -145,7 +145,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("critterpower");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("type", DisplayType);
@@ -153,8 +153,7 @@ namespace Chummer
 			objWriter.WriteElementString("range", DisplayRange);
 			objWriter.WriteElementString("duration", DisplayDuration);
 			PrintSource(objWriter);
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

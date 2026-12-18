@@ -259,7 +259,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("accessory");
-			objWriter.WriteElementString("name", DisplayName);
+			PrintName(objWriter, DisplayName);
 			objWriter.WriteElementString("mount", _strMount);
 			objWriter.WriteElementString("rc", _strRC);
 			objWriter.WriteElementString("conceal", _intConceal.ToString());
@@ -293,8 +293,7 @@ namespace Chummer
 				}
 				objWriter.WriteEndElement();
 			}
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

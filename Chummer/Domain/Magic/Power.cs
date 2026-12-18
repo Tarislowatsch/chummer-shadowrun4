@@ -120,7 +120,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("power");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintName(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 			objWriter.WriteElementString("pointsperlevel", _decPointsPerLevel.ToString());
 			if (_blnLevelsEnabled)
@@ -129,8 +129,7 @@ namespace Chummer
 				objWriter.WriteElementString("rating", "0");
 			objWriter.WriteElementString("totalpoints", PowerPoints.ToString());
 			PrintSource(objWriter);
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion
