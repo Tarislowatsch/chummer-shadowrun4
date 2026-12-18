@@ -1,6 +1,6 @@
 # Character fixtures
 
-399 saved characters (`.chum`) in 13 packs, plus 6 `custom_*.xml` data files that
+400 saved characters (`.chum`) in 13 packs, plus 6 `custom_*.xml` data files that
 belong to the *10 Mercs* pack and are required to load its characters.
 
 These files shipped with the application under `Chummer/bin/Debug/saves` and were
@@ -38,7 +38,7 @@ output directories (398 + 256); the number of distinct characters is 398.
 | The Way of the Samurai | 5 |
 | Another Rainy Night | 4 |
 | The Land of Promise | 3 |
-| constructed | 1 |
+| constructed | 2 |
 
 Two files in *The Land of Promise* have non-ASCII names (`Tír …`). Anything
 enumerating this directory has to be encoding-safe; a naive shell glob over
@@ -56,3 +56,9 @@ Chummer's own form code and written by `Character.Save()`, never by hand.
   in the item dialog. The stack is not bonded: the character lacks the karma.
   The unbind confirmation was skipped with `_blnSkipRefresh`, because `FormHost`
   cannot answer a message box with Yes.
+- `Technomancer (complex form option).chum`: the only complex form option in
+  the corpus. It starts from `examples/Technomancer.chum`, opened in
+  `frmCreate` through `FormHost`. With *Analyze* selected in the complex forms
+  tree, `tsAddComplexFormOption_Click` adds *Copy Protection*, the first entry
+  of the option dialog. Saving also adds the elements the old file lacked,
+  such as `source` and `page` on every skill.

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<getters>
+	<character name="Technomancer" CyberwareEssence="0" BiowareEssence="0" EssenceHole="0" BallisticArmorRating="6" ImpactArmorRating="4" BallisticArmorEncumbrance="-1" ImpactArmorEncumbrance="0" Initiative="9 (8)" InitiativePasses="1" AstralInitiative="10" />
+	<gear name="Fake SIN" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="4000" />
+	<gear name="Meta Link" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100">
+		<gear name="Vector Xim" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="200" />
+	</gear>
+	<gear name="Ammo: Regular Ammo" CalculatedCapacity="0" CapacityRemaining="0" CalculatedCost="100" />
+	<armor name="Lined Coat" CalculatedCapacity="9" CapacityRemaining="9" />
+	<weapon name="Colt America L36" SlotsRemaining="6" AmmoSlots="1" ModMultiplier="1">
+		<accessory name="Smartgun System, Internal" />
+		<accessory name="Hidden Gun Arm Slide" />
+	</weapon>
+	<vehicle name="Dodge Scoot (Scooter)" SlotsUsed="0" MaxArmor="8">
+		<vehiclemod name="Improved Economy" />
+	</vehicle>
+	<lifestyle name="Low" TotalCost="6000" TotalMonthlyCost="2000" />
+	<quality name="Natural Hardening" MutantPoints="0" />
+	<quality name="Technomancer" MutantPoints="0" />
+	<quality name="Combat Paralysis" MutantPoints="0" />
+	<quality name="Weak Immune System" MutantPoints="0" />
+</getters>
