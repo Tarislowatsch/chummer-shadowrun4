@@ -51,6 +51,10 @@ Patch(language, "UpdateControls", @"private void UpdateControls\(Control objPare
 	"private void UpdateControls(System.Collections.IEnumerable objControls)");
 Patch(language, "UpdateControls", @"objParent\.Controls\.OfType", "objControls.OfType");
 Patch(language, "UpdateControls", @"UpdateControls\((\w+)\);", "UpdateControls($1.Controls);");
+// - WinForms tabs read & as a mnemonic prefix: en-us writes "Vehicles && Drones"
+// - Majorsilence shows tab text literally
+Patch(language, "tab ampersand", @"tabPage\.Text = GetString\(tabPage\.Tag\.ToString\(\)\);",
+	@"tabPage.Text = GetString(tabPage.Tag.ToString()).Replace(""&&"", ""&"");");
 
 // - off Windows Registry.CurrentUser is null: these two start steps would throw
 // - stand-in for the real fix in the sources (P8-07)
@@ -104,7 +108,7 @@ Patch(Path.Combine("UI", "Main", "frmMain.cs"), "mdi no scroll",
 	@"(?m)^(\t+)InitializeComponent\(\);(\r?\n)",
 	"$0$1InstallMdiNoScroll();$2");
 
-string[] rules = { "late using alias", "check events", "UpdateControls", "registry at start", "registry mru", "registry options", "xslt include", "viewer document", "viewer refresh", "external browser", "status label size", "mdi no scroll" };
+string[] rules = { "late using alias", "check events", "UpdateControls", "tab ampersand", "registry at start", "registry mru", "registry options", "xslt include", "viewer document", "viewer refresh", "external browser", "status label size", "mdi no scroll" };
 foreach (string rule in rules)
 	Console.WriteLine($"PostMigrate: {rule} {hits.GetValueOrDefault(rule)}");
 string missing = string.Join(", ", rules.Where(rule => !hits.ContainsKey(rule)));
