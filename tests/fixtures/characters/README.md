@@ -60,5 +60,6 @@ Chummer's own form code and written by `Character.Save()`, never by hand.
   the corpus. It starts from `examples/Technomancer.chum`, opened in
   `frmCreate` through `FormHost`. With *Analyze* selected in the complex forms
   tree, `tsAddComplexFormOption_Click` adds *Copy Protection*, the first entry
-  of the option dialog. Saving also adds the elements the old file lacked,
-  such as `source` and `page` on every skill.
+  of the option dialog. The option costs 1 BP the character does not have:
+  the build point labels show -1 remaining. Saving also adds the elements the
+  old file lacked, such as `source` and `page` on every skill.
