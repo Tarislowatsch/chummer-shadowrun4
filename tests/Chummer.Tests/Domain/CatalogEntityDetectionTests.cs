@@ -8,7 +8,8 @@ namespace Chummer.Tests.Domain
 	{
 		private static IReadOnlyDictionary<string, int> OwnersIn(params string[] lines)
 		{
-			return CatalogEntityTests.GuidOwners(new[] { new SourceCorpus.SourceFile("X.cs", SourceLines.Of(lines)) });
+			SourceCorpus.SourceFile file = new SourceCorpus.SourceFile("X.cs", SourceLines.Of(lines));
+			return CatalogEntityTests.GuidOwners(new[] { file });
 		}
 
 		[Fact]
@@ -21,9 +22,19 @@ namespace Chummer.Tests.Domain
 		}
 
 		[Fact]
+		public void AFieldWithoutModifierCounts()
+		{
+			IReadOnlyDictionary<string, int> owners = OwnersIn(
+				"public class Widget", "{", "	Guid _guiID;", "}");
+
+			Assert.Equal(1, owners["Widget"]);
+		}
+
+		[Fact]
 		public void ACommentedOutFieldDoesNotCount()
 		{
-			Assert.Empty(OwnersIn("public class Widget", "{", "	// private Guid _guiID = new Guid();", "}"));
+			Assert.Empty(OwnersIn(
+				"public class Widget", "{", "	// private Guid _guiID = new Guid();", "}"));
 		}
 
 		[Fact]
