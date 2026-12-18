@@ -11,13 +11,9 @@ namespace Chummer
 	/// <summary>
 	/// An Adept Power.
 	/// </summary>
-	public class Power
+	public class Power : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strExtra = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private decimal _decPointsPerLevel = 0;
 		private decimal _intRating = 1;
 		private bool _blnLevelsEnabled = false;
@@ -25,17 +21,11 @@ namespace Chummer
 		private bool _blnDiscountedAdeptWay = false;
 		private bool _blnDiscountedGeas = false;
 		private XmlNode _nodBonus;
-		private string _strNotes = "";
 		private bool _blnDoubleCost = true;
 
-		private readonly Character _objCharacter;
-
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Power(Character objCharacter)
+		public Power(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Power.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// <summary>
@@ -138,8 +128,7 @@ namespace Chummer
 			else
 				objWriter.WriteElementString("rating", "0");
 			objWriter.WriteElementString("totalpoints", PowerPoints.ToString());
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			if (_objCharacter.Options.PrintNotes)
 				objWriter.WriteElementString("notes", _strNotes);
 			objWriter.WriteEndElement();
@@ -155,32 +144,6 @@ namespace Chummer
 			get
 			{
 				return _objCharacter;
-			}
-		}
-
-		/// <summary>
-		/// Internal identifier which will be used to identify this Power in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Power's name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
 			}
 		}
 
@@ -349,24 +312,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -461,21 +409,6 @@ namespace Chummer
 			set
 			{
 				_blnDiscountedGeas = value;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

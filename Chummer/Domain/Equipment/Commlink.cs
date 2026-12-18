@@ -554,8 +554,7 @@ namespace Chummer
 			objWriter.WriteElementString("equipped", _blnEquipped.ToString());
 			objWriter.WriteElementString("homenode", _blnHomeNode.ToString());
 			objWriter.WriteElementString("gearname", _strGearName);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			if (_strName == "Living Persona")
 				objWriter.WriteElementString("response", TotalResponse.ToString() + " (" + (TotalResponse + 1).ToString() + ")");
 			else

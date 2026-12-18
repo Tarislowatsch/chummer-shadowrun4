@@ -11,25 +11,15 @@ namespace Chummer
 	/// <summary>
 	/// A Metamagic or Echo.
 	/// </summary>
-	public class Metamagic
+	public class Metamagic : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private bool _blnPaidWithKarma = false;
 		private XmlNode _nodBonus;
 		private Improvement.ImprovementSource _objImprovementSource = Improvement.ImprovementSource.Metamagic;
-		private string _strNotes = "";
-
-		private readonly Character _objCharacter;
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Metamagic(Character objCharacter)
+		public Metamagic(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new piece of Cyberware.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Metamagic from an XmlNode and return the TreeNodes for it.
@@ -127,8 +117,7 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("metamagic");
 			objWriter.WriteElementString("name", DisplayNameShort);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("improvementsource", _objImprovementSource.ToString());
 			if (_objCharacter.Options.PrintNotes)
 				objWriter.WriteElementString("notes", _strNotes);
@@ -137,17 +126,6 @@ namespace Chummer
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this Metamagic in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
 		/// <summary>
 		/// Bonus node from the XML file.
 		/// </summary>
@@ -175,21 +153,6 @@ namespace Chummer
 			set
 			{
 				_objImprovementSource = value;
-			}
-		}
-
-		/// <summary>
-		/// Metamagic name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
 			}
 		}
 
@@ -243,24 +206,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -312,20 +260,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
-			}
-		}
 		#endregion
 	}
 }

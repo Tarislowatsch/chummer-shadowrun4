@@ -12,10 +12,8 @@ namespace Chummer
 	/// <summary>
 	/// Standard Character Gear.
 	/// </summary>
-	public class Gear
+	public class Gear : CatalogEntity
 	{
-		protected Guid _guiID = new Guid();
-		protected string _strName = "";
 		protected string _strCategory = "";
 		protected int _intMaxRating = 0;
 		protected int _intMinRating = 0;
@@ -33,8 +31,6 @@ namespace Chummer
 		protected string _strCost3 = "";
 		protected string _strCost6 = "";
 		protected string _strCost10 = "";
-		protected string _strSource = "";
-		protected string _strPage = "";
 		protected string _strExtra = "";
 		protected bool _blnBonded = false;
 		protected bool _blnEquipped = true;
@@ -43,9 +39,7 @@ namespace Chummer
 		protected XmlNode _nodWeaponBonus;
 		protected Guid _guiWeaponID = new Guid();
 		protected List<Gear> _objChildren = new List<Gear>();
-		protected string _strNotes = "";
 		protected string _strLocation = "";
-		protected Character _objCharacter;
 		protected string _strAltName = "";
 		protected string _strAltCategory = "";
 		protected string _strAltPage = "";
@@ -60,11 +54,8 @@ namespace Chummer
 		protected bool _blnIncludedInParent = false;
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Gear(Character objCharacter)
+		public Gear(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new piece of Gear.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 		
 		/// Create a Gear from an XmlNode and return the TreeNodes for it.
@@ -986,8 +977,7 @@ namespace Chummer
 			objWriter.WriteElementString("homenode", _blnHomeNode.ToString());
 			objWriter.WriteElementString("location", _strLocation);
 			objWriter.WriteElementString("gearname", _strGearName);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteStartElement("children");
 			foreach (Gear objGear in _objChildren)
 			{
@@ -1023,17 +1013,6 @@ namespace Chummer
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this piece of Gear in the Character.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
 		/// <summary>
 		/// Guid of a Cyberware Weapon.
 		/// </summary>
@@ -1076,21 +1055,6 @@ namespace Chummer
 			set
 			{
 				_nodWeaponBonus = value;
-			}
-		}
-
-		/// <summary>
-		/// Name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
 			}
 		}
 
@@ -1413,24 +1377,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -1454,21 +1403,6 @@ namespace Chummer
 			get
 			{
 				return _objChildren;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

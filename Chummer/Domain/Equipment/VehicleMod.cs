@@ -12,10 +12,8 @@ namespace Chummer
 	/// <summary>
 	/// Vehicle Modification.
 	/// </summary>
-	public class VehicleMod
+	public class VehicleMod : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strCategory = "";
 		private string _strLimit = "";
 		private string _strSlots = "0";
@@ -24,8 +22,6 @@ namespace Chummer
 		private string _strCost = "";
 		private string _strAvail = "";
 		private XmlNode _nodBonus;
-		private string _strSource = "";
-		private string _strPage = "";
 		private bool _blnIncludeInVehicle = false;
 		private bool _blnInstalled = true;
 		private int _intResponse = 0;
@@ -34,7 +30,6 @@ namespace Chummer
 		private int _intSignal = 0;
 		private int _intPilot = 0;
 		private List<Weapon> _lstVehicleWeapons = new List<Weapon>();
-		private string _strNotes = "";
 		private string _strSubsystems = "";
 		private List<Cyberware> _lstCyberware = new List<Cyberware>();
 		private string _strAltName = "";
@@ -50,14 +45,9 @@ namespace Chummer
 		private int _intAccelRunning = 0;
 		private int _intAccelWalking = 0;
 
-		private readonly Character _objCharacter;
-
 		#region Constructor, Create, Save, Load, and Print Methods
-		public VehicleMod(Character objCharacter)
+		public VehicleMod(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new VehicleMod.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Vehicle Modification from an XmlNode and return the TreeNodes for it.
@@ -387,8 +377,7 @@ namespace Chummer
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("included", _blnIncludeInVehicle.ToString());
 			objWriter.WriteStartElement("weapons");
 			foreach (Weapon objWeapon in _lstVehicleWeapons)
@@ -421,32 +410,6 @@ namespace Chummer
 			get
 			{
 				return _lstCyberware;
-			}
-		}
-
-		/// <summary>
-		/// Internal identifier which will be used to identify this piece of Gear in the Character.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
 			}
 		}
 
@@ -646,24 +609,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -782,21 +730,6 @@ namespace Chummer
 			set
 			{
 				_intAccelWalking = value;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

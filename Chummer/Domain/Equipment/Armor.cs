@@ -12,27 +12,21 @@ namespace Chummer
 	/// <summary>
 	/// A specific piece of Armor.
 	/// </summary>
-	public class Armor
+	public class Armor : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strCategory = "";
 		private string _strB = "0";
 		private string _strI = "0";
 		private string _strArmorCapacity = "0";
 		private string _strAvail = "";
 		private int _intCost = 0;
-		private string _strSource = "";
-		private string _strPage = "";
 		private string _strArmorName = "";
 		private string _strExtra = "";
 		private int _intBDamage = 0;
 		private int _intIDamage = 0;
 		private bool _blnEquipped = true;
-		private readonly Character _objCharacter;
 		private List<ArmorMod> _lstArmorMods = new List<ArmorMod>();
 		private List<Gear> _lstGear = new List<Gear>();
-		private string _strNotes = "";
 		protected string _strLocation = "";
 		private XmlNode _nodBonus;
 		private string _strAltName = "";
@@ -41,11 +35,8 @@ namespace Chummer
 		private bool _blnDiscountCost = false;
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Armor(Character objCharacter)
+		public Armor(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new piece of Armor.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Cyberware from an XmlNode and return the TreeNodes for it.
@@ -454,8 +445,7 @@ namespace Chummer
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("armorname", _strArmorName);
 			objWriter.WriteElementString("equipped", _blnEquipped.ToString());
 			objWriter.WriteStartElement("armormods");
@@ -495,32 +485,6 @@ namespace Chummer
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this piece of Armor in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Name of the Armor.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
-			}
-		}
-
 		/// <summary>
 		/// Bonus node from the XML file.
 		/// </summary>
@@ -715,24 +679,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Armor's Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -885,21 +834,6 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
-			}
-		}
-
-		/// <summary>
 		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
 		/// </summary>
 		public bool DiscountCost
@@ -932,7 +866,6 @@ namespace Chummer
 
 				string strCalculated = "";
 				string strReturn = "";
-
 
 				// Just a straight cost, so return the value.
 				string strAvail = "";

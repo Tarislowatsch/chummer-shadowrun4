@@ -12,10 +12,8 @@ namespace Chummer
 	/// <summary>
 	/// A piece of Armor Modification.
 	/// </summary>
-	public class ArmorMod
+	public class ArmorMod : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strCategory = "";
 		private string _strArmorCapacity = "[0]";
 		private int _intB = 0;
@@ -24,15 +22,11 @@ namespace Chummer
 		private int _intRating = 0;
 		private string _strAvail = "";
 		private string _strCost = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private bool _blnIncludedInArmor = false;
 		private bool _blnEquipped = true;
 		private string _strExtra = "";
 		private Guid _guiWeaponID = new Guid();
 		private XmlNode _nodBonus;
-		private readonly Character _objCharacter;
-		private string _strNotes = "";
 		private string _strAltName = "";
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
@@ -40,11 +34,8 @@ namespace Chummer
 		private Armor _objParent;
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public ArmorMod(Character objCharacter)
+		public ArmorMod(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Armor Mod.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Armor Modification from an XmlNode and return the TreeNodes for it.
@@ -287,8 +278,7 @@ namespace Chummer
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("included", _blnIncludedInArmor.ToString());
 			objWriter.WriteElementString("equipped", _blnEquipped.ToString());
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
@@ -299,17 +289,6 @@ namespace Chummer
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this piece of Armor in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
 		/// <summary>
 		/// Guid of a Cyberware Weapon.
 		/// </summary>
@@ -337,21 +316,6 @@ namespace Chummer
 			set
 			{
 				_nodBonus = value;
-			}
-		}
-
-		/// <summary>
-		/// Name of the Mod.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
 			}
 		}
 
@@ -540,24 +504,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Mod's Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -600,21 +549,6 @@ namespace Chummer
 			set
 			{
 				_blnIncludedInArmor = value;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

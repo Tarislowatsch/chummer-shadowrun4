@@ -428,8 +428,7 @@ namespace Chummer
 			objWriter.WriteElementString("equipped", _blnEquipped.ToString());
 			objWriter.WriteElementString("homenode", _blnHomeNode.ToString());
 			objWriter.WriteElementString("gearname", _strGearName);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("firewall", _intFirewall.ToString());
 			objWriter.WriteElementString("system", _intSystem.ToString());
 			objWriter.WriteStartElement("children");

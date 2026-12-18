@@ -12,10 +12,8 @@ namespace Chummer
 	/// <summary>
 	/// Vehicle.
 	/// </summary>
-	public class Vehicle
+	public class Vehicle : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strCategory = "";
 		private int _intHandling = 0;
 		private string _strAccel = "";
@@ -26,8 +24,6 @@ namespace Chummer
 		private int _intSensor = 0;
 		private string _strAvail = "";
 		private string _strCost = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private string _strVehicleName = "";
 		private int _intAddSlots = 0;
 		private int _intDeviceRating = 3;
@@ -35,24 +31,18 @@ namespace Chummer
 		private List<VehicleMod> _lstVehicleMods = new List<VehicleMod>();
 		private List<Gear> _lstGear = new List<Gear>();
 		private List<Weapon> _lstWeapons = new List<Weapon>();
-		private string _strNotes = "";
 		private string _strAltName = "";
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
 		private List<string> _lstLocations = new List<string>();
 		private bool _blnDiscountCost = false;
 
-		private readonly Character _objCharacter;
-
 		// Condition Monitor Progress.
 		private int _intPhysicalCMFilled = 0;
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Vehicle(Character objCharacter)
+		public Vehicle(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Vehicle.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Vehicle from an XmlNode and return the TreeNodes for it.
@@ -559,8 +549,7 @@ namespace Chummer
 			objWriter.WriteElementString("avail", CalculatedAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("physicalcm", PhysicalCM.ToString());
 			objWriter.WriteElementString("physicalcmfilled", _intPhysicalCMFilled.ToString());
 			objWriter.WriteElementString("vehiclename", _strVehicleName);
@@ -608,32 +597,6 @@ namespace Chummer
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this piece of Gear in the Character.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
-			}
-		}
-
 		/// <summary>
 		/// Translated Category.
 		/// </summary>
@@ -863,24 +826,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -1143,21 +1091,6 @@ namespace Chummer
 					intReturn = _intSensor;
 
 				return intReturn;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 
