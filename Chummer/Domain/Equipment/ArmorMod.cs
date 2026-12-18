@@ -267,7 +267,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("armormod");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);

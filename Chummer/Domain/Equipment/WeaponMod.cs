@@ -382,7 +382,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("weaponmod");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("slots", _intSlots.ToString());
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("rc", _strRC);

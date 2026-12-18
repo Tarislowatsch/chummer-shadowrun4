@@ -566,9 +566,9 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("cyberware");
 			if (_strLimbSlot == "")
-				PrintName(objWriter, DisplayNameShort);
+				PrintHeader(objWriter, DisplayNameShort);
 			else
-				PrintName(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")");
+				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")");
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("ess", CalculatedESS.ToString());
 			objWriter.WriteElementString("capacity", _strCapacity);

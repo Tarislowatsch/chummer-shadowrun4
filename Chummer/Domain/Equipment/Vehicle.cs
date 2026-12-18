@@ -533,7 +533,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("vehicle");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("handling", TotalHandling.ToString());
 			objWriter.WriteElementString("accel", TotalAccel);

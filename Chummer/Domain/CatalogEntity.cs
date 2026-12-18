@@ -82,10 +82,10 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Writes the name element that opens the print.
+		/// Writes the head of the print, so far only the name element.
 		/// </summary>
 		/// <param name="strDisplayName">The class's own display name, translated.</param>
-		protected void PrintName(XmlTextWriter objWriter, string strDisplayName)
+		protected void PrintHeader(XmlTextWriter objWriter, string strDisplayName)
 		{
 			objWriter.WriteElementString("name", strDisplayName);
 		}

@@ -205,7 +205,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("techprogram");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("category", DisplayCategory);
 			if (!_objCharacter.Options.AlternateComplexFormCost)
 				objWriter.WriteElementString("rating", _intRating.ToString());

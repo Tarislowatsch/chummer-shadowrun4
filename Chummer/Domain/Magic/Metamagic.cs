@@ -116,7 +116,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("metamagic");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			PrintSource(objWriter);
 			objWriter.WriteElementString("improvementsource", _objImprovementSource.ToString());
 			PrintNotes(objWriter);

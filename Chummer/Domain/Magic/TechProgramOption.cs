@@ -157,7 +157,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("programoption");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("rating", _intRating.ToString());
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 			PrintSource(objWriter);

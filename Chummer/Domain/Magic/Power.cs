@@ -120,7 +120,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("power");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 			objWriter.WriteElementString("pointsperlevel", _decPointsPerLevel.ToString());
 			if (_blnLevelsEnabled)

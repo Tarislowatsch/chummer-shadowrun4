@@ -259,7 +259,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("accessory");
-			PrintName(objWriter, DisplayName);
+			PrintHeader(objWriter, DisplayName);
 			objWriter.WriteElementString("mount", _strMount);
 			objWriter.WriteElementString("rc", _strRC);
 			objWriter.WriteElementString("conceal", _intConceal.ToString());

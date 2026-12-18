@@ -946,10 +946,10 @@ namespace Chummer
 			objWriter.WriteStartElement("gear");
 			if ((_strCategory == "Foci" || _strCategory == "Metamagic Foci") && _blnBonded)
 			{
-				PrintName(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("Label_BondedFoci") + ")");
+				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("Label_BondedFoci") + ")");
 			}
 			else
-				PrintName(objWriter, DisplayNameShort);
+				PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);

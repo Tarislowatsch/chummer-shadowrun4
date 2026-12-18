@@ -204,9 +204,9 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("spell");
 			if (_blnLimited)
-				PrintName(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_SpellLimited") + ")");
+				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_SpellLimited") + ")");
 			else
-				PrintName(objWriter, DisplayNameShort);
+				PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("descriptors", DisplayDescriptors);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("type", DisplayType);

@@ -402,7 +402,7 @@ namespace Chummer
 		public new void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("gear");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);

@@ -73,7 +73,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("martialartmaneuver");
-			PrintName(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			PrintSource(objWriter);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();

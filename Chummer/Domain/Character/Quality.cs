@@ -245,7 +245,7 @@ namespace Chummer
 			if (_blnPrint)
 			{
 				objWriter.WriteStartElement("quality");
-				PrintName(objWriter, DisplayNameShort);
+				PrintHeader(objWriter, DisplayNameShort);
 				objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 				objWriter.WriteElementString("bp", _intBP.ToString());
 				string strQualityType = _objQualityType.ToString();
