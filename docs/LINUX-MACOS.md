@@ -66,6 +66,23 @@ tools/mono/chummer.sh run path/to/file.chum    # open a character
 `run` uses the host's X server (`DISPLAY`, `/tmp/.X11-unix`). If the window does
 not appear, run `xhost +SI:localuser:$USER` once.
 
+## .NET 10 spike (`Majorsilence.Forms`)
+
+The branch `spike/p8-06-net10` builds the same sources for .NET 10 in
+`Chummer.Net10`, without Mono. On Linux it needs the .NET 10 SDK and the X11
+session libraries `libICE` and `libSM`, which Avalonia loads at start. Desktop
+distributions usually have them; minimal installs and WSL do not:
+
+```
+sudo apt install libice6 libsm6
+dotnet build Chummer.Net10 -c Release
+cd Chummer.Net10/bin/Release/net10.0 && dotnet Chummer.dll
+```
+
+Without them the main window does not open, and `crash_*.txt` reports
+`DllNotFoundException: libICE.so.6`. Under WSL, menus can open away from their
+window when two monitors are attached; on a real Linux desktop they do not.
+
 ## What was verified
 
 Linux, under Xvfb in the container, with screenshots:
