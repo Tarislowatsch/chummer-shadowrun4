@@ -9,9 +9,18 @@ namespace Chummer.Tests.Domain
 {
 	public class CatalogEntityTests
 	{
-		private static readonly Regex GuidField =
-			new Regex(@"^\s*(?:(?:private|protected|public|internal|readonly)\s+)*Guid\s+_guiID\b",
-				RegexOptions.Compiled);
+		public static readonly Regex GuidField = Field("Guid", "_guiID");
+		public static readonly Regex PageField = Field("string", "_strPage");
+
+		// - exact: a type with source and page is a catalog entity, or here on purpose
+		// - MartialArt and Skill have no guid: their key stays the English name
+		private static readonly IReadOnlyDictionary<string, int> PinnedPageOwners =
+			new Dictionary<string, int>(StringComparer.Ordinal)
+			{
+				{ "CatalogEntity", 1 },
+				{ "MartialArt", 1 },
+				{ "Skill", 1 },
+			};
 
 		// - exact: a new entity with its own guid belongs on CatalogEntity, or here on purpose
 		// - the others have no source and page: no catalog entities
@@ -28,21 +37,34 @@ namespace Chummer.Tests.Domain
 			};
 
 		[Fact]
+		public void OnlyThePinnedTypesDeclareTheirOwnPage()
+		{
+			PinReport.AssertEqual("Types declaring string _strPage",
+				PinnedPageOwners, FieldOwners(PageField, SourceCorpus.Files));
+		}
+
+		[Fact]
 		public void OnlyThePinnedTypesDeclareTheirOwnGuid()
 		{
 			PinReport.AssertEqual(
-				"Types declaring Guid _guiID", PinnedGuidOwners, GuidOwners(SourceCorpus.Files));
+				"Types declaring Guid _guiID", PinnedGuidOwners, FieldOwners(GuidField, SourceCorpus.Files));
 		}
 
-		// - public so the detection tests can drive it with hand-built files
-		public static IReadOnlyDictionary<string, int> GuidOwners(
-			IEnumerable<SourceCorpus.SourceFile> files)
+		private static Regex Field(string type, string name)
+		{
+			return new Regex(@"^\s*(?:(?:private|protected|public|internal|readonly)\s+)*"
+				+ type + @"\s+" + name + @"\b", RegexOptions.Compiled);
+		}
+
+		// public so the detection tests can drive it with hand-built files
+		public static IReadOnlyDictionary<string, int> FieldOwners(
+			Regex field, IEnumerable<SourceCorpus.SourceFile> files)
 		{
 			return files
 				.SelectMany(file =>
 				{
 					string[] types = SourceMembers.OutermostTypes(file.Source);
-					return file.Source.Code.Select((line, i) => GuidField.IsMatch(line) ? types[i] : null);
+					return file.Source.Code.Select((line, i) => field.IsMatch(line) ? types[i] : null);
 				})
 				.Where(type => type != null)
 				.GroupBy(type => type, StringComparer.Ordinal)
