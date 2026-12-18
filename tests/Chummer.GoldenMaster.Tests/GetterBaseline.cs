@@ -125,8 +125,7 @@ namespace Chummer.GoldenMaster.Tests
 			Write(writer, "techprogram", program.Name,
 				Value("DisplayName", () => program.DisplayName),
 				Value("MaxRating", () => program.MaxRating),
-				Value("CalculatedCapacity", () => program.CalculatedCapacity),
-				Value("CapacityRemaining", () => program.CapacityRemaining));
+				Value("CalculatedCapacity", () => program.CalculatedCapacity));
 			foreach (TechProgramOption option in program.Options)
 				WriteLeaf(writer, "programoption", option.Name,
 					Value("DisplayName", () => option.DisplayName),

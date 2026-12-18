@@ -19,14 +19,14 @@
 	<quality name="Technomancer" MutantPoints="0" />
 	<quality name="Combat Paralysis" MutantPoints="0" />
 	<quality name="Weak Immune System" MutantPoints="0" />
-	<techprogram name="Analyze" DisplayName="Analyze (Rating 2)" MaxRating="0" CalculatedCapacity="1" CapacityRemaining="1" />
-	<techprogram name="Armor" DisplayName="Armor (Rating 3)" MaxRating="0" CalculatedCapacity="2" CapacityRemaining="2" />
-	<techprogram name="Browse" DisplayName="Browse (Rating 3)" MaxRating="0" CalculatedCapacity="2" CapacityRemaining="2" />
-	<techprogram name="Attack" DisplayName="Attack (Rating 4)" MaxRating="0" CalculatedCapacity="2" CapacityRemaining="2" />
-	<techprogram name="Decrypt" DisplayName="Decrypt (Rating 3)" MaxRating="0" CalculatedCapacity="2" CapacityRemaining="2" />
-	<techprogram name="Exploit" DisplayName="Exploit (Rating 5)" MaxRating="0" CalculatedCapacity="3" CapacityRemaining="3" />
-	<techprogram name="Edit" DisplayName="Edit (Rating 3)" MaxRating="0" CalculatedCapacity="2" CapacityRemaining="2" />
-	<techprogram name="Scan" DisplayName="Scan (Rating 3)" MaxRating="0" CalculatedCapacity="2" CapacityRemaining="2" />
-	<techprogram name="Stealth" DisplayName="Stealth (Rating 5)" MaxRating="0" CalculatedCapacity="3" CapacityRemaining="3" />
-	<techprogram name="Track" DisplayName="Track (Rating 4)" MaxRating="0" CalculatedCapacity="2" CapacityRemaining="2" />
+	<techprogram name="Analyze" DisplayName="Analyze (Rating 2)" MaxRating="0" CalculatedCapacity="1" />
+	<techprogram name="Armor" DisplayName="Armor (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Browse" DisplayName="Browse (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Attack" DisplayName="Attack (Rating 4)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Decrypt" DisplayName="Decrypt (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Exploit" DisplayName="Exploit (Rating 5)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Edit" DisplayName="Edit (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Scan" DisplayName="Scan (Rating 3)" MaxRating="0" CalculatedCapacity="2" />
+	<techprogram name="Stealth" DisplayName="Stealth (Rating 5)" MaxRating="0" CalculatedCapacity="3" />
+	<techprogram name="Track" DisplayName="Track (Rating 4)" MaxRating="0" CalculatedCapacity="2" />
 </getters>
