@@ -208,6 +208,28 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Empty(changed);
 		}
 
+		// The Living Persona prints its response as two numbers.
+		[Fact]
+		public void TheSquadManagerGetsOneNumberAsResponse()
+		{
+			string stylesheet = Path.Combine(Fixtures.RepoRoot, "Chummer", "export", "Squad Manager.xsl");
+			List<string> personas = new List<string>();
+			foreach (string file in Baselines.Files(Fixtures.Baseline))
+			{
+				XmlDocument print = Read(file);
+				if (print.SelectSingleNode("//gear[ispersona = 'True']") == null)
+					continue;
+
+				XmlDocument export = new XmlDocument();
+				export.LoadXml(ExportStylesheet.Transform(stylesheet, print));
+				string expected = print.SelectSingleNode("//gear[ispersona = 'True']/response").InnerText.Split(' ')[0];
+				Assert.Equal(expected, export.SelectSingleNode("//*[local-name() = 'Commlink'][@Name = 'Living Persona']/*[local-name() = 'Response']").InnerText);
+				personas.Add(file);
+			}
+
+			Assert.NotEmpty(personas);
+		}
+
 		[Fact]
 		public void TheRootNamesTheLanguage()
 		{

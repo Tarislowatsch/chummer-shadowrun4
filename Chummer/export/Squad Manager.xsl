@@ -441,6 +441,9 @@
 										<xsl:when test="count(children/gear[category_english = 'Commlink Upgrade' and ./response &gt; 0]) &gt; 0">
 											<xsl:value-of select="children/gear[category_english = 'Commlink Upgrade' and not(../gear[category_english = 'Commlink Upgrade']/response &gt; ./respose)]/response"/>
 										</xsl:when>
+										<xsl:when test="ispersona = 'True'">
+											<xsl:value-of select="substring-before(response, ' (')"/>
+										</xsl:when>
 										<xsl:otherwise>
 											<xsl:value-of select="response"/>
 										</xsl:otherwise>

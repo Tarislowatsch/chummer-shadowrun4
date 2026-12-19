@@ -95,6 +95,11 @@ exactly one.
   spirit, and that of `Paragon` the name of the paragon. The print has nothing
   else about them. Their category is in `data/mentors.xml` and
   `data/paragons.xml` under that name, which is unique.
+- **An aerodynamic grenade** has a suffix in the program language in which it was
+  bought, even in `name_english`. The same holds for `currentammo_english` and
+  `ammoslot1_english` to `ammoslot4_english` of a weapon loaded with it.
+- **`quality_english`** of a lifestyle stands next to its `quality` in the list
+  `qualities`. Count the `quality` elements, not all children.
 - **`drainattributes`** in `character` holds the attributes of the drain or fading
   test, such as `WIL + CHA`, without the value that `drain` adds.
 - **Spells** have `name_english`, `extra_english`, `source_english` and
@@ -380,6 +385,9 @@ has the `sourceguid`.
 - **The Living Persona**, the gear entry every technomancer gets, has no
   `sourceid`. Use `ispersona` to find it.
 - **`response` of the Living Persona** holds two numbers, such as `5 (6)`.
+- **`dicepool` of an exotic weapon** can be too low if the specialization of the
+  skill was saved in another program language than the one of the print. The
+  weapon then does not find its skill.
 
 ## Versions
 
