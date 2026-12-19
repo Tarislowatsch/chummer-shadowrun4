@@ -307,11 +307,11 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// A private event handler, called as its control would call it.
-		internal static void Click(Control control, string handler)
+		internal static void Click(Control control, string handler, EventArgs e = null)
 		{
 			MethodInfo method = Declared(control, "method " + handler,
 				(type, flags) => type.GetMethod(handler, flags));
-			method.Invoke(control, new object[] { null, EventArgs.Empty });
+			method.Invoke(control, new object[] { null, e ?? EventArgs.Empty });
 		}
 
 		// - an Answer for one kind of dialog: choose, then OK, as a user would

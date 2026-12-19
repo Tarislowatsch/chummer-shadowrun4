@@ -32,7 +32,8 @@ namespace Chummer
 			if (_intColumnToSort == 0)
 				compareResult = DateTime.Compare(DateTime.Parse(listviewX.SubItems[_intColumnToSort].Text), DateTime.Parse(listviewY.SubItems[_intColumnToSort].Text));
 			else if (_intColumnToSort == 1)
-				compareResult = _objObjectCompare.Compare(Convert.ToInt32(listviewX.SubItems[_intColumnToSort].Text.Replace("¥", string.Empty).Replace(",", string.Empty).Replace(" ", string.Empty)), Convert.ToInt32(listviewY.SubItems[_intColumnToSort].Text.Replace("¥", string.Empty).Replace(",", string.Empty).Replace(" ", string.Empty)));
+				// The tag, not the text: its group separator depends on the Windows culture.
+				compareResult = ((int)listviewX.SubItems[_intColumnToSort].Tag).CompareTo((int)listviewY.SubItems[_intColumnToSort].Tag);
 			else
 				compareResult = _objObjectCompare.Compare(listviewX.SubItems[_intColumnToSort].Text, listviewY.SubItems[_intColumnToSort].Text);
 			

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections;
+using System.Globalization;
 using System.Linq;
+using System.Threading;
 using System.Windows.Forms;
 using Xunit;
 
@@ -57,6 +59,38 @@ namespace Chummer.GoldenMaster.Tests
 				Add(character, 3, "early 2", ExpenseType.Karma, 1);
 				Add(character, 4, "late 2", ExpenseType.Karma, 2);
 				Add(character, 5, "nuyen", ExpenseType.Nuyen, 1);
+			});
+		}
+
+		// The amounts carry the group separator of the Windows culture.
+		[Theory]
+		[InlineData("en-US")]
+		[InlineData("de-DE")]
+		[InlineData("fr-FR")]
+		public void TheAmountsSortAsNumbers(string culture)
+		{
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				Thread.CurrentThread.CurrentCulture = new CultureInfo(culture);
+				foreach (string name in new[] { "lstKarma", "lstNuyen" })
+				{
+					ListView list = VisibleList(form, name);
+					FormHost.Click(form, name + "_ColumnClick", new ColumnClickEventArgs(1));
+					Assert.Equal(new[] { "spent", "earned", "found" }, Column(list, 2));
+
+					FormHost.Click(form, name + "_ColumnClick", new ColumnClickEventArgs(1));
+					((frmCareer)form).PopulateExpenseList();
+					Assert.Equal(new[] { "found", "earned", "spent" }, Column(list, 2));
+				}
+			}, loaded: character =>
+			{
+				character.ExpenseEntries.Clear();
+				foreach (ExpenseType type in new[] { ExpenseType.Karma, ExpenseType.Nuyen })
+				{
+					Add(character, 5000, "earned", type, 1);
+					Add(character, -20, "spent", type, 2);
+					Add(character, 1234567, "found", type, 3);
+				}
 			});
 		}
 

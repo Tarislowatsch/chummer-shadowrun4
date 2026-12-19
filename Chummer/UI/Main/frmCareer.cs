@@ -25307,6 +25307,7 @@ namespace Chummer
 				objItem.Text = objExpense.Date.ToShortDateString() + " " + objExpense.Date.ToShortTimeString();
 				ListViewItem.ListViewSubItem objAmountItem = new ListViewItem.ListViewSubItem();
 				objAmountItem.Text = objExpense.Amount.ToString();
+				objAmountItem.Tag = objExpense.Amount;
 				ListViewItem.ListViewSubItem objReasonItem = new ListViewItem.ListViewSubItem();
 				objReasonItem.Text = objExpense.Reason;
 				ListViewItem.ListViewSubItem objInternalIdItem = new ListViewItem.ListViewSubItem();
