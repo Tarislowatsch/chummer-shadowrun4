@@ -68,6 +68,11 @@ namespace Chummer
 		public abstract string Page { get; set; }
 
 		/// <summary>
+		/// Key of the object's entry in the data files, empty if it has none.
+		/// </summary>
+		protected abstract string SourceId { get; }
+
+		/// <summary>
 		/// Notes.
 		/// </summary>
 		public string Notes
@@ -125,7 +130,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Writes the head of the print: the ids and the name element.
+		/// Writes the head of the print: the ids, the key of the data entry and the name element.
 		/// </summary>
 		/// <param name="strDisplayName">The class's own display name, translated.</param>
 		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
@@ -133,6 +138,7 @@ namespace Chummer
 		{
 			objWriter.WriteElementString("guid", InternalId);
 			objWriter.WriteElementString("parentguid", strParentGuid);
+			objWriter.WriteElementString("sourceid", SourceId);
 			objWriter.WriteElementString("name", strDisplayName);
 		}
 

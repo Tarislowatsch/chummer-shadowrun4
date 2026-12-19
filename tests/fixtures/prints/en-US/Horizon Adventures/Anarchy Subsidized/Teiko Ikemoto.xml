@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>760b6f92-d0cd-4a9d-bed2-294c42a222ec</guid>
 				<parentguid />
+				<sourceid>armors|armor|Clothing|Tiffany Dress</sourceid>
 				<name>Tiffany Dress</name>
 				<name_english>Tiffany Dress</name_english>
 				<category>Clothing</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>256f7ccd-0a8c-4dd1-86b6-1399681d4e5c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2091,6 +2095,7 @@
 			<cyberware>
 				<guid>ec641ae9-3bec-4371-b11a-d72209ec1edf</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Attention Coprocessor</sourceid>
 				<name>Attention Coprocessor</name>
 				<category>Headware</category>
 				<ess>0.15</ess>
@@ -2113,6 +2118,7 @@
 			<cyberware>
 				<guid>3da0b5e1-b5f1-426b-ab94-5fcd613b4e7e</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Earware|Cyberears</sourceid>
 				<name>Cyberears</name>
 				<category>Earware</category>
 				<ess>0.10</ess>
@@ -2133,6 +2139,7 @@
 					<cyberware>
 						<guid>2dac5dbe-1240-44d3-b0ea-76421f5ec431</guid>
 						<parentguid>3da0b5e1-b5f1-426b-ab94-5fcd613b4e7e</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Ear Recording Unit</sourceid>
 						<name>Ear Recording Unit</name>
 						<category>Earware</category>
 						<ess>0.05</ess>
@@ -2155,6 +2162,7 @@
 					<cyberware>
 						<guid>0fe1c860-c01a-44b2-b05c-225d5e17261a</guid>
 						<parentguid>3da0b5e1-b5f1-426b-ab94-5fcd613b4e7e</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Sound Link</sourceid>
 						<name>Sound Link</name>
 						<category>Earware</category>
 						<ess>0.05</ess>
@@ -2177,6 +2185,7 @@
 					<cyberware>
 						<guid>df476a2e-068f-49a3-87c4-7b22b20b1e93</guid>
 						<parentguid>3da0b5e1-b5f1-426b-ab94-5fcd613b4e7e</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Balance Augmenter</sourceid>
 						<name>Balance Augmenter</name>
 						<category>Earware</category>
 						<ess>0.05</ess>
@@ -2202,6 +2211,7 @@
 			<cyberware>
 				<guid>411e8bc7-b685-4ece-861a-81b791e9fa4d</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.10</ess>
@@ -2222,6 +2232,7 @@
 					<cyberware>
 						<guid>ab71ae31-02e1-4d6a-9ce9-beb6602b442b</guid>
 						<parentguid>411e8bc7-b685-4ece-861a-81b791e9fa4d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.05</ess>
@@ -2244,6 +2255,7 @@
 					<cyberware>
 						<guid>e43245b6-e084-4b67-b49d-ea3cc30d472c</guid>
 						<parentguid>411e8bc7-b685-4ece-861a-81b791e9fa4d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.05</ess>
@@ -2266,6 +2278,7 @@
 					<cyberware>
 						<guid>9ef5a610-b1a2-4302-af1d-1da3ccc79b12</guid>
 						<parentguid>411e8bc7-b685-4ece-861a-81b791e9fa4d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Low-Light Vision</sourceid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.05</ess>
@@ -2288,6 +2301,7 @@
 					<cyberware>
 						<guid>99442de3-2c88-4420-af3b-ebedeb749d3d</guid>
 						<parentguid>411e8bc7-b685-4ece-861a-81b791e9fa4d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Vision Enhancement</sourceid>
 						<name>Vision Enhancement</name>
 						<category>Eyeware</category>
 						<ess>0.05</ess>
@@ -2313,6 +2327,7 @@
 			<cyberware>
 				<guid>656ed7c1-9df0-477c-8de5-b14999ff3cf4</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Encephalon Rating 2</sourceid>
 				<name>Encephalon Rating 2</name>
 				<category>Headware</category>
 				<ess>0.75</ess>
@@ -2335,6 +2350,7 @@
 			<cyberware>
 				<guid>1b931349-46d9-494a-bb50-9c31d2242497</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Enhanced Articulation</sourceid>
 				<name>Enhanced Articulation</name>
 				<category>Basic</category>
 				<ess>0.15</ess>
@@ -2357,6 +2373,7 @@
 			<cyberware>
 				<guid>71d0e5af-efd5-4715-80f4-59a848d2bc9b</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Enhanced Pheromone Receptors</sourceid>
 				<name>Enhanced Pheromone Receptors</name>
 				<category>Basic</category>
 				<ess>0.05</ess>
@@ -2379,6 +2396,7 @@
 			<cyberware>
 				<guid>821b580b-8d78-40bb-b447-db64e7729d9d</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Commlink</sourceid>
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.10</ess>
@@ -2399,6 +2417,7 @@
 					<gear>
 						<guid>e728f1dd-2bc3-4f08-9c33-b1ec427e29f0</guid>
 						<parentguid>821b580b-8d78-40bb-b447-db64e7729d9d</parentguid>
+						<sourceid>gears|gear|Commlink|Transys Avalon</sourceid>
 						<name>Transys Avalon</name>
 						<name_english>Transys Avalon</name_english>
 						<category>Commlink</category>
@@ -2435,6 +2454,7 @@
 							<gear>
 								<guid>7870c29b-3227-4328-b0f6-5e15b6b23e02</guid>
 								<parentguid>e728f1dd-2bc3-4f08-9c33-b1ec427e29f0</parentguid>
+								<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 								<name>Novatech Navi</name>
 								<name_english>Novatech Navi</name_english>
 								<category>Commlink Operating System</category>
@@ -2475,6 +2495,7 @@
 			<cyberware>
 				<guid>61f8294a-80e6-4c10-9bdb-0826f5d31d97</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Reception Enhancer</sourceid>
 				<name>Reception Enhancer</name>
 				<category>Cultured</category>
 				<ess>0.20</ess>
@@ -2497,6 +2518,7 @@
 			<cyberware>
 				<guid>f3be2d6d-0df1-425e-b0a7-93475eccc6ba</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cosmetic|Silky Skin</sourceid>
 				<name>Silky Skin</name>
 				<category>Cosmetic</category>
 				<ess>0.0</ess>
@@ -2519,6 +2541,7 @@
 			<cyberware>
 				<guid>a4f989aa-30e7-4735-b5e0-bdb56f87b124</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Sleep Regulator</sourceid>
 				<name>Sleep Regulator</name>
 				<category>Cultured</category>
 				<ess>0.08</ess>
@@ -2541,6 +2564,7 @@
 			<cyberware>
 				<guid>bfc580f1-1d1e-4c72-87b7-89a8aa6130a4</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Synthacardium</sourceid>
 				<name>Synthacardium</name>
 				<category>Basic</category>
 				<ess>0.10</ess>
@@ -2563,6 +2587,7 @@
 			<cyberware>
 				<guid>3a79f1c0-21f3-4fab-bfd6-3fe22d98b449</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Tailored Pheromones</sourceid>
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.30</ess>
@@ -2585,6 +2610,7 @@
 			<cyberware>
 				<guid>6c256e72-f79a-41b8-8652-c03f44aa2604</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Toxin Extractor</sourceid>
 				<name>Toxin Extractor</name>
 				<category>Basic</category>
 				<ess>0.30</ess>
@@ -2607,6 +2633,7 @@
 			<cyberware>
 				<guid>73a1cafa-e0d0-4f51-b17a-c6a515d39a81</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Vocal Range Enhancer</sourceid>
 				<name>Vocal Range Enhancer</name>
 				<category>Basic</category>
 				<ess>0.05</ess>
@@ -2632,6 +2659,7 @@
 			<lifestyle>
 				<guid>93aa9e33-c980-4096-98ce-be4121b0f69a</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

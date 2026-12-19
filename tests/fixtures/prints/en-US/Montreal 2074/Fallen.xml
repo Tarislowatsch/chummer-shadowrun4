@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2168,6 +2170,7 @@ You can look for the Fallen, but you won't find them unless they want you to. Be
 			<weapon>
 				<guid>0c3c3939-6202-41f9-a911-19a3ed853b63</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2209,6 +2212,7 @@ You can look for the Fallen, but you won't find them unless they want you to. Be
 			<cyberware>
 				<guid>7af89839-22f3-4223-881b-a771210c6e6d</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Augmentation</sourceid>
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2231,6 +2235,7 @@ You can look for the Fallen, but you won't find them unless they want you to. Be
 			<cyberware>
 				<guid>ba6dd9a8-431f-4c75-ad32-128a21197740</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Toner</sourceid>
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2253,6 +2258,7 @@ You can look for the Fallen, but you won't find them unless they want you to. Be
 			<cyberware>
 				<guid>6d686238-d697-4df7-b882-6587b17ce113</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Synaptic Booster</sourceid>
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>1</ess>
@@ -2277,6 +2283,7 @@ You can look for the Fallen, but you won't find them unless they want you to. Be
 			<quality>
 				<guid>c8296b19-d26f-4db9-97ff-0749dcd031ea</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Low-Light Vision</sourceid>
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2292,6 +2299,7 @@ You can look for the Fallen, but you won't find them unless they want you to. Be
 			<lifestyle>
 				<guid>2845243f-6e97-49a9-bf04-ea58dc44b8b1</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

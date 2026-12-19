@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Ork</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2050,6 +2052,7 @@
 			<power>
 				<guid>4a2f4cb5-2795-4d6e-9316-92560ae84d27</guid>
 				<parentguid />
+				<sourceid>powers|power||Astral Perception</sourceid>
 				<name>Astral Perception</name>
 				<extra />
 				<pointsperlevel>1</pointsperlevel>
@@ -2062,6 +2065,7 @@
 			<power>
 				<guid>89f6abba-6b65-4f05-b301-c24927949468</guid>
 				<parentguid />
+				<sourceid>powers|power||Critical Strike</sourceid>
 				<name>Critical Strike</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2074,6 +2078,7 @@
 			<power>
 				<guid>a6cd8c03-5cf5-4803-b904-8f8990133476</guid>
 				<parentguid />
+				<sourceid>powers|power||Great Leap</sourceid>
 				<name>Great Leap</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2086,6 +2091,7 @@
 			<power>
 				<guid>94a7752a-9ef1-45a1-aa53-9e6e349b9152</guid>
 				<parentguid />
+				<sourceid>powers|power||Improved Reflexes 1</sourceid>
 				<name>Improved Reflexes 1</name>
 				<extra />
 				<pointsperlevel>1.5</pointsperlevel>
@@ -2098,6 +2104,7 @@
 			<power>
 				<guid>01ca66a4-1875-4490-81f3-6af1b69b64ab</guid>
 				<parentguid />
+				<sourceid>powers|power||Killing Hands</sourceid>
 				<name>Killing Hands</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2116,6 +2123,7 @@
 			<armor>
 				<guid>eb591360-6291-4aad-a675-483986bb610e</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Lined Coat</sourceid>
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2140,6 +2148,7 @@
 			<weapon>
 				<guid>0a1c359c-279b-4501-8d73-98b89e124d42</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Remington Roomsweeper</sourceid>
 				<name>Remington Roomsweeper</name>
 				<name_english>Remington Roomsweeper</name_english>
 				<category>Heavy Pistols</category>
@@ -2182,6 +2191,7 @@
 			<quality>
 				<guid>c9d3123f-6dbc-479f-8e8b-0d245463c9e0</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Adept</sourceid>
 				<name>Adept</name>
 				<extra />
 				<bp>5</bp>
@@ -2195,6 +2205,7 @@
 			<quality>
 				<guid>329223fd-67ec-4491-81e7-4e3c38999674</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Toughness</sourceid>
 				<name>Toughness</name>
 				<extra />
 				<bp>10</bp>
@@ -2211,6 +2222,7 @@
 			<gear>
 				<guid>81cb1509-11b5-4013-b9d4-3ccb60bd65d4</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Transys Avalon</sourceid>
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2247,6 +2259,7 @@
 					<gear>
 						<guid>6a304882-9e79-4473-a31d-5136620f972a</guid>
 						<parentguid>81cb1509-11b5-4013-b9d4-3ccb60bd65d4</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2283,6 +2296,7 @@
 			<gear>
 				<guid>b92d5ac1-06ef-48b2-b006-0a6b8d39cdab</guid>
 				<parentguid />
+				<sourceid>gears|gear|Foci|Weapon Focus</sourceid>
 				<name>Weapon Focus (Bonded Foci)</name>
 				<name_english>Weapon Focus</name_english>
 				<category>Foci</category>

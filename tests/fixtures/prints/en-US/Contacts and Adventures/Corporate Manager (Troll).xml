@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Troll</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>15/35, Swim: 7</movement>
 		<movementwalk>15/35</movementwalk>
 		<movementswim>7</movementswim>
@@ -2166,6 +2168,7 @@
 			<cyberware>
 				<guid>6584e352-a4ca-4e00-89e1-2a1080a01bf1</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>

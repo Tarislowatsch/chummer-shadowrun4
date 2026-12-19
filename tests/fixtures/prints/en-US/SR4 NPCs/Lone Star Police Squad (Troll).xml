@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Troll</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>15/35, Swim: 7</movement>
 		<movementwalk>15/35</movementwalk>
 		<movementswim>7</movementswim>
@@ -2049,6 +2051,7 @@
 			<armor>
 				<guid>18e0b664-95ae-46ab-b6d4-04fd3df0277d</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2073,6 +2076,7 @@
 			<weapon>
 				<guid>edc52064-da09-4ae0-a1c5-498a64498fcd</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Light Pistols|Colt America L36</sourceid>
 				<name>Colt America L36</name>
 				<name_english>Colt America L36</name_english>
 				<category>Light Pistols</category>
@@ -2112,6 +2116,7 @@
 			<weapon>
 				<guid>b982e5c0-d37e-4ef0-a7a0-7f7ea9448be6</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Tasers|Defiance EX Shocker</sourceid>
 				<name>Defiance EX Shocker</name>
 				<name_english>Defiance EX Shocker</name_english>
 				<category>Tasers</category>
@@ -2151,6 +2156,7 @@
 			<weapon>
 				<guid>4be055c6-e4b6-4c76-8568-c951c0f2569c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Clubs|Stun Baton</sourceid>
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2195,6 +2201,7 @@
 			<gear>
 				<guid>17878157-74ac-4838-9ea4-8c5c7681f92a</guid>
 				<parentguid />
+				<sourceid>gears|gear|Drugs|Jazz</sourceid>
 				<name>Jazz</name>
 				<name_english>Jazz</name_english>
 				<category>Drugs</category>
@@ -2228,6 +2235,7 @@
 			<gear>
 				<guid>b59b9e10-a4c5-47b5-aa05-f95debceadf0</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Novatech Airware</sourceid>
 				<name>Novatech Airware</name>
 				<name_english>Novatech Airware</name_english>
 				<category>Commlink</category>
@@ -2264,6 +2272,7 @@
 					<gear>
 						<guid>64e5f087-191b-48c0-a916-492d124f2d6e</guid>
 						<parentguid>b59b9e10-a4c5-47b5-aa05-f95debceadf0</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Iris Orb</sourceid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>

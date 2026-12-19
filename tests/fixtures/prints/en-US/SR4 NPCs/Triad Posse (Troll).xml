@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Troll</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>15/35, Swim: 7</movement>
 		<movementwalk>15/35</movementwalk>
 		<movementswim>7</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>afd8ae7b-2454-4b78-84f1-3c22c9ca7add</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Lined Coat</sourceid>
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>a7fa3604-f0f3-4db1-a039-bae400adc7ad</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Machine Pistols|Ceska Black Scorpion</sourceid>
 				<name>Ceska Black Scorpion</name>
 				<name_english>Ceska Black Scorpion</name_english>
 				<category>Machine Pistols</category>
@@ -2076,6 +2080,7 @@
 					<accessory>
 						<guid>395ad04f-5d54-40d1-93c0-bdcee441e3ed</guid>
 						<parentguid>a7fa3604-f0f3-4db1-a039-bae400adc7ad</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2106,6 +2111,7 @@
 			<weapon>
 				<guid>09f63d46-6eb0-4780-8b7d-ac7189e80f96</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Knife</sourceid>
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2145,6 +2151,7 @@
 			<weapon>
 				<guid>b22caf7e-ae25-45fe-8fa7-214556f0a98c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Sword</sourceid>
 				<name>Sword</name>
 				<name_english>Sword</name_english>
 				<category>Blades</category>
@@ -2189,6 +2196,7 @@
 			<gear>
 				<guid>e1109a8d-3e30-4ddc-bfd6-749a44c70f7a</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Novatech Airware</sourceid>
 				<name>Novatech Airware</name>
 				<name_english>Novatech Airware</name_english>
 				<category>Commlink</category>
@@ -2225,6 +2233,7 @@
 					<gear>
 						<guid>b633662b-da1f-4fd0-ad38-5f3a89e68582</guid>
 						<parentguid>e1109a8d-3e30-4ddc-bfd6-749a44c70f7a</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Iris Orb</sourceid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>

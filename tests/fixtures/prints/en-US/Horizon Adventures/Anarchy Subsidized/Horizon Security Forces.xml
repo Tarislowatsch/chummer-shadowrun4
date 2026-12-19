@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>9db35392-80b4-4c13-8aa0-a10f112be246</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Clothing</sourceid>
 				<name>Armor Clothing</name>
 				<name_english>Armor Clothing</name_english>
 				<category>Armor</category>
@@ -2048,6 +2051,7 @@
 			<armor>
 				<guid>4a471ee0-c39f-421a-a99f-108900675469</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Form-Fitting Half-Body Suit</sourceid>
 				<name>Form-Fitting Half-Body Suit</name>
 				<name_english>Form-Fitting Half-Body Suit</name_english>
 				<category>Armor</category>
@@ -2072,6 +2076,7 @@
 			<weapon>
 				<guid>c6a749b6-7928-4b21-8cd6-7088457561bf</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2111,6 +2116,7 @@
 			<weapon>
 				<guid>0a7c1827-4ec0-45a2-a88b-1db183af040f</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Light Pistols|Yamaha Sakura Fubuki</sourceid>
 				<name>Yamaha Sakura Fubuki</name>
 				<name_english>Yamaha Sakura Fubuki</name_english>
 				<category>Light Pistols</category>
@@ -2137,6 +2143,7 @@
 					<accessory>
 						<guid>4f3175f1-a8b2-4aa5-b2bb-b95f1ede1f67</guid>
 						<parentguid>0a7c1827-4ec0-45a2-a88b-1db183af040f</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2167,6 +2174,7 @@
 			<weapon>
 				<guid>8df9c8fc-ec53-4596-b437-f153dd6a9a83</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Grenade: Gas</sourceid>
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Gear</category>
@@ -2210,6 +2218,7 @@
 			<lifestyle>
 				<guid>5d6639e5-699d-4060-b66e-76aab4af45de</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2233,6 +2242,7 @@
 			<gear>
 				<guid>e6b3e027-72df-43fd-8eda-4fbcfc7fb526</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2266,6 +2276,7 @@
 			<gear>
 				<guid>f1afc9fc-79ff-4253-8e2e-b972a4a31168</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Grenade: Gas</sourceid>
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Ammunition</category>
@@ -2297,6 +2308,7 @@
 					<gear>
 						<guid>8423f95f-5636-4fda-8c9d-58e7eb836b73</guid>
 						<parentguid>f1afc9fc-79ff-4253-8e2e-b972a4a31168</parentguid>
+						<sourceid>gears|gear|Toxins|Neuro-Stun</sourceid>
 						<name>Neuro-Stun</name>
 						<name_english>Neuro-Stun</name_english>
 						<category>Toxins</category>

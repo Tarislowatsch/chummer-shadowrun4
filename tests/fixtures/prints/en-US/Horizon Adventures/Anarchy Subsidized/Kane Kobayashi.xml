@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2027,6 +2029,7 @@
 			<weapon>
 				<guid>537c2eb4-223c-412a-a669-79ee65686885</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2066,6 +2069,7 @@
 			<weapon>
 				<guid>cb17c38e-6a28-486a-af6b-1e416531ee83</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Tasers|Yamaha Pulsar</sourceid>
 				<name>Yamaha Pulsar</name>
 				<name_english>Yamaha Pulsar</name_english>
 				<category>Tasers</category>
@@ -2107,6 +2111,7 @@
 			<cyberware>
 				<guid>c4582a4c-b5f9-455c-83df-e322c169fd21</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Attention Coprocessor</sourceid>
 				<name>Attention Coprocessor</name>
 				<category>Headware</category>
 				<ess>0.3</ess>
@@ -2129,6 +2134,7 @@
 			<cyberware>
 				<guid>3df010c3-56d2-4546-8e19-14a1e5613bc3</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Cerebral Booster</sourceid>
 				<name>Cerebral Booster</name>
 				<category>Cultured</category>
 				<ess>0.6</ess>
@@ -2151,6 +2157,7 @@
 			<cyberware>
 				<guid>27b036b6-07df-41cb-87bd-e2d6c78630fa</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2171,6 +2178,7 @@
 					<cyberware>
 						<guid>fcdda1fc-9263-4d6e-b7f4-0c3c324d3a3e</guid>
 						<parentguid>27b036b6-07df-41cb-87bd-e2d6c78630fa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2193,6 +2201,7 @@
 					<cyberware>
 						<guid>d2ad7c9a-584a-411b-ab59-e621e43e192b</guid>
 						<parentguid>27b036b6-07df-41cb-87bd-e2d6c78630fa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2215,6 +2224,7 @@
 					<cyberware>
 						<guid>a9d26235-004d-4499-98c3-a26b842ce73c</guid>
 						<parentguid>27b036b6-07df-41cb-87bd-e2d6c78630fa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2237,6 +2247,7 @@
 					<cyberware>
 						<guid>a3d8db39-d9be-4027-aab3-6e5a4e4a16a9</guid>
 						<parentguid>27b036b6-07df-41cb-87bd-e2d6c78630fa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Vision Enhancement</sourceid>
 						<name>Vision Enhancement</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2259,6 +2270,7 @@
 					<cyberware>
 						<guid>c32767c9-8215-4b40-b19e-85d16a017701</guid>
 						<parentguid>27b036b6-07df-41cb-87bd-e2d6c78630fa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Vision Magnification</sourceid>
 						<name>Vision Magnification</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2284,6 +2296,7 @@
 			<cyberware>
 				<guid>29cd2280-b000-4ab9-b9b2-00a1d7c3390e</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2306,6 +2319,7 @@
 			<cyberware>
 				<guid>ad4b74d7-29fb-434d-b127-8fd98a5f4115</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Commlink</sourceid>
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2326,6 +2340,7 @@
 					<gear>
 						<guid>699d7873-2bba-468f-a745-7d56efc15370</guid>
 						<parentguid>ad4b74d7-29fb-434d-b127-8fd98a5f4115</parentguid>
+						<sourceid>gears|gear|Commlink|Fairlight Caliban</sourceid>
 						<name>Fairlight Caliban</name>
 						<name_english>Fairlight Caliban</name_english>
 						<category>Commlink</category>
@@ -2362,6 +2377,7 @@
 							<gear>
 								<guid>8d058fe4-4d30-4ba5-ae62-1a3895a95c08</guid>
 								<parentguid>699d7873-2bba-468f-a745-7d56efc15370</parentguid>
+								<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 								<name>Novatech Navi</name>
 								<name_english>Novatech Navi</name_english>
 								<category>Commlink Operating System</category>
@@ -2402,6 +2418,7 @@
 			<cyberware>
 				<guid>3964e53c-e437-4700-a863-3b58bc891817</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Math SPU</sourceid>
 				<name>Math SPU</name>
 				<category>Headware</category>
 				<ess>0.15</ess>
@@ -2424,6 +2441,7 @@
 			<cyberware>
 				<guid>7bc6599d-46d8-4532-b6b5-ea8a3504910a</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Mnemonic Enhancer</sourceid>
 				<name>Mnemonic Enhancer</name>
 				<category>Cultured</category>
 				<ess>0.2</ess>
@@ -2449,6 +2467,7 @@
 			<lifestyle>
 				<guid>d2dc5da9-5c3d-4784-9259-d320baf4090c</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2472,6 +2491,7 @@
 			<gear>
 				<guid>961d19bf-0789-47be-8cf4-7c593ffc87a2</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Taser Dart</sourceid>
 				<name>Ammo: Taser Dart</name>
 				<name_english>Ammo: Taser Dart</name_english>
 				<category>Ammunition</category>

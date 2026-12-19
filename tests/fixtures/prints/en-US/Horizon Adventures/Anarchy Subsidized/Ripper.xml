@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>8f2773fd-2ef5-4734-ba63-f7fe8848c08c</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Vest</sourceid>
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>666b3f83-f767-4ecc-be0e-acfd4345d6f0</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>a79d7e7c-01a9-40a9-ac39-92f440c81285</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Survival Knife</sourceid>
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2132,6 +2137,7 @@
 			<lifestyle>
 				<guid>3ff0e354-daa4-4238-88cf-d687b7df6bc7</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

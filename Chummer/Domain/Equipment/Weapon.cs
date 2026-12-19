@@ -692,6 +692,14 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return CatalogKey.Of("weapons.xml", "weapons/weapon", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Weapon Accessories.
 		/// </summary>

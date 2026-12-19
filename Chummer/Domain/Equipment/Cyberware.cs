@@ -621,6 +621,16 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return _objImprovementSource == Improvement.ImprovementSource.Bioware
+					? CatalogKey.Of("bioware.xml", "biowares/bioware", _strName)
+					: CatalogKey.Of("cyberware.xml", "cyberwares/cyberware", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Guid of a Cyberware Weapon.
 		/// </summary>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Dwarf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>8/20, Swim: 4</movement>
 		<movementwalk>8/20</movementwalk>
 		<movementswim>4</movementswim>
@@ -2168,6 +2170,7 @@ A Vagabond Crew ganger is a rebel artist. She lives for the next tag, climbing o
 			<weapon>
 				<guid>3ccc4614-c137-442c-a45d-fcb486c4c83f</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2210,6 +2213,7 @@ A Vagabond Crew ganger is a rebel artist. She lives for the next tag, climbing o
 			<quality>
 				<guid>1eef7e48-8221-49ea-a90d-195d22652e5b</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Thermographic Vision</sourceid>
 				<name>Thermographic Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2225,6 +2229,7 @@ A Vagabond Crew ganger is a rebel artist. She lives for the next tag, climbing o
 			<lifestyle>
 				<guid>3eb455be-f655-4e98-845b-03352cb26485</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

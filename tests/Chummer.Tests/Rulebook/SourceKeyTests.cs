@@ -1,0 +1,92 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Xml;
+using Chummer.Tests.Kernel;
+using Xunit;
+
+namespace Chummer.Tests.Rulebook
+{
+	// - the sourceid rules of docs/EXPORT-FORMAT.md, built here without the app's code
+	// - an external tool builds the same keys from the data files alone
+	public class SourceKeyTests
+	{
+		private const string Separator = "|";
+		private const string PrintedKeys = "//sourceid | //metatype_sourceid | //metavariant_sourceid";
+
+		private static readonly Lazy<IReadOnlyList<string>> Keys = new Lazy<IReadOnlyList<string>>(() =>
+			DataPaths.TopLevelRuleXmlFiles().SelectMany(path => KeysOf(Xml.Load(path))).ToArray());
+
+		[Fact]
+		public void EveryKeyIsUnique()
+		{
+			FailureReport.AssertNone("Entries of the data files share a key",
+				Keys.Value.GroupBy(key => key, StringComparer.Ordinal).Where(same => same.Count() > 1)
+					.Select(same => same.Key).ToArray());
+		}
+
+		// The contract promises a tool that it needs no trimming and no normalization.
+		[Fact]
+		public void EveryKeyIsPlainText()
+		{
+			FailureReport.AssertNone("Names or categories hold a separator, stray blanks or decomposed characters",
+				DataPaths.TopLevelRuleXmlFiles().SelectMany(path => Entries(Xml.Load(path)))
+					.SelectMany(entry => new[] { entry["name"].InnerText, CategoryOf(entry) })
+					.Where(text => text.Contains(Separator) || text != text.Trim() || text.Contains("  ")
+						|| text.Any(letter => char.IsWhiteSpace(letter) && letter != ' ')
+						|| !text.IsNormalized(NormalizationForm.FormC))
+					.ToArray());
+		}
+
+		// - a renamed or recategorized entry breaks the link an external tool has stored
+		// - update the pin only together with a line in changelog.txt that names the entry
+		[Fact]
+		public void TheSetOfKeysIsPinned()
+		{
+			string[] sorted = Keys.Value.OrderBy(key => key, StringComparer.Ordinal).ToArray();
+
+			Assert.Equal("6850 111EA26666044118", sorted.Length + " " + SourceLines.Fingerprint(sorted));
+		}
+
+		// The print tests run with the custom files that lie next to the fixtures.
+		[Fact]
+		public void EveryPrintedKeyIsInTheData()
+		{
+			string fixtures = Path.Combine(DataPaths.RepoRoot, "tests", "fixtures");
+			HashSet<string> keys = new HashSet<string>(Keys.Value, StringComparer.Ordinal);
+			keys.UnionWith(Directory.EnumerateFiles(Path.Combine(fixtures, "characters"), "custom_*.xml", SearchOption.AllDirectories)
+				.SelectMany(path => KeysOf(Xml.Load(path))));
+			string[] printed = Directory.EnumerateFiles(Path.Combine(fixtures, "prints"), "*.xml", SearchOption.AllDirectories)
+				.SelectMany(path => Xml.Load(path).SelectNodes(PrintedKeys).Cast<XmlNode>())
+				.Select(key => key.InnerText).Where(key => key != "").Distinct().ToArray();
+
+			Assert.NotEmpty(printed);
+			FailureReport.AssertNone("Printed keys without an entry in the data files",
+				printed.Where(key => !keys.Contains(key)).ToArray());
+		}
+
+		// - grades get no key: cyberware.xml and bioware.xml share five of them
+		private static IEnumerable<XmlNode> Entries(XmlDocument data)
+		{
+			return data.SelectNodes("/chummer/*[not(self::grades)]/*[name]").Cast<XmlNode>();
+		}
+
+		private static IEnumerable<string> KeysOf(XmlDocument data)
+		{
+			foreach (XmlNode entry in Entries(data))
+			{
+				string key = string.Join(Separator, entry.ParentNode.Name, entry.Name, CategoryOf(entry), entry["name"].InnerText);
+				yield return key;
+				foreach (XmlNode nested in entry.SelectNodes("metavariants/metavariant | advantages/advantage"))
+					yield return string.Join(Separator, key, nested.Name, nested["name"].InnerText);
+			}
+		}
+
+		private static string CategoryOf(XmlNode entry)
+		{
+			return entry["category"]?.InnerText ?? "";
+		}
+	}
+}

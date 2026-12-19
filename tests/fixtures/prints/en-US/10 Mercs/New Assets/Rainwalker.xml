@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Great Western Dragon</metatype>
 		<metatype_english>Great Western Dragon</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Dracoforms|Great Western Dragon</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>23/68, Fly: 45/90</movement>
 		<movementwalk>23/68</movementwalk>
 		<movementswim>0</movementswim>
@@ -2395,6 +2397,7 @@
 			<spell>
 				<guid>9e7ae2b5-7668-4171-840b-92d21c569f49</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Acid Stream</sourceid>
 				<name>Acid Stream</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2411,6 +2414,7 @@
 			<spell>
 				<guid>c3d64cc5-5789-4422-8e44-f92badd40863</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Analyze Truth</sourceid>
 				<name>Analyze Truth</name>
 				<descriptors>Active, Directional</descriptors>
 				<category>Detection</category>
@@ -2427,6 +2431,7 @@
 			<spell>
 				<guid>dd0b74e0-336e-4673-ad37-7a4acedacc69</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Astral Clairvoyance</sourceid>
 				<name>Astral Clairvoyance</name>
 				<descriptors>Passive, Directional</descriptors>
 				<category>Detection</category>
@@ -2443,6 +2448,7 @@
 			<spell>
 				<guid>543383c5-adf9-453c-8ade-53c630e93ba1</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Blast</sourceid>
 				<name>Blast</name>
 				<descriptors>Indirect, Area</descriptors>
 				<category>Combat</category>
@@ -2459,6 +2465,7 @@
 			<spell>
 				<guid>96889988-790f-440b-a484-0cf547b492ed</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Clairaudience</sourceid>
 				<name>Clairaudience</name>
 				<descriptors>Passive, Directional</descriptors>
 				<category>Detection</category>
@@ -2475,6 +2482,7 @@
 			<spell>
 				<guid>a282fce0-9797-47cc-9790-857d80cf2bba</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Clairvoyance</sourceid>
 				<name>Clairvoyance</name>
 				<descriptors>Passive, Directional</descriptors>
 				<category>Detection</category>
@@ -2491,6 +2499,7 @@
 			<spell>
 				<guid>6811d073-0d9f-4852-afac-01b7f92ff0c5</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Control Actions</sourceid>
 				<name>Control Actions</name>
 				<descriptors>Mental</descriptors>
 				<category>Manipulation</category>
@@ -2507,6 +2516,7 @@
 			<spell>
 				<guid>dc125816-0e8a-4e1b-a5ad-e50811599312</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Death Touch</sourceid>
 				<name>Death Touch</name>
 				<descriptors>Direct, Touch</descriptors>
 				<category>Combat</category>
@@ -2523,6 +2533,7 @@
 			<spell>
 				<guid>25fec988-25d7-4d04-bd95-28fb79b743d9</guid>
 				<parentguid />
+				<sourceid>spells|spell|Health|Decrease Reflexes</sourceid>
 				<name>Decrease Reflexes</name>
 				<descriptors>Negative</descriptors>
 				<category>Health</category>
@@ -2539,6 +2550,7 @@
 			<spell>
 				<guid>b6879812-710a-42b1-9122-41234f0cf07f</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Detect Enemies, Extended</sourceid>
 				<name>Detect Enemies, Extended</name>
 				<descriptors>Active, Extended Area</descriptors>
 				<category>Detection</category>
@@ -2555,6 +2567,7 @@
 			<spell>
 				<guid>c19aa739-74ed-4402-9f83-e565034b4ce9</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Detect Individual</sourceid>
 				<name>Detect Individual</name>
 				<descriptors>Active, Area</descriptors>
 				<category>Detection</category>
@@ -2571,6 +2584,7 @@
 			<spell>
 				<guid>8191ba09-490f-4515-aa3c-dc8a730e16e7</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Detect Life, Extended</sourceid>
 				<name>Detect Life, Extended</name>
 				<descriptors>Active, Extended Area</descriptors>
 				<category>Detection</category>
@@ -2587,6 +2601,7 @@
 			<spell>
 				<guid>6587d90c-fc2a-4354-92e8-e2a5b35d22b9</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Detect Magic</sourceid>
 				<name>Detect Magic</name>
 				<descriptors>Active, Area</descriptors>
 				<category>Detection</category>
@@ -2603,6 +2618,7 @@
 			<spell>
 				<guid>955583af-95c1-4306-9ece-0be4eed4b5c6</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Enhance Aim</sourceid>
 				<name>Enhance Aim</name>
 				<descriptors>Passive, Directional</descriptors>
 				<category>Detection</category>
@@ -2619,6 +2635,7 @@
 			<spell>
 				<guid>2e87790c-e193-4dcc-9c39-a733eb0a3bf6</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Firewater</sourceid>
 				<name>Firewater</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2635,6 +2652,7 @@
 			<spell>
 				<guid>0450ea61-07da-4f5f-9200-c05fc47b573b</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Hawkeye</sourceid>
 				<name>Hawkeye</name>
 				<descriptors>Passive, Directional</descriptors>
 				<category>Detection</category>
@@ -2651,6 +2669,7 @@
 			<spell>
 				<guid>19918697-c234-4db8-83b5-f525264e8eb0</guid>
 				<parentguid />
+				<sourceid>spells|spell|Health|Heal</sourceid>
 				<name>Heal</name>
 				<descriptors />
 				<category>Health</category>
@@ -2667,6 +2686,7 @@
 			<spell>
 				<guid>e16b84e8-bd5b-4401-81d2-a3ec5b1c747f</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Improved Invisibility</sourceid>
 				<name>Improved Invisibility</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2683,6 +2703,7 @@
 			<spell>
 				<guid>1cda38d3-d35d-4fec-b544-a9c65446b634</guid>
 				<parentguid />
+				<sourceid>spells|spell|Health|Increase Reflexes</sourceid>
 				<name>Increase Reflexes</name>
 				<descriptors />
 				<category>Health</category>
@@ -2699,6 +2720,7 @@
 			<spell>
 				<guid>7940ca90-28e4-4f0f-85be-76d471919100</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Levitate</sourceid>
 				<name>Levitate</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2715,6 +2737,7 @@
 			<spell>
 				<guid>e535ce6c-32b0-4d3d-ad5d-3671de2ba76f</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Manaball</sourceid>
 				<name>Manaball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -2731,6 +2754,7 @@
 			<spell>
 				<guid>e28c569d-89ec-418b-9eb8-fec094887c4f</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Mana Barrier</sourceid>
 				<name>Mana Barrier</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2747,6 +2771,7 @@
 			<spell>
 				<guid>34e5f2ae-a188-420b-ad8b-c3f7c1829254</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Manabolt</sourceid>
 				<name>Manabolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2763,6 +2788,7 @@
 			<spell>
 				<guid>e0508005-01d3-473f-a2aa-88d19c0235e9</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Mindnet</sourceid>
 				<name>Mindnet</name>
 				<descriptors>Active, Psychic, Area</descriptors>
 				<category>Detection</category>
@@ -2779,6 +2805,7 @@
 			<spell>
 				<guid>831122b6-a4a3-4d0f-ada4-6836cd8a0f19</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Mob Control</sourceid>
 				<name>Mob Control</name>
 				<descriptors>Mental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2795,6 +2822,7 @@
 			<spell>
 				<guid>1c7167cd-a2c9-4f6c-bb68-c80f266663fb</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Mind Probe</sourceid>
 				<name>Mind Probe</name>
 				<descriptors>Active, Directional</descriptors>
 				<category>Detection</category>
@@ -2811,6 +2839,7 @@
 			<spell>
 				<guid>2ffdf140-62be-4016-94f9-5d185ee48427</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Napalm</sourceid>
 				<name>Napalm</name>
 				<descriptors>Indirect, Area, Elemental</descriptors>
 				<category>Combat</category>
@@ -2827,6 +2856,7 @@
 			<spell>
 				<guid>bd085321-f7ae-4c1d-ac69-fec762687bcc</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Lightning Bolt</sourceid>
 				<name>Lightning Bolt</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2843,6 +2873,7 @@
 			<spell>
 				<guid>6a333b0d-0513-4db8-adf6-db2e23ba8c48</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Ball Lightning</sourceid>
 				<name>Ball Lightning</name>
 				<descriptors>Indirect, Elemental, Area</descriptors>
 				<category>Combat</category>
@@ -2859,6 +2890,7 @@
 			<spell>
 				<guid>3eeb52fc-36df-4d64-8102-acf4ab352804</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Physical Barrier</sourceid>
 				<name>Physical Barrier</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2875,6 +2907,7 @@
 			<spell>
 				<guid>7b21d1fb-71de-440c-a141-c3c264cf4a85</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Shattershield</sourceid>
 				<name>Shattershield</name>
 				<descriptors>Direct, Touch</descriptors>
 				<category>Combat</category>
@@ -2891,6 +2924,7 @@
 			<spell>
 				<guid>9062e4ad-1881-4bcb-abf1-2ee8a315aac4</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Silence</sourceid>
 				<name>Silence</name>
 				<descriptors>Realistic, Single-Sense, Area</descriptors>
 				<category>Illusion</category>
@@ -2907,6 +2941,7 @@
 			<spell>
 				<guid>332c0d2a-d279-413d-8985-7aca89529692</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Slay [Metatype/Species]</sourceid>
 				<name>Slay [Metatype/Species]</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2923,6 +2958,7 @@
 			<spell>
 				<guid>8a5e69ef-f85b-42ab-bfb9-b9876d8a2e15</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Slay [Metatype/Species]</sourceid>
 				<name>Slay [Metatype/Species]</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2939,6 +2975,7 @@
 			<spell>
 				<guid>ee6c4b94-3034-4ebc-9cf1-04a59d5e36dd</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Slay [Metatype/Species]</sourceid>
 				<name>Slay [Metatype/Species]</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2955,6 +2992,7 @@
 			<spell>
 				<guid>49ea63d9-49a2-4ebe-ab8d-2fc6368f7ea4</guid>
 				<parentguid />
+				<sourceid>spells|spell|Health|Stabilize</sourceid>
 				<name>Stabilize</name>
 				<descriptors />
 				<category>Health</category>
@@ -2971,6 +3009,7 @@
 			<spell>
 				<guid>c129f893-014f-473c-93bc-7a7b55d3f1de</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Stunbolt</sourceid>
 				<name>Stunbolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2987,6 +3026,7 @@
 			<spell>
 				<guid>07d73be7-f062-4d6b-ac29-cc40d4db8863</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Stunball</sourceid>
 				<name>Stunball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -3192,6 +3232,7 @@
 			<weapon>
 				<guid>b42bd267-b84e-4e6a-886a-fd08eb852389</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -3234,6 +3275,7 @@
 			<quality>
 				<guid>a0541c6e-539f-4073-88db-c960ad82dc7c</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Magician</sourceid>
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -3247,6 +3289,7 @@
 			<quality>
 				<guid>b59be96b-cba9-4c0f-971e-758f3a567576</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Quick Healer</sourceid>
 				<name>Quick Healer</name>
 				<extra />
 				<bp>10</bp>
@@ -3262,6 +3305,7 @@
 			<lifestyle>
 				<guid>280c92a5-8618-4767-92b6-d492b910d480</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -3287,6 +3331,7 @@
 			<metamagic>
 				<guid>341478f5-ca3f-4a36-82fb-65bcaa4f9280</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Absorption</sourceid>
 				<name>Absorption</name>
 				<source>SM</source>
 				<page>59</page>
@@ -3296,6 +3341,7 @@
 			<metamagic>
 				<guid>bb4354d7-b977-4717-acbe-72dcca36f227</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Anchoring</sourceid>
 				<name>Anchoring</name>
 				<source>SM</source>
 				<page>59</page>
@@ -3305,6 +3351,7 @@
 			<metamagic>
 				<guid>423f88f1-ee01-4595-bf1d-a2e3f70f2b88</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Cleansing</sourceid>
 				<name>Cleansing</name>
 				<source>SM</source>
 				<page>55</page>
@@ -3314,6 +3361,7 @@
 			<metamagic>
 				<guid>cae31b3c-88ff-4cc6-ae37-1e9ef5abd314</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Divining</sourceid>
 				<name>Divining</name>
 				<source>SM</source>
 				<page>56</page>
@@ -3323,6 +3371,7 @@
 			<metamagic>
 				<guid>56325c19-9966-4459-9091-f58854d0a6c0</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Extended Masking</sourceid>
 				<name>Extended Masking</name>
 				<source>SM</source>
 				<page>60</page>
@@ -3332,6 +3381,7 @@
 			<metamagic>
 				<guid>54957b63-7035-4812-bf19-34e34dfea483</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Filtering</sourceid>
 				<name>Filtering</name>
 				<source>SM</source>
 				<page>61</page>
@@ -3341,6 +3391,7 @@
 			<metamagic>
 				<guid>9d5ad1e3-d0db-45a3-8ebf-d44079750b8a</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Flexible Signature</sourceid>
 				<name>Flexible Signature</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -3350,6 +3401,7 @@
 			<metamagic>
 				<guid>1884e5fb-0b1d-479f-b0cc-d06ef975b7d4</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Flux</sourceid>
 				<name>Flux</name>
 				<source>SM</source>
 				<page>61</page>
@@ -3359,6 +3411,7 @@
 			<metamagic>
 				<guid>0657b810-7a7e-497b-a1e0-2261b82ee2d1</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Geomancy</sourceid>
 				<name>Geomancy</name>
 				<source>SM</source>
 				<page>56</page>
@@ -3368,6 +3421,7 @@
 			<metamagic>
 				<guid>811ac079-31ec-4ca2-acca-b56af63f519b</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Invoking</sourceid>
 				<name>Invoking</name>
 				<source>SM</source>
 				<page>57</page>
@@ -3377,6 +3431,7 @@
 			<metamagic>
 				<guid>dbb42b53-7e97-4f66-89ab-f41748e5ec5e</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Masking</sourceid>
 				<name>Masking</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -3386,6 +3441,7 @@
 			<metamagic>
 				<guid>2fd3c321-69bc-49f5-b5da-bdaec9b58c2f</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Quickening</sourceid>
 				<name>Quickening</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -3395,6 +3451,7 @@
 			<metamagic>
 				<guid>563f3a4f-314e-4612-9ee5-3181e5b90f36</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Shielding</sourceid>
 				<name>Shielding</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -3404,6 +3461,7 @@
 			<metamagic>
 				<guid>60f5eed5-7dc8-4398-85f2-449b0ba59b6b</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Reflecting</sourceid>
 				<name>Reflecting</name>
 				<source>SM</source>
 				<page>61</page>
@@ -3415,6 +3473,7 @@
 			<critterpower>
 				<guid>b6d205b4-c660-4287-aa7f-21d0f80c577e</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Dragonspeech</sourceid>
 				<name>Dragonspeech</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3429,6 +3488,7 @@
 			<critterpower>
 				<guid>7145d181-051f-422e-901b-407d09f7b236</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Dual Natured</sourceid>
 				<name>Dual Natured</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3443,6 +3503,7 @@
 			<critterpower>
 				<guid>04d47dd7-9e6b-446c-899c-66340f656356</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Elemental Attack</sourceid>
 				<name>Elemental Attack</name>
 				<extra>Fire</extra>
 				<category>Paranormal</category>
@@ -3457,6 +3518,7 @@
 			<critterpower>
 				<guid>af04905d-757d-4ab3-beba-8718ae5a18dc</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Enhanced Senses</sourceid>
 				<name>Enhanced Senses</name>
 				<extra>Smell, Low-Light Vision, Thermographic Vision, Wide-Band Hearing</extra>
 				<category>Mundane</category>
@@ -3471,6 +3533,7 @@
 			<critterpower>
 				<guid>82869f45-110f-4794-bdeb-e86367c990f7</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Hardened Armor</sourceid>
 				<name>Hardened Armor</name>
 				<extra>20</extra>
 				<category>Paranormal</category>
@@ -3485,6 +3548,7 @@
 			<critterpower>
 				<guid>27db3932-9dcf-429c-ad3a-4794ae960c43</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Mystic Armor</sourceid>
 				<name>Mystic Armor</name>
 				<extra>20</extra>
 				<category>Paranormal</category>
@@ -3499,6 +3563,7 @@
 			<critterpower>
 				<guid>efe5efac-0728-4f2b-b52b-d37cdf891a89</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Natural Weapon</sourceid>
 				<name>Natural Weapon</name>
 				<extra>Bite/Claws: DV 10P, AP -2</extra>
 				<category>Mundane</category>
@@ -3513,6 +3578,7 @@
 			<critterpower>
 				<guid>f9d8c41a-c377-41da-87bd-c77fb3ccaf62</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Sapience</sourceid>
 				<name>Sapience</name>
 				<extra />
 				<category>Mundane</category>
@@ -3527,6 +3593,7 @@
 			<critterpower>
 				<guid>44de2ef7-cd42-49e1-b934-bad66ea67755</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Animal Control</sourceid>
 				<name>Animal Control</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3541,6 +3608,7 @@
 			<critterpower>
 				<guid>2f9bb721-c746-4458-80fb-ed07b7085ce2</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Compulsion</sourceid>
 				<name>Compulsion</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3555,6 +3623,7 @@
 			<critterpower>
 				<guid>cbee7110-32c3-4605-bc71-e8c379a540f4</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Corrosive Spit</sourceid>
 				<name>Corrosive Spit</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3569,6 +3638,7 @@
 			<critterpower>
 				<guid>59d3357f-1b1f-4ab5-904d-3bbd52387c1c</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Fear</sourceid>
 				<name>Fear</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3583,6 +3653,7 @@
 			<critterpower>
 				<guid>6676d187-574a-4dbd-ab47-c2dc546ef040</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Influence</sourceid>
 				<name>Influence</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3597,6 +3668,7 @@
 			<critterpower>
 				<guid>3bc28ff0-c43a-4f1b-93cd-2728bfd570f6</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Noxious Breath</sourceid>
 				<name>Noxious Breath</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3611,6 +3683,7 @@
 			<critterpower>
 				<guid>07ad5aa4-2d22-4e58-8109-77afc77c495a</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Venom</sourceid>
 				<name>Venom</name>
 				<extra />
 				<category>Mundane</category>
@@ -3625,6 +3698,7 @@
 			<critterpower>
 				<guid>931a7791-6c69-47d5-b864-00673a43920a</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Metahuman Form</sourceid>
 				<name>Metahuman Form</name>
 				<extra />
 				<category>Paranormal</category>
@@ -3639,6 +3713,7 @@
 			<critterpower>
 				<guid>1b93b60d-b209-4d7f-babe-fd759d258ab9</guid>
 				<parentguid />
+				<sourceid>powers|power|Dracoforms|Twist Fate</sourceid>
 				<name>Twist Fate</name>
 				<extra />
 				<category>Dracoforms</category>

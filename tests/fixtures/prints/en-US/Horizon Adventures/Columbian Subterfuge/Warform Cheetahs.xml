@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Cheetah</metatype>
 		<metatype_english>Cheetah</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Mundane Critters|Cheetah</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>15/80</movement>
 		<movementwalk>15/80</movementwalk>
 		<movementswim>0</movementswim>
@@ -2027,6 +2029,7 @@
 			<weapon>
 				<guid>db297bf0-ad6c-4dc9-bcca-b1b90e42b82a</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2068,6 +2071,7 @@
 			<cyberware>
 				<guid>f51cb968-d593-4e48-9e43-d2096ccbb2a5</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Orthoskin</sourceid>
 				<name>Orthoskin</name>
 				<category>Basic</category>
 				<ess>0.75</ess>
@@ -2093,6 +2097,7 @@
 			<lifestyle>
 				<guid>263b6f30-9b60-4549-8f1e-5d3de2976455</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2119,6 +2124,7 @@
 			<critterpower>
 				<guid>9153dcb8-90d8-4ea1-847b-8761ce78dbce</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Natural Weapon</sourceid>
 				<name>Natural Weapon</name>
 				<extra>Claws/Bite: DV 5P, AP 0</extra>
 				<category>Mundane</category>

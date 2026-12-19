@@ -289,6 +289,14 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return CatalogKey.Of("armor.xml", "mods/mod", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Guid of a Cyberware Weapon.
 		/// </summary>

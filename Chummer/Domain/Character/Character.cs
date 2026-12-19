@@ -1526,6 +1526,8 @@ namespace Chummer
 			XmlNode objMetatypeNode;
 			string strMetatype = "";
 			string strMetavariant = "";
+			string strMetatypeKey;
+			string strMetavariantKey = "";
 			// Get the name of the Metatype and Metavariant.
 			objMetatypeDoc = XmlManager.Instance.Load("metatypes.xml");
 			{
@@ -1534,6 +1536,7 @@ namespace Chummer
 					objMetatypeDoc = XmlManager.Instance.Load("critters.xml");
 				objMetatypeNode = objMetatypeDoc.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _strMetatype + "\"]");
 
+				strMetatypeKey = CatalogKey.Of(objMetatypeNode);
 				if (objMetatypeNode["translate"] != null)
 					strMetatype = objMetatypeNode["translate"].InnerText;
 				else
@@ -1543,6 +1546,7 @@ namespace Chummer
 				{
 					objMetatypeNode = objMetatypeNode.SelectSingleNode("metavariants/metavariant[name = \"" + _strMetavariant + "\"]");
 
+					strMetavariantKey = CatalogKey.Of(objMetatypeNode);
 					if (objMetatypeNode["translate"] != null)
 						strMetavariant = objMetatypeNode["translate"].InnerText;
 					else
@@ -1560,10 +1564,14 @@ namespace Chummer
 			objWriter.WriteElementString("metatype", strMetatype);
 			// <metatype_english />
 			objWriter.WriteElementString("metatype_english", _strMetatype);
+			// <metatype_sourceid />
+			objWriter.WriteElementString("metatype_sourceid", strMetatypeKey);
 			// <metavariant />
 			objWriter.WriteElementString("metavariant", strMetavariant);
 			// <metavariant_english />
 			objWriter.WriteElementString("metavariant_english", _strMetavariant);
+			// <metavariant_sourceid />
+			objWriter.WriteElementString("metavariant_sourceid", strMetavariantKey);
 			// <movement />
 			objWriter.WriteElementString("movement", FullMovement());
 			// <movementwalk />

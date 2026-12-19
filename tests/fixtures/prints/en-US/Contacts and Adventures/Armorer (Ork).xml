@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Ork</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2143,6 +2145,7 @@
 			<cyberware>
 				<guid>a3f37341-a712-4e03-b339-8d4feee01388</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Olfactory Booster</sourceid>
 				<name>Olfactory Booster</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2165,6 +2168,7 @@
 			<cyberware>
 				<guid>f2d40fd9-0383-40a5-a9f4-473b579a72fb</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Reaction Enhancers</sourceid>
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.3</ess>
@@ -2187,6 +2191,7 @@
 			<cyberware>
 				<guid>ed9f2a5a-db27-4d85-bd5a-a8ac8fda7e88</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 				<name>Smartlink</name>
 				<category>Eyeware</category>
 				<ess>0.1</ess>

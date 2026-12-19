@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>3ff81677-9181-47fc-8153-6aa5ead22c33</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>96da98ac-8638-4f68-ab55-900711997d86</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>d28000b3-d012-4558-b708-c9c59ba72db1</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ares Predator IV</sourceid>
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2115,6 +2120,7 @@
 					<accessory>
 						<guid>f4e544e4-18ad-4070-88f1-5415428559da</guid>
 						<parentguid>d28000b3-d012-4558-b708-c9c59ba72db1</parentguid>
+						<sourceid>accessories|accessory||Concealable Holster</sourceid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2132,6 +2138,7 @@
 					<weaponmod>
 						<guid>b46de5ab-ae5a-4a80-a41a-40d366c2c663</guid>
 						<parentguid>d28000b3-d012-4558-b708-c9c59ba72db1</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2164,6 +2171,7 @@
 			<cyberware>
 				<guid>dc1c5663-ffd9-43c9-affc-0b365d5c8a0a</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Bone Lacing (Kevlar)</sourceid>
 				<name>Bone Lacing (Kevlar)</name>
 				<category>Bodyware</category>
 				<ess>0.8</ess>
@@ -2186,6 +2194,7 @@
 			<cyberware>
 				<guid>2b945238-fb21-4064-93b0-b62a3dc9a5c6</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2206,6 +2215,7 @@
 					<cyberware>
 						<guid>e4b59541-24ae-44b1-b5a1-8401e7c01e3a</guid>
 						<parentguid>2b945238-fb21-4064-93b0-b62a3dc9a5c6</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2228,6 +2238,7 @@
 					<cyberware>
 						<guid>fb2d11db-39aa-4a5b-a8b8-9c04526bb909</guid>
 						<parentguid>2b945238-fb21-4064-93b0-b62a3dc9a5c6</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2253,6 +2264,7 @@
 			<cyberware>
 				<guid>01ab15e2-da60-497d-9671-c9fc83862484</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Wired Reflexes</sourceid>
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>1.6</ess>
@@ -2275,6 +2287,7 @@
 			<cyberware>
 				<guid>053d62f0-1b78-437c-b533-56cdda2b65bf</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Biosculpting|Biosculpting, Moderate Modification</sourceid>
 				<name>Biosculpting, Moderate Modification</name>
 				<category>Biosculpting</category>
 				<ess>0.1</ess>
@@ -2300,6 +2313,7 @@
 			<lifestyle>
 				<guid>4053a233-9342-4724-b279-f553e1cc0ae2</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2323,6 +2337,7 @@
 			<gear>
 				<guid>851a38ca-358e-46dc-9adc-3d223ae0fc66</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Erika Elite</sourceid>
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2359,6 +2374,7 @@
 					<gear>
 						<guid>19aa1ad5-e67e-45cd-a10b-93ec942d0c6c</guid>
 						<parentguid>851a38ca-358e-46dc-9adc-3d223ae0fc66</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2395,6 +2411,7 @@
 			<gear>
 				<guid>263f052c-4b1f-470d-9245-3ad2d3573c7e</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

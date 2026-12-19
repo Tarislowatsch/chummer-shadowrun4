@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2027,6 +2029,7 @@
 			<weapon>
 				<guid>dcd980c7-0e02-4127-aaa2-658a19215cc7</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2069,6 +2072,7 @@
 			<quality>
 				<guid>334f97c5-b701-46f9-abf8-098708220d7d</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Analytical Mind</sourceid>
 				<name>Analytical Mind</name>
 				<extra />
 				<bp>5</bp>
@@ -2082,6 +2086,7 @@
 			<quality>
 				<guid>0d4388df-0e76-46b2-9310-23630ec53637</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Erased (1 Week)</sourceid>
 				<name>Erased (1 Week)</name>
 				<extra />
 				<bp>5</bp>
@@ -2095,6 +2100,7 @@
 			<quality>
 				<guid>e90de757-0c18-4c64-9e2d-28fa85dc64cb</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|First Impression</sourceid>
 				<name>First Impression</name>
 				<extra />
 				<bp>5</bp>
@@ -2110,6 +2116,7 @@
 			<lifestyle>
 				<guid>88ec9244-420c-489f-9e90-974d4faa64d2</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

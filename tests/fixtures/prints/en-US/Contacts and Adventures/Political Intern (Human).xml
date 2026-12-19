@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2166,6 +2168,7 @@
 			<cyberware>
 				<guid>f1514568-3dcc-401b-b131-215c52ca2a02</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2188,6 +2191,7 @@
 			<cyberware>
 				<guid>27c67cd0-66b9-4621-a478-e47de3468170</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Data Lock</sourceid>
 				<name>Data Lock</name>
 				<category>Headware</category>
 				<ess>0.1</ess>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>fbdbab94-d5c5-405e-b87b-0f539a1e51d8</guid>
 				<parentguid />
+				<sourceid>armors|armor|Military Grade Armor|Light Military Armor</sourceid>
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2043,6 +2046,7 @@
 					<armormod>
 						<guid>d5400bb0-7ff2-4a15-8209-f2c86290694f</guid>
 						<parentguid>fbdbab94-d5c5-405e-b87b-0f539a1e51d8</parentguid>
+						<sourceid>mods|mod|General|Biomonitor</sourceid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2064,6 +2068,7 @@
 					<armormod>
 						<guid>a3eca665-b6d3-4872-943b-4d160af12a23</guid>
 						<parentguid>fbdbab94-d5c5-405e-b87b-0f539a1e51d8</parentguid>
+						<sourceid>mods|mod|Chemical Seal|Chemical Seal</sourceid>
 						<name>Chemical Seal</name>
 						<name_english>Chemical Seal</name_english>
 						<category>Chemical Seal</category>
@@ -2091,6 +2096,7 @@
 			<armor>
 				<guid>eb469175-384d-47ae-b45f-b93b1da78466</guid>
 				<parentguid />
+				<sourceid />
 				<name>Military Helmet</name>
 				<name_english>Military Helmet</name_english>
 				<category>Helmets and Shields</category>
@@ -2109,6 +2115,7 @@
 					<gear>
 						<guid>28b7de7d-1594-442e-bd72-390beed91d3d</guid>
 						<parentguid>eb469175-384d-47ae-b45f-b93b1da78466</parentguid>
+						<sourceid>gears|gear|Sensor Functions|Camera</sourceid>
 						<name>Camera</name>
 						<name_english>Camera</name_english>
 						<category>Sensor Functions</category>
@@ -2142,6 +2149,7 @@
 					<gear>
 						<guid>4547014c-82c6-42be-8e80-c197011153f0</guid>
 						<parentguid>eb469175-384d-47ae-b45f-b93b1da78466</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2175,6 +2183,7 @@
 					<gear>
 						<guid>23b65aea-bee9-4345-8ce8-0ba7e4987d33</guid>
 						<parentguid>eb469175-384d-47ae-b45f-b93b1da78466</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Image Link</sourceid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2208,6 +2217,7 @@
 					<gear>
 						<guid>fe426ebe-d341-4227-a658-4439e15a4a48</guid>
 						<parentguid>eb469175-384d-47ae-b45f-b93b1da78466</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2248,6 +2258,7 @@
 			<weapon>
 				<guid>4e2f6c94-a04e-4bf5-9d7d-78f3cc20ebd7</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2287,6 +2298,7 @@
 			<weapon>
 				<guid>a4b6f25a-0b98-4e8f-975c-c248f06d34eb</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Assault Rifles|HK G12A3z</sourceid>
 				<name>HK G12A3z</name>
 				<name_english>HK G12A3z</name_english>
 				<category>Assault Rifles</category>
@@ -2313,6 +2325,7 @@
 					<accessory>
 						<guid>5c31565c-107a-4c45-acb0-0ee75b30e10b</guid>
 						<parentguid>a4b6f25a-0b98-4e8f-975c-c248f06d34eb</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2330,6 +2343,7 @@
 					<weaponmod>
 						<guid>ee9805e6-9e29-4ace-a381-a7df93575dcb</guid>
 						<parentguid>a4b6f25a-0b98-4e8f-975c-c248f06d34eb</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Gas Vent 2</sourceid>
 						<name>Gas Vent 2</name>
 						<slots>1</slots>
 						<avail>4R</avail>
@@ -2345,6 +2359,7 @@
 					<weaponmod>
 						<guid>7a48112e-2bd9-4af5-9720-2096e88c0f2a</guid>
 						<parentguid>a4b6f25a-0b98-4e8f-975c-c248f06d34eb</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Laser Sight</sourceid>
 						<name>Laser Sight</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2375,6 +2390,7 @@
 			<weapon>
 				<guid>3b48d370-46c0-49b4-bd96-3cbbdc1e1984</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Sniper Rifles|HK PSG Enforcer</sourceid>
 				<name>HK PSG Enforcer</name>
 				<name_english>HK PSG Enforcer</name_english>
 				<category>Sniper Rifles</category>
@@ -2401,6 +2417,7 @@
 					<accessory>
 						<guid>1c1e83aa-afe4-47c4-9bfa-85a3c4b876e9</guid>
 						<parentguid>3b48d370-46c0-49b4-bd96-3cbbdc1e1984</parentguid>
+						<sourceid>accessories|accessory||Bipod</sourceid>
 						<name>Bipod</name>
 						<mount>Under</mount>
 						<rc>(2)</rc>
@@ -2416,6 +2433,7 @@
 					<accessory>
 						<guid>137ea777-0898-45e4-87e3-0d646ce898eb</guid>
 						<parentguid>3b48d370-46c0-49b4-bd96-3cbbdc1e1984</parentguid>
+						<sourceid>accessories|accessory||Imaging Scope</sourceid>
 						<name>Imaging Scope</name>
 						<mount>Top</mount>
 						<rc />
@@ -2446,6 +2464,7 @@
 			<weapon>
 				<guid>095fe114-3cb0-4ab8-be5a-bacbf6528d99</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Grenade: Gas</sourceid>
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Gear</category>
@@ -2485,6 +2504,7 @@
 			<weapon>
 				<guid>107434fc-7927-4181-9621-62f092936215</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Grenade: Gas</sourceid>
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Gear</category>
@@ -2526,6 +2546,7 @@
 			<cyberware>
 				<guid>2bd4f716-37ba-4481-a8d9-047d028a907b</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.5</ess>
@@ -2546,6 +2567,7 @@
 					<cyberware>
 						<guid>6ec2fb8d-dbe1-4a68-a0d5-9a4b42a1c67e</guid>
 						<parentguid>2bd4f716-37ba-4481-a8d9-047d028a907b</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2568,6 +2590,7 @@
 					<cyberware>
 						<guid>e36ddbff-0785-4267-af05-6878b76d5760</guid>
 						<parentguid>2bd4f716-37ba-4481-a8d9-047d028a907b</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2590,6 +2613,7 @@
 					<cyberware>
 						<guid>6d3863d3-439d-4f0b-a0a6-3c4f297fc414</guid>
 						<parentguid>2bd4f716-37ba-4481-a8d9-047d028a907b</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2612,6 +2636,7 @@
 					<cyberware>
 						<guid>920f9fbf-f849-4079-9b45-005a152b234c</guid>
 						<parentguid>2bd4f716-37ba-4481-a8d9-047d028a907b</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Low-Light Vision</sourceid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2634,6 +2659,7 @@
 					<cyberware>
 						<guid>5a2cf845-31e5-4c94-8052-0e4a3a7569da</guid>
 						<parentguid>2bd4f716-37ba-4481-a8d9-047d028a907b</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2656,6 +2682,7 @@
 					<cyberware>
 						<guid>de6f5730-0dbd-4232-91c8-2130d657d5ff</guid>
 						<parentguid>2bd4f716-37ba-4481-a8d9-047d028a907b</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Thermographic Vision</sourceid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2678,6 +2705,7 @@
 					<cyberware>
 						<guid>ec996fd6-7c08-40a5-a257-1765525f22f7</guid>
 						<parentguid>2bd4f716-37ba-4481-a8d9-047d028a907b</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Vision Enhancement</sourceid>
 						<name>Vision Enhancement</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2700,6 +2728,7 @@
 					<cyberware>
 						<guid>e4c535f9-47c7-457f-a9c0-2b89681aa837</guid>
 						<parentguid>2bd4f716-37ba-4481-a8d9-047d028a907b</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Vision Magnification</sourceid>
 						<name>Vision Magnification</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2725,6 +2754,7 @@
 			<cyberware>
 				<guid>90286ab4-f36c-44f4-8b82-dadadb24b721</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Muscle Replacement</sourceid>
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2747,6 +2777,7 @@
 			<cyberware>
 				<guid>c27b16c7-c704-4129-b47a-9e9e568da7fa</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Wired Reflexes</sourceid>
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2772,6 +2803,7 @@
 			<lifestyle>
 				<guid>f08e341f-f431-41e6-b558-05caec28692a</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2795,6 +2827,7 @@
 			<gear>
 				<guid>fe7eca4a-ec28-4403-8c92-a08b2c8a5e3d</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2828,6 +2861,7 @@
 			<gear>
 				<guid>7e0b27fa-8aaa-4053-bec3-04f414d885fd</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Stick-n-Shock</sourceid>
 				<name>Ammo: Stick-n-Shock</name>
 				<name_english>Ammo: Stick-n-Shock</name_english>
 				<category>Ammunition</category>
@@ -2864,6 +2898,7 @@
 			<gear>
 				<guid>a135037d-0875-437a-b3ac-619b034de344</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: EX-Explosive Rounds</sourceid>
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -2900,6 +2935,7 @@
 			<gear>
 				<guid>0acf9867-802e-43f0-b158-e64e59027e29</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Grenade: Gas</sourceid>
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Ammunition</category>
@@ -2931,6 +2967,7 @@
 					<gear>
 						<guid>3409a2d6-6898-407e-b158-90fab1330952</guid>
 						<parentguid>0acf9867-802e-43f0-b158-e64e59027e29</parentguid>
+						<sourceid>gears|gear|Toxins|Neuro-Stun</sourceid>
 						<name>Neuro-Stun</name>
 						<name_english>Neuro-Stun</name_english>
 						<category>Toxins</category>
@@ -2967,6 +3004,7 @@
 			<gear>
 				<guid>37b20808-4645-4ea8-b8ca-b2c99932c537</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Grenade: Gas</sourceid>
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Ammunition</category>
@@ -2998,6 +3036,7 @@
 					<gear>
 						<guid>3761bcbf-52c3-4670-80ff-96081352d3af</guid>
 						<parentguid>37b20808-4645-4ea8-b8ca-b2c99932c537</parentguid>
+						<sourceid>gears|gear|Toxins|Pepper Punch</sourceid>
 						<name>Pepper Punch</name>
 						<name_english>Pepper Punch</name_english>
 						<category>Toxins</category>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2246,6 +2248,7 @@
 			<spell>
 				<guid>044c025e-b1c7-48e2-a48a-c38ec0f9b3ff</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Ignite</sourceid>
 				<name>Ignite</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2262,6 +2265,7 @@
 			<spell>
 				<guid>4e45fbe7-bf86-4644-9c4f-52d2e259e4d3</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Improved Invisibility</sourceid>
 				<name>Improved Invisibility</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2278,6 +2282,7 @@
 			<spell>
 				<guid>807fcb99-04c5-4db1-8e4e-8a3f267e735e</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Influence</sourceid>
 				<name>Influence</name>
 				<descriptors>Mental</descriptors>
 				<category>Manipulation</category>
@@ -2294,6 +2299,7 @@
 			<spell>
 				<guid>0eea50c6-843d-4a8b-ab1d-5d895bc34f0d</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Mind Probe</sourceid>
 				<name>Mind Probe</name>
 				<descriptors>Active, Directional</descriptors>
 				<category>Detection</category>
@@ -2310,6 +2316,7 @@
 			<spell>
 				<guid>990c7c38-5c79-470a-9246-2b0c397d43ed</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Stunbolt</sourceid>
 				<name>Stunbolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2333,6 +2340,7 @@
 			<armor>
 				<guid>00d267fa-ee18-4e3c-b2ed-333f96cf327f</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Lined Coat</sourceid>
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2359,6 +2367,7 @@
 			<quality>
 				<guid>816db9d3-1c85-4049-8a5f-c0e32e2bb654</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Magician</sourceid>
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2372,6 +2381,7 @@
 			<quality>
 				<guid>3dfe414a-744e-4ba5-a4fc-96366462ab94</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Addiction (Mild)</sourceid>
 				<name>Addiction (Mild)</name>
 				<extra>Alcohol</extra>
 				<bp>-5</bp>
@@ -2385,6 +2395,7 @@
 			<quality>
 				<guid>c6cfd6c7-5b39-461a-b42a-39d97c676323</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Bad Luck</sourceid>
 				<name>Bad Luck</name>
 				<extra />
 				<bp>-20</bp>
@@ -2400,6 +2411,7 @@
 			<lifestyle>
 				<guid>not in the save</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Low</sourceid>
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2423,6 +2435,7 @@
 			<gear>
 				<guid>110a13a1-b8df-4fd9-bc9f-402f56a2fd14</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Sony Emperor</sourceid>
 				<name>Sony Emperor</name>
 				<name_english>Sony Emperor</name_english>
 				<category>Commlink</category>
@@ -2459,6 +2472,7 @@
 					<gear>
 						<guid>56c566f2-3a23-44ba-a61f-144f114882b1</guid>
 						<parentguid>110a13a1-b8df-4fd9-bc9f-402f56a2fd14</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Renraku Ichi</sourceid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>
@@ -2495,6 +2509,7 @@
 			<gear>
 				<guid>712463ec-f1a9-45d2-af61-882f26e43bdc</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Analyze</sourceid>
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2528,6 +2543,7 @@
 			<gear>
 				<guid>eb7f5d5b-e5d3-4273-adb0-4d9f063d01d7</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Browse</sourceid>
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -2561,6 +2577,7 @@
 			<gear>
 				<guid>72caae7a-d2a2-44d4-8de2-abf162d7ba39</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Command</sourceid>
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -2594,6 +2611,7 @@
 			<gear>
 				<guid>3487f88f-b528-4b68-839a-16f895f344c8</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Edit</sourceid>
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -2627,6 +2645,7 @@
 			<gear>
 				<guid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Glasses</sourceid>
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>
@@ -2658,6 +2677,7 @@
 					<gear>
 						<guid>22efeb77-c91e-4138-91a9-f083cb6344da</guid>
 						<parentguid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Image Link</sourceid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2691,6 +2711,7 @@
 					<gear>
 						<guid>05a702d0-81b2-457c-bd1f-77db91510a93</guid>
 						<parentguid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Low Light</sourceid>
 						<name>Low Light</name>
 						<name_english>Low Light</name_english>
 						<category>Vision Enhancements</category>
@@ -2724,6 +2745,7 @@
 					<gear>
 						<guid>a7819eb2-6468-4372-985a-18469694ad6b</guid>
 						<parentguid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2757,6 +2779,7 @@
 					<gear>
 						<guid>8eec36b8-eea8-4134-8b87-39f6e233d783</guid>
 						<parentguid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Thermographic</sourceid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>
@@ -2793,6 +2816,7 @@
 			<gear>
 				<guid>0dfbc30c-b15f-49d0-a5f7-5bf5dded1967</guid>
 				<parentguid />
+				<sourceid>gears|gear|Audio Enhancers|Earbuds</sourceid>
 				<name>Earbuds</name>
 				<name_english>Earbuds</name_english>
 				<category>Audio Enhancers</category>
@@ -2824,6 +2848,7 @@
 					<gear>
 						<guid>d25025ee-97f5-4879-b057-94539e9c051c</guid>
 						<parentguid>0dfbc30c-b15f-49d0-a5f7-5bf5dded1967</parentguid>
+						<sourceid>gears|gear|Audio Enhancements|Audio Enhancement</sourceid>
 						<name>Audio Enhancement</name>
 						<name_english>Audio Enhancement</name_english>
 						<category>Audio Enhancements</category>
@@ -2857,6 +2882,7 @@
 					<gear>
 						<guid>a7e45435-dca2-4f07-99bc-beb2924f3c69</guid>
 						<parentguid>0dfbc30c-b15f-49d0-a5f7-5bf5dded1967</parentguid>
+						<sourceid>gears|gear|Audio Enhancements|Select Sound Filter</sourceid>
 						<name>Select Sound Filter</name>
 						<name_english>Select Sound Filter</name_english>
 						<category>Audio Enhancements</category>
@@ -2893,6 +2919,7 @@
 			<gear>
 				<guid>d6f96099-c106-46a7-ac6f-adbcc915e744</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|AR Gloves</sourceid>
 				<name>AR Gloves</name>
 				<name_english>AR Gloves</name_english>
 				<category>Commlink Accessories</category>
@@ -2926,6 +2953,7 @@
 			<gear>
 				<guid>1ea640a6-01a1-4523-a90d-a692f501bcdf</guid>
 				<parentguid />
+				<sourceid>gears|gear|Sensor Functions|Radio Signal Scanner</sourceid>
 				<name>Radio Signal Scanner</name>
 				<name_english>Radio Signal Scanner</name_english>
 				<category>Sensors</category>
@@ -2959,6 +2987,7 @@
 			<gear>
 				<guid>96af9f61-ae4b-449d-9c77-499e065fb3ce</guid>
 				<parentguid />
+				<sourceid>gears|gear|RFID Tags|Security Tags</sourceid>
 				<name>Security Tags</name>
 				<name_english>Security Tags</name_english>
 				<category>RFID Tags</category>
@@ -2992,6 +3021,7 @@
 			<gear>
 				<guid>ca584408-7c5b-4879-a29e-8e8ae4ba6462</guid>
 				<parentguid />
+				<sourceid>gears|gear|Sensor Functions|Directional Microphone</sourceid>
 				<name>Directional Microphone</name>
 				<name_english>Directional Microphone</name_english>
 				<category>Sensors</category>
@@ -3025,6 +3055,7 @@
 			<gear>
 				<guid>a8828baa-7fe4-4d9c-9c9d-7f22cc1c011d</guid>
 				<parentguid />
+				<sourceid>gears|gear|Audio Enhancers|Microphone</sourceid>
 				<name>Microphone</name>
 				<name_english>Microphone</name_english>
 				<category>Audio Sensors and Enhancers</category>
@@ -3058,6 +3089,7 @@
 			<gear>
 				<guid>ccf74f30-be91-4604-b2b5-70c95df1ee49</guid>
 				<parentguid />
+				<sourceid>gears|gear|B&amp;E Gear|Lockpick Set</sourceid>
 				<name>Lockpick Set</name>
 				<name_english>Lockpick Set</name_english>
 				<category>B&amp;E Gear</category>
@@ -3091,6 +3123,7 @@
 			<gear>
 				<guid>4526d02a-f845-412e-83c1-7221c3cd4a07</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Camera, Micro</sourceid>
 				<name>Camera, Micro</name>
 				<name_english>Camera, Micro</name_english>
 				<category>Vision Enhancers</category>
@@ -3124,6 +3157,7 @@
 			<gear>
 				<guid>5ac08079-eb02-4f6c-a7e5-5df6ae068b88</guid>
 				<parentguid />
+				<sourceid>gears|gear|B&amp;E Gear|Autopicker</sourceid>
 				<name>Autopicker</name>
 				<name_english>Autopicker</name_english>
 				<category>B&amp;E Gear</category>
@@ -3157,6 +3191,7 @@
 			<gear>
 				<guid>ba886413-d7d3-49c9-a62b-4406d778cfee</guid>
 				<parentguid />
+				<sourceid>gears|gear|Magical Supplies|Magical Lodge Materials</sourceid>
 				<name>Magical Lodge Materials</name>
 				<name_english>Magical Lodge Materials</name_english>
 				<category>Magical Supplies</category>
@@ -3190,6 +3225,7 @@
 			<gear>
 				<guid>e9eb9417-57f6-49d6-81d8-6da34108c234</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Mage Sight Goggles</sourceid>
 				<name>Mage Sight Goggles</name>
 				<name_english>Mage Sight Goggles</name_english>
 				<category>Vision Enhancers</category>
@@ -3223,6 +3259,7 @@
 			<gear>
 				<guid>2f63803a-4324-44e0-8e30-1c1767a04c19</guid>
 				<parentguid />
+				<sourceid>gears|gear|B&amp;E Gear|Maglock Passkey</sourceid>
 				<name>Maglock Passkey</name>
 				<name_english>Maglock Passkey</name_english>
 				<category>B&amp;E Gear</category>
@@ -3256,6 +3293,7 @@
 			<gear>
 				<guid>2a943609-cc87-43e3-9951-9dc66714db1a</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake License</sourceid>
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -3289,6 +3327,7 @@
 			<gear>
 				<guid>f5a9216f-ad6c-429f-8cfb-a896d0a65f4d</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake SIN</sourceid>
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>

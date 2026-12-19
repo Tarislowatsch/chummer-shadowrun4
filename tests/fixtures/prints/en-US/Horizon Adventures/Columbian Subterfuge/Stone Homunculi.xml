@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Spirit of Fire</metatype>
 		<metatype_english>Spirit of Fire</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Spirits|Spirit of Fire</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>5/10</movement>
 		<movementwalk>5/10</movementwalk>
 		<movementswim>0</movementswim>
@@ -2056,6 +2058,7 @@
 			<weapon>
 				<guid>f6d1300a-eb07-43e9-917d-1d785ce4f8ef</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2099,6 +2102,7 @@
 			<lifestyle>
 				<guid>e4eb6ce4-4e78-432e-8533-c303dc093914</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2125,6 +2129,7 @@
 			<critterpower>
 				<guid>e5dc96e9-e324-4cb7-a4f6-ef42d99d877a</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Accident</sourceid>
 				<name>Accident</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2139,6 +2144,7 @@
 			<critterpower>
 				<guid>711d7a05-bc9f-4dd9-a86d-59ea20542b54</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Astral Form</sourceid>
 				<name>Astral Form</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2153,6 +2159,7 @@
 			<critterpower>
 				<guid>d3cdb532-185b-4af8-9be2-6a154b746659</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Confusion</sourceid>
 				<name>Confusion</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2167,6 +2174,7 @@
 			<critterpower>
 				<guid>15d1ad88-b578-40b6-82a4-c02fb7a4305c</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Elemental Attack</sourceid>
 				<name>Elemental Attack</name>
 				<extra>Fire</extra>
 				<category>Paranormal</category>
@@ -2181,6 +2189,7 @@
 			<critterpower>
 				<guid>27ff87ec-addf-4c54-ae81-326854f9de22</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Energy Aura</sourceid>
 				<name>Energy Aura</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2195,6 +2204,7 @@
 			<critterpower>
 				<guid>c81fa69a-3bf0-467e-b71c-781b5c50339a</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Engulf</sourceid>
 				<name>Engulf</name>
 				<extra />
 				<category>Mundane</category>
@@ -2209,6 +2219,7 @@
 			<critterpower>
 				<guid>33447569-7349-4f98-b6a0-1431b3cd314c</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Materialization</sourceid>
 				<name>Materialization</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2223,6 +2234,7 @@
 			<critterpower>
 				<guid>921bab2d-5f13-4bfa-958a-7a69b60708d0</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Sapience</sourceid>
 				<name>Sapience</name>
 				<extra />
 				<category>Mundane</category>
@@ -2237,6 +2249,7 @@
 			<critterpower>
 				<guid>35b6944c-1707-4b09-9618-ddfb799b3f27</guid>
 				<parentguid />
+				<sourceid>powers|power|Weakness|Allergy</sourceid>
 				<name>Allergy</name>
 				<extra>Water, Severe</extra>
 				<category>Weakness</category>
@@ -2251,6 +2264,7 @@
 			<critterpower>
 				<guid>fc9ab1c2-0284-4c71-bb32-53ebefe9f9cb</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Armor (Ballistic)</sourceid>
 				<name>Armor (Ballistic)</name>
 				<extra>5</extra>
 				<category>Mundane</category>
@@ -2265,6 +2279,7 @@
 			<critterpower>
 				<guid>55d407de-89df-421c-8630-3e2aefb7dcef</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Armor (Impact)</sourceid>
 				<name>Armor (Impact)</name>
 				<extra>6</extra>
 				<category>Mundane</category>
@@ -2279,6 +2294,7 @@
 			<critterpower>
 				<guid>4d999130-636c-4483-b272-085cdec4eea7</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Natural Weapon</sourceid>
 				<name>Natural Weapon</name>
 				<extra>Fists: DV (F+5)P, AP 0</extra>
 				<category>Mundane</category>
@@ -2293,6 +2309,7 @@
 			<critterpower>
 				<guid>aa77f9d3-277b-4aca-ad2b-41be39bfa2b7</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Fear</sourceid>
 				<name>Fear</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2307,6 +2324,7 @@
 			<critterpower>
 				<guid>2e7b699e-8a66-4e2a-9a02-b7697ae5c05a</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Guard</sourceid>
 				<name>Guard</name>
 				<extra />
 				<category>Paranormal</category>

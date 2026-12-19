@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Ork</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>138ad99c-0480-4642-a436-46446e458c72</guid>
 				<parentguid />
+				<sourceid>armors|armor|Military Grade Armor|Light Military Armor</sourceid>
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2043,6 +2046,7 @@
 					<armormod>
 						<guid>7cf85698-9bc8-42fe-b204-3c741a138705</guid>
 						<parentguid>138ad99c-0480-4642-a436-46446e458c72</parentguid>
+						<sourceid>mods|mod|General|Biomonitor</sourceid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2064,6 +2068,7 @@
 					<armormod>
 						<guid>e4576b0f-5419-4a77-9cee-16bc31aa6997</guid>
 						<parentguid>138ad99c-0480-4642-a436-46446e458c72</parentguid>
+						<sourceid>mods|mod|General|Chemical Protection</sourceid>
 						<name>Chemical Protection</name>
 						<name_english>Chemical Protection</name_english>
 						<category>General</category>
@@ -2085,6 +2090,7 @@
 					<armormod>
 						<guid>c66a330f-5f27-406e-83cf-b2c3880c7a8e</guid>
 						<parentguid>138ad99c-0480-4642-a436-46446e458c72</parentguid>
+						<sourceid>mods|mod|General|Fire Resistance</sourceid>
 						<name>Fire Resistance</name>
 						<name_english>Fire Resistance</name_english>
 						<category>General</category>
@@ -2106,6 +2112,7 @@
 					<armormod>
 						<guid>3c7b059a-4f3d-481f-b553-5b5b1e72f148</guid>
 						<parentguid>138ad99c-0480-4642-a436-46446e458c72</parentguid>
+						<sourceid>mods|mod|General|Thermal Damping</sourceid>
 						<name>Thermal Damping</name>
 						<name_english>Thermal Damping</name_english>
 						<category>General</category>
@@ -2135,6 +2142,7 @@
 			<weapon>
 				<guid>33c733a5-10dd-4ffb-88b7-ca0ece2cc967</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2174,6 +2182,7 @@
 			<weapon>
 				<guid>86d159d7-9e18-4a1b-a0a9-527b6ded7df2</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Grenade: Fragmentation</sourceid>
 				<name>Grenade: Fragmentation</name>
 				<name_english>Grenade: Fragmentation</name_english>
 				<category>Gear</category>
@@ -2213,6 +2222,7 @@
 			<weapon>
 				<guid>ab896509-7fd5-4123-a2a4-861462efa3cc</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Grenade: Smoke</sourceid>
 				<name>Grenade: Smoke</name>
 				<name_english>Grenade: Smoke</name_english>
 				<category>Gear</category>
@@ -2252,6 +2262,7 @@
 			<weapon>
 				<guid>991ae744-8596-4c4d-9fcc-750b4c31d8fe</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Assault Rifles|Ares Alpha</sourceid>
 				<name>Ares Alpha</name>
 				<name_english>Ares Alpha</name_english>
 				<category>Assault Rifles</category>
@@ -2278,6 +2289,7 @@
 					<weaponmod>
 						<guid>d043d038-e960-4349-a2e6-db0d62cde97e</guid>
 						<parentguid>991ae744-8596-4c4d-9fcc-750b4c31d8fe</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2301,6 +2313,7 @@
 					<weapon>
 						<guid>3169cd83-ffef-4900-a7e3-dfa2a448089d</guid>
 						<parentguid>991ae744-8596-4c4d-9fcc-750b4c31d8fe</parentguid>
+						<sourceid>weapons|weapon|Underbarrel Weapons|Ares Alpha Grenade Launcher</sourceid>
 						<name>Ares Alpha Grenade Launcher</name>
 						<name_english>Ares Alpha Grenade Launcher</name_english>
 						<category>Underbarrel Weapons</category>
@@ -2349,6 +2362,7 @@
 			<weapon>
 				<guid>d0d44139-226a-4e75-8084-c61282575f2c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Grenade Launchers|Enfield GL-67 Grenade Launcher</sourceid>
 				<name>Enfield GL-67 Grenade Launcher</name>
 				<name_english>Enfield GL-67 Grenade Launcher</name_english>
 				<category>Grenade Launchers</category>
@@ -2375,6 +2389,7 @@
 					<accessory>
 						<guid>be267afe-02f5-483f-9be1-98eb60c558a3</guid>
 						<parentguid>d0d44139-226a-4e75-8084-c61282575f2c</parentguid>
+						<sourceid>accessories|accessory||Airburst Link</sourceid>
 						<name>Airburst Link</name>
 						<mount />
 						<rc />
@@ -2390,6 +2405,7 @@
 					<accessory>
 						<guid>12bfa29f-e483-4a05-83a7-37e7e651b270</guid>
 						<parentguid>d0d44139-226a-4e75-8084-c61282575f2c</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2405,6 +2421,7 @@
 					<accessory>
 						<guid>f51ec047-8c01-41b4-aab7-2449da183180</guid>
 						<parentguid>d0d44139-226a-4e75-8084-c61282575f2c</parentguid>
+						<sourceid>accessories|accessory||Shock Pad</sourceid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2422,6 +2439,7 @@
 					<weaponmod>
 						<guid>48b69983-ce8a-405a-b1db-a09d68ce2e80</guid>
 						<parentguid>d0d44139-226a-4e75-8084-c61282575f2c</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2452,6 +2470,7 @@
 			<weapon>
 				<guid>bcba63b9-2c9b-4cea-a3bc-76d8a2cb16f3</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ares Predator IV</sourceid>
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2478,6 +2497,7 @@
 					<weaponmod>
 						<guid>3a65a8b0-c0c9-4b30-855d-6fd32dc25e9b</guid>
 						<parentguid>bcba63b9-2c9b-4cea-a3bc-76d8a2cb16f3</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2508,6 +2528,7 @@
 			<weapon>
 				<guid>2c548c75-3957-42a3-903f-3645d30dd7f8</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Survival Knife</sourceid>
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2549,6 +2570,7 @@
 			<cyberware>
 				<guid>98e17266-63e4-4a77-8d16-8169dc6711d8</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Cerebral Booster</sourceid>
 				<name>Cerebral Booster</name>
 				<category>Cultured</category>
 				<ess>0.2</ess>
@@ -2571,6 +2593,7 @@
 			<cyberware>
 				<guid>4cee1914-5d77-4ac3-9f2c-088c41c713de</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Earware|Cyberears</sourceid>
 				<name>Cyberears</name>
 				<category>Earware</category>
 				<ess>0.2</ess>
@@ -2591,6 +2614,7 @@
 					<cyberware>
 						<guid>9ce5c345-f4ec-48a0-ae2d-85a32ab4cbd5</guid>
 						<parentguid>4cee1914-5d77-4ac3-9f2c-088c41c713de</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Ear Recording Unit</sourceid>
 						<name>Ear Recording Unit</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2613,6 +2637,7 @@
 					<cyberware>
 						<guid>a6fc2735-2fef-4454-b684-417d48808704</guid>
 						<parentguid>4cee1914-5d77-4ac3-9f2c-088c41c713de</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Sound Link</sourceid>
 						<name>Sound Link</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2635,6 +2660,7 @@
 					<cyberware>
 						<guid>74a384dd-9756-46c6-8e21-4911fdc94f65</guid>
 						<parentguid>4cee1914-5d77-4ac3-9f2c-088c41c713de</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Audio Enhancement</sourceid>
 						<name>Audio Enhancement</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2657,6 +2683,7 @@
 					<cyberware>
 						<guid>fd28e631-d74c-4557-9dac-0f2f08b6897c</guid>
 						<parentguid>4cee1914-5d77-4ac3-9f2c-088c41c713de</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Select Sound Filter</sourceid>
 						<name>Select Sound Filter</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2679,6 +2706,7 @@
 					<cyberware>
 						<guid>d0764292-8fc5-41ec-9ced-c7c37ecce08b</guid>
 						<parentguid>4cee1914-5d77-4ac3-9f2c-088c41c713de</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Spatial Recognizer</sourceid>
 						<name>Spatial Recognizer</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2704,6 +2732,7 @@
 			<cyberware>
 				<guid>0075a89c-5720-42b0-b588-c407fb998c3d</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2724,6 +2753,7 @@
 					<cyberware>
 						<guid>7b8847a1-7b96-421a-b838-c4a593e27e48</guid>
 						<parentguid>0075a89c-5720-42b0-b588-c407fb998c3d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2746,6 +2776,7 @@
 					<cyberware>
 						<guid>344b2ab3-8532-4b1f-8912-9d53ace4752c</guid>
 						<parentguid>0075a89c-5720-42b0-b588-c407fb998c3d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2768,6 +2799,7 @@
 					<cyberware>
 						<guid>781da0d9-0d71-42d5-8d72-0d6e16e2bd3c</guid>
 						<parentguid>0075a89c-5720-42b0-b588-c407fb998c3d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2790,6 +2822,7 @@
 					<cyberware>
 						<guid>ebed4ca4-b039-403c-a0bd-8db2e07e6c94</guid>
 						<parentguid>0075a89c-5720-42b0-b588-c407fb998c3d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Low-Light Vision</sourceid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2812,6 +2845,7 @@
 					<cyberware>
 						<guid>9fdb4f4a-29fe-4b00-8fa0-edbf6d8d8b6b</guid>
 						<parentguid>0075a89c-5720-42b0-b588-c407fb998c3d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2834,6 +2868,7 @@
 					<cyberware>
 						<guid>7c5cfc6b-6e8d-4a45-a105-6be27579f3c4</guid>
 						<parentguid>0075a89c-5720-42b0-b588-c407fb998c3d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Thermographic Vision</sourceid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2856,6 +2891,7 @@
 					<cyberware>
 						<guid>3046e6b8-1b70-4145-a8c3-aa0097253fce</guid>
 						<parentguid>0075a89c-5720-42b0-b588-c407fb998c3d</parentguid>
+						<sourceid>cyberwares|cyberware|Headware|Ultrasound Sensor</sourceid>
 						<name>Ultrasound Sensor</name>
 						<category>Headware</category>
 						<ess>0.3</ess>
@@ -2878,6 +2914,7 @@
 					<cyberware>
 						<guid>243895a1-b7ba-4b3d-aeef-5fd4e402348b</guid>
 						<parentguid>0075a89c-5720-42b0-b588-c407fb998c3d</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Vision Magnification</sourceid>
 						<name>Vision Magnification</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2903,6 +2940,7 @@
 			<cyberware>
 				<guid>1156b5c8-19b0-4891-9c60-64ce240cd3b5</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Augmentation</sourceid>
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2925,6 +2963,7 @@
 			<cyberware>
 				<guid>af7a8490-4a29-4066-8ec8-59f5dbde99e3</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Orthoskin</sourceid>
 				<name>Orthoskin</name>
 				<category>Basic</category>
 				<ess>0.25</ess>
@@ -2947,6 +2986,7 @@
 			<cyberware>
 				<guid>6a354db2-ac41-4a1b-9ce9-bcd962a93a3f</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Reaction Enhancers</sourceid>
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.6</ess>
@@ -2969,6 +3009,7 @@
 			<cyberware>
 				<guid>84ab289e-6609-49e3-9100-cdc7f78188cc</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Reflex Recorder (Skill Group)</sourceid>
 				<name>Reflex Recorder (Skill Group)</name>
 				<category>Cultured</category>
 				<ess>0.2</ess>
@@ -2991,6 +3032,7 @@
 			<cyberware>
 				<guid>6d9d29c0-fa57-4c6d-a0e3-5e2651a3dfe8</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Sleep Regulator</sourceid>
 				<name>Sleep Regulator</name>
 				<category>Cultured</category>
 				<ess>0.15</ess>
@@ -3013,6 +3055,7 @@
 			<cyberware>
 				<guid>4a3fe1a2-3451-4b6c-9cbe-75e68c2d3927</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Wired Reflexes</sourceid>
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>1.4</ess>
@@ -3037,6 +3080,7 @@
 			<quality>
 				<guid>868cc6a6-84fe-449b-9554-ebc8786a26bc</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Low-Light Vision</sourceid>
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -3052,6 +3096,7 @@
 			<lifestyle>
 				<guid>e5425757-f082-4001-9334-b5265eaac11d</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -3075,6 +3120,7 @@
 			<gear>
 				<guid>6348e3c8-a32b-4ca5-87c5-f0694abfb84e</guid>
 				<parentguid />
+				<sourceid>gears|gear|Biotech|Biomonitor</sourceid>
 				<name>Biomonitor</name>
 				<name_english>Biomonitor</name_english>
 				<category>Biotech</category>
@@ -3108,6 +3154,7 @@
 			<gear>
 				<guid>1c5043dc-2f05-4dad-a7eb-c99e6a9b45a0</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Custom Commlink</sourceid>
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -3144,6 +3191,7 @@
 					<gear>
 						<guid>43d96e99-f7bc-401b-8a15-1d852593eea6</guid>
 						<parentguid>1c5043dc-2f05-4dad-a7eb-c99e6a9b45a0</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Custom Commlink OS</sourceid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -3175,6 +3223,7 @@
 							<gear>
 								<guid>920ea1ff-aea9-4f60-8a1f-785007c6bcb1</guid>
 								<parentguid>43d96e99-f7bc-401b-8a15-1d852593eea6</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|Firewall 5</sourceid>
 								<name>Firewall 5</name>
 								<name_english>Firewall 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -3208,6 +3257,7 @@
 							<gear>
 								<guid>63e1c502-dd96-4619-9445-9a5834822588</guid>
 								<parentguid>43d96e99-f7bc-401b-8a15-1d852593eea6</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|System 5</sourceid>
 								<name>System 5</name>
 								<name_english>System 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -3247,6 +3297,7 @@
 			<gear>
 				<guid>9dd205e7-b4c7-43e9-8b3a-1a0568cee16d</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Grenade: Fragmentation</sourceid>
 				<name>Grenade: Fragmentation</name>
 				<name_english>Grenade: Fragmentation</name_english>
 				<category>Ammunition</category>
@@ -3280,6 +3331,7 @@
 			<gear>
 				<guid>7a10a28d-2d81-486c-ac07-abe6666f8b16</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Grenade: Smoke</sourceid>
 				<name>Grenade: Smoke</name>
 				<name_english>Grenade: Smoke</name_english>
 				<category>Ammunition</category>
@@ -3313,6 +3365,7 @@
 			<gear>
 				<guid>bea85ee4-df30-4fd5-8766-2760fab33c21</guid>
 				<parentguid />
+				<sourceid>gears|gear|Biotech|Medkit</sourceid>
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -3346,6 +3399,7 @@
 			<gear>
 				<guid>34f26ddd-6ce0-4f14-98b3-a7618fc3dbb3</guid>
 				<parentguid />
+				<sourceid>gears|gear|Slap Patches|Antidote Patch</sourceid>
 				<name>Antidote Patch</name>
 				<name_english>Antidote Patch</name_english>
 				<category>Slap Patches</category>
@@ -3379,6 +3433,7 @@
 			<gear>
 				<guid>f8c6f446-8ad8-4f16-914b-fd8192b6bc84</guid>
 				<parentguid />
+				<sourceid>gears|gear|Slap Patches|Stimulant Patch</sourceid>
 				<name>Stimulant Patch</name>
 				<name_english>Stimulant Patch</name_english>
 				<category>Slap Patches</category>
@@ -3412,6 +3467,7 @@
 			<gear>
 				<guid>e5579767-3ff4-4f9f-b987-8a826cbe25dd</guid>
 				<parentguid />
+				<sourceid>gears|gear|Slap Patches|Tranq Patch</sourceid>
 				<name>Tranq Patch</name>
 				<name_english>Tranq Patch</name_english>
 				<category>Slap Patches</category>
@@ -3445,6 +3501,7 @@
 			<gear>
 				<guid>2db40594-6a09-4eac-8454-d1b166c5e663</guid>
 				<parentguid />
+				<sourceid>gears|gear|Slap Patches|Trauma Patch</sourceid>
 				<name>Trauma Patch</name>
 				<name_english>Trauma Patch</name_english>
 				<category>Slap Patches</category>
@@ -3478,6 +3535,7 @@
 			<gear>
 				<guid>f59dbb0a-3cb2-47a5-b9de-7938fbf5c163</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Ammunition Pouch</sourceid>
 				<name>Smart Pouch System, Ammunition Pouch</name>
 				<name_english>Smart Pouch System, Ammunition Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -3511,6 +3569,7 @@
 			<gear>
 				<guid>16845d7c-dd7f-40c1-9052-af07ae10d5a2</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Combat Load Vest</sourceid>
 				<name>Smart Pouch System, Combat Load Vest</name>
 				<name_english>Smart Pouch System, Combat Load Vest</name_english>
 				<category>Odds and Ends</category>
@@ -3544,6 +3603,7 @@
 			<gear>
 				<guid>9e229f22-bdd7-4e8c-8fbe-4ae2bd8b3256</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Ration Pouch</sourceid>
 				<name>Smart Pouch System, Ration Pouch</name>
 				<name_english>Smart Pouch System, Ration Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -3577,6 +3637,7 @@
 			<gear>
 				<guid>480fbb8e-1cd9-4e48-97b4-b32b8bac2389</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Smart Canteen</sourceid>
 				<name>Smart Pouch System, Smart Canteen</name>
 				<name_english>Smart Pouch System, Smart Canteen</name_english>
 				<category>Odds and Ends</category>
@@ -3610,6 +3671,7 @@
 			<gear>
 				<guid>0949995f-7905-4b54-8e39-1c280ee27121</guid>
 				<parentguid />
+				<sourceid>gears|gear|Camping and Survival Gear|Survival Kit</sourceid>
 				<name>Survival Kit</name>
 				<name_english>Survival Kit</name_english>
 				<category>Camping and Survival Gear</category>
@@ -3643,6 +3705,7 @@
 			<gear>
 				<guid>22db1cd3-a6b9-4164-998b-6ffb1e4e09a9</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: EX-Explosive Rounds</sourceid>
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -3679,6 +3742,7 @@
 			<gear>
 				<guid>c20a83bf-3cb5-4b21-827b-3234a7de8158</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: APDS</sourceid>
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>

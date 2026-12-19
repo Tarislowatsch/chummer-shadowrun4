@@ -1013,6 +1013,15 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				// Only gear.xml holds a name in two categories.
+				return CatalogKey.Of("gear.xml", "gears/gear", _strName, _strCategory);
+			}
+		}
+
 		/// <summary>
 		/// Guid of a Cyberware Weapon.
 		/// </summary>

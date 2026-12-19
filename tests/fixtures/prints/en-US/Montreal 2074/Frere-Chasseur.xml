@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2122,6 +2124,7 @@ The Frère-Chasseur has an agenda; he won't try to hide that. He sure as shit is
 			<weapon>
 				<guid>4fc4d252-2c1c-4190-9270-57ba01a4b5a9</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2163,6 +2166,7 @@ The Frère-Chasseur has an agenda; he won't try to hide that. He sure as shit is
 			<cyberware>
 				<guid>c0d8d1cb-90e0-435f-aa7b-759bf43f3301</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Dermal Plating</sourceid>
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2188,6 +2192,7 @@ The Frère-Chasseur has an agenda; he won't try to hide that. He sure as shit is
 			<lifestyle>
 				<guid>27c565a9-0057-450c-9034-4ce01d4c8bbb</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

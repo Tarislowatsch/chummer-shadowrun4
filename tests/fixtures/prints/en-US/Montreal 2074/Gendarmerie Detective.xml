@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2122,6 +2124,7 @@ Don't give up on Montreal. She's a rough old lady who's seen better days, but yo
 			<weapon>
 				<guid>6e8754d2-46c8-4974-a282-5d0119948a25</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2163,6 +2166,7 @@ Don't give up on Montreal. She's a rough old lady who's seen better days, but yo
 			<cyberware>
 				<guid>89333060-7001-4a5b-90bf-a0164b88bfc3</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2183,6 +2187,7 @@ Don't give up on Montreal. She's a rough old lady who's seen better days, but yo
 					<cyberware>
 						<guid>c84553ca-05a4-4da2-970c-40856ffc02bd</guid>
 						<parentguid>89333060-7001-4a5b-90bf-a0164b88bfc3</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2205,6 +2210,7 @@ Don't give up on Montreal. She's a rough old lady who's seen better days, but yo
 					<cyberware>
 						<guid>3f9ff993-da9e-44d3-a883-a98c17c6b14c</guid>
 						<parentguid>89333060-7001-4a5b-90bf-a0164b88bfc3</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2230,6 +2236,7 @@ Don't give up on Montreal. She's a rough old lady who's seen better days, but yo
 			<cyberware>
 				<guid>a219945b-432f-4b14-ac5e-023e618db930</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Dermal Plating</sourceid>
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>
@@ -2252,6 +2259,7 @@ Don't give up on Montreal. She's a rough old lady who's seen better days, but yo
 			<cyberware>
 				<guid>cfefd51b-8e6d-45ac-b5e2-447de48ecb3e</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Wired Reflexes</sourceid>
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2277,6 +2285,7 @@ Don't give up on Montreal. She's a rough old lady who's seen better days, but yo
 			<lifestyle>
 				<guid>ccb73f90-2034-486f-bba7-d1ac50c6d57e</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

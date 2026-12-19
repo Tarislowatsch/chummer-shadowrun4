@@ -276,6 +276,8 @@ namespace Chummer.Tests.Consumption.Fields
 		public static readonly IReadOnlyDictionary<string, int> ComputedPaths =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
+				// the collection and item step each SourceId passes, fixed per class
+				{ "CatalogKey /chummer/{strPath}", 1 },
 				// cyberwares/cyberware or biowares/bioware
 				{ "Cyberware {strXPath}", 2 },
 				// metamagics or echoes

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2211,6 +2213,7 @@
 			<power>
 				<guid>f3d36084-be64-4f6d-b1f9-81f2adc8c274</guid>
 				<parentguid />
+				<sourceid>powers|power||Combat Sense</sourceid>
 				<name>Combat Sense</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2223,6 +2226,7 @@
 			<power>
 				<guid>556aacb7-0499-460d-b57a-970df1d3c0a0</guid>
 				<parentguid />
+				<sourceid>powers|power||Enhanced Perception</sourceid>
 				<name>Enhanced Perception</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2235,6 +2239,7 @@
 			<power>
 				<guid>60f30d06-cd36-437c-b30e-3cf98728a78d</guid>
 				<parentguid />
+				<sourceid>powers|power||Facial Sculpt</sourceid>
 				<name>Facial Sculpt</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2247,6 +2252,7 @@
 			<power>
 				<guid>4a5951b8-c408-4fca-a01c-b698b8577643</guid>
 				<parentguid />
+				<sourceid>powers|power||Improved Physical Attribute</sourceid>
 				<name>Improved Physical Attribute</name>
 				<extra>AGI</extra>
 				<pointsperlevel>0.75</pointsperlevel>
@@ -2259,6 +2265,7 @@
 			<power>
 				<guid>df9180ef-75ff-4347-aaa9-d138b07440f2</guid>
 				<parentguid />
+				<sourceid>powers|power||Kinesics</sourceid>
 				<name>Kinesics</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2271,6 +2278,7 @@
 			<power>
 				<guid>c05f87bd-1cab-4c3c-9b94-193b5ad1308c</guid>
 				<parentguid />
+				<sourceid>powers|power||Mystic Armor</sourceid>
 				<name>Mystic Armor</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2283,6 +2291,7 @@
 			<power>
 				<guid>c84fe0f0-1fef-402f-8993-04c17425dfad</guid>
 				<parentguid />
+				<sourceid>powers|power||Rapid Healing</sourceid>
 				<name>Rapid Healing</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2295,6 +2304,7 @@
 			<power>
 				<guid>cf0b87b3-2437-4d91-89bf-e1aeabe6ae87</guid>
 				<parentguid />
+				<sourceid>powers|power||Voice Control</sourceid>
 				<name>Voice Control</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2313,6 +2323,7 @@
 			<armor>
 				<guid>1776f2c7-b9fe-464a-b20c-b5f8e4506e0b</guid>
 				<parentguid />
+				<sourceid>armors|armor|Military Grade Armor|Light Military Armor</sourceid>
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2330,6 +2341,7 @@
 					<armormod>
 						<guid>f4ef0df9-8bfd-4217-9f30-18220ebe21e4</guid>
 						<parentguid>1776f2c7-b9fe-464a-b20c-b5f8e4506e0b</parentguid>
+						<sourceid>mods|mod|General|Biomonitor</sourceid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2359,6 +2371,7 @@
 			<weapon>
 				<guid>64147791-f440-4aaa-a94e-ab006f45df6c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2401,6 +2414,7 @@
 			<quality>
 				<guid>687dd1a5-6f58-445d-ba15-c699694fd54e</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Adept</sourceid>
 				<name>Adept</name>
 				<extra />
 				<bp>5</bp>
@@ -2414,6 +2428,7 @@
 			<quality>
 				<guid>dd97049b-20c9-4fba-b18f-e54255b52175</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Erased (1 Week)</sourceid>
 				<name>Erased (1 Week)</name>
 				<extra />
 				<bp>5</bp>
@@ -2427,6 +2442,7 @@
 			<quality>
 				<guid>bfea0629-e231-4723-b22e-eb22e4d46913</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|First Impression</sourceid>
 				<name>First Impression</name>
 				<extra />
 				<bp>5</bp>
@@ -2440,6 +2456,7 @@
 			<quality>
 				<guid>c6ad7693-8493-4eb6-ab24-568f07c3f210</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Perceptive (+1 Bonus)</sourceid>
 				<name>Perceptive (+1 Bonus)</name>
 				<extra />
 				<bp>5</bp>
@@ -2455,6 +2472,7 @@
 			<lifestyle>
 				<guid>6e91a106-36bb-45e0-8d63-1a5665dc89f0</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2478,6 +2496,7 @@
 			<gear>
 				<guid>a699fab3-e1ff-44dc-b49e-e945ca1e4c08</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Fairlight Caliban</sourceid>
 				<name>Fairlight Caliban</name>
 				<name_english>Fairlight Caliban</name_english>
 				<category>Commlink</category>
@@ -2514,6 +2533,7 @@
 					<gear>
 						<guid>959023b7-21aa-4e16-bebb-3a8b471b5939</guid>
 						<parentguid>a699fab3-e1ff-44dc-b49e-e945ca1e4c08</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2547,6 +2567,7 @@
 					<gear>
 						<guid>41115cd3-9a0f-47e5-9e86-5fdcb9db04cd</guid>
 						<parentguid>a699fab3-e1ff-44dc-b49e-e945ca1e4c08</parentguid>
+						<sourceid>gears|gear|Commlink Option|Biometric Lock</sourceid>
 						<name>Biometric Lock</name>
 						<name_english>Biometric Lock</name_english>
 						<category>Commlink Option</category>
@@ -2586,6 +2607,7 @@
 			<metamagic>
 				<guid>c6666c59-a3ec-4e61-89ce-6d1d82c260f7</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Cognition</sourceid>
 				<name>Cognition</name>
 				<source>SM</source>
 				<page>55</page>
@@ -2595,6 +2617,7 @@
 			<metamagic>
 				<guid>977e5c76-76a7-4d72-a1b0-18af6960fed3</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Flexible Signature</sourceid>
 				<name>Flexible Signature</name>
 				<source>SR4</source>
 				<page>198</page>

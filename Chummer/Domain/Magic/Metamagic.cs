@@ -125,6 +125,16 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return _objImprovementSource == Improvement.ImprovementSource.Metamagic
+					? CatalogKey.Of("metamagic.xml", "metamagics/metamagic", _strName)
+					: CatalogKey.Of("echoes.xml", "echoes/echo", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Bonus node from the XML file.
 		/// </summary>

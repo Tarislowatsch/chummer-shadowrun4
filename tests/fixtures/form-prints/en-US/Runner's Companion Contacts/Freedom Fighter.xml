@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>0</movementswim>
@@ -2120,6 +2122,7 @@
 			<cyberware>
 				<guid>a6858d4e-e9f3-471d-a412-a17eb2f766ef</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Muscle Replacement</sourceid>
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2142,6 +2145,7 @@
 			<cyberware>
 				<guid>56a8da53-3dbd-45e4-a9d7-59a8a87d7230</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Reaction Enhancers</sourceid>
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.3</ess>
@@ -2164,6 +2168,7 @@
 			<cyberware>
 				<guid>ed8bcfc2-95dd-492d-bf63-8c9c89b5a779</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 				<name>Smartlink</name>
 				<category>Eyeware</category>
 				<ess>0.1</ess>

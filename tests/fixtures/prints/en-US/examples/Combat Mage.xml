@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2248,6 +2250,7 @@
 			<spell>
 				<guid>6b4fabd0-8b3c-40a5-9af2-5b9542ae90e0</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Armor</sourceid>
 				<name>Armor</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2264,6 +2267,7 @@
 			<spell>
 				<guid>397f4991-b445-4c44-967c-7eabbf0b5ae2</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Clout</sourceid>
 				<name>Clout</name>
 				<descriptors>Indirect</descriptors>
 				<category>Combat</category>
@@ -2280,6 +2284,7 @@
 			<spell>
 				<guid>1603a5cd-24d4-458a-99c2-2b2c6c101708</guid>
 				<parentguid />
+				<sourceid>spells|spell|Health|Increase [Attribute]</sourceid>
 				<name>Increase [Attribute]</name>
 				<descriptors />
 				<category>Health</category>
@@ -2296,6 +2301,7 @@
 			<spell>
 				<guid>aeb479ab-8882-428d-8c7e-8c974696d368</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Levitate</sourceid>
 				<name>Levitate</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2312,6 +2318,7 @@
 			<spell>
 				<guid>8f2b02d7-584b-4d73-b5c2-10809d5822fb</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Lightning Bolt</sourceid>
 				<name>Lightning Bolt</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2328,6 +2335,7 @@
 			<spell>
 				<guid>7c836865-a11d-4b70-894b-9e0f02316aef</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Manaball</sourceid>
 				<name>Manaball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -2344,6 +2352,7 @@
 			<spell>
 				<guid>2479200d-1af8-4a34-be4d-d2ca64f1ad93</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Manabolt</sourceid>
 				<name>Manabolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2360,6 +2369,7 @@
 			<spell>
 				<guid>2bc99bb6-1a0d-4c22-a166-428c6863a495</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Physical Barrier</sourceid>
 				<name>Physical Barrier</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2383,6 +2393,7 @@
 			<armor>
 				<guid>98e9afcc-66c7-455b-bf20-89501c7fb801</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Lined Coat</sourceid>
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2407,6 +2418,7 @@
 			<weapon>
 				<guid>8c7e3b94-4bcb-4434-9707-9cd77ccbb30f</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Katana</sourceid>
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2446,6 +2458,7 @@
 			<weapon>
 				<guid>e0b90e70-9984-4562-8d28-13f4e51405ff</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Light Pistols|Yamaha Sakura Fubuki</sourceid>
 				<name>Yamaha Sakura Fubuki</name>
 				<name_english>Yamaha Sakura Fubuki</name_english>
 				<category>Light Pistols</category>
@@ -2472,6 +2485,7 @@
 					<accessory>
 						<guid>8aa094db-664c-46c3-912b-045c1cbb879e</guid>
 						<parentguid>e0b90e70-9984-4562-8d28-13f4e51405ff</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2487,6 +2501,7 @@
 					<accessory>
 						<guid>dbd57da0-e566-44ca-accf-57a0621b7d40</guid>
 						<parentguid>e0b90e70-9984-4562-8d28-13f4e51405ff</parentguid>
+						<sourceid>accessories|accessory||Quick-Draw Holster</sourceid>
 						<name>Quick-Draw Holster</name>
 						<mount />
 						<rc />
@@ -2520,6 +2535,7 @@
 			<quality>
 				<guid>a7c70b5e-c9da-49f0-b17b-f5444ebb28ec</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Magician</sourceid>
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2533,6 +2549,7 @@
 			<quality>
 				<guid>f732333c-cd6d-4bb0-b4f1-9ac660b7565e</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Allergy (Common, Mild)</sourceid>
 				<name>Allergy (Common, Mild)</name>
 				<extra>Sunlight</extra>
 				<bp>-10</bp>
@@ -2546,6 +2563,7 @@
 			<quality>
 				<guid>5c510478-c061-4a5f-a2d0-1bfb9d886398</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Addiction (Mild)</sourceid>
 				<name>Addiction (Mild)</name>
 				<extra>Simsense</extra>
 				<bp>-5</bp>
@@ -2559,6 +2577,7 @@
 			<quality>
 				<guid>0aaec459-8866-44f0-8d80-e418b599cd97</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Addiction (Mild)</sourceid>
 				<name>Addiction (Mild)</name>
 				<extra>Stimulants</extra>
 				<bp>-5</bp>
@@ -2572,6 +2591,7 @@
 			<quality>
 				<guid>d2750779-2311-44e7-8ee8-bf9fed60c395</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Sensitive System</sourceid>
 				<name>Sensitive System</name>
 				<extra />
 				<bp>-15</bp>
@@ -2587,6 +2607,7 @@
 			<lifestyle>
 				<guid>not in the save</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Low</sourceid>
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2610,6 +2631,7 @@
 			<gear>
 				<guid>3f46e9bb-14cb-4f60-9930-94ba402c43df</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2643,6 +2665,7 @@
 			<gear>
 				<guid>57b35cee-7a27-4aac-944c-4eb6caabbbb7</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake SIN</sourceid>
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2676,6 +2699,7 @@
 			<gear>
 				<guid>040e7ddc-73ce-4b6d-ab08-b08eabe28fc8</guid>
 				<parentguid />
+				<sourceid>gears|gear|Magical Supplies|Magical Lodge Materials</sourceid>
 				<name>Magical Lodge Materials</name>
 				<name_english>Magical Lodge Materials</name_english>
 				<category>Magical Supplies</category>
@@ -2709,6 +2733,7 @@
 			<gear>
 				<guid>3913d8aa-acc3-4026-b37f-2fa812d7b194</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Mage Sight Goggles</sourceid>
 				<name>Mage Sight Goggles</name>
 				<name_english>Mage Sight Goggles</name_english>
 				<category>Vision Enhancers</category>
@@ -2742,6 +2767,7 @@
 			<gear>
 				<guid>73ea5ead-3cd7-4717-8be0-59d121efa480</guid>
 				<parentguid />
+				<sourceid>gears|gear|Slap Patches|Stimulant Patch</sourceid>
 				<name>Stimulant Patch</name>
 				<name_english>Stimulant Patch</name_english>
 				<category>Slap Patches</category>
@@ -2775,6 +2801,7 @@
 			<gear>
 				<guid>36ca62da-ea12-41de-af98-8dae32eef10f</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Novatech Airware</sourceid>
 				<name>Novatech Airware</name>
 				<name_english>Novatech Airware</name_english>
 				<category>Commlink</category>
@@ -2811,6 +2838,7 @@
 					<gear>
 						<guid>1ca0e1b2-092a-4a05-8e52-5dd0e67fa9b5</guid>
 						<parentguid>36ca62da-ea12-41de-af98-8dae32eef10f</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Mangadyne Deva</sourceid>
 						<name>Mangadyne Deva</name>
 						<name_english>Mangadyne Deva</name_english>
 						<category>Commlink Operating System</category>
@@ -2847,6 +2875,7 @@
 			<gear>
 				<guid>f575b452-2e62-4bc6-a3bb-62981898e1ef</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|Sim Module (Hot)</sourceid>
 				<name>Sim Module (Hot)</name>
 				<name_english>Sim Module (Hot)</name_english>
 				<category>Commlink Accessories</category>
@@ -2880,6 +2909,7 @@
 			<gear>
 				<guid>cd57271a-1313-4c70-bfcc-b14606dab65d</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Analyze</sourceid>
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2913,6 +2943,7 @@
 			<gear>
 				<guid>b6bf28ae-f24f-44c6-bc0d-21cc2b2a0bbf</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Browse</sourceid>
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -2946,6 +2977,7 @@
 			<gear>
 				<guid>00cf199e-9682-4c79-bdef-17ef372f9f1c</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Command</sourceid>
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -2979,6 +3011,7 @@
 			<gear>
 				<guid>020e3935-4224-412a-a43c-b216ed1514d6</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Edit</sourceid>
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -3012,6 +3045,7 @@
 			<gear>
 				<guid>b8f42e9c-0041-44ed-a045-c1db89b88a76</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|Simrig</sourceid>
 				<name>Simrig</name>
 				<name_english>Simrig</name_english>
 				<category>Commlink Accessories</category>

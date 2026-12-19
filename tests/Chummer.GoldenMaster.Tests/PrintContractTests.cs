@@ -57,6 +57,7 @@ namespace Chummer.GoldenMaster.Tests
 			string contract = Path.Combine(Fixtures.RepoRoot, "docs", "EXPORT-FORMAT.md");
 			string last = File.ReadAllLines(contract).Last(line => line.StartsWith("| ", StringComparison.Ordinal));
 			Assert.StartsWith("| " + CharacterPrint.SchemaVersion + " |", last);
+			Assert.Contains("schemaversion=\"" + CharacterPrint.SchemaVersion + "\"", File.ReadAllText(contract));
 		}
 
 		// An item without a name still counts as its kind.

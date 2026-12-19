@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2166,6 +2168,7 @@
 			<cyberware>
 				<guid>83df7c09-3285-429d-aefe-351e4ef16c71</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2188,6 +2191,7 @@
 			<cyberware>
 				<guid>935178cd-1e40-4ec6-b953-88c5d9f44214</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Data Lock</sourceid>
 				<name>Data Lock</name>
 				<category>Headware</category>
 				<ess>0.1</ess>

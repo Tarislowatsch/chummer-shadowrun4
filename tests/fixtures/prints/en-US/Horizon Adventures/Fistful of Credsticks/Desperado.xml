@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Troll</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>15/35, Swim: 7</movement>
 		<movementwalk>15/35</movementwalk>
 		<movementswim>7</movementswim>
@@ -2141,6 +2143,7 @@
 			<armor>
 				<guid>8d441be0-4f46-4b4e-afb6-55199aa7d10f</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2165,6 +2168,7 @@
 			<weapon>
 				<guid>d6df2dab-41d9-44ca-ab0b-270ebab5b654</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2204,6 +2208,7 @@
 			<weapon>
 				<guid>ce0704f8-24fb-408f-85f9-6710cf338699</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ruger Super Warhawk</sourceid>
 				<name>Ruger Super Warhawk</name>
 				<name_english>Ruger Super Warhawk</name_english>
 				<category>Heavy Pistols</category>
@@ -2230,6 +2235,7 @@
 					<accessory>
 						<guid>7209768a-e824-4ee4-88a0-118b1d00260a</guid>
 						<parentguid>ce0704f8-24fb-408f-85f9-6710cf338699</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2260,6 +2266,7 @@
 			<weapon>
 				<guid>d71f5fc1-1203-4183-9f54-e2176220fe69</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ruger Super Warhawk</sourceid>
 				<name>Ruger Super Warhawk</name>
 				<name_english>Ruger Super Warhawk</name_english>
 				<category>Heavy Pistols</category>
@@ -2286,6 +2293,7 @@
 					<accessory>
 						<guid>d63e3528-3cc3-46a2-9c10-a96aacfbad44</guid>
 						<parentguid>d71f5fc1-1203-4183-9f54-e2176220fe69</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2318,6 +2326,7 @@
 			<cyberware>
 				<guid>e9d24f60-eaa4-4d76-b2b0-a436fce9ad7f</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Synaptic Booster</sourceid>
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>0.5</ess>
@@ -2340,6 +2349,7 @@
 			<cyberware>
 				<guid>d8ed4845-4de1-42a3-9b7b-a6d19e46484c</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Digestive Expansion</sourceid>
 				<name>Digestive Expansion</name>
 				<category>Basic</category>
 				<ess>0.5</ess>
@@ -2362,6 +2372,7 @@
 			<cyberware>
 				<guid>526d7cba-ba66-4674-a363-16c8a2919514</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Genetech: Transgenics|Environmental Microadaptation, Pollution Tolerance</sourceid>
 				<name>Environmental Microadaptation, Pollution Tolerance</name>
 				<category>Genetech: Transgenics</category>
 				<ess>0.3</ess>
@@ -2384,6 +2395,7 @@
 			<cyberware>
 				<guid>1b16a744-4fa8-45f6-8a3e-6922b8136094</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Augmentation</sourceid>
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2406,6 +2418,7 @@
 			<cyberware>
 				<guid>c99f5801-ac56-4035-842e-d101e50cd59e</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Toner</sourceid>
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2430,6 +2443,7 @@
 			<quality>
 				<guid>795bc206-c98b-4799-9d64-b48f3b87567d</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Thermographic Vision</sourceid>
 				<name>Thermographic Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2445,6 +2459,7 @@
 			<lifestyle>
 				<guid>d9ce7455-6537-48ae-84bb-6f18fac8e2ca</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2468,6 +2483,7 @@
 			<gear>
 				<guid>85d057a5-13ac-4c74-956b-f5e2fe10d1a2</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Hermes Ikon</sourceid>
 				<name>Hermes Ikon</name>
 				<name_english>Hermes Ikon</name_english>
 				<category>Commlink</category>
@@ -2504,6 +2520,7 @@
 					<gear>
 						<guid>9c75d357-747c-478c-b61f-e520d36abc65</guid>
 						<parentguid>85d057a5-13ac-4c74-956b-f5e2fe10d1a2</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Mangadyne Deva</sourceid>
 						<name>Mangadyne Deva</name>
 						<name_english>Mangadyne Deva</name_english>
 						<category>Commlink Operating System</category>
@@ -2540,6 +2557,7 @@
 			<gear>
 				<guid>763b7a64-8c59-4cc8-ae83-a2d2c1adc2b8</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Glasses</sourceid>
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>
@@ -2571,6 +2589,7 @@
 					<gear>
 						<guid>ec4fcc35-5337-4be7-8f32-982ba0f416f2</guid>
 						<parentguid>763b7a64-8c59-4cc8-ae83-a2d2c1adc2b8</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Image Link</sourceid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2604,6 +2623,7 @@
 					<gear>
 						<guid>22fa05a7-5e8b-4bce-b8a7-dba6c6299650</guid>
 						<parentguid>763b7a64-8c59-4cc8-ae83-a2d2c1adc2b8</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2640,6 +2660,7 @@
 			<gear>
 				<guid>0752cd66-f2f7-4fc3-ae1e-0ad87db0624a</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2673,6 +2694,7 @@
 			<gear>
 				<guid>e5dbbd97-8311-48ab-aeec-3ba59846a4c8</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: EX-Explosive Rounds</sourceid>
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>
