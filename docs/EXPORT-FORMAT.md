@@ -43,12 +43,17 @@ exactly one.
   below. A reader can ignore a newer version: what it knows is still there.
 - **English next to translated.** A translated field gets its English value in
   a second element with the suffix `_english`, such as `name` and
-  `name_english`. Not every field has one yet. The
-  Living Persona of a technomancer is an exception, see below.
+  `name_english`. Not every field has one yet. The Living Persona of a
+  technomancer is an exception, see below.
 - **Numbers** follow the Windows number format, not `lang`: a German program on
   an English Windows writes `0.5`. Decimals occur in `ess`, `pointsperlevel`,
   `totalpoints` and the `base` of the attribute `ESS`. Read them with the two
   separators on the root.
+- **`capacity`** is not a number but an expression from the data files, such as
+  `Rating * 0.5` or `[2]`. Its decimals always use a point.
+- **Dates** occur in `expense`. `date` follows the Windows date format, so day
+  and month can be swapped. Read `date_iso` instead, such as
+  `2026-03-04T13:30:00`, in local time.
 - **Booleans** are `True` and `False`.
 - **Lists** sit in a container element, such as `gears` around `gear`. An empty
   list is an empty container, with the exceptions below.
@@ -99,4 +104,4 @@ exactly one.
 
 | Version | Change |
 | --- | --- |
-| 1 | `lang`, `schemaversion`, `decimalseparator` and `groupseparator` on the root |
+| 1 | `lang`, `schemaversion`, `decimalseparator` and `groupseparator` on the root, `date_iso` in `expense` |

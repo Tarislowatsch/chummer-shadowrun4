@@ -85,6 +85,11 @@
 	</element>
 	<element kind="character/attributes">
 		<field name="attribute" />
+		<field name="firewall" optional="True" />
+		<field name="rating" optional="True" />
+		<field name="response" optional="True" />
+		<field name="signal" optional="True" />
+		<field name="system" optional="True" />
 	</element>
 	<element kind="character/contacts">
 		<field name="contact" />
@@ -94,6 +99,9 @@
 	</element>
 	<element kind="character/cyberwares">
 		<field name="cyberware" />
+	</element>
+	<element kind="character/expenses">
+		<field name="expense" />
 	</element>
 	<element kind="character/gears">
 		<field name="gear" />
@@ -176,6 +184,7 @@
 		<field name="cyberwares" />
 		<field name="description" />
 		<field name="drain" optional="True" />
+		<field name="expenses" optional="True" />
 		<field name="eyes" />
 		<field name="gamenotes" />
 		<field name="gears" />
@@ -345,6 +354,14 @@
 		<field name="rating" />
 		<field name="source" />
 		<field name="subsystems" />
+	</element>
+	<element kind="expenses/expense">
+		<field name="amount" />
+		<field name="date" />
+		<field name="date_iso" />
+		<field name="reason" />
+		<field name="refund" />
+		<field name="type" />
 	</element>
 	<element kind="gear/children">
 		<field name="gear" />

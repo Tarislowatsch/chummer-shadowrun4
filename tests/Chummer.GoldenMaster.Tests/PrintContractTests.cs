@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Xml;
@@ -26,7 +27,28 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void TheFieldsOfEveryElementArePinned()
 		{
-			Baselines.AssertMatches(Schema, SchemaOf(Baselines.Files(Fixtures.Baseline).Select(Read)));
+			IEnumerable<XmlDocument> prints = Baselines.Files(Fixtures.Baseline).Select(Read)
+				.Concat(new[] { PrintNoFixtureGives(Fixtures.Baseline) });
+			Baselines.AssertMatches(Schema, SchemaOf(prints));
+		}
+
+		[Fact]
+		public void AnExpenseCarriesItsDateInBothFormats()
+		{
+			XmlDocument print = PrintNoFixtureGives(Fixtures.German);
+
+			XmlNode expense = print.SelectSingleNode("/characters/character/expenses/expense");
+			Assert.Equal("04.03.2026 13:30:00", expense["date"].InnerText);
+			Assert.Equal("2026-03-04T13:30:00", expense["date_iso"].InnerText);
+		}
+
+		[Fact]
+		public void TheTotalKarmaUsesTheGroupSeparator()
+		{
+			XmlDocument print = PrintNoFixtureGives(Fixtures.German);
+
+			Assert.Equal(".", print.DocumentElement.GetAttribute("groupseparator"));
+			Assert.Equal("12.345", print.SelectSingleNode("/characters/character/totalkarma").InnerText);
 		}
 
 		[Fact]
@@ -112,6 +134,26 @@ namespace Chummer.GoldenMaster.Tests
 							new XElement("field", new XAttribute("name", field.Key),
 								field.Value < elements[kind.Key] ? new XAttribute("optional", true.ToString()) : null)))))
 				.ToString(SaveOptions.DisableFormatting);
+		}
+
+		// - the default settings leave expenses out
+		// - no fixture is a technocritter, whose Matrix attributes print as well
+		private static XmlDocument PrintNoFixtureGives(CultureInfo culture)
+		{
+			return Fixtures.InCulture(culture, () =>
+			{
+				Character character = Fixtures.Load(@"examples\Street Samurai.chum", new RecordingMugshotStore());
+				character.Options.PrintExpenses = true;
+				character.MetatypeCategory = "Technocritters";
+				character.ExpenseEntries.Clear();
+				ExpenseLogEntry expense = new ExpenseLogEntry();
+				expense.Create(12345, "a reason", ExpenseType.Karma, new DateTime(2026, 3, 4, 13, 30, 0));
+				character.ExpenseEntries.Add(expense);
+
+				XmlDocument print = new XmlDocument();
+				print.LoadXml(Fixtures.PrintLoaded(character));
+				return print;
+			});
 		}
 
 		// XmlDocument writes a CR in a text as &#xD;.
