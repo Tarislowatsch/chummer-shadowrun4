@@ -25407,13 +25407,10 @@ namespace Chummer
 		/// </summary>
 		private static void FillExpenseList(ListView lstExpenses, List<ListViewItem> lstItems)
 		{
-			System.Collections.IComparer objSorter = lstExpenses.ListViewItemSorter;
 			lstExpenses.BeginUpdate();
-			// With a sorter the list sorts again for every item it gets.
-			lstExpenses.ListViewItemSorter = null;
 			lstExpenses.Items.Clear();
+			// Add would sort the list again for every item.
 			lstExpenses.Items.AddRange(lstItems.ToArray());
-			lstExpenses.ListViewItemSorter = objSorter;
 			lstExpenses.EndUpdate();
 		}
 
