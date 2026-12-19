@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// no fixture prints with printnotes on: the print baselines only see the other branch
+	// The print baselines only see the option on: settings/default.xml sets printnotes.
 	[Collection(AppHost.Collection)]
 	public class PrintNotesTests
 	{
