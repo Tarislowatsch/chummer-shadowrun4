@@ -74,7 +74,7 @@ namespace Chummer.GoldenMaster.Tests
 			string[] report = new Worker().Report("en-us", fixtures, forms);
 
 			string[] headings =
-				{ "## en-us", "### Load and print", "### Slowest eight", "### Open the form" };
+				{ "## en-us", "### Load and print", "### Slowest eight", "### Open the form", "### Update the career form" };
 			Assert.Equal(headings,
 				report.Where(line => line.StartsWith("#", StringComparison.Ordinal)));
 			Assert.All(fixtures, path => Assert.Single(report, line => IsRowOf(line, path)));
@@ -83,6 +83,8 @@ namespace Chummer.GoldenMaster.Tests
 				StringComparison.Ordinal));
 			Assert.Contains(report, line =>
 				line.EndsWith("Measured: 2 of 2.", StringComparison.Ordinal));
+			Assert.Single(report, line => IsRowOf(line, "0"));
+			Assert.Single(report, line => IsRowOf(line, "500"));
 			Assert.DoesNotContain(report, line => line.Contains("failed"));
 		}
 
@@ -147,6 +149,10 @@ namespace Chummer.GoldenMaster.Tests
 				lines.AddRange(forms.Select(OpenRow));
 				lines.Add("");
 				lines.Add("Cold start, not counted: " + coldTimes + ".");
+
+				lines.AddRange(new[] { "", "### Update the career form", "" });
+				lines.AddRange(new[] { "| Karma entries | UpdateCharacterInfo |", "|---|---|" });
+				lines.AddRange(new[] { 0, 500 }.Select(UpdateRow));
 				lines.Add("");
 				return lines.ToArray();
 			}
@@ -188,6 +194,29 @@ namespace Chummer.GoldenMaster.Tests
 
 				Array.Sort(times);
 				return "| " + path + " | " + Ms(times[1]) + " | " + dialogs + " |";
+			}
+
+			// The median of five, with the window of the Karma list created as after a look at its tab.
+			private string UpdateRow(int entries)
+			{
+				if (hung)
+					return "| " + entries + " | not run: an earlier form hung |";
+
+				double[] times = new double[5];
+				FormHost.Result result = FormHost.Shared.Open(ExpenseListTests.Career, (form, character) =>
+				{
+					ExpenseListTests.VisibleList(form, "lstKarma");
+					for (int i = 0; i < times.Length; i++)
+					{
+						Stopwatch watch = Stopwatch.StartNew();
+						((frmCareer)form).UpdateCharacterInfo();
+						times[i] = watch.Elapsed.TotalMilliseconds;
+					}
+					return null;
+				}, loaded: character => ExpenseListTests.AddExpenses(character, entries));
+
+				Array.Sort(times);
+				return "| " + entries + " | " + (result.Error != null ? "failed: " + result.Error.GetType().Name : Ms(times[2])) + " |";
 			}
 
 			// - from the end of Character.Load to the opened form, Show and the form's Load included

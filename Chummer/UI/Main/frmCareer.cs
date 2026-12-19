@@ -25297,8 +25297,8 @@ namespace Chummer
 		/// </summary>
 		public void PopulateExpenseList()
 		{
-			lstKarma.Items.Clear();
-			lstNuyen.Items.Clear();
+			List<ListViewItem> lstKarmaItems = new List<ListViewItem>();
+			List<ListViewItem> lstNuyenItems = new List<ListViewItem>();
 			lstKarma.ContextMenuStrip = null;
 			lstNuyen.ContextMenuStrip = null;
 			foreach (ExpenseLogEntry objExpense in _objCharacter.ExpenseEntries)
@@ -25323,19 +25323,19 @@ namespace Chummer
 
 				if (objExpense.Type == ExpenseType.Nuyen)
 				{
-					lstNuyen.Items.Add(objItem);
+					lstNuyenItems.Add(objItem);
 					if (objExpense.Undo != null)
 						lstNuyen.ContextMenuStrip = cmsUndoNuyenExpense;
 				}
 				else
 				{
-					lstKarma.Items.Add(objItem);
+					lstKarmaItems.Add(objItem);
 					if (objExpense.Undo != null)
 						lstKarma.ContextMenuStrip = cmsUndoKarmaExpense;
 				}
 			}
-			lstKarma.Sort();
-			lstNuyen.Sort();
+			FillExpenseList(lstKarma, lstKarmaItems);
+			FillExpenseList(lstNuyen, lstNuyenItems);
 
 			// No charts on Mono, see CreateExpenseCharts.
 			if (chtKarma == null)
@@ -25399,6 +25399,21 @@ namespace Chummer
 			//chtKarma.ChartAreas[0].AxisX.MaximumAutoSize = 100;
 			chtKarma.Invalidate();
 			chtNuyen.Invalidate();
+		}
+
+		/// <summary>
+		/// Replace the items of an Expense Log List and sort them once.
+		/// </summary>
+		private static void FillExpenseList(ListView lstExpenses, List<ListViewItem> lstItems)
+		{
+			System.Collections.IComparer objSorter = lstExpenses.ListViewItemSorter;
+			lstExpenses.BeginUpdate();
+			// With a sorter the list sorts again for every item it gets.
+			lstExpenses.ListViewItemSorter = null;
+			lstExpenses.Items.Clear();
+			lstExpenses.Items.AddRange(lstItems.ToArray());
+			lstExpenses.ListViewItemSorter = objSorter;
+			lstExpenses.EndUpdate();
 		}
 
 		// - built here, not in InitializeComponent: Mono's Chart stub throws NotImplementedException
