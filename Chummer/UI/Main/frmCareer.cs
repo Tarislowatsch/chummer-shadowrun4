@@ -25297,8 +25297,8 @@ namespace Chummer
 		/// </summary>
 		public void PopulateExpenseList()
 		{
-			lstKarma.Items.Clear();
-			lstNuyen.Items.Clear();
+			List<ListViewItem> lstKarmaItems = new List<ListViewItem>();
+			List<ListViewItem> lstNuyenItems = new List<ListViewItem>();
 			lstKarma.ContextMenuStrip = null;
 			lstNuyen.ContextMenuStrip = null;
 			foreach (ExpenseLogEntry objExpense in _objCharacter.ExpenseEntries)
@@ -25307,6 +25307,7 @@ namespace Chummer
 				objItem.Text = objExpense.Date.ToShortDateString() + " " + objExpense.Date.ToShortTimeString();
 				ListViewItem.ListViewSubItem objAmountItem = new ListViewItem.ListViewSubItem();
 				objAmountItem.Text = objExpense.Amount.ToString();
+				objAmountItem.Tag = objExpense.Amount;
 				ListViewItem.ListViewSubItem objReasonItem = new ListViewItem.ListViewSubItem();
 				objReasonItem.Text = objExpense.Reason;
 				ListViewItem.ListViewSubItem objInternalIdItem = new ListViewItem.ListViewSubItem();
@@ -25323,19 +25324,19 @@ namespace Chummer
 
 				if (objExpense.Type == ExpenseType.Nuyen)
 				{
-					lstNuyen.Items.Add(objItem);
+					lstNuyenItems.Add(objItem);
 					if (objExpense.Undo != null)
 						lstNuyen.ContextMenuStrip = cmsUndoNuyenExpense;
 				}
 				else
 				{
-					lstKarma.Items.Add(objItem);
+					lstKarmaItems.Add(objItem);
 					if (objExpense.Undo != null)
 						lstKarma.ContextMenuStrip = cmsUndoKarmaExpense;
 				}
 			}
-			lstKarma.Sort();
-			lstNuyen.Sort();
+			FillExpenseList(lstKarma, lstKarmaItems);
+			FillExpenseList(lstNuyen, lstNuyenItems);
 
 			// No charts on Mono, see CreateExpenseCharts.
 			if (chtKarma == null)
@@ -25399,6 +25400,18 @@ namespace Chummer
 			//chtKarma.ChartAreas[0].AxisX.MaximumAutoSize = 100;
 			chtKarma.Invalidate();
 			chtNuyen.Invalidate();
+		}
+
+		/// <summary>
+		/// Replace the items of an Expense Log List and sort them once.
+		/// </summary>
+		private static void FillExpenseList(ListView lstExpenses, List<ListViewItem> lstItems)
+		{
+			lstExpenses.BeginUpdate();
+			lstExpenses.Items.Clear();
+			// Add would sort the list again for every item.
+			lstExpenses.Items.AddRange(lstItems.ToArray());
+			lstExpenses.EndUpdate();
 		}
 
 		// - built here, not in InitializeComponent: Mono's Chart stub throws NotImplementedException
