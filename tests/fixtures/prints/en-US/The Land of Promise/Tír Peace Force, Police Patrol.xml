@@ -2536,23 +2536,6 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>44c43547-e3f0-4a8a-8bd1-a65d82252851</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
 				<value>0</value>
@@ -2583,6 +2566,23 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>3e802745-34b8-40db-a357-086b9a85aab9</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>44c43547-e3f0-4a8a-8bd1-a65d82252851</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

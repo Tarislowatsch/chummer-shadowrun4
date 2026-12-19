@@ -3903,23 +3903,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>DamageResistance</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>damageresistance</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>c13ec373-c79b-4b5b-8401-193f5ffe7844</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>DrainResistance</type>
 				<target />
 				<exclude />
@@ -3937,21 +3920,55 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>DamageResistance</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>damageresistance</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>c13ec373-c79b-4b5b-8401-193f5ffe7844</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
-				<target>MAG</target>
+				<target>AGI</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
-				<max>3</max>
-				<aug>0</aug>
+				<max>0</max>
+				<aug>-1</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Initiation</source>
+				<source>ArmorEncumbrance</source>
 				<sourceguid />
-				<sourcename>Initiation</sourcename>
+				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
 			</improvement>
 			<improvement>
 				<type>Smartlink</type>
@@ -3989,37 +4006,20 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>AGI</target>
+				<target>MAG</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
-				<max>0</max>
-				<aug>-1</aug>
+				<max>3</max>
+				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
+				<source>Initiation</source>
 				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>-1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
+				<sourcename>Initiation</sourcename>
 			</improvement>
 		</improvements>
 	</character>

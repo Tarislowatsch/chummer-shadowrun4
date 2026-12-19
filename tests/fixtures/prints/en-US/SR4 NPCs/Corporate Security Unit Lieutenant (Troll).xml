@@ -2401,57 +2401,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>BallisticArmor</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Troll</sourcename>
-			</improvement>
-			<improvement>
-				<type>ImpactArmor</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Troll</sourcename>
-			</improvement>
-			<improvement>
-				<type>Reach</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Troll</sourcename>
-			</improvement>
-			<improvement>
 				<type>SpecialTab</type>
 				<target>Magician</target>
 				<exclude />
@@ -2501,6 +2450,57 @@
 				<source>Quality</source>
 				<sourceguid>e579eb71-173a-4c76-b401-85b4538dbe5a</sourceguid>
 				<sourcename />
+			</improvement>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
+			</improvement>
+			<improvement>
+				<type>Reach</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
 			</improvement>
 		</improvements>
 	</character>

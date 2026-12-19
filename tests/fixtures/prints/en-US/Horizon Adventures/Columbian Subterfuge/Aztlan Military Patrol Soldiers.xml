@@ -3117,23 +3117,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Skill</type>
-				<target>Perception</target>
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>bef730c6-c378-47c9-948c-9b8553414620</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
@@ -3165,6 +3148,23 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>764bf80d-065b-47a9-a60f-959ad9775767</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Perception</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>bef730c6-c378-47c9-948c-9b8553414620</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

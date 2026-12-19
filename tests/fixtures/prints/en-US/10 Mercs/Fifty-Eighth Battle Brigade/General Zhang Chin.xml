@@ -3322,40 +3322,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enableattribute</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>70aa53f9-14e0-443d-9e97-143576bb762e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SpecialTab</type>
-				<target>Adept</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enabletab</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>70aa53f9-14e0-443d-9e97-143576bb762e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Text</type>
 				<target>Opiates</target>
 				<exclude />
@@ -3390,6 +3356,40 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enableattribute</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>70aa53f9-14e0-443d-9e97-143576bb762e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Adept</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>70aa53f9-14e0-443d-9e97-143576bb762e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Skill</type>
 				<target>Unarmed Combat</target>
 				<exclude />
@@ -3404,6 +3404,40 @@
 				<custom>False</custom>
 				<source>Power</source>
 				<sourceguid>18ef59ff-acbd-43da-9aa6-ce158a310b16</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedDVPhysical</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>498ba88f-d48b-46c3-8311-78e66e63bf34</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedAP</type>
+				<target />
+				<exclude />
+				<value>-3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>9791ae3d-a698-409e-a991-f3c519f06b4b</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3441,57 +3475,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>UnarmedDVPhysical</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>498ba88f-d48b-46c3-8311-78e66e63bf34</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>9f8027e9-aaf1-46ce-9632-cecd4f3dfafe</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>UnarmedAP</type>
-				<target />
-				<exclude />
-				<value>-3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>9791ae3d-a698-409e-a991-f3c519f06b4b</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
@@ -3524,6 +3507,23 @@
 				<source>ArmorEncumbrance</source>
 				<sourceguid />
 				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>9f8027e9-aaf1-46ce-9632-cecd4f3dfafe</sourceguid>
+				<sourcename />
 			</improvement>
 		</improvements>
 	</character>

@@ -2993,6 +2993,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Attribute</type>
+				<target>CHA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>39c4cf39-ad4b-4a87-8401-445f1f24de80</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Text</type>
 				<target>John</target>
 				<exclude />
@@ -3024,23 +3041,6 @@
 				<custom>False</custom>
 				<source>Gear</source>
 				<sourceguid>92f641c4-e3bc-4b6a-9eb1-16104a04f223</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>CHA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>1</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>39c4cf39-ad4b-4a87-8401-445f1f24de80</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

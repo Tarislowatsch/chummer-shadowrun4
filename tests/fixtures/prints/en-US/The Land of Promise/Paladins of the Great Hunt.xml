@@ -2907,6 +2907,40 @@
 		<improvements>
 			<improvement>
 				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>3cb035f0-3c3e-427b-8631-39fdb745783a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>3cb035f0-3c3e-427b-8631-39fdb745783a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
 				<target>STR</target>
 				<exclude />
 				<value>0</value>
@@ -2941,57 +2975,6 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique>precedence1</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>3cb035f0-3c3e-427b-8631-39fdb745783a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>InitiativePass</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>initiativepass</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>3cb035f0-3c3e-427b-8631-39fdb745783a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>eee0efbf-360b-436e-8c41-42a23b157294</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
 				<value>0</value>
@@ -3023,6 +3006,23 @@
 				<source>ArmorEncumbrance</source>
 				<sourceguid />
 				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>eee0efbf-360b-436e-8c41-42a23b157294</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>Attribute</type>

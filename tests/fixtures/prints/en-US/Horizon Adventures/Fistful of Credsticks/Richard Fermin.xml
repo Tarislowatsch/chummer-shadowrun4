@@ -2435,10 +2435,10 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Notoriety</type>
-				<target />
+				<type>Text</type>
+				<target>Richard Fermin</target>
 				<exclude />
-				<value>-1</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -2448,7 +2448,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>ad0d375b-298d-47f6-9cc8-fc67e07542b0</sourceguid>
+				<sourceguid>292dd646-469a-4170-808f-ceafb39c239f</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2469,10 +2469,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Richard Fermin</target>
+				<type>Notoriety</type>
+				<target />
 				<exclude />
-				<value>0</value>
+				<value>-1</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -2482,7 +2482,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>292dd646-469a-4170-808f-ceafb39c239f</sourceguid>
+				<sourceguid>ad0d375b-298d-47f6-9cc8-fc67e07542b0</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

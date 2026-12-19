@@ -53,6 +53,23 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(name, print["sourcename"].InnerText);
 		}
 
+		[Fact]
+		public void ACharacterPrintsItsImprovementsGroupedBySource()
+		{
+			Character character = Fixtures.Load(@"examples\Street Samurai.chum", new RecordingMugshotStore());
+			character.Improvements.Clear();
+			character.Improvements.Add(new Improvement { ImprovedName = "1", ImproveSource = Improvement.ImprovementSource.Power, SourceName = "b" });
+			character.Improvements.Add(new Improvement { ImprovedName = "2", ImproveSource = Improvement.ImprovementSource.Quality, SourceName = "c" });
+			character.Improvements.Add(new Improvement { ImprovedName = "3", ImproveSource = Improvement.ImprovementSource.Power, SourceName = "a" });
+			character.Improvements.Add(new Improvement { ImprovedName = "4", ImproveSource = Improvement.ImprovementSource.Power, SourceName = "b" });
+
+			XmlDocument print = new XmlDocument();
+			print.LoadXml(Fixtures.PrintLoaded(character));
+
+			Assert.Equal(new[] { "2", "3", "1", "4" },
+				print.SelectNodes("/characters/character/improvements/improvement/target").Cast<XmlNode>().Select(target => target.InnerText));
+		}
+
 		private static XmlNode Print(Improvement improvement)
 		{
 			using (StringWriter text = new StringWriter())

@@ -2492,13 +2492,13 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Naga</sourcename>
+				<source>Quality</source>
+				<sourceguid>02eedc88-9de2-414a-9a2a-c8fdf877b57f</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>SpecialTab</type>
-				<target>Critter</target>
+				<target>Magician</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -2509,26 +2509,9 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Naga</sourcename>
-			</improvement>
-			<improvement>
-				<type>LifestyleCost</type>
-				<target />
-				<exclude />
-				<value>50</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Naga</sourcename>
+				<source>Quality</source>
+				<sourceguid>02eedc88-9de2-414a-9a2a-c8fdf877b57f</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>Uneducated</type>
@@ -2562,108 +2545,6 @@
 				<custom>False</custom>
 				<source>Quality</source>
 				<sourceguid>0458b10c-6bd2-44e4-97c6-0c1cd310f5e2</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>BallisticArmor</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>72615e17-928c-4df1-9dcf-7860295920bd</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>ImpactArmor</type>
-				<target />
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>69cc3872-dcad-4125-8789-d4017c623d1a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Bite: DV (STR/2)P, AP 0</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>b6325ade-cc6b-40a5-a8d0-4e613ec0679d</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>2</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enableattribute</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>02eedc88-9de2-414a-9a2a-c8fdf877b57f</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SpecialTab</type>
-				<target>Magician</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enabletab</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>02eedc88-9de2-414a-9a2a-c8fdf877b57f</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2718,10 +2599,44 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Sight</target>
+				<type>Attribute</type>
+				<target>MAG</target>
 				<exclude />
 				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enableattribute</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Naga</sourcename>
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Critter</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Naga</sourcename>
+			</improvement>
+			<improvement>
+				<type>LifestyleCost</type>
+				<target />
+				<exclude />
+				<value>50</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -2730,9 +2645,9 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Spell</source>
-				<sourceguid>b4a9650b-6f39-4819-9a7b-ea3cfc27c401</sourceguid>
-				<sourcename />
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Naga</sourcename>
 			</improvement>
 			<improvement>
 				<type>Text</type>
@@ -2766,6 +2681,91 @@
 				<custom>False</custom>
 				<source>Spell</source>
 				<sourceguid>9f206272-746d-4745-86ff-956133c05e9d</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Sight</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Spell</source>
+				<sourceguid>b4a9650b-6f39-4819-9a7b-ea3cfc27c401</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>69cc3872-dcad-4125-8789-d4017c623d1a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>72615e17-928c-4df1-9dcf-7860295920bd</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Bite: DV (STR/2)P, AP 0</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>b6325ade-cc6b-40a5-a8d0-4e613ec0679d</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

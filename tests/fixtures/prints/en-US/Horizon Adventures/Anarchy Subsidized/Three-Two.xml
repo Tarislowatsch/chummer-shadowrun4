@@ -2578,6 +2578,40 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>5bf08ed6-7190-42b1-a555-4cca72a67fee</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>STR</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>5bf08ed6-7190-42b1-a555-4cca72a67fee</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>ImpactArmor</type>
 				<target />
 				<exclude />
@@ -2626,40 +2660,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>cd3fd6cf-f50f-4334-97c3-d80494bffc29</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>5bf08ed6-7190-42b1-a555-4cca72a67fee</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>STR</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>5bf08ed6-7190-42b1-a555-4cca72a67fee</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

@@ -3082,8 +3082,8 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
+				<type>Text</type>
+				<target>Stimulants</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3094,8 +3094,93 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Spell</source>
-				<sourceguid>1603a5cd-24d4-458a-99c2-2b2c6c101708</sourceguid>
+				<source>Quality</source>
+				<sourceguid>0aaec459-8866-44f0-8d80-e418b599cd97</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Simsense</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>5c510478-c061-4a5f-a2d0-1bfb9d886398</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enableattribute</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>a7c70b5e-c9da-49f0-b17b-f5444ebb28ec</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Magician</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>a7c70b5e-c9da-49f0-b17b-f5444ebb28ec</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SensitiveSystem</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>sensitivesystem</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>d2750779-2311-44e7-8ee8-bf9fed60c395</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Sunlight</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>f732333c-cd6d-4bb0-b4f1-9ac660b7565e</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3151,41 +3236,7 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enableattribute</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>a7c70b5e-c9da-49f0-b17b-f5444ebb28ec</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SpecialTab</type>
-				<target>Magician</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enabletab</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>a7c70b5e-c9da-49f0-b17b-f5444ebb28ec</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Sunlight</target>
+				<target>REA</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3196,59 +3247,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>f732333c-cd6d-4bb0-b4f1-9ac660b7565e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Simsense</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>5c510478-c061-4a5f-a2d0-1bfb9d886398</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Stimulants</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>0aaec459-8866-44f0-8d80-e418b599cd97</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SensitiveSystem</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>sensitivesystem</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>d2750779-2311-44e7-8ee8-bf9fed60c395</sourceguid>
+				<source>Spell</source>
+				<sourceguid>1603a5cd-24d4-458a-99c2-2b2c6c101708</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

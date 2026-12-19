@@ -2733,6 +2733,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>36ed0b15-507a-41ca-b026-d0d9b0c0eaff</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Skill</type>
 				<target>Escape Artist</target>
 				<exclude />
@@ -2784,40 +2801,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>STR</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>d4162e21-2839-4099-81ba-72fe79c99527</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique>precedence1</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>36ed0b15-507a-41ca-b026-d0d9b0c0eaff</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Smartlink</type>
 				<target />
 				<exclude />
@@ -2832,6 +2815,23 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>a09300fb-1247-4207-b573-ecebf68e68bf</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>STR</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>d4162e21-2839-4099-81ba-72fe79c99527</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

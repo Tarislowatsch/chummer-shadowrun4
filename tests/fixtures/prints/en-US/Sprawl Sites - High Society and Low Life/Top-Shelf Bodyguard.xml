@@ -3268,71 +3268,20 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Skill</type>
-				<target>Perception</target>
+				<type>Smartlink</type>
+				<target />
 				<exclude />
-				<value>2</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>smartlink</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Cyberware</source>
-				<sourceguid>683acd55-cad1-424c-913a-1549db661619</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>UnarmedDV</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>abb61eec-be3b-404d-9086-f3c9b8ce2320</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>UnarmedDVPhysical</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>abb61eec-be3b-404d-9086-f3c9b8ce2320</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>DamageResistance</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>damageresistance</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>abb61eec-be3b-404d-9086-f3c9b8ce2320</sourceguid>
+				<sourceguid>03062be0-c966-4c7a-b362-f581180aad28</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3350,40 +3299,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>58394efc-a2b1-452c-8ecf-9f96b85be6b0</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>ImpactArmor</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>ab2e54e1-0537-464b-bbc1-6887144da3b1</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>DamageResistance</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>damageresistance</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>ab2e54e1-0537-464b-bbc1-6887144da3b1</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3455,20 +3370,54 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
+				<type>Skill</type>
+				<target>Perception</target>
 				<exclude />
-				<value>0</value>
+				<value>2</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>3</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>56787b80-fa92-4a42-9526-877895678dc4</sourceguid>
+				<source>Cyberware</source>
+				<sourceguid>683acd55-cad1-424c-913a-1549db661619</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>ab2e54e1-0537-464b-bbc1-6887144da3b1</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>DamageResistance</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>damageresistance</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>ab2e54e1-0537-464b-bbc1-6887144da3b1</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3489,6 +3438,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>3</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>56787b80-fa92-4a42-9526-877895678dc4</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>SkillGroup</type>
 				<target>Athletics</target>
 				<exclude />
@@ -3506,7 +3472,7 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Smartlink</type>
+				<type>UnarmedDV</type>
 				<target />
 				<exclude />
 				<value>0</value>
@@ -3514,12 +3480,46 @@
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>smartlink</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>03062be0-c966-4c7a-b362-f581180aad28</sourceguid>
+				<source>Bioware</source>
+				<sourceguid>abb61eec-be3b-404d-9086-f3c9b8ce2320</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedDVPhysical</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>abb61eec-be3b-404d-9086-f3c9b8ce2320</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>DamageResistance</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>damageresistance</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>abb61eec-be3b-404d-9086-f3c9b8ce2320</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

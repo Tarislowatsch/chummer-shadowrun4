@@ -2603,74 +2603,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>2</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Cheetah</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metamagic</source>
-				<sourceguid>ffc38066-dab9-424a-9d5e-a0d8cdd0f3ca</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Cheetah</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metamagic</source>
-				<sourceguid>c7773a25-3727-4299-a632-9c01a2ee0014</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Fire</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>d0d5173f-8c29-4a1c-97e5-35243f663bde</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>UnarmedDV</type>
 				<target />
 				<exclude />
@@ -2719,6 +2651,74 @@
 				<custom>False</custom>
 				<source>Power</source>
 				<sourceguid>c8870e1a-df34-4c4e-8c51-387c2c0e9ef5</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Fire</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>d0d5173f-8c29-4a1c-97e5-35243f663bde</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Cheetah</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metamagic</source>
+				<sourceguid>c7773a25-3727-4299-a632-9c01a2ee0014</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Cheetah</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metamagic</source>
+				<sourceguid>ffc38066-dab9-424a-9d5e-a0d8cdd0f3ca</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

@@ -3777,6 +3777,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>3</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>29300a25-e1be-4c47-8be0-8a796d33cdd7</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Smartlink</type>
 				<target />
 				<exclude />
@@ -3794,20 +3811,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
+				<type>Text</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>3</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>precedence1</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>29300a25-e1be-4c47-8be0-8a796d33cdd7</sourceguid>
+				<source>Gear</source>
+				<sourceguid>110525a8-95bf-4a44-83e9-84df23d7eaf6</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3859,23 +3876,6 @@
 				<custom>False</custom>
 				<source>ArmorMod</source>
 				<sourceguid>6c59d4e4-f388-48a8-b141-0ef8d33f5fad</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>110525a8-95bf-4a44-83e9-84df23d7eaf6</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

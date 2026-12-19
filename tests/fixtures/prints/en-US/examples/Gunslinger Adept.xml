@@ -3321,59 +3321,8 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>98cb2e03-9b67-48be-a792-8134a5f0a74d</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>196381b0-f9e9-4374-af92-60694d0a2764</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>InitiativePass</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>196381b0-f9e9-4374-af92-60694d0a2764</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Text</type>
-				<target>Detective</target>
+				<target>Pollutants</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3384,59 +3333,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>10fbd111-da8f-4c96-99f1-3a150786a9a3</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Drivers</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>c93cd7fb-68d4-4c29-943d-7969430ac723</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Colt Manhunter</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>dda34e40-213d-4071-9edc-c8c9c7511635</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Jane</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>80a3f637-8550-4298-b9e5-342279c19a8e</sourceguid>
+				<source>Quality</source>
+				<sourceguid>95ef53c1-b634-4074-a162-71bc536cf9fe</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3474,10 +3372,27 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Pollutants</target>
+				<type>Attribute</type>
+				<target>REA</target>
 				<exclude />
 				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>196381b0-f9e9-4374-af92-60694d0a2764</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -3486,8 +3401,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>95ef53c1-b634-4074-a162-71bc536cf9fe</sourceguid>
+				<source>Power</source>
+				<sourceguid>196381b0-f9e9-4374-af92-60694d0a2764</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3505,6 +3420,91 @@
 				<custom>False</custom>
 				<source>Power</source>
 				<sourceguid>1d8d8c93-c067-496e-b53e-02d5b4857a30</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>98cb2e03-9b67-48be-a792-8134a5f0a74d</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Detective</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>10fbd111-da8f-4c96-99f1-3a150786a9a3</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Jane</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>80a3f637-8550-4298-b9e5-342279c19a8e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Drivers</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>c93cd7fb-68d4-4c29-943d-7969430ac723</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Colt Manhunter</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>dda34e40-213d-4071-9edc-c8c9c7511635</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

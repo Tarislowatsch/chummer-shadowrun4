@@ -2325,6 +2325,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>UnarmedDV</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2a2a7e86-1284-42fb-8ad1-cbb50c048f78</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>FreePositiveQualities</type>
 				<target />
 				<exclude />
@@ -2356,23 +2373,6 @@
 				<custom>False</custom>
 				<source>Quality</source>
 				<sourceguid>7c1a193e-92de-4fe4-814c-fa9f519a3f06</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>UnarmedDV</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>2a2a7e86-1284-42fb-8ad1-cbb50c048f78</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

@@ -3032,23 +3032,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>863ded53-6276-49bb-87f1-1da9bfc83151</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
@@ -3132,6 +3115,23 @@
 				<source>ArmorEncumbrance</source>
 				<sourceguid />
 				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>863ded53-6276-49bb-87f1-1da9bfc83151</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>Attribute</type>

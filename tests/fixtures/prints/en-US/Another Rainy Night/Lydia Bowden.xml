@@ -3824,20 +3824,54 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>WeaponCategoryDV</type>
-				<target>Unarmed</target>
+				<type>Attribute</type>
+				<target>REA</target>
 				<exclude />
-				<value>1</value>
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>3f48d960-e344-458a-8c10-f26d252604be</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>initiativepass</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>MartialArtAdvantage</source>
-				<sourceguid>7c28c9d0-706d-44ba-8175-cff97ff945e9</sourceguid>
+				<source>Cyberware</source>
+				<sourceguid>3f48d960-e344-458a-8c10-f26d252604be</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>47a37d08-02bd-42d0-ba8c-925d30c5fccf</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3875,54 +3909,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
+				<type>WeaponCategoryDV</type>
+				<target>Unarmed</target>
 				<exclude />
-				<value>0</value>
+				<value>1</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>smartlink</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>47a37d08-02bd-42d0-ba8c-925d30c5fccf</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique>precedence1</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>3f48d960-e344-458a-8c10-f26d252604be</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>InitiativePass</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>initiativepass</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>3f48d960-e344-458a-8c10-f26d252604be</sourceguid>
+				<source>MartialArtAdvantage</source>
+				<sourceguid>7c28c9d0-706d-44ba-8175-cff97ff945e9</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

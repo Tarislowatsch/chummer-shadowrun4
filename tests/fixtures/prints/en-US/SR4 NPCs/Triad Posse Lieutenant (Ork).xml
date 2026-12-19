@@ -2351,40 +2351,6 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>94a7752a-9ef1-45a1-aa53-9e6e349b9152</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>InitiativePass</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>initiativepass</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>94a7752a-9ef1-45a1-aa53-9e6e349b9152</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
 				<target>MAG</target>
 				<exclude />
 				<value>0</value>
@@ -2415,6 +2381,40 @@
 				<custom>False</custom>
 				<source>Quality</source>
 				<sourceguid>c9d3123f-6dbc-479f-8e8b-0d245463c9e0</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>94a7752a-9ef1-45a1-aa53-9e6e349b9152</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>94a7752a-9ef1-45a1-aa53-9e6e349b9152</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

@@ -3838,6 +3838,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>3</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>283f9e75-2f2e-407e-8126-b34282623730</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>BallisticArmor</type>
 				<target />
 				<exclude />
@@ -3889,20 +3906,37 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
+				<type>Smartlink</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>3</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>precedence1</unique>
+				<unique>smartlink</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>283f9e75-2f2e-407e-8126-b34282623730</sourceguid>
+				<source>Gear</source>
+				<sourceguid>8670549b-41d7-41c2-a72c-eebe03e1e17c</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>92675428-6652-4ebc-b649-ac0482d1a5a4</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3920,23 +3954,6 @@
 				<custom>False</custom>
 				<source>Gear</source>
 				<sourceguid>cbe74173-97f4-4bad-a637-6f1467cf239c</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>8670549b-41d7-41c2-a72c-eebe03e1e17c</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3971,23 +3988,6 @@
 				<custom>False</custom>
 				<source>ArmorMod</source>
 				<sourceguid>bdf6925e-265b-4ecb-85d0-46d8f0d5e3ee</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>92675428-6652-4ebc-b649-ac0482d1a5a4</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

@@ -3812,6 +3812,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Text</type>
+				<target>Smell</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>3e52be77-cae3-4629-b708-49685e3e6661</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Skill</type>
 				<target>Data Search</target>
 				<exclude />
@@ -3846,40 +3863,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>SkillCategory</type>
-				<target>Academic</target>
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>True</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>dbb89e6f-18d6-4121-8aa1-7a4893b28839</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Smell</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>3e52be77-cae3-4629-b708-49685e3e6661</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Text</type>
 				<target>CAS</target>
 				<exclude />
@@ -3894,6 +3877,23 @@
 				<custom>False</custom>
 				<source>Quality</source>
 				<sourceguid>9a67dac9-683b-47d5-bae5-2bd40496916e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SkillCategory</type>
+				<target>Academic</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>True</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>dbb89e6f-18d6-4121-8aa1-7a4893b28839</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3914,21 +3914,21 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
+				<type>SkillAttribute</type>
 				<target>MAG</target>
-				<exclude />
-				<value>0</value>
+				<exclude>Counterspelling</exclude>
+				<value>3</value>
 				<min>0</min>
-				<max>3</max>
+				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
+				<source>Gear</source>
+				<sourceguid>8f3b56e6-a36c-4160-90d2-9c8f0d47a740</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>Smartlink</type>
@@ -3948,6 +3948,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>3</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
+			</improvement>
+			<improvement>
 				<type>Concealability</type>
 				<target />
 				<exclude />
@@ -3962,23 +3979,6 @@
 				<custom>False</custom>
 				<source>Armor</source>
 				<sourceguid>59412434-1f6f-4960-a4e2-e4cb67a9535f</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SkillAttribute</type>
-				<target>MAG</target>
-				<exclude>Counterspelling</exclude>
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>8f3b56e6-a36c-4160-90d2-9c8f0d47a740</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

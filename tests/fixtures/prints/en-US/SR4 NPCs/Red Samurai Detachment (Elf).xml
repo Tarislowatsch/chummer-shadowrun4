@@ -2505,57 +2505,6 @@
 		<improvements>
 			<improvement>
 				<type>Attribute</type>
-				<target>STR</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>6e4a64bf-7efb-4f7f-bc30-a95fd7070016</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>98931014-7e8e-42a7-8bce-ceb20c5d173d</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SkillGroup</type>
-				<target>Athletics</target>
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>045ac5b1-aa31-45b8-adda-d1587c5b9e67</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
 				<value>0</value>
@@ -2586,6 +2535,57 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>51a1a5ce-03e4-403b-a85f-b3c012f5cfae</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SkillGroup</type>
+				<target>Athletics</target>
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>045ac5b1-aa31-45b8-adda-d1587c5b9e67</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>STR</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>6e4a64bf-7efb-4f7f-bc30-a95fd7070016</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>98931014-7e8e-42a7-8bce-ceb20c5d173d</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

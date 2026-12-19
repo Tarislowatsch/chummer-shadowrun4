@@ -3117,57 +3117,6 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
-				<target>Fire</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>df0a1cf4-f224-4057-af5c-783096f04d4d</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Hearing, Low-Light Vision, Smell, Thermographic Sense</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>6e8cfc5f-6aca-4a31-b07e-0dbfd35b2fa4</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Bite/Claws: Reach 1, DV 11P, AP -2</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>40f2b3d0-81c6-4560-9b54-89c5905f37c9</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
 				<target />
 				<exclude />
 				<value>0</value>
@@ -3198,6 +3147,57 @@
 				<custom>False</custom>
 				<source>Gear</source>
 				<sourceguid>c6bb46ae-ecd6-4ac6-82b2-f920dbd70e86</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Bite/Claws: Reach 1, DV 11P, AP -2</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>40f2b3d0-81c6-4560-9b54-89c5905f37c9</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Hearing, Low-Light Vision, Smell, Thermographic Sense</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>6e8cfc5f-6aca-4a31-b07e-0dbfd35b2fa4</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Fire</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>df0a1cf4-f224-4057-af5c-783096f04d4d</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

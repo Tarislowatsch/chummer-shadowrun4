@@ -4907,23 +4907,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>LOG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>624ea9ee-af76-493e-bcc8-0fd49635f168</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>SkillsoftAccess</type>
 				<target />
 				<exclude />
@@ -4942,7 +4925,7 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>AGI</target>
+				<target>LOG</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -4954,7 +4937,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Bioware</source>
-				<sourceguid>e3c29d6b-aa34-492b-974e-908497d36f0d</sourceguid>
+				<sourceguid>624ea9ee-af76-493e-bcc8-0fd49635f168</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4990,6 +4973,57 @@
 				<source>Bioware</source>
 				<sourceguid>aac66467-411d-493c-bfbf-173ab4207ba7</sourceguid>
 				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>e3c29d6b-aa34-492b-974e-908497d36f0d</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
 			</improvement>
 			<improvement>
 				<type>MatrixInitiative</type>
@@ -5041,40 +5075,6 @@
 				<source>Gear</source>
 				<sourceguid>edb04c89-8172-4a55-8539-0a87b21b2c47</sourceguid>
 				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>-1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>-1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
 			</improvement>
 			<improvement>
 				<type>Attribute</type>

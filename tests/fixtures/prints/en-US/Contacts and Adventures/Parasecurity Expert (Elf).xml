@@ -2217,23 +2217,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>SpecialTab</type>
-				<target>Magician</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enabletab</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid />
-				<sourcename>Magician [15BP]</sourcename>
-			</improvement>
-			<improvement>
 				<type>Attribute</type>
 				<target>MAG</target>
 				<exclude />
@@ -2266,6 +2249,23 @@
 				<source>Quality</source>
 				<sourceguid>50444320-5afc-4c43-8ada-4061acb9158b</sourceguid>
 				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Magician</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid />
+				<sourcename>Magician [15BP]</sourcename>
 			</improvement>
 		</improvements>
 	</character>

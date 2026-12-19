@@ -2641,6 +2641,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>PhysicalCM</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>c76f1eca-a25c-42a7-b9d0-8ba27033067b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>BallisticArmor</type>
 				<target />
 				<exclude />
@@ -2672,57 +2689,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>2e8820b5-b071-4d7d-b1e3-14b4aa451f5a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Escape Artist</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>bdca5eb3-36b3-4e45-a5aa-df1cf203ad28</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Gymnastics</target>
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>bdca5eb3-36b3-4e45-a5aa-df1cf203ad28</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Climbing</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>bdca5eb3-36b3-4e45-a5aa-df1cf203ad28</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2777,6 +2743,57 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Skill</type>
+				<target>Escape Artist</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>bdca5eb3-36b3-4e45-a5aa-df1cf203ad28</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Gymnastics</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>bdca5eb3-36b3-4e45-a5aa-df1cf203ad28</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Climbing</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>bdca5eb3-36b3-4e45-a5aa-df1cf203ad28</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>WeaponCategoryDV</type>
 				<target>Unarmed</target>
 				<exclude />
@@ -2791,23 +2808,6 @@
 				<custom>False</custom>
 				<source>MartialArtAdvantage</source>
 				<sourceguid>7bf99449-e3c3-43f0-8927-c6359c6902bd</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>PhysicalCM</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>c76f1eca-a25c-42a7-b9d0-8ba27033067b</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

@@ -3004,23 +3004,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Text</type>
-				<target>Claustrophobia</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>53a46165-f211-4882-9d12-93dc88c4fd00</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>SkillCategory</type>
 				<target>Academic</target>
 				<exclude />
@@ -3056,6 +3039,23 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
+				<target>Claustrophobia</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>53a46165-f211-4882-9d12-93dc88c4fd00</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
 				<target>Ares</target>
 				<exclude />
 				<value>0</value>
@@ -3069,40 +3069,6 @@
 				<custom>False</custom>
 				<source>Quality</source>
 				<sourceguid>d72f33ac-fd6a-4d38-b973-eebffb8bb1d9</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>d06d6b5a-b83a-4879-87a9-4ea0c2261263</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>PhysicalCM</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>8ae17aee-0bfa-4fc0-80f9-f7a3e82aacf6</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3137,6 +3103,40 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>6bb4bafb-b387-496a-89ae-3623f9718d52</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>PhysicalCM</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>8ae17aee-0bfa-4fc0-80f9-f7a3e82aacf6</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>d06d6b5a-b83a-4879-87a9-4ea0c2261263</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

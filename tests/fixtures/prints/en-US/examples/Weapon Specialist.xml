@@ -3740,62 +3740,11 @@
 		<improvements>
 			<improvement>
 				<type>Text</type>
-				<target>Jane</target>
+				<target>Seawater</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>431c0fb1-a20d-487d-b5c5-362b9fba7ecc</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Katana</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>7ede919a-bbd1-4485-aa93-58a0e168efdc</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>MatrixInitiativePass</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>7c81272c-82ec-4979-9ae5-b3f6625c8bc1</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>EDG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>1</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
@@ -3803,7 +3752,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>b7e116f8-b304-48c6-9e81-5bd54324c7b1</sourceguid>
+				<sourceguid>00d4e6eb-5be2-4270-a50a-1bcc17148807</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3824,12 +3773,12 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Seawater</target>
+				<type>Attribute</type>
+				<target>EDG</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
-				<max>0</max>
+				<max>1</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
@@ -3837,7 +3786,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>00d4e6eb-5be2-4270-a50a-1bcc17148807</sourceguid>
+				<sourceguid>b7e116f8-b304-48c6-9e81-5bd54324c7b1</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3873,6 +3822,57 @@
 				<source>ArmorEncumbrance</source>
 				<sourceguid />
 				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Jane</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>431c0fb1-a20d-487d-b5c5-362b9fba7ecc</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>MatrixInitiativePass</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>7c81272c-82ec-4979-9ae5-b3f6625c8bc1</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Katana</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>7ede919a-bbd1-4485-aa93-58a0e168efdc</sourceguid>
+				<sourcename />
 			</improvement>
 		</improvements>
 	</character>

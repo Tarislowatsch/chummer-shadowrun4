@@ -2198,6 +2198,23 @@
 		<improvements>
 			<improvement>
 				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>56a8da53-3dbd-45e4-a9d7-59a8a87d7230</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
 				<value>0</value>
@@ -2228,23 +2245,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>a6858d4e-e9f3-471d-a412-a17eb2f766ef</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>56a8da53-3dbd-45e4-a9d7-59a8a87d7230</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

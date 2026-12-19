@@ -5042,20 +5042,20 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
+				<type>Attribute</type>
+				<target>REA</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>0</aug>
+				<aug>2</aug>
 				<augmax>0</augmax>
-				<unique>smartlink</unique>
+				<unique>precedence1</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Cyberware</source>
-				<sourceguid>fcebd01b-546e-4d5c-be52-688a43e52789</sourceguid>
+				<sourceguid>36a81f05-495b-4ab0-a404-b3062e61baf8</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5076,20 +5076,37 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
+				<type>Smartlink</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>2</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>precedence1</unique>
+				<unique>smartlink</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Cyberware</source>
-				<sourceguid>36a81f05-495b-4ab0-a404-b3062e61baf8</sourceguid>
+				<sourceguid>fcebd01b-546e-4d5c-be52-688a43e52789</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>0869a126-631f-4943-823f-f8dc3e9d618f</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5175,23 +5192,6 @@
 				<custom>False</custom>
 				<source>ArmorMod</source>
 				<sourceguid>27cd5ca6-5e2e-44c4-9f8c-de2b232f6d4d</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>0869a126-631f-4943-823f-f8dc3e9d618f</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

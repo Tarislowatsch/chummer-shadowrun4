@@ -2514,23 +2514,6 @@
 				<sourcename>Troll</sourcename>
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>e7dcff7b-804d-4556-ad26-cd6cc29b6ca3</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>PhysicalCM</type>
 				<target />
 				<exclude />
@@ -2579,6 +2562,23 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>ac0e13bb-adab-4842-a356-d2ad592c8631</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>e7dcff7b-804d-4556-ad26-cd6cc29b6ca3</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

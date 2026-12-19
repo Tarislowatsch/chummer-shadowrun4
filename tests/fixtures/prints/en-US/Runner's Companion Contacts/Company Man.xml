@@ -2197,6 +2197,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>SkillGroup</type>
+				<target>Athletics</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>0c2a950b-7b8f-4abd-895f-79d7941ec0a2</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
@@ -2228,23 +2245,6 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>baa33532-31ac-4920-b98c-04df863707c8</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SkillGroup</type>
-				<target>Athletics</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>0c2a950b-7b8f-4abd-895f-79d7941ec0a2</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

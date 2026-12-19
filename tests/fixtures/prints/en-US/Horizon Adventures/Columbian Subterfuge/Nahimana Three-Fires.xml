@@ -2659,23 +2659,6 @@
 		<improvements>
 			<improvement>
 				<type>Attribute</type>
-				<target>LOG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>1</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>44fff03b-6970-4e18-b7ed-2e0e0a9110b1</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
 				<target>RES</target>
 				<exclude />
 				<value>0</value>
@@ -2710,6 +2693,40 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
+				<target>LOG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>44fff03b-6970-4e18-b7ed-2e0e0a9110b1</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>6c7da8da-7033-4f62-b35d-a86362c3d23c</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
 				<target>RES</target>
 				<exclude />
 				<value>0</value>
@@ -2724,23 +2741,6 @@
 				<source>Submersion</source>
 				<sourceguid />
 				<sourcename>Submersion</sourcename>
-			</improvement>
-			<improvement>
-				<type>LivingPersonaFirewall</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Echo</source>
-				<sourceguid>ae66d8c5-e9bf-42c8-a3cc-1f85abeaccbf</sourceguid>
-				<sourcename />
 			</improvement>
 			<improvement>
 				<type>LivingPersonaResponse</type>
@@ -2777,20 +2777,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Smartlink</type>
+				<type>LivingPersonaFirewall</type>
 				<target />
 				<exclude />
-				<value>0</value>
+				<value>1</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>smartlink</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>6c7da8da-7033-4f62-b35d-a86362c3d23c</sourceguid>
+				<source>Echo</source>
+				<sourceguid>ae66d8c5-e9bf-42c8-a3cc-1f85abeaccbf</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

@@ -2193,23 +2193,6 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
-				<target>Smell</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>62e733b8-958a-4213-8c96-dc04b1a23e66</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
 				<target>Claws/Bite: DV 2P, AP 0</target>
 				<exclude />
 				<value>0</value>
@@ -2226,10 +2209,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>BallisticArmor</type>
-				<target />
+				<type>Text</type>
+				<target>Smell</target>
 				<exclude />
-				<value>2</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -2239,7 +2222,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>CritterPower</source>
-				<sourceguid>ce54f837-c6ae-4d71-890a-9e61322d846a</sourceguid>
+				<sourceguid>62e733b8-958a-4213-8c96-dc04b1a23e66</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2274,6 +2257,23 @@
 				<custom>False</custom>
 				<source>CritterPower</source>
 				<sourceguid>80812c9e-f909-4d4b-9079-b4cbadbe9476</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>ce54f837-c6ae-4d71-890a-9e61322d846a</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

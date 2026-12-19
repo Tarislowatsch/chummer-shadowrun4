@@ -2463,23 +2463,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>827bb8ff-7a0e-475f-a919-13921d2859c3</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>PhysicalCM</type>
 				<target />
 				<exclude />
@@ -2494,6 +2477,23 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>427acdf6-95d0-407c-adb8-77d7ce5a764b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>827bb8ff-7a0e-475f-a919-13921d2859c3</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

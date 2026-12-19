@@ -3782,20 +3782,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>LOG</target>
+				<type>DamageResistance</type>
+				<target />
 				<exclude />
-				<value>0</value>
+				<value>1</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>1</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>damageresistance</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>d5543fbf-a5df-4bbd-9d84-ad7bbf292119</sourceguid>
+				<source>Cyberware</source>
+				<sourceguid>addae25d-47ad-4e9b-8a55-d4c961be74bb</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3813,23 +3813,6 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>2b117cd3-a8c0-4afe-a363-1c31a3de39cb</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>DamageResistance</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>damageresistance</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>addae25d-47ad-4e9b-8a55-d4c961be74bb</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3864,6 +3847,23 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>c4246968-6565-4d75-ad66-e9e15d2ac855</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>LOG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>d5543fbf-a5df-4bbd-9d84-ad7bbf292119</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

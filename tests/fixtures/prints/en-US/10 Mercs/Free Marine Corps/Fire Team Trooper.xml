@@ -4257,37 +4257,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Skill</type>
-				<target>Running</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorMod</source>
-				<sourceguid>9eeb38da-46a5-464d-8521-984493598e36</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>ArmorEncumbrancePenalty</type>
+				<type>Smartlink</type>
 				<target />
 				<exclude />
-				<value>-2</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>smartlink</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>ArmorMod</source>
-				<sourceguid>9eeb38da-46a5-464d-8521-984493598e36</sourceguid>
+				<source>Gear</source>
+				<sourceguid>c9be9cff-400c-4203-93bb-ad63c182affb</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4325,20 +4308,37 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
+				<type>Skill</type>
+				<target>Running</target>
 				<exclude />
-				<value>0</value>
+				<value>2</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>smartlink</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>c9be9cff-400c-4203-93bb-ad63c182affb</sourceguid>
+				<source>ArmorMod</source>
+				<sourceguid>9eeb38da-46a5-464d-8521-984493598e36</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>ArmorEncumbrancePenalty</type>
+				<target />
+				<exclude />
+				<value>-2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorMod</source>
+				<sourceguid>9eeb38da-46a5-464d-8521-984493598e36</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

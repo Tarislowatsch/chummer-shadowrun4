@@ -2697,23 +2697,6 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>2</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
 				<target>AGIBase</target>
 				<exclude />
 				<value>0</value>
@@ -2727,23 +2710,6 @@
 				<custom>False</custom>
 				<source>Power</source>
 				<sourceguid>4a5951b8-c408-4fca-a01c-b698b8577643</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Disguise</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>60f30d06-cd36-437c-b30e-3cf98728a78d</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2781,10 +2747,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>SkillCategory</type>
-				<target>Social Active</target>
+				<type>Skill</type>
+				<target>Disguise</target>
 				<exclude />
-				<value>3</value>
+				<value>2</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -2794,24 +2760,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Power</source>
-				<sourceguid>df9180ef-75ff-4347-aaa9-d138b07440f2</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>JudgeIntentions</type>
-				<target />
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>df9180ef-75ff-4347-aaa9-d138b07440f2</sourceguid>
+				<sourceguid>60f30d06-cd36-437c-b30e-3cf98728a78d</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2849,6 +2798,40 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>SkillCategory</type>
+				<target>Social Active</target>
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>df9180ef-75ff-4347-aaa9-d138b07440f2</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>JudgeIntentions</type>
+				<target />
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>df9180ef-75ff-4347-aaa9-d138b07440f2</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
@@ -2915,6 +2898,23 @@
 				<source>ArmorEncumbrance</source>
 				<sourceguid />
 				<sourcename>Impact Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
 			</improvement>
 		</improvements>
 	</character>

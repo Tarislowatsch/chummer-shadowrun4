@@ -2831,6 +2831,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>CMThresholdOffset</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>precedence0</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>097dd1ae-998b-4e04-beda-6ce3fa7534ea</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Text</type>
 				<target />
 				<exclude />
@@ -2861,7 +2878,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>744d3863-b8a8-4f92-9b9c-8fd7701602b4</sourceguid>
+				<sourceguid>45045bf0-91fa-4418-b991-3328e98dc2b9</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2878,24 +2895,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>45045bf0-91fa-4418-b991-3328e98dc2b9</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>CMThresholdOffset</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>precedence0</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>097dd1ae-998b-4e04-beda-6ce3fa7534ea</sourceguid>
+				<sourceguid>744d3863-b8a8-4f92-9b9c-8fd7701602b4</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2967,6 +2967,40 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>cf239e12-d0a7-4e27-ac21-4160f5281123</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>cf239e12-d0a7-4e27-ac21-4160f5281123</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Smartlink</type>
 				<target />
 				<exclude />
@@ -2981,23 +3015,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>fee6635f-9040-423c-adb8-6d48f59a8aab</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>STR</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>b7b6a1b8-4c14-43bc-99b1-6797f7807b39</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3036,36 +3053,19 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>REA</target>
+				<target>STR</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>2</aug>
 				<augmax>0</augmax>
-				<unique>precedence1</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>cf239e12-d0a7-4e27-ac21-4160f5281123</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>InitiativePass</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>initiativepass</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>cf239e12-d0a7-4e27-ac21-4160f5281123</sourceguid>
+				<source>Bioware</source>
+				<sourceguid>b7b6a1b8-4c14-43bc-99b1-6797f7807b39</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

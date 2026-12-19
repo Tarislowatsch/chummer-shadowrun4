@@ -2424,10 +2424,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>BallisticArmor</type>
-				<target />
+				<type>Text</type>
+				<target>Fists: DV (F+5)P, AP 0</target>
 				<exclude />
-				<value>5</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -2437,7 +2437,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>CritterPower</source>
-				<sourceguid>fc9ab1c2-0284-4c71-bb32-53ebefe9f9cb</sourceguid>
+				<sourceguid>4d999130-636c-4483-b272-085cdec4eea7</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2458,10 +2458,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Fists: DV (F+5)P, AP 0</target>
+				<type>BallisticArmor</type>
+				<target />
 				<exclude />
-				<value>0</value>
+				<value>5</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -2471,7 +2471,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>CritterPower</source>
-				<sourceguid>4d999130-636c-4483-b272-085cdec4eea7</sourceguid>
+				<sourceguid>fc9ab1c2-0284-4c71-bb32-53ebefe9f9cb</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

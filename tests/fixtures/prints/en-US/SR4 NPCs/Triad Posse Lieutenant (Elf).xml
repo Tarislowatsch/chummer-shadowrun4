@@ -2333,6 +2333,40 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enableattribute</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>09fc70b9-2b41-4c85-8a45-ec0e33ecd0bd</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Adept</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>09fc70b9-2b41-4c85-8a45-ec0e33ecd0bd</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>SpecialTab</type>
 				<target>Adept</target>
 				<exclude />
@@ -2381,40 +2415,6 @@
 				<custom>False</custom>
 				<source>Power</source>
 				<sourceguid>1f26d535-ce0f-447d-83f9-252de01ce448</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enableattribute</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>09fc70b9-2b41-4c85-8a45-ec0e33ecd0bd</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SpecialTab</type>
-				<target>Adept</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enabletab</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>09fc70b9-2b41-4c85-8a45-ec0e33ecd0bd</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

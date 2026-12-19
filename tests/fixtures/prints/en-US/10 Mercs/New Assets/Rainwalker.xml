@@ -3740,6 +3740,40 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>a0541c6e-539f-4073-88db-c960ad82dc7c</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Magician</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>a0541c6e-539f-4073-88db-c960ad82dc7c</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enableattribute</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
 				<source>Metatype</source>
 				<sourceguid />
 				<sourcename>Great Western Dragon</sourcename>
@@ -3796,37 +3830,88 @@
 				<sourcename>Great Western Dragon</sourcename>
 			</improvement>
 			<improvement>
+				<type>Text</type>
+				<target>Elf</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Spell</source>
+				<sourceguid>332c0d2a-d279-413d-8985-7aca89529692</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Ork</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Spell</source>
+				<sourceguid>8a5e69ef-f85b-42ab-bfb9-b9876d8a2e15</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Troll</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Spell</source>
+				<sourceguid>ee6c4b94-3034-4ebc-9cf1-04a59d5e36dd</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>MAG</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
-				<max>0</max>
+				<max>16</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>enableattribute</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>a0541c6e-539f-4073-88db-c960ad82dc7c</sourceguid>
-				<sourcename />
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
 			</improvement>
 			<improvement>
-				<type>SpecialTab</type>
-				<target>Magician</target>
+				<type>QuickeningMetamagic</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>enabletab</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>a0541c6e-539f-4073-88db-c960ad82dc7c</sourceguid>
+				<source>Metamagic</source>
+				<sourceguid>2fd3c321-69bc-49f5-b5da-bdaec9b58c2f</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3878,91 +3963,6 @@
 				<custom>False</custom>
 				<source>CritterPower</source>
 				<sourceguid>efe5efac-0728-4f2b-b52b-d37cdf891a89</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>16</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
-			</improvement>
-			<improvement>
-				<type>QuickeningMetamagic</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metamagic</source>
-				<sourceguid>2fd3c321-69bc-49f5-b5da-bdaec9b58c2f</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Elf</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Spell</source>
-				<sourceguid>332c0d2a-d279-413d-8985-7aca89529692</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Ork</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Spell</source>
-				<sourceguid>8a5e69ef-f85b-42ab-bfb9-b9876d8a2e15</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Troll</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Spell</source>
-				<sourceguid>ee6c4b94-3034-4ebc-9cf1-04a59d5e36dd</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

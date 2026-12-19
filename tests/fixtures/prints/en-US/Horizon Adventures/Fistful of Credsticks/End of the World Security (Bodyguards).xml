@@ -2448,40 +2448,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>BallisticArmor</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>dc1c5663-ffd9-43c9-affc-0b365d5c8a0a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>DamageResistance</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>damageresistance</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>dc1c5663-ffd9-43c9-affc-0b365d5c8a0a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
@@ -2513,6 +2479,40 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>01ab15e2-da60-497d-9671-c9fc83862484</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>dc1c5663-ffd9-43c9-affc-0b365d5c8a0a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>DamageResistance</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>damageresistance</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>dc1c5663-ffd9-43c9-affc-0b365d5c8a0a</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

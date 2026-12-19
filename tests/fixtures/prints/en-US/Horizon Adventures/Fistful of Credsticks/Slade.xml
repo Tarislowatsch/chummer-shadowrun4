@@ -3149,23 +3149,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>e5dbc5c9-2eec-4e7b-b9e9-6d212c64d28b</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>SkillAttribute</type>
 				<target>LOG</target>
 				<exclude />
@@ -3183,37 +3166,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>EnhancedArticulation</type>
+				<type>Smartlink</type>
 				<target />
 				<exclude />
-				<value>1</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>smartlink</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>327bdb9c-628c-4e3f-8558-e08215110046</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SkillGroup</type>
-				<target>Athletics</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>ac2d12bd-fc5b-4d89-9575-79cb8693725b</sourceguid>
+				<source>Cyberware</source>
+				<sourceguid>e5dbc5c9-2eec-4e7b-b9e9-6d212c64d28b</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3248,6 +3214,23 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>01f1b5b1-bcd8-40e8-9976-7b173f697d73</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>EnhancedArticulation</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>327bdb9c-628c-4e3f-8558-e08215110046</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3299,6 +3282,23 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>6c22c8d0-3a37-4374-a335-027e459243d3</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SkillGroup</type>
+				<target>Athletics</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>ac2d12bd-fc5b-4d89-9575-79cb8693725b</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

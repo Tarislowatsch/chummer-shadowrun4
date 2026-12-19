@@ -4103,6 +4103,57 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>CMThreshold</type>
+				<target />
+				<exclude />
+				<value>-1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>3e92d97f-ee7e-432e-806c-4b32e73f9708</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Pilot Aircraft</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>e59e4b54-cda1-4859-8287-c3d83213b809</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Gold</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>eb484ad0-1746-44e0-97e8-fe20aa22b19b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
@@ -4117,6 +4168,91 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>b4210dea-caf1-4d6a-9a42-83e0124c6da0</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Maneuver Aircraft</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>0d58187a-6a23-4ef0-bb1d-6fe89b32d70d</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Electronic Warfare</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>19a3d3f6-94aa-426a-b301-f9b49f792d8c</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>John</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>20eaffd4-c7d0-4810-ba68-96ac0e49fcab</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4151,57 +4287,6 @@
 				<custom>False</custom>
 				<source>Gear</source>
 				<sourceguid>24ecff3e-b904-42f7-9f65-6d31f47cb5d4</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Clearsight</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>c8c9e1bf-cd87-4541-a669-bf24b61e30f9</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Electronic Warfare</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>19a3d3f6-94aa-426a-b301-f9b49f792d8c</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Maneuver Aircraft</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>0d58187a-6a23-4ef0-bb1d-6fe89b32d70d</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4257,7 +4342,7 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
-				<target>John</target>
+				<target>Clearsight</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -4269,93 +4354,8 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Gear</source>
-				<sourceguid>20eaffd4-c7d0-4810-ba68-96ac0e49fcab</sourceguid>
+				<sourceguid>c8c9e1bf-cd87-4541-a669-bf24b61e30f9</sourceguid>
 				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Pilot Aircraft</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>1</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>e59e4b54-cda1-4859-8287-c3d83213b809</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>CMThreshold</type>
-				<target />
-				<exclude />
-				<value>-1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>3e92d97f-ee7e-432e-806c-4b32e73f9708</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Gold</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>eb484ad0-1746-44e0-97e8-fe20aa22b19b</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>-1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>-1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
 			</improvement>
 			<improvement>
 				<type>Attribute</type>

@@ -4965,6 +4965,193 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>PhysicalCM</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>062490ca-dc56-4c61-88b4-98e21602adba</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>1acd7166-ab55-49f1-ae65-7dc2bf98f07b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>1acd7166-ab55-49f1-ae65-7dc2bf98f07b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>PhysicalCM</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>2c53a8d7-739d-4a0a-bd7e-74e589b36db6</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SkillsoftAccess</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>30b6343e-8c7c-467f-ab5c-6e07accc2c8b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>42d33538-f077-44d1-a7b8-83fa988e6584</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>561b454a-80c9-4017-be42-542caa8e6b5e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>561b454a-80c9-4017-be42-542caa8e6b5e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>d2ce431b-7452-4507-b476-b0d188be1619</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>d2ce431b-7452-4507-b476-b0d188be1619</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SkillGroup</type>
+				<target>Athletics</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>669d067e-4504-4831-8014-a2a948c9a003</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>UnarmedDV</type>
 				<target />
 				<exclude />
@@ -5016,142 +5203,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>PhysicalCM</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>2c53a8d7-739d-4a0a-bd7e-74e589b36db6</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>BallisticArmor</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>1acd7166-ab55-49f1-ae65-7dc2bf98f07b</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>ImpactArmor</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>1acd7166-ab55-49f1-ae65-7dc2bf98f07b</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>PhysicalCM</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>062490ca-dc56-4c61-88b4-98e21602adba</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>BallisticArmor</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>561b454a-80c9-4017-be42-542caa8e6b5e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>ImpactArmor</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>561b454a-80c9-4017-be42-542caa8e6b5e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>42d33538-f077-44d1-a7b8-83fa988e6584</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SkillsoftAccess</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>30b6343e-8c7c-467f-ab5c-6e07accc2c8b</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>SkillGroup</type>
 				<target>Firearms</target>
 				<exclude>Magical Active,Resonance Active,Social Active,Technical Active,Vechicle Active</exclude>
@@ -5169,10 +5220,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>SkillGroup</type>
-				<target>Athletics</target>
+				<type>Text</type>
+				<target />
 				<exclude />
-				<value>2</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -5181,42 +5232,25 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>669d067e-4504-4831-8014-a2a948c9a003</sourceguid>
+				<source>Gear</source>
+				<sourceguid>2034d368-1614-4255-9756-06df60da5bd8</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
+				<type>Restricted</type>
+				<target>Driver's License</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique>precedence1</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>d2ce431b-7452-4507-b476-b0d188be1619</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>InitiativePass</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>initiativepass</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>d2ce431b-7452-4507-b476-b0d188be1619</sourceguid>
+				<source>Gear</source>
+				<sourceguid>31008c24-064a-42f5-b0a9-f0a57aaaea68</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5251,40 +5285,6 @@
 				<custom>False</custom>
 				<source>Gear</source>
 				<sourceguid>e60b4cf6-37c4-4089-9d90-e5d48527bbd8</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Restricted</type>
-				<target>Driver's License</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>31008c24-064a-42f5-b0a9-f0a57aaaea68</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>2034d368-1614-4255-9756-06df60da5bd8</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

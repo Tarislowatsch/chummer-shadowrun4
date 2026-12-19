@@ -3365,7 +3365,7 @@
 		<improvements>
 			<improvement>
 				<type>Text</type>
-				<target>Press</target>
+				<target>Alcohol</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3376,25 +3376,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>2a943609-cc87-43e3-9951-9dc66714db1a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>John</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>f5a9216f-ad6c-429f-8cfb-a896d0a65f4d</sourceguid>
+				<source>Quality</source>
+				<sourceguid>3dfe414a-744e-4ba5-a4fc-96366462ab94</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3433,7 +3416,7 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
-				<target>Alcohol</target>
+				<target>Press</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3444,8 +3427,25 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>3dfe414a-744e-4ba5-a4fc-96366462ab94</sourceguid>
+				<source>Gear</source>
+				<sourceguid>2a943609-cc87-43e3-9951-9dc66714db1a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>John</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>f5a9216f-ad6c-429f-8cfb-a896d0a65f4d</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

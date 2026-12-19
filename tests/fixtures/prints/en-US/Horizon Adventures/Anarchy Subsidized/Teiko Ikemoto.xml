@@ -2685,23 +2685,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Skill</type>
-				<target>Perception</target>
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>ec641ae9-3bec-4371-b11a-d72209ec1edf</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>SkillGroup</type>
 				<target>Cracking</target>
 				<exclude />
@@ -2753,6 +2736,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Skill</type>
+				<target>Perception</target>
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>ec641ae9-3bec-4371-b11a-d72209ec1edf</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>EnhancedArticulation</type>
 				<target />
 				<exclude />
@@ -2767,6 +2767,23 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>1b931349-46d9-494a-bb50-9c31d2242497</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SkillCategory</type>
+				<target>Social Active</target>
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>3a79f1c0-21f3-4fab-bfd6-3fe22d98b449</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2801,23 +2818,6 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>bfc580f1-1d1e-4c72-87b7-89a8aa6130a4</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SkillCategory</type>
-				<target>Social Active</target>
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>3a79f1c0-21f3-4fab-bfd6-3fe22d98b449</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

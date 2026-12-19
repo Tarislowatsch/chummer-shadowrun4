@@ -2663,20 +2663,20 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
-				<target>STR</target>
+				<type>MatrixInitiativePass</type>
+				<target />
 				<exclude />
-				<value>0</value>
+				<value>1</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>1</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>matrixinitiativepass</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>f62cedda-ac2e-4c61-9ddf-ad56c1c44ba5</sourceguid>
+				<source>Cyberware</source>
+				<sourceguid>00724855-c0f4-4533-b4ca-62918b8b9732</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2694,6 +2694,40 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>157fea21-0156-41ee-a9bc-f352c21a75cf</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>8f8777de-58e0-4874-a543-97cae08f6640</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>8f8777de-58e0-4874-a543-97cae08f6640</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2749,53 +2783,19 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>REA</target>
+				<target>STR</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>1</aug>
 				<augmax>0</augmax>
-				<unique>precedence1</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Bioware</source>
-				<sourceguid>8f8777de-58e0-4874-a543-97cae08f6640</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>InitiativePass</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>initiativepass</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>8f8777de-58e0-4874-a543-97cae08f6640</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>MatrixInitiativePass</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>matrixinitiativepass</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>00724855-c0f4-4533-b4ca-62918b8b9732</sourceguid>
+				<sourceguid>f62cedda-ac2e-4c61-9ddf-ad56c1c44ba5</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

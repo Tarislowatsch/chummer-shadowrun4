@@ -2678,23 +2678,6 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
-				<target>Silver, Severe</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>d6875e2d-8e1b-4f42-b474-aa6286ba1705</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
 				<target>Silver</target>
 				<exclude />
 				<value>0</value>
@@ -2725,6 +2708,23 @@
 				<custom>False</custom>
 				<source>CritterPower</source>
 				<sourceguid>cf9bdf7b-0da4-4395-ab54-b33283eb79e9</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Silver, Severe</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>d6875e2d-8e1b-4f42-b474-aa6286ba1705</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

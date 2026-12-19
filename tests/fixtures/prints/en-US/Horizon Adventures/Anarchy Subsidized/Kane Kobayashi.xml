@@ -2528,6 +2528,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>SkillsoftAccess</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>29cd2280-b000-4ab9-b9b2-00a1d7c3390e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Skill</type>
 				<target>Perception</target>
 				<exclude />
@@ -2559,23 +2576,6 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>3df010c3-56d2-4546-8e19-14a1e5613bc3</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SkillsoftAccess</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>29cd2280-b000-4ab9-b9b2-00a1d7c3390e</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

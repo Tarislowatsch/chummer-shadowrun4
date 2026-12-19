@@ -4710,6 +4710,23 @@
 		</critterpowers>
 		<improvements>
 			<improvement>
+				<type>Notoriety</type>
+				<target />
+				<exclude />
+				<value>-1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2c403504-d267-441e-8365-d7ef3bce9967</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>MAG</target>
 				<exclude />
@@ -4795,10 +4812,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Notoriety</type>
+				<type>CMOverflow</type>
 				<target />
 				<exclude />
-				<value>-1</value>
+				<value>1</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -4808,7 +4825,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>2c403504-d267-441e-8365-d7ef3bce9967</sourceguid>
+				<sourceguid>ccc94ee7-c1e8-4aac-a297-980a6218b2f8</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4829,10 +4846,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>CMOverflow</type>
+				<type>UnarmedDVPhysical</type>
 				<target />
 				<exclude />
-				<value>1</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -4841,32 +4858,15 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>ccc94ee7-c1e8-4aac-a297-980a6218b2f8</sourceguid>
+				<source>Power</source>
+				<sourceguid>b41bc7b6-f8ff-4065-a451-d7335f97f1c3</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
+				<type>UnarmedDV</type>
+				<target />
 				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>4</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Dagger</target>
-				<exclude />
-				<value>0</value>
+				<value>2</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -4875,8 +4875,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Metamagic</source>
-				<sourceguid>c70c2bda-a249-4b9a-9a63-1f39f2ea3168</sourceguid>
+				<source>Power</source>
+				<sourceguid>c34ef437-adc0-4511-932b-f469407fa60b</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4914,7 +4914,7 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>UnarmedDVPhysical</type>
+				<type>Text</type>
 				<target />
 				<exclude />
 				<value>0</value>
@@ -4926,76 +4926,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>b41bc7b6-f8ff-4065-a451-d7335f97f1c3</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Fire</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>76162582-6889-4e14-bc86-1958ddf14d77</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Hearing, Low-Light Vision, Smell, Thermographic Sense</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>4cb80cfd-746b-42b0-befe-b68f9b04475f</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Bite/Claws: (STR/2+2)P, AP 0</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>2370dd3f-557c-48ad-806c-7e14d3ac0dca</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Colt Government 2066</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
 				<source>Gear</source>
-				<sourceguid>e67779e1-5812-453b-b89d-1a4cc43c7aa2</sourceguid>
+				<sourceguid>1f9a39f7-1c17-4277-a179-5c6ea96b8539</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5017,7 +4949,7 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
-				<target />
+				<target>Colt Government 2066</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -5029,14 +4961,31 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Gear</source>
-				<sourceguid>1f9a39f7-1c17-4277-a179-5c6ea96b8539</sourceguid>
+				<sourceguid>e67779e1-5812-453b-b89d-1a4cc43c7aa2</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>UnarmedDV</type>
-				<target />
+				<type>Attribute</type>
+				<target>MAG</target>
 				<exclude />
-				<value>2</value>
+				<value>0</value>
+				<min>0</min>
+				<max>4</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Dagger</target>
+				<exclude />
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -5045,8 +4994,59 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>c34ef437-adc0-4511-932b-f469407fa60b</sourceguid>
+				<source>Metamagic</source>
+				<sourceguid>c70c2bda-a249-4b9a-9a63-1f39f2ea3168</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Bite/Claws: (STR/2+2)P, AP 0</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>2370dd3f-557c-48ad-806c-7e14d3ac0dca</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Hearing, Low-Light Vision, Smell, Thermographic Sense</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>4cb80cfd-746b-42b0-befe-b68f9b04475f</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Fire</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>76162582-6889-4e14-bc86-1958ddf14d77</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

@@ -3076,6 +3076,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>5a2cf845-31e5-4c94-8052-0e4a3a7569da</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
@@ -3141,23 +3158,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>c27b16c7-c704-4129-b47a-9e9e568da7fa</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>5a2cf845-31e5-4c94-8052-0e4a3a7569da</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

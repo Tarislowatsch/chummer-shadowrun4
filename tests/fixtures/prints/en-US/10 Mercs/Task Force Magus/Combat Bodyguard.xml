@@ -3221,6 +3221,23 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>3</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>109543dd-b66a-47e8-aef1-06fca69df06f</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
 				<value>0</value>
@@ -3305,20 +3322,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
+				<type>Smartlink</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>3</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>precedence1</unique>
+				<unique>smartlink</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>109543dd-b66a-47e8-aef1-06fca69df06f</sourceguid>
+				<source>Gear</source>
+				<sourceguid>0ab949a1-7ab7-4d85-af3e-e8aa564d0963</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3335,7 +3352,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Gear</source>
-				<sourceguid>0ab949a1-7ab7-4d85-af3e-e8aa564d0963</sourceguid>
+				<sourceguid>1eb057e9-7ab2-4c84-a25d-77de3fb687ee</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3370,23 +3387,6 @@
 				<custom>False</custom>
 				<source>ArmorMod</source>
 				<sourceguid>cef17d07-991b-4d63-9ad8-363da7e5c077</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>1eb057e9-7ab2-4c84-a25d-77de3fb687ee</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

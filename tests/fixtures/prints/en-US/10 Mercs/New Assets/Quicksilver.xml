@@ -5061,37 +5061,54 @@
 		</critterpowers>
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
+				<type>Text</type>
+				<target>Blood</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>enableattribute</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>ddb8d497-5fb4-4595-a049-1279e73e944b</sourceguid>
+				<sourceguid>46731c87-fa0c-43b8-8299-96c5ae50d297</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>SpecialTab</type>
-				<target>Adept</target>
+				<type>Notoriety</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>46731c87-fa0c-43b8-8299-96c5ae50d297</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>enabletab</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>ddb8d497-5fb4-4595-a049-1279e73e944b</sourceguid>
+				<sourceguid>4b1f7871-b384-4aa9-bc5a-f965d27473cf</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5146,6 +5163,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>SkillGroup</type>
+				<target>Influence</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>True</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>b0213387-a464-4b95-bc22-630b41d934d4</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Notoriety</type>
 				<target />
 				<exclude />
@@ -5163,54 +5197,37 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target />
+				<type>Attribute</type>
+				<target>MAG</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>enableattribute</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>4b1f7871-b384-4aa9-bc5a-f965d27473cf</sourceguid>
+				<sourceguid>ddb8d497-5fb4-4595-a049-1279e73e944b</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Blood</target>
+				<type>SpecialTab</type>
+				<target>Adept</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>enabletab</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Quality</source>
-				<sourceguid>46731c87-fa0c-43b8-8299-96c5ae50d297</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Notoriety</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>46731c87-fa0c-43b8-8299-96c5ae50d297</sourceguid>
+				<sourceguid>ddb8d497-5fb4-4595-a049-1279e73e944b</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5231,78 +5248,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>SkillGroup</type>
-				<target>Influence</target>
+				<type>BallisticArmor</type>
+				<target />
 				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>True</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>b0213387-a464-4b95-bc22-630b41d934d4</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>8</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Motorcycle</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metamagic</source>
-				<sourceguid>edf760ba-3495-48e5-95fc-3f5cf8c08817</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Pistol</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metamagic</source>
-				<sourceguid>bc2ae58a-f03d-4890-9a08-4398c4bce6aa</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
+				<value>2</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -5312,7 +5261,75 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Power</source>
-				<sourceguid>ef723c4b-d07b-4bc9-b836-ca628634c19d</sourceguid>
+				<sourceguid>0232aa52-50e8-4b91-a7bf-a4269f740d71</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>0232aa52-50e8-4b91-a7bf-a4269f740d71</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SkillCategory</type>
+				<target>Social Active</target>
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>280dd4fb-d92f-4a14-97fa-c6e5c07b1d62</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>JudgeIntentions</type>
+				<target />
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>280dd4fb-d92f-4a14-97fa-c6e5c07b1d62</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedDV</type>
+				<target />
+				<exclude />
+				<value>6</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>2ca1e579-f9e8-4afc-ac70-e2ceae7114d1</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5333,8 +5350,8 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
+				<type>UnarmedDVPhysical</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -5346,24 +5363,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Power</source>
-				<sourceguid>55895b01-916c-492f-afec-b77e095b3351</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>STR</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>518f6a08-f9c8-44f3-8487-2fc415c0a962</sourceguid>
+				<sourceguid>3fda00b4-9254-474e-8953-49402449435e</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5401,8 +5401,25 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>UnarmedDVPhysical</type>
-				<target />
+				<type>Skill</type>
+				<target>Disguise</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>4841fbd3-1a83-4531-902b-d0b2df3dd8d9</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>STR</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -5414,7 +5431,194 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Power</source>
-				<sourceguid>3fda00b4-9254-474e-8953-49402449435e</sourceguid>
+				<sourceguid>518f6a08-f9c8-44f3-8487-2fc415c0a962</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>55895b01-916c-492f-afec-b77e095b3351</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedAP</type>
+				<target />
+				<exclude />
+				<value>-2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>a75e20fc-916e-42f6-8b35-8491860c6f2a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>ef723c4b-d07b-4bc9-b836-ca628634c19d</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Restricted</type>
+				<target>Gun</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>8c4a2923-e929-49dc-9531-f39b53b2d244</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Colt Government 2066</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>a1914810-ac00-479a-8891-1a3a5d744ae2</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>d842c5ff-5b5d-47ad-afae-d1ca6b8353da</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>WeaponCategoryDV</type>
+				<target>Unarmed</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>MartialArtAdvantage</source>
+				<sourceguid>245176d0-0cc8-4aca-bc60-cb8c18f9f8bd</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>WeaponCategoryDV</type>
+				<target>Unarmed</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>MartialArtAdvantage</source>
+				<sourceguid>e7ad410d-477a-4f5a-ba9b-933f612a4047</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>8</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Pistol</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metamagic</source>
+				<sourceguid>bc2ae58a-f03d-4890-9a08-4398c4bce6aa</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Motorcycle</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metamagic</source>
+				<sourceguid>edf760ba-3495-48e5-95fc-3f5cf8c08817</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5466,210 +5670,6 @@
 				<custom>False</custom>
 				<source>CritterPower</source>
 				<sourceguid>f57031f0-65b0-4cde-9890-2288e92a8a0e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>WeaponCategoryDV</type>
-				<target>Unarmed</target>
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>MartialArtAdvantage</source>
-				<sourceguid>e7ad410d-477a-4f5a-ba9b-933f612a4047</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>WeaponCategoryDV</type>
-				<target>Unarmed</target>
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>MartialArtAdvantage</source>
-				<sourceguid>245176d0-0cc8-4aca-bc60-cb8c18f9f8bd</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Colt Government 2066</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>a1914810-ac00-479a-8891-1a3a5d744ae2</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Restricted</type>
-				<target>Gun</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>8c4a2923-e929-49dc-9531-f39b53b2d244</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>d842c5ff-5b5d-47ad-afae-d1ca6b8353da</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>UnarmedDV</type>
-				<target />
-				<exclude />
-				<value>6</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>2ca1e579-f9e8-4afc-ac70-e2ceae7114d1</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Disguise</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>4841fbd3-1a83-4531-902b-d0b2df3dd8d9</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SkillCategory</type>
-				<target>Social Active</target>
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>280dd4fb-d92f-4a14-97fa-c6e5c07b1d62</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>JudgeIntentions</type>
-				<target />
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>280dd4fb-d92f-4a14-97fa-c6e5c07b1d62</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>UnarmedAP</type>
-				<target />
-				<exclude />
-				<value>-2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>a75e20fc-916e-42f6-8b35-8491860c6f2a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>BallisticArmor</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>0232aa52-50e8-4b91-a7bf-a4269f740d71</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>ImpactArmor</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>0232aa52-50e8-4b91-a7bf-a4269f740d71</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

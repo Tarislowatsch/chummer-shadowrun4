@@ -3943,21 +3943,38 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
+				<type>Skill</type>
+				<target>Perception</target>
 				<exclude />
-				<value>0</value>
+				<value>2</value>
 				<min>0</min>
-				<max>2</max>
+				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
+				<source>Power</source>
+				<sourceguid>e0bd4f1f-f8ad-4497-bf8f-942d609aebd8</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Assensing</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>e0bd4f1f-f8ad-4497-bf8f-942d609aebd8</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>Smartlink</type>
@@ -3994,6 +4011,40 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Text</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>c5354751-ecaf-4484-b818-9e2a5525e513</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
+			</improvement>
+			<improvement>
 				<type>Skill</type>
 				<target>Running</target>
 				<exclude />
@@ -4025,57 +4076,6 @@
 				<custom>False</custom>
 				<source>ArmorMod</source>
 				<sourceguid>4b0b8b22-ecf8-479f-8fea-dcf4a450722e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>c5354751-ecaf-4484-b818-9e2a5525e513</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Perception</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>e0bd4f1f-f8ad-4497-bf8f-942d609aebd8</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Assensing</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>e0bd4f1f-f8ad-4497-bf8f-942d609aebd8</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

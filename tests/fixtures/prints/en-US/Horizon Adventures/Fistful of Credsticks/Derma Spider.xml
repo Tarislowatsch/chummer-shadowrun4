@@ -3879,20 +3879,20 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
+				<type>SkillAttribute</type>
 				<target>LOG</target>
 				<exclude />
-				<value>0</value>
+				<value>1</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>1</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>77125652-ff31-4376-b8a2-ee02d36d0085</sourceguid>
+				<source>Cyberware</source>
+				<sourceguid>38427409-ed27-4e82-bad5-fc77cb3bca90</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3913,20 +3913,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>SkillAttribute</type>
+				<type>Attribute</type>
 				<target>LOG</target>
 				<exclude />
-				<value>1</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>0</aug>
+				<aug>1</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>38427409-ed27-4e82-bad5-fc77cb3bca90</sourceguid>
+				<source>Bioware</source>
+				<sourceguid>77125652-ff31-4376-b8a2-ee02d36d0085</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

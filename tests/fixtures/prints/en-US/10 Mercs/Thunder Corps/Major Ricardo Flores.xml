@@ -4207,6 +4207,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>a188df45-08ba-4535-8ce2-71f3990d8879</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>MatrixInitiative</type>
 				<target />
 				<exclude />
@@ -4258,6 +4275,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>bc4cddca-9586-44cc-842c-2cf546a1087e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Skill</type>
 				<target>Running</target>
 				<exclude />
@@ -4289,40 +4323,6 @@
 				<custom>False</custom>
 				<source>ArmorMod</source>
 				<sourceguid>e8ef780b-86e3-44f1-b2e0-c55d62f769a9</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>bc4cddca-9586-44cc-842c-2cf546a1087e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>a188df45-08ba-4535-8ce2-71f3990d8879</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

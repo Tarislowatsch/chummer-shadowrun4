@@ -2898,7 +2898,7 @@
 		<improvements>
 			<improvement>
 				<type>Text</type>
-				<target>Wolf</target>
+				<target>Fire Spirits</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -2909,8 +2909,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Spell</source>
-				<sourceguid>a5682573-a2f9-4180-a139-665bd7bf8058</sourceguid>
+				<source>Quality</source>
+				<sourceguid>0284e6de-22bc-4dbd-9373-60e001969651</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2948,40 +2948,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Pollutants</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>cb08360a-ad35-461d-bea0-b9c1ff01b721</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Fire Spirits</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>0284e6de-22bc-4dbd-9373-60e001969651</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>CMThreshold</type>
 				<target />
 				<exclude />
@@ -2999,6 +2965,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Text</type>
+				<target>Pollutants</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>cb08360a-ad35-461d-bea0-b9c1ff01b721</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
@@ -3065,6 +3048,23 @@
 				<source>ArmorEncumbrance</source>
 				<sourceguid />
 				<sourcename>Impact Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Wolf</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Spell</source>
+				<sourceguid>a5682573-a2f9-4180-a139-665bd7bf8058</sourceguid>
+				<sourcename />
 			</improvement>
 		</improvements>
 	</character>

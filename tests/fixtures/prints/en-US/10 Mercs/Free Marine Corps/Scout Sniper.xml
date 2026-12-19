@@ -3346,6 +3346,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>058ea94b-6ec5-4461-a0da-019a82efd1a3</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
@@ -3377,23 +3394,6 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>4874a55d-c852-408b-b131-a82e59a0a4e8</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>058ea94b-6ec5-4461-a0da-019a82efd1a3</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

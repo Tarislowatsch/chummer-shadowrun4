@@ -4920,40 +4920,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enableattribute</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>93436fc5-5d8f-41fc-970e-ae9895b03495</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>SpecialTab</type>
-				<target>Adept</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enabletab</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>93436fc5-5d8f-41fc-970e-ae9895b03495</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>FreePositiveQualities</type>
 				<target />
 				<exclude />
@@ -5010,20 +4976,71 @@
 				<exclude />
 				<value>0</value>
 				<min>0</min>
-				<max>6</max>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enableattribute</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>93436fc5-5d8f-41fc-970e-ae9895b03495</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Adept</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>93436fc5-5d8f-41fc-970e-ae9895b03495</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedDV</type>
+				<target />
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Initiation</source>
-				<sourceguid />
-				<sourcename>Initiation</sourcename>
+				<source>Power</source>
+				<sourceguid>356c7826-d103-4108-8ae7-6b0c9c3d6b19</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Short Sword</target>
+				<type>Skill</type>
+				<target>Palming</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>535a5231-3971-43a5-b34a-5bd152954e10</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedDVPhysical</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -5034,8 +5051,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Metamagic</source>
-				<sourceguid>e6720dd6-b2e1-4f8b-8944-0b23367d0399</sourceguid>
+				<source>Power</source>
+				<sourceguid>77e0c618-e242-4c42-a775-a9908dd32472</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5090,8 +5107,25 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>UnarmedDVPhysical</type>
+				<type>Smartlink</type>
 				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>42688235-5ecb-4593-8b53-658e02e3acbf</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Cougar Fine Blade</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -5102,15 +5136,15 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>77e0c618-e242-4c42-a775-a9908dd32472</sourceguid>
+				<source>Gear</source>
+				<sourceguid>718ca8a8-f6b7-4bea-9070-332430382436</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Skill</type>
-				<target>Palming</target>
+				<type>Text</type>
+				<target>Cougar Fine Blade</target>
 				<exclude />
-				<value>1</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -5119,8 +5153,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>535a5231-3971-43a5-b34a-5bd152954e10</sourceguid>
+				<source>Gear</source>
+				<sourceguid>718ca8a8-f6b7-4bea-9070-332430382436</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5137,7 +5171,58 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Gear</source>
-				<sourceguid>42688235-5ecb-4593-8b53-658e02e3acbf</sourceguid>
+				<sourceguid>d437d548-6b92-412f-91c5-287701965691</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>dcd8bd6f-d206-4a82-94d1-7884157bb23f</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>6</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Short Sword</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metamagic</source>
+				<sourceguid>e6720dd6-b2e1-4f8b-8944-0b23367d0399</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -5172,91 +5257,6 @@
 				<custom>False</custom>
 				<source>ArmorMod</source>
 				<sourceguid>c97f2488-3f08-4f20-acc7-309b792c01fc</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>dcd8bd6f-d206-4a82-94d1-7884157bb23f</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>d437d548-6b92-412f-91c5-287701965691</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Cougar Fine Blade</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>718ca8a8-f6b7-4bea-9070-332430382436</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Cougar Fine Blade</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>718ca8a8-f6b7-4bea-9070-332430382436</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>UnarmedDV</type>
-				<target />
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Power</source>
-				<sourceguid>356c7826-d103-4108-8ae7-6b0c9c3d6b19</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

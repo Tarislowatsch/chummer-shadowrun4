@@ -4615,6 +4615,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Skillwire</type>
+				<target />
+				<exclude />
+				<value>5</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>22bbceb5-0122-4d35-ac84-ffb3e923a657</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
@@ -4632,20 +4649,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Skillwire</type>
+				<type>Smartlink</type>
 				<target />
 				<exclude />
-				<value>5</value>
+				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>smartlink</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Cyberware</source>
-				<sourceguid>22bbceb5-0122-4d35-ac84-ffb3e923a657</sourceguid>
+				<sourceguid>452fcbe3-4912-435a-997a-de1578894ebb</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4666,21 +4683,38 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
+				<type>Attribute</type>
+				<target>AGI</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>0</aug>
+				<aug>-2</aug>
 				<augmax>0</augmax>
-				<unique>smartlink</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>452fcbe3-4912-435a-997a-de1578894ebb</sourceguid>
-				<sourcename />
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
 			</improvement>
 			<improvement>
 				<type>MatrixInitiative</type>
@@ -4749,40 +4783,6 @@
 				<source>Gear</source>
 				<sourceguid>6057d7f5-3fee-4066-bb2a-8cae29f49071</sourceguid>
 				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>-2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>-2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
 			</improvement>
 			<improvement>
 				<type>Attribute</type>

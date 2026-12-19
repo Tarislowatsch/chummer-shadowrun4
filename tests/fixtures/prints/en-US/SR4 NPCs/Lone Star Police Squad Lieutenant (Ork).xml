@@ -2480,23 +2480,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>PhysicalCM</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>e86cf231-4229-4b39-b708-ef29c82e6840</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>BallisticArmor</type>
 				<target />
 				<exclude />
@@ -2528,6 +2511,23 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>c36a4a7f-c853-4680-8177-e0d959f21229</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>PhysicalCM</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>e86cf231-4229-4b39-b708-ef29c82e6840</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

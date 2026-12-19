@@ -3085,7 +3085,7 @@
 		<improvements>
 			<improvement>
 				<type>Text</type>
-				<target>Drivers</target>
+				<target>Chosen Location</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3096,8 +3096,25 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>7d83d534-64fb-47cb-af2b-00ab82bfe594</sourceguid>
+				<source>Quality</source>
+				<sourceguid>3b87b100-4c50-4bc3-8b99-2f74788864d3</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Uneducated</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>c7316fe5-025c-489f-b745-371b00f31fa0</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3152,25 +3169,8 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Uneducated</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>c7316fe5-025c-489f-b745-371b00f31fa0</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Text</type>
-				<target>Chosen Location</target>
+				<target>Drivers</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3181,8 +3181,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>3b87b100-4c50-4bc3-8b99-2f74788864d3</sourceguid>
+				<source>Gear</source>
+				<sourceguid>7d83d534-64fb-47cb-af2b-00ab82bfe594</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>

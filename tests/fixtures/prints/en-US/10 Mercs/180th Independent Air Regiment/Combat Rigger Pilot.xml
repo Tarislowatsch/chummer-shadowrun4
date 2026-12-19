@@ -2553,6 +2553,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>6ead3611-2ca6-4482-872b-d45a65d07244</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>MatrixInitiativePass</type>
 				<target />
 				<exclude />
@@ -2584,23 +2601,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>7d4486bf-c9a3-44ee-9dca-292bac401071</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique>precedence1</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>6ead3611-2ca6-4482-872b-d45a65d07244</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

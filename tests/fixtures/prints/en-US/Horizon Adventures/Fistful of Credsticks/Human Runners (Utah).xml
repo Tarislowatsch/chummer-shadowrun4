@@ -2708,23 +2708,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>c2b53875-bff4-47b7-b0c6-8e4889c5a94e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Attribute</type>
 				<target>AGI</target>
 				<exclude />
@@ -2757,6 +2740,23 @@
 				<source>ArmorEncumbrance</source>
 				<sourceguid />
 				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>c2b53875-bff4-47b7-b0c6-8e4889c5a94e</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>Attribute</type>

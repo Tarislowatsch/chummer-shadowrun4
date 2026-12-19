@@ -3832,6 +3832,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>2f27760b-6828-42c7-9c94-427ab929c181</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Skill</type>
 				<target>Running</target>
 				<exclude />
@@ -3863,23 +3880,6 @@
 				<custom>False</custom>
 				<source>ArmorMod</source>
 				<sourceguid>d4766448-e765-4a2e-882e-4b746819d361</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>2f27760b-6828-42c7-9c94-427ab929c181</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

@@ -3846,40 +3846,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Skill</type>
-				<target>Pistols</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>1</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>7e6cf26b-14ad-41fc-ac77-c8212d96fb08</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Perception</target>
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>de7eb9f3-368a-4f51-bb72-d5017517b664</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Text</type>
 				<target />
 				<exclude />
@@ -3932,6 +3898,40 @@
 			</improvement>
 			<improvement>
 				<type>Skill</type>
+				<target>Pistols</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>7e6cf26b-14ad-41fc-ac77-c8212d96fb08</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Perception</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>de7eb9f3-368a-4f51-bb72-d5017517b664</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
 				<target>Perception</target>
 				<exclude />
 				<value>3</value>
@@ -3945,6 +3945,23 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>46738904-813e-4938-a62b-aa654dd66b85</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>eeaf28a5-dae7-4beb-9cec-429fd8fd335b</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3965,23 +3982,6 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>89e572b6-9fd1-4149-93c8-bb0f85559459</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Skill</type>
 				<target>Pistols</target>
 				<exclude />
@@ -3996,6 +3996,23 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>6846916c-90df-402f-b6e3-712ce52b2701</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>89e572b6-9fd1-4149-93c8-bb0f85559459</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4030,23 +4047,6 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>8cf60322-39e6-4222-b721-491fdb0ba5fb</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Concealability</type>
-				<target />
-				<exclude />
-				<value>-2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Armor</source>
-				<sourceguid>adcb9889-0d96-4501-bd30-6e98af8c9214</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4101,20 +4101,20 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Smartlink</type>
+				<type>Concealability</type>
 				<target />
 				<exclude />
-				<value>0</value>
+				<value>-2</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>smartlink</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>eeaf28a5-dae7-4beb-9cec-429fd8fd335b</sourceguid>
+				<source>Armor</source>
+				<sourceguid>adcb9889-0d96-4501-bd30-6e98af8c9214</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

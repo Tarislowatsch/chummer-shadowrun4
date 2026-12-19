@@ -2354,6 +2354,23 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Text</type>
+				<target>Corporate Facility</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>ccd3581b-19a7-4b31-8fdc-9b840046f697</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>BallisticArmor</type>
 				<target />
 				<exclude />
@@ -2403,23 +2420,6 @@
 				<source>Metatype</source>
 				<sourceguid />
 				<sourcename>Troll</sourcename>
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Corporate Facility</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>ccd3581b-19a7-4b31-8fdc-9b840046f697</sourceguid>
-				<sourcename />
 			</improvement>
 		</improvements>
 	</character>

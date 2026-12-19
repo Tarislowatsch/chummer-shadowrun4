@@ -112,7 +112,8 @@ For example, `spells|spell|Combat|Manabolt`.
 
 `improvements` in `character` lists every effect on the character, one
 `improvement` each. Choices are resolved: a bonus to a skill of the user's
-choice names that skill.
+choice names that skill. They are grouped by `source`, in the order of the table
+under [Sources](#sources), and then by the entry that grants them.
 
 **The other values in the print already include the improvements.** Use the list
 to show or switch single effects, not to add them to a total.

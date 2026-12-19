@@ -3459,23 +3459,6 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>smartlink</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>9400e813-be25-45bc-bc52-5c6a5e4737fd</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Attribute</type>
 				<target>REA</target>
 				<exclude />
@@ -3539,42 +3522,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>d43ab670-cd31-41d3-8b93-06ebef62d541</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Running</target>
-				<exclude />
-				<value>3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorMod</source>
-				<sourceguid>2f0d7bcc-4f5f-464e-a016-505390ae0ee3</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>ArmorEncumbrancePenalty</type>
-				<target />
-				<exclude />
-				<value>-3</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorMod</source>
-				<sourceguid>2f0d7bcc-4f5f-464e-a016-505390ae0ee3</sourceguid>
+				<source>Cyberware</source>
+				<sourceguid>9400e813-be25-45bc-bc52-5c6a5e4737fd</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3626,6 +3575,57 @@
 				<custom>False</custom>
 				<source>Gear</source>
 				<sourceguid>5ca3444f-f99a-471d-abd7-e757230c307b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>d43ab670-cd31-41d3-8b93-06ebef62d541</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Running</target>
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorMod</source>
+				<sourceguid>2f0d7bcc-4f5f-464e-a016-505390ae0ee3</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>ArmorEncumbrancePenalty</type>
+				<target />
+				<exclude />
+				<value>-3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorMod</source>
+				<sourceguid>2f0d7bcc-4f5f-464e-a016-505390ae0ee3</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

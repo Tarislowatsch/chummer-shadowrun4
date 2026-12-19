@@ -2177,7 +2177,9 @@ namespace Chummer
 
 			// <improvements>
 			objWriter.WriteStartElement("improvements");
-			foreach (Improvement objImprovement in _lstImprovements)
+			// The forms move recalculated improvements to the end: their print must not differ.
+			foreach (Improvement objImprovement in _lstImprovements.OrderBy(objEntry => objEntry.ImproveSource)
+				.ThenBy(objEntry => objEntry.SourceName, StringComparer.Ordinal))
 			{
 				objImprovement.Print(objWriter);
 			}

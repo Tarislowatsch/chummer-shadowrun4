@@ -3895,23 +3895,6 @@
 				<sourcename>Troll</sourcename>
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>LOG</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>1</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Bioware</source>
-				<sourceguid>1395cb31-dc10-4610-8e79-3ba0fd836940</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Smartlink</type>
 				<target />
 				<exclude />
@@ -3930,7 +3913,58 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>STR</target>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>5b7c6feb-2a1f-4410-b0eb-e2435bdb7862</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>5b7c6feb-2a1f-4410-b0eb-e2435bdb7862</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>7c898b83-0db8-4669-9b03-d969a70880c0</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>LOG</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3942,7 +3976,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Bioware</source>
-				<sourceguid>214439f1-add6-4a81-bc7e-5d5dea8f11e1</sourceguid>
+				<sourceguid>1395cb31-dc10-4610-8e79-3ba0fd836940</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3981,19 +4015,19 @@
 			</improvement>
 			<improvement>
 				<type>Attribute</type>
-				<target>REA</target>
+				<target>STR</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>2</aug>
+				<aug>1</aug>
 				<augmax>0</augmax>
-				<unique>precedence1</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>7c898b83-0db8-4669-9b03-d969a70880c0</sourceguid>
+				<source>Bioware</source>
+				<sourceguid>214439f1-add6-4a81-bc7e-5d5dea8f11e1</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -4011,40 +4045,6 @@
 				<custom>False</custom>
 				<source>Bioware</source>
 				<sourceguid>5819e863-08e8-4374-9b3f-6006611b6cfb</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique>precedence1</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>5b7c6feb-2a1f-4410-b0eb-e2435bdb7862</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>InitiativePass</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>initiativepass</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>5b7c6feb-2a1f-4410-b0eb-e2435bdb7862</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

@@ -3628,6 +3628,40 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Text</type>
+				<target>John</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>2938e6aa-eb72-4997-a47c-ed4fe73acd89</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Doug</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>45e04b52-5866-481f-9e17-b602c17d372e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>MatrixInitiative</type>
 				<target />
 				<exclude />
@@ -3663,7 +3697,7 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
-				<target>John</target>
+				<target>Eddie</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3675,7 +3709,7 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Gear</source>
-				<sourceguid>2938e6aa-eb72-4997-a47c-ed4fe73acd89</sourceguid>
+				<sourceguid>eb6d44e7-5e8d-49f3-8c9a-7074a20586bf</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3693,40 +3727,6 @@
 				<custom>False</custom>
 				<source>Gear</source>
 				<sourceguid>ff1582a9-8bdf-49fa-aff7-7ea75681ea38</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Doug</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>45e04b52-5866-481f-9e17-b602c17d372e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Eddie</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>eb6d44e7-5e8d-49f3-8c9a-7074a20586bf</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

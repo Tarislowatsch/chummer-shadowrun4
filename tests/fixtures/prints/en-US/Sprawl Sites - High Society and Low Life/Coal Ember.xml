@@ -3155,6 +3155,23 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>09eeb163-3bc6-4f72-b15d-41b2089bb37a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>Smartlink</type>
 				<target />
 				<exclude />
@@ -3219,23 +3236,6 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Cyberware</source>
-				<sourceguid>09eeb163-3bc6-4f72-b15d-41b2089bb37a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>2</aug>
-				<augmax>0</augmax>
-				<unique>precedence1</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
 				<sourceguid>ac601cdb-1077-4b7d-b22a-30cfa1dbb28a</sourceguid>
 				<sourcename />
 			</improvement>
@@ -3254,23 +3254,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>ac601cdb-1077-4b7d-b22a-30cfa1dbb28a</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>79e83602-4e74-474d-8abc-41dcae4f11eb</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3306,6 +3289,23 @@
 				<source>ArmorEncumbrance</source>
 				<sourceguid />
 				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>79e83602-4e74-474d-8abc-41dcae4f11eb</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>Attribute</type>

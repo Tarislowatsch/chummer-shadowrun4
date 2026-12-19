@@ -3173,6 +3173,40 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Text</type>
+				<target>BTL</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>0393db4a-c07f-4c59-8738-dc6a67606a58</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Chosen Location</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>54dda5b2-4a0b-41f3-b425-df8b33628c9e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>BallisticArmor</type>
 				<target />
 				<exclude />
@@ -3258,10 +3292,10 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>John</target>
+				<type>MatrixInitiative</type>
+				<target />
 				<exclude />
-				<value>0</value>
+				<value>1</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
@@ -3271,7 +3305,24 @@
 				<enabled>True</enabled>
 				<custom>False</custom>
 				<source>Gear</source>
-				<sourceguid>d5764569-ec4c-4fce-be7c-bfddda00e700</sourceguid>
+				<sourceguid>2a7fe0ac-d894-446a-b748-67a7d5b5973d</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>MatrixInitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>2a7fe0ac-d894-446a-b748-67a7d5b5973d</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3309,42 +3360,8 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>MatrixInitiative</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>2a7fe0ac-d894-446a-b748-67a7d5b5973d</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>MatrixInitiativePass</type>
-				<target />
-				<exclude />
-				<value>2</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>2a7fe0ac-d894-446a-b748-67a7d5b5973d</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
 				<type>Text</type>
-				<target>BTL</target>
+				<target>John</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
@@ -3355,25 +3372,8 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>0393db4a-c07f-4c59-8738-dc6a67606a58</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
-				<target>Chosen Location</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>54dda5b2-4a0b-41f3-b425-df8b33628c9e</sourceguid>
+				<source>Gear</source>
+				<sourceguid>d5764569-ec4c-4fce-be7c-bfddda00e700</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

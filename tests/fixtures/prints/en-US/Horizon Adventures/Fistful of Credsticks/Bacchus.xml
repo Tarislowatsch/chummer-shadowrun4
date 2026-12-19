@@ -2713,6 +2713,91 @@
 		<critterpowers />
 		<improvements>
 			<improvement>
+				<type>Skill</type>
+				<target>Gymnastics</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>1384f0b4-a90b-4008-9028-297e596b4750</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>MovementPercent</type>
+				<target />
+				<exclude />
+				<value>25</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>1384f0b4-a90b-4008-9028-297e596b4750</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>PhysicalCM</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>273752ca-827a-48b1-9e0d-3d39dce22c6d</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Gymnastics</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>70c670da-2a6c-41a0-9f86-f29b2402eb9e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>MovementPercent</type>
+				<target />
+				<exclude />
+				<value>25</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>70c670da-2a6c-41a0-9f86-f29b2402eb9e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
 				<type>MatrixInitiativePass</type>
 				<target />
 				<exclude />
@@ -2727,6 +2812,23 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>718d8131-b019-409e-adee-e7ecd324d3a3</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>PhysicalCM</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>8e992fe0-243f-40f6-8586-1c2d18bae865</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -2761,108 +2863,6 @@
 				<custom>False</custom>
 				<source>Cyberware</source>
 				<sourceguid>bc873a60-6e42-4ca2-80a1-c9ee8adda804</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>PhysicalCM</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>8e992fe0-243f-40f6-8586-1c2d18bae865</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>PhysicalCM</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>273752ca-827a-48b1-9e0d-3d39dce22c6d</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Gymnastics</target>
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>1384f0b4-a90b-4008-9028-297e596b4750</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>MovementPercent</type>
-				<target />
-				<exclude />
-				<value>25</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>1384f0b4-a90b-4008-9028-297e596b4750</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Skill</type>
-				<target>Gymnastics</target>
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>70c670da-2a6c-41a0-9f86-f29b2402eb9e</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>MovementPercent</type>
-				<target />
-				<exclude />
-				<value>25</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Cyberware</source>
-				<sourceguid>70c670da-2a6c-41a0-9f86-f29b2402eb9e</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>

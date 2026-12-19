@@ -3642,41 +3642,24 @@
 		</critterpowers>
 		<improvements>
 			<improvement>
-				<type>Attribute</type>
-				<target>MAG</target>
+				<type>Uncouth</type>
+				<target />
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>enableattribute</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Centaur</sourcename>
+				<source>Quality</source>
+				<sourceguid>435bf592-eb8f-4253-a8e0-d0ebccaa28b9</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
-				<type>SpecialTab</type>
-				<target>Critter</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique>enabletab</unique>
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Centaur</sourcename>
-			</improvement>
-			<improvement>
-				<type>Reach</type>
+				<type>Notoriety</type>
 				<target />
 				<exclude />
 				<value>1</value>
@@ -3688,26 +3671,9 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Centaur</sourcename>
-			</improvement>
-			<improvement>
-				<type>LifestyleCost</type>
-				<target />
-				<exclude />
-				<value>50</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Centaur</sourcename>
+				<source>Quality</source>
+				<sourceguid>435bf592-eb8f-4253-a8e0-d0ebccaa28b9</sourceguid>
+				<sourcename />
 			</improvement>
 			<improvement>
 				<type>Uncouth</type>
@@ -3778,58 +3744,41 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Low-Light Vision, Thermographic Vision</target>
+				<type>Attribute</type>
+				<target>MAG</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>enableattribute</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>9f8b23af-dcce-4880-86d0-030ee91ba2c2</sourceguid>
-				<sourcename />
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Centaur</sourcename>
 			</improvement>
 			<improvement>
-				<type>Text</type>
-				<target>Kick: DV (STR/2)P, AP 0</target>
+				<type>SpecialTab</type>
+				<target>Critter</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique />
+				<unique>enabletab</unique>
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>5be0157b-fa4d-4750-b7e5-d30274d81c5a</sourceguid>
-				<sourcename />
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Centaur</sourcename>
 			</improvement>
 			<improvement>
-				<type>Uncouth</type>
-				<target />
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>435bf592-eb8f-4253-a8e0-d0ebccaa28b9</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Notoriety</type>
+				<type>Reach</type>
 				<target />
 				<exclude />
 				<value>1</value>
@@ -3841,8 +3790,76 @@
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Quality</source>
-				<sourceguid>435bf592-eb8f-4253-a8e0-d0ebccaa28b9</sourceguid>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Centaur</sourcename>
+			</improvement>
+			<improvement>
+				<type>LifestyleCost</type>
+				<target />
+				<exclude />
+				<value>50</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Centaur</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorEncumbrance</source>
+				<sourceguid />
+				<sourcename>Ballistic Encumbrance</sourcename>
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>af9bbfad-d9c9-4faf-b50b-136e285a1d36</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
@@ -3880,55 +3897,38 @@
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Smartlink</type>
-				<target />
+				<type>Text</type>
+				<target>Kick: DV (STR/2)P, AP 0</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
 				<aug>0</aug>
 				<augmax>0</augmax>
-				<unique>smartlink</unique>
+				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>Gear</source>
-				<sourceguid>af9bbfad-d9c9-4faf-b50b-136e285a1d36</sourceguid>
+				<source>CritterPower</source>
+				<sourceguid>5be0157b-fa4d-4750-b7e5-d30274d81c5a</sourceguid>
 				<sourcename />
 			</improvement>
 			<improvement>
-				<type>Attribute</type>
-				<target>AGI</target>
+				<type>Text</type>
+				<target>Low-Light Vision, Thermographic Vision</target>
 				<exclude />
 				<value>0</value>
 				<min>0</min>
 				<max>0</max>
-				<aug>-2</aug>
+				<aug>0</aug>
 				<augmax>0</augmax>
 				<unique />
 				<addtorating>False</addtorating>
 				<enabled>True</enabled>
 				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
-			</improvement>
-			<improvement>
-				<type>Attribute</type>
-				<target>REA</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>-2</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>ArmorEncumbrance</source>
-				<sourceguid />
-				<sourcename>Ballistic Encumbrance</sourcename>
+				<source>CritterPower</source>
+				<sourceguid>9f8b23af-dcce-4880-86d0-030ee91ba2c2</sourceguid>
+				<sourcename />
 			</improvement>
 		</improvements>
 	</character>

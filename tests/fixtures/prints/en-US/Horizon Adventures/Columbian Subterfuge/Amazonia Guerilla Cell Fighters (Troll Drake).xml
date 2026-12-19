@@ -2294,57 +2294,6 @@
 		</critterpowers>
 		<improvements>
 			<improvement>
-				<type>BallisticArmor</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Troll</sourcename>
-			</improvement>
-			<improvement>
-				<type>ImpactArmor</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Troll</sourcename>
-			</improvement>
-			<improvement>
-				<type>Reach</type>
-				<target />
-				<exclude />
-				<value>1</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>Metatype</source>
-				<sourceguid />
-				<sourcename>Troll</sourcename>
-			</improvement>
-			<improvement>
 				<type>Attribute</type>
 				<target>MAG</target>
 				<exclude />
@@ -2396,6 +2345,57 @@
 				<sourcename />
 			</improvement>
 			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
+			</improvement>
+			<improvement>
+				<type>Reach</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
+			</improvement>
+			<improvement>
 				<type>Text</type>
 				<target>Fire</target>
 				<exclude />
@@ -2414,23 +2414,6 @@
 			</improvement>
 			<improvement>
 				<type>Text</type>
-				<target>Hearing, Low-Light Vision, Smell, Thermographic Sense</target>
-				<exclude />
-				<value>0</value>
-				<min>0</min>
-				<max>0</max>
-				<aug>0</aug>
-				<augmax>0</augmax>
-				<unique />
-				<addtorating>False</addtorating>
-				<enabled>True</enabled>
-				<custom>False</custom>
-				<source>CritterPower</source>
-				<sourceguid>9ccd43d7-ad47-4fac-b1e7-31221bf0faac</sourceguid>
-				<sourcename />
-			</improvement>
-			<improvement>
-				<type>Text</type>
 				<target>Bite/Claw DV 8P AP 0</target>
 				<exclude />
 				<value>0</value>
@@ -2444,6 +2427,23 @@
 				<custom>False</custom>
 				<source>CritterPower</source>
 				<sourceguid>2548f4a5-8ca2-45d1-a9a6-1380719f9a2b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Hearing, Low-Light Vision, Smell, Thermographic Sense</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>9ccd43d7-ad47-4fac-b1e7-31221bf0faac</sourceguid>
 				<sourcename />
 			</improvement>
 		</improvements>
