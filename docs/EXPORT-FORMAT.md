@@ -126,6 +126,9 @@ the weapon. `2x50(d) or belt` gives two of them.
 - **`ammoslot1_guid` to `ammoslot4_guid`** are the `guid` of the `gear` loaded in
   the slot. They are empty when the slot is empty or the gear is gone, so the gear
   is always in the same print.
+- **`ammoslot1_remaining` to `ammoslot4_remaining`** are the rounds left in the slot.
+  A slot can have rounds without a `guid`, such as one fed by an external source.
+  The rounds are not in the `qty` of the gear: reloading takes them out.
 
 ## Spells
 
@@ -456,4 +459,4 @@ has the `sourceguid`.
 | 4 | `improvements` |
 | 5 | an `_english` element next to every translated field but those of spells, `drainattributes`; the Living Persona is the same in every program language |
 | 6 | in `spell` an `_english` element next to every translated field, `rangecode`, `area`, `drainbase`, `drainoffset`, `limited` and `extended` |
-| 7 | in `weapon` `ammooptions`, `activeammoslot` and `ammoslot1_guid` to `ammoslot4_guid` |
+| 7 | in `weapon` `ammooptions`, `activeammoslot`, `ammoslot1_guid` to `ammoslot4_guid` and `ammoslot1_remaining` to `ammoslot4_remaining` |

@@ -3045,15 +3045,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
 				<notes />
 			</weapon>
@@ -3216,15 +3220,19 @@
 						<ammoslot1>Ammo: Regular Ammo</ammoslot1>
 						<ammoslot1_english>Ammo: Regular Ammo</ammoslot1_english>
 						<ammoslot1_guid>05b0ea86-55ce-4cf5-aa15-cacb902206ca</ammoslot1_guid>
+						<ammoslot1_remaining>5</ammoslot1_remaining>
 						<ammoslot2 />
 						<ammoslot2_english />
 						<ammoslot2_guid />
+						<ammoslot2_remaining>0</ammoslot2_remaining>
 						<ammoslot3 />
 						<ammoslot3_english />
 						<ammoslot3_guid />
+						<ammoslot3_remaining>0</ammoslot3_remaining>
 						<ammoslot4 />
 						<ammoslot4_english />
 						<ammoslot4_guid />
+						<ammoslot4_remaining>0</ammoslot4_remaining>
 						<dicepool>8</dicepool>
 						<notes />
 					</weapon>
@@ -3235,15 +3243,19 @@
 				<ammoslot1>Ammo: APDS</ammoslot1>
 				<ammoslot1_english>Ammo: APDS</ammoslot1_english>
 				<ammoslot1_guid>666e6636-2250-472c-8a2e-82c41092018a</ammoslot1_guid>
+				<ammoslot1_remaining>30</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3379,15 +3391,19 @@
 				<ammoslot1>Ammo: Regular Ammo</ammoslot1>
 				<ammoslot1_english>Ammo: Regular Ammo</ammoslot1_english>
 				<ammoslot1_guid>2b6eb6e9-57f6-44cb-bd05-fe8b986e2247</ammoslot1_guid>
+				<ammoslot1_remaining>12</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3435,15 +3451,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
 				<notes />
 			</weapon>

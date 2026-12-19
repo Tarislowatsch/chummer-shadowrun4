@@ -2936,15 +2936,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3125,15 +3129,19 @@
 						<ammoslot1>Minigrenade: Flash-Bang</ammoslot1>
 						<ammoslot1_english>Minigrenade: Flash-Bang</ammoslot1_english>
 						<ammoslot1_guid>250b9adc-53f0-4948-80e3-7af3d1f5519e</ammoslot1_guid>
+						<ammoslot1_remaining>2</ammoslot1_remaining>
 						<ammoslot2 />
 						<ammoslot2_english />
 						<ammoslot2_guid />
+						<ammoslot2_remaining>0</ammoslot2_remaining>
 						<ammoslot3 />
 						<ammoslot3_english />
 						<ammoslot3_guid />
+						<ammoslot3_remaining>0</ammoslot3_remaining>
 						<ammoslot4 />
 						<ammoslot4_english />
 						<ammoslot4_guid />
+						<ammoslot4_remaining>0</ammoslot4_remaining>
 						<dicepool>5</dicepool>
 						<notes />
 					</weapon>
@@ -3144,15 +3152,19 @@
 				<ammoslot1>Ammo: EX-Explosive Rounds</ammoslot1>
 				<ammoslot1_english>Ammo: EX-Explosive Rounds</ammoslot1_english>
 				<ammoslot1_guid>04ad8747-683d-4c68-8dc6-0f3d67708e4b</ammoslot1_guid>
+				<ammoslot1_remaining>42</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3248,15 +3260,19 @@
 				<ammoslot1>Ammo: Regular Ammo</ammoslot1>
 				<ammoslot1_english>Ammo: Regular Ammo</ammoslot1_english>
 				<ammoslot1_guid>781d3e8b-5248-42ac-a36d-b63a40e6c161</ammoslot1_guid>
+				<ammoslot1_remaining>36</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3352,15 +3368,19 @@
 				<ammoslot1>Ammo: Explosive Rounds</ammoslot1>
 				<ammoslot1_english>Ammo: Explosive Rounds</ammoslot1_english>
 				<ammoslot1_guid>e85bee57-5ac5-4bde-988c-dc7b64735164</ammoslot1_guid>
+				<ammoslot1_remaining>14</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes>Attuned</notes>
 			</weapon>
@@ -3430,15 +3450,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>14</dicepool>
 				<notes />
 			</weapon>
@@ -3492,15 +3516,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3548,15 +3576,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3604,15 +3636,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3660,15 +3696,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>

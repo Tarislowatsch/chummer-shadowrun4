@@ -2528,15 +2528,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -2632,15 +2636,19 @@
 				<ammoslot1>Ammo: Regular Ammo</ammoslot1>
 				<ammoslot1_english>Ammo: Regular Ammo</ammoslot1_english>
 				<ammoslot1_guid>32583093-472b-45c6-b25b-f4da3c064da4</ammoslot1_guid>
+				<ammoslot1_remaining>36</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>11</dicepool>
 				<notes />
 			</weapon>
@@ -2738,15 +2746,19 @@
 				<ammoslot1>Ammo: Regular Ammo</ammoslot1>
 				<ammoslot1_english>Ammo: Regular Ammo</ammoslot1_english>
 				<ammoslot1_guid>9f8edc01-6eb2-4afd-87ba-165618812322</ammoslot1_guid>
+				<ammoslot1_remaining>10</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>11</dicepool>
 				<notes />
 			</weapon>
@@ -2794,15 +2806,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>

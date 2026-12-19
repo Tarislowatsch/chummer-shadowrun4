@@ -2469,15 +2469,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
 				<notes />
 			</weapon>
@@ -2525,15 +2529,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
 				<notes />
 			</weapon>
@@ -2654,15 +2662,19 @@
 						<ammoslot1 />
 						<ammoslot1_english />
 						<ammoslot1_guid />
+						<ammoslot1_remaining>0</ammoslot1_remaining>
 						<ammoslot2 />
 						<ammoslot2_english />
 						<ammoslot2_guid />
+						<ammoslot2_remaining>0</ammoslot2_remaining>
 						<ammoslot3 />
 						<ammoslot3_english />
 						<ammoslot3_guid />
+						<ammoslot3_remaining>0</ammoslot3_remaining>
 						<ammoslot4 />
 						<ammoslot4_english />
 						<ammoslot4_guid />
+						<ammoslot4_remaining>0</ammoslot4_remaining>
 						<dicepool>7</dicepool>
 						<notes />
 					</weapon>
@@ -2673,15 +2685,19 @@
 				<ammoslot1>Ammo: EX-Explosive Rounds</ammoslot1>
 				<ammoslot1_english>Ammo: EX-Explosive Rounds</ammoslot1_english>
 				<ammoslot1_guid>cc6d889e-d5d1-46e3-a479-000d073af9db</ammoslot1_guid>
+				<ammoslot1_remaining>42</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
 				<notes />
 			</weapon>
@@ -2819,15 +2835,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>7</dicepool>
 				<notes />
 			</weapon>
@@ -2903,15 +2923,19 @@
 				<ammoslot1>Ammo: Stick-n-Shock</ammoslot1>
 				<ammoslot1_english>Ammo: Stick-n-Shock</ammoslot1_english>
 				<ammoslot1_guid>da94fa9d-127e-4028-852a-9fb9c2dc3cab</ammoslot1_guid>
+				<ammoslot1_remaining>40</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
 				<notes />
 			</weapon>
@@ -2959,15 +2983,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
 				<notes />
 			</weapon>
@@ -3021,15 +3049,19 @@
 				<ammoslot1 />
 				<ammoslot1_english />
 				<ammoslot1_guid />
+				<ammoslot1_remaining>8</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
 				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
 				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
 				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
 				<notes />
 			</weapon>

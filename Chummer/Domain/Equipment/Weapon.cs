@@ -655,10 +655,10 @@ namespace Chummer
 
 			PrintAmmo(objWriter, "currentammo", FindAmmo(guiAmmo));
 			objWriter.WriteElementString("activeammoslot", _intActiveAmmoSlot.ToString());
-			PrintAmmoSlot(objWriter, "ammoslot1", _guiAmmoLoaded);
-			PrintAmmoSlot(objWriter, "ammoslot2", _guiAmmoLoaded2);
-			PrintAmmoSlot(objWriter, "ammoslot3", _guiAmmoLoaded3);
-			PrintAmmoSlot(objWriter, "ammoslot4", _guiAmmoLoaded4);
+			PrintAmmoSlot(objWriter, "ammoslot1", _guiAmmoLoaded, _intAmmoRemaining);
+			PrintAmmoSlot(objWriter, "ammoslot2", _guiAmmoLoaded2, _intAmmoRemaining2);
+			PrintAmmoSlot(objWriter, "ammoslot3", _guiAmmoLoaded3, _intAmmoRemaining3);
+			PrintAmmoSlot(objWriter, "ammoslot4", _guiAmmoLoaded4, _intAmmoRemaining4);
 
 			objWriter.WriteElementString("dicepool", DicePool);
 
@@ -689,13 +689,14 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Writes the name and the guid of the Ammo in a slot, empty if the print does not have it.
+		/// Writes the name and the guid of the Ammo in a slot, empty if the print does not have it, and the rounds left.
 		/// </summary>
-		private void PrintAmmoSlot(XmlTextWriter objWriter, string strElement, Guid guiAmmo)
+		private void PrintAmmoSlot(XmlTextWriter objWriter, string strElement, Guid guiAmmo, int intRemaining)
 		{
 			Gear objAmmo = FindAmmo(guiAmmo);
 			PrintAmmo(objWriter, strElement, objAmmo);
 			objWriter.WriteElementString(strElement + "_guid", objAmmo == null ? "" : objAmmo.InternalId);
+			objWriter.WriteElementString(strElement + "_remaining", intRemaining.ToString());
 		}
 
 		/// <summary>

@@ -79,6 +79,7 @@ namespace Chummer.GoldenMaster.Tests
 			XmlNode print = Print(weapon);
 
 			Assert.Equal(ammo.Select(gear => gear.InternalId), Slots(print));
+			Assert.Equal(new[] { "10", "20", "30", "40" }, Slots(print, "remaining"));
 			Assert.Equal("3", print["activeammoslot"].InnerText);
 			Assert.Equal("Ammo 2", print["currentammo_english"].InnerText);
 		}
@@ -90,7 +91,10 @@ namespace Chummer.GoldenMaster.Tests
 			Gear[] ammo = Enumerable.Range(0, 4).Select(index => new Gear(character) { Name = "Ammo " + index }).ToArray();
 			character.Gear.Add(ammo[1]);
 
-			Assert.Equal(new[] { "", ammo[1].InternalId, "", "" }, Slots(Print(Loaded(character, ammo))));
+			XmlNode print = Print(Loaded(character, ammo));
+
+			Assert.Equal(new[] { "", ammo[1].InternalId, "", "" }, Slots(print));
+			Assert.Equal(new[] { "10", "20", "30", "40" }, Slots(print, "remaining"));
 		}
 
 		[Fact]
@@ -128,13 +132,14 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				weapon.ActiveAmmoSlot = slot;
 				weapon.AmmoLoaded = ammo[slot - 1].InternalId;
+				weapon.AmmoRemaining = slot * 10;
 			}
 			return weapon;
 		}
 
-		private static IEnumerable<string> Slots(XmlNode print)
+		private static IEnumerable<string> Slots(XmlNode print, string field = "guid")
 		{
-			return Enumerable.Range(1, 4).Select(slot => print["ammoslot" + slot + "_guid"].InnerText);
+			return Enumerable.Range(1, 4).Select(slot => print["ammoslot" + slot + "_" + field].InnerText);
 		}
 
 		private static string Options(Weapon weapon)
