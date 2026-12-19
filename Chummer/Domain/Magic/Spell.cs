@@ -215,7 +215,7 @@ namespace Chummer
 			objWriter.WriteElementString("duration", DisplayDuration);
 			objWriter.WriteElementString("dv", DisplayDV);
 			PrintSource(objWriter);
-			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
+			PrintExtra(objWriter, _strExtra);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

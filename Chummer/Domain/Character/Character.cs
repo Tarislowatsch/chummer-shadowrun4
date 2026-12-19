@@ -1573,7 +1573,7 @@ namespace Chummer
 			// <metavariant_sourceid />
 			objWriter.WriteElementString("metavariant_sourceid", strMetavariantKey);
 			// <movement />
-			objWriter.WriteElementString("movement", FullMovement());
+			objWriter.WriteTranslated("movement", FullMovement(LanguageManager.Instance.GetString("Label_OtherSwim"), LanguageManager.Instance.GetString("Label_OtherFly")), FullMovement("Swim:", "Fly:"));
 			// <movementwalk />
 			objWriter.WriteElementString("movementwalk", Movement);
 			// <movementswim />
@@ -1692,6 +1692,7 @@ namespace Chummer
 				int intDrain = Convert.ToInt32(nav.Evaluate(xprDrain)) + _objImprovementManager.ValueOf(Improvement.ImprovementType.DrainResistance);
 
 				objWriter.WriteElementString("drain", strDrainAtt + " (" + intDrain.ToString() + ")");
+				objWriter.WriteElementString("drainattributes", strDrainAtt);
 			}
 			strDrainAtt = TraditionList.DrainOf("streams.xml", _strTechnomancerStream);
 			if (strDrainAtt != "")
@@ -1712,6 +1713,7 @@ namespace Chummer
 				int intDrain = Convert.ToInt32(nav.Evaluate(xprDrain)) + _objImprovementManager.ValueOf(Improvement.ImprovementType.FadingResistance);
 
 				objWriter.WriteElementString("drain", strDrainAtt + " (" + intDrain.ToString() + ")");
+				objWriter.WriteElementString("drainattributes", strDrainAtt);
 			}
 
 			// <attributes>
@@ -1844,102 +1846,21 @@ namespace Chummer
 			// <carryweight />
 			objWriter.WriteElementString("carryweight", (_attSTR.TotalValue * 10).ToString());
 
-			// Staple on the alternate Leadership Skills.
-			Skill objLeadership = new Skill(this);
-			Skill objLeadershipCommand = new Skill(this);
-			Skill objLeadershipDirect = new Skill(this);
-
+			// Staple on the alternate Leadership and Arcana Skills.
+			List<Skill> lstVariants = new List<Skill>();
 			if (_objOptions.PrintLeadershipAlternates)
 			{
-				foreach (Skill objSkill in _lstSkills)
-				{
-					if (objSkill.Name == "Leadership")
-					{
-						objLeadership = objSkill;
-						break;
-					}
-				}
-
-				// Leadership, Command.
-				objLeadershipCommand.Name = objLeadership.DisplayName + ", " + LanguageManager.Instance.GetString("String_SkillCommand");
-				objLeadershipCommand.SkillGroup = objLeadership.SkillGroup;
-				objLeadershipCommand.SkillCategory = objLeadership.SkillCategory;
-				objLeadershipCommand.IsGrouped = objLeadership.IsGrouped;
-				objLeadershipCommand.Default = objLeadership.Default;
-				objLeadershipCommand.Rating = objLeadership.Rating;
-				objLeadershipCommand.RatingMaximum = objLeadership.RatingMaximum;
-				objLeadershipCommand.KnowledgeSkill = objLeadership.KnowledgeSkill;
-				objLeadershipCommand.ExoticSkill = objLeadership.ExoticSkill;
-				objLeadershipCommand.Specialization = objLeadership.Specialization;
-				objLeadershipCommand.Attribute = "LOG";
-				objLeadershipCommand.Source = objLeadership.Source;
-				objLeadershipCommand.Page = objLeadership.Page;
-				_lstSkills.Add(objLeadershipCommand);
-
-				// Leadership, Direct Fire
-				objLeadershipDirect.Name = objLeadership.DisplayName + ", " + LanguageManager.Instance.GetString("String_SkillDirectFire");
-				objLeadershipDirect.SkillGroup = objLeadership.SkillGroup;
-				objLeadershipDirect.SkillCategory = objLeadership.SkillCategory;
-				objLeadershipDirect.IsGrouped = objLeadership.IsGrouped;
-				objLeadershipDirect.Default = objLeadership.Default;
-				objLeadershipDirect.Rating = objLeadership.Rating;
-				objLeadershipDirect.RatingMaximum = objLeadership.RatingMaximum;
-				objLeadershipDirect.KnowledgeSkill = objLeadership.KnowledgeSkill;
-				objLeadershipDirect.ExoticSkill = objLeadership.ExoticSkill;
-				objLeadershipDirect.Specialization = objLeadership.Specialization;
-				objLeadershipDirect.Attribute = "INT";
-				objLeadershipDirect.Source = objLeadership.Source;
-				objLeadershipDirect.Page = objLeadership.Page;
-				_lstSkills.Add(objLeadershipDirect);
+				Skill objLeadership = _lstSkills.FirstOrDefault(objSkill => objSkill.Name == "Leadership") ?? new Skill(this);
+				lstVariants.Add(objLeadership.Variant("Command", LanguageManager.Instance.GetString("String_SkillCommand"), "LOG"));
+				lstVariants.Add(objLeadership.Variant("Direct Fire", LanguageManager.Instance.GetString("String_SkillDirectFire"), "INT"));
 			}
-
-			// Staple on the alternate Arcana Skills.
-			Skill objArcana = new Skill(this);
-			Skill objArcanaMetamagic = new Skill(this);
-			Skill objArcanaArtificing = new Skill(this);
-
 			if (_objOptions.PrintArcanaAlternates)
 			{
-				foreach (Skill objSkill in _lstSkills)
-				{
-					if (objSkill.Name == "Arcana")
-					{
-						objArcana = objSkill;
-						break;
-					}
-				}
-				// Arcana, Metamagic.
-				objArcanaMetamagic.Name = objArcana.DisplayName + ", " + LanguageManager.Instance.GetString("String_SkillMetamagic");
-				objArcanaMetamagic.SkillGroup = objArcana.SkillGroup;
-				objArcanaMetamagic.SkillCategory = objArcana.SkillCategory;
-				objArcanaMetamagic.IsGrouped = objArcana.IsGrouped;
-				objArcanaMetamagic.Default = objArcana.Default;
-				objArcanaMetamagic.Rating = objArcana.Rating;
-				objArcanaMetamagic.RatingMaximum = objArcana.RatingMaximum;
-				objArcanaMetamagic.KnowledgeSkill = objArcana.KnowledgeSkill;
-				objArcanaMetamagic.ExoticSkill = objArcana.ExoticSkill;
-				objArcanaMetamagic.Specialization = objArcana.Specialization;
-				objArcanaMetamagic.Attribute = "INT";
-				objArcanaMetamagic.Source = objArcana.Source;
-				objArcanaMetamagic.Page = objArcana.Page;
-				_lstSkills.Add(objArcanaMetamagic);
-
-				// Arcana, Artificing
-				objArcanaArtificing.Name = objArcana.DisplayName + ", " + LanguageManager.Instance.GetString("String_SkillArtificing");
-				objArcanaArtificing.SkillGroup = objArcana.SkillGroup;
-				objArcanaArtificing.SkillCategory = objArcana.SkillCategory;
-				objArcanaArtificing.IsGrouped = objArcana.IsGrouped;
-				objArcanaArtificing.Default = objArcana.Default;
-				objArcanaArtificing.Rating = objArcana.Rating;
-				objArcanaArtificing.RatingMaximum = objArcana.RatingMaximum;
-				objArcanaArtificing.KnowledgeSkill = objArcana.KnowledgeSkill;
-				objArcanaArtificing.ExoticSkill = objArcana.ExoticSkill;
-				objArcanaArtificing.Specialization = objArcana.Specialization;
-				objArcanaArtificing.Attribute = "MAG";
-				objArcanaArtificing.Source = objArcana.Source;
-				objArcanaArtificing.Page = objArcana.Page;
-				_lstSkills.Add(objArcanaArtificing);
+				Skill objArcana = _lstSkills.FirstOrDefault(objSkill => objSkill.Name == "Arcana") ?? new Skill(this);
+				lstVariants.Add(objArcana.Variant("Metamagic", LanguageManager.Instance.GetString("String_SkillMetamagic"), "INT"));
+				lstVariants.Add(objArcana.Variant("Artificing", LanguageManager.Instance.GetString("String_SkillArtificing"), "MAG"));
 			}
+			_lstSkills.AddRange(lstVariants);
 
 			// <skills>
 			objWriter.WriteStartElement("skills");
@@ -1951,19 +1872,9 @@ namespace Chummer
 			// </skills>
 			objWriter.WriteEndElement();
 
-			// Remove the stapled on Leadership Skills now that we're done with them.
-			if (_objOptions.PrintLeadershipAlternates)
-			{
-				_lstSkills.Remove(objLeadershipCommand);
-				_lstSkills.Remove(objLeadershipDirect);
-			}
-
-			// Remove the stapled on Arcana Skills now that we're done with them.
-			if (_objOptions.PrintArcanaAlternates)
-			{
-				_lstSkills.Remove(objArcanaMetamagic);
-				_lstSkills.Remove(objArcanaArtificing);
-			}
+			// Remove the stapled on Skills now that we're done with them.
+			foreach (Skill objVariant in lstVariants)
+				_lstSkills.Remove(objVariant);
 
 			// <contacts>
 			objWriter.WriteStartElement("contacts");
@@ -2114,30 +2025,27 @@ namespace Chummer
 
 				Commlink objLivingPersona = new Commlink(this);
 				objLivingPersona.SetInternalId(LivingPersonaId);
-				objLivingPersona.Name = LanguageManager.Instance.GetString("String_LivingPersona");
-				objLivingPersona.Category = LanguageManager.Instance.GetString("String_Commlink");
+				objLivingPersona.SetIdentity("Living Persona", "Commlink", LanguageManager.Instance.GetString("String_LivingPersona"), LanguageManager.Instance.GetString("String_Commlink"));
 				objLivingPersona.Response = intResponse;
 				objLivingPersona.Signal = intSignal;
-				objLivingPersona.Source = _objOptions.LanguageBookShort("SR4");
+				objLivingPersona.Source = "SR4";
 				objLivingPersona.Page = "239";
 				objLivingPersona.IsLivingPersona = true;
 
 				OperatingSystem objLivingPersonaOS = new OperatingSystem(this);
 				objLivingPersonaOS.SetInternalId(LivingPersonaSystemId);
-				objLivingPersonaOS.Name = LanguageManager.Instance.GetString("String_LivingPersona");
-				objLivingPersonaOS.Category = LanguageManager.Instance.GetString("String_CommlinkOperatingSystem");
+				objLivingPersonaOS.SetIdentity("Living Persona", "Commlink Operating System", LanguageManager.Instance.GetString("String_LivingPersona"), LanguageManager.Instance.GetString("String_CommlinkOperatingSystem"));
 				objLivingPersonaOS.Firewall = intFirewall;
 				objLivingPersonaOS.System = intSystem;
-				objLivingPersonaOS.Source = _objOptions.LanguageBookShort("SR4");
+				objLivingPersonaOS.Source = "SR4";
 				objLivingPersonaOS.Page = "239";
 
 				Gear objLivingPersonaFilter = new Gear(this);
 				objLivingPersonaFilter.SetInternalId(LivingPersonaFilterId);
-				objLivingPersonaFilter.Name = LanguageManager.Instance.GetString("String_BiofeedbackFilter");
-				objLivingPersonaFilter.Category = LanguageManager.Instance.GetString("String_LivingPersonaGear");
+				objLivingPersonaFilter.SetIdentity("Biofeedback Filter", "Living Persona Gear", LanguageManager.Instance.GetString("String_BiofeedbackFilter"), LanguageManager.Instance.GetString("String_LivingPersonaGear"));
 				objLivingPersonaFilter.MaxRating = _attCHA.TotalValue + _objImprovementManager.ValueOf(Improvement.ImprovementType.LivingPersonaBiofeedback);
 				objLivingPersonaFilter.Rating = _attCHA.TotalValue + _objImprovementManager.ValueOf(Improvement.ImprovementType.LivingPersonaBiofeedback);
-				objLivingPersonaFilter.Source = _objOptions.LanguageBookShort("SR4");
+				objLivingPersonaFilter.Source = "SR4";
 				objLivingPersonaFilter.Page = "239";
 
 				objLivingPersona.Children.Add(objLivingPersonaOS);
@@ -5405,15 +5313,15 @@ namespace Chummer
 		/// <summary>
 		/// Full Movement (Movement, Swim, and Fly) for printouts.
 		/// </summary>
-		private string FullMovement()
+		private string FullMovement(string strSwimLabel, string strFlyLabel)
 		{
 			string strReturn = "";
 			if (Movement != "0")
 				strReturn += Movement + ", ";
 			if (Swim != "0")
-				strReturn += LanguageManager.Instance.GetString("Label_OtherSwim") + " " + Swim + ", ";
+				strReturn += strSwimLabel + " " + Swim + ", ";
 			if (Fly != "0")
-				strReturn += LanguageManager.Instance.GetString("Label_OtherFly") + " " + Fly + ", ";
+				strReturn += strFlyLabel + " " + Fly + ", ";
 
 			// Remove the trailing ", ".
 			if (strReturn != "")

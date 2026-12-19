@@ -385,7 +385,7 @@ namespace Chummer
 			objWriter.WriteStartElement("weaponmod");
 			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			objWriter.WriteElementString("slots", _intSlots.ToString());
-			objWriter.WriteElementString("avail", TotalAvail);
+			objWriter.WriteTranslated("avail", TotalAvail, _strAvail);
 			objWriter.WriteElementString("rc", _strRC);
 			objWriter.WriteElementString("rating", _intRating.ToString());
 			objWriter.WriteElementString("cost", TotalCost.ToString());

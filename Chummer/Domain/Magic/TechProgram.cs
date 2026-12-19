@@ -206,13 +206,13 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("techprogram");
 			PrintHeader(objWriter, DisplayNameShort);
-			objWriter.WriteElementString("category", DisplayCategory);
+			objWriter.WriteTranslated("category", DisplayCategory, _strCategory);
 			if (!_objCharacter.Options.AlternateComplexFormCost)
 				objWriter.WriteElementString("rating", _intRating.ToString());
 			else
 				objWriter.WriteElementString("rating", "0");
-			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
-			objWriter.WriteElementString("skill", DisplaySkill);
+			PrintExtra(objWriter, _strExtra);
+			objWriter.WriteTranslated("skill", DisplaySkill, _strSkill);
 			PrintSource(objWriter);
 			objWriter.WriteStartElement("programoptions");
 			foreach (TechProgramOption objOption in _lstOptions)

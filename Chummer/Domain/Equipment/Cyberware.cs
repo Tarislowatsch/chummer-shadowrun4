@@ -570,10 +570,10 @@ namespace Chummer
 				PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			else
 				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")", strParentGuid);
-			objWriter.WriteElementString("category", DisplayCategory);
+			objWriter.WriteTranslated("category", DisplayCategory, _strCategory);
 			objWriter.WriteElementString("ess", CalculatedESS.ToString());
 			objWriter.WriteElementString("capacity", _strCapacity);
-			objWriter.WriteElementString("avail", TotalAvail);
+			objWriter.WriteTranslated("avail", TotalAvail, CalculateAvail(true));
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			PrintSource(objWriter);
@@ -581,7 +581,7 @@ namespace Chummer
 			objWriter.WriteElementString("minrating", _intMinRating.ToString());
 			objWriter.WriteElementString("maxrating", _intMaxRating.ToString());
 			objWriter.WriteElementString("subsystems", _strSubsystems);
-			objWriter.WriteElementString("grade", _objGrade.DisplayName);
+			objWriter.WriteTranslated("grade", _objGrade.DisplayName, _objGrade.Name);
 			objWriter.WriteElementString("location", _strLocation);
 			objWriter.WriteElementString("improvementsource", _objImprovementSource.ToString());
 			if (_lstGear.Count > 0)
@@ -1056,40 +1056,19 @@ namespace Chummer
 		{
 			get
 			{
-				// If the Avail starts with "+", return the base string and don't try to calculate anything since we're looking at a child component.
-				if (_strAvail.StartsWith("+"))
-				{
-					if (_strAvail.Contains("Rating"))
-					{
-						// If the availability is determined by the Rating, evaluate the expression.
-						XmlDocument objXmlDocument = new XmlDocument();
-						XPathNavigator nav = objXmlDocument.CreateNavigator();
+				return CalculateAvail(false);
+			}
+		}
 
-						string strAvail = "";
-						string strAvailExpr = _strAvail.Substring(1, _strAvail.Length - 1);
-
-						if (strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "F" || strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "R")
-						{
-							strAvail = strAvailExpr.Substring(strAvailExpr.Length - 1, 1);
-							// Remove the trailing character if it is "F" or "R".
-							strAvailExpr = strAvailExpr.Substring(0, strAvailExpr.Length - 1);
-						}
-						XPathExpression xprAvail = nav.Compile(strAvailExpr.Replace("Rating", _intRating.ToString()));
-						return "+" + Convert.ToString(nav.Evaluate(xprAvail), GlobalOptions.Instance.CultureInfo) + strAvail;
-					}
-					else
-						return _strAvail;
-				}
-
-				string strCalculated = "";
-				string strReturn = "";
-
-				// Second Hand Cyberware has a reduced Availability.
-				int intAvailModifier = 0;
-
-				// Apply the Grade's Avail modifier.
-				intAvailModifier = Grade.Avail;
-
+		/// <summary>
+		/// Total Availability, in the program's language or in English.
+		/// </summary>
+		/// <param name="blnForceEnglish">True to keep the letters R and F of the data files.</param>
+		private string CalculateAvail(bool blnForceEnglish)
+		{
+			// If the Avail starts with "+", return the base string and don't try to calculate anything since we're looking at a child component.
+			if (_strAvail.StartsWith("+"))
+			{
 				if (_strAvail.Contains("Rating"))
 				{
 					// If the availability is determined by the Rating, evaluate the expression.
@@ -1097,7 +1076,7 @@ namespace Chummer
 					XPathNavigator nav = objXmlDocument.CreateNavigator();
 
 					string strAvail = "";
-					string strAvailExpr = _strAvail;
+					string strAvailExpr = _strAvail.Substring(1, _strAvail.Length - 1);
 
 					if (strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "F" || strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "R")
 					{
@@ -1106,56 +1085,89 @@ namespace Chummer
 						strAvailExpr = strAvailExpr.Substring(0, strAvailExpr.Length - 1);
 					}
 					XPathExpression xprAvail = nav.Compile(strAvailExpr.Replace("Rating", _intRating.ToString()));
-					strCalculated = (Convert.ToInt32(nav.Evaluate(xprAvail)) + intAvailModifier).ToString() + strAvail;
+					return "+" + Convert.ToString(nav.Evaluate(xprAvail), GlobalOptions.Instance.CultureInfo) + strAvail;
+				}
+				else
+					return _strAvail;
+			}
+
+			string strCalculated = "";
+			string strReturn = "";
+
+			// Second Hand Cyberware has a reduced Availability.
+			int intAvailModifier = 0;
+
+			// Apply the Grade's Avail modifier.
+			intAvailModifier = Grade.Avail;
+
+			if (_strAvail.Contains("Rating"))
+			{
+				// If the availability is determined by the Rating, evaluate the expression.
+				XmlDocument objXmlDocument = new XmlDocument();
+				XPathNavigator nav = objXmlDocument.CreateNavigator();
+
+				string strAvail = "";
+				string strAvailExpr = _strAvail;
+
+				if (strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "F" || strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "R")
+				{
+					strAvail = strAvailExpr.Substring(strAvailExpr.Length - 1, 1);
+					// Remove the trailing character if it is "F" or "R".
+					strAvailExpr = strAvailExpr.Substring(0, strAvailExpr.Length - 1);
+				}
+				XPathExpression xprAvail = nav.Compile(strAvailExpr.Replace("Rating", _intRating.ToString()));
+				strCalculated = (Convert.ToInt32(nav.Evaluate(xprAvail)) + intAvailModifier).ToString() + strAvail;
+			}
+			else
+			{
+				if (_strAvail.StartsWith("FixedValues"))
+				{
+					string[] strValues = _strAvail.Replace("FixedValues(", string.Empty).Replace(")", string.Empty).Split(',');
+					strCalculated = strValues[_intRating - 1];
 				}
 				else
 				{
-					if (_strAvail.StartsWith("FixedValues"))
+					// Just a straight cost, so return the value.
+					string strAvail = "";
+					if (_strAvail.Contains("F") || _strAvail.Contains("R"))
 					{
-						string[] strValues = _strAvail.Replace("FixedValues(", string.Empty).Replace(")", string.Empty).Split(',');
-						strCalculated = strValues[_intRating - 1];
+						strAvail = _strAvail.Substring(_strAvail.Length - 1, 1);
+						strCalculated = (Convert.ToInt32(_strAvail.Substring(0, _strAvail.Length - 1)) + intAvailModifier) + strAvail;
 					}
 					else
-					{
-						// Just a straight cost, so return the value.
-						string strAvail = "";
-						if (_strAvail.Contains("F") || _strAvail.Contains("R"))
-						{
-							strAvail = _strAvail.Substring(_strAvail.Length - 1, 1);
-							strCalculated = (Convert.ToInt32(_strAvail.Substring(0, _strAvail.Length - 1)) + intAvailModifier) + strAvail;
-						}
-						else
-							strCalculated = (Convert.ToInt32(_strAvail) + intAvailModifier).ToString();
-					}
+						strCalculated = (Convert.ToInt32(_strAvail) + intAvailModifier).ToString();
 				}
+			}
 
-				int intAvail = 0;
-				string strAvailText = "";
-				if (strCalculated.Contains("F") || strCalculated.Contains("R"))
-				{
-					strAvailText = strCalculated.Substring(strCalculated.Length - 1);
-					intAvail = Convert.ToInt32(strCalculated.Replace(strAvailText, string.Empty));
-				}
-				else
-					intAvail = Convert.ToInt32(strCalculated);
+			int intAvail = 0;
+			string strAvailText = "";
+			if (strCalculated.Contains("F") || strCalculated.Contains("R"))
+			{
+				strAvailText = strCalculated.Substring(strCalculated.Length - 1);
+				intAvail = Convert.ToInt32(strCalculated.Replace(strAvailText, string.Empty));
+			}
+			else
+				intAvail = Convert.ToInt32(strCalculated);
 
-				foreach (Cyberware objChild in _objChildren)
-				{
-					intAvail += ChildAvail.Value(objChild.Avail, objChild.Rating, ref strAvailText);
-				}
+			foreach (Cyberware objChild in _objChildren)
+			{
+				intAvail += ChildAvail.Value(objChild.Avail, objChild.Rating, ref strAvailText);
+			}
 
-				// Avail cannot go below 0. This typically happens when an item with Avail 0 is given the Second Hand category.
-				if (intAvail < 0)
-					intAvail = 0;
+			// Avail cannot go below 0. This typically happens when an item with Avail 0 is given the Second Hand category.
+			if (intAvail < 0)
+				intAvail = 0;
 
-				strReturn = intAvail.ToString() + strAvailText;
+			strReturn = intAvail.ToString() + strAvailText;
 
-				// Translate the Avail string.
+			// Translate the Avail string.
+			if (!blnForceEnglish)
+			{
 				strReturn = strReturn.Replace("R", LanguageManager.Instance.GetString("String_AvailRestricted"));
 				strReturn = strReturn.Replace("F", LanguageManager.Instance.GetString("String_AvailForbidden"));
-
-				return strReturn;
 			}
+
+			return strReturn;
 		}
 
 		/// <summary>

@@ -264,7 +264,7 @@ namespace Chummer
 			objWriter.WriteElementString("mount", _strMount);
 			objWriter.WriteElementString("rc", _strRC);
 			objWriter.WriteElementString("conceal", _intConceal.ToString());
-			objWriter.WriteElementString("avail", TotalAvail);
+			objWriter.WriteTranslated("avail", TotalAvail, _strAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			objWriter.WriteElementString("included", _blnIncludedInWeapon.ToString());

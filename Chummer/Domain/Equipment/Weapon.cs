@@ -578,7 +578,6 @@ namespace Chummer
 
 			objWriter.WriteStartElement("weapon");
 			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
-			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
 			objWriter.WriteElementString("type", _strType);
@@ -586,21 +585,21 @@ namespace Chummer
 			objWriter.WriteElementString("damage", CalculatedDamage());
 			objWriter.WriteElementString("damage_english", CalculatedDamage(0, true));
 			objWriter.WriteElementString("rawdamage", _strDamage);
-			objWriter.WriteElementString("ap", TotalAP);
-			objWriter.WriteElementString("mode", CalculatedMode);
+			objWriter.WriteTranslated("ap", TotalAP, CalculatedAP);
+			objWriter.WriteTranslated("mode", CalculatedMode, FiringModes(true));
 			objWriter.WriteElementString("rc", TotalRC);
 			objWriter.WriteElementString("ammo", CalculatedAmmo());
 			objWriter.WriteElementString("ammo_english", CalculatedAmmo(true));
 			objWriter.WriteElementString("conceal", CalculatedConcealability());
 			if (objGear != null)
 			{
-				objWriter.WriteElementString("avail", objGear.TotalAvail(true));
+				objWriter.WriteTranslated("avail", objGear.TotalAvail(true), objGear.TotalAvail(true, true));
 				objWriter.WriteElementString("cost", objGear.TotalCost.ToString());
 				objWriter.WriteElementString("owncost", objGear.OwnCost.ToString());
 			}
 			else
 			{
-				objWriter.WriteElementString("avail", TotalAvail);
+				objWriter.WriteTranslated("avail", TotalAvail, _strAvail);
 				objWriter.WriteElementString("cost", TotalCost.ToString());
 				objWriter.WriteElementString("owncost", OwnCost.ToString());
 			}
@@ -652,11 +651,11 @@ namespace Chummer
 			else if (_intActiveAmmoSlot == 4)
 				guiAmmo = _guiAmmoLoaded4;
 
-			objWriter.WriteElementString("currentammo", GetAmmoName(guiAmmo));
-			objWriter.WriteElementString("ammoslot1", GetAmmoName(_guiAmmoLoaded));
-			objWriter.WriteElementString("ammoslot2", GetAmmoName(_guiAmmoLoaded2));
-			objWriter.WriteElementString("ammoslot3", GetAmmoName(_guiAmmoLoaded3));
-			objWriter.WriteElementString("ammoslot4", GetAmmoName(_guiAmmoLoaded4));
+			PrintAmmo(objWriter, "currentammo", guiAmmo);
+			PrintAmmo(objWriter, "ammoslot1", _guiAmmoLoaded);
+			PrintAmmo(objWriter, "ammoslot2", _guiAmmoLoaded2);
+			PrintAmmo(objWriter, "ammoslot3", _guiAmmoLoaded3);
+			PrintAmmo(objWriter, "ammoslot4", _guiAmmoLoaded4);
 
 			objWriter.WriteElementString("dicepool", DicePool);
 
@@ -666,28 +665,25 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Get the name of Ammo from the character or Vehicle.
+		/// Writes the name of Ammo from the character or Vehicle, empty if there is none.
 		/// </summary>
+		/// <param name="strElement">Name of the element.</param>
 		/// <param name="guiAmmo">InternalId of the Ammo to find.</param>
-		private string GetAmmoName(Guid guiAmmo)
+		private void PrintAmmo(XmlTextWriter objWriter, string strElement, Guid guiAmmo)
 		{
-			if (guiAmmo == Guid.Empty)
-				return "";
-			else
+			Gear objAmmo = null;
+			if (guiAmmo != Guid.Empty)
 			{
 				CommonFunctions objFunctions = new CommonFunctions(_objCharacter);
-				Gear objAmmo = objFunctions.FindGear(guiAmmo.ToString(), _objCharacter.Gear);
+				objAmmo = objFunctions.FindGear(guiAmmo.ToString(), _objCharacter.Gear);
 				if (objAmmo == null)
 				{
-					Vehicle objVehicle = new Vehicle(_objCharacter);
+					Vehicle objVehicle;
 					objAmmo = objFunctions.FindVehicleGear(guiAmmo.ToString(), _objCharacter.Vehicles, out objVehicle);
 				}
-
-				if (objAmmo != null)
-					return objAmmo.DisplayNameShort;
-				else
-					return "";
 			}
+
+			objWriter.WriteTranslated(strElement, objAmmo == null ? "" : objAmmo.DisplayNameShort, objAmmo == null ? "" : objAmmo.Name);
 		}
 		#endregion
 
@@ -1791,26 +1787,35 @@ namespace Chummer
 		{
 			get
 			{
-				List<string> lstModes = ModeCodes();
-				string strReturn = "";
-
-				if (lstModes.Contains("SS"))
-					strReturn += LanguageManager.Instance.GetString("String_ModeSingleShot") + "/";
-				if (lstModes.Contains("SA"))
-					strReturn += LanguageManager.Instance.GetString("String_ModeSemiAutomatic") + "/";
-				if (lstModes.Contains("BF"))
-					strReturn += LanguageManager.Instance.GetString("String_ModeBurstFire") + "/";
-				if (lstModes.Contains("FA"))
-					strReturn += LanguageManager.Instance.GetString("String_ModeFullAutomatic") + "/";
-				if (lstModes.Contains("Special"))
-					strReturn += LanguageManager.Instance.GetString("String_ModeSpecial") + "/";
-
-				// Remove the trailing "/".
-				if (strReturn != "")
-					strReturn = strReturn.Substring(0, strReturn.Length - 1);
-
-				return strReturn;
+				return FiringModes(false);
 			}
+		}
+
+		/// <summary>
+		/// The Weapon's Firing Mode including Modifications, in the program's language or in English.
+		/// </summary>
+		/// <param name="blnForceEnglish">True to keep the codes of the data files.</param>
+		private string FiringModes(bool blnForceEnglish)
+		{
+			List<string> lstModes = ModeCodes();
+			string strReturn = "";
+
+			if (lstModes.Contains("SS"))
+				strReturn += (blnForceEnglish ? "SS" : LanguageManager.Instance.GetString("String_ModeSingleShot")) + "/";
+			if (lstModes.Contains("SA"))
+				strReturn += (blnForceEnglish ? "SA" : LanguageManager.Instance.GetString("String_ModeSemiAutomatic")) + "/";
+			if (lstModes.Contains("BF"))
+				strReturn += (blnForceEnglish ? "BF" : LanguageManager.Instance.GetString("String_ModeBurstFire")) + "/";
+			if (lstModes.Contains("FA"))
+				strReturn += (blnForceEnglish ? "FA" : LanguageManager.Instance.GetString("String_ModeFullAutomatic")) + "/";
+			if (lstModes.Contains("Special"))
+				strReturn += (blnForceEnglish ? "Special" : LanguageManager.Instance.GetString("String_ModeSpecial")) + "/";
+
+			// Remove the trailing "/".
+			if (strReturn != "")
+				strReturn = strReturn.Substring(0, strReturn.Length - 1);
+
+			return strReturn;
 		}
 
 		/// <summary>
@@ -1957,6 +1962,17 @@ namespace Chummer
 		{
 			get
 			{
+				return CalculatedAP.Replace("-half", LanguageManager.Instance.GetString("String_APHalf"));
+			}
+		}
+
+		/// <summary>
+		/// The Weapon's total AP including Ammunition, with the English -half of the data files.
+		/// </summary>
+		private string CalculatedAP
+		{
+			get
+			{
 				string strAP = _strAP;
 				if (strAP == "-")
 					strAP = "0";
@@ -1969,7 +1985,7 @@ namespace Chummer
 				catch
 				{
 					// If AP is not numeric (for example "-half"), do do anything and just return the weapon's AP.
-					return _strAP.Replace("-half", LanguageManager.Instance.GetString("String_APHalf"));
+					return _strAP;
 				}
 
 				bool blnAPReplaced = false;
@@ -2051,7 +2067,7 @@ namespace Chummer
 						return intAP.ToString();
 				}
 				else
-					return strAP.Replace("-half", LanguageManager.Instance.GetString("String_APHalf"));
+					return strAP;
 			}
 		}
 

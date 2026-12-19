@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="4">
+<printschema version="5">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
 	<element kind="accessories/accessory">
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="conceal" />
 		<field name="cost" />
 		<field name="gears" optional="True" />
@@ -12,12 +13,15 @@
 		<field name="included" />
 		<field name="mount" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="rc" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="accessory/gears">
@@ -31,12 +35,14 @@
 	</element>
 	<element kind="armormods/armormod">
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="b" />
 		<field name="category" />
 		<field name="category_english" />
 		<field name="cost" />
 		<field name="equipped" />
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="guid" />
 		<field name="i" />
 		<field name="included" />
@@ -46,21 +52,25 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="rating" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="armors/armor">
 		<field name="armormods" />
 		<field name="armorname" />
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="b" />
 		<field name="category" />
 		<field name="category_english" />
 		<field name="cost" />
 		<field name="equipped" />
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="gears" />
 		<field name="guid" />
 		<field name="i" />
@@ -70,8 +80,10 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="attributes/attribute">
@@ -196,6 +208,7 @@
 		<field name="cyberwares" />
 		<field name="description" />
 		<field name="drain" optional="True" />
+		<field name="drainattributes" optional="True" />
 		<field name="expenses" optional="True" />
 		<field name="eyes" />
 		<field name="gamenotes" />
@@ -229,6 +242,7 @@
 		<field name="metavariant_english" />
 		<field name="metavariant_sourceid" />
 		<field name="movement" />
+		<field name="movement_english" />
 		<field name="movementfly" />
 		<field name="movementswim" />
 		<field name="movementwalk" />
@@ -268,24 +282,30 @@
 	</element>
 	<element kind="children/cyberware">
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="capacity" />
 		<field name="category" />
+		<field name="category_english" />
 		<field name="children" />
 		<field name="cost" />
 		<field name="ess" />
 		<field name="grade" />
+		<field name="grade_english" />
 		<field name="guid" />
 		<field name="improvementsource" />
 		<field name="location" />
 		<field name="maxrating" />
 		<field name="minrating" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="rating" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="subsystems" />
 	</element>
@@ -302,6 +322,7 @@
 		<field name="cost" />
 		<field name="equipped" />
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="firewall" optional="True" />
 		<field name="gearname" />
 		<field name="guid" />
@@ -320,6 +341,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="processorlimit" optional="True" />
 		<field name="qty" />
@@ -327,6 +349,7 @@
 		<field name="response" optional="True" />
 		<field name="signal" optional="True" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="system" optional="True" />
 	</element>
@@ -336,21 +359,31 @@
 		<field name="name" />
 		<field name="notes" />
 		<field name="type" />
+		<field name="type_english" />
 	</element>
 	<element kind="critterpowers/critterpower">
 		<field name="action" />
+		<field name="action_english" />
 		<field name="category" />
+		<field name="category_english" />
 		<field name="duration" />
+		<field name="duration_english" />
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="guid" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="range" />
+		<field name="range_english" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="type" />
+		<field name="type_english" />
 	</element>
 	<element kind="cyberware/children">
 		<field name="cyberware" />
@@ -360,25 +393,31 @@
 	</element>
 	<element kind="cyberwares/cyberware">
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="capacity" />
 		<field name="category" />
+		<field name="category_english" />
 		<field name="children" />
 		<field name="cost" />
 		<field name="ess" />
 		<field name="gears" optional="True" />
 		<field name="grade" />
+		<field name="grade_english" />
 		<field name="guid" />
 		<field name="improvementsource" />
 		<field name="location" />
 		<field name="maxrating" />
 		<field name="minrating" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="rating" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="subsystems" />
 	</element>
@@ -407,6 +446,7 @@
 		<field name="cost" />
 		<field name="equipped" />
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="firewall" optional="True" />
 		<field name="gearname" />
 		<field name="guid" />
@@ -425,6 +465,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="processorlimit" optional="True" />
 		<field name="qty" />
@@ -432,6 +473,7 @@
 		<field name="response" optional="True" />
 		<field name="signal" optional="True" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="system" optional="True" />
 		<field name="weaponbonusap" optional="True" />
@@ -457,23 +499,31 @@
 	</element>
 	<element kind="lifestyles/lifestyle">
 		<field name="comforts" />
+		<field name="comforts_english" />
 		<field name="cost" />
 		<field name="dice" />
 		<field name="entertainment" />
+		<field name="entertainment_english" />
 		<field name="guid" />
 		<field name="lifestylename" />
 		<field name="months" />
 		<field name="multiplier" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="necessities" />
+		<field name="necessities_english" />
 		<field name="neighborhood" />
+		<field name="neighborhood_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="purchased" />
 		<field name="qualities" />
 		<field name="security" />
+		<field name="security_english" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="type" />
 	</element>
@@ -483,35 +533,45 @@
 	<element kind="martialartadvantages/martialartadvantage">
 		<field name="guid" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="sourceid" />
 	</element>
 	<element kind="martialartmaneuvers/martialartmaneuver">
 		<field name="guid" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="martialarts/martialart">
 		<field name="martialartadvantages" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="rating" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="metamagics/metamagic">
 		<field name="guid" />
 		<field name="improvementsource" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="mod/weapons">
@@ -519,79 +579,101 @@
 	</element>
 	<element kind="mods/mod">
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="category" />
+		<field name="category_english" />
 		<field name="cost" />
 		<field name="cyberwares" />
 		<field name="guid" />
 		<field name="included" />
 		<field name="limit" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="rating" />
 		<field name="slots" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="weapons" />
 	</element>
 	<element kind="mods/weaponmod">
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="cost" />
 		<field name="guid" />
 		<field name="included" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="rating" />
 		<field name="rc" />
 		<field name="slots" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="powers/power">
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="guid" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="pointsperlevel" />
 		<field name="rating" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="totalpoints" />
 	</element>
 	<element kind="programoptions/programoption">
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="guid" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="rating" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="qualities/quality">
 		<field name="bp" />
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="guid" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="qualitysource" />
 		<field name="qualitytype" />
 		<field name="qualitytype_english" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="skills/skill">
 		<field name="attribute" />
+		<field name="attribute_english" />
 		<field name="attributemod" />
 		<field name="bp" />
 		<field name="default" />
@@ -600,7 +682,9 @@
 		<field name="islanguage" />
 		<field name="knowledge" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="poolmod" />
 		<field name="rating" />
 		<field name="ratingmax" />
@@ -610,6 +694,7 @@
 		<field name="skillgroup" />
 		<field name="skillgroup_english" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="spec" />
 		<field name="total" />
 	</element>
@@ -620,13 +705,17 @@
 		<field name="duration" />
 		<field name="dv" />
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="guid" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="range" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="type" />
 	</element>
@@ -635,6 +724,7 @@
 		<field name="crittername" />
 		<field name="force" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="services" />
 		<field name="type" />
@@ -644,16 +734,22 @@
 	</element>
 	<element kind="techprograms/techprogram">
 		<field name="category" />
+		<field name="category_english" />
 		<field name="extra" />
+		<field name="extra_english" />
 		<field name="guid" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="programoptions" />
 		<field name="rating" />
 		<field name="skill" />
+		<field name="skill_english" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
 	<element kind="underbarrel/weapon">
@@ -661,34 +757,44 @@
 		<field name="ammo" />
 		<field name="ammo_english" />
 		<field name="ammoslot1" />
+		<field name="ammoslot1_english" />
 		<field name="ammoslot2" />
+		<field name="ammoslot2_english" />
 		<field name="ammoslot3" />
+		<field name="ammoslot3_english" />
 		<field name="ammoslot4" />
+		<field name="ammoslot4_english" />
 		<field name="ap" />
+		<field name="ap_english" />
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="category" />
 		<field name="category_english" />
 		<field name="conceal" />
 		<field name="cost" />
 		<field name="currentammo" />
+		<field name="currentammo_english" />
 		<field name="damage" />
 		<field name="damage_english" />
 		<field name="dicepool" />
 		<field name="guid" />
 		<field name="location" />
 		<field name="mode" />
+		<field name="mode_english" />
 		<field name="mods" optional="True" />
 		<field name="name" />
 		<field name="name_english" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="ranges" />
 		<field name="rawdamage" />
 		<field name="rc" />
 		<field name="reach" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="type" />
 		<field name="weaponname" />
@@ -703,8 +809,10 @@
 		<field name="accel" />
 		<field name="armor" />
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="body" />
 		<field name="category" />
+		<field name="category_english" />
 		<field name="cost" />
 		<field name="devicerating" />
 		<field name="firewall" />
@@ -715,9 +823,11 @@
 		<field name="maneuver" />
 		<field name="mods" />
 		<field name="name" />
+		<field name="name_english" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="physicalcm" />
 		<field name="physicalcmfilled" />
@@ -727,6 +837,7 @@
 		<field name="sensorsignal" />
 		<field name="signal" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="speed" />
 		<field name="system" />
@@ -753,34 +864,44 @@
 		<field name="ammo" />
 		<field name="ammo_english" />
 		<field name="ammoslot1" />
+		<field name="ammoslot1_english" />
 		<field name="ammoslot2" />
+		<field name="ammoslot2_english" />
 		<field name="ammoslot3" />
+		<field name="ammoslot3_english" />
 		<field name="ammoslot4" />
+		<field name="ammoslot4_english" />
 		<field name="ap" />
+		<field name="ap_english" />
 		<field name="avail" />
+		<field name="avail_english" />
 		<field name="category" />
 		<field name="category_english" />
 		<field name="conceal" />
 		<field name="cost" />
 		<field name="currentammo" />
+		<field name="currentammo_english" />
 		<field name="damage" />
 		<field name="damage_english" />
 		<field name="dicepool" />
 		<field name="guid" />
 		<field name="location" />
 		<field name="mode" />
+		<field name="mode_english" />
 		<field name="mods" optional="True" />
 		<field name="name" />
 		<field name="name_english" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="ranges" />
 		<field name="rawdamage" />
 		<field name="rc" />
 		<field name="reach" />
 		<field name="source" />
+		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="type" />
 		<field name="underbarrel" optional="True" />

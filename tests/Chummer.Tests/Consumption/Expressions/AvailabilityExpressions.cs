@@ -12,18 +12,18 @@ namespace Chummer.Tests.Consumption.Expressions
 		// - the selection dialogs parse the raw XML on their own and are not replayed here
 		public static readonly IReadOnlyList<ExpressionChecks.ExpressionRule> Rules = new[]
 		{
-			// ArmorMod.TotalAvail
+			// ArmorMod.CalculateAvail
 			Rule("ArmorMod", ArmorMod),
-			// Armor.TotalAvail
+			// Armor.CalculateAvail
 			Rule("Armor", Armor),
-			// - Cyberware.TotalAvail, Bioware through the same class
+			// - Cyberware.CalculateAvail, Bioware through the same class
 			Rule("Cyberware", Cyberware),
 			Rule("Bioware", Cyberware),
 			// - Gear.TotalAvail, inherited by both commlink classes
 			Rule("Gear", Gear),
 			Rule("Commlink", Gear),
 			Rule("OperatingSystem", Gear),
-			// VehicleMod.TotalAvail
+			// VehicleMod.CalculateAvail
 			Rule("VehicleMod", VehicleMod),
 			// - TotalAvail of Weapon and its mods, Vehicle.CalculatedAvail: translated raw text
 			Rule("Weapon", RawText),
@@ -35,11 +35,11 @@ namespace Chummer.Tests.Consumption.Expressions
 		// - every member a port above replays, for the drift pin
 		public static readonly IReadOnlyList<string> Calculators = new[]
 		{
-			"ArmorMod.TotalAvail",
-			"Armor.TotalAvail",
-			"Cyberware.TotalAvail",
+			"ArmorMod.CalculateAvail",
+			"Armor.CalculateAvail",
+			"Cyberware.CalculateAvail",
 			"Gear.TotalAvail",
-			"VehicleMod.TotalAvail",
+			"VehicleMod.CalculateAvail",
 			"Weapon.TotalAvail",
 			"WeaponAccessory.TotalAvail",
 			"WeaponMod.TotalAvail",

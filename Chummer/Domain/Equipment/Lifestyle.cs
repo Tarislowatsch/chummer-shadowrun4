@@ -249,11 +249,11 @@ namespace Chummer
 					strSecurity = objXmlAspect["name"].InnerText;
 			}
 
-			objWriter.WriteElementString("comforts", strComforts);
-			objWriter.WriteElementString("entertainment", strEntertainment);
-			objWriter.WriteElementString("necessities", strNecessities);
-			objWriter.WriteElementString("neighborhood", strNeighborhood);
-			objWriter.WriteElementString("security", strSecurity);
+			objWriter.WriteTranslated("comforts", strComforts, _strComforts);
+			objWriter.WriteTranslated("entertainment", strEntertainment, _strEntertainment);
+			objWriter.WriteTranslated("necessities", strNecessities, _strNecessities);
+			objWriter.WriteTranslated("neighborhood", strNeighborhood, _strNeighborhood);
+			objWriter.WriteTranslated("security", strSecurity, _strSecurity);
 
 			PrintSource(objWriter);
 			objWriter.WriteStartElement("qualities");
@@ -266,16 +266,16 @@ namespace Chummer
 
 				foreach (string strQuality in _lstQualities)
 				{
-					string strThisQuality = "";
+					string strThisQuality;
 					string strQualityName = strQuality.Substring(0, strQuality.IndexOf('[') - 1);
 					objNode = objXmlDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + strQualityName + "\"]");
 					if (objNode["translate"] != null)
-						strThisQuality += objNode["translate"].InnerText;
+						strThisQuality = objNode["translate"].InnerText;
 					else
-						strThisQuality += objNode["name"].InnerText;
-					strThisQuality += " [" + objNode["lp"].InnerText + "LP]\n";
+						strThisQuality = objNode["name"].InnerText;
+					string strPoints = " [" + objNode["lp"].InnerText + "LP]\n";
 
-					objWriter.WriteElementString("quality", strThisQuality);
+					objWriter.WriteTranslated("quality", strThisQuality + strPoints, strQualityName + strPoints);
 				}
 			}
 			objWriter.WriteEndElement();

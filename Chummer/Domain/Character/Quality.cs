@@ -246,7 +246,7 @@ namespace Chummer
 			{
 				objWriter.WriteStartElement("quality");
 				PrintHeader(objWriter, DisplayNameShort);
-				objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
+				PrintExtra(objWriter, _strExtra);
 				objWriter.WriteElementString("bp", _intBP.ToString());
 				string strQualityType = _objQualityType.ToString();
 				if (GlobalOptions.Instance.Language != "en-us")

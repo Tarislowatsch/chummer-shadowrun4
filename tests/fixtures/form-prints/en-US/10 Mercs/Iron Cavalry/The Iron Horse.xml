@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="4" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="5" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Centaur</metatype>
 		<metatype_english>Centaur</metatype_english>
@@ -8,6 +8,7 @@
 		<metavariant_english />
 		<metavariant_sourceid />
 		<movement>20/100</movement>
+		<movement_english>20/100</movement_english>
 		<movementwalk>20/100</movementwalk>
 		<movementswim>0</movementswim>
 		<movementfly>0</movementfly>
@@ -201,6 +202,7 @@
 		<skills>
 			<skill>
 				<name>Aeronautics Mechanic</name>
+				<name_english>Aeronautics Mechanic</name_english>
 				<skillgroup>Mechanic</skillgroup>
 				<skillgroup_english>Mechanic</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -214,8 +216,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>126</page>
+				<page_english>126</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -224,6 +229,7 @@
 			</skill>
 			<skill>
 				<name>Animal Handling</name>
+				<name_english>Animal Handling</name_english>
 				<skillgroup>Animal Husbandry</skillgroup>
 				<skillgroup_english>Animal Husbandry</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -237,8 +243,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>34</page>
+				<page_english>34</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -247,6 +256,7 @@
 			</skill>
 			<skill>
 				<name>Animal Training</name>
+				<name_english>Animal Training</name_english>
 				<skillgroup>Animal Husbandry</skillgroup>
 				<skillgroup_english>Animal Husbandry</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -260,8 +270,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>34</page>
+				<page_english>34</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -270,6 +283,7 @@
 			</skill>
 			<skill>
 				<name>Arcana</name>
+				<name_english>Arcana</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Magical Active</skillcategory>
@@ -283,8 +297,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -293,6 +310,7 @@
 			</skill>
 			<skill>
 				<name>Archery</name>
+				<name_english>Archery</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Combat Active</skillcategory>
@@ -306,8 +324,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>121</page>
+				<page_english>121</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -316,6 +337,7 @@
 			</skill>
 			<skill>
 				<name>Armorer</name>
+				<name_english>Armorer</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Technical Active</skillcategory>
@@ -329,8 +351,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>126</page>
+				<page_english>126</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -339,6 +364,7 @@
 			</skill>
 			<skill>
 				<name>Artisan</name>
+				<name_english>Artisan</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Technical Active</skillcategory>
@@ -352,8 +378,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>126</page>
+				<page_english>126</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -362,6 +391,7 @@
 			</skill>
 			<skill>
 				<name>Assensing</name>
+				<name_english>Assensing</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Magical Active</skillcategory>
@@ -375,8 +405,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -385,6 +418,7 @@
 			</skill>
 			<skill>
 				<name>Astral Combat</name>
+				<name_english>Astral Combat</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Magical Active</skillcategory>
@@ -398,8 +432,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>WIL</attribute>
+				<attribute_english>WIL</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -408,6 +445,7 @@
 			</skill>
 			<skill>
 				<name>Automatics</name>
+				<name_english>Automatics</name_english>
 				<skillgroup>Firearms</skillgroup>
 				<skillgroup_english>Firearms</skillgroup_english>
 				<skillcategory>Combat Active</skillcategory>
@@ -421,8 +459,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>121</page>
+				<page_english>121</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -431,6 +472,7 @@
 			</skill>
 			<skill>
 				<name>Automotive Mechanic</name>
+				<name_english>Automotive Mechanic</name_english>
 				<skillgroup>Mechanic</skillgroup>
 				<skillgroup_english>Mechanic</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -444,8 +486,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>126</page>
+				<page_english>126</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -454,6 +499,7 @@
 			</skill>
 			<skill>
 				<name>Banishing</name>
+				<name_english>Banishing</name_english>
 				<skillgroup>Conjuring</skillgroup>
 				<skillgroup_english>Conjuring</skillgroup_english>
 				<skillcategory>Magical Active</skillcategory>
@@ -467,8 +513,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>MAG</attribute>
+				<attribute_english>MAG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>123</page>
+				<page_english>123</page_english>
 				<attributemod>0</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -477,6 +526,7 @@
 			</skill>
 			<skill>
 				<name>Binding</name>
+				<name_english>Binding</name_english>
 				<skillgroup>Conjuring</skillgroup>
 				<skillgroup_english>Conjuring</skillgroup_english>
 				<skillcategory>Magical Active</skillcategory>
@@ -490,8 +540,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>MAG</attribute>
+				<attribute_english>MAG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>123</page>
+				<page_english>123</page_english>
 				<attributemod>0</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -500,6 +553,7 @@
 			</skill>
 			<skill>
 				<name>Blades</name>
+				<name_english>Blades</name_english>
 				<skillgroup>Close Combat</skillgroup>
 				<skillgroup_english>Close Combat</skillgroup_english>
 				<skillcategory>Combat Active</skillcategory>
@@ -513,8 +567,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -523,6 +580,7 @@
 			</skill>
 			<skill>
 				<name>Chemistry</name>
+				<name_english>Chemistry</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Technical Active</skillcategory>
@@ -536,8 +594,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>126</page>
+				<page_english>126</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -546,6 +607,7 @@
 			</skill>
 			<skill>
 				<name>Climbing</name>
+				<name_english>Climbing</name_english>
 				<skillgroup>Athletics</skillgroup>
 				<skillgroup_english>Athletics</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -559,8 +621,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>STR</attribute>
+				<attribute_english>STR</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>7</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -569,6 +634,7 @@
 			</skill>
 			<skill>
 				<name>Clubs</name>
+				<name_english>Clubs</name_english>
 				<skillgroup>Close Combat</skillgroup>
 				<skillgroup_english>Close Combat</skillgroup_english>
 				<skillcategory>Combat Active</skillcategory>
@@ -582,8 +648,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -592,6 +661,7 @@
 			</skill>
 			<skill>
 				<name>Compiling</name>
+				<name_english>Compiling</name_english>
 				<skillgroup>Tasking</skillgroup>
 				<skillgroup_english>Tasking</skillgroup_english>
 				<skillcategory>Resonance Active</skillcategory>
@@ -605,8 +675,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>RES</attribute>
+				<attribute_english>RES</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>1</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -615,6 +688,7 @@
 			</skill>
 			<skill>
 				<name>Computer</name>
+				<name_english>Computer</name_english>
 				<skillgroup>Electronics</skillgroup>
 				<skillgroup_english>Electronics</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -628,8 +702,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>126</page>
+				<page_english>126</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -638,6 +715,7 @@
 			</skill>
 			<skill>
 				<name>Con</name>
+				<name_english>Con</name_english>
 				<skillgroup>Influence</skillgroup>
 				<skillgroup_english>Influence</skillgroup_english>
 				<skillcategory>Social Active</skillcategory>
@@ -651,8 +729,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>CHA</attribute>
+				<attribute_english>CHA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -661,6 +742,7 @@
 			</skill>
 			<skill>
 				<name>Counterspelling</name>
+				<name_english>Counterspelling</name_english>
 				<skillgroup>Sorcery</skillgroup>
 				<skillgroup_english>Sorcery</skillgroup_english>
 				<skillcategory>Magical Active</skillcategory>
@@ -674,8 +756,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>MAG</attribute>
+				<attribute_english>MAG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>123</page>
+				<page_english>123</page_english>
 				<attributemod>0</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -684,6 +769,7 @@
 			</skill>
 			<skill>
 				<name>Cybercombat</name>
+				<name_english>Cybercombat</name_english>
 				<skillgroup>Cracking</skillgroup>
 				<skillgroup_english>Cracking</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -697,8 +783,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>126</page>
+				<page_english>126</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -707,6 +796,7 @@
 			</skill>
 			<skill>
 				<name>Cybertechnology</name>
+				<name_english>Cybertechnology</name_english>
 				<skillgroup>Biotech</skillgroup>
 				<skillgroup_english>Biotech</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -720,8 +810,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>126</page>
+				<page_english>126</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -730,6 +823,7 @@
 			</skill>
 			<skill>
 				<name>Data Search</name>
+				<name_english>Data Search</name_english>
 				<skillgroup>Electronics</skillgroup>
 				<skillgroup_english>Electronics</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -743,8 +837,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -753,6 +850,7 @@
 			</skill>
 			<skill>
 				<name>Decompiling</name>
+				<name_english>Decompiling</name_english>
 				<skillgroup>Tasking</skillgroup>
 				<skillgroup_english>Tasking</skillgroup_english>
 				<skillcategory>Resonance Active</skillcategory>
@@ -766,8 +864,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>RES</attribute>
+				<attribute_english>RES</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>1</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -776,6 +877,7 @@
 			</skill>
 			<skill>
 				<name>Demolitions</name>
+				<name_english>Demolitions</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Technical Active</skillcategory>
@@ -789,8 +891,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -799,6 +904,7 @@
 			</skill>
 			<skill>
 				<name>Disguise</name>
+				<name_english>Disguise</name_english>
 				<skillgroup>Stealth</skillgroup>
 				<skillgroup_english>Stealth</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -812,8 +918,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -822,6 +931,7 @@
 			</skill>
 			<skill>
 				<name>Diving</name>
+				<name_english>Diving</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Physical Active</skillcategory>
@@ -835,8 +945,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>BOD</attribute>
+				<attribute_english>BOD</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>6</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -845,6 +958,7 @@
 			</skill>
 			<skill>
 				<name>Dodge</name>
+				<name_english>Dodge</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Combat Active</skillcategory>
@@ -858,8 +972,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>REA</attribute>
+				<attribute_english>REA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>8</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -868,6 +985,7 @@
 			</skill>
 			<skill>
 				<name>Electronic Warfare</name>
+				<name_english>Electronic Warfare</name_english>
 				<skillgroup>Cracking</skillgroup>
 				<skillgroup_english>Cracking</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -881,8 +999,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -891,6 +1012,7 @@
 			</skill>
 			<skill>
 				<name>Enchanting</name>
+				<name_english>Enchanting</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Magical Active</skillcategory>
@@ -904,8 +1026,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>MAG</attribute>
+				<attribute_english>MAG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>123</page>
+				<page_english>123</page_english>
 				<attributemod>0</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -914,6 +1039,7 @@
 			</skill>
 			<skill>
 				<name>Escape Artist</name>
+				<name_english>Escape Artist</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Physical Active</skillcategory>
@@ -927,8 +1053,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -937,6 +1066,7 @@
 			</skill>
 			<skill>
 				<name>Etiquette</name>
+				<name_english>Etiquette</name_english>
 				<skillgroup>Influence</skillgroup>
 				<skillgroup_english>Influence</skillgroup_english>
 				<skillcategory>Social Active</skillcategory>
@@ -950,8 +1080,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>CHA</attribute>
+				<attribute_english>CHA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -960,6 +1093,7 @@
 			</skill>
 			<skill>
 				<name>First Aid</name>
+				<name_english>First Aid</name_english>
 				<skillgroup>Biotech</skillgroup>
 				<skillgroup_english>Biotech</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -973,8 +1107,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -983,6 +1120,7 @@
 			</skill>
 			<skill>
 				<name>Flight</name>
+				<name_english>Flight</name_english>
 				<skillgroup>Athletics</skillgroup>
 				<skillgroup_english>Athletics</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -996,8 +1134,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>STR</attribute>
+				<attribute_english>STR</attribute_english>
 				<source>RC</source>
+				<source_english>RC</source_english>
 				<page>88</page>
+				<page_english>88</page_english>
 				<attributemod>7</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1006,6 +1147,7 @@
 			</skill>
 			<skill>
 				<name>Forgery</name>
+				<name_english>Forgery</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Technical Active</skillcategory>
@@ -1019,8 +1161,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1029,6 +1174,7 @@
 			</skill>
 			<skill>
 				<name>Gunnery</name>
+				<name_english>Gunnery</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Vehicle Active</skillcategory>
@@ -1042,8 +1188,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>128</page>
+				<page_english>128</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1052,6 +1201,7 @@
 			</skill>
 			<skill>
 				<name>Gymnastics</name>
+				<name_english>Gymnastics</name_english>
 				<skillgroup>Athletics</skillgroup>
 				<skillgroup_english>Athletics</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1065,8 +1215,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1075,6 +1228,7 @@
 			</skill>
 			<skill>
 				<name>Hacking</name>
+				<name_english>Hacking</name_english>
 				<skillgroup>Cracking</skillgroup>
 				<skillgroup_english>Cracking</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -1088,8 +1242,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1098,6 +1255,7 @@
 			</skill>
 			<skill>
 				<name>Hardware</name>
+				<name_english>Hardware</name_english>
 				<skillgroup>Electronics</skillgroup>
 				<skillgroup_english>Electronics</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -1111,8 +1269,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1121,6 +1282,7 @@
 			</skill>
 			<skill>
 				<name>Heavy Weapons</name>
+				<name_english>Heavy Weapons</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Combat Active</skillcategory>
@@ -1134,8 +1296,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1144,6 +1309,7 @@
 			</skill>
 			<skill>
 				<name>Industrial Mechanic</name>
+				<name_english>Industrial Mechanic</name_english>
 				<skillgroup>Mechanic</skillgroup>
 				<skillgroup_english>Mechanic</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -1157,8 +1323,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1167,6 +1336,7 @@
 			</skill>
 			<skill>
 				<name>Infiltration</name>
+				<name_english>Infiltration</name_english>
 				<skillgroup>Stealth</skillgroup>
 				<skillgroup_english>Stealth</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1180,8 +1350,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1190,6 +1363,7 @@
 			</skill>
 			<skill>
 				<name>Instruction</name>
+				<name_english>Instruction</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Social Active</skillcategory>
@@ -1203,8 +1377,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>CHA</attribute>
+				<attribute_english>CHA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1213,6 +1390,7 @@
 			</skill>
 			<skill>
 				<name>Intimidation</name>
+				<name_english>Intimidation</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Social Active</skillcategory>
@@ -1226,8 +1404,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>CHA</attribute>
+				<attribute_english>CHA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1236,6 +1417,7 @@
 			</skill>
 			<skill>
 				<name>Leadership</name>
+				<name_english>Leadership</name_english>
 				<skillgroup>Influence</skillgroup>
 				<skillgroup_english>Influence</skillgroup_english>
 				<skillcategory>Social Active</skillcategory>
@@ -1249,8 +1431,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>CHA</attribute>
+				<attribute_english>CHA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1259,6 +1444,7 @@
 			</skill>
 			<skill>
 				<name>Locksmith</name>
+				<name_english>Locksmith</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Technical Active</skillcategory>
@@ -1272,8 +1458,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1282,6 +1471,7 @@
 			</skill>
 			<skill>
 				<name>Longarms</name>
+				<name_english>Longarms</name_english>
 				<skillgroup>Firearms</skillgroup>
 				<skillgroup_english>Firearms</skillgroup_english>
 				<skillcategory>Combat Active</skillcategory>
@@ -1295,8 +1485,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1305,6 +1498,7 @@
 			</skill>
 			<skill>
 				<name>Medicine</name>
+				<name_english>Medicine</name_english>
 				<skillgroup>Biotech</skillgroup>
 				<skillgroup_english>Biotech</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -1318,8 +1512,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1328,6 +1525,7 @@
 			</skill>
 			<skill>
 				<name>Nautical Mechanic</name>
+				<name_english>Nautical Mechanic</name_english>
 				<skillgroup>Mechanic</skillgroup>
 				<skillgroup_english>Mechanic</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -1341,8 +1539,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1351,6 +1552,7 @@
 			</skill>
 			<skill>
 				<name>Navigation</name>
+				<name_english>Navigation</name_english>
 				<skillgroup>Outdoors</skillgroup>
 				<skillgroup_english>Outdoors</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1364,8 +1566,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1374,6 +1579,7 @@
 			</skill>
 			<skill>
 				<name>Negotiation</name>
+				<name_english>Negotiation</name_english>
 				<skillgroup>Influence</skillgroup>
 				<skillgroup_english>Influence</skillgroup_english>
 				<skillcategory>Social Active</skillcategory>
@@ -1387,8 +1593,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>CHA</attribute>
+				<attribute_english>CHA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1397,6 +1606,7 @@
 			</skill>
 			<skill>
 				<name>Palming</name>
+				<name_english>Palming</name_english>
 				<skillgroup>Stealth</skillgroup>
 				<skillgroup_english>Stealth</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1410,8 +1620,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1420,6 +1633,7 @@
 			</skill>
 			<skill>
 				<name>Parachuting</name>
+				<name_english>Parachuting</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Physical Active</skillcategory>
@@ -1433,8 +1647,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>BOD</attribute>
+				<attribute_english>BOD</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>6</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1443,6 +1660,7 @@
 			</skill>
 			<skill>
 				<name>Perception</name>
+				<name_english>Perception</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Physical Active</skillcategory>
@@ -1456,8 +1674,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1466,6 +1687,7 @@
 			</skill>
 			<skill>
 				<name>Pilot Aerospace</name>
+				<name_english>Pilot Aerospace</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Vehicle Active</skillcategory>
@@ -1479,8 +1701,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>REA</attribute>
+				<attribute_english>REA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>128</page>
+				<page_english>128</page_english>
 				<attributemod>8</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1489,6 +1714,7 @@
 			</skill>
 			<skill>
 				<name>Pilot Aircraft</name>
+				<name_english>Pilot Aircraft</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Vehicle Active</skillcategory>
@@ -1502,8 +1728,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>REA</attribute>
+				<attribute_english>REA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>128</page>
+				<page_english>128</page_english>
 				<attributemod>8</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1512,6 +1741,7 @@
 			</skill>
 			<skill>
 				<name>Pilot Anthroform</name>
+				<name_english>Pilot Anthroform</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Vehicle Active</skillcategory>
@@ -1525,8 +1755,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>REA</attribute>
+				<attribute_english>REA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>128</page>
+				<page_english>128</page_english>
 				<attributemod>8</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1535,6 +1768,7 @@
 			</skill>
 			<skill>
 				<name>Pilot Ground Craft</name>
+				<name_english>Pilot Ground Craft</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Vehicle Active</skillcategory>
@@ -1548,8 +1782,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>REA</attribute>
+				<attribute_english>REA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>128</page>
+				<page_english>128</page_english>
 				<attributemod>8</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1558,6 +1795,7 @@
 			</skill>
 			<skill>
 				<name>Pilot Watercraft</name>
+				<name_english>Pilot Watercraft</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Vehicle Active</skillcategory>
@@ -1571,8 +1809,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>REA</attribute>
+				<attribute_english>REA</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>128</page>
+				<page_english>128</page_english>
 				<attributemod>8</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1581,6 +1822,7 @@
 			</skill>
 			<skill>
 				<name>Pistols</name>
+				<name_english>Pistols</name_english>
 				<skillgroup>Firearms</skillgroup>
 				<skillgroup_english>Firearms</skillgroup_english>
 				<skillcategory>Combat Active</skillcategory>
@@ -1594,8 +1836,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1604,6 +1849,7 @@
 			</skill>
 			<skill>
 				<name>Registering</name>
+				<name_english>Registering</name_english>
 				<skillgroup>Tasking</skillgroup>
 				<skillgroup_english>Tasking</skillgroup_english>
 				<skillcategory>Resonance Active</skillcategory>
@@ -1617,8 +1863,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>RES</attribute>
+				<attribute_english>RES</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>1</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1627,6 +1876,7 @@
 			</skill>
 			<skill>
 				<name>Riding</name>
+				<name_english>Riding</name_english>
 				<skillgroup>Animal Husbandry</skillgroup>
 				<skillgroup_english>Animal Husbandry</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1640,8 +1890,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>REA</attribute>
+				<attribute_english>REA</attribute_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>35</page>
+				<page_english>35</page_english>
 				<attributemod>8</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1650,6 +1903,7 @@
 			</skill>
 			<skill>
 				<name>Ritual Spellcasting</name>
+				<name_english>Ritual Spellcasting</name_english>
 				<skillgroup>Sorcery</skillgroup>
 				<skillgroup_english>Sorcery</skillgroup_english>
 				<skillcategory>Magical Active</skillcategory>
@@ -1663,8 +1917,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>MAG</attribute>
+				<attribute_english>MAG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>123</page>
+				<page_english>123</page_english>
 				<attributemod>0</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1673,6 +1930,7 @@
 			</skill>
 			<skill>
 				<name>Running</name>
+				<name_english>Running</name_english>
 				<skillgroup>Athletics</skillgroup>
 				<skillgroup_english>Athletics</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1686,8 +1944,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>STR</attribute>
+				<attribute_english>STR</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>7</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>2</poolmod>
@@ -1696,6 +1957,7 @@
 			</skill>
 			<skill>
 				<name>Shadowing</name>
+				<name_english>Shadowing</name_english>
 				<skillgroup>Stealth</skillgroup>
 				<skillgroup_english>Stealth</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1709,8 +1971,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1719,6 +1984,7 @@
 			</skill>
 			<skill>
 				<name>Software</name>
+				<name_english>Software</name_english>
 				<skillgroup>Electronics</skillgroup>
 				<skillgroup_english>Electronics</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -1732,8 +1998,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>127</page>
+				<page_english>127</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1742,6 +2011,7 @@
 			</skill>
 			<skill>
 				<name>Spellcasting</name>
+				<name_english>Spellcasting</name_english>
 				<skillgroup>Sorcery</skillgroup>
 				<skillgroup_english>Sorcery</skillgroup_english>
 				<skillcategory>Magical Active</skillcategory>
@@ -1755,8 +2025,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>MAG</attribute>
+				<attribute_english>MAG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>123</page>
+				<page_english>123</page_english>
 				<attributemod>0</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1765,6 +2038,7 @@
 			</skill>
 			<skill>
 				<name>Summoning</name>
+				<name_english>Summoning</name_english>
 				<skillgroup>Conjuring</skillgroup>
 				<skillgroup_english>Conjuring</skillgroup_english>
 				<skillcategory>Magical Active</skillcategory>
@@ -1778,8 +2052,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>MAG</attribute>
+				<attribute_english>MAG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>123</page>
+				<page_english>123</page_english>
 				<attributemod>0</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1788,6 +2065,7 @@
 			</skill>
 			<skill>
 				<name>Survival</name>
+				<name_english>Survival</name_english>
 				<skillgroup>Outdoors</skillgroup>
 				<skillgroup_english>Outdoors</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1801,8 +2079,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>WIL</attribute>
+				<attribute_english>WIL</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1811,6 +2092,7 @@
 			</skill>
 			<skill>
 				<name>Swimming</name>
+				<name_english>Swimming</name_english>
 				<skillgroup>Athletics</skillgroup>
 				<skillgroup_english>Athletics</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1824,8 +2106,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>STR</attribute>
+				<attribute_english>STR</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>124</page>
+				<page_english>124</page_english>
 				<attributemod>7</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1834,6 +2119,7 @@
 			</skill>
 			<skill>
 				<name>Throwing Weapons</name>
+				<name_english>Throwing Weapons</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Combat Active</skillcategory>
@@ -1847,8 +2133,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1857,6 +2146,7 @@
 			</skill>
 			<skill>
 				<name>Tracking</name>
+				<name_english>Tracking</name_english>
 				<skillgroup>Outdoors</skillgroup>
 				<skillgroup_english>Outdoors</skillgroup_english>
 				<skillcategory>Physical Active</skillcategory>
@@ -1870,8 +2160,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1880,6 +2173,7 @@
 			</skill>
 			<skill>
 				<name>Unarmed Combat</name>
+				<name_english>Unarmed Combat</name_english>
 				<skillgroup>Close Combat</skillgroup>
 				<skillgroup_english>Close Combat</skillgroup_english>
 				<skillcategory>Combat Active</skillcategory>
@@ -1893,8 +2187,11 @@
 				<exotic>False</exotic>
 				<spec>Kicking</spec>
 				<attribute>AGI</attribute>
+				<attribute_english>AGI</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>5</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1903,6 +2200,7 @@
 			</skill>
 			<skill>
 				<name>VetTech</name>
+				<name_english>VetTech</name_english>
 				<skillgroup>Animal Husbandry</skillgroup>
 				<skillgroup_english>Animal Husbandry</skillgroup_english>
 				<skillcategory>Technical Active</skillcategory>
@@ -1916,8 +2214,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>35</page>
+				<page_english>35</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1926,6 +2227,7 @@
 			</skill>
 			<skill>
 				<name>Centaur</name>
+				<name_english>Centaur</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Language</skillcategory>
@@ -1939,8 +2241,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1949,6 +2254,7 @@
 			</skill>
 			<skill>
 				<name>Corporation: Saeder-Krupp</name>
+				<name_english>Corporation: Saeder-Krupp</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Professional</skillcategory>
@@ -1962,8 +2268,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1972,6 +2281,7 @@
 			</skill>
 			<skill>
 				<name>English</name>
+				<name_english>English</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Language</skillcategory>
@@ -1985,8 +2295,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -1995,6 +2308,7 @@
 			</skill>
 			<skill>
 				<name>German</name>
+				<name_english>German</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Language</skillcategory>
@@ -2008,8 +2322,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2018,6 +2335,7 @@
 			</skill>
 			<skill>
 				<name>Greek</name>
+				<name_english>Greek</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Language</skillcategory>
@@ -2031,8 +2349,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2041,6 +2362,7 @@
 			</skill>
 			<skill>
 				<name>Mercenary Hangouts</name>
+				<name_english>Mercenary Hangouts</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Professional</skillcategory>
@@ -2054,8 +2376,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2064,6 +2389,7 @@
 			</skill>
 			<skill>
 				<name>Military Operations: Conventional</name>
+				<name_english>Military Operations: Conventional</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Professional</skillcategory>
@@ -2077,8 +2403,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2087,6 +2416,7 @@
 			</skill>
 			<skill>
 				<name>Parabotany</name>
+				<name_english>Parabotany</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Academic</skillcategory>
@@ -2100,8 +2430,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2110,6 +2443,7 @@
 			</skill>
 			<skill>
 				<name>Parazoology</name>
+				<name_english>Parazoology</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Academic</skillcategory>
@@ -2123,8 +2457,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2133,6 +2470,7 @@
 			</skill>
 			<skill>
 				<name>Psychology</name>
+				<name_english>Psychology</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Academic</skillcategory>
@@ -2146,8 +2484,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2156,6 +2497,7 @@
 			</skill>
 			<skill>
 				<name>Small Unit Tactics</name>
+				<name_english>Small Unit Tactics</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Professional</skillcategory>
@@ -2169,8 +2511,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source />
+				<source_english />
 				<page />
+				<page_english />
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2179,6 +2524,7 @@
 			</skill>
 			<skill>
 				<name>Leadership, Command</name>
+				<name_english>Leadership, Command</name_english>
 				<skillgroup>Influence</skillgroup>
 				<skillgroup_english>Influence</skillgroup_english>
 				<skillcategory>Social Active</skillcategory>
@@ -2192,8 +2538,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>LOG</attribute>
+				<attribute_english>LOG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2202,6 +2551,7 @@
 			</skill>
 			<skill>
 				<name>Leadership, Direct Fire</name>
+				<name_english>Leadership, Direct Fire</name_english>
 				<skillgroup>Influence</skillgroup>
 				<skillgroup_english>Influence</skillgroup_english>
 				<skillcategory>Social Active</skillcategory>
@@ -2215,8 +2565,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>125</page>
+				<page_english>125</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2225,6 +2578,7 @@
 			</skill>
 			<skill>
 				<name>Arcana, Metamagic</name>
+				<name_english>Arcana, Metamagic</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Magical Active</skillcategory>
@@ -2238,8 +2592,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>INT</attribute>
+				<attribute_english>INT</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>4</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2248,6 +2605,7 @@
 			</skill>
 			<skill>
 				<name>Arcana, Artificing</name>
+				<name_english>Arcana, Artificing</name_english>
 				<skillgroup />
 				<skillgroup_english />
 				<skillcategory>Magical Active</skillcategory>
@@ -2261,8 +2619,11 @@
 				<exotic>False</exotic>
 				<spec />
 				<attribute>MAG</attribute>
+				<attribute_english>MAG</attribute_english>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>122</page>
+				<page_english>122</page_english>
 				<attributemod>0</attributemod>
 				<ratingmod>0</ratingmod>
 				<poolmod>0</poolmod>
@@ -2289,10 +2650,13 @@
 				<b>14</b>
 				<i>12</i>
 				<avail>18F</avail>
+				<avail_english>18F</avail_english>
 				<cost>23450</cost>
 				<owncost>16000</owncost>
 				<source>AR</source>
+				<source_english>AR</source_english>
 				<page>51</page>
+				<page_english>51</page_english>
 				<armorname />
 				<equipped>True</equipped>
 				<armormods>
@@ -2309,13 +2673,17 @@
 						<maxrating>0</maxrating>
 						<rating>0</rating>
 						<avail>0</avail>
+						<avail_english>0</avail_english>
 						<cost>0</cost>
 						<owncost>0</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>337</page>
+						<page_english>337</page_english>
 						<included>True</included>
 						<equipped>True</equipped>
 						<extra />
+						<extra_english />
 						<notes />
 					</armormod>
 					<armormod>
@@ -2331,13 +2699,17 @@
 						<maxrating>6</maxrating>
 						<rating>1</rating>
 						<avail>9</avail>
+						<avail_english>9</avail_english>
 						<cost>250</cost>
 						<owncost>250</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>327</page>
+						<page_english>327</page_english>
 						<included>False</included>
 						<equipped>True</equipped>
 						<extra />
+						<extra_english />
 						<notes />
 					</armormod>
 					<armormod>
@@ -2353,13 +2725,17 @@
 						<maxrating>6</maxrating>
 						<rating>2</rating>
 						<avail>4</avail>
+						<avail_english>4</avail_english>
 						<cost>200</cost>
 						<owncost>200</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>327</page>
+						<page_english>327</page_english>
 						<included>False</included>
 						<equipped>True</equipped>
 						<extra />
+						<extra_english />
 						<notes />
 					</armormod>
 					<armormod>
@@ -2375,13 +2751,17 @@
 						<maxrating>3</maxrating>
 						<rating>2</rating>
 						<avail>12R</avail>
+						<avail_english>12R</avail_english>
 						<cost>5000</cost>
 						<owncost>5000</owncost>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>51</page>
+						<page_english>51</page_english>
 						<included>False</included>
 						<equipped>True</equipped>
 						<extra />
+						<extra_english />
 						<notes />
 					</armormod>
 					<armormod>
@@ -2397,13 +2777,17 @@
 						<maxrating>1</maxrating>
 						<rating>0</rating>
 						<avail>8</avail>
+						<avail_english>8</avail_english>
 						<cost>500</cost>
 						<owncost>500</owncost>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>51</page>
+						<page_english>51</page_english>
 						<included>False</included>
 						<equipped>True</equipped>
 						<extra />
+						<extra_english />
 						<notes />
 					</armormod>
 					<armormod>
@@ -2419,18 +2803,23 @@
 						<maxrating>6</maxrating>
 						<rating>3</rating>
 						<avail>10F</avail>
+						<avail_english>10F</avail_english>
 						<cost>1500</cost>
 						<owncost>1500</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>327</page>
+						<page_english>327</page_english>
 						<included>False</included>
 						<equipped>True</equipped>
 						<extra />
+						<extra_english />
 						<notes />
 					</armormod>
 				</armormods>
 				<gears />
 				<extra />
+				<extra_english />
 				<location />
 				<notes />
 			</armor>
@@ -2450,16 +2839,21 @@
 				<damage_english>6S</damage_english>
 				<rawdamage>(STR/2)S</rawdamage>
 				<ap>-</ap>
+				<ap_english>-</ap_english>
 				<mode />
+				<mode_english />
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<conceal>+0</conceal>
 				<avail>0</avail>
+				<avail_english>0</avail_english>
 				<cost>0</cost>
 				<owncost>0</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>159</page>
+				<page_english>159</page_english>
 				<weaponname />
 				<location />
 				<ranges>
@@ -2469,10 +2863,15 @@
 					<extreme />
 				</ranges>
 				<currentammo />
+				<currentammo_english />
 				<ammoslot1 />
+				<ammoslot1_english />
 				<ammoslot2 />
+				<ammoslot2_english />
 				<ammoslot3 />
+				<ammoslot3_english />
 				<ammoslot4 />
+				<ammoslot4_english />
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -2490,16 +2889,21 @@
 				<damage_english>14P(f) (-1/m)</damage_english>
 				<rawdamage>12P(f) (-1/m)</rawdamage>
 				<ap>+5</ap>
+				<ap_english>+5</ap_english>
 				<mode />
+				<mode_english />
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<conceal>+0</conceal>
 				<avail>10F</avail>
+				<avail_english>10F</avail_english>
 				<cost>140</cost>
 				<owncost>35</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>324</page>
+				<page_english>324</page_english>
 				<weaponname />
 				<location />
 				<ranges>
@@ -2509,10 +2913,15 @@
 					<extreme>43-70</extreme>
 				</ranges>
 				<currentammo />
+				<currentammo_english />
 				<ammoslot1 />
+				<ammoslot1_english />
 				<ammoslot2 />
+				<ammoslot2_english />
 				<ammoslot3 />
+				<ammoslot3_english />
 				<ammoslot4 />
+				<ammoslot4_english />
 				<dicepool>4</dicepool>
 				<notes />
 			</weapon>
@@ -2530,16 +2939,21 @@
 				<damage_english>14P(f) (-1/m)</damage_english>
 				<rawdamage>12P(f) (-1/m)</rawdamage>
 				<ap>+5</ap>
+				<ap_english>+5</ap_english>
 				<mode />
+				<mode_english />
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<conceal>+0</conceal>
 				<avail>10F</avail>
+				<avail_english>10F</avail_english>
 				<cost>0</cost>
 				<owncost>35</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>324</page>
+				<page_english>324</page_english>
 				<weaponname />
 				<location />
 				<ranges>
@@ -2549,10 +2963,15 @@
 					<extreme>151-500</extreme>
 				</ranges>
 				<currentammo />
+				<currentammo_english />
 				<ammoslot1 />
+				<ammoslot1_english />
 				<ammoslot2 />
+				<ammoslot2_english />
 				<ammoslot3 />
+				<ammoslot3_english />
 				<ammoslot4 />
+				<ammoslot4_english />
 				<dicepool>4</dicepool>
 				<notes />
 			</weapon>
@@ -2570,16 +2989,21 @@
 				<damage_english>11P</damage_english>
 				<rawdamage>7P</rawdamage>
 				<ap>-3</ap>
+				<ap_english>-3</ap_english>
 				<mode>SA/BF</mode>
+				<mode_english>SA/BF</mode_english>
 				<rc>2</rc>
 				<ammo>25(c)</ammo>
 				<ammo_english>25(c)</ammo_english>
 				<conceal>+6</conceal>
 				<avail>14F</avail>
+				<avail_english>14F</avail_english>
 				<cost>12500</cost>
 				<owncost>6250</owncost>
 				<source>GH2</source>
+				<source_english>GH2</source_english>
 				<page>45</page>
+				<page_english>45</page_english>
 				<weaponname />
 				<location />
 				<mods>
@@ -2588,15 +3012,19 @@
 						<parentguid>eb5b968b-8f13-4ec3-9ea4-366d547b9dff</parentguid>
 						<sourceid>mods|mod|Weapon Mod|Electronic Firing</sourceid>
 						<name>Electronic Firing</name>
+						<name_english>Electronic Firing</name_english>
 						<slots>2</slots>
 						<avail>10R</avail>
+						<avail_english>10R</avail_english>
 						<rc>1</rc>
 						<rating>0</rating>
 						<cost>1000</cost>
 						<owncost>1000</owncost>
 						<included>True</included>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>150</page>
+						<page_english>150</page_english>
 						<notes />
 					</weaponmod>
 					<weaponmod>
@@ -2604,15 +3032,19 @@
 						<parentguid>eb5b968b-8f13-4ec3-9ea4-366d547b9dff</parentguid>
 						<sourceid>mods|mod|Weapon Mod|Heavy Barrel</sourceid>
 						<name>Heavy Barrel</name>
+						<name_english>Heavy Barrel</name_english>
 						<slots>3</slots>
 						<avail>6R</avail>
+						<avail_english>6R</avail_english>
 						<rc>1</rc>
 						<rating>0</rating>
 						<cost>6250</cost>
 						<owncost>6250</owncost>
 						<included>True</included>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>152</page>
+						<page_english>152</page_english>
 						<notes />
 					</weaponmod>
 					<weaponmod>
@@ -2620,15 +3052,19 @@
 						<parentguid>eb5b968b-8f13-4ec3-9ea4-366d547b9dff</parentguid>
 						<sourceid>mods|mod|Weapon Mod|High-Power Chambering</sourceid>
 						<name>High-Power Chambering</name>
+						<name_english>High-Power Chambering</name_english>
 						<slots>2</slots>
 						<avail>7R</avail>
+						<avail_english>7R</avail_english>
 						<rc />
 						<rating>0</rating>
 						<cost>6250</cost>
 						<owncost>6250</owncost>
 						<included>True</included>
 						<source>WAR</source>
+						<source_english>WAR</source_english>
 						<page>156</page>
+						<page_english>156</page_english>
 						<notes />
 					</weaponmod>
 					<weaponmod>
@@ -2636,15 +3072,19 @@
 						<parentguid>eb5b968b-8f13-4ec3-9ea4-366d547b9dff</parentguid>
 						<sourceid>mods|mod|Weapon Mod|Laser Sight</sourceid>
 						<name>Laser Sight</name>
+						<name_english>Laser Sight</name_english>
 						<slots>1</slots>
 						<avail>2</avail>
+						<avail_english>2</avail_english>
 						<rc />
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>True</included>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>152</page>
+						<page_english>152</page_english>
 						<notes />
 					</weaponmod>
 					<weaponmod>
@@ -2652,15 +3092,19 @@
 						<parentguid>eb5b968b-8f13-4ec3-9ea4-366d547b9dff</parentguid>
 						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
+						<name_english>Smartgun System</name_english>
 						<slots>1</slots>
 						<avail>6R</avail>
+						<avail_english>6R</avail_english>
 						<rc />
 						<rating>0</rating>
 						<cost>6250</cost>
 						<owncost>6250</owncost>
 						<included>False</included>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>153</page>
+						<page_english>153</page_english>
 						<notes />
 					</weaponmod>
 				</mods>
@@ -2671,10 +3115,15 @@
 					<extreme>501-750</extreme>
 				</ranges>
 				<currentammo>Ammo: Deathdealer</currentammo>
+				<currentammo_english>Ammo: Deathdealer</currentammo_english>
 				<ammoslot1>Ammo: Deathdealer</ammoslot1>
+				<ammoslot1_english>Ammo: Deathdealer</ammoslot1_english>
 				<ammoslot2 />
+				<ammoslot2_english />
 				<ammoslot3 />
+				<ammoslot3_english />
 				<ammoslot4 />
+				<ammoslot4_english />
 				<dicepool>14</dicepool>
 				<notes />
 			</weapon>
@@ -2692,16 +3141,21 @@
 				<damage_english>Grenade</damage_english>
 				<rawdamage>Grenade</rawdamage>
 				<ap>-</ap>
+				<ap_english>-</ap_english>
 				<mode>SA</mode>
+				<mode_english>SA</mode_english>
 				<rc>1</rc>
 				<ammo>12(c)</ammo>
 				<ammo_english>12(c)</ammo_english>
 				<conceal>+6</conceal>
 				<avail>10F</avail>
+				<avail_english>10F</avail_english>
 				<cost>4000</cost>
 				<owncost>2000</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>320</page>
+				<page_english>320</page_english>
 				<weaponname />
 				<location />
 				<mods>
@@ -2710,15 +3164,19 @@
 						<parentguid>d0b18cba-c41b-4c92-8f96-365cdc281d1b</parentguid>
 						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
+						<name_english>Smartgun System</name_english>
 						<slots>1</slots>
 						<avail>6R</avail>
+						<avail_english>6R</avail_english>
 						<rc />
 						<rating>0</rating>
 						<cost>2000</cost>
 						<owncost>2000</owncost>
 						<included>False</included>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>153</page>
+						<page_english>153</page_english>
 						<notes />
 					</weaponmod>
 				</mods>
@@ -2729,10 +3187,15 @@
 					<extreme>151-500</extreme>
 				</ranges>
 				<currentammo>Minigrenade: Fragmentation</currentammo>
+				<currentammo_english>Minigrenade: Fragmentation</currentammo_english>
 				<ammoslot1>Minigrenade: Fragmentation</ammoslot1>
+				<ammoslot1_english>Minigrenade: Fragmentation</ammoslot1_english>
 				<ammoslot2 />
+				<ammoslot2_english />
 				<ammoslot3 />
+				<ammoslot3_english />
 				<ammoslot4 />
+				<ammoslot4_english />
 				<dicepool>12</dicepool>
 				<notes />
 			</weapon>
@@ -2750,16 +3213,21 @@
 				<damage_english>7P</damage_english>
 				<rawdamage>5P</rawdamage>
 				<ap>-</ap>
+				<ap_english>-</ap_english>
 				<mode>SA/BF/FA</mode>
+				<mode_english>SA/BF/FA</mode_english>
 				<rc>3</rc>
 				<ammo>36(c)</ammo>
 				<ammo_english>36(c)</ammo_english>
 				<conceal>+4</conceal>
 				<avail>16F</avail>
+				<avail_english>16F</avail_english>
 				<cost>2400</cost>
 				<owncost>2400</owncost>
 				<source>AR</source>
+				<source_english>AR</source_english>
 				<page>25</page>
+				<page_english>25</page_english>
 				<weaponname />
 				<location />
 				<mods>
@@ -2768,15 +3236,19 @@
 						<parentguid>4d3ff30d-e8b6-4aa3-b9b0-bb9593c911f2</parentguid>
 						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
+						<name_english>Smartgun System</name_english>
 						<slots>1</slots>
 						<avail>6R</avail>
+						<avail_english>6R</avail_english>
 						<rc />
 						<rating>0</rating>
 						<cost>2400</cost>
 						<owncost>2400</owncost>
 						<included>True</included>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>153</page>
+						<page_english>153</page_english>
 						<notes />
 					</weaponmod>
 					<weaponmod>
@@ -2784,15 +3256,19 @@
 						<parentguid>4d3ff30d-e8b6-4aa3-b9b0-bb9593c911f2</parentguid>
 						<sourceid>mods|mod|Weapon Mod|Sound Suppressor</sourceid>
 						<name>Sound Suppressor</name>
+						<name_english>Sound Suppressor</name_english>
 						<slots>3</slots>
 						<avail>12F</avail>
+						<avail_english>12F</avail_english>
 						<rc />
 						<rating>0</rating>
 						<cost>600</cost>
 						<owncost>600</owncost>
 						<included>True</included>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>153</page>
+						<page_english>153</page_english>
 						<notes />
 					</weaponmod>
 				</mods>
@@ -2803,10 +3279,15 @@
 					<extreme>86-150</extreme>
 				</ranges>
 				<currentammo>Ammo: Deathdealer</currentammo>
+				<currentammo_english>Ammo: Deathdealer</currentammo_english>
 				<ammoslot1>Ammo: Deathdealer</ammoslot1>
+				<ammoslot1_english>Ammo: Deathdealer</ammoslot1_english>
 				<ammoslot2 />
+				<ammoslot2_english />
 				<ammoslot3 />
+				<ammoslot3_english />
 				<ammoslot4 />
+				<ammoslot4_english />
 				<dicepool>13</dicepool>
 				<notes />
 			</weapon>
@@ -2824,16 +3305,21 @@
 				<damage_english>7P</damage_english>
 				<rawdamage>5P</rawdamage>
 				<ap>-1</ap>
+				<ap_english>-1</ap_english>
 				<mode>SA</mode>
+				<mode_english>SA</mode_english>
 				<rc>1</rc>
 				<ammo>8(c)</ammo>
 				<ammo_english>8(c)</ammo_english>
 				<conceal>+0</conceal>
 				<avail>3R</avail>
+				<avail_english>3R</avail_english>
 				<cost>350</cost>
 				<owncost>350</owncost>
 				<source>GH2</source>
+				<source_english>GH2</source_english>
 				<page>37</page>
+				<page_english>37</page_english>
 				<weaponname />
 				<location />
 				<mods>
@@ -2842,15 +3328,19 @@
 						<parentguid>8cc8a03c-37a7-4959-b945-bf5d51080d72</parentguid>
 						<sourceid>mods|mod|Weapon Mod|Melee Hardening</sourceid>
 						<name>Melee Hardening</name>
+						<name_english>Melee Hardening</name_english>
 						<slots>1</slots>
 						<avail>4</avail>
+						<avail_english>4</avail_english>
 						<rc />
 						<rating>0</rating>
 						<cost>300</cost>
 						<owncost>300</owncost>
 						<included>True</included>
 						<source>AR</source>
+						<source_english>AR</source_english>
 						<page>152</page>
+						<page_english>152</page_english>
 						<notes />
 					</weaponmod>
 				</mods>
@@ -2861,10 +3351,15 @@
 					<extreme>41-60</extreme>
 				</ranges>
 				<currentammo>Ammo: Deathdealer</currentammo>
+				<currentammo_english>Ammo: Deathdealer</currentammo_english>
 				<ammoslot1>Ammo: Deathdealer</ammoslot1>
+				<ammoslot1_english>Ammo: Deathdealer</ammoslot1_english>
 				<ammoslot2 />
+				<ammoslot2_english />
 				<ammoslot3 />
+				<ammoslot3_english />
 				<ammoslot4 />
+				<ammoslot4_english />
 				<dicepool>5</dicepool>
 				<notes />
 			</weapon>
@@ -2882,16 +3377,21 @@
 				<damage_english>7P</damage_english>
 				<rawdamage>(STR/2+1)P</rawdamage>
 				<ap>-</ap>
+				<ap_english>-</ap_english>
 				<mode />
+				<mode_english />
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<conceal>-2</conceal>
 				<avail>0</avail>
+				<avail_english>0</avail_english>
 				<cost>20</cost>
 				<owncost>20</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>315</page>
+				<page_english>315</page_english>
 				<weaponname />
 				<location />
 				<ranges>
@@ -2901,10 +3401,15 @@
 					<extreme />
 				</ranges>
 				<currentammo />
+				<currentammo_english />
 				<ammoslot1 />
+				<ammoslot1_english />
 				<ammoslot2 />
+				<ammoslot2_english />
 				<ammoslot3 />
+				<ammoslot3_english />
 				<ammoslot4 />
+				<ammoslot4_english />
 				<dicepool>8</dicepool>
 				<notes />
 			</weapon>
@@ -2915,19 +3420,25 @@
 				<parentguid />
 				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
+				<name_english>Cybereyes Basic System</name_english>
 				<category>Eyeware</category>
+				<category_english>Eyeware</category_english>
 				<ess>0.3</ess>
 				<capacity>(Rating * 4)</capacity>
 				<avail>4</avail>
+				<avail_english>4</avail_english>
 				<cost>9750</cost>
 				<owncost>750</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>340</page>
+				<page_english>340</page_english>
 				<rating>2</rating>
 				<minrating>1</minrating>
 				<maxrating>4</maxrating>
 				<subsystems>Eyeware,Nanocybernetics,</subsystems>
 				<grade>Standard</grade>
+				<grade_english>Standard</grade_english>
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children>
@@ -2936,19 +3447,25 @@
 						<parentguid>bebb98ee-e55e-4315-9385-af2df73e46f7</parentguid>
 						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
+						<name_english>Eye Recording Unit</name_english>
 						<category>Eyeware</category>
+						<category_english>Eyeware</category_english>
 						<ess>0.1</ess>
 						<capacity>[*]</capacity>
 						<avail>4</avail>
+						<avail_english>4</avail_english>
 						<cost>2000</cost>
 						<owncost>2000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>340</page>
+						<page_english>340</page_english>
 						<rating>0</rating>
 						<minrating>0</minrating>
 						<maxrating>4</maxrating>
 						<subsystems />
 						<grade>Standard</grade>
+						<grade_english>Standard</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -2959,19 +3476,25 @@
 						<parentguid>bebb98ee-e55e-4315-9385-af2df73e46f7</parentguid>
 						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
+						<name_english>Image Link</name_english>
 						<category>Eyeware</category>
+						<category_english>Eyeware</category_english>
 						<ess>0.1</ess>
 						<capacity>[*]</capacity>
 						<avail>4</avail>
+						<avail_english>4</avail_english>
 						<cost>500</cost>
 						<owncost>500</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>340</page>
+						<page_english>340</page_english>
 						<rating>0</rating>
 						<minrating>0</minrating>
 						<maxrating>4</maxrating>
 						<subsystems />
 						<grade>Standard</grade>
+						<grade_english>Standard</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -2982,19 +3505,25 @@
 						<parentguid>bebb98ee-e55e-4315-9385-af2df73e46f7</parentguid>
 						<sourceid>cyberwares|cyberware|Eyeware|Low-Light Vision</sourceid>
 						<name>Low-Light Vision</name>
+						<name_english>Low-Light Vision</name_english>
 						<category>Eyeware</category>
+						<category_english>Eyeware</category_english>
 						<ess>0.1</ess>
 						<capacity>[2]</capacity>
 						<avail>4</avail>
+						<avail_english>4</avail_english>
 						<cost>1000</cost>
 						<owncost>1000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>340</page>
+						<page_english>340</page_english>
 						<rating>0</rating>
 						<minrating>0</minrating>
 						<maxrating>0</maxrating>
 						<subsystems />
 						<grade>Standard</grade>
+						<grade_english>Standard</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -3005,19 +3534,25 @@
 						<parentguid>bebb98ee-e55e-4315-9385-af2df73e46f7</parentguid>
 						<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 						<name>Smartlink</name>
+						<name_english>Smartlink</name_english>
 						<category>Eyeware</category>
+						<category_english>Eyeware</category_english>
 						<ess>0.1</ess>
 						<capacity>[3]</capacity>
 						<avail>8R</avail>
+						<avail_english>8R</avail_english>
 						<cost>1000</cost>
 						<owncost>1000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>340</page>
+						<page_english>340</page_english>
 						<rating>0</rating>
 						<minrating>0</minrating>
 						<maxrating>0</maxrating>
 						<subsystems />
 						<grade>Standard</grade>
+						<grade_english>Standard</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -3028,19 +3563,25 @@
 						<parentguid>bebb98ee-e55e-4315-9385-af2df73e46f7</parentguid>
 						<sourceid>cyberwares|cyberware|Eyeware|Thermographic Vision</sourceid>
 						<name>Thermographic Vision</name>
+						<name_english>Thermographic Vision</name_english>
 						<category>Eyeware</category>
+						<category_english>Eyeware</category_english>
 						<ess>0.1</ess>
 						<capacity>[2]</capacity>
 						<avail>4</avail>
+						<avail_english>4</avail_english>
 						<cost>1000</cost>
 						<owncost>1000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>340</page>
+						<page_english>340</page_english>
 						<rating>0</rating>
 						<minrating>0</minrating>
 						<maxrating>0</maxrating>
 						<subsystems />
 						<grade>Standard</grade>
+						<grade_english>Standard</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -3051,19 +3592,25 @@
 						<parentguid>bebb98ee-e55e-4315-9385-af2df73e46f7</parentguid>
 						<sourceid>cyberwares|cyberware|Headware|Ultrasound Sensor</sourceid>
 						<name>Ultrasound Sensor</name>
+						<name_english>Ultrasound Sensor</name_english>
 						<category>Headware</category>
+						<category_english>Headware</category_english>
 						<ess>0.3</ess>
 						<capacity>[2]</capacity>
 						<avail>10</avail>
+						<avail_english>10</avail_english>
 						<cost>6000</cost>
 						<owncost>6000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>339</page>
+						<page_english>339</page_english>
 						<rating>0</rating>
 						<minrating>0</minrating>
 						<maxrating>0</maxrating>
 						<subsystems />
 						<grade>Standard</grade>
+						<grade_english>Standard</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -3077,19 +3624,25 @@
 				<parentguid />
 				<sourceid>cyberwares|cyberware|Cyberlimb|Obvious Torso</sourceid>
 				<name>Obvious Torso (BOD 6, AGI 5, STR 6)</name>
+				<name_english>Obvious Torso</name_english>
 				<category>Cyberlimb</category>
+				<category_english>Cyberlimb</category_english>
 				<ess>0.75</ess>
 				<capacity>10</capacity>
 				<avail>20</avail>
+				<avail_english>20</avail_english>
 				<cost>326000</cost>
 				<owncost>200000</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>344</page>
+				<page_english>344</page_english>
 				<rating>0</rating>
 				<minrating>0</minrating>
 				<maxrating>0</maxrating>
 				<subsystems>Bodyware,Cyberlimb Enhancement,Cosmetic Modification,Cosmetic Implant,Cyberweapon,Nanocybernetics,</subsystems>
 				<grade>Deltaware</grade>
+				<grade_english>Deltaware</grade_english>
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children>
@@ -3098,19 +3651,25 @@
 						<parentguid>65491b11-afcf-49e9-abc7-0d9bd7ca6aea</parentguid>
 						<sourceid>cyberwares|cyberware|Cyberlimb Enhancement|Armor</sourceid>
 						<name>Armor</name>
+						<name_english>Armor</name_english>
 						<category>Cyberlimb Enhancement</category>
+						<category_english>Cyberlimb Enhancement</category_english>
 						<ess>0.0</ess>
 						<capacity>[Rating * 2]</capacity>
 						<avail>10</avail>
+						<avail_english>10</avail_english>
 						<cost>6000</cost>
 						<owncost>6000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>344</page>
+						<page_english>344</page_english>
 						<rating>2</rating>
 						<minrating>1</minrating>
 						<maxrating>4</maxrating>
 						<subsystems />
 						<grade>Deltaware</grade>
+						<grade_english>Deltaware</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -3121,19 +3680,25 @@
 						<parentguid>65491b11-afcf-49e9-abc7-0d9bd7ca6aea</parentguid>
 						<sourceid>cyberwares|cyberware|Cyberlimb Enhancement|Customized Agility</sourceid>
 						<name>Customized Agility</name>
+						<name_english>Customized Agility</name_english>
 						<category>Cyberlimb Enhancement</category>
+						<category_english>Cyberlimb Enhancement</category_english>
 						<ess>0.0</ess>
 						<capacity>[0]</capacity>
 						<avail>+2</avail>
+						<avail_english>+2</avail_english>
 						<cost>30000</cost>
 						<owncost>30000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>344</page>
+						<page_english>344</page_english>
 						<rating>5</rating>
 						<minrating>4</minrating>
 						<maxrating>20</maxrating>
 						<subsystems />
 						<grade>Deltaware</grade>
+						<grade_english>Deltaware</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -3144,19 +3709,25 @@
 						<parentguid>65491b11-afcf-49e9-abc7-0d9bd7ca6aea</parentguid>
 						<sourceid>cyberwares|cyberware|Cyberlimb Enhancement|Customized Body</sourceid>
 						<name>Customized Body</name>
+						<name_english>Customized Body</name_english>
 						<category>Cyberlimb Enhancement</category>
+						<category_english>Cyberlimb Enhancement</category_english>
 						<ess>0.0</ess>
 						<capacity>[0]</capacity>
 						<avail>+3</avail>
+						<avail_english>+3</avail_english>
 						<cost>45000</cost>
 						<owncost>45000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>344</page>
+						<page_english>344</page_english>
 						<rating>6</rating>
 						<minrating>4</minrating>
 						<maxrating>20</maxrating>
 						<subsystems />
 						<grade>Deltaware</grade>
+						<grade_english>Deltaware</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -3167,19 +3738,25 @@
 						<parentguid>65491b11-afcf-49e9-abc7-0d9bd7ca6aea</parentguid>
 						<sourceid>cyberwares|cyberware|Cyberlimb Enhancement|Customized Strength</sourceid>
 						<name>Customized Strength</name>
+						<name_english>Customized Strength</name_english>
 						<category>Cyberlimb Enhancement</category>
+						<category_english>Cyberlimb Enhancement</category_english>
 						<ess>0.0</ess>
 						<capacity>[0]</capacity>
 						<avail>+3</avail>
+						<avail_english>+3</avail_english>
 						<cost>45000</cost>
 						<owncost>45000</owncost>
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>344</page>
+						<page_english>344</page_english>
 						<rating>6</rating>
 						<minrating>4</minrating>
 						<maxrating>20</maxrating>
 						<subsystems />
 						<grade>Deltaware</grade>
+						<grade_english>Deltaware</grade_english>
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
@@ -3193,19 +3770,25 @@
 				<parentguid />
 				<sourceid>cyberwares|cyberware|Cyberweapon|External Mount</sourceid>
 				<name>External Mount</name>
+				<name_english>External Mount</name_english>
 				<category>Cyberweapon</category>
+				<category_english>Cyberweapon</category_english>
 				<ess>0</ess>
 				<capacity>[7]</capacity>
 				<avail>16F</avail>
+				<avail_english>16F</avail_english>
 				<cost>2500</cost>
 				<owncost>2500</owncost>
 				<source>AU</source>
+				<source_english>AU</source_english>
 				<page>43</page>
+				<page_english>43</page_english>
 				<rating>0</rating>
 				<minrating>0</minrating>
 				<maxrating>0</maxrating>
 				<subsystems />
 				<grade>Standard</grade>
+				<grade_english>Standard</grade_english>
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
@@ -3216,19 +3799,25 @@
 				<parentguid />
 				<sourceid>biowares|bioware|Basic|Muscle Augmentation</sourceid>
 				<name>Muscle Augmentation</name>
+				<name_english>Muscle Augmentation</name_english>
 				<category>Basic</category>
+				<category_english>Basic</category_english>
 				<ess>0.4</ess>
 				<capacity>0</capacity>
 				<avail>10R</avail>
+				<avail_english>10R</avail_english>
 				<cost>14000</cost>
 				<owncost>14000</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>345</page>
+				<page_english>345</page_english>
 				<rating>2</rating>
 				<minrating>1</minrating>
 				<maxrating>4</maxrating>
 				<subsystems />
 				<grade>Standard</grade>
+				<grade_english>Standard</grade_english>
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
@@ -3239,19 +3828,25 @@
 				<parentguid />
 				<sourceid>biowares|bioware|Cultured|Synaptic Booster</sourceid>
 				<name>Synaptic Booster</name>
+				<name_english>Synaptic Booster</name_english>
 				<category>Cultured</category>
+				<category_english>Cultured</category_english>
 				<ess>0.5</ess>
 				<capacity>0</capacity>
 				<avail>12R</avail>
+				<avail_english>12R</avail_english>
 				<cost>1600000</cost>
 				<owncost>1600000</owncost>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>347</page>
+				<page_english>347</page_english>
 				<rating>2</rating>
 				<minrating>1</minrating>
 				<maxrating>3</maxrating>
 				<subsystems />
 				<grade>Deltaware</grade>
+				<grade_english>Deltaware</grade_english>
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
@@ -3264,13 +3859,17 @@
 				<parentguid />
 				<sourceid>qualities|quality|Negative|Distinctive Style</sourceid>
 				<name>Distinctive Style</name>
+				<name_english>Distinctive Style</name_english>
 				<extra />
+				<extra_english />
 				<bp>0</bp>
 				<qualitytype>Negative</qualitytype>
 				<qualitytype_english>Negative</qualitytype_english>
 				<qualitysource>Metatype</qualitysource>
 				<source>RC</source>
+				<source_english>RC</source_english>
 				<page>103</page>
+				<page_english>103</page_english>
 				<notes />
 			</quality>
 			<quality>
@@ -3278,13 +3877,17 @@
 				<parentguid />
 				<sourceid>qualities|quality|Negative|Uncouth</sourceid>
 				<name>Uncouth</name>
+				<name_english>Uncouth</name_english>
 				<extra />
+				<extra_english />
 				<bp>-20</bp>
 				<qualitytype>Negative</qualitytype>
 				<qualitytype_english>Negative</qualitytype_english>
 				<qualitysource>MetatypeRemovable</qualitysource>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>96</page>
+				<page_english>96</page_english>
 				<notes />
 			</quality>
 			<quality>
@@ -3292,13 +3895,17 @@
 				<parentguid />
 				<sourceid>qualities|quality|Negative|Uneducated</sourceid>
 				<name>Uneducated</name>
+				<name_english>Uneducated</name_english>
 				<extra />
+				<extra_english />
 				<bp>-20</bp>
 				<qualitytype>Negative</qualitytype>
 				<qualitytype_english>Negative</qualitytype_english>
 				<qualitysource>MetatypeRemovable</qualitysource>
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>96</page>
+				<page_english>96</page_english>
 				<notes />
 			</quality>
 		</qualities>
@@ -3308,6 +3915,7 @@
 				<parentguid />
 				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
+				<name_english>Street</name_english>
 				<cost>0</cost>
 				<dice>1</dice>
 				<multiplier>10</multiplier>
@@ -3316,12 +3924,19 @@
 				<lifestylename />
 				<type>Standard</type>
 				<comforts />
+				<comforts_english />
 				<entertainment />
+				<entertainment_english />
 				<necessities />
+				<necessities_english />
 				<neighborhood />
+				<neighborhood_english />
 				<security />
+				<security_english />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>268</page>
+				<page_english>268</page_english>
 				<qualities />
 				<notes />
 			</lifestyle>
@@ -3350,12 +3965,15 @@
 				<cost>10000</cost>
 				<owncost>0</owncost>
 				<extra />
+				<extra_english />
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<gearname />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>328</page>
+				<page_english>328</page_english>
 				<response>5</response>
 				<signal>5</signal>
 				<firewall>5</firewall>
@@ -3387,12 +4005,15 @@
 						<cost>5000</cost>
 						<owncost>0</owncost>
 						<extra />
+						<extra_english />
 						<bonded>False</bonded>
 						<equipped>True</equipped>
 						<homenode>False</homenode>
 						<gearname />
 						<source>SR4</source>
+						<source_english>SR4</source_english>
 						<page>328</page>
+						<page_english>328</page_english>
 						<firewall>0</firewall>
 						<system>0</system>
 						<children>
@@ -3419,12 +4040,15 @@
 								<cost>2500</cost>
 								<owncost>2500</owncost>
 								<extra />
+								<extra_english />
 								<bonded>False</bonded>
 								<equipped>True</equipped>
 								<homenode>False</homenode>
 								<gearname />
 								<source>SR4</source>
+								<source_english>SR4</source_english>
 								<page>221</page>
+								<page_english>221</page_english>
 								<firewall>5</firewall>
 								<system>0</system>
 								<children />
@@ -3453,12 +4077,15 @@
 								<cost>2500</cost>
 								<owncost>2500</owncost>
 								<extra />
+								<extra_english />
 								<bonded>False</bonded>
 								<equipped>True</equipped>
 								<homenode>False</homenode>
 								<gearname />
 								<source>SR4</source>
+								<source_english>SR4</source_english>
 								<page>232</page>
+								<page_english>232</page_english>
 								<firewall>0</firewall>
 								<system>5</system>
 								<children />
@@ -3494,13 +4121,16 @@
 				<cost>140</cost>
 				<owncost>35</owncost>
 				<extra />
+				<extra_english />
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>324</page>
+				<page_english>324</page_english>
 				<children />
 				<notes />
 			</gear>
@@ -3528,13 +4158,16 @@
 				<cost>500</cost>
 				<owncost>500</owncost>
 				<extra />
+				<extra_english />
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>337</page>
+				<page_english>337</page_english>
 				<children />
 				<notes />
 			</gear>
@@ -3562,13 +4195,16 @@
 				<cost>50</cost>
 				<owncost>50</owncost>
 				<extra />
+				<extra_english />
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>333</page>
+				<page_english>333</page_english>
 				<children />
 				<notes />
 			</gear>
@@ -3596,13 +4232,16 @@
 				<cost>0</cost>
 				<owncost>35</owncost>
 				<extra />
+				<extra_english />
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>324</page>
+				<page_english>324</page_english>
 				<children />
 				<notes />
 			</gear>
@@ -3630,13 +4269,16 @@
 				<cost>100</cost>
 				<owncost>100</owncost>
 				<extra />
+				<extra_english />
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>337</page>
+				<page_english>337</page_english>
 				<children />
 				<notes />
 			</gear>
@@ -3664,13 +4306,16 @@
 				<cost>2250</cost>
 				<owncost>45</owncost>
 				<extra>Battle Rifles</extra>
+				<extra_english>Battle Rifles</extra_english>
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>GH2</source>
+				<source_english>GH2</source_english>
 				<page>33</page>
+				<page_english>33</page_english>
 				<children />
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
@@ -3701,13 +4346,16 @@
 				<cost>1620</cost>
 				<owncost>45</owncost>
 				<extra>Submachine Guns</extra>
+				<extra_english>Submachine Guns</extra_english>
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>GH2</source>
+				<source_english>GH2</source_english>
 				<page>33</page>
+				<page_english>33</page_english>
 				<children />
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
@@ -3738,13 +4386,16 @@
 				<cost>216</cost>
 				<owncost>2</owncost>
 				<extra>Submachine Guns</extra>
+				<extra_english>Submachine Guns</extra_english>
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>324</page>
+				<page_english>324</page_english>
 				<children />
 				<notes />
 			</gear>
@@ -3772,13 +4423,16 @@
 				<cost>360</cost>
 				<owncost>45</owncost>
 				<extra>Heavy Pistols</extra>
+				<extra_english>Heavy Pistols</extra_english>
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>GH2</source>
+				<source_english>GH2</source_english>
 				<page>33</page>
+				<page_english>33</page_english>
 				<children />
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
@@ -3809,13 +4463,16 @@
 				<cost>32</cost>
 				<owncost>2</owncost>
 				<extra>Heavy Pistols</extra>
+				<extra_english>Heavy Pistols</extra_english>
 				<bonded>False</bonded>
 				<equipped>True</equipped>
 				<homenode>False</homenode>
 				<location />
 				<gearname />
 				<source>SR4</source>
+				<source_english>SR4</source_english>
 				<page>324</page>
+				<page_english>324</page_english>
 				<children />
 				<notes />
 			</gear>
@@ -3828,14 +4485,23 @@
 				<parentguid />
 				<sourceid>powers|power|Mundane|Enhanced Senses</sourceid>
 				<name>Enhanced Senses</name>
+				<name_english>Enhanced Senses</name_english>
 				<extra>Low-Light Vision, Thermographic Vision</extra>
+				<extra_english>Low-Light Vision, Thermographic Vision</extra_english>
 				<category>Mundane</category>
+				<category_english>Mundane</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<action>Auto</action>
+				<action_english>Auto</action_english>
 				<range>Self</range>
+				<range_english>Self</range_english>
 				<duration>Always</duration>
+				<duration_english>Always</duration_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>204</page>
+				<page_english>204</page_english>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3843,14 +4509,23 @@
 				<parentguid />
 				<sourceid>powers|power|Paranormal|Magic Sense</sourceid>
 				<name>Magic Sense</name>
+				<name_english>Magic Sense</name_english>
 				<extra />
+				<extra_english />
 				<category>Paranormal</category>
+				<category_english>Paranormal</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<action>Auto</action>
+				<action_english>Auto</action_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
 				<duration>S</duration>
+				<duration_english>Sustained</duration_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>213</page>
+				<page_english>213</page_english>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3858,14 +4533,23 @@
 				<parentguid />
 				<sourceid>powers|power|Mundane|Natural Weapon</sourceid>
 				<name>Natural Weapon</name>
+				<name_english>Natural Weapon</name_english>
 				<extra>Kick: DV (STR/2)P, AP 0</extra>
+				<extra_english>Kick: DV (STR/2)P, AP 0</extra_english>
 				<category>Mundane</category>
+				<category_english>Mundane</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<action>Complex</action>
+				<action_english>Complex</action_english>
 				<range>Touch</range>
+				<range_english>Touch</range_english>
 				<duration>Instant</duration>
+				<duration_english>Instant</duration_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>206</page>
+				<page_english>206</page_english>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3873,14 +4557,23 @@
 				<parentguid />
 				<sourceid>powers|power|Mundane|Sapience</sourceid>
 				<name>Sapience</name>
+				<name_english>Sapience</name_english>
 				<extra />
+				<extra_english />
 				<category>Mundane</category>
+				<category_english>Mundane</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<action>Auto</action>
+				<action_english>Auto</action_english>
 				<range>Self</range>
+				<range_english>Self</range_english>
 				<duration>Always</duration>
+				<duration_english>Always</duration_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>206</page>
+				<page_english>206</page_english>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3888,14 +4581,23 @@
 				<parentguid />
 				<sourceid>powers|power|Paranormal|Search</sourceid>
 				<name>Search</name>
+				<name_english>Search</name_english>
 				<extra />
+				<extra_english />
 				<category>Paranormal</category>
+				<category_english>Paranormal</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<action>Complex</action>
+				<action_english>Complex</action_english>
 				<range>Special</range>
+				<range_english>Special</range_english>
 				<duration>Special</duration>
+				<duration_english>Special</duration_english>
 				<source>RW</source>
+				<source_english>RW</source_english>
 				<page>215</page>
+				<page_english>215</page_english>
 				<notes />
 			</critterpower>
 		</critterpowers>

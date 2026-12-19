@@ -121,7 +121,7 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("power");
 			PrintHeader(objWriter, DisplayNameShort);
-			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
+			PrintExtra(objWriter, _strExtra);
 			objWriter.WriteElementString("pointsperlevel", _decPointsPerLevel.ToString());
 			if (_blnLevelsEnabled)
 				objWriter.WriteElementString("rating", _intRating.ToString());

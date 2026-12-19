@@ -102,9 +102,9 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("martialart");
 			objWriter.WriteElementString("sourceid", CatalogKey.Of("martialarts.xml", "martialarts/martialart", _strName));
-			objWriter.WriteElementString("name", DisplayNameShort);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			objWriter.WriteTranslated("name", DisplayNameShort, _strName);
+			objWriter.WriteTranslated("source", _objCharacter.Options.LanguageBookShort(_strSource), _strSource);
+			objWriter.WriteTranslated("page", Page, _strPage);
 			objWriter.WriteElementString("rating", _intRating.ToString());
 			objWriter.WriteStartElement("martialartadvantages");
 			foreach (MartialArtAdvantage objAdvantage in _lstAdvantages)

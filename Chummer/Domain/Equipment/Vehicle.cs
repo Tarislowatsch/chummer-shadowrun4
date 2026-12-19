@@ -534,7 +534,7 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("vehicle");
 			PrintHeader(objWriter, DisplayNameShort);
-			objWriter.WriteElementString("category", DisplayCategory);
+			objWriter.WriteTranslated("category", DisplayCategory, _strCategory);
 			objWriter.WriteElementString("handling", TotalHandling.ToString());
 			objWriter.WriteElementString("accel", TotalAccel);
 			objWriter.WriteElementString("speed", TotalSpeed.ToString());
@@ -546,7 +546,7 @@ namespace Chummer
 			else
 				objWriter.WriteElementString("sensor", _intSensor.ToString());
 			objWriter.WriteElementString("sensorsignal", SensorSignal.ToString());
-			objWriter.WriteElementString("avail", CalculatedAvail);
+			objWriter.WriteTranslated("avail", CalculatedAvail, _strAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			PrintSource(objWriter);
