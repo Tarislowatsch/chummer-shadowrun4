@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="5" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="6" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -102,9 +102,37 @@ exactly one.
   `qualities`. Count the `quality` elements, not all children.
 - **`drainattributes`** in `character` holds the attributes of the drain or fading
   test, such as `WIL + CHA`, without the value that `drain` adds.
-- **Spells** have `name_english`, `extra_english`, `source_english` and
-  `page_english`. Their other translated fields have no English value yet.
 - **A character without a name** has a text in the program language as `name`.
+
+## Spells
+
+| Element | Meaning |
+| --- | --- |
+| `category_english` | category in the data files, such as `Combat` |
+| `type_english` | `P` physical or `M` mana |
+| `rangecode` | `T` touch, `LOS` line of sight or `LOI` line of influence |
+| `area` | `True` when the range has the addition `(A)` |
+| `range_english` | both in one text, such as `LOS (A)` |
+| `damage_english` | `P` physical, `S` stun, empty for a spell without damage |
+| `duration_english` | `I` instant, `S` sustained or `P` permanent |
+| `descriptors_english` | descriptors, separated by a comma and a blank |
+| `dv_english` | drain value, such as `(F÷2)+3` |
+| `drainbase` | the part in parentheses, with `/` for the division |
+| `drainoffset` | the number added to it, `0` for none |
+| `limited` | `True` for the limited version of the spell |
+| `extended` | `True` for the version with an extended area |
+
+- **The letter `P`** means something else in `type_english`, `damage_english` and
+  `duration_english`.
+- **`drainbase`** is `F/2` for most spells. `F` is the Force. For the others it is
+  `Damage Value`, `Overflow damage`, `Toxin DV`, `Disease DV` or
+  `Radiation Power`, a value known only when the spell is cast.
+- **An extended spell** already has its changes in the print: 2 more in
+  `drainoffset` and `dv_english`, and `Extended Area` in the descriptors.
+- **`Elemental`** in the descriptors does not say which element. The print does not
+  have it.
+- **A health spell the user built** in a translated program can have the words
+  `Damage Value` in that language, if it was saved by an older version.
 
 ## The key of a data entry
 
@@ -398,3 +426,4 @@ has the `sourceguid`.
 | 3 | `sourceid`, `metatype_sourceid` and `metavariant_sourceid` |
 | 4 | `improvements` |
 | 5 | an `_english` element next to every translated field but those of spells, `drainattributes`; the Living Persona is the same in every program language |
+| 6 | in `spell` an `_english` element next to every translated field, `rangecode`, `area`, `drainbase`, `drainoffset`, `limited` and `extended` |

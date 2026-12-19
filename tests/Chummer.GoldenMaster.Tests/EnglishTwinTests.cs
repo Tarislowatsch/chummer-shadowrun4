@@ -14,12 +14,10 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Suffix = "_english";
 
 		// - the placeholder for a missing name is not data
-		// - a spell's fields need codes of their own, not just the English text
 		// - an exotic weapon does not find the skill whose specialization is saved in English
 		private static readonly string[] Untwinned =
 		{
-			"character/name:", "spell/category:", "spell/damage:", "spell/descriptors:", "spell/duration:",
-			"spell/dv:", "spell/range:", "spell/type:", "weapon/dicepool:",
+			"character/name:", "weapon/dicepool:",
 		};
 
 		// - the fields some fixture prints in German: one that turns English drops out
@@ -44,7 +42,7 @@ namespace Chummer.GoldenMaster.Tests
 			"programoption: name source",
 			"quality: extra name page qualitytype source",
 			"skill: attribute name page skillcategory skillgroup source",
-			"spell: name page",
+			"spell: category damage descriptors duration dv name page range",
 			"spirit: name",
 			"techprogram: name skill",
 			"vehicle: avail category name page",
