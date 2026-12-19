@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="4" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2619,5 +2619,585 @@
 				<notes />
 			</critterpower>
 		</critterpowers>
+		<improvements>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enableattribute</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Critter</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>2</min>
+				<max>2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>2</min>
+				<max>2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>CHA</target>
+				<exclude />
+				<value>0</value>
+				<min>2</min>
+				<max>2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>INT</target>
+				<exclude />
+				<value>0</value>
+				<min>1</min>
+				<max>1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>WIL</target>
+				<exclude />
+				<value>0</value>
+				<min>1</min>
+				<max>1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Essence</type>
+				<target />
+				<exclude />
+				<value>-1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Swimming</target>
+				<exclude />
+				<value>-4</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Initiative</type>
+				<target />
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2f85cb24-15cc-42da-8a5f-1ce14706becb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enableattribute</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>4175c40b-0114-4058-b429-40bedffeface</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Adept</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>4175c40b-0114-4058-b429-40bedffeface</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Electricity</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>0fc85165-f78f-410c-8499-c458902732cc</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>CMThresholdOffset</type>
+				<target />
+				<exclude />
+				<value>4</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>76d58ec9-c16a-4451-8d3b-05bad6369e14</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedDVPhysical</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>a4b8c2d5-e565-4399-8868-e3ae67ee55ed</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence0</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>c4f89593-d5fb-44e6-8a6e-4e90891fc9c7</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>c4f89593-d5fb-44e6-8a6e-4e90891fc9c7</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>UnarmedDV</type>
+				<target />
+				<exclude />
+				<value>4</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>d8d8d34e-669c-4898-a76d-31c7f8cc0d2a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>db450ccb-d455-4acb-a507-f353d662053f</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Power</source>
+				<sourceguid>db450ccb-d455-4acb-a507-f353d662053f</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>4</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Initiation</source>
+				<sourceguid />
+				<sourcename>Initiation</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>-1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>EssenceLoss</source>
+				<sourceguid />
+				<sourcename>Essence Loss</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>RES</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>-1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>EssenceLoss</source>
+				<sourceguid />
+				<sourcename>Essence Loss</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Lack of Air</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>176140c7-dce2-4cab-addb-9b22423d9d29</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Hearing, Smell, Thermographic Vision</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>63689fe4-8ccd-4611-9743-00c16c321a66</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Sunlight, Moderate</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>6a93b909-02e2-4301-a0ac-bcf69e1a5fc8</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Wood, Severe</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>8e208ff1-451d-4aec-8137-74e5d2983255</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Age, Pathogens, Toxins</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>aa5483d3-80b8-4676-b42f-47dd90854da4</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Bite: (STR/2+1)P, AP 0, -1 Reach</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>b95b6531-ce7e-4a60-b068-39b945120360</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Metahuman Blood</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>f52e6ab8-31ef-474d-825d-c3345c6f16a5</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>-4</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>True</custom>
+				<source>Custom</source>
+				<sourceguid />
+				<sourcename>REA Penalty</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>STR</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>4</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>True</custom>
+				<source>Custom</source>
+				<sourceguid />
+				<sourcename>STR Boost</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>1</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>True</custom>
+				<source>Custom</source>
+				<sourceguid />
+				<sourcename>Additional MAG</sourcename>
+			</improvement>
+		</improvements>
 	</character>
 </characters>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="4" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2281,7 +2281,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>0</avail>
 				<cost>0</cost>
 				<owncost>0</owncost>
@@ -2321,7 +2321,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>0</avail>
 				<cost>0</cost>
 				<owncost>0</owncost>
@@ -2361,7 +2361,7 @@
 				<rc>1</rc>
 				<ammo>15(c)</ammo>
 				<ammo_english>15(c)</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>4R</avail>
 				<cost>350</cost>
 				<owncost>350</owncost>
@@ -2419,7 +2419,7 @@
 				<rc>1</rc>
 				<ammo>38(c)</ammo>
 				<ammo_english>38(c)</ammo_english>
-				<conceal>+6</conceal>
+				<conceal>+4</conceal>
 				<avail>4R</avail>
 				<cost>1000</cost>
 				<owncost>500</owncost>
@@ -3844,5 +3844,313 @@
 		</vehicles>
 		<metamagics />
 		<critterpowers />
+		<improvements>
+			<improvement>
+				<type>Text</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>27495d9a-24eb-41fa-be09-b94cc5f45f43</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>SensitiveSystem</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>sensitivesystem</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>2dd7ebc0-ca33-4641-9423-6e92503c9f67</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>33c90ba7-63db-402c-b526-c1aa926af541</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Pistols</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>1</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>7e6cf26b-14ad-41fc-ac77-c8212d96fb08</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Perception</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Quality</source>
+				<sourceguid>de7eb9f3-368a-4f51-bb72-d5017517b664</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Perception</target>
+				<exclude />
+				<value>3</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>46738904-813e-4938-a62b-aa654dd66b85</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>eeaf28a5-dae7-4beb-9cec-429fd8fd335b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>STR</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>18624f98-810d-457d-9eef-c2bfe6853697</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Pistols</target>
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>True</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>6846916c-90df-402f-b6e3-712ce52b2701</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>AGI</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>89e572b6-9fd1-4149-93c8-bb0f85559459</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>2</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>8cf60322-39e6-4222-b721-491fdb0ba5fb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Bioware</source>
+				<sourceguid>8cf60322-39e6-4222-b721-491fdb0ba5fb</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Ares Predator IV</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>0fb01b78-609e-47f8-9ace-2701c5620a2c</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>AK-97</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>9668d62a-904a-40de-bc76-c8d7f272c7ce</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>d7108b3c-1c09-49ea-a27e-55fcfc89191b</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Concealability</type>
+				<target />
+				<exclude />
+				<value>-2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Armor</source>
+				<sourceguid>adcb9889-0d96-4501-bd30-6e98af8c9214</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>-4</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>EssenceLoss</source>
+				<sourceguid />
+				<sourcename>Essence Loss</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>RES</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>-4</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>EssenceLoss</source>
+				<sourceguid />
+				<sourcename>Essence Loss</sourcename>
+			</improvement>
+		</improvements>
 	</character>
 </characters>

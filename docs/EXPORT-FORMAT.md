@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="4" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -46,13 +46,15 @@ exactly one.
   the same item have different ids. For exceptions, see below.
 - **`parentguid`** is the `guid` of the entry this one is in, such as the weapon
   of an accessory. It is empty for an entry directly on the character.
-- **No `guid`**: `attribute`, `skill`, `contact`, `spirit` and `martialart`.
+- **No `guid`**: `attribute`, `skill`, `contact`, `spirit`, `martialart` and
+  `improvement`.
   `martialartadvantage` and `expense` have a `guid` but no `parentguid`.
 - **`sourceid`** is the key of the entry in the data files, see below. It is
   empty for an entry the data files do not have, such as a spell, a lifestyle or
   a natural weapon the user built. That holds even if it has the name of an
   entry in the data files.
-- **No `sourceid`**: `attribute`, `skill`, `contact`, `spirit` and `expense`.
+- **No `sourceid`**: `attribute`, `skill`, `contact`, `spirit`, `improvement` and
+  `expense`.
 - **English next to translated.** A translated field gets its English value in
   a second element with the suffix `_english`, such as `name` and
   `name_english`. Not every field has one yet. The Living Persona of a
@@ -105,6 +107,206 @@ For example, `spells|spell|Combat|Manabolt`.
 - **A key changes** when the entry is renamed or gets another category. The
   changelog names such entries. Fall back to the English name for an unknown key.
 - **Custom content** builds its keys the same way. It can repeat a key.
+
+## Improvements
+
+`improvements` in `character` lists every effect on the character, one
+`improvement` each. Choices are resolved: a bonus to a skill of the user's
+choice names that skill. They are grouped by `source`, in the order of the table
+under [Sources](#sources), and then by the entry that grants them.
+
+**The other values in the print already include the improvements.** Use the list
+to show or switch single effects, not to add them to a total.
+
+| Element | Meaning |
+| --- | --- |
+| `type` | what is improved, see [Types](#types) |
+| `target` | which skill, attribute or other thing of that type, empty for none |
+| `exclude` | skills or skill categories the bonus does not apply to, separated by commas |
+| `value` | the bonus, with the rating of its source already in it |
+| `min`, `max` | change of the minimum and maximum |
+| `aug` | bonus to the augmented value of an attribute |
+| `augmax` | change of the augmented maximum |
+| `unique` | group in which not everything adds up, see [Adding up](#adding-up) |
+| `addtorating` | `True` when the bonus goes to the rating of a skill, not to its dice pool |
+| `enabled` | `False` when the improvement is switched off and does not count |
+| `custom` | `True` when the user created it by hand |
+| `source` | kind of thing that grants it, see [Sources](#sources) |
+| `sourceguid` | `guid` of the entry that grants it, empty if it is not an entry |
+| `sourcename` | name of the source, only if `sourceguid` is empty |
+
+- **`target` is English**, as in the data files. The exceptions are texts in the
+  language of the program when the choice was made, or typed by the user: the
+  targets of `Text`, `Restricted` and `AddSprite`, and the specialization of an
+  exotic skill.
+- **An attribute with the suffix `Base`**, such as `AGIBase`, changes the value
+  that the other bonuses add to.
+- **There are no conditions.** A bonus that applies only in some situations is
+  either not in the list or looks like any other.
+
+### Adding up
+
+Take the improvements with `enabled` = `True` that have the same `type`,
+`target` and `addtorating`. Then:
+
+1. Leave out those with `custom` = `True`.
+2. Add up the values with an empty `unique`.
+3. For each other `unique`, add its highest value only.
+4. If there is a `precedence0`, its highest value replaces the sum. Otherwise, if
+   there is a `precedence1`, the sum of all `precedence1` replaces it. In both
+   cases, the sum from step 2 stays if it is higher, unless the character uses
+   the house rule that precedence always wins.
+5. Add the improvements left out in step 1, by steps 2 and 3 only.
+
+Exceptions:
+
+- **`Attribute`**: the steps are for `aug`. All `min`, `max` and `augmax` add up,
+  whatever their `unique`. The source `ArmorEncumbrance` always counts in full.
+- **The dice pool of a skill** takes `Skill`, `SkillGroup`, `SkillCategory`,
+  `SkillAttribute` and `EnhancedArticulation` together:
+  - Only `Skill`, `SkillCategory` and `SkillAttribute` have groups, and `Skill` not
+    for an exotic skill.
+  - The highest `precedence2` is added like any other group.
+  - In step 4, the precedence replaces the sum even if it is lower.
+  - Custom improvements add up, but a `Skill` with a `unique` does not count.
+- **`addtorating` = `True`**: all add up.
+- **`SpellCategory`**: step 4 does not apply.
+- **`Reach`, `UnarmedDV`, `WeaponCategoryDV`**, and `UnarmedAP` on the unarmed
+  attack, all add up.
+- **Percent that remains**: 90 takes off 10 percent. Several such improvements add
+  their reductions, whatever their `unique`: 90 and 80 leave 70 percent.
+- **A type without a number**, such as `Smartlink`, has the `value` 0. One enabled
+  improvement is enough.
+
+### Types
+
+| `type` | `target` | Effect |
+| --- | --- | --- |
+| `Skill` | skill, or `<skill> (<specialization>)` for an exotic one | `value` on the dice pool, `max` on the highest rating |
+| `Attribute` | attribute, such as `AGI` | `min`, `max`, `aug` and `augmax`, `value` is 0; with `unique` = `enableattribute` it unlocks MAG or RES |
+| `Text` | the chosen text, weapon or spell | no effect, it records a choice |
+| `BallisticArmor` | | ballistic armor |
+| `ImpactArmor` | | impact armor |
+| `Reach` | | reach of melee weapons |
+| `Nuyen` | | nuyen at character creation |
+| `Essence` | | the character's Essence |
+| `Reaction` | | not used |
+| `PhysicalCM` | | boxes of the physical condition monitor |
+| `StunCM` | | boxes of the stun condition monitor |
+| `UnarmedDV` | | damage of the unarmed attack |
+| `SkillGroup` | skill group | dice pool of its skills but those in `exclude` |
+| `SkillCategory` | skill category | dice pool of its skills but those in `exclude` |
+| `SkillAttribute` | attribute | dice pool of its skills but those in `exclude` |
+| `InitiativePass` | | initiative passes |
+| `MatrixInitiative` | | Matrix initiative |
+| `MatrixInitiativePass` | | Matrix initiative passes; from the source `Gear` it does not count for a character with Resonance |
+| `LifestyleCost` | | percent added to the cost of a lifestyle |
+| `CMThreshold` | | added to the 3 boxes of damage per wound modifier |
+| `EnhancedArticulation` | | dice pool of Physical Active skills linked to BOD, AGI, REA or STR |
+| `WeaponCategoryDV` | weapon category or the skill of the weapon | damage of these weapons |
+| `CyberwareEssCost` | | percent of the Essence cost of cyberware that remains |
+| `SpecialTab` | `Magician`, `Adept`, `Technomancer`, `Critter` or `Initiation` | unlocks these rules |
+| `Initiative` | | initiative |
+| `Uneducated` | | the quality of that name |
+| `LivingPersonaResponse` | | response of the Living Persona |
+| `LivingPersonaSignal` | | signal of the Living Persona |
+| `LivingPersonaFirewall` | | firewall of the Living Persona |
+| `LivingPersonaSystem` | | system of the Living Persona |
+| `LivingPersonaBiofeedback` | | biofeedback filter of the Living Persona |
+| `Smartlink` | | the character has a smartlink |
+| `BiowareEssCost` | | percent of the Essence cost of bioware that remains |
+| `GenetechCostMultiplier` | | percent of the nuyen cost of genetech that remains |
+| `BasicBiowareEssCost` | | percent of the Essence cost of basic bioware that remains |
+| `TransgenicsBiowareCost` | | percent of the nuyen cost of transgenics that remains |
+| `SoftWeave` | | Strength reduces the armor that counts for encumbrance |
+| `SensitiveSystem` | | cyberware costs twice the Essence |
+| `ConditionMonitor` | | the current wound modifier |
+| `UnarmedDVPhysical` | | the unarmed attack does physical damage |
+| `MovementPercent` | | percent added to the movement on the ground |
+| `Adapsin` | | the character has Adapsin |
+| `FreePositiveQualities` | | build points of positive qualities that are free |
+| `FreeNegativeQualities` | | build points of negative qualities that do not count |
+| `NuyenMaxBP` | | build points that can be spent on nuyen |
+| `CMOverflow` | | boxes of the physical overflow |
+| `FreeSpiritPowerPoints` | | power points of a free spirit |
+| `AdeptPowerPoints` | | power points of an adept |
+| `ArmorEncumbrancePenalty` | | added to the armor encumbrance penalty; negative reduces it |
+| `Uncouth` | | the quality of that name |
+| `Initiation` | | free initiate grades |
+| `Submersion` | | free submersion grades |
+| `Infirm` | | the quality of that name |
+| `Skillwire` | | rating of the skillwires |
+| `DamageResistance` | | damage resistance pool |
+| `RestrictedItemCount` | | restricted items allowed at character creation |
+| `AdeptLinguistics` | | the metamagic of that name |
+| `SwimPercent` | | percent added to the swimming speed |
+| `FlyPercent` | | percent added to the flying speed |
+| `FlySpeed` | | flying speed; a negative number is a multiple of the movement on the ground |
+| `JudgeIntentions` | | Judge Intentions pool |
+| `LiftAndCarry` | | Lift and Carry pool |
+| `Memory` | | Memory pool |
+| `Concealability` | | concealability of all weapons |
+| `SwapSkillAttribute` | attribute | its skills use the mental attribute in its place |
+| `DrainResistance` | | drain resistance pool |
+| `FadingResistance` | | fading resistance pool |
+| `MatrixInitiativePassAdd` | | Matrix initiative passes on top of `MatrixInitiativePass` |
+| `InitiativePassAdd` | | initiative passes on top of `InitiativePass` |
+| `Composure` | | Composure pool |
+| `UnarmedAP` | | armor penetration of the unarmed attack |
+| `CMThresholdOffset` | | boxes of damage before the first wound modifier |
+| `Restricted` | the licensed item | no effect, it records a choice |
+| `Notoriety` | | notoriety |
+| `SpellCategory` | spell category | dice pool of these spells |
+| `ThrowRange` | | added to Strength for the range of throwing weapons |
+| `SkillsoftAccess` | | the character can use knowsofts and linguasofts |
+| `AddSprite` | the sprite | the character can compile this sprite |
+| `BlackMarketDiscount` | | the character has the discount |
+| `SelectWeapon` | | not used |
+| `ComplexFormLimit` | | complex forms allowed at character creation |
+| `SpellLimit` | | spells allowed at character creation |
+| `QuickeningMetamagic` | | the character can quicken spells |
+| `BasicLifestyleCost` | | percent added to the cost of a standard lifestyle |
+| `ThrowSTR` | | added to Strength for the damage of throwing weapons |
+| `IgnoreCMPenaltyStun` | | stun damage gives no wound modifier |
+| `IgnoreCMPenaltyPhysical` | | physical damage gives no wound modifier |
+| `CyborgEssence` | | Essence is fixed at 0.1 |
+| `EssenceMax` | | the highest Essence, for the loss of Magic and Resonance |
+
+### Sources
+
+| `source` | Entry or `sourcename` |
+| --- | --- |
+| `Quality` | a `quality`; a name such as `Magician [15BP]` in some old saves |
+| `Power` | a `power` |
+| `Metatype` | the English name of the metatype, critter or vessel |
+| `Cyberware` | a `cyberware` |
+| `Metavariant` | the English name of the metavariant |
+| `Bioware` | a `cyberware` that is bioware |
+| `Nanotech` | not used |
+| `Genetech` | not used |
+| `ArmorEncumbrance` | `Ballistic Encumbrance` or `Impact Encumbrance` |
+| `Gear` | a `gear` |
+| `Spell` | a `spell` |
+| `MartialArtAdvantage` | a `martialartadvantage` |
+| `Initiation` | `Initiation` |
+| `Submersion` | `Submersion` |
+| `Metamagic` | a `metamagic` |
+| `Echo` | a `metamagic` that is an echo |
+| `Armor` | an `armor` |
+| `ArmorMod` | an `armormod` |
+| `EssenceLoss` | `Essence Loss` |
+| `ConditionMonitor` | empty |
+| `CritterPower` | a `critterpower` |
+| `ComplexForm` | a `techprogram` or one of its options |
+| `EdgeUse` | `edgeuse`, the Edge spent right now |
+| `MutantCritter` | empty |
+| `Cyberzombie` | `Cyberzombie Attributes` or `Cyberzombie Qualities` |
+| `StackedFocus` | the stack, which is not in the print |
+| `AttributeLoss` | `Attribute Loss` |
+| `Custom` | the name the user gave the improvement |
+
+A source can be missing from the print, such as a hidden quality. Then no entry
+has the `sourceguid`.
 
 ## Elements that can be missing
 
@@ -164,3 +366,4 @@ For example, `spells|spell|Combat|Manabolt`.
 | 1 | `lang`, `schemaversion`, `decimalseparator` and `groupseparator` on the root, `date_iso` in `expense` |
 | 2 | `guid` and `parentguid` |
 | 3 | `sourceid`, `metatype_sourceid` and `metavariant_sourceid` |
+| 4 | `improvements` |

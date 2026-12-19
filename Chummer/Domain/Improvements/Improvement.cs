@@ -145,6 +145,8 @@ namespace Chummer
 		private string _strExclude = "";
 		private string _strUniqueName = "";
         private ImprovementType _objImprovementType;
+		// Type of a fork or a newer version, empty for a known one.
+		private string _strUnknownType = "";
         private ImprovementSource _objImprovementSource;
 		private bool _blnCustom = false;
 		private string _strCustomName = "";
@@ -288,6 +290,8 @@ namespace Chummer
 					return ImprovementType.LiftAndCarry;
 				case "Memory":
 					return ImprovementType.Memory;
+				case "Concealability":
+					return ImprovementType.Concealability;
 				case "SwapSkillAttribute":
 					return ImprovementType.SwapSkillAttribute;
 				case "DrainResistance":
@@ -430,7 +434,7 @@ namespace Chummer
 			objWriter.WriteElementString("val", _intVal.ToString());
 			objWriter.WriteElementString("rating", _intRating.ToString());
 			objWriter.WriteElementString("exclude", _strExclude);
-			objWriter.WriteElementString("improvementttype", _objImprovementType.ToString());
+			objWriter.WriteElementString("improvementttype", _strUnknownType == "" ? _objImprovementType.ToString() : _strUnknownType);
 			objWriter.WriteElementString("improvementsource", _objImprovementSource.ToString());
 			objWriter.WriteElementString("custom", _blnCustom.ToString());
 			objWriter.WriteElementString("customname", _strCustomName);
@@ -471,7 +475,14 @@ namespace Chummer
 			_intVal = Convert.ToInt32(objNode["val"].InnerText);
 			_intRating = Convert.ToInt32(objNode["rating"].InnerText);
 			_strExclude = objNode["exclude"].InnerText;
-			_objImprovementType = ConvertToImprovementType(objNode["improvementttype"].InnerText);
+			string strSavedType = objNode["improvementttype"].InnerText;
+			_objImprovementType = ConvertToImprovementType(strSavedType);
+			_strUnknownType = _objImprovementType.ToString() == strSavedType ? "" : strSavedType;
+			// - older versions read Concealability as Skill and saved it that way
+			// - a real skill bonus always names its skill
+			// - the saved text decides: an unknown type converts to Skill as well
+			if (strSavedType == "Skill" && _strImprovedName == "")
+				_objImprovementType = ImprovementType.Concealability;
 			_objImprovementSource = ConvertToImprovementSource(objNode["improvementsource"].InnerText);
 			_blnCustom = Convert.ToBoolean(objNode["custom"].InnerText);
 			_strCustomName = objNode["customname"].InnerText;
@@ -517,6 +528,47 @@ namespace Chummer
 			catch
 			{
 			}
+		}
+
+		/// <summary>
+		/// Print the object's XML to the XmlWriter.
+		/// </summary>
+		/// <param name="objWriter">XmlTextWriter to write with.</param>
+		public void Print(XmlTextWriter objWriter)
+		{
+			string strSourceGuid = "";
+			string strPrintedName = _strSourceName;
+			Guid guiSource;
+			if (_objImprovementSource == ImprovementSource.Custom)
+			{
+				// A custom improvement has an id of its own that no printed entry carries.
+				strPrintedName = _strCustomName;
+			}
+			// Critter powers and metamagics add the user's choice: "<guid> (<choice>)".
+			else if (Guid.TryParse(_strSourceName.Split(' ')[0], out guiSource))
+			{
+				strSourceGuid = guiSource.ToString();
+				strPrintedName = "";
+			}
+
+			objWriter.WriteStartElement("improvement");
+			objWriter.WriteElementString("type", _objImprovementType.ToString());
+			objWriter.WriteElementString("target", _strImprovedName);
+			objWriter.WriteElementString("exclude", _strExclude);
+			objWriter.WriteElementString("value", _intVal.ToString());
+			// Attributes count these four times the rating.
+			objWriter.WriteElementString("min", (_intMin * _intRating).ToString());
+			objWriter.WriteElementString("max", (_intMax * _intRating).ToString());
+			objWriter.WriteElementString("aug", (_intAug * _intRating).ToString());
+			objWriter.WriteElementString("augmax", (_intAugMax * _intRating).ToString());
+			objWriter.WriteElementString("unique", _strUniqueName);
+			objWriter.WriteElementString("addtorating", _blnAddToRating.ToString());
+			objWriter.WriteElementString("enabled", _blnEnabled.ToString());
+			objWriter.WriteElementString("custom", _blnCustom.ToString());
+			objWriter.WriteElementString("source", _objImprovementSource.ToString());
+			objWriter.WriteElementString("sourceguid", strSourceGuid);
+			objWriter.WriteElementString("sourcename", strPrintedName);
+			objWriter.WriteEndElement();
 		}
 		#endregion
 

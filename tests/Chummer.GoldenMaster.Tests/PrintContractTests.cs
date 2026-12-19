@@ -60,6 +60,40 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Contains("schemaversion=\"" + CharacterPrint.SchemaVersion + "\"", File.ReadAllText(contract));
 		}
 
+		[Fact]
+		public void TheContractListsEveryTypeAndSourceOfAnImprovement()
+		{
+			Assert.Equal(Enum.GetNames(typeof(Improvement.ImprovementType)), FirstColumn("### Types"));
+			Assert.Equal(Enum.GetNames(typeof(Improvement.ImprovementSource)), FirstColumn("### Sources"));
+		}
+
+		private static string[] FirstColumn(string heading)
+		{
+			return File.ReadAllLines(Path.Combine(Fixtures.RepoRoot, "docs", "EXPORT-FORMAT.md"))
+				.SkipWhile(line => line != heading).Skip(1).TakeWhile(line => !line.StartsWith("#", StringComparison.Ordinal))
+				.Where(line => line.StartsWith("| `", StringComparison.Ordinal)).Skip(1)
+				.Select(line => line.Split('`')[1]).ToArray();
+		}
+
+		// The contract allows a source the print leaves out, but no fixture has one.
+		[Fact]
+		public void EverySourceGuidNamesAnEntryOfThePrint()
+		{
+			int linked = 0;
+			foreach (string file in Baselines.Files(Fixtures.Baseline))
+			{
+				XmlDocument print = Read(file);
+				HashSet<string> guids = new HashSet<string>(print.SelectNodes("//guid").Cast<XmlNode>().Select(guid => guid.InnerText));
+				foreach (XmlNode source in print.SelectNodes("//improvement/sourceguid[. != '']"))
+				{
+					Assert.True(guids.Contains(source.InnerText), file + ": " + source.ParentNode.OuterXml);
+					linked++;
+				}
+			}
+
+			Assert.True(linked > 1000, "Only " + linked + " improvements name their source");
+		}
+
 		// An item without a name still counts as its kind.
 		[Fact]
 		public void AFieldMissingOnceIsOptional()

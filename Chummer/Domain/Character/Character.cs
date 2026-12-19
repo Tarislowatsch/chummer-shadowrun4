@@ -2175,6 +2175,17 @@ namespace Chummer
 			// </critterpowers>
 			objWriter.WriteEndElement();
 
+			// <improvements>
+			objWriter.WriteStartElement("improvements");
+			// The forms move recalculated improvements to the end: their print must not differ.
+			foreach (Improvement objImprovement in _lstImprovements.OrderBy(objEntry => objEntry.ImproveSource)
+				.ThenBy(objEntry => objEntry.SourceName, StringComparer.Ordinal))
+			{
+				objImprovement.Print(objWriter);
+			}
+			// </improvements>
+			objWriter.WriteEndElement();
+
 			// Print the Expense Log Entries if the option is enabled.
 			if (_objOptions.PrintExpenses)
 			{

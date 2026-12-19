@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="3">
+<printschema version="4">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
@@ -115,6 +115,9 @@
 	<element kind="character/gears">
 		<field name="gear" />
 	</element>
+	<element kind="character/improvements">
+		<field name="improvement" />
+	</element>
 	<element kind="character/init">
 		<field name="base" />
 		<field name="total" />
@@ -202,6 +205,7 @@
 		<field name="groupnotes" />
 		<field name="hair" />
 		<field name="height" />
+		<field name="improvements" />
 		<field name="init" />
 		<field name="initiategrade" />
 		<field name="ip" />
@@ -433,6 +437,23 @@
 		<field name="weaponbonusap" optional="True" />
 		<field name="weaponbonusdamage" optional="True" />
 		<field name="weaponbonusdamage_english" optional="True" />
+	</element>
+	<element kind="improvements/improvement">
+		<field name="addtorating" />
+		<field name="aug" />
+		<field name="augmax" />
+		<field name="custom" />
+		<field name="enabled" />
+		<field name="exclude" />
+		<field name="max" />
+		<field name="min" />
+		<field name="source" />
+		<field name="sourceguid" />
+		<field name="sourcename" />
+		<field name="target" />
+		<field name="type" />
+		<field name="unique" />
+		<field name="value" />
 	</element>
 	<element kind="lifestyles/lifestyle">
 		<field name="comforts" />
