@@ -1,5 +1,7 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -48,7 +50,6 @@ namespace Chummer.GoldenMaster.Tests
 		public void PrintMultipleShowsEveryCharacterInOneDocument()
 		{
 			XmlDocument received = null;
-			int steps = 0;
 			FormHost.Result result = FormHost.Shared.Run("print multiple", run =>
 			{
 				run.Answer = dialog =>
@@ -56,20 +57,45 @@ namespace Chummer.GoldenMaster.Tests
 					received = DocumentOf<frmViewer>(dialog) ?? received;
 					return false;
 				};
-				using (frmPrintMultiple form = new frmPrintMultiple())
-				{
-					TreeView characters = FormHost.ControlField<TreeView>(form, "treCharacters");
-					foreach (string fixture in new[] { Career, Creation })
-						characters.Nodes.Add(new TreeNode { Tag = Path.Combine(Fixtures.CharactersDir, fixture) });
+				using (frmPrintMultiple form = PrintMultipleForm())
 					FormHost.Click(form, "cmdPrint_Click");
-					steps = FormHost.ControlField<ProgressBar>(form, "prgProgress").Maximum;
-				}
 				return null;
 			});
 
 			Assert.Null(result.Error);
-			Assert.Equal(2, steps);
 			Assert.Equal(2, CharactersIn(received));
+		}
+
+		// The button resets the bar before the dialog opens: only the loop itself shows the steps.
+		[Fact]
+		public void PrintMultipleMovesTheBarAfterEachCharacter()
+		{
+			FormHost.Result result = FormHost.Shared.Run("print multiple progress", run =>
+			{
+				using (frmPrintMultiple form = PrintMultipleForm())
+				{
+					ProgressBar bar = FormHost.ControlField<ProgressBar>(form, "prgProgress");
+					MethodInfo load = typeof(frmPrintMultiple).GetMethod("LoadCharacters",
+						BindingFlags.NonPublic | BindingFlags.Instance);
+					List<int> steps = new List<int>();
+					foreach (Character character in (IEnumerable<Character>)load.Invoke(form, null))
+						steps.Add(bar.Value);
+					steps.Add(bar.Value);
+					return string.Join(" ", steps);
+				}
+			});
+
+			Assert.Null(result.Error);
+			Assert.Equal("0 1 2", result.Output);
+		}
+
+		private static frmPrintMultiple PrintMultipleForm()
+		{
+			frmPrintMultiple form = new frmPrintMultiple();
+			TreeView characters = FormHost.ControlField<TreeView>(form, "treCharacters");
+			foreach (string fixture in new[] { Career, Creation })
+				characters.Nodes.Add(new TreeNode { Tag = Path.Combine(Fixtures.CharactersDir, fixture) });
+			return form;
 		}
 
 		// The export menu exists in career mode only.

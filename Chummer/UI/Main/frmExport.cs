@@ -64,7 +64,7 @@ namespace Chummer
 			if (strSaveFile == "")
 				return;
 
-			string strStylesheet = Application.StartupPath + Path.DirectorySeparatorChar + "export" + Path.DirectorySeparatorChar + cboXSLT.Text + ".xsl";
+			string strStylesheet = Path.Combine(Application.StartupPath, "export", cboXSLT.Text + ".xsl");
 			File.WriteAllText(strSaveFile, ExportStylesheet.Transform(strStylesheet, _objCharacterXML));
 
 			this.DialogResult = DialogResult.OK;

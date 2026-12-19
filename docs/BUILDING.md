@@ -276,6 +276,11 @@ an accepting run is never green. Run once more without the variable before
 committing. A new fixture gets its baseline the same way. A baseline without a
 printing fixture fails `BaselinesExistForExactlyThePrintingFixtures`.
 
+`tests/fixtures/print-schema.xml` pins which fields every kind of element has,
+together with the schema version. The accept variable writes it too. When a
+field changes there, raise `CharacterPrint.SchemaVersion` and add a row to
+[`EXPORT-FORMAT.md`](EXPORT-FORMAT.md).
+
 `SaveRoundTripTests` saves each fixture, loads the saved file again and
 compares its print with the same baseline. It never writes a baseline.
 

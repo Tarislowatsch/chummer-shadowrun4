@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Xml;
@@ -29,6 +30,10 @@ namespace Chummer
 				objWriter.WriteStartElement("characters");
 				objWriter.WriteAttributeString("lang", GlobalOptions.Instance.Language);
 				objWriter.WriteAttributeString("schemaversion", XmlConvert.ToString(SchemaVersion));
+				// Print formats numbers with the thread's culture, whatever the language is.
+				NumberFormatInfo objNumbers = NumberFormatInfo.CurrentInfo;
+				objWriter.WriteAttributeString("decimalseparator", objNumbers.NumberDecimalSeparator);
+				objWriter.WriteAttributeString("groupseparator", objNumbers.NumberGroupSeparator);
 
 				foreach (Character objCharacter in lstCharacters)
 					objCharacter.PrintToStream(objStream, objWriter);
