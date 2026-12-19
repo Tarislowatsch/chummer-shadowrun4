@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="6">
+<printschema version="7">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
@@ -26,6 +26,11 @@
 	</element>
 	<element kind="accessory/gears">
 		<field name="gear" />
+	</element>
+	<element kind="ammooptions/ammooption">
+		<field name="count" />
+		<field name="feed" />
+		<field name="rounds" />
 	</element>
 	<element kind="armor/armormods">
 		<field name="armormod" />
@@ -767,16 +772,22 @@
 	</element>
 	<element kind="underbarrel/weapon">
 		<field name="accessories" optional="True" />
+		<field name="activeammoslot" />
 		<field name="ammo" />
 		<field name="ammo_english" />
+		<field name="ammooptions" />
 		<field name="ammoslot1" />
 		<field name="ammoslot1_english" />
+		<field name="ammoslot1_guid" />
 		<field name="ammoslot2" />
 		<field name="ammoslot2_english" />
+		<field name="ammoslot2_guid" />
 		<field name="ammoslot3" />
 		<field name="ammoslot3_english" />
+		<field name="ammoslot3_guid" />
 		<field name="ammoslot4" />
 		<field name="ammoslot4_english" />
+		<field name="ammoslot4_guid" />
 		<field name="ap" />
 		<field name="ap_english" />
 		<field name="avail" />
@@ -860,6 +871,9 @@
 	<element kind="weapon/accessories">
 		<field name="accessory" />
 	</element>
+	<element kind="weapon/ammooptions">
+		<field name="ammooption" />
+	</element>
 	<element kind="weapon/mods">
 		<field name="weaponmod" />
 	</element>
@@ -874,16 +888,22 @@
 	</element>
 	<element kind="weapons/weapon">
 		<field name="accessories" optional="True" />
+		<field name="activeammoslot" />
 		<field name="ammo" />
 		<field name="ammo_english" />
+		<field name="ammooptions" />
 		<field name="ammoslot1" />
 		<field name="ammoslot1_english" />
+		<field name="ammoslot1_guid" />
 		<field name="ammoslot2" />
 		<field name="ammoslot2_english" />
+		<field name="ammoslot2_guid" />
 		<field name="ammoslot3" />
 		<field name="ammoslot3_english" />
+		<field name="ammoslot3_guid" />
 		<field name="ammoslot4" />
 		<field name="ammoslot4_english" />
+		<field name="ammoslot4_guid" />
 		<field name="ap" />
 		<field name="ap_english" />
 		<field name="avail" />
