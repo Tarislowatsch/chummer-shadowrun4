@@ -43,7 +43,7 @@ exactly one.
   below. A reader can ignore a newer version: what it knows is still there.
 - **`guid`** is the id of one entry of the character. It is unique within the
   print and stays the same when the character is saved and loaded. Two copies of
-  the same item have different ids.
+  the same item have different ids. For exceptions, see below.
 - **`parentguid`** is the `guid` of the entry this one is in, such as the weapon
   of an accessory. It is empty for an entry directly on the character.
 - **No `guid`**: `attribute`, `skill`, `contact`, `spirit` and `martialart`.
@@ -101,6 +101,10 @@ exactly one.
 
 ## Known exceptions
 
+- **The empty id** `00000000-0000-0000-0000-000000000000` means that the entry
+  has no id. It can occur more than once in a print, so do not match entries by
+  it. An entry gets it when the user cancels its selection dialog while choosing
+  a metatype or adding a PACKS kit.
 - **Old saves** can lack the id of a `lifestyle`, `techprogram` or
   `programoption`. Such an entry gets a new `guid` each time the character is
   loaded, until the character is saved again.
