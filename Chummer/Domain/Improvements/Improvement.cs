@@ -476,7 +476,8 @@ namespace Chummer
 			_objImprovementType = ConvertToImprovementType(objNode["improvementttype"].InnerText);
 			// - older versions read Concealability as Skill and saved it that way
 			// - a real skill bonus always names its skill
-			if (_objImprovementType == ImprovementType.Skill && _strImprovedName == "")
+			// - the saved text decides: an unknown type converts to Skill as well
+			if (objNode["improvementttype"].InnerText == "Skill" && _strImprovedName == "")
 				_objImprovementType = ImprovementType.Concealability;
 			_objImprovementSource = ConvertToImprovementSource(objNode["improvementsource"].InnerText);
 			_blnCustom = Convert.ToBoolean(objNode["custom"].InnerText);

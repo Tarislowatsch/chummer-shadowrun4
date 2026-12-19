@@ -34,13 +34,25 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(loaded, Reloaded(new Improvement { ImproveType = saved, ImprovedName = name }).ImproveType);
 		}
 
-		private static Improvement Reloaded(Improvement improvement)
+		// A fork or a newer version can save a type this one does not know.
+		[Fact]
+		public void AnUnknownTypeIsNoConcealabilityBonus()
+		{
+			Improvement loaded = Reloaded(new Improvement { Value = 3 }, "NotAType");
+
+			Assert.Equal(Improvement.ImprovementType.Skill, loaded.ImproveType);
+			Assert.Equal(3, loaded.Value);
+		}
+
+		private static Improvement Reloaded(Improvement improvement, string savedType = null)
 		{
 			using (StringWriter text = new StringWriter())
 			{
 				improvement.Save(new XmlTextWriter(text));
 				XmlDocument document = new XmlDocument();
 				document.LoadXml(text.ToString());
+				if (savedType != null)
+					document.DocumentElement["improvementttype"].InnerText = savedType;
 				Improvement loaded = new Improvement();
 				loaded.Load(document.DocumentElement);
 				return loaded;
