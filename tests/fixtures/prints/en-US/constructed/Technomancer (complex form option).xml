@@ -3423,6 +3423,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />

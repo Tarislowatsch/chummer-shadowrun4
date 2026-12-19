@@ -714,6 +714,7 @@
 		<field name="cyberwares" />
 		<field name="guid" />
 		<field name="included" />
+		<field name="installed" />
 		<field name="limit" />
 		<field name="name" />
 		<field name="name_english" />

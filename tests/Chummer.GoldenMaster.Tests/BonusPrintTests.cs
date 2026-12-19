@@ -105,6 +105,43 @@ namespace Chummer.GoldenMaster.Tests
 				export.SelectSingleNode("//*[local-name() = 'Ammunition']/*[local-name() = '" + field + "']")?.InnerText)));
 		}
 
+		// The contract tells a reader when the values of the vehicle leave the block out.
+		[Theory]
+		[InlineData(true, false, "120 6 5")]
+		[InlineData(false, false, "100 3 5")]
+		[InlineData(true, true, "100 3 5")]
+		public void AModThatDoesNotCountIsMarkedInThePrint(bool installed, bool included, string totals)
+		{
+			Character character = new Character();
+			VehicleMod mod = new VehicleMod(character)
+			{
+				Avail = "0", Cost = "0", Rating = 6, Installed = installed, IncludedInVehicle = included,
+				Bonus = Node("<bonus><speed>.2</speed><armor>Rating</armor><devicerating>2</devicerating></bonus>"),
+			};
+			Vehicle vehicle = new Vehicle(character) { Speed = 100, Body = 10, Armor = 3, DeviceRating = 3 };
+			vehicle.Mods.Add(mod);
+
+			XmlNode print = Print(writer => mod.Print(writer, ""));
+
+			Assert.Equal(totals, vehicle.TotalSpeed + " " + vehicle.TotalArmor + " " + vehicle.DeviceRating);
+			Assert.Equal(new[] { installed.ToString(), included.ToString() }, new[] { print["installed"].InnerText, print["included"].InnerText });
+			Assert.NotNull(print["bonus"]);
+		}
+
+		[Theory]
+		[InlineData("Cars", false, "10")]
+		[InlineData("Drones: Small", false, "13")]
+		[InlineData("Cars", true, "16")]
+		public void EachArmorModCountsUpToTheMaximum(string category, bool ignoreRules, string armor)
+		{
+			Character character = new Character { IgnoreRules = ignoreRules };
+			Vehicle vehicle = new Vehicle(character) { Category = category, Body = 3, Armor = 5 };
+			foreach (int rating in new[] { 4, 12 })
+				vehicle.Mods.Add(new VehicleMod(character) { Rating = rating, Bonus = Node("<bonus><armor>Rating</armor></bonus>") });
+
+			Assert.Equal(armor, vehicle.TotalArmor.ToString());
+		}
+
 		private static void AssertFlatFieldsAgree(XmlNode gear)
 		{
 			XmlNode block = gear["weaponbonus"];

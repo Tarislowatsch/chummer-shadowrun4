@@ -380,6 +380,7 @@ namespace Chummer
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			PrintSource(objWriter);
 			objWriter.WriteElementString("included", _blnIncludeInVehicle.ToString());
+			objWriter.WriteElementString("installed", _blnInstalled.ToString());
 			objWriter.WriteStartElement("weapons");
 			foreach (Weapon objWeapon in _lstVehicleWeapons)
 				objWeapon.Print(objWriter, InternalId);

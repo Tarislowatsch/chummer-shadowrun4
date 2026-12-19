@@ -446,21 +446,27 @@ These rules hold for the blocks in the data files too.
 ### The bonus of a vehicle modification
 
 The block of a `mod` in a vehicle has rules of its own. It never gives an
-improvement. The values printed for the vehicle already include it.
+improvement. The values printed for the vehicle already include it, with the
+exceptions below the table.
 
 | Element | Meaning |
 | --- | --- |
 | `speed` | a factor such as `.2`, which adds 20 percent of the base value, or an amount with a `+` |
 | `accel` | the same; an amount has two parts, walking and running: `+(Rating * 5)/+(Rating * 10)` |
-| `armor` | a number or `Rating`; it replaces the armor of the vehicle |
+| `armor` | a number or `Rating`; it replaces the armor of the vehicle, see below |
 | `body`, `handling`, `devicerating` | a number that is added |
 | `improvesensor` | the sensor is one step better |
 | `selecttext` | the user enters a text |
 
 - **`+` marks an amount**, even a negative one: `+-5` takes off 5.
 - **Decimals** always use a point.
+- **Several `armor` modifications** add up. Each counts up to twice the body of the
+  vehicle, three times for a drone, or 20 if the character ignores the rules. The
+  printed `armor` can therefore be lower than the ratings.
 - **A modification with `included` = `True`** does not count, except for its
   `devicerating`.
+- **A modification with `installed` = `False`** is switched off. It does not count
+  either, except for its `devicerating` and `improvesensor`.
 
 ## The weapon bonus of ammunition
 
@@ -550,4 +556,4 @@ loaded with this gear, also unchanged.
 | 5 | an `_english` element next to every translated field but those of spells, `drainattributes`; the Living Persona is the same in every program language |
 | 6 | in `spell` an `_english` element next to every translated field, `rangecode`, `area`, `drainbase`, `drainoffset`, `limited` and `extended` |
 | 7 | in `weapon` `ammooptions`, `activeammoslot`, `ammoslot1_guid` to `ammoslot4_guid` and `ammoslot1_remaining` to `ammoslot4_remaining` |
-| 8 | `bonus` in `armor`, `armormod`, `cyberware`, `gear`, `power`, `critterpower`, `metamagic` and the `mod` of a vehicle, `weaponbonus` in `gear` |
+| 8 | `bonus` in `armor`, `armormod`, `cyberware`, `gear`, `power`, `critterpower`, `metamagic` and the `mod` of a vehicle, `installed` in that `mod`, `weaponbonus` in `gear` |

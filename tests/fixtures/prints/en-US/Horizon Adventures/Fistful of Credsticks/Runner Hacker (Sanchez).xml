@@ -4696,6 +4696,7 @@
 						<page>139</page>
 						<page_english>139</page_english>
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4798,6 +4799,7 @@
 						<page>139</page>
 						<page_english>139</page_english>
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4900,6 +4902,7 @@
 						<page>139</page>
 						<page_english>139</page_english>
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -5002,6 +5005,7 @@
 						<page>139</page>
 						<page_english>139</page_english>
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />

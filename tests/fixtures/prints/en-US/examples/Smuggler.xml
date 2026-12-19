@@ -3959,6 +3959,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -3983,6 +3984,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4007,6 +4009,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4031,6 +4034,7 @@
 						<page>348</page>
 						<page_english>348</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4055,6 +4059,7 @@
 						<page>105</page>
 						<page_english>105</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4079,6 +4084,7 @@
 						<page>232</page>
 						<page_english>232</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4103,6 +4109,7 @@
 						<page>222</page>
 						<page_english>222</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4127,6 +4134,7 @@
 						<page>222</page>
 						<page_english>222</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4191,6 +4199,7 @@
 						<page />
 						<page_english />
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4215,6 +4224,7 @@
 						<page />
 						<page_english />
 						<included>False</included>
+						<installed>True</installed>
 						<weapons>
 							<weapon>
 								<guid>0c56fd0e-d7a9-4567-a1b9-480d10746faf</guid>

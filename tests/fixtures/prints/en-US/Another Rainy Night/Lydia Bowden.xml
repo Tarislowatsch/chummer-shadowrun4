@@ -4334,6 +4334,7 @@
 						<page>135</page>
 						<page_english>135</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<bonus>
@@ -4361,6 +4362,7 @@
 						<page>135</page>
 						<page_english>135</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<bonus>
@@ -4388,6 +4390,7 @@
 						<page>138</page>
 						<page_english>138</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
