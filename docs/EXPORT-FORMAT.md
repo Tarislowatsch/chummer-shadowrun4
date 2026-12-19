@@ -454,8 +454,9 @@ has the `sourceguid`.
 - **Loaded rounds can be counted twice.** If ammunition lies in a container other
   than a `Spare Clip` and all of it is loaded at once, its `qty` does not go down.
 - **Two feeds separated by `/`**, such as `10(c)/15(c)`: a modification that
-  changes the number of rounds or clips changes the first one only. `ammo` and
-  `ammooptions` both show that.
+  changes the number of rounds changes the first one only. `Additional Clip`
+  changes the `count` of the first one only, also with `or`: `2x30(c) or 45(c)`.
+  `ammo` and `ammooptions` both show that.
 
 ## Versions
 
