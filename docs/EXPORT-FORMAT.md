@@ -111,7 +111,7 @@ exactly one.
 | `category_english` | category in the data files, such as `Combat` |
 | `type_english` | `P` physical or `M` mana |
 | `rangecode` | `T` touch, `LOS` line of sight or `LOI` line of influence |
-| `area` | `True` when the range has the addition `(A)` |
+| `area` | `True` when the range has the addition `(A)`, see below |
 | `range_english` | both in one text, such as `LOS (A)` |
 | `damage_english` | `P` physical, `S` stun, empty for a spell without damage |
 | `duration_english` | `I` instant, `S` sustained or `P` permanent |
@@ -120,14 +120,20 @@ exactly one.
 | `drainbase` | the part in parentheses, with `/` for the division |
 | `drainoffset` | the number added to it, `0` for none |
 | `limited` | `True` for the limited version of the spell |
-| `extended` | `True` for the version with an extended area |
+| `extended` | `True` when the spell was learned with the option *Extended* |
 
 - **The letter `P`** means something else in `type_english`, `damage_english` and
   `duration_english`.
 - **`drainbase`** is `F/2` for most spells. `F` is the Force. For the others it is
   `Damage Value`, `Overflow damage`, `Toxin DV`, `Disease DV` or
   `Radiation Power`, a value known only when the spell is cast.
-- **An extended spell** already has its changes in the print: 2 more in
+- **`area` describes the range only.** Most area detection spells, such as
+  `Detect Enemies`, have the range `T` and name their area in the descriptors.
+  Others, such as `Flash`, have it in the range only. To find every spell with an
+  area, also look for `Area` and `Extended Area` in `descriptors_english`.
+- **`extended` is `False`** for a spell that is extended in the data files already,
+  such as `Detect Enemies, Extended`. Its descriptors have `Extended Area`.
+- **A spell with `extended` = `True`** already has its changes in the print: 2 more in
   `drainoffset` and `dv_english`, and `Extended Area` in the descriptors.
 - **`Elemental`** in the descriptors does not say which element. The print does not
   have it.
