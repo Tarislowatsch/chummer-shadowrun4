@@ -2137,7 +2137,7 @@
 				<rc>0</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>0</avail>
 				<cost>0</cost>
 				<owncost>0</owncost>
@@ -2177,7 +2177,7 @@
 				<rc>0</rc>
 				<ammo>3(m)</ammo>
 				<ammo_english>3(m)</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>4</avail>
 				<cost>300</cost>
 				<owncost>300</owncost>

@@ -2306,7 +2306,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>0</avail>
 				<cost>0</cost>
 				<owncost>0</owncost>
@@ -2346,7 +2346,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>0</avail>
 				<cost>30</cost>
 				<owncost>30</owncost>
@@ -2386,7 +2386,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>0</avail>
 				<cost>150</cost>
 				<owncost>50</owncost>
@@ -2444,7 +2444,7 @@
 				<rc>1</rc>
 				<ammo>10</ammo>
 				<ammo_english>10</ammo_english>
-				<conceal>+2</conceal>
+				<conceal>+0</conceal>
 				<avail>4R</avail>
 				<cost>500</cost>
 				<owncost>400</owncost>
@@ -2502,7 +2502,7 @@
 				<rc>1</rc>
 				<ammo>8</ammo>
 				<ammo_english>8</ammo_english>
-				<conceal>+2</conceal>
+				<conceal>+0</conceal>
 				<avail>4R</avail>
 				<cost>900</cost>
 				<owncost>800</owncost>
@@ -2560,7 +2560,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
-				<conceal>+6</conceal>
+				<conceal>+4</conceal>
 				<avail>8R</avail>
 				<cost>700</cost>
 				<owncost>600</owncost>
@@ -2618,7 +2618,7 @@
 				<rc>3</rc>
 				<ammo>40(c)</ammo>
 				<ammo_english>40(c)</ammo_english>
-				<conceal>+2</conceal>
+				<conceal>+0</conceal>
 				<avail>7R</avail>
 				<cost>1700</cost>
 				<owncost>700</owncost>
@@ -2710,7 +2710,7 @@
 				<rc>5</rc>
 				<ammo>30(c)</ammo>
 				<ammo_english>30(c)</ammo_english>
-				<conceal>+4</conceal>
+				<conceal>+2</conceal>
 				<avail>4R</avail>
 				<cost>2400</cost>
 				<owncost>500</owncost>
@@ -2850,7 +2850,7 @@
 				<rc>7</rc>
 				<ammo>35(c)</ammo>
 				<ammo_english>35(c)</ammo_english>
-				<conceal>+7</conceal>
+				<conceal>+5</conceal>
 				<avail>8R</avail>
 				<cost>1610</cost>
 				<owncost>1000</owncost>
@@ -3006,7 +3006,7 @@
 				<rc>2</rc>
 				<ammo>5(m)</ammo>
 				<ammo_english>5(m)</ammo_english>
-				<conceal>+2</conceal>
+				<conceal>+0</conceal>
 				<avail>3R</avail>
 				<cost>925</cost>
 				<owncost>475</owncost>
@@ -3080,7 +3080,7 @@
 				<rc>5</rc>
 				<ammo>10(c) or 24(d)</ammo>
 				<ammo_english>10(c) or 24(d)</ammo_english>
-				<conceal>+6</conceal>
+				<conceal>+4</conceal>
 				<avail>12R</avail>
 				<cost>1950</cost>
 				<owncost>1100</owncost>
@@ -3188,7 +3188,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>10F</avail>
 				<cost>350</cost>
 				<owncost>35</owncost>

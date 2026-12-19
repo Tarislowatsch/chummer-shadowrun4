@@ -2954,7 +2954,7 @@
 				<rc>3</rc>
 				<ammo>30(c)</ammo>
 				<ammo_english>30(c)</ammo_english>
-				<conceal>+0</conceal>
+				<conceal>-2</conceal>
 				<avail>5R</avail>
 				<cost>1300</cost>
 				<owncost>500</owncost>
