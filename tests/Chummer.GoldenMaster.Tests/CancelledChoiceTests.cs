@@ -165,17 +165,34 @@ namespace Chummer.GoldenMaster.Tests
 			}
 		}
 
+		// The bonuses of an entry name it by its id: a new one would orphan them.
+		[Fact]
+		public void AnEntryWithAnIdKeepsIt()
+		{
+			Quality quality = new Quality(new Character());
+			string id = quality.InternalId;
+			TreeNode node = new TreeNode { Tag = id };
+
+			quality.KeepWithoutChoice(node);
+
+			Assert.NotEqual(Guid.Empty.ToString(), id);
+			Assert.Equal(id, quality.InternalId);
+			Assert.Equal(id, node.Tag);
+		}
+
 		// Older versions saved the empty id after a cancelled choice.
 		[Theory]
 		[InlineData(@"examples\Combat Mage.chum")]
 		[InlineData(@"examples\Drone Rigger.chum")]
-		[InlineData(@"examples\Technomancer.chum")]
+		[InlineData(@"constructed\Technomancer (complex form option).chum")]
+		[InlineData(@"10 Mercs\New Assets\Azadeh.chum")]
 		public void AnEmptyIdInASaveIsReplaced(string fixture)
 		{
 			XmlDocument save = new XmlDocument();
 			save.Load(Path.Combine(Fixtures.CharactersDir, fixture));
 			XmlNodeList ids = save.SelectNodes("//*[self::quality or self::spell or self::techprogram"
-				+ " or self::programoption or self::gear or self::cyberware or self::armormod]/guid");
+				+ " or self::programoption or self::gear or self::cyberware or self::armor or self::armormod"
+				+ " or self::critterpower or self::metamagic]/guid");
 			Assert.True(ids.Count > 1);
 			foreach (XmlNode id in ids)
 				id.InnerText = Guid.Empty.ToString();

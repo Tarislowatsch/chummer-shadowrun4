@@ -89,16 +89,23 @@ namespace Chummer.GoldenMaster.Tests
 				Character character = Fixtures.Load(fixture, new RecordingMugshotStore());
 				// A second load: an entry must not hold its own container.
 				Character source = Fixtures.Load(fixture, new RecordingMugshotStore());
-				Gear[] entries = { OfType<Gear>(source), OfType<Commlink>(source), OfType<OperatingSystem>(source) };
+				// A bonded focus and a limb print their name in a branch of their own.
+				Gear focus = new Gear(source) { Name = "Focus", Category = "Foci", Bonded = true };
+				Cyberware limb = source.Cyberware.Last();
+				limb.LimbSlot = "arm";
+				Gear[] entries = { OfType<Gear>(source), OfType<Commlink>(source), OfType<OperatingSystem>(source), focus };
 
 				VehicleMod mod = character.Vehicles.SelectMany(vehicle => vehicle.Mods).First();
 				mod.Weapons.Add(source.Weapons[0]);
 				mod.Cyberware.Add(source.Cyberware[0]);
+				mod.Cyberware.Add(limb);
+				character.Vehicles[0].Weapons.Add(source.Weapons[0]);
 				foreach (List<Gear> container in new[] { character.Armor[0].Gear, character.Vehicles[0].Gear,
 					character.Cyberware[0].Gear, character.Weapons.SelectMany(weapon => weapon.WeaponAccessories).First().Gear,
 					OfType<Gear>(character).Children, OfType<Commlink>(character).Children,
 					OfType<OperatingSystem>(character).Children })
 					container.AddRange(entries);
+				character.Gear.Add(OfType<OperatingSystem>(source));
 
 				XmlDocument document = new XmlDocument();
 				document.LoadXml(Fixtures.PrintLoaded(character));
@@ -108,8 +115,10 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { "accessory", "armor", "cyberware", "gear", "vehicle" },
 				print.SelectNodes("//gear[iscommlink = 'True']/../..").Cast<XmlNode>().Select(container => container.Name)
 					.Where(name => name != "character").Distinct().OrderBy(name => name, StringComparer.Ordinal));
-			Assert.NotEmpty(print.SelectNodes("//mod/weapons/weapon").Cast<XmlNode>());
-			Assert.NotEmpty(print.SelectNodes("//mod/cyberwares/cyberware").Cast<XmlNode>());
+			foreach (string entry in new[] { "//mod/weapons/weapon", "//mod/cyberwares/cyberware",
+				"//mod/cyberwares/cyberware[contains(name, '(BOD ')]", "//vehicle/weapons/weapon",
+				"//gear//gear[starts-with(name, 'Focus (')]", "/*/character/gears/gear[isos = 'True']" })
+				Assert.True(print.SelectSingleNode(entry) != null, entry);
 			Assert.Empty(WrongParents(print));
 		}
 
