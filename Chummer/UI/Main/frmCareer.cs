@@ -13759,6 +13759,7 @@ namespace Chummer
 					XmlDocument objXmlQualityDocument = XmlManager.Instance.Load("qualities.xml");
 					XmlNode objXmlQualityNode = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objEntry.Undo.ObjectId + "\"]");
 					objAddQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objQualityNode, objWeapons, objWeaponNodes, objEntry.Undo.Extra);
+					objAddQuality.KeepWithoutChoice(objQualityNode);
 
 					objQualityNode.ContextMenuStrip = cmsQuality;
 

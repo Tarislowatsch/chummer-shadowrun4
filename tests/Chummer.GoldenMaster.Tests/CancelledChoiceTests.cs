@@ -53,9 +53,9 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(KitCategory, "Forging Kit", 3)]
 		public void AKitsEntriesGetIds(string category, string kit, int cancelled)
 		{
-			AddCancelled<frmSelectPACKSKit>(Creation, cancelled,
-				dialog => KitSpiritTests.SelectKit(dialog, category, kit),
-				form => ((frmCreate)form).AddPACKSKit());
+			AddCancelled(Creation, cancelled, form => ((frmCreate)form).AddPACKSKit(),
+				dialog => FormHost.Confirm<frmSelectPACKSKit>(dialog,
+					() => KitSpiritTests.SelectKit(dialog, category, kit)));
 		}
 
 		// - a user's own kit can hold any item that asks for a choice
@@ -84,9 +84,7 @@ namespace Chummer.GoldenMaster.Tests
 			try
 			{
 				// 11 choices, the gland's cost and the drone's own preset choice.
-				AddCancelled<frmSelectPACKSKit>(Creation, 13,
-					dialog => KitSpiritTests.SelectKit(dialog, KitCategory, KitOfEveryKind),
-					form => ((frmCreate)form).AddPACKSKit());
+				AKitsEntriesGetIds(KitCategory, KitOfEveryKind, 13);
 			}
 			finally
 			{
@@ -99,10 +97,72 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Career)]
 		public void ASuitesEntriesGetIds(string fixture)
 		{
-			AddCancelled<frmSelectCyberwareSuite>(fixture, 1,
-				dialog => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem
-					= "Ares Bodyguard",
-				form => FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click"));
+			AddCancelled(fixture, 1, form => FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click"),
+				dialog => FormHost.Confirm<frmSelectCyberwareSuite>(dialog,
+					() => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem
+						= "Ares Bodyguard"));
+		}
+
+		// A quality kept without its choice asks again when its removal is undone.
+		[Fact]
+		public void AQualityBroughtBackByAnUndoGetsAnId()
+		{
+			AddCancelled(Career, 1, form =>
+			{
+				ExpenseUndo undo = new ExpenseUndo();
+				undo.CreateKarma(KarmaExpenseType.RemoveQuality, "Allergy (Uncommon, Mild)");
+				ExpenseLogEntry removal = new ExpenseLogEntry { Type = ExpenseType.Karma, Undo = undo };
+				FormHost.ControlField<Character>(form, "_objCharacter").ExpenseEntries.Add(removal);
+				((frmCareer)form).PopulateExpenseList();
+				// Without its handle the list on the hidden tab reports no selection.
+				ListView list = FormHost.ControlField<ListView>(form, "lstKarma");
+				Assert.NotEqual(IntPtr.Zero, list.Handle);
+				list.Items.Cast<ListViewItem>().Single(item => item.SubItems[3].Text == removal.InternalId).Selected = true;
+				FormHost.Click(form, "tsUndoKarmaExpense_Click");
+			}, dialog => false, new[] { FormHost.IDYES });
+		}
+
+		// - an old save names its qualities only: Load creates them, and those of the metatype
+		// - no metatype in the data asks in all four of its lists
+		[Fact]
+		public void QualitiesOfAnOldSaveGetIds()
+		{
+			XmlNode metatypes = XmlManager.Instance.Load("metatypes.xml")
+				.SelectSingleNode("/chummer/metatypes");
+			XmlDocumentFragment probe = metatypes.OwnerDocument.CreateDocumentFragment();
+			probe.InnerXml = "<metatype><name>Probe</name><source>SR4</source><page>1</page>"
+				+ "<qualities><positive><quality>Aptitude</quality></positive>"
+				+ "<negative><quality>Allergy (Uncommon, Mild)</quality></negative></qualities>"
+				+ "<metavariants><metavariant><name>Probe Variant</name><source>SR4</source><page>1</page>"
+				+ "<qualities><positive><quality>Black Market Pipeline</quality></positive>"
+				+ "<negative><quality>Allergy (Common, Mild)</quality></negative></qualities>"
+				+ "</metavariant></metavariants></metatype>";
+			XmlDocument save = new XmlDocument();
+			save.Load(Path.Combine(Fixtures.CharactersDir, Creation));
+			save.SelectSingleNode("/character/metatype").InnerText = "Probe";
+			save.SelectSingleNode("/character/metavariant").InnerText = "Probe Variant";
+			save.SelectSingleNode("/character/qualities").InnerXml = "<quality>Codeslinger [10 BP]</quality>";
+			string path = Path.Combine(Scratch.Fresh("CancelledChoice"), "old.chum");
+			save.Save(path);
+
+			Character character = null;
+			XmlNode added = metatypes.AppendChild(probe.FirstChild);
+			try
+			{
+				FormHost.Result result = FormHost.Shared.Run("old save", run =>
+				{
+					character = Fixtures.LoadFile(path, new RecordingMugshotStore());
+					return null;
+				});
+				Assert.Null(result.Error);
+				Assert.Equal(5, result.DialogTexts.Length);
+				Assert.Equal(5, character.Qualities.Count);
+				AssertEveryIdIsItsOwn(character);
+			}
+			finally
+			{
+				metatypes.RemoveChild(added);
+			}
 		}
 
 		// Older versions saved the empty id after a cancelled choice.
@@ -125,9 +185,9 @@ namespace Chummer.GoldenMaster.Tests
 			AssertEveryIdIsItsOwn(Fixtures.LoadFile(path, new RecordingMugshotStore()));
 		}
 
-		// Every dialog the added items open is cancelled.
-		private static void AddCancelled<TDialog>(
-			string fixture, int cancelled, Action<Form> choose, Action<Form> add) where TDialog : Form
+		// Every dialog without an answer is cancelled.
+		private static void AddCancelled(string fixture, int cancelled, Action<Form> add,
+			Func<Form, bool> answer, int[] buttons = null)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
@@ -142,7 +202,7 @@ namespace Chummer.GoldenMaster.Tests
 					.SelectMany(tree => Tags(tree.Nodes)).ToArray();
 				Assert.True(added.Length >= cancelled);
 				Assert.Empty(added.Except(tags));
-			}, dialog => FormHost.Confirm<TDialog>(dialog, () => choose(dialog)));
+			}, answer, buttons: buttons);
 
 			Assert.Equal(cancelled, result.DialogTexts.Count(text => text.EndsWith("-> WM_CLOSE")));
 		}
