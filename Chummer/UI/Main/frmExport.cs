@@ -2,7 +2,6 @@
 using System.IO;
 using System.Windows.Forms;
 using System.Xml;
-using System.Xml.Xsl;
 
 namespace Chummer
 {
@@ -65,22 +64,8 @@ namespace Chummer
 			if (strSaveFile == "")
 				return;
 
-			XslCompiledTransform objXSLTransform = new XslCompiledTransform();
-			objXSLTransform.Load(Application.StartupPath + Path.DirectorySeparatorChar + "export" + Path.DirectorySeparatorChar + cboXSLT.Text + ".xsl"); // Use the path for the export sheet.
-
-			XmlWriterSettings objSettings = objXSLTransform.OutputSettings.Clone();
-			objSettings.CheckCharacters = false;
-			objSettings.ConformanceLevel = ConformanceLevel.Fragment;
-
-			MemoryStream objStream = new MemoryStream();
-			XmlWriter objWriter = XmlWriter.Create(objStream, objSettings);
-
-			objXSLTransform.Transform(_objCharacterXML, null, objWriter);
-			objStream.Position = 0;
-
-			// Read in the resulting code and pass it to the browser.
-			StreamReader objReader = new StreamReader(objStream);
-			File.WriteAllText(strSaveFile, objReader.ReadToEnd()); // Change this to a proper path.
+			string strStylesheet = Path.Combine(Application.StartupPath, "export", cboXSLT.Text + ".xsl");
+			File.WriteAllText(strSaveFile, ExportStylesheet.Transform(strStylesheet, _objCharacterXML));
 
 			this.DialogResult = DialogResult.OK;
 		}

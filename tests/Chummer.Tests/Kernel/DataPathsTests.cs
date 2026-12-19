@@ -26,12 +26,12 @@ namespace Chummer.Tests.Kernel
 			Assert.True(DataPaths.SheetXslFiles().Count<RepoFile>() > 1);
 		}
 
-		// - derivable: 16 sheets (8 top-level, 7 de, 1 fr) plus the one export template
+		// - derivable: 16 sheets (8 top-level, 7 de, 1 fr) plus two export templates
 		// - the four .xslt are left out on purpose: they compile through their includes
 		[Fact]
 		public void LoadableStylesheetsFindsEverySheetAndExport()
 		{
-			Assert.Equal(17, DataPaths.LoadableStylesheets().Count<RepoFile>());
+			Assert.Equal(18, DataPaths.LoadableStylesheets().Count<RepoFile>());
 		}
 
 		// - the orphan guard is green on zero partials: the selector needs its own pin

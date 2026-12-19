@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters>
+<characters lang="en-us" schemaversion="1" decimalseparator="," groupseparator=".">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>

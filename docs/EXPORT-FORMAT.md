@@ -1,0 +1,107 @@
+# The print XML for external tools
+
+Chummer builds one XML document per print. The character sheets read it, and so
+do the stylesheets in `export/`. This page is the contract for tools that read
+the same document.
+
+## Getting the file
+
+Open a character in career mode, choose *File > Export*, and select
+*XML for external tools*. That stylesheet passes the document through without
+renaming, adding or removing anything.
+
+The exported file:
+
+- starts with the declaration `<?xml version="1.0" encoding="utf-8"?>`
+- is UTF-8 without a byte order mark
+- holds line breaks inside a text as CR LF, which an XML parser reads as LF
+
+## The root element
+
+```xml
+<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+```
+
+| Attribute | Meaning |
+| --- | --- |
+| `lang` | the program language the translated fields are in, such as `en-us`, `de` or `fr` |
+| `schemaversion` | version of this contract, a whole number |
+| `decimalseparator` | the decimal separator of the numbers in the document |
+| `groupseparator` | the thousands separator, used in `totalkarma` only |
+
+After a language change, restart Chummer before exporting. Until then `lang`
+names the new language while the texts can still be in the old one.
+
+`characters` holds one `character` per printed character. An export always has
+exactly one.
+
+## Rules
+
+- **Additive.** No element is renamed, moved or removed. New information comes
+  as a new element or attribute.
+- **The version counts up** with every change to the document, see the table
+  below. A reader can ignore a newer version: what it knows is still there.
+- **English next to translated.** A translated field gets its English value in
+  a second element with the suffix `_english`, such as `name` and
+  `name_english`. Not every field has one yet. The Living Persona of a
+  technomancer is an exception, see below.
+- **Numbers** follow the Windows number format, not `lang`: a German program on
+  an English Windows writes `0.5`. Decimals occur in `ess`, `pointsperlevel`,
+  `totalpoints` and the `base` of the attribute `ESS`. Read them with the two
+  separators on the root.
+- **`capacity`** is not a number but an expression from the data files, such as
+  `Rating * 0.5` or `[2]`. Its decimals always use a point.
+- **Dates** occur in `expense`. `date` follows the Windows date format, so day
+  and month can be swapped. Read `date_iso` instead, such as
+  `2026-03-04T13:30:00`, in local time.
+- **Booleans** are `True` and `False`.
+- **Lists** sit in a container element, such as `gears` around `gear`. An empty
+  list is an empty container, with the exceptions below.
+- **Underbarrel weapons** are not in a list container. A weapon has one
+  `underbarrel` element per underbarrel weapon, each around one `weapon`.
+- **`isammo`** on a gear is `True` when the gear is in the category Ammunition.
+
+## Elements that can be missing
+
+| Element | Present when |
+| --- | --- |
+| `accessories`, `mods`, `underbarrel` in `weapon` | the weapon has at least one |
+| `gears` in `accessory` and `cyberware` | it holds gear |
+| `astralinit`, `astralip` in `character` | the character has the Magic attribute |
+| `drain` in `character` | the tradition or stream is known to the data files |
+| `expenses` in `character` | the option *Print Karma and Nuyen Expenses* is on |
+| `notes` in an item | the option *Print Notes* is on |
+| `signal`, `response`, `system`, `firewall`, `rating` in `attributes` | the character is an A.I., a technocritter or a protosapient; they stand next to the `attribute` elements |
+| `total`, `min`, `max`, `aug`, `bp` in `attribute` | every attribute but `ESS`, which has only `name` and `base` |
+| `firewall`, `system` in `gear` | the gear is a commlink or an operating system |
+| `response`, `signal`, `processorlimit`, `conditionmonitor`, `active` in `gear` | the gear is a commlink |
+| `capacity`, `location` in `gear` | the gear is neither of the two |
+| `weaponbonusdamage`, `weaponbonusdamage_english`, `weaponbonusap` in `gear` | the gear changes the weapon's values |
+
+## Entries that depend on options or state
+
+- **Skills with rating 0** are listed only if the option
+  *Print all Active Skills with total score higher than 0* is on.
+  Knowledge skills are always listed.
+- **Leadership and Arcana** get two extra `skill` entries each if the options
+  *Print Leadership variation Skills* and *Print Arcana variation Skills* are
+  on. Their names are the skill's name plus a suffix, such as
+  `Leadership, Command`. They are not skills of their own.
+- **Qualities** that Chummer hides, such as a bought-off metatype quality, are
+  not listed.
+- **Commlink upgrades** are not listed under `children` of a commlink. Their
+  effect is in its `response`, `signal`, `firewall` and `system`.
+
+## Known exceptions
+
+- **The Living Persona**, the gear entry every technomancer gets, and the two
+  entries under it have translated text in `name_english` and
+  `category_english`. Use `ispersona` to find the entry.
+- **`response` of the Living Persona** holds two numbers in an English print,
+  such as `5 (6)`, and one number in a translated print.
+
+## Versions
+
+| Version | Change |
+| --- | --- |
+| 1 | `lang`, `schemaversion`, `decimalseparator` and `groupseparator` on the root, `date_iso` in `expense` |

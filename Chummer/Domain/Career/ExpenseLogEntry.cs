@@ -140,6 +140,8 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("expense");
 			objWriter.WriteElementString("date", _datDate.ToString());
+			// date follows the Windows culture: day and month can be swapped there.
+			objWriter.WriteElementString("date_iso", _datDate.ToString("s"));
 			objWriter.WriteElementString("amount", _intAmount.ToString());
 			objWriter.WriteElementString("reason", _strReason);
 			objWriter.WriteElementString("type", _objExpenseType.ToString());

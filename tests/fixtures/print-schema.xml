@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<printschema version="1">
+	<element kind="#document/characters">
+		<field name="character" />
+	</element>
+	<element kind="accessories/accessory">
+		<field name="avail" />
+		<field name="conceal" />
+		<field name="cost" />
+		<field name="gears" optional="True" />
+		<field name="included" />
+		<field name="mount" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="rc" />
+		<field name="source" />
+	</element>
+	<element kind="accessory/gears">
+		<field name="gear" />
+	</element>
+	<element kind="armor/armormods">
+		<field name="armormod" />
+	</element>
+	<element kind="armor/gears">
+		<field name="gear" />
+	</element>
+	<element kind="armormods/armormod">
+		<field name="avail" />
+		<field name="b" />
+		<field name="category" />
+		<field name="category_english" />
+		<field name="cost" />
+		<field name="equipped" />
+		<field name="extra" />
+		<field name="i" />
+		<field name="included" />
+		<field name="maxrating" />
+		<field name="name" />
+		<field name="name_english" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="rating" />
+		<field name="source" />
+	</element>
+	<element kind="armors/armor">
+		<field name="armormods" />
+		<field name="armorname" />
+		<field name="avail" />
+		<field name="b" />
+		<field name="category" />
+		<field name="category_english" />
+		<field name="cost" />
+		<field name="equipped" />
+		<field name="extra" />
+		<field name="gears" />
+		<field name="i" />
+		<field name="location" />
+		<field name="name" />
+		<field name="name_english" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="source" />
+	</element>
+	<element kind="attributes/attribute">
+		<field name="aug" optional="True" />
+		<field name="base" />
+		<field name="bp" optional="True" />
+		<field name="max" optional="True" />
+		<field name="min" optional="True" />
+		<field name="name" />
+		<field name="total" optional="True" />
+	</element>
+	<element kind="character/armors">
+		<field name="armor" />
+	</element>
+	<element kind="character/astralinit">
+		<field name="base" />
+	</element>
+	<element kind="character/astralip">
+		<field name="base" />
+	</element>
+	<element kind="character/attributes">
+		<field name="attribute" />
+		<field name="firewall" optional="True" />
+		<field name="rating" optional="True" />
+		<field name="response" optional="True" />
+		<field name="signal" optional="True" />
+		<field name="system" optional="True" />
+	</element>
+	<element kind="character/contacts">
+		<field name="contact" />
+	</element>
+	<element kind="character/critterpowers">
+		<field name="critterpower" />
+	</element>
+	<element kind="character/cyberwares">
+		<field name="cyberware" />
+	</element>
+	<element kind="character/expenses">
+		<field name="expense" />
+	</element>
+	<element kind="character/gears">
+		<field name="gear" />
+	</element>
+	<element kind="character/init">
+		<field name="base" />
+		<field name="total" />
+	</element>
+	<element kind="character/ip">
+		<field name="base" />
+		<field name="total" />
+	</element>
+	<element kind="character/lifestyles">
+		<field name="lifestyle" />
+	</element>
+	<element kind="character/martialartmaneuvers">
+		<field name="martialartmaneuver" />
+	</element>
+	<element kind="character/martialarts">
+		<field name="martialart" />
+	</element>
+	<element kind="character/matrixinit">
+		<field name="base" />
+	</element>
+	<element kind="character/matrixip">
+		<field name="base" />
+	</element>
+	<element kind="character/metamagics">
+		<field name="metamagic" />
+	</element>
+	<element kind="character/powers">
+		<field name="power" />
+	</element>
+	<element kind="character/qualities">
+		<field name="quality" />
+	</element>
+	<element kind="character/skills">
+		<field name="skill" />
+	</element>
+	<element kind="character/spells">
+		<field name="spell" />
+	</element>
+	<element kind="character/spirits">
+		<field name="spirit" />
+	</element>
+	<element kind="character/techprograms">
+		<field name="techprogram" />
+	</element>
+	<element kind="character/vehicles">
+		<field name="vehicle" />
+	</element>
+	<element kind="character/weapons">
+		<field name="weapon" />
+	</element>
+	<element kind="characters/character">
+		<field name="adept" />
+		<field name="age" />
+		<field name="alias" />
+		<field name="armorb" />
+		<field name="armori" />
+		<field name="armors" />
+		<field name="astralinit" optional="True" />
+		<field name="astralip" optional="True" />
+		<field name="attributes" />
+		<field name="background" />
+		<field name="burntstreetcred" />
+		<field name="calculatednotoriety" />
+		<field name="calculatedpublicawareness" />
+		<field name="calculatedstreetcred" />
+		<field name="carryweight" />
+		<field name="cmoverflow" />
+		<field name="cmthreshold" />
+		<field name="cmthresholdoffset" />
+		<field name="composure" />
+		<field name="concept" />
+		<field name="contacts" />
+		<field name="created" />
+		<field name="critter" />
+		<field name="critterpowers" />
+		<field name="cyberwares" />
+		<field name="description" />
+		<field name="drain" optional="True" />
+		<field name="expenses" optional="True" />
+		<field name="eyes" />
+		<field name="gamenotes" />
+		<field name="gears" />
+		<field name="groupmember" />
+		<field name="groupname" />
+		<field name="groupnotes" />
+		<field name="hair" />
+		<field name="height" />
+		<field name="init" />
+		<field name="initiategrade" />
+		<field name="ip" />
+		<field name="judgeintentions" />
+		<field name="karma" />
+		<field name="lifestyles" />
+		<field name="liftandcarry" />
+		<field name="liftweight" />
+		<field name="magenabled" />
+		<field name="magician" />
+		<field name="martialartmaneuvers" />
+		<field name="martialarts" />
+		<field name="matrixinit" />
+		<field name="matrixip" />
+		<field name="memory" />
+		<field name="metamagics" />
+		<field name="metatype" />
+		<field name="metatype_english" />
+		<field name="metavariant" />
+		<field name="metavariant_english" />
+		<field name="movement" />
+		<field name="movementfly" />
+		<field name="movementswim" />
+		<field name="movementwalk" />
+		<field name="mugshot" />
+		<field name="mugshotbase64" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="notoriety" />
+		<field name="nuyen" />
+		<field name="physicalcm" />
+		<field name="physicalcmfilled" />
+		<field name="playername" />
+		<field name="powers" />
+		<field name="publicawareness" />
+		<field name="qualities" />
+		<field name="resenabled" />
+		<field name="sex" />
+		<field name="skills" />
+		<field name="skin" />
+		<field name="spells" />
+		<field name="spirits" />
+		<field name="stream" />
+		<field name="streetcred" />
+		<field name="stuncm" />
+		<field name="stuncmfilled" />
+		<field name="submersiongrade" />
+		<field name="technomancer" />
+		<field name="techprograms" />
+		<field name="totalkarma" />
+		<field name="totalnotoriety" />
+		<field name="totalpublicawareness" />
+		<field name="totalstreetcred" />
+		<field name="tradition" />
+		<field name="vehicles" />
+		<field name="weapons" />
+		<field name="weight" />
+	</element>
+	<element kind="children/cyberware">
+		<field name="avail" />
+		<field name="capacity" />
+		<field name="category" />
+		<field name="children" />
+		<field name="cost" />
+		<field name="ess" />
+		<field name="grade" />
+		<field name="improvementsource" />
+		<field name="location" />
+		<field name="maxrating" />
+		<field name="minrating" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="rating" />
+		<field name="source" />
+		<field name="subsystems" />
+	</element>
+	<element kind="children/gear">
+		<field name="active" optional="True" />
+		<field name="avail" />
+		<field name="avail_english" />
+		<field name="bonded" />
+		<field name="capacity" optional="True" />
+		<field name="category" />
+		<field name="category_english" />
+		<field name="children" />
+		<field name="conditionmonitor" optional="True" />
+		<field name="cost" />
+		<field name="equipped" />
+		<field name="extra" />
+		<field name="firewall" optional="True" />
+		<field name="gearname" />
+		<field name="homenode" />
+		<field name="isammo" />
+		<field name="iscommlink" />
+		<field name="isnexus" />
+		<field name="isos" />
+		<field name="ispersona" />
+		<field name="isprogram" />
+		<field name="issin" />
+		<field name="location" optional="True" />
+		<field name="maxrating" />
+		<field name="name" />
+		<field name="name_english" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="processorlimit" optional="True" />
+		<field name="qty" />
+		<field name="rating" />
+		<field name="response" optional="True" />
+		<field name="signal" optional="True" />
+		<field name="source" />
+		<field name="system" optional="True" />
+	</element>
+	<element kind="contacts/contact">
+		<field name="connection" />
+		<field name="loyalty" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="type" />
+	</element>
+	<element kind="critterpowers/critterpower">
+		<field name="action" />
+		<field name="category" />
+		<field name="duration" />
+		<field name="extra" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="range" />
+		<field name="source" />
+		<field name="type" />
+	</element>
+	<element kind="cyberware/children">
+		<field name="cyberware" />
+	</element>
+	<element kind="cyberware/gears">
+		<field name="gear" />
+	</element>
+	<element kind="cyberwares/cyberware">
+		<field name="avail" />
+		<field name="capacity" />
+		<field name="category" />
+		<field name="children" />
+		<field name="cost" />
+		<field name="ess" />
+		<field name="gears" optional="True" />
+		<field name="grade" />
+		<field name="improvementsource" />
+		<field name="location" />
+		<field name="maxrating" />
+		<field name="minrating" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="rating" />
+		<field name="source" />
+		<field name="subsystems" />
+	</element>
+	<element kind="expenses/expense">
+		<field name="amount" />
+		<field name="date" />
+		<field name="date_iso" />
+		<field name="reason" />
+		<field name="refund" />
+		<field name="type" />
+	</element>
+	<element kind="gear/children">
+		<field name="gear" />
+	</element>
+	<element kind="gears/gear">
+		<field name="active" optional="True" />
+		<field name="avail" />
+		<field name="avail_english" />
+		<field name="bonded" />
+		<field name="capacity" optional="True" />
+		<field name="category" />
+		<field name="category_english" />
+		<field name="children" />
+		<field name="conditionmonitor" optional="True" />
+		<field name="cost" />
+		<field name="equipped" />
+		<field name="extra" />
+		<field name="firewall" optional="True" />
+		<field name="gearname" />
+		<field name="homenode" />
+		<field name="isammo" />
+		<field name="iscommlink" />
+		<field name="isnexus" />
+		<field name="isos" />
+		<field name="ispersona" />
+		<field name="isprogram" />
+		<field name="issin" />
+		<field name="location" optional="True" />
+		<field name="maxrating" />
+		<field name="name" />
+		<field name="name_english" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="processorlimit" optional="True" />
+		<field name="qty" />
+		<field name="rating" />
+		<field name="response" optional="True" />
+		<field name="signal" optional="True" />
+		<field name="source" />
+		<field name="system" optional="True" />
+		<field name="weaponbonusap" optional="True" />
+		<field name="weaponbonusdamage" optional="True" />
+		<field name="weaponbonusdamage_english" optional="True" />
+	</element>
+	<element kind="lifestyles/lifestyle">
+		<field name="comforts" />
+		<field name="cost" />
+		<field name="dice" />
+		<field name="entertainment" />
+		<field name="lifestylename" />
+		<field name="months" />
+		<field name="multiplier" />
+		<field name="name" />
+		<field name="necessities" />
+		<field name="neighborhood" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="purchased" />
+		<field name="qualities" />
+		<field name="security" />
+		<field name="source" />
+		<field name="type" />
+	</element>
+	<element kind="martialart/martialartadvantages">
+		<field name="martialartadvantage" />
+	</element>
+	<element kind="martialartadvantages/martialartadvantage">
+		<field name="name" />
+		<field name="notes" />
+	</element>
+	<element kind="martialartmaneuvers/martialartmaneuver">
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="source" />
+	</element>
+	<element kind="martialarts/martialart">
+		<field name="martialartadvantages" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="rating" />
+		<field name="source" />
+	</element>
+	<element kind="metamagics/metamagic">
+		<field name="improvementsource" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="source" />
+	</element>
+	<element kind="mod/weapons">
+		<field name="weapon" />
+	</element>
+	<element kind="mods/mod">
+		<field name="avail" />
+		<field name="category" />
+		<field name="cost" />
+		<field name="cyberwares" />
+		<field name="included" />
+		<field name="limit" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="rating" />
+		<field name="slots" />
+		<field name="source" />
+		<field name="weapons" />
+	</element>
+	<element kind="mods/weaponmod">
+		<field name="avail" />
+		<field name="cost" />
+		<field name="included" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="rating" />
+		<field name="rc" />
+		<field name="slots" />
+		<field name="source" />
+	</element>
+	<element kind="powers/power">
+		<field name="extra" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="pointsperlevel" />
+		<field name="rating" />
+		<field name="source" />
+		<field name="totalpoints" />
+	</element>
+	<element kind="programoptions/programoption">
+		<field name="extra" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="rating" />
+		<field name="source" />
+	</element>
+	<element kind="qualities/quality">
+		<field name="bp" />
+		<field name="extra" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="qualitysource" />
+		<field name="qualitytype" />
+		<field name="qualitytype_english" />
+		<field name="source" />
+	</element>
+	<element kind="skills/skill">
+		<field name="attribute" />
+		<field name="attributemod" />
+		<field name="bp" />
+		<field name="default" />
+		<field name="exotic" />
+		<field name="grouped" />
+		<field name="islanguage" />
+		<field name="knowledge" />
+		<field name="name" />
+		<field name="page" />
+		<field name="poolmod" />
+		<field name="rating" />
+		<field name="ratingmax" />
+		<field name="ratingmod" />
+		<field name="skillcategory" />
+		<field name="skillcategory_english" />
+		<field name="skillgroup" />
+		<field name="skillgroup_english" />
+		<field name="source" />
+		<field name="spec" />
+		<field name="total" />
+	</element>
+	<element kind="spells/spell">
+		<field name="category" />
+		<field name="damage" />
+		<field name="descriptors" />
+		<field name="duration" />
+		<field name="dv" />
+		<field name="extra" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="range" />
+		<field name="source" />
+		<field name="type" />
+	</element>
+	<element kind="spirits/spirit">
+		<field name="bound" />
+		<field name="crittername" />
+		<field name="force" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="services" />
+		<field name="type" />
+	</element>
+	<element kind="techprogram/programoptions">
+		<field name="programoption" />
+	</element>
+	<element kind="techprograms/techprogram">
+		<field name="category" />
+		<field name="extra" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="page" />
+		<field name="programoptions" />
+		<field name="rating" />
+		<field name="skill" />
+		<field name="source" />
+	</element>
+	<element kind="underbarrel/weapon">
+		<field name="accessories" optional="True" />
+		<field name="ammo" />
+		<field name="ammo_english" />
+		<field name="ammoslot1" />
+		<field name="ammoslot2" />
+		<field name="ammoslot3" />
+		<field name="ammoslot4" />
+		<field name="ap" />
+		<field name="avail" />
+		<field name="category" />
+		<field name="category_english" />
+		<field name="conceal" />
+		<field name="cost" />
+		<field name="currentammo" />
+		<field name="damage" />
+		<field name="damage_english" />
+		<field name="dicepool" />
+		<field name="location" />
+		<field name="mode" />
+		<field name="mods" optional="True" />
+		<field name="name" />
+		<field name="name_english" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="ranges" />
+		<field name="rawdamage" />
+		<field name="rc" />
+		<field name="reach" />
+		<field name="source" />
+		<field name="type" />
+		<field name="weaponname" />
+	</element>
+	<element kind="vehicle/gears">
+		<field name="gear" />
+	</element>
+	<element kind="vehicle/mods">
+		<field name="mod" />
+	</element>
+	<element kind="vehicles/vehicle">
+		<field name="accel" />
+		<field name="armor" />
+		<field name="avail" />
+		<field name="body" />
+		<field name="category" />
+		<field name="cost" />
+		<field name="devicerating" />
+		<field name="firewall" />
+		<field name="gears" />
+		<field name="handling" />
+		<field name="homenode" />
+		<field name="maneuver" />
+		<field name="mods" />
+		<field name="name" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="physicalcm" />
+		<field name="physicalcmfilled" />
+		<field name="pilot" />
+		<field name="response" />
+		<field name="sensor" />
+		<field name="sensorsignal" />
+		<field name="signal" />
+		<field name="source" />
+		<field name="speed" />
+		<field name="system" />
+		<field name="vehiclename" />
+		<field name="weapons" />
+	</element>
+	<element kind="weapon/accessories">
+		<field name="accessory" />
+	</element>
+	<element kind="weapon/mods">
+		<field name="weaponmod" />
+	</element>
+	<element kind="weapon/ranges">
+		<field name="extreme" />
+		<field name="long" />
+		<field name="medium" />
+		<field name="short" />
+	</element>
+	<element kind="weapon/underbarrel">
+		<field name="weapon" />
+	</element>
+	<element kind="weapons/weapon">
+		<field name="accessories" optional="True" />
+		<field name="ammo" />
+		<field name="ammo_english" />
+		<field name="ammoslot1" />
+		<field name="ammoslot2" />
+		<field name="ammoslot3" />
+		<field name="ammoslot4" />
+		<field name="ap" />
+		<field name="avail" />
+		<field name="category" />
+		<field name="category_english" />
+		<field name="conceal" />
+		<field name="cost" />
+		<field name="currentammo" />
+		<field name="damage" />
+		<field name="damage_english" />
+		<field name="dicepool" />
+		<field name="location" />
+		<field name="mode" />
+		<field name="mods" optional="True" />
+		<field name="name" />
+		<field name="name_english" />
+		<field name="notes" />
+		<field name="owncost" />
+		<field name="page" />
+		<field name="ranges" />
+		<field name="rawdamage" />
+		<field name="rc" />
+		<field name="reach" />
+		<field name="source" />
+		<field name="type" />
+		<field name="underbarrel" optional="True" />
+		<field name="weaponname" />
+	</element>
+</printschema>

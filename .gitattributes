@@ -61,3 +61,6 @@ tools/mono/** text eol=lf
 
 # - Create() baselines, compared byte for byte like the prints
 tests/fixtures/create/** -text
+
+# - field list of the print, compared byte for byte like the prints
+tests/fixtures/print-schema.xml -text
