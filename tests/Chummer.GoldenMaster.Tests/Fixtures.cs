@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Xml;
 
@@ -11,8 +10,6 @@ namespace Chummer.GoldenMaster.Tests
 {
 	public static class Fixtures
 	{
-		private static readonly UTF8Encoding NoBom = new UTF8Encoding(false);
-
 		public static string RepoRoot { get; } = FindRepoRoot();
 
 		public static string CharactersDir => Path.Combine(RepoRoot, "tests", "fixtures", "characters");
@@ -87,21 +84,9 @@ namespace Chummer.GoldenMaster.Tests
 			return character;
 		}
 
-		// - same document shape as frmViewer builds around PrintToStream
-		// - no BOM: frmViewer's preamble is not part of the print
 		internal static string PrintLoaded(Character character)
 		{
-			using (MemoryStream stream = new MemoryStream())
-			{
-				XmlTextWriter writer = new XmlTextWriter(stream, NoBom);
-				writer.WriteStartDocument();
-				writer.WriteStartElement("characters");
-				character.PrintToStream(stream, writer);
-				writer.WriteEndElement();
-				writer.WriteEndDocument();
-				writer.Flush();
-				return NoBom.GetString(stream.ToArray());
-			}
+			return CharacterPrint.ToXml(new[] { character });
 		}
 
 		// - read from the save, not the loaded character: the oracle must not depend on Load
