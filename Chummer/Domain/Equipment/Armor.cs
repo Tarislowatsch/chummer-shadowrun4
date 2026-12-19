@@ -437,12 +437,11 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("armor");
 			PrintHeader(objWriter, DisplayNameShort);
-			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
 			objWriter.WriteElementString("b", TotalBallistic.ToString());
 			objWriter.WriteElementString("i", TotalImpact.ToString());
-			objWriter.WriteElementString("avail", TotalAvail);
+			objWriter.WriteTranslated("avail", TotalAvail, CalculateAvail(true));
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			PrintSource(objWriter);
@@ -476,7 +475,7 @@ namespace Chummer
 				}
 			}
 			objWriter.WriteEndElement();
-			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
+			PrintExtra(objWriter, _strExtra);
 			objWriter.WriteElementString("location", _strLocation);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
@@ -867,53 +866,65 @@ namespace Chummer
 		{
 			get
 			{
-				// If the Avail contains "+", return the base string and don't try to calculate anything since we're looking at a child component.
-				if (_strAvail.Contains("+"))
-					return _strAvail;
+				return CalculateAvail(false);
+			}
+		}
 
-				string strCalculated = "";
-				string strReturn = "";
+		/// <summary>
+		/// Total Availability, in the program's language or in English.
+		/// </summary>
+		/// <param name="blnForceEnglish">True to keep the letters R and F of the data files.</param>
+		private string CalculateAvail(bool blnForceEnglish)
+		{
+			// If the Avail contains "+", return the base string and don't try to calculate anything since we're looking at a child component.
+			if (_strAvail.Contains("+"))
+				return _strAvail;
 
-				// Just a straight cost, so return the value.
-				string strAvail = "";
-				if (_strAvail.Contains("F") || _strAvail.Contains("R"))
-				{
-					strAvail = _strAvail.Substring(_strAvail.Length - 1, 1);
-					strCalculated = Convert.ToInt32(_strAvail.Substring(0, _strAvail.Length - 1)) + strAvail;
-				}
-				else
-					strCalculated = Convert.ToInt32(_strAvail).ToString();
+			string strCalculated = "";
+			string strReturn = "";
 
-				int intAvail = 0;
-				string strAvailText = "";
-				if (strCalculated.Contains("F") || strCalculated.Contains("R"))
-				{
-					strAvailText = strCalculated.Substring(strCalculated.Length - 1);
-					intAvail = Convert.ToInt32(strCalculated.Replace(strAvailText, string.Empty));
-				}
-				else
-					intAvail = Convert.ToInt32(strCalculated);
+			// Just a straight cost, so return the value.
+			string strAvail = "";
+			if (_strAvail.Contains("F") || _strAvail.Contains("R"))
+			{
+				strAvail = _strAvail.Substring(_strAvail.Length - 1, 1);
+				strCalculated = Convert.ToInt32(_strAvail.Substring(0, _strAvail.Length - 1)) + strAvail;
+			}
+			else
+				strCalculated = Convert.ToInt32(_strAvail).ToString();
 
-				foreach (Gear objChild in _lstGear)
-				{
-					if (!objChild.IncludedInParent)
-						intAvail += ChildAvail.Value(objChild.Avail, objChild.Rating, ref strAvailText);
-				}
+			int intAvail = 0;
+			string strAvailText = "";
+			if (strCalculated.Contains("F") || strCalculated.Contains("R"))
+			{
+				strAvailText = strCalculated.Substring(strCalculated.Length - 1);
+				intAvail = Convert.ToInt32(strCalculated.Replace(strAvailText, string.Empty));
+			}
+			else
+				intAvail = Convert.ToInt32(strCalculated);
 
-				foreach (ArmorMod objChild in _lstArmorMods)
-				{
-					if (!objChild.IncludedInArmor)
-						intAvail += ChildAvail.Value(objChild.Avail, objChild.Rating, ref strAvailText);
-				}
+			foreach (Gear objChild in _lstGear)
+			{
+				if (!objChild.IncludedInParent)
+					intAvail += ChildAvail.Value(objChild.Avail, objChild.Rating, ref strAvailText);
+			}
 
-				strReturn = intAvail.ToString() + strAvailText;
+			foreach (ArmorMod objChild in _lstArmorMods)
+			{
+				if (!objChild.IncludedInArmor)
+					intAvail += ChildAvail.Value(objChild.Avail, objChild.Rating, ref strAvailText);
+			}
 
-				// Translate the Avail string.
+			strReturn = intAvail.ToString() + strAvailText;
+
+			// Translate the Avail string.
+			if (!blnForceEnglish)
+			{
 				strReturn = strReturn.Replace("R", LanguageManager.Instance.GetString("String_AvailRestricted"));
 				strReturn = strReturn.Replace("F", LanguageManager.Instance.GetString("String_AvailForbidden"));
-
-				return strReturn;
 			}
+
+			return strReturn;
 		}
 
 		/// <summary>

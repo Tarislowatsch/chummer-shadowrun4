@@ -160,7 +160,7 @@ namespace Chummer
 			objWriter.WriteStartElement("programoption");
 			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			objWriter.WriteElementString("rating", _intRating.ToString());
-			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
+			PrintExtra(objWriter, _strExtra);
 			PrintSource(objWriter);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();

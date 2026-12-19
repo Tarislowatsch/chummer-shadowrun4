@@ -139,7 +139,16 @@ namespace Chummer
 			objWriter.WriteElementString("guid", InternalId);
 			objWriter.WriteElementString("parentguid", strParentGuid);
 			objWriter.WriteElementString("sourceid", SourceId);
-			objWriter.WriteElementString("name", strDisplayName);
+			objWriter.WriteTranslated("name", strDisplayName, _strName);
+		}
+
+		/// <summary>
+		/// Writes the choice that belongs to the object, such as the Skill of a Quality.
+		/// </summary>
+		/// <param name="strExtra">The choice as it is saved.</param>
+		protected static void PrintExtra(XmlTextWriter objWriter, string strExtra)
+		{
+			objWriter.WriteTranslated("extra", LanguageManager.Instance.TranslateExtra(strExtra), strExtra);
 		}
 
 		/// <summary>
@@ -156,8 +165,8 @@ namespace Chummer
 		/// </summary>
 		protected void PrintSource(XmlTextWriter objWriter)
 		{
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			objWriter.WriteTranslated("source", _objCharacter.Options.LanguageBookShort(_strSource), _strSource);
+			objWriter.WriteTranslated("page", Page, _strPage);
 		}
 	}
 }

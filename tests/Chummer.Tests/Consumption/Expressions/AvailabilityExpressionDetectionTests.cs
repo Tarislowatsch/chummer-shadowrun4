@@ -23,7 +23,7 @@ namespace Chummer.Tests.Consumption.Expressions
 			Assert.Single(FailuresFor("Vehicle", "<vehicle><avail>12X</avail></vehicle>"));
 		}
 
-		// - Armor.TotalAvail has no Rating branch, ArmorMod.TotalAvail has
+		// - Armor.CalculateAvail has no Rating branch, ArmorMod.CalculateAvail has
 		[Fact]
 		public void RatingExpressionIsCalculatorSpecific()
 		{

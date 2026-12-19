@@ -140,7 +140,7 @@ namespace Chummer
 			}
 
 			objWriter.WriteStartElement("spirit");
-			objWriter.WriteElementString("name", strName);
+			objWriter.WriteTranslated("name", strName, _strName);
 			objWriter.WriteElementString("crittername", _strCritterName);
 			objWriter.WriteElementString("services", _intServicesOwed.ToString());
 			objWriter.WriteElementString("force", _intForce.ToString());

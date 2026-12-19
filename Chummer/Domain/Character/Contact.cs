@@ -155,7 +155,7 @@ namespace Chummer
 			else
 				objWriter.WriteElementString("connection", _intConnection.ToString() + " (" + Group.ToString() + ")");
 			objWriter.WriteElementString("loyalty", _intLoyalty.ToString());
-			objWriter.WriteElementString("type", LanguageManager.Instance.GetString("String_" + _objContactType.ToString()));
+			objWriter.WriteTranslated("type", LanguageManager.Instance.GetString("String_" + _objContactType.ToString()), _objContactType.ToString());
 			if (_objCharacter.Options.PrintNotes)
 				objWriter.WriteElementString("notes", _strNotes);
 			objWriter.WriteEndElement();

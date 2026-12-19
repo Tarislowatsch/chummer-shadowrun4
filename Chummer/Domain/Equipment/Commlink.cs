@@ -533,7 +533,6 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("gear");
 			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
-			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
 			objWriter.WriteElementString("iscommlink", true.ToString());
@@ -550,13 +549,13 @@ namespace Chummer
 			objWriter.WriteElementString("avail_english", TotalAvail(true, true));
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
-			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
+			PrintExtra(objWriter, _strExtra);
 			objWriter.WriteElementString("bonded", _blnBonded.ToString());
 			objWriter.WriteElementString("equipped", _blnEquipped.ToString());
 			objWriter.WriteElementString("homenode", _blnHomeNode.ToString());
 			objWriter.WriteElementString("gearname", _strGearName);
 			PrintSource(objWriter);
-			if (_strName == "Living Persona")
+			if (IsLivingPersona)
 				objWriter.WriteElementString("response", TotalResponse.ToString() + " (" + (TotalResponse + 1).ToString() + ")");
 			else
 				objWriter.WriteElementString("response", TotalResponse.ToString());

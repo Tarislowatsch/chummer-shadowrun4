@@ -146,12 +146,12 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("critterpower");
 			PrintHeader(objWriter, DisplayNameShort);
-			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
-			objWriter.WriteElementString("category", DisplayCategory);
-			objWriter.WriteElementString("type", DisplayType);
-			objWriter.WriteElementString("action", DisplayAction);
-			objWriter.WriteElementString("range", DisplayRange);
-			objWriter.WriteElementString("duration", DisplayDuration);
+			PrintExtra(objWriter, _strExtra);
+			objWriter.WriteTranslated("category", DisplayCategory, _strCategory);
+			objWriter.WriteTranslated("type", DisplayType, _strType);
+			objWriter.WriteTranslated("action", DisplayAction, _strAction);
+			objWriter.WriteTranslated("range", DisplayRange, _strRange);
+			objWriter.WriteTranslated("duration", DisplayDuration, _strDuration);
 			PrintSource(objWriter);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();

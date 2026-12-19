@@ -18,6 +18,7 @@ namespace Chummer
 		private bool _blnIsGrouped = false;
 		private bool _blnDefault = false;
 		private string _strName = "";
+		private string _strAltName = "";
 		private int _intRating = 0;
 		private int _intRatingMaximum = 6;
 		private bool _blnKnowledgeSkill = false;
@@ -27,6 +28,7 @@ namespace Chummer
 		private string _strAttribute = "";
 		private string _strSource = "";
 		private string _strPage = "";
+		private string _strAltPage = "";
 
 		private readonly Character _objCharacter;
 
@@ -99,6 +101,33 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// An extra print entry for a special use of the Skill, such as Leadership, Command.
+		/// </summary>
+		/// <param name="strUse">English name of the use.</param>
+		/// <param name="strTranslatedUse">Name of the use in the program's language.</param>
+		/// <param name="strAttribute">Attribute the use is linked to.</param>
+		public Skill Variant(string strUse, string strTranslatedUse, string strAttribute)
+		{
+			Skill objVariant = new Skill(_objCharacter);
+			objVariant._strName = _strName + ", " + strUse;
+			objVariant._strAltName = DisplayName + ", " + strTranslatedUse;
+			objVariant.SkillGroup = SkillGroup;
+			objVariant.SkillCategory = SkillCategory;
+			objVariant.IsGrouped = IsGrouped;
+			objVariant.Default = Default;
+			objVariant.Rating = Rating;
+			objVariant.RatingMaximum = RatingMaximum;
+			objVariant.KnowledgeSkill = KnowledgeSkill;
+			objVariant.ExoticSkill = ExoticSkill;
+			objVariant.Specialization = Specialization;
+			objVariant.Attribute = strAttribute;
+			objVariant.Source = Source;
+			objVariant._strPage = _strPage;
+			objVariant._strAltPage = Page;
+			return objVariant;
+		}
+
+		/// <summary>
 		/// Print the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
@@ -132,7 +161,7 @@ namespace Chummer
 				strSkillCategory = DisplayCategory;
 
 			objWriter.WriteStartElement("skill");
-			objWriter.WriteElementString("name", DisplayName);
+			objWriter.WriteTranslated("name", DisplayName, _strName);
 			objWriter.WriteElementString("skillgroup", strSkillGroup);
 			objWriter.WriteElementString("skillgroup_english", _strSkillGroup);
 			objWriter.WriteElementString("skillcategory", strSkillCategory);
@@ -145,9 +174,9 @@ namespace Chummer
 			objWriter.WriteElementString("knowledge", _blnKnowledgeSkill.ToString());
 			objWriter.WriteElementString("exotic", _blnExoticSkill.ToString());
 			objWriter.WriteElementString("spec", _strSkillSpec);
-			objWriter.WriteElementString("attribute", strAttribute);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			objWriter.WriteTranslated("attribute", strAttribute, Attribute);
+			objWriter.WriteTranslated("source", _objCharacter.Options.LanguageBookShort(_strSource), _strSource);
+			objWriter.WriteTranslated("page", Page, _strPage);
 			if (Attribute == "MAG" && _objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
 				objWriter.WriteElementString("attributemod", _objCharacter.MAGMagician.ToString());
 			else
@@ -194,6 +223,9 @@ namespace Chummer
 		{
 			get
 			{
+				if (_strAltName != "")
+					return _strAltName;
+
 				string strReturn = _strName;
 				// Get the translated name if applicable.
 				if (GlobalOptions.Instance.Language != "en-us")
@@ -446,6 +478,9 @@ namespace Chummer
 		{
 			get
 			{
+				if (_strAltPage != "")
+					return _strAltPage;
+
 				string strReturn = _strPage;
 				// Get the translated name if applicable.
 				if (GlobalOptions.Instance.Language != "en-us")

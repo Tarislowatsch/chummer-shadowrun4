@@ -269,20 +269,19 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("armormod");
 			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
-			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
 			objWriter.WriteElementString("b", _intB.ToString());
 			objWriter.WriteElementString("i", _intI.ToString());
 			objWriter.WriteElementString("maxrating", _intMaxRating.ToString());
 			objWriter.WriteElementString("rating", _intRating.ToString());
-			objWriter.WriteElementString("avail", TotalAvail);
+			objWriter.WriteTranslated("avail", TotalAvail, CalculateAvail(true));
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			PrintSource(objWriter);
 			objWriter.WriteElementString("included", _blnIncludedInArmor.ToString());
 			objWriter.WriteElementString("equipped", _blnEquipped.ToString());
-			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
+			PrintExtra(objWriter, _strExtra);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
@@ -617,62 +616,74 @@ namespace Chummer
 		{
 			get
 			{
-				// If the Avail contains "+", return the base string and don't try to calculate anything since we're looking at a child component.
-				if (_strAvail.Contains("+"))
-					return _strAvail;
+				return CalculateAvail(false);
+			}
+		}
 
-				string strCalculated = "";
-				string strReturn = "";
+		/// <summary>
+		/// Total Availability, in the program's language or in English.
+		/// </summary>
+		/// <param name="blnForceEnglish">True to keep the letters R and F of the data files.</param>
+		private string CalculateAvail(bool blnForceEnglish)
+		{
+			// If the Avail contains "+", return the base string and don't try to calculate anything since we're looking at a child component.
+			if (_strAvail.Contains("+"))
+				return _strAvail;
 
-				if (_strAvail.Contains("Rating"))
+			string strCalculated = "";
+			string strReturn = "";
+
+			if (_strAvail.Contains("Rating"))
+			{
+				// If the availability is determined by the Rating, evaluate the expression.
+				XmlDocument objXmlDocument = new XmlDocument();
+				XPathNavigator nav = objXmlDocument.CreateNavigator();
+
+				string strAvail = "";
+				string strAvailExpr = _strAvail;
+
+				if (strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "F" || strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "R")
 				{
-					// If the availability is determined by the Rating, evaluate the expression.
-					XmlDocument objXmlDocument = new XmlDocument();
-					XPathNavigator nav = objXmlDocument.CreateNavigator();
-
-					string strAvail = "";
-					string strAvailExpr = _strAvail;
-
-					if (strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "F" || strAvailExpr.Substring(strAvailExpr.Length - 1, 1) == "R")
-					{
-						strAvail = strAvailExpr.Substring(strAvailExpr.Length - 1, 1);
-						// Remove the trailing character if it is "F" or "R".
-						strAvailExpr = strAvailExpr.Substring(0, strAvailExpr.Length - 1);
-					}
-					XPathExpression xprAvail = nav.Compile(strAvailExpr.Replace("Rating", _intRating.ToString()));
-					strCalculated = Convert.ToInt32(nav.Evaluate(xprAvail)).ToString() + strAvail;
+					strAvail = strAvailExpr.Substring(strAvailExpr.Length - 1, 1);
+					// Remove the trailing character if it is "F" or "R".
+					strAvailExpr = strAvailExpr.Substring(0, strAvailExpr.Length - 1);
+				}
+				XPathExpression xprAvail = nav.Compile(strAvailExpr.Replace("Rating", _intRating.ToString()));
+				strCalculated = Convert.ToInt32(nav.Evaluate(xprAvail)).ToString() + strAvail;
+			}
+			else
+			{
+				// Just a straight cost, so return the value.
+				string strAvail = "";
+				if (_strAvail.Contains("F") || _strAvail.Contains("R"))
+				{
+					strAvail = _strAvail.Substring(_strAvail.Length - 1, 1);
+					strCalculated = Convert.ToInt32(_strAvail.Substring(0, _strAvail.Length - 1)) + strAvail;
 				}
 				else
-				{
-					// Just a straight cost, so return the value.
-					string strAvail = "";
-					if (_strAvail.Contains("F") || _strAvail.Contains("R"))
-					{
-						strAvail = _strAvail.Substring(_strAvail.Length - 1, 1);
-						strCalculated = Convert.ToInt32(_strAvail.Substring(0, _strAvail.Length - 1)) + strAvail;
-					}
-					else
-						strCalculated = Convert.ToInt32(_strAvail).ToString();
-				}
+					strCalculated = Convert.ToInt32(_strAvail).ToString();
+			}
 
-				int intAvail = 0;
-				string strAvailText = "";
-				if (strCalculated.Contains("F") || strCalculated.Contains("R"))
-				{
-					strAvailText = strCalculated.Substring(strCalculated.Length - 1);
-					intAvail = Convert.ToInt32(strCalculated.Replace(strAvailText, string.Empty));
-				}
-				else
-					intAvail = Convert.ToInt32(strCalculated);
+			int intAvail = 0;
+			string strAvailText = "";
+			if (strCalculated.Contains("F") || strCalculated.Contains("R"))
+			{
+				strAvailText = strCalculated.Substring(strCalculated.Length - 1);
+				intAvail = Convert.ToInt32(strCalculated.Replace(strAvailText, string.Empty));
+			}
+			else
+				intAvail = Convert.ToInt32(strCalculated);
 
-				strReturn = intAvail.ToString() + strAvailText;
+			strReturn = intAvail.ToString() + strAvailText;
 
-				// Translate the Avail string.
+			// Translate the Avail string.
+			if (!blnForceEnglish)
+			{
 				strReturn = strReturn.Replace("R", LanguageManager.Instance.GetString("String_AvailRestricted"));
 				strReturn = strReturn.Replace("F", LanguageManager.Instance.GetString("String_AvailForbidden"));
-
-				return strReturn;
 			}
+
+			return strReturn;
 		}
 
 		/// <summary>

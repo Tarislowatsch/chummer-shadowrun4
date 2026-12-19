@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="4" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="5" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -56,9 +56,9 @@ exactly one.
 - **No `sourceid`**: `attribute`, `skill`, `contact`, `spirit`, `improvement` and
   `expense`.
 - **English next to translated.** A translated field gets its English value in
-  a second element with the suffix `_english`, such as `name` and
-  `name_english`. Not every field has one yet. The Living Persona of a
-  technomancer is an exception, see below.
+  a second element with the suffix `_english` right after it, such as `name` and
+  `name_english`. It holds the text or code of the data files, so it is the same
+  in every program language. See [English values](#english-values).
 - **Numbers** follow the Windows number format, not `lang`: a German program on
   an English Windows writes `0.5`. Decimals occur in `ess`, `pointsperlevel`,
   `totalpoints` and the `base` of the attribute `ESS`. Read them with the two
@@ -74,6 +74,32 @@ exactly one.
 - **Underbarrel weapons** are not in a list container. A weapon has one
   `underbarrel` element per underbarrel weapon, each around one `weapon`.
 - **`isammo`** on a gear is `True` when the gear is in the category Ammunition.
+
+## English values
+
+- **Without additions.** `name_english` is the plain name. `name` can carry more:
+  the attributes of a cyberlimb, `Bonded Foci` on a bonded focus, `Limited` or
+  `Extended` on a spell.
+- **`grade_english`** is the code of the grade of an implant. It starts with
+  `Standard`, `Alphaware`, `Betaware` or `Deltaware`. A blank and
+  `(Second-Hand)`, then a blank and `(Adapsin)` can follow.
+- **`attribute_english`** in `skill` is the attribute code, such as `AGI`.
+- **`mode_english`** holds the codes `SS`, `SA`, `BF`, `FA` and `Special`, separated
+  by `/`.
+- **`source_english` and `page_english`** name the English book and its page. A
+  translated book can have another code and other page numbers.
+- **`extra_english`** is the choice made for the entry, such as a skill. A text the
+  user typed, or that was chosen in another program language, stays as it is. The
+  same holds for the names of knowledge skills.
+- **`extra_english` of the quality `Mentor Spirit`** is the name of the mentor
+  spirit, and that of `Paragon` the name of the paragon. The print has nothing
+  else about them. Their category is in `data/mentors.xml` and
+  `data/paragons.xml` under that name, which is unique.
+- **`drainattributes`** in `character` holds the attributes of the drain or fading
+  test, such as `WIL + CHA`, without the value that `drain` adds.
+- **Spells** have `name_english`, `extra_english`, `source_english` and
+  `page_english`. Their other translated fields have no English value yet.
+- **A character without a name** has a text in the program language as `name`.
 
 ## The key of a data entry
 
@@ -315,7 +341,7 @@ has the `sourceguid`.
 | `accessories`, `mods`, `underbarrel` in `weapon` | the weapon has at least one |
 | `gears` in `accessory` and `cyberware` | it holds gear |
 | `astralinit`, `astralip` in `character` | the character has the Magic attribute |
-| `drain` in `character` | the tradition or stream is known to the data files |
+| `drain`, `drainattributes` in `character` | the tradition or stream is known to the data files |
 | `expenses` in `character` | the option *Print Karma and Nuyen Expenses* is on |
 | `notes` in an item | the option *Print Notes* is on |
 | `signal`, `response`, `system`, `firewall`, `rating` in `attributes` | the character is an A.I., a technocritter or a protosapient; they stand next to the `attribute` elements |
@@ -351,13 +377,9 @@ has the `sourceguid`.
     an `armormod` in old saves and an armor in the data files.
   - Two entries of `gear.xml` share the name, such as `Microphone`, and the
     category in the save is neither of theirs.
-- **The Living Persona** has no `sourceid`. The biofeedback filter under it has one
-  only if the program language is English.
-- **The Living Persona**, the gear entry every technomancer gets, and the two
-  entries under it have translated text in `name_english` and
-  `category_english`. Use `ispersona` to find the entry.
-- **`response` of the Living Persona** holds two numbers in an English print,
-  such as `5 (6)`, and one number in a translated print.
+- **The Living Persona**, the gear entry every technomancer gets, has no
+  `sourceid`. Use `ispersona` to find it.
+- **`response` of the Living Persona** holds two numbers, such as `5 (6)`.
 
 ## Versions
 
@@ -367,3 +389,4 @@ has the `sourceguid`.
 | 2 | `guid` and `parentguid` |
 | 3 | `sourceid`, `metatype_sourceid` and `metavariant_sourceid` |
 | 4 | `improvements` |
+| 5 | an `_english` element next to every translated field but those of spells, `drainattributes`; the Living Persona is the same in every program language |
