@@ -70,6 +70,14 @@ namespace Chummer.GoldenMaster.Tests
 				TranslatedLoad.InLanguage<Worker>("de", worker => worker.HealthSpell()));
 		}
 
+		// Only Japanese has words for the type: the German comparison cannot see a translated twin.
+		[Fact]
+		public void TheTypeStaysACodeInJapanese()
+		{
+			Assert.Equal(new[] { "物理", "P", "マナ", "M" },
+				TranslatedLoad.InLanguage<Worker>("jp", worker => worker.Types()));
+		}
+
 		private static string Joined(XmlNode print)
 		{
 			int offset = int.Parse(print["drainoffset"].InnerText);
@@ -89,6 +97,12 @@ namespace Chummer.GoldenMaster.Tests
 
 		public sealed class Worker : LanguageWorker
 		{
+			public string[] Types()
+			{
+				return new[] { "P", "M" }.Select(type => Print(new Spell(new Character()) { Type = type }))
+					.SelectMany(print => new[] { print["type"].InnerText, print["type_english"].InnerText }).ToArray();
+			}
+
 			public string[] HealthSpell()
 			{
 				using (frmCreateSpell form = new frmCreateSpell(new Character()))
