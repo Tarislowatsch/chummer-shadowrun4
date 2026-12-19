@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="4" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dog</metatype>
 		<metatype_english>Dog</metatype_english>
@@ -2128,5 +2128,58 @@
 				<notes />
 			</critterpower>
 		</critterpowers>
+		<improvements>
+			<improvement>
+				<type>SpecialTab</type>
+				<target>Critter</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>enabletab</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Dog</sourcename>
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Smell</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>651130b4-5e18-4c6c-8986-5e964ef1bef8</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target>Claws/Bite: DV 2P, AP 0</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>CritterPower</source>
+				<sourceguid>e766243c-f3fe-48e1-9e81-7977c60865ec</sourceguid>
+				<sourcename />
+			</improvement>
+		</improvements>
 	</character>
 </characters>

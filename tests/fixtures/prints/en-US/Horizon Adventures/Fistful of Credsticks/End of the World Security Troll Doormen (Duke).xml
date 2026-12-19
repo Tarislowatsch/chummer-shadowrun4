@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="4" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2553,5 +2553,177 @@
 		<vehicles />
 		<metamagics />
 		<critterpowers />
+		<improvements>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
+			</improvement>
+			<improvement>
+				<type>ImpactArmor</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
+			</improvement>
+			<improvement>
+				<type>Reach</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Metatype</source>
+				<sourceguid />
+				<sourcename>Troll</sourcename>
+			</improvement>
+			<improvement>
+				<type>BallisticArmor</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>5afa8110-f199-41fc-97c2-a81dcb4ec3b7</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>DamageResistance</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>damageresistance</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>5afa8110-f199-41fc-97c2-a81dcb4ec3b7</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>1</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>8dc411c0-653a-4501-967c-b3dbfc5da04e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>InitiativePass</type>
+				<target />
+				<exclude />
+				<value>1</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>initiativepass</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>8dc411c0-653a-4501-967c-b3dbfc5da04e</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>12f87b2e-f0ce-45cc-8b89-1946d78f2f39</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>-3</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>EssenceLoss</source>
+				<sourceguid />
+				<sourcename>Essence Loss</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>RES</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>-3</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>EssenceLoss</source>
+				<sourceguid />
+				<sourcename>Essence Loss</sourcename>
+			</improvement>
+		</improvements>
 	</character>
 </characters>

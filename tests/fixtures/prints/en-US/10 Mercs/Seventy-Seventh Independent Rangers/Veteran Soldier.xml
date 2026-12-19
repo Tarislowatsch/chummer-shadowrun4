@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="4" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3775,5 +3775,143 @@
 		<vehicles />
 		<metamagics />
 		<critterpowers />
+		<improvements>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>bdd849cc-5e36-4d96-a166-0c6232dbee4a</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>REA</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>3</aug>
+				<augmax>0</augmax>
+				<unique>precedence1</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Cyberware</source>
+				<sourceguid>29300a25-e1be-4c47-8be0-8a796d33cdd7</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Smartlink</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique>smartlink</unique>
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>dc275c82-fcc9-48ef-8562-4fc06f8edfd9</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Skill</type>
+				<target>Running</target>
+				<exclude />
+				<value>2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorMod</source>
+				<sourceguid>6c59d4e4-f388-48a8-b141-0ef8d33f5fad</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>ArmorEncumbrancePenalty</type>
+				<target />
+				<exclude />
+				<value>-2</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>ArmorMod</source>
+				<sourceguid>6c59d4e4-f388-48a8-b141-0ef8d33f5fad</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Text</type>
+				<target />
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>0</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>Gear</source>
+				<sourceguid>110525a8-95bf-4a44-83e9-84df23d7eaf6</sourceguid>
+				<sourcename />
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>MAG</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>-2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>EssenceLoss</source>
+				<sourceguid />
+				<sourcename>Essence Loss</sourcename>
+			</improvement>
+			<improvement>
+				<type>Attribute</type>
+				<target>RES</target>
+				<exclude />
+				<value>0</value>
+				<min>0</min>
+				<max>-2</max>
+				<aug>0</aug>
+				<augmax>0</augmax>
+				<unique />
+				<addtorating>False</addtorating>
+				<enabled>True</enabled>
+				<custom>False</custom>
+				<source>EssenceLoss</source>
+				<sourceguid />
+				<sourcename>Essence Loss</sourcename>
+			</improvement>
+		</improvements>
 	</character>
 </characters>

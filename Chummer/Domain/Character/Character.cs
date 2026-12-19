@@ -2175,6 +2175,15 @@ namespace Chummer
 			// </critterpowers>
 			objWriter.WriteEndElement();
 
+			// <improvements>
+			objWriter.WriteStartElement("improvements");
+			foreach (Improvement objImprovement in _lstImprovements)
+			{
+				objImprovement.Print(objWriter);
+			}
+			// </improvements>
+			objWriter.WriteEndElement();
+
 			// Print the Expense Log Entries if the option is enabled.
 			if (_objOptions.PrintExpenses)
 			{

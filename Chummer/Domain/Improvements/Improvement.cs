@@ -524,6 +524,47 @@ namespace Chummer
 			{
 			}
 		}
+
+		/// <summary>
+		/// Print the object's XML to the XmlWriter.
+		/// </summary>
+		/// <param name="objWriter">XmlTextWriter to write with.</param>
+		public void Print(XmlTextWriter objWriter)
+		{
+			string strSourceGuid = "";
+			string strPrintedName = _strSourceName;
+			Guid guiSource;
+			if (_objImprovementSource == ImprovementSource.Custom)
+			{
+				// A custom improvement has an id of its own that no printed entry carries.
+				strPrintedName = _strCustomName;
+			}
+			// Critter powers and metamagics add the user's choice: "<guid> (<choice>)".
+			else if (Guid.TryParse(_strSourceName.Split(' ')[0], out guiSource))
+			{
+				strSourceGuid = guiSource.ToString();
+				strPrintedName = "";
+			}
+
+			objWriter.WriteStartElement("improvement");
+			objWriter.WriteElementString("type", _objImprovementType.ToString());
+			objWriter.WriteElementString("target", _strImprovedName);
+			objWriter.WriteElementString("exclude", _strExclude);
+			objWriter.WriteElementString("value", _intVal.ToString());
+			// Attributes count these four times the rating.
+			objWriter.WriteElementString("min", (_intMin * _intRating).ToString());
+			objWriter.WriteElementString("max", (_intMax * _intRating).ToString());
+			objWriter.WriteElementString("aug", (_intAug * _intRating).ToString());
+			objWriter.WriteElementString("augmax", (_intAugMax * _intRating).ToString());
+			objWriter.WriteElementString("unique", _strUniqueName);
+			objWriter.WriteElementString("addtorating", _blnAddToRating.ToString());
+			objWriter.WriteElementString("enabled", _blnEnabled.ToString());
+			objWriter.WriteElementString("custom", _blnCustom.ToString());
+			objWriter.WriteElementString("source", _objImprovementSource.ToString());
+			objWriter.WriteElementString("sourceguid", strSourceGuid);
+			objWriter.WriteElementString("sourcename", strPrintedName);
+			objWriter.WriteEndElement();
+		}
 		#endregion
 
 		#region Properties
