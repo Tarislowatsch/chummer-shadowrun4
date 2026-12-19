@@ -10,6 +10,9 @@ namespace Chummer
 	/// </summary>
 	public static class CharacterPrint
 	{
+		// Goes up with every change to the document, see docs/EXPORT-FORMAT.md.
+		public const int SchemaVersion = 1;
+
 		/// <summary>
 		/// The print document of the characters as text.
 		/// </summary>
@@ -24,6 +27,8 @@ namespace Chummer
 
 				// <characters>
 				objWriter.WriteStartElement("characters");
+				objWriter.WriteAttributeString("lang", GlobalOptions.Instance.Language);
+				objWriter.WriteAttributeString("schemaversion", XmlConvert.ToString(SchemaVersion));
 
 				foreach (Character objCharacter in lstCharacters)
 					objCharacter.PrintToStream(objStream, objWriter);
