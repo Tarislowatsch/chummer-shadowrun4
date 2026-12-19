@@ -34,6 +34,14 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(loaded, Reloaded(new Improvement { ImproveType = saved, ImprovedName = name }).ImproveType);
 		}
 
+		[Fact]
+		public void ARepairedBonusIsSavedWithItsRealType()
+		{
+			Improvement loaded = Reloaded(new Improvement { ImproveType = Improvement.ImprovementType.Skill });
+
+			Assert.Equal("Concealability", Saved(loaded)["improvementttype"].InnerText);
+		}
+
 		// A fork or a newer version can save a type this one does not know.
 		[Fact]
 		public void AnUnknownTypeIsNoConcealabilityBonus()
