@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5, Fly: 20/50</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2032,6 +2034,7 @@
 			<armor>
 				<guid>c6b664a1-a32f-4d64-b529-5a640a8c63a9</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2054,6 +2057,7 @@
 			<armor>
 				<guid>6be8e25e-880d-4829-9b76-bf925ca79267</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Drake Day Bag</sourceid>
 				<name>Drake Day Bag</name>
 				<name_english>Drake Day Bag</name_english>
 				<category>Armor</category>
@@ -2071,6 +2075,7 @@
 					<armormod>
 						<guid>45527fb8-c12a-42fa-98b1-0e7a14c4637d</guid>
 						<parentguid>6be8e25e-880d-4829-9b76-bf925ca79267</parentguid>
+						<sourceid>mods|mod|General|Fire Resistance</sourceid>
 						<name>Fire Resistance</name>
 						<name_english>Fire Resistance</name_english>
 						<category>General</category>
@@ -2092,6 +2097,7 @@
 					<armormod>
 						<guid>b3043591-d5f2-4686-bca2-ee79feef9ad1</guid>
 						<parentguid>6be8e25e-880d-4829-9b76-bf925ca79267</parentguid>
+						<sourceid>mods|mod|General|Chemical Protection</sourceid>
 						<name>Chemical Protection</name>
 						<name_english>Chemical Protection</name_english>
 						<category>General</category>
@@ -2119,6 +2125,7 @@
 			<armor>
 				<guid>c97c6ae4-f2fd-4598-98d2-d61416686483</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Form-Fitting Half-Body Suit</sourceid>
 				<name>Form-Fitting Half-Body Suit</name>
 				<name_english>Form-Fitting Half-Body Suit</name_english>
 				<category>Armor</category>
@@ -2143,6 +2150,7 @@
 			<weapon>
 				<guid>2bf7b5a1-9fee-4ca6-9b90-15ebd84fd95b</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2182,6 +2190,7 @@
 			<weapon>
 				<guid>22b40871-9334-4123-9c7b-b0df0e831621</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Submachine Guns|HK Urban Combat</sourceid>
 				<name>HK Urban Combat</name>
 				<name_english>HK Urban Combat</name_english>
 				<category>Submachine Guns</category>
@@ -2208,6 +2217,7 @@
 					<weaponmod>
 						<guid>dea1036a-7048-43e0-b6f8-72647a2513ff</guid>
 						<parentguid>22b40871-9334-4123-9c7b-b0df0e831621</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2223,6 +2233,7 @@
 					<weaponmod>
 						<guid>fadec0e3-820c-430f-9a60-a6bda313401e</guid>
 						<parentguid>22b40871-9334-4123-9c7b-b0df0e831621</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Sound Suppressor</sourceid>
 						<name>Sound Suppressor</name>
 						<slots>3</slots>
 						<avail>12F</avail>
@@ -2253,6 +2264,7 @@
 			<weapon>
 				<guid>cc859fab-6c2a-4056-91b3-555d715158b9</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|HK Urban Fighter</sourceid>
 				<name>HK Urban Fighter</name>
 				<name_english>HK Urban Fighter</name_english>
 				<category>Heavy Pistols</category>
@@ -2279,6 +2291,7 @@
 					<accessory>
 						<guid>9822137b-ce6b-4479-8d19-5fad931e7490</guid>
 						<parentguid>cc859fab-6c2a-4056-91b3-555d715158b9</parentguid>
+						<sourceid>accessories|accessory||Silencer, HK Urban Fighter</sourceid>
 						<name>Silencer, HK Urban Fighter</name>
 						<mount />
 						<rc />
@@ -2296,6 +2309,7 @@
 					<weaponmod>
 						<guid>5c62bb0c-b7fc-4e8d-9799-1551b17066e1</guid>
 						<parentguid>cc859fab-6c2a-4056-91b3-555d715158b9</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2326,6 +2340,7 @@
 			<weapon>
 				<guid>36d8e740-d1b2-4f43-a6fe-bc80355d6e21</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Blacktooth Dagger</sourceid>
 				<name>Blacktooth Dagger</name>
 				<name_english>Blacktooth Dagger</name_english>
 				<category>Blades</category>
@@ -2368,6 +2383,7 @@
 			<quality>
 				<guid>47cdcb24-99f0-49bd-a2e0-34e84dcab2ce</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Drake</sourceid>
 				<name>Drake</name>
 				<extra />
 				<bp>65</bp>
@@ -2381,6 +2397,7 @@
 			<quality>
 				<guid>43b485b1-36bb-4454-86f3-d1585bc196cc</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Distinctive Style</sourceid>
 				<name>Distinctive Style</name>
 				<extra />
 				<bp>0</bp>
@@ -2396,6 +2413,7 @@
 			<lifestyle>
 				<guid>ad226872-6590-434f-a98f-bbfae4ae8cd0</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2419,6 +2437,7 @@
 			<gear>
 				<guid>35317ffa-fdda-45d1-b294-5519b18d77b8</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Custom Commlink</sourceid>
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -2455,6 +2474,7 @@
 					<gear>
 						<guid>52c86506-9727-4ea8-b43e-0bdd150051eb</guid>
 						<parentguid>35317ffa-fdda-45d1-b294-5519b18d77b8</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Custom Commlink OS</sourceid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -2486,6 +2506,7 @@
 							<gear>
 								<guid>94773d84-b0f3-485a-bf5c-103ba834256f</guid>
 								<parentguid>52c86506-9727-4ea8-b43e-0bdd150051eb</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|Firewall 5</sourceid>
 								<name>Firewall 5</name>
 								<name_english>Firewall 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2519,6 +2540,7 @@
 							<gear>
 								<guid>ad54ef2b-8a66-41ad-aef2-a82897bbbf5d</guid>
 								<parentguid>52c86506-9727-4ea8-b43e-0bdd150051eb</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|System 5</sourceid>
 								<name>System 5</name>
 								<name_english>System 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2558,6 +2580,7 @@
 			<gear>
 				<guid>2cf3b963-287b-427a-bdb0-a78a84bcc089</guid>
 				<parentguid />
+				<sourceid>gears|gear|Audio Enhancers|Earbuds</sourceid>
 				<name>Earbuds</name>
 				<name_english>Earbuds</name_english>
 				<category>Audio Enhancers</category>
@@ -2589,6 +2612,7 @@
 					<gear>
 						<guid>6dbdcf42-8a7d-460c-ba59-ac8cc5aff838</guid>
 						<parentguid>2cf3b963-287b-427a-bdb0-a78a84bcc089</parentguid>
+						<sourceid>gears|gear|Audio Enhancements|Audio Enhancement</sourceid>
 						<name>Audio Enhancement</name>
 						<name_english>Audio Enhancement</name_english>
 						<category>Audio Enhancements</category>
@@ -2622,6 +2646,7 @@
 					<gear>
 						<guid>41f65c9e-c8bf-44ce-8559-b8f0699f5511</guid>
 						<parentguid>2cf3b963-287b-427a-bdb0-a78a84bcc089</parentguid>
+						<sourceid>gears|gear|Audio Enhancements|Spatial Recognizer</sourceid>
 						<name>Spatial Recognizer</name>
 						<name_english>Spatial Recognizer</name_english>
 						<category>Audio Enhancements</category>
@@ -2658,6 +2683,7 @@
 			<gear>
 				<guid>3e5ef69c-8daa-4447-8c24-947b0b1f84df</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake SIN</sourceid>
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2691,6 +2717,7 @@
 			<gear>
 				<guid>0c0cc069-5cf8-451f-aa77-fa1095bb38d1</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Glasses</sourceid>
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>
@@ -2722,6 +2749,7 @@
 					<gear>
 						<guid>43921010-9024-4e7d-bfaa-95e05d052e6a</guid>
 						<parentguid>0c0cc069-5cf8-451f-aa77-fa1095bb38d1</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Image Link</sourceid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2755,6 +2783,7 @@
 					<gear>
 						<guid>c6bb46ae-ecd6-4ac6-82b2-f920dbd70e86</guid>
 						<parentguid>0c0cc069-5cf8-451f-aa77-fa1095bb38d1</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2788,6 +2817,7 @@
 					<gear>
 						<guid>140d89dc-a7df-47fd-a2b9-cd5fb3d5d145</guid>
 						<parentguid>0c0cc069-5cf8-451f-aa77-fa1095bb38d1</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Vision Enhancement</sourceid>
 						<name>Vision Enhancement</name>
 						<name_english>Vision Enhancement</name_english>
 						<category>Vision Enhancements</category>
@@ -2821,6 +2851,7 @@
 					<gear>
 						<guid>d0d41984-a5cc-4bc7-a175-ddb6470dcb0f</guid>
 						<parentguid>0c0cc069-5cf8-451f-aa77-fa1095bb38d1</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Vision Magnification</sourceid>
 						<name>Vision Magnification</name>
 						<name_english>Vision Magnification</name_english>
 						<category>Vision Enhancements</category>
@@ -2857,6 +2888,7 @@
 			<gear>
 				<guid>32583093-472b-45c6-b25b-f4da3c064da4</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2890,6 +2922,7 @@
 			<gear>
 				<guid>9f8edc01-6eb2-4afd-87ba-165618812322</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2927,6 +2960,7 @@
 			<critterpower>
 				<guid>8caf70b8-32b8-4542-a21e-2e859a48d5b9</guid>
 				<parentguid />
+				<sourceid>powers|power|Shapeshifter|Shift (Drake)</sourceid>
 				<name>Shift (Drake)</name>
 				<extra />
 				<category>Shapeshifter</category>
@@ -2941,6 +2975,7 @@
 			<critterpower>
 				<guid>c6f7ddde-17ca-49e9-ac17-8a9479f166ec</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Dual Natured</sourceid>
 				<name>Dual Natured</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2955,6 +2990,7 @@
 			<critterpower>
 				<guid>df0a1cf4-f224-4057-af5c-783096f04d4d</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Elemental Attack</sourceid>
 				<name>Elemental Attack</name>
 				<extra>Fire</extra>
 				<category>Paranormal</category>
@@ -2969,6 +3005,7 @@
 			<critterpower>
 				<guid>6e8cfc5f-6aca-4a31-b07e-0dbfd35b2fa4</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Enhanced Senses</sourceid>
 				<name>Enhanced Senses</name>
 				<extra>Hearing, Low-Light Vision, Smell, Thermographic Sense</extra>
 				<category>Mundane</category>
@@ -2983,6 +3020,7 @@
 			<critterpower>
 				<guid>c7a1c730-83c8-44d8-afaa-7a76fa17f76a</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Hardened Armor</sourceid>
 				<name>Hardened Armor</name>
 				<extra>4</extra>
 				<category>Paranormal</category>
@@ -2997,6 +3035,7 @@
 			<critterpower>
 				<guid>3059a49e-e4e2-47a1-974a-b93f2a81dde6</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Mystic Armor</sourceid>
 				<name>Mystic Armor</name>
 				<extra>4</extra>
 				<category>Paranormal</category>
@@ -3011,6 +3050,7 @@
 			<critterpower>
 				<guid>40f2b3d0-81c6-4560-9b54-89c5905f37c9</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Natural Weapon</sourceid>
 				<name>Natural Weapon</name>
 				<extra>Bite/Claws: Reach 1, DV 11P, AP -2</extra>
 				<category>Mundane</category>

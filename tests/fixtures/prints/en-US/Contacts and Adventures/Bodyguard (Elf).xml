@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2120,6 +2122,7 @@
 			<cyberware>
 				<guid>dbbe65cf-ca48-45be-a031-9bab821501e9</guid>
 				<parentguid />
+				<sourceid />
 				<name>Cybereyes Basic System Rating 2</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2140,6 +2143,7 @@
 					<cyberware>
 						<guid>12b316e5-3f90-40b6-8004-65b251dbc0a7</guid>
 						<parentguid>dbbe65cf-ca48-45be-a031-9bab821501e9</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category />
 						<ess>0.1</ess>
@@ -2162,6 +2166,7 @@
 					<cyberware>
 						<guid>9e584c32-76f9-42e7-885b-7a4a8949dae3</guid>
 						<parentguid>dbbe65cf-ca48-45be-a031-9bab821501e9</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category />
 						<ess>0.1</ess>
@@ -2184,6 +2189,7 @@
 					<cyberware>
 						<guid>92260d9a-b9f6-4caf-8bd8-c49b3c51bdc5</guid>
 						<parentguid>dbbe65cf-ca48-45be-a031-9bab821501e9</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2206,6 +2212,7 @@
 					<cyberware>
 						<guid>dd99d1ca-56cb-4fab-aac2-c8d40d54489e</guid>
 						<parentguid>dbbe65cf-ca48-45be-a031-9bab821501e9</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Thermographic Vision</sourceid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2228,6 +2235,7 @@
 					<cyberware>
 						<guid>8c1dd5c3-f61c-4d3c-9932-bc57f1988b6c</guid>
 						<parentguid>dbbe65cf-ca48-45be-a031-9bab821501e9</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Vision Magnification</sourceid>
 						<name>Vision Magnification</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2253,6 +2261,7 @@
 			<cyberware>
 				<guid>221062ca-c31e-4f06-81d3-4ad371979af7</guid>
 				<parentguid />
+				<sourceid />
 				<name>Wired Reflexes Rating 1</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2275,6 +2284,7 @@
 			<cyberware>
 				<guid>c8076793-1ef2-4706-801a-5aebf9838f67</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Orthoskin</sourceid>
 				<name>Orthoskin</name>
 				<category>Basic</category>
 				<ess>0.75</ess>

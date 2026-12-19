@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>9fabad69-a489-4609-9217-51c0538b5c54</guid>
 				<parentguid />
+				<sourceid>armors|armor|SecureTech PPP System|SecureTech Leg and Arm Casings</sourceid>
 				<name>SecureTech Leg and Arm Casings</name>
 				<name_english>SecureTech Leg and Arm Casings</name_english>
 				<category>SecureTech PPP System</category>
@@ -2048,6 +2051,7 @@
 			<armor>
 				<guid>a6a8d6d2-19c7-4497-a9ea-fb231cc75f95</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Urban Explorer Jumpsuit</sourceid>
 				<name>Urban Explorer Jumpsuit</name>
 				<name_english>Urban Explorer Jumpsuit</name_english>
 				<category>Armor</category>
@@ -2072,6 +2076,7 @@
 			<weapon>
 				<guid>45e90bf8-e961-4010-ab00-f64b3b555537</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2111,6 +2116,7 @@
 			<weapon>
 				<guid>60b5c3e7-b4f4-411a-810a-17ff7a866f7b</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ares Predator IV</sourceid>
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2137,6 +2143,7 @@
 					<weaponmod>
 						<guid>5280eec1-7b5c-4062-af6c-74069d9db58d</guid>
 						<parentguid>60b5c3e7-b4f4-411a-810a-17ff7a866f7b</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2169,6 +2176,7 @@
 			<cyberware>
 				<guid>eee6a01d-1d42-49d2-b83f-fc06dfe1b242</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Cerebral Booster</sourceid>
 				<name>Cerebral Booster</name>
 				<category>Cultured</category>
 				<ess>0.4</ess>
@@ -2191,6 +2199,7 @@
 			<cyberware>
 				<guid>43829edf-50f3-4088-a8f8-f622e95a19b2</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Control Rig</sourceid>
 				<name>Control Rig</name>
 				<category>Headware</category>
 				<ess>0.40</ess>
@@ -2213,6 +2222,7 @@
 			<cyberware>
 				<guid>faee0d84-b642-4577-bab1-abe8887af4ff</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Encephalon Rating 1</sourceid>
 				<name>Encephalon Rating 1</name>
 				<category>Headware</category>
 				<ess>0.60</ess>
@@ -2235,6 +2245,7 @@
 			<cyberware>
 				<guid>afad64d3-c219-4942-a181-ab769c92d62e</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Orientation System</sourceid>
 				<name>Orientation System</name>
 				<category>Headware</category>
 				<ess>0.16</ess>
@@ -2257,6 +2268,7 @@
 			<cyberware>
 				<guid>e22d1cd2-4796-4fe9-8b40-c5bb04d7c791</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Reaction Enhancers</sourceid>
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.48</ess>
@@ -2279,6 +2291,7 @@
 			<cyberware>
 				<guid>0835dbdc-0635-484a-b9d8-990e3468a760</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Touch Link</sourceid>
 				<name>Touch Link</name>
 				<category>Bodyware</category>
 				<ess>0.1</ess>
@@ -2303,6 +2316,7 @@
 			<quality>
 				<guid>3f2a9b53-0cd0-4017-be6b-74718097576d</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Black Market Pipeline</sourceid>
 				<name>Black Market Pipeline</name>
 				<extra>Vehicles</extra>
 				<bp>10</bp>
@@ -2316,6 +2330,7 @@
 			<quality>
 				<guid>05e5d660-6ef7-4a27-9d69-16c3a7835de5</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Gearhead (Vehicle)</sourceid>
 				<name>Gearhead (Vehicle)</name>
 				<extra>Cab</extra>
 				<bp>5</bp>
@@ -2329,6 +2344,7 @@
 			<quality>
 				<guid>4fc0fd67-30b8-447e-a932-a5e91e564038</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Media Junkie (Mild)</sourceid>
 				<name>Media Junkie (Mild)</name>
 				<extra />
 				<bp>-5</bp>
@@ -2342,6 +2358,7 @@
 			<quality>
 				<guid>3c4bbb67-a9a7-4ca5-b78b-a68c14da5132</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|SINner (Criminal)</sourceid>
 				<name>SINner (Criminal)</name>
 				<extra>Abel</extra>
 				<bp>-10</bp>
@@ -2357,6 +2374,7 @@
 			<lifestyle>
 				<guid>b3f64264-f60c-498e-96f3-5670c1df3844</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2380,6 +2398,7 @@
 			<gear>
 				<guid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Erika Elite</sourceid>
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2416,6 +2435,7 @@
 					<gear>
 						<guid>b43777f8-a2dc-47c0-b222-5926e2ad5132</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2449,6 +2469,7 @@
 					<gear>
 						<guid>2841f16f-666b-4dd2-bce5-448c67e763a6</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Armor</sourceid>
 						<name>Armor</name>
 						<name_english>Armor</name_english>
 						<category>Matrix Programs</category>
@@ -2480,6 +2501,7 @@
 							<gear>
 								<guid>27768d29-cdd2-4fad-97f1-b9dda62e8398</guid>
 								<parentguid>2841f16f-666b-4dd2-bce5-448c67e763a6</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -2513,6 +2535,7 @@
 							<gear>
 								<guid>9a4653b6-4dc8-4c8f-94ad-2940f9d9e096</guid>
 								<parentguid>2841f16f-666b-4dd2-bce5-448c67e763a6</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -2549,6 +2572,7 @@
 					<gear>
 						<guid>c6ac8f83-411d-4928-b63a-c9a0ef5da6e7</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Attack</sourceid>
 						<name>Attack</name>
 						<name_english>Attack</name_english>
 						<category>Matrix Programs</category>
@@ -2580,6 +2604,7 @@
 							<gear>
 								<guid>f4285fa3-cd87-4ce4-b86f-48ba30cf7e8e</guid>
 								<parentguid>c6ac8f83-411d-4928-b63a-c9a0ef5da6e7</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -2613,6 +2638,7 @@
 							<gear>
 								<guid>1cc59708-91ea-4e68-9a81-09e7a2526f02</guid>
 								<parentguid>c6ac8f83-411d-4928-b63a-c9a0ef5da6e7</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -2649,6 +2675,7 @@
 					<gear>
 						<guid>c43314a5-5960-481f-9342-af5844579425</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Biofeedback Filter</sourceid>
 						<name>Biofeedback Filter</name>
 						<name_english>Biofeedback Filter</name_english>
 						<category>Matrix Programs</category>
@@ -2680,6 +2707,7 @@
 							<gear>
 								<guid>437cdbcf-cf47-4786-b1f0-d2b107e50272</guid>
 								<parentguid>c43314a5-5960-481f-9342-af5844579425</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -2713,6 +2741,7 @@
 							<gear>
 								<guid>ad2c9b39-9852-4710-a87e-5fc3284c8a5a</guid>
 								<parentguid>c43314a5-5960-481f-9342-af5844579425</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -2749,6 +2778,7 @@
 					<gear>
 						<guid>52aeb26e-fc57-4121-9d6d-c752bd6faad2</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Black Hammer</sourceid>
 						<name>Black Hammer</name>
 						<name_english>Black Hammer</name_english>
 						<category>Matrix Programs</category>
@@ -2780,6 +2810,7 @@
 							<gear>
 								<guid>e187962a-cb04-4e9d-9324-15ec1f5c2f7a</guid>
 								<parentguid>52aeb26e-fc57-4121-9d6d-c752bd6faad2</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -2813,6 +2844,7 @@
 							<gear>
 								<guid>4460249c-5d71-4e83-953a-c71697da354a</guid>
 								<parentguid>52aeb26e-fc57-4121-9d6d-c752bd6faad2</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -2849,6 +2881,7 @@
 					<gear>
 						<guid>4edf4301-0b74-41ba-8baa-42df05d91570</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Blackout</sourceid>
 						<name>Blackout</name>
 						<name_english>Blackout</name_english>
 						<category>Matrix Programs</category>
@@ -2880,6 +2913,7 @@
 							<gear>
 								<guid>ecd1f0a4-d993-4891-bafa-cb8662255ccd</guid>
 								<parentguid>4edf4301-0b74-41ba-8baa-42df05d91570</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -2913,6 +2947,7 @@
 							<gear>
 								<guid>6735de29-c814-410a-99d6-c5bd3f554447</guid>
 								<parentguid>4edf4301-0b74-41ba-8baa-42df05d91570</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -2949,6 +2984,7 @@
 					<gear>
 						<guid>dd33c6ca-f553-4572-a984-96625a8a15d6</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Corrupt</sourceid>
 						<name>Corrupt</name>
 						<name_english>Corrupt</name_english>
 						<category>Matrix Programs</category>
@@ -2980,6 +3016,7 @@
 							<gear>
 								<guid>b79a59fe-234d-48dc-b271-f527ccb9ddf9</guid>
 								<parentguid>dd33c6ca-f553-4572-a984-96625a8a15d6</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3013,6 +3050,7 @@
 							<gear>
 								<guid>8faa19bc-5b57-4be5-9e5e-7d7f4ed1607c</guid>
 								<parentguid>dd33c6ca-f553-4572-a984-96625a8a15d6</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3049,6 +3087,7 @@
 					<gear>
 						<guid>905624e2-c060-4a46-9623-320fe4a0baaf</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Data Bomb</sourceid>
 						<name>Data Bomb</name>
 						<name_english>Data Bomb</name_english>
 						<category>Matrix Programs</category>
@@ -3080,6 +3119,7 @@
 							<gear>
 								<guid>d3cecfb4-f84d-4ea7-890e-d06f8f741f94</guid>
 								<parentguid>905624e2-c060-4a46-9623-320fe4a0baaf</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3113,6 +3153,7 @@
 							<gear>
 								<guid>7a16c3da-ae1f-401f-aeb9-8ee53fd30578</guid>
 								<parentguid>905624e2-c060-4a46-9623-320fe4a0baaf</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3149,6 +3190,7 @@
 					<gear>
 						<guid>1254b63c-66a7-439f-bf69-766545cc70dd</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Decrypt</sourceid>
 						<name>Decrypt</name>
 						<name_english>Decrypt</name_english>
 						<category>Matrix Programs</category>
@@ -3180,6 +3222,7 @@
 							<gear>
 								<guid>d5e779b3-224e-4751-bd07-643ac8cd0d28</guid>
 								<parentguid>1254b63c-66a7-439f-bf69-766545cc70dd</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3213,6 +3256,7 @@
 							<gear>
 								<guid>2cb9bb82-41ad-43f7-a6d3-95e5813a7f5c</guid>
 								<parentguid>1254b63c-66a7-439f-bf69-766545cc70dd</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3249,6 +3293,7 @@
 					<gear>
 						<guid>9f43571a-5b8a-4017-8625-506c43b47581</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Defuse</sourceid>
 						<name>Defuse</name>
 						<name_english>Defuse</name_english>
 						<category>Matrix Programs</category>
@@ -3280,6 +3325,7 @@
 							<gear>
 								<guid>28b0c6c6-103a-44eb-b5c9-03be77675b3b</guid>
 								<parentguid>9f43571a-5b8a-4017-8625-506c43b47581</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3313,6 +3359,7 @@
 							<gear>
 								<guid>b161066c-e54c-4116-8822-d6953b1aa72a</guid>
 								<parentguid>9f43571a-5b8a-4017-8625-506c43b47581</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3349,6 +3396,7 @@
 					<gear>
 						<guid>4f4658f3-60f4-4b66-9c4e-635344ec9fc8</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Disarm</sourceid>
 						<name>Disarm</name>
 						<name_english>Disarm</name_english>
 						<category>Matrix Programs</category>
@@ -3380,6 +3428,7 @@
 							<gear>
 								<guid>d6dd2562-807d-47f4-a2d6-b3c5021eac6b</guid>
 								<parentguid>4f4658f3-60f4-4b66-9c4e-635344ec9fc8</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3413,6 +3462,7 @@
 							<gear>
 								<guid>a2ad78e3-ad75-4c4b-856f-f56f8df2a949</guid>
 								<parentguid>4f4658f3-60f4-4b66-9c4e-635344ec9fc8</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3449,6 +3499,7 @@
 					<gear>
 						<guid>e7933566-6fa7-400f-a796-ff5ebf208347</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Exploit</sourceid>
 						<name>Exploit</name>
 						<name_english>Exploit</name_english>
 						<category>Matrix Programs</category>
@@ -3480,6 +3531,7 @@
 							<gear>
 								<guid>dc813284-8b94-4d61-8e00-d70d7ef31b5c</guid>
 								<parentguid>e7933566-6fa7-400f-a796-ff5ebf208347</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3513,6 +3565,7 @@
 							<gear>
 								<guid>b8d4d4de-53f2-4269-ab86-0b853447188a</guid>
 								<parentguid>e7933566-6fa7-400f-a796-ff5ebf208347</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3549,6 +3602,7 @@
 					<gear>
 						<guid>1e04013d-750d-4b47-96cf-ee13ccd0d6ba</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Medic</sourceid>
 						<name>Medic</name>
 						<name_english>Medic</name_english>
 						<category>Matrix Programs</category>
@@ -3580,6 +3634,7 @@
 							<gear>
 								<guid>162d3321-8789-4749-b58e-a9fb2ab735a2</guid>
 								<parentguid>1e04013d-750d-4b47-96cf-ee13ccd0d6ba</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3613,6 +3668,7 @@
 							<gear>
 								<guid>3658c7ad-7614-47bc-aeb6-b9b2133aa174</guid>
 								<parentguid>1e04013d-750d-4b47-96cf-ee13ccd0d6ba</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3649,6 +3705,7 @@
 					<gear>
 						<guid>f4378911-e504-4a2e-8a18-5fea8b6a77aa</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Nuke</sourceid>
 						<name>Nuke</name>
 						<name_english>Nuke</name_english>
 						<category>Matrix Programs</category>
@@ -3680,6 +3737,7 @@
 							<gear>
 								<guid>b0bcc01c-0bcf-447d-b2fb-8ce1b5071dff</guid>
 								<parentguid>f4378911-e504-4a2e-8a18-5fea8b6a77aa</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3713,6 +3771,7 @@
 							<gear>
 								<guid>7c087e2f-2c13-4128-8bbe-79e4429abc1d</guid>
 								<parentguid>f4378911-e504-4a2e-8a18-5fea8b6a77aa</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3749,6 +3808,7 @@
 					<gear>
 						<guid>d7920d58-436c-484f-9c48-b79f3e7145dd</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Sniffer</sourceid>
 						<name>Sniffer</name>
 						<name_english>Sniffer</name_english>
 						<category>Matrix Programs</category>
@@ -3780,6 +3840,7 @@
 							<gear>
 								<guid>caa3c40e-ead5-4d87-85fe-c408721a41ba</guid>
 								<parentguid>d7920d58-436c-484f-9c48-b79f3e7145dd</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3813,6 +3874,7 @@
 							<gear>
 								<guid>fc4c64c7-2ab2-4408-9785-bd6d2f76db5a</guid>
 								<parentguid>d7920d58-436c-484f-9c48-b79f3e7145dd</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3849,6 +3911,7 @@
 					<gear>
 						<guid>aa05a535-cbea-4946-b1b4-a22041c70a6b</guid>
 						<parentguid>60f6e37c-64ac-4ff9-b42a-7ee27fe8916f</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Spoof</sourceid>
 						<name>Spoof</name>
 						<name_english>Spoof</name_english>
 						<category>Matrix Programs</category>
@@ -3880,6 +3943,7 @@
 							<gear>
 								<guid>659e016c-29c6-4fb8-87d0-870ed4061200</guid>
 								<parentguid>aa05a535-cbea-4946-b1b4-a22041c70a6b</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3913,6 +3977,7 @@
 							<gear>
 								<guid>619b472a-0428-4384-a399-5dd6ff98cd59</guid>
 								<parentguid>aa05a535-cbea-4946-b1b4-a22041c70a6b</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3952,6 +4017,7 @@
 			<gear>
 				<guid>6fea6895-22ea-46fb-950b-824070470175</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3987,6 +4053,7 @@
 			<vehicle>
 				<guid>52512ad0-dca2-4b2b-9c16-575025b96d9f</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Drones: Mini|Cyberspace Designs Dragonfly (Minidrone)</sourceid>
 				<name>Cyberspace Designs Dragonfly (Minidrone)</name>
 				<category>Drones: Mini</category>
 				<handling>1</handling>
@@ -4016,6 +4083,7 @@
 					<mod>
 						<guid>365ae457-65f2-4951-b8c5-9af6971b3ed0</guid>
 						<parentguid>52512ad0-dca2-4b2b-9c16-575025b96d9f</parentguid>
+						<sourceid>mods|mod|Standard|Improved Takeoff and Landing Level 2</sourceid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -4036,6 +4104,7 @@
 					<gear>
 						<guid>a2eff351-1e99-4287-a1b2-cbb9dfa7f021</guid>
 						<parentguid>52512ad0-dca2-4b2b-9c16-575025b96d9f</parentguid>
+						<sourceid>gears|gear|Sensors|Minidrone Sensor</sourceid>
 						<name>Minidrone Sensor</name>
 						<name_english>Minidrone Sensor</name_english>
 						<category>Sensors</category>
@@ -4069,6 +4138,7 @@
 					<gear>
 						<guid>31153a7d-b4e7-4221-9c4d-a6444e2c9568</guid>
 						<parentguid>52512ad0-dca2-4b2b-9c16-575025b96d9f</parentguid>
+						<sourceid>gears|gear|Autosofts|Targeting</sourceid>
 						<name>Targeting</name>
 						<name_english>Targeting</name_english>
 						<category>Autosofts</category>
@@ -4100,6 +4170,7 @@
 							<gear>
 								<guid>c9ab6251-33dd-46f7-863d-cb0e1a0f32be</guid>
 								<parentguid>31153a7d-b4e7-4221-9c4d-a6444e2c9568</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4133,6 +4204,7 @@
 							<gear>
 								<guid>c52bc58f-dcc0-490a-890f-3b886faddb51</guid>
 								<parentguid>31153a7d-b4e7-4221-9c4d-a6444e2c9568</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4173,6 +4245,7 @@
 			<vehicle>
 				<guid>ca4edbac-64e7-403f-891b-aa4bf6ec3fd5</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Drones: Mini|Cyberspace Designs Dragonfly (Minidrone)</sourceid>
 				<name>Cyberspace Designs Dragonfly (Minidrone)</name>
 				<category>Drones: Mini</category>
 				<handling>1</handling>
@@ -4202,6 +4275,7 @@
 					<mod>
 						<guid>4d52019d-bee3-476b-b177-595505de9474</guid>
 						<parentguid>ca4edbac-64e7-403f-891b-aa4bf6ec3fd5</parentguid>
+						<sourceid>mods|mod|Standard|Improved Takeoff and Landing Level 2</sourceid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -4222,6 +4296,7 @@
 					<gear>
 						<guid>72f55f25-f0ea-44eb-9ac7-28a11eae62ce</guid>
 						<parentguid>ca4edbac-64e7-403f-891b-aa4bf6ec3fd5</parentguid>
+						<sourceid>gears|gear|Sensors|Minidrone Sensor</sourceid>
 						<name>Minidrone Sensor</name>
 						<name_english>Minidrone Sensor</name_english>
 						<category>Sensors</category>
@@ -4255,6 +4330,7 @@
 					<gear>
 						<guid>5fa864b1-75b2-4bde-8462-598505ff5879</guid>
 						<parentguid>ca4edbac-64e7-403f-891b-aa4bf6ec3fd5</parentguid>
+						<sourceid>gears|gear|Autosofts|Targeting</sourceid>
 						<name>Targeting</name>
 						<name_english>Targeting</name_english>
 						<category>Autosofts</category>
@@ -4286,6 +4362,7 @@
 							<gear>
 								<guid>202acd0b-4471-4720-bfb3-7c9ae35b898a</guid>
 								<parentguid>5fa864b1-75b2-4bde-8462-598505ff5879</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4319,6 +4396,7 @@
 							<gear>
 								<guid>a5a7429a-85a6-4c8e-95d6-d39c2efc7181</guid>
 								<parentguid>5fa864b1-75b2-4bde-8462-598505ff5879</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4359,6 +4437,7 @@
 			<vehicle>
 				<guid>3b3eda13-db29-4008-9d83-57d41f294558</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Drones: Mini|Cyberspace Designs Dragonfly (Minidrone)</sourceid>
 				<name>Cyberspace Designs Dragonfly (Minidrone)</name>
 				<category>Drones: Mini</category>
 				<handling>1</handling>
@@ -4388,6 +4467,7 @@
 					<mod>
 						<guid>eedbf209-3919-48e9-841f-823ab67e9a62</guid>
 						<parentguid>3b3eda13-db29-4008-9d83-57d41f294558</parentguid>
+						<sourceid>mods|mod|Standard|Improved Takeoff and Landing Level 2</sourceid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -4408,6 +4488,7 @@
 					<gear>
 						<guid>223e53ac-d183-48b0-b8b5-4a07ab330cee</guid>
 						<parentguid>3b3eda13-db29-4008-9d83-57d41f294558</parentguid>
+						<sourceid>gears|gear|Sensors|Minidrone Sensor</sourceid>
 						<name>Minidrone Sensor</name>
 						<name_english>Minidrone Sensor</name_english>
 						<category>Sensors</category>
@@ -4441,6 +4522,7 @@
 					<gear>
 						<guid>f108511e-ef94-44dd-86a6-1f41a0676be2</guid>
 						<parentguid>3b3eda13-db29-4008-9d83-57d41f294558</parentguid>
+						<sourceid>gears|gear|Autosofts|Targeting</sourceid>
 						<name>Targeting</name>
 						<name_english>Targeting</name_english>
 						<category>Autosofts</category>
@@ -4472,6 +4554,7 @@
 							<gear>
 								<guid>15208993-6c75-4f2a-83f1-9dfee5fc4d40</guid>
 								<parentguid>f108511e-ef94-44dd-86a6-1f41a0676be2</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4505,6 +4588,7 @@
 							<gear>
 								<guid>730cefda-ab63-4e8c-9de3-74d804f72720</guid>
 								<parentguid>f108511e-ef94-44dd-86a6-1f41a0676be2</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4545,6 +4629,7 @@
 			<vehicle>
 				<guid>97bc134a-e5c9-4df1-b7a3-01fa691a1e0f</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Drones: Mini|Cyberspace Designs Dragonfly (Minidrone)</sourceid>
 				<name>Cyberspace Designs Dragonfly (Minidrone)</name>
 				<category>Drones: Mini</category>
 				<handling>1</handling>
@@ -4574,6 +4659,7 @@
 					<mod>
 						<guid>59f4b0a7-8ce7-44e8-9eab-44e39e76aff8</guid>
 						<parentguid>97bc134a-e5c9-4df1-b7a3-01fa691a1e0f</parentguid>
+						<sourceid>mods|mod|Standard|Improved Takeoff and Landing Level 2</sourceid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -4594,6 +4680,7 @@
 					<gear>
 						<guid>455fd0ee-d68e-4672-8573-dc6e0c723ee4</guid>
 						<parentguid>97bc134a-e5c9-4df1-b7a3-01fa691a1e0f</parentguid>
+						<sourceid>gears|gear|Sensors|Minidrone Sensor</sourceid>
 						<name>Minidrone Sensor</name>
 						<name_english>Minidrone Sensor</name_english>
 						<category>Sensors</category>
@@ -4627,6 +4714,7 @@
 					<gear>
 						<guid>083b5234-031b-4c52-a295-46645bec3d34</guid>
 						<parentguid>97bc134a-e5c9-4df1-b7a3-01fa691a1e0f</parentguid>
+						<sourceid>gears|gear|Autosofts|Targeting</sourceid>
 						<name>Targeting</name>
 						<name_english>Targeting</name_english>
 						<category>Autosofts</category>
@@ -4658,6 +4746,7 @@
 							<gear>
 								<guid>87477d5d-3326-4c33-8d1f-8bcccec144ef</guid>
 								<parentguid>083b5234-031b-4c52-a295-46645bec3d34</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4691,6 +4780,7 @@
 							<gear>
 								<guid>09c8207e-e19c-43cb-8c77-906264f17f84</guid>
 								<parentguid>083b5234-031b-4c52-a295-46645bec3d34</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4731,6 +4821,7 @@
 			<vehicle>
 				<guid>90969a9a-3315-451d-94cd-bd23d1271d2c</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Drones: Mini|Cyberspace Designs Dragonfly (Minidrone)</sourceid>
 				<name>Cyberspace Designs Dragonfly (Minidrone)</name>
 				<category>Drones: Mini</category>
 				<handling>1</handling>
@@ -4760,6 +4851,7 @@
 					<mod>
 						<guid>d5b3acf3-d352-4706-8f4d-fd1872f73ebc</guid>
 						<parentguid>90969a9a-3315-451d-94cd-bd23d1271d2c</parentguid>
+						<sourceid>mods|mod|Standard|Improved Takeoff and Landing Level 2</sourceid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -4780,6 +4872,7 @@
 					<gear>
 						<guid>702c1fbb-1ff1-4336-9f5b-5066fb7e39b8</guid>
 						<parentguid>90969a9a-3315-451d-94cd-bd23d1271d2c</parentguid>
+						<sourceid>gears|gear|Sensors|Minidrone Sensor</sourceid>
 						<name>Minidrone Sensor</name>
 						<name_english>Minidrone Sensor</name_english>
 						<category>Sensors</category>
@@ -4813,6 +4906,7 @@
 					<gear>
 						<guid>aa5c5aff-ee02-46fa-acf1-53d665b26e9b</guid>
 						<parentguid>90969a9a-3315-451d-94cd-bd23d1271d2c</parentguid>
+						<sourceid>gears|gear|Autosofts|Targeting</sourceid>
 						<name>Targeting</name>
 						<name_english>Targeting</name_english>
 						<category>Autosofts</category>
@@ -4844,6 +4938,7 @@
 							<gear>
 								<guid>f66d2a50-8688-4707-962a-9912e46c98ba</guid>
 								<parentguid>aa5c5aff-ee02-46fa-acf1-53d665b26e9b</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4877,6 +4972,7 @@
 							<gear>
 								<guid>c6dca8bb-6616-41f6-9721-9b9cb6bd98d4</guid>
 								<parentguid>aa5c5aff-ee02-46fa-acf1-53d665b26e9b</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4917,6 +5013,7 @@
 			<vehicle>
 				<guid>888938c1-d2c4-4108-80d5-51fdc0b5195e</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Drones: Mini|Cyberspace Designs Dragonfly (Minidrone)</sourceid>
 				<name>Cyberspace Designs Dragonfly (Minidrone)</name>
 				<category>Drones: Mini</category>
 				<handling>1</handling>
@@ -4946,6 +5043,7 @@
 					<mod>
 						<guid>80ae75b5-3768-4012-a3eb-68bfcfff4844</guid>
 						<parentguid>888938c1-d2c4-4108-80d5-51fdc0b5195e</parentguid>
+						<sourceid>mods|mod|Standard|Improved Takeoff and Landing Level 2</sourceid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -4966,6 +5064,7 @@
 					<gear>
 						<guid>e1f14f65-6717-4901-96b2-56d529d3a86d</guid>
 						<parentguid>888938c1-d2c4-4108-80d5-51fdc0b5195e</parentguid>
+						<sourceid>gears|gear|Sensors|Minidrone Sensor</sourceid>
 						<name>Minidrone Sensor</name>
 						<name_english>Minidrone Sensor</name_english>
 						<category>Sensors</category>
@@ -4999,6 +5098,7 @@
 					<gear>
 						<guid>049c8a71-4616-4c93-8a22-6f0f7c652605</guid>
 						<parentguid>888938c1-d2c4-4108-80d5-51fdc0b5195e</parentguid>
+						<sourceid>gears|gear|Autosofts|Targeting</sourceid>
 						<name>Targeting</name>
 						<name_english>Targeting</name_english>
 						<category>Autosofts</category>
@@ -5030,6 +5130,7 @@
 							<gear>
 								<guid>be8cfdae-2317-4d63-9d90-0ba8727b049e</guid>
 								<parentguid>049c8a71-4616-4c93-8a22-6f0f7c652605</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -5063,6 +5164,7 @@
 							<gear>
 								<guid>7d833b74-249a-4a21-833c-8f44a2d114a1</guid>
 								<parentguid>049c8a71-4616-4c93-8a22-6f0f7c652605</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -5103,6 +5205,7 @@
 			<vehicle>
 				<guid>7c3a4961-ef6b-4c99-802f-0ec1e44e0e57</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Cars|Toyota Gopher (Heavy-Duty Pickup)</sourceid>
 				<name>Toyota Gopher (Heavy-Duty Pickup)</name>
 				<category>Cars</category>
 				<handling>0</handling>
@@ -5133,6 +5236,7 @@
 					<gear>
 						<guid>2eda5a38-ebce-4b13-aed0-4cd1d56d92ed</guid>
 						<parentguid>7c3a4961-ef6b-4c99-802f-0ec1e44e0e57</parentguid>
+						<sourceid>gears|gear|Sensors|Vehicle Sensor</sourceid>
 						<name>Vehicle Sensor</name>
 						<name_english>Vehicle Sensor</name_english>
 						<category>Sensors</category>

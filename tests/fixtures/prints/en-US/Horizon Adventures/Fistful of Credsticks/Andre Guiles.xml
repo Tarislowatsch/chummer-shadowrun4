@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>a80b1e77-30e8-46eb-a4f3-5b995fd37758</guid>
 				<parentguid />
+				<sourceid>armors|armor|Clothing|Mortimer of London: Berwick Suit Jacket (Ensemble)</sourceid>
 				<name>Mortimer of London: Berwick Suit Jacket (Ensemble)</name>
 				<name_english>Mortimer of London: Berwick Suit Jacket (Ensemble)</name_english>
 				<category>Clothing</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>b26b3fe8-bc46-4a65-be71-8d791bd618f9</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2093,6 +2097,7 @@
 			<lifestyle>
 				<guid>319b5fef-94a8-4a07-82b0-fb42c099b476</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2116,6 +2121,7 @@
 			<gear>
 				<guid>d71b5044-9640-4465-967c-6119fdc050e3</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Hermes Ikon</sourceid>
 				<name>Hermes Ikon</name>
 				<name_english>Hermes Ikon</name_english>
 				<category>Commlink</category>
@@ -2152,6 +2158,7 @@
 					<gear>
 						<guid>af9c58a3-dc44-4566-b956-37a75917d7db</guid>
 						<parentguid>d71b5044-9640-4465-967c-6119fdc050e3</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>

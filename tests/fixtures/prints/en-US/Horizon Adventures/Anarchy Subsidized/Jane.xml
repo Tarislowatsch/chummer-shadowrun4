@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>afb8da4b-fa2b-4e01-a5a1-8b3530fce57f</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>c39b57ad-9f61-4cb3-88ed-753cfbcb5998</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>539b60d8-cc5e-484e-9122-e0a454d9443e</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Cyberware Blades|Hand Razors</sourceid>
 				<name>Hand Razors</name>
 				<name_english>Hand Razors</name_english>
 				<category>Cyberware Blades</category>
@@ -2130,6 +2135,7 @@
 			<cyberware>
 				<guid>b6679136-d707-44f7-a3ce-684d605f4e32</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Dermal Plating</sourceid>
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>0.8</ess>
@@ -2152,6 +2158,7 @@
 			<cyberware>
 				<guid>022d3558-a8ca-42e5-8b1d-77a5172fc106</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Cyberweapon|Hand Razors</sourceid>
 				<name>Hand Razors</name>
 				<category>Cyberweapon</category>
 				<ess>0.16</ess>
@@ -2174,6 +2181,7 @@
 			<cyberware>
 				<guid>d8336524-a56f-4f39-9ca4-853c7d41dc62</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Muscle Replacement</sourceid>
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>1.6</ess>
@@ -2196,6 +2204,7 @@
 			<cyberware>
 				<guid>1e24174e-1ef3-4b32-8dab-46cec96fc943</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Wired Reflexes</sourceid>
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2.4</ess>
@@ -2220,6 +2229,7 @@
 			<quality>
 				<guid>22d71639-74a1-4eab-a55b-7ea365287496</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|High Pain Tolerance (Rating 1)</sourceid>
 				<name>High Pain Tolerance (Rating 1)</name>
 				<extra />
 				<bp>5</bp>
@@ -2235,6 +2245,7 @@
 			<lifestyle>
 				<guid>44614a4d-5ba8-4ecf-bd0b-8eda58cbfe4b</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Dwarf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>8/20, Swim: 4</movement>
 		<movementwalk>8/20</movementwalk>
 		<movementswim>4</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>6291f4d3-1625-4d68-9bfc-2a0985a97479</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Vest</sourceid>
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>984c740b-d040-4471-8c36-946147844ce8</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Cyberware Blades|Hand Razors</sourceid>
 				<name>Hand Razors</name>
 				<name_english>Hand Razors</name_english>
 				<category>Cyberware</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>8c81ec86-6356-4da1-be3e-1bfe4b21fc11</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ares Predator IV</sourceid>
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2115,6 +2120,7 @@
 					<accessory>
 						<guid>7fea067a-b1a4-4479-a6f2-66dd20b85c8a</guid>
 						<parentguid>8c81ec86-6356-4da1-be3e-1bfe4b21fc11</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2145,6 +2151,7 @@
 			<weapon>
 				<guid>574985d0-783d-414e-9223-721fc98021fa</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Machine Pistols|Steyr TMP</sourceid>
 				<name>Steyr TMP</name>
 				<name_english>Steyr TMP</name_english>
 				<category>Machine Pistols</category>
@@ -2184,6 +2191,7 @@
 			<weapon>
 				<guid>b0e620e9-889a-4321-abe3-d042d17f307a</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Knife</sourceid>
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2225,6 +2233,7 @@
 			<cyberware>
 				<guid>31361112-cae1-4dfb-aa05-8d05d935a05b</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Cyberweapon|Hand Razors</sourceid>
 				<name>Hand Razors</name>
 				<category>Cyberweapon</category>
 				<ess>0.2</ess>
@@ -2249,6 +2258,7 @@
 			<quality>
 				<guid>dcf00320-07a9-4e5d-b5a6-6a30254d393a</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Toughness</sourceid>
 				<name>Toughness</name>
 				<extra />
 				<bp>10</bp>
@@ -2265,6 +2275,7 @@
 			<gear>
 				<guid>25c393f5-7445-4451-98a1-93d34a744822</guid>
 				<parentguid />
+				<sourceid>gears|gear|Drugs|Cram</sourceid>
 				<name>Cram</name>
 				<name_english>Cram</name_english>
 				<category>Drugs</category>
@@ -2298,6 +2309,7 @@
 			<gear>
 				<guid>ac1c0e05-5552-4aa3-ad08-a9a77e846e63</guid>
 				<parentguid />
+				<sourceid>gears|gear|Drugs|Jazz</sourceid>
 				<name>Jazz</name>
 				<name_english>Jazz</name_english>
 				<category>Drugs</category>
@@ -2331,6 +2343,7 @@
 			<gear>
 				<guid>0b4214b9-3198-472e-b4a2-8e59c899063c</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Meta Link</sourceid>
 				<name>Meta Link</name>
 				<name_english>Meta Link</name_english>
 				<category>Commlink</category>
@@ -2367,6 +2380,7 @@
 					<gear>
 						<guid>01ae89ca-fec9-4fca-a2f4-c3732453e1dc</guid>
 						<parentguid>0b4214b9-3198-472e-b4a2-8e59c899063c</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Renraku Ichi</sourceid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>

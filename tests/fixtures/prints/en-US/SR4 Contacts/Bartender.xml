@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>0</movementswim>
@@ -2141,6 +2143,7 @@
 			<armor>
 				<guid>ad5a17f5-6399-4fb8-81a0-a3b2140c7d24</guid>
 				<parentguid />
+				<sourceid>armors|armor|Clothing|Clothing</sourceid>
 				<name>Clothing</name>
 				<name_english>Clothing</name_english>
 				<category>Clothing</category>

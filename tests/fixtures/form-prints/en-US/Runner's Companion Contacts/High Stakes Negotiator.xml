@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>0</movementswim>
@@ -2143,6 +2145,7 @@
 			<cyberware>
 				<guid>a122b481-bcec-44c8-9762-1d6717b7a6d8</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Attention Coprocessor</sourceid>
 				<name>Attention Coprocessor</name>
 				<category>Headware</category>
 				<ess>0.3</ess>
@@ -2165,6 +2168,7 @@
 			<cyberware>
 				<guid>91942656-597a-4f1e-ab19-16af65717511</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Commlink</sourceid>
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2187,6 +2191,7 @@
 			<cyberware>
 				<guid>3358da8e-6e71-40ce-a304-c6f54d712ead</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2209,6 +2214,7 @@
 			<cyberware>
 				<guid>6d3b7e8a-afa2-4add-b038-4a2b05d4422e</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Math SPU</sourceid>
 				<name>Math SPU</name>
 				<category>Headware</category>
 				<ess>0.15</ess>
@@ -2231,6 +2237,7 @@
 			<cyberware>
 				<guid>79b082f6-5667-4de4-83c2-4df28597976b</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Tailored Pheromones</sourceid>
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.6</ess>

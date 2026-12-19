@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>961117e9-a2f6-4af0-b9ce-38f1ff51899e</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>ccd37583-c46c-416e-8e54-3779d192d301</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2092,6 +2096,7 @@
 			<quality>
 				<guid>374868d0-2270-4db6-b0c8-d35c2f75dba1</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Trustworthy (1 Skill)</sourceid>
 				<name>Trustworthy (1 Skill)</name>
 				<extra>Negotiation</extra>
 				<bp>5</bp>
@@ -2107,6 +2112,7 @@
 			<lifestyle>
 				<guid>bbc545d5-a1db-4b9d-be65-403509e551b8</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2130,6 +2136,7 @@
 			<gear>
 				<guid>9f2c5b36-2bae-4ec0-8a5b-69a7f5cbb8ad</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Erika Elite</sourceid>
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2166,6 +2173,7 @@
 					<gear>
 						<guid>a5079de0-6209-49b3-a3f9-c9ab4dbf0dfa</guid>
 						<parentguid>9f2c5b36-2bae-4ec0-8a5b-69a7f5cbb8ad</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Iris Orb</sourceid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>

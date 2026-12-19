@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2122,6 +2124,7 @@ The CDQ isn't the enemy. A richer nation is a better nation, and contrary to wha
 			<weapon>
 				<guid>81310a10-ef0b-4c2e-b868-ac8ca3b0dd7d</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2163,6 +2166,7 @@ The CDQ isn't the enemy. A richer nation is a better nation, and contrary to wha
 			<cyberware>
 				<guid>f5e0a4f2-8249-451a-b0df-7ab0e4981a65</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Tailored Pheromones</sourceid>
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2188,6 +2192,7 @@ The CDQ isn't the enemy. A richer nation is a better nation, and contrary to wha
 			<lifestyle>
 				<guid>c21b2da4-d444-41ff-b047-2530590f54af</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

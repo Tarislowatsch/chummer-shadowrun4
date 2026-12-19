@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Troll</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>15/35, Swim: 7</movement>
 		<movementwalk>15/35</movementwalk>
 		<movementswim>7</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>84e8fe6a-1f98-4fe6-ab8a-365b4e1eebe2</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Vest</sourceid>
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>d43716aa-50ca-4f96-aa8d-49006fdfcd07</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Light Pistols|Fichetti Security 600</sourceid>
 				<name>Fichetti Security 600</name>
 				<name_english>Fichetti Security 600</name_english>
 				<category>Light Pistols</category>
@@ -2076,6 +2080,7 @@
 					<accessory>
 						<guid>427add84-f53b-401e-b29d-0d755a1d36e7</guid>
 						<parentguid>d43716aa-50ca-4f96-aa8d-49006fdfcd07</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2091,6 +2096,7 @@
 					<accessory>
 						<guid>b09d86a7-22bc-4bdf-9396-a06fa64dd45b</guid>
 						<parentguid>d43716aa-50ca-4f96-aa8d-49006fdfcd07</parentguid>
+						<sourceid>accessories|accessory||Laser Sight</sourceid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2121,6 +2127,7 @@
 			<weapon>
 				<guid>3ed8ba0d-4d41-4e0d-9b85-bdca2d8e93a6</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Submachine Guns|HK 227-X</sourceid>
 				<name>HK 227-X</name>
 				<name_english>HK 227-X</name_english>
 				<category>Submachine Guns</category>
@@ -2147,6 +2154,7 @@
 					<accessory>
 						<guid>6507eecb-8406-4adc-9911-995f54c28958</guid>
 						<parentguid>3ed8ba0d-4d41-4e0d-9b85-bdca2d8e93a6</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2162,6 +2170,7 @@
 					<accessory>
 						<guid>2891eec7-eb99-4687-b303-e946b1de4fc4</guid>
 						<parentguid>3ed8ba0d-4d41-4e0d-9b85-bdca2d8e93a6</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2177,6 +2186,7 @@
 					<accessory>
 						<guid>3e2f1aa7-4e2c-4cd4-a28f-5a97d397a89a</guid>
 						<parentguid>3ed8ba0d-4d41-4e0d-9b85-bdca2d8e93a6</parentguid>
+						<sourceid>accessories|accessory||Sound Suppressor</sourceid>
 						<name>Sound Suppressor</name>
 						<mount>Barrel</mount>
 						<rc />
@@ -2207,6 +2217,7 @@
 			<weapon>
 				<guid>5c062582-ce08-44ae-bf18-1d1f4678a6df</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Clubs|Stun Baton</sourceid>
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2249,6 +2260,7 @@
 			<quality>
 				<guid>ccd3581b-19a7-4b31-8fdc-9b840046f697</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Home Ground</sourceid>
 				<name>Home Ground</name>
 				<extra>Corporate Facility</extra>
 				<bp>10</bp>
@@ -2265,6 +2277,7 @@
 			<gear>
 				<guid>74963acd-869b-45bd-9218-84c9f04284a4</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Transys Avalon</sourceid>
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2301,6 +2314,7 @@
 					<gear>
 						<guid>fcf7deea-c8d3-4e45-b6d2-e4924c9c4430</guid>
 						<parentguid>74963acd-869b-45bd-9218-84c9f04284a4</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>

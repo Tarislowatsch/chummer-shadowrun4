@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Dwarf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>8/20, Swim: 4</movement>
 		<movementwalk>8/20</movementwalk>
 		<movementswim>4</movementswim>
@@ -2166,6 +2168,7 @@
 			<cyberware>
 				<guid>bcf8d8bc-45fc-44b4-a401-23414031ff91</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2188,6 +2191,7 @@
 			<cyberware>
 				<guid>29ca5590-b7fa-4b5c-96e6-d10d2037514f</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Data Lock</sourceid>
 				<name>Data Lock</name>
 				<category>Headware</category>
 				<ess>0.1</ess>

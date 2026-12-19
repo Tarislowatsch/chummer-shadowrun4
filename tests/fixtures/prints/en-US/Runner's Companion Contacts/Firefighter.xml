@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Ork</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>0</movementswim>
@@ -2143,6 +2145,7 @@
 			<cyberware>
 				<guid>62ae501e-aa2b-4fea-a861-948c7ee657bb</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Internal Air Tank</sourceid>
 				<name>Internal Air Tank</name>
 				<category>Bodyware</category>
 				<ess>0.25</ess>

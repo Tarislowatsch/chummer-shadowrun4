@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>b70af2b7-a66f-4d5d-9bc8-f2598bdd09ab</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>6596a910-3482-457a-8bb9-e5c0d51e538c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>acd5356a-4a40-47e1-a8c6-0adaf67b49db</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ruger Thunderbolt w/ Smartgun</sourceid>
 				<name>Ruger Thunderbolt w/ Smartgun</name>
 				<name_english>Ruger Thunderbolt w/ Smartgun</name_english>
 				<category>Heavy Pistols</category>
@@ -2115,6 +2120,7 @@
 					<accessory>
 						<guid>7ca91d6f-dd65-474c-9ca8-14e350f880b3</guid>
 						<parentguid>acd5356a-4a40-47e1-a8c6-0adaf67b49db</parentguid>
+						<sourceid>accessories|accessory||Laser Sight</sourceid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2130,6 +2136,7 @@
 					<accessory>
 						<guid>9a48f608-018f-43d9-be4c-84665c414777</guid>
 						<parentguid>acd5356a-4a40-47e1-a8c6-0adaf67b49db</parentguid>
+						<sourceid>accessories|accessory||Concealable Holster</sourceid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2147,6 +2154,7 @@
 					<weaponmod>
 						<guid>a172314d-7a40-46cb-9a19-9b6b563f5819</guid>
 						<parentguid>acd5356a-4a40-47e1-a8c6-0adaf67b49db</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2177,6 +2185,7 @@
 			<weapon>
 				<guid>08a77398-5717-488f-9469-636405a20104</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Cougar Fineblade Knife, Long</sourceid>
 				<name>Cougar Fineblade Knife, Long</name>
 				<name_english>Cougar Fineblade Knife, Long</name_english>
 				<category>Blades</category>
@@ -2218,6 +2227,7 @@
 			<cyberware>
 				<guid>4f23cff9-a903-495a-8c4f-220669f61a9f</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Smart Articulation</sourceid>
 				<name>Smart Articulation</name>
 				<category>Bodyware</category>
 				<ess>0.64</ess>
@@ -2240,6 +2250,7 @@
 			<cyberware>
 				<guid>6971ac8e-89ba-4720-855e-f24933570da7</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Augmentation</sourceid>
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.16</ess>
@@ -2262,6 +2273,7 @@
 			<cyberware>
 				<guid>f55c1d06-19a4-451b-b6f2-174025d66933</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Reaction Enhancers</sourceid>
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.48</ess>
@@ -2284,6 +2296,7 @@
 			<cyberware>
 				<guid>54e4992c-1a24-4eb3-83bd-ebaf605f149a</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2304,6 +2317,7 @@
 					<cyberware>
 						<guid>68c5e214-7f00-4e37-8805-93713e2faa77</guid>
 						<parentguid>54e4992c-1a24-4eb3-83bd-ebaf605f149a</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2326,6 +2340,7 @@
 					<cyberware>
 						<guid>b9fef0ca-bede-4131-b4a1-1845e2517ca6</guid>
 						<parentguid>54e4992c-1a24-4eb3-83bd-ebaf605f149a</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2348,6 +2363,7 @@
 					<cyberware>
 						<guid>ed99cf58-e637-4899-ad96-fff56423339e</guid>
 						<parentguid>54e4992c-1a24-4eb3-83bd-ebaf605f149a</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2370,6 +2386,7 @@
 					<cyberware>
 						<guid>466fbf01-0b5a-443c-9b33-d121f322e79b</guid>
 						<parentguid>54e4992c-1a24-4eb3-83bd-ebaf605f149a</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Low-Light Vision</sourceid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2392,6 +2409,7 @@
 					<cyberware>
 						<guid>8206943a-4dc5-4340-800e-1b84fc73e329</guid>
 						<parentguid>54e4992c-1a24-4eb3-83bd-ebaf605f149a</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2414,6 +2432,7 @@
 					<cyberware>
 						<guid>5ca2afbb-3fa6-4ac9-984f-c8c18339982b</guid>
 						<parentguid>54e4992c-1a24-4eb3-83bd-ebaf605f149a</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Thermographic Vision</sourceid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2442,6 +2461,7 @@
 			<lifestyle>
 				<guid>c56a892f-6d84-4933-9ef9-a1268801ef4f</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2465,6 +2485,7 @@
 			<gear>
 				<guid>149fcd6a-76d0-4613-a25f-1dc9031790db</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Erika Elite</sourceid>
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2501,6 +2522,7 @@
 					<gear>
 						<guid>a5972edd-1fa6-4125-9b04-cd91b42713fa</guid>
 						<parentguid>149fcd6a-76d0-4613-a25f-1dc9031790db</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2537,6 +2559,7 @@
 			<gear>
 				<guid>63339f24-f8f4-4b63-88ce-5b3482420072</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>f8bf6eaa-0033-46c8-a718-742468626b5b</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Vest</sourceid>
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>1bc4fe82-4288-45d5-a147-3e3efdcd614f</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>e951aff1-d28f-42f9-a835-9453193d3e98</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Light Pistols|Yamaha Sakura Fubuki</sourceid>
 				<name>Yamaha Sakura Fubuki</name>
 				<name_english>Yamaha Sakura Fubuki</name_english>
 				<category>Light Pistols</category>
@@ -2115,6 +2120,7 @@
 					<accessory>
 						<guid>dea4a644-ea08-4dc9-862c-4429787e008b</guid>
 						<parentguid>e951aff1-d28f-42f9-a835-9453193d3e98</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2149,6 +2155,7 @@
 			<lifestyle>
 				<guid>4f1f193d-8133-46c8-8355-667e020e29b7</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2172,6 +2179,7 @@
 			<gear>
 				<guid>a4a1d78a-5c70-42bc-8093-2fd591864d02</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Novatech Airware</sourceid>
 				<name>Novatech Airware</name>
 				<name_english>Novatech Airware</name_english>
 				<category>Commlink</category>
@@ -2208,6 +2216,7 @@
 					<gear>
 						<guid>05441414-5890-4ffc-bb31-6cea8e89add4</guid>
 						<parentguid>a4a1d78a-5c70-42bc-8093-2fd591864d02</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Iris Orb</sourceid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>
@@ -2244,6 +2253,7 @@
 			<gear>
 				<guid>113f7319-2c72-400e-8f3c-7d04dff02755</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

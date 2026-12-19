@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>8eb68e03-625d-4024-8d87-1dedfceca40b</guid>
 				<parentguid />
+				<sourceid>armors|armor|Military Grade Armor|Light Military Armor</sourceid>
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2043,6 +2046,7 @@
 					<armormod>
 						<guid>5af1a9c4-0d5d-4300-acf4-bc4c7a0a6879</guid>
 						<parentguid>8eb68e03-625d-4024-8d87-1dedfceca40b</parentguid>
+						<sourceid>mods|mod|General|Biomonitor</sourceid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2072,6 +2076,7 @@
 			<weapon>
 				<guid>11989a40-cb6d-4ef4-abcc-4ad621b4c6ba</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2111,6 +2116,7 @@
 			<weapon>
 				<guid>dc877603-3909-4bc3-9347-0158ee7ce7f5</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Katana</sourceid>
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2150,6 +2156,7 @@
 			<weapon>
 				<guid>d93e1aaa-5759-452f-aa66-8af7eca23e29</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ruger Super Warhawk</sourceid>
 				<name>Ruger Super Warhawk</name>
 				<name_english>Ruger Super Warhawk</name_english>
 				<category>Heavy Pistols</category>
@@ -2189,6 +2196,7 @@
 			<weapon>
 				<guid>1c440c65-759f-4f2e-9af6-9904918695ef</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Grenade: Gas</sourceid>
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Gear</category>
@@ -2230,6 +2238,7 @@
 			<cyberware>
 				<guid>22f34163-9ec8-4ba2-aa03-27ce680ed247</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Muscle Replacement</sourceid>
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2252,6 +2261,7 @@
 			<cyberware>
 				<guid>78382540-6bd8-4504-b5fb-d5a489077154</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Wired Reflexes</sourceid>
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2277,6 +2287,7 @@
 			<lifestyle>
 				<guid>a4525027-4220-4f54-984d-bbb594a1394e</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2300,6 +2311,7 @@
 			<gear>
 				<guid>baacea3c-e0be-4a37-a4ae-68fd4a2c8096</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2333,6 +2345,7 @@
 			<gear>
 				<guid>f988563f-467f-43ca-953c-1a330d9d1087</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Grenade: Gas</sourceid>
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Ammunition</category>
@@ -2364,6 +2377,7 @@
 					<gear>
 						<guid>77fd4c79-9993-410d-b020-9a61b9203ee1</guid>
 						<parentguid>f988563f-467f-43ca-953c-1a330d9d1087</parentguid>
+						<sourceid>gears|gear|Toxins|Neuro-Stun</sourceid>
 						<name>Neuro-Stun</name>
 						<name_english>Neuro-Stun</name_english>
 						<category>Toxins</category>

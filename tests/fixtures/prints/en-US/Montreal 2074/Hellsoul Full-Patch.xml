@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Ork</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2170,6 +2172,7 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 			<weapon>
 				<guid>019ae1f1-fd7b-4630-95c6-2a31673f9732</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2209,6 +2212,7 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 			<weapon>
 				<guid>0697e6f2-3818-4a46-af24-bba91eb7cfc6</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Cyberware|Plastic Bone Lacing</sourceid>
 				<name>Plastic Bone Lacing</name>
 				<name_english>Plastic Bone Lacing</name_english>
 				<category>Cyberware</category>
@@ -2250,6 +2254,7 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 			<cyberware>
 				<guid>4a1e03a1-27dc-4f79-b8b4-47a92512bb02</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Bone Lacing (Plastic)</sourceid>
 				<name>Bone Lacing (Plastic)</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>
@@ -2272,6 +2277,7 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 			<cyberware>
 				<guid>780955b8-5070-48b1-9fcd-26ea4e94d787</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Wired Reflexes</sourceid>
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2296,6 +2302,7 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 			<quality>
 				<guid>842bf30f-a323-4e14-8e1f-3f605cdb1caa</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Low-Light Vision</sourceid>
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2311,6 +2318,7 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 			<lifestyle>
 				<guid>341dde6b-321e-4cdb-894d-ace2a450fe5d</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

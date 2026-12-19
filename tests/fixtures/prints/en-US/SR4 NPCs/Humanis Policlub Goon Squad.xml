@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2027,6 +2029,7 @@
 			<weapon>
 				<guid>c8a1b382-9eb7-42e4-bdee-d5170cdaea68</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Clubs|Club</sourceid>
 				<name>Club</name>
 				<name_english>Club</name_english>
 				<category>Clubs</category>
@@ -2066,6 +2069,7 @@
 			<weapon>
 				<guid>80e560f0-4032-49fa-a7b7-450bb627d0fe</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Knife</sourceid>
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2110,6 +2114,7 @@
 			<gear>
 				<guid>abd2abeb-71f0-4399-b2d3-11fc3b8d28ab</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Meta Link</sourceid>
 				<name>Meta Link</name>
 				<name_english>Meta Link</name_english>
 				<category>Commlink</category>
@@ -2146,6 +2151,7 @@
 					<gear>
 						<guid>668275dd-27f6-4d76-ae6b-2d4c46a14699</guid>
 						<parentguid>abd2abeb-71f0-4399-b2d3-11fc3b8d28ab</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Renraku Ichi</sourceid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>

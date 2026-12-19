@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Naga</metatype>
 		<metatype_english>Naga</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Sapient Critter|Naga</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>5/20, Swim: 8/20</movement>
 		<movementwalk>5/20</movementwalk>
 		<movementswim>8/20</movementswim>
@@ -2027,6 +2029,7 @@
 			<spell>
 				<guid>c6fda188-29ff-4203-a7aa-47f5a3877a97</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Agony</sourceid>
 				<name>Agony</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2043,6 +2046,7 @@
 			<spell>
 				<guid>f44e3c4b-37a3-408f-9a7f-ca3629bce7b5</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Detect Enemies</sourceid>
 				<name>Detect Enemies</name>
 				<descriptors>Active, Area</descriptors>
 				<category>Detection</category>
@@ -2059,6 +2063,7 @@
 			<spell>
 				<guid>ce55f0f6-f5a1-409a-8b07-e8239f1d2629</guid>
 				<parentguid />
+				<sourceid>spells|spell|Health|Heal</sourceid>
 				<name>Heal</name>
 				<descriptors />
 				<category>Health</category>
@@ -2075,6 +2080,7 @@
 			<spell>
 				<guid>b88cc7da-9d45-459e-b959-aee2d99ef771</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Mass Agony</sourceid>
 				<name>Mass Agony</name>
 				<descriptors>Realistic, Single-Sense, Area</descriptors>
 				<category>Illusion</category>
@@ -2091,6 +2097,7 @@
 			<spell>
 				<guid>0549c116-ec8c-4e1a-8a51-e44d63645922</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Physical Mask</sourceid>
 				<name>Physical Mask</name>
 				<descriptors>Realistic, Multi-Sense</descriptors>
 				<category>Illusion</category>
@@ -2107,6 +2114,7 @@
 			<spell>
 				<guid>b4a9650b-6f39-4819-9a7b-ea3cfc27c401</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|[Sense] Removal</sourceid>
 				<name>[Sense] Removal</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2123,6 +2131,7 @@
 			<spell>
 				<guid>dcacf7a2-dc36-472f-b0b1-4f74e62a5206</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Silence</sourceid>
 				<name>Silence</name>
 				<descriptors>Realistic, Single-Sense, Area</descriptors>
 				<category>Illusion</category>
@@ -2139,6 +2148,7 @@
 			<spell>
 				<guid>1e0653fd-c7f0-4ac0-8966-d812f8be8095</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Stealth</sourceid>
 				<name>Stealth</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2155,6 +2165,7 @@
 			<spell>
 				<guid>106c1f42-8564-4f31-b813-190bc7ea4135</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Wreck [Object]</sourceid>
 				<name>Wreck [Object]</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2171,6 +2182,7 @@
 			<spell>
 				<guid>9f206272-746d-4745-86ff-956133c05e9d</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Wreck [Object]</sourceid>
 				<name>Wreck [Object]</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2214,6 +2226,7 @@
 			<weapon>
 				<guid>abe751df-7f0b-4212-acb5-95a0f5400989</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2256,6 +2269,7 @@
 			<quality>
 				<guid>08cb23d9-12a1-433a-82d0-6bee122c13ee</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Distinctive Style</sourceid>
 				<name>Distinctive Style</name>
 				<extra />
 				<bp>0</bp>
@@ -2269,6 +2283,7 @@
 			<quality>
 				<guid>0458b10c-6bd2-44e4-97c6-0c1cd310f5e2</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Uneducated</sourceid>
 				<name>Uneducated</name>
 				<extra />
 				<bp>-20</bp>
@@ -2282,6 +2297,7 @@
 			<quality>
 				<guid>02eedc88-9de2-414a-9a2a-c8fdf877b57f</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Magician</sourceid>
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2295,6 +2311,7 @@
 			<quality>
 				<guid>a57ca006-fe61-4fcb-b893-30199a8a34d7</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Mentor Spirit</sourceid>
 				<name>Mentor Spirit</name>
 				<extra>Snake</extra>
 				<bp>5</bp>
@@ -2310,6 +2327,7 @@
 			<lifestyle>
 				<guid>b94cd7ac-e434-42eb-858c-4c64d376f239</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2335,6 +2353,7 @@
 			<metamagic>
 				<guid>90d82ae1-5ae1-47c6-863b-104a3e1849ba</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Centering</sourceid>
 				<name>Centering</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -2344,6 +2363,7 @@
 			<metamagic>
 				<guid>01efddd8-8c2e-4372-b879-38ca9884e50d</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Invoking</sourceid>
 				<name>Invoking</name>
 				<source>SM</source>
 				<page>57</page>
@@ -2355,6 +2375,7 @@
 			<critterpower>
 				<guid>72615e17-928c-4df1-9dcf-7860295920bd</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Armor (Ballistic)</sourceid>
 				<name>Armor (Ballistic)</name>
 				<extra>2</extra>
 				<category>Mundane</category>
@@ -2369,6 +2390,7 @@
 			<critterpower>
 				<guid>69cc3872-dcad-4125-8789-d4017c623d1a</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Armor (Impact)</sourceid>
 				<name>Armor (Impact)</name>
 				<extra>3</extra>
 				<category>Mundane</category>
@@ -2383,6 +2405,7 @@
 			<critterpower>
 				<guid>ab1af3b3-2631-4097-baa2-a697bc13aa16</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Dual Natured</sourceid>
 				<name>Dual Natured</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2397,6 +2420,7 @@
 			<critterpower>
 				<guid>01d1a9aa-16ba-420c-bd67-607dc9847392</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Guard</sourceid>
 				<name>Guard</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2411,6 +2435,7 @@
 			<critterpower>
 				<guid>b6325ade-cc6b-40a5-a8d0-4e613ec0679d</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Natural Weapon</sourceid>
 				<name>Natural Weapon</name>
 				<extra>Bite: DV (STR/2)P, AP 0</extra>
 				<category>Mundane</category>
@@ -2425,6 +2450,7 @@
 			<critterpower>
 				<guid>21a54370-0594-46c1-a5d4-5c7db15921d6</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Sapience</sourceid>
 				<name>Sapience</name>
 				<extra />
 				<category>Mundane</category>
@@ -2439,6 +2465,7 @@
 			<critterpower>
 				<guid>a35a7ad1-f377-466a-a9ca-bb0304dffbf3</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Venom</sourceid>
 				<name>Venom</name>
 				<extra />
 				<category>Mundane</category>

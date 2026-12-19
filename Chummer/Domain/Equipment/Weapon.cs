@@ -692,6 +692,21 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				// Gear.Create adds a translated suffix to an aerodynamic grenade.
+				if (_strRange == "Aerodynamic Grenades")
+					return CatalogKey.OfSuffixed("weapons.xml", "weapons/weapon", _strName);
+				// - a natural weapon has a free name, and the source and page of its power
+				// - old saves hold renamed categories, some without a page
+				string strPage = XPathLiteral.Of(_strPage);
+				return CatalogKey.Of("weapons.xml", "weapons/weapon[source = " + XPathLiteral.Of(_strSource)
+					+ " and (category = " + XPathLiteral.Of(_strCategory) + " or page = " + strPage + " or " + strPage + " = \"\")]", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Weapon Accessories.
 		/// </summary>

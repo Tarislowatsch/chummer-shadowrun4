@@ -285,6 +285,15 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				// Only a lifestyle the user built has comforts, and its name is free.
+				return _strComforts == "" ? CatalogKey.Of("lifestyles.xml", "lifestyles/lifestyle", _strName) : "";
+			}
+		}
+
 		/// <summary>
 		/// The name of the object as it should be displayed on printouts (translated name only).
 		/// </summary>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2143,6 +2145,7 @@
 			<cyberware>
 				<guid>0ea5f0d2-48b7-4b78-9749-bb5404ead2aa</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Sleep Regulator</sourceid>
 				<name>Sleep Regulator</name>
 				<category>Cultured</category>
 				<ess>0.15</ess>
@@ -2165,6 +2168,7 @@
 			<cyberware>
 				<guid>685eaf8b-6adf-4ba0-9337-7e1d986ff52f</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Tailored Pheromones</sourceid>
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2187,6 +2191,7 @@
 			<cyberware>
 				<guid>78f24bae-1108-4551-b3aa-5166315f9413</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Voice Modulator</sourceid>
 				<name>Voice Modulator</name>
 				<category>Headware</category>
 				<ess>0.2</ess>

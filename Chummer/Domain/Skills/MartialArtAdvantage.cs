@@ -91,6 +91,8 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("martialartadvantage");
 			objWriter.WriteElementString("guid", InternalId);
+			objWriter.WriteElementString("sourceid", CatalogKey.Of("martialarts.xml",
+				"martialarts/martialart[name = " + XPathLiteral.Of(_strMartialArt) + "]/advantages/advantage", _strName));
 			objWriter.WriteElementString("name", DisplayNameShort);
 			if (_objCharacter.Options.PrintNotes)
 				objWriter.WriteElementString("notes", _strNotes);

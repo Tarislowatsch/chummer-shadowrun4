@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Ork</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2209,6 +2211,7 @@
 			<armor>
 				<guid>63b67baf-0dc7-4f6a-b768-3fb56c7269e8</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2233,6 +2236,7 @@
 			<weapon>
 				<guid>6fddfc70-f984-4b45-a098-836bd6242794</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Combat Axe</sourceid>
 				<name>Combat Axe</name>
 				<name_english>Combat Axe</name_english>
 				<category>Blades</category>
@@ -2272,6 +2276,7 @@
 			<weapon>
 				<guid>80f16de5-1b54-4bbd-8989-337b7de915da</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Clubs|Extendable Baton</sourceid>
 				<name>Extendable Baton</name>
 				<name_english>Extendable Baton</name_english>
 				<category>Clubs</category>
@@ -2311,6 +2316,7 @@
 			<weapon>
 				<guid>c1eb3933-86b6-49e2-9e90-09ed8f34dd4d</guid>
 				<parentguid />
+				<sourceid />
 				<name>Remington Roomsweeper w/ flechettes</name>
 				<name_english>Remington Roomsweeper w/ flechettes</name_english>
 				<category>Heavy Pistols</category>
@@ -2350,6 +2356,7 @@
 			<weapon>
 				<guid>8b26b77a-21fa-49eb-98ee-f66f3af7a490</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Survival Knife</sourceid>
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2392,6 +2399,7 @@
 			<quality>
 				<guid>66615a84-9b26-4806-b519-e7f3d3c684df</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Guts</sourceid>
 				<name>Guts</name>
 				<extra />
 				<bp>5</bp>
@@ -2405,6 +2413,7 @@
 			<quality>
 				<guid>06dab417-c617-4d1e-b705-9341633384cf</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Scorched</sourceid>
 				<name>Scorched</name>
 				<extra />
 				<bp>-5</bp>
@@ -2418,6 +2427,7 @@
 			<quality>
 				<guid>c7316fe5-025c-489f-b745-371b00f31fa0</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Uneducated</sourceid>
 				<name>Uneducated</name>
 				<extra />
 				<bp>-20</bp>
@@ -2431,6 +2441,7 @@
 			<quality>
 				<guid>3b87b100-4c50-4bc3-8b99-2f74788864d3</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Home Ground</sourceid>
 				<name>Home Ground</name>
 				<extra>Chosen Location</extra>
 				<bp>10</bp>
@@ -2444,6 +2455,7 @@
 			<quality>
 				<guid>df2948c8-a87f-4ae1-a56b-a4d13d321daf</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Toughness</sourceid>
 				<name>Toughness</name>
 				<extra />
 				<bp>10</bp>
@@ -2459,6 +2471,7 @@
 			<lifestyle>
 				<guid>not in the save</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Low</sourceid>
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2482,6 +2495,7 @@
 			<gear>
 				<guid>7d83d534-64fb-47cb-af2b-00ab82bfe594</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake License</sourceid>
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -2515,6 +2529,7 @@
 			<gear>
 				<guid>0b055a25-30ab-4943-afd9-885c6f1e47e7</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake SIN</sourceid>
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2548,6 +2563,7 @@
 			<gear>
 				<guid>cb7c67a7-0e3e-4552-bb49-b0008f38f06b</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Sony Emperor</sourceid>
 				<name>Sony Emperor</name>
 				<name_english>Sony Emperor</name_english>
 				<category>Commlink</category>
@@ -2584,6 +2600,7 @@
 					<gear>
 						<guid>f0984bef-5de7-460f-b6f5-c7a1ab11bb96</guid>
 						<parentguid>cb7c67a7-0e3e-4552-bb49-b0008f38f06b</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Redcap Nix</sourceid>
 						<name>Redcap Nix</name>
 						<name_english>Redcap Nix</name_english>
 						<category>Commlink Operating System</category>
@@ -2620,6 +2637,7 @@
 			<gear>
 				<guid>5774f810-6edd-4190-a31e-b3b34d5d4ba4</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|Sim Module (Hot)</sourceid>
 				<name>Sim Module (Hot)</name>
 				<name_english>Sim Module (Hot)</name_english>
 				<category>Commlink Accessories</category>
@@ -2653,6 +2671,7 @@
 			<gear>
 				<guid>6912b56c-6cc5-45a5-9d13-51b1d6c1d040</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Analyze</sourceid>
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2686,6 +2705,7 @@
 			<gear>
 				<guid>f5dad263-d549-4424-af36-4235c7cab559</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Browse</sourceid>
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -2719,6 +2739,7 @@
 			<gear>
 				<guid>ce1c4218-3ddc-4756-9a0c-39a5c525ad2c</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Command</sourceid>
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -2752,6 +2773,7 @@
 			<gear>
 				<guid>52faff86-5047-4227-a4fb-0e13e5c3f8b3</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Edit</sourceid>
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -2785,6 +2807,7 @@
 			<gear>
 				<guid>e7540719-c5f0-407f-a185-591f41da1479</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Glasses</sourceid>
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>
@@ -2816,6 +2839,7 @@
 					<gear>
 						<guid>1ad4297c-22fd-4c61-9fdf-121c30b75864</guid>
 						<parentguid>e7540719-c5f0-407f-a185-591f41da1479</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Image Link</sourceid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2852,6 +2876,7 @@
 			<gear>
 				<guid>6218b1b8-c3ba-43e6-a451-dde260a50749</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|AR Gloves</sourceid>
 				<name>AR Gloves</name>
 				<name_english>AR Gloves</name_english>
 				<category>Commlink Accessories</category>
@@ -2885,6 +2910,7 @@
 			<gear>
 				<guid>9d8912b0-1375-46b7-8ca3-be89441e1ca7</guid>
 				<parentguid />
+				<sourceid>gears|gear|ARE Programs|Miracle Shooter</sourceid>
 				<name>Miracle Shooter</name>
 				<name_english>Miracle Shooter</name_english>
 				<category>ARE Programs</category>
@@ -2918,6 +2944,7 @@
 			<gear>
 				<guid>94fce200-33ad-4cc4-9c46-487d6bcd2126</guid>
 				<parentguid />
+				<sourceid>gears|gear|Simsense|VR Game</sourceid>
 				<name>VR Game</name>
 				<name_english>VR Game</name_english>
 				<category>Simsense</category>
@@ -2951,6 +2978,7 @@
 			<gear>
 				<guid>8f906765-0b24-4f77-84c3-83ea39bb0df4</guid>
 				<parentguid />
+				<sourceid>gears|gear|ARE Programs|Virtual Pet</sourceid>
 				<name>Virtual Pet</name>
 				<name_english>Virtual Pet</name_english>
 				<category>ARE Programs</category>
@@ -2984,6 +3012,7 @@
 			<gear>
 				<guid>7478751b-68ed-4180-8dd4-68c1c785480a</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Flechette Rounds</sourceid>
 				<name>Ammo: Flechette Rounds</name>
 				<name_english>Ammo: Flechette Rounds</name_english>
 				<category>Ammunition</category>
@@ -3019,6 +3048,7 @@
 			<vehicle>
 				<guid>203e8690-d493-40cf-bcb2-ade37138ae61</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Bikes|Harley-Davidson Scorpion (Chopper)</sourceid>
 				<name>Harley-Davidson Scorpion (Chopper)</name>
 				<category>Bikes</category>
 				<handling>2</handling>

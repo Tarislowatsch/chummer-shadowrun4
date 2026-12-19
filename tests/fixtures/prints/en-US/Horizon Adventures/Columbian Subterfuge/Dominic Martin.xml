@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>c6d5af20-b938-43c7-a28a-52ececfcf494</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>88db5a96-6ea6-45f1-b5b5-ddf1545cf6ca</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2091,6 +2095,7 @@
 			<cyberware>
 				<guid>e58bfa03-fca3-45fa-8d08-17b307e1a7b7</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Tailored Pheromones</sourceid>
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2115,6 +2120,7 @@
 			<quality>
 				<guid>086e6497-9c65-4096-a125-45d588975e19</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Linguist</sourceid>
 				<name>Linguist</name>
 				<extra />
 				<bp>5</bp>
@@ -2128,6 +2134,7 @@
 			<quality>
 				<guid>9d287f8e-7db6-41f4-908c-24ab67c9a30f</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Trustworthy (Skill Group)</sourceid>
 				<name>Trustworthy (Skill Group)</name>
 				<extra />
 				<bp>20</bp>
@@ -2143,6 +2150,7 @@
 			<lifestyle>
 				<guid>13fb7a64-b485-43c2-b356-53c5bdecfb58</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2166,6 +2174,7 @@
 			<gear>
 				<guid>465e19b8-80f2-4aba-a0cd-90cb24bf0a11</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Fairlight Caliban</sourceid>
 				<name>Fairlight Caliban</name>
 				<name_english>Fairlight Caliban</name_english>
 				<category>Commlink</category>
@@ -2202,6 +2211,7 @@
 					<gear>
 						<guid>411bca1a-d2cb-429e-95cc-6299188e7c27</guid>
 						<parentguid>465e19b8-80f2-4aba-a0cd-90cb24bf0a11</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>

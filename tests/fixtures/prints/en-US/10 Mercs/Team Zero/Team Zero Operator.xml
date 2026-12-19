@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>5ae0175d-5424-4a16-a1cc-eed3651d118f</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Team Zero Body Bag</sourceid>
 				<name>Team Zero Body Bag</name>
 				<name_english>Team Zero Body Bag</name_english>
 				<category>Armor</category>
@@ -2048,6 +2051,7 @@
 			<armor>
 				<guid>a6e27ad1-e47c-4ac1-83bf-68aaec4db69d</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Team Zero Body Bag</sourceid>
 				<name>Team Zero Body Bag</name>
 				<name_english>Team Zero Body Bag</name_english>
 				<category>Armor</category>
@@ -2070,6 +2074,7 @@
 			<armor>
 				<guid>b39880ec-235c-4dc1-9e30-6bb050f8a4cc</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Team Zero Body Bag</sourceid>
 				<name>Team Zero Body Bag</name>
 				<name_english>Team Zero Body Bag</name_english>
 				<category>Armor</category>
@@ -2092,6 +2097,7 @@
 			<armor>
 				<guid>6f50b97f-c726-4db8-8bca-933037474470</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Camouflage Suit</sourceid>
 				<name>Camouflage Suit</name>
 				<name_english>Camouflage Suit</name_english>
 				<category>Armor</category>
@@ -2114,6 +2120,7 @@
 			<armor>
 				<guid>569e050e-2fb3-4da5-ab2c-da5a6879688d</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Form-Fitting Full-Body Suit</sourceid>
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2138,6 +2145,7 @@
 			<weapon>
 				<guid>3eaa051b-8317-4acc-8bd1-960f8ebe821d</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2177,6 +2185,7 @@
 			<weapon>
 				<guid>b411d48a-11e3-4b5d-8722-3efa312a939e</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Cyberware|Plastic Bone Lacing</sourceid>
 				<name>Plastic Bone Lacing</name>
 				<name_english>Plastic Bone Lacing</name_english>
 				<category>Cyberware</category>
@@ -2216,6 +2225,7 @@
 			<weapon>
 				<guid>59bef48b-db52-4a42-9404-3e6838a27ded</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Assault Rifles|Ares HVAR</sourceid>
 				<name>Ares HVAR</name>
 				<name_english>Ares HVAR</name_english>
 				<category>Assault Rifles</category>
@@ -2242,6 +2252,7 @@
 					<accessory>
 						<guid>51357f02-6afc-47ba-bf8b-03012fe2791d</guid>
 						<parentguid>59bef48b-db52-4a42-9404-3e6838a27ded</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2257,6 +2268,7 @@
 					<accessory>
 						<guid>49a8eaa4-e80b-4878-bcfe-a9ced5cc85c9</guid>
 						<parentguid>59bef48b-db52-4a42-9404-3e6838a27ded</parentguid>
+						<sourceid>accessories|accessory||Shock Pad</sourceid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2274,6 +2286,7 @@
 					<weaponmod>
 						<guid>a21ee052-ac21-47fa-b41c-234d41285361</guid>
 						<parentguid>59bef48b-db52-4a42-9404-3e6838a27ded</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2304,6 +2317,7 @@
 			<weapon>
 				<guid>64a2f577-c44a-4ab3-884c-b4d6fb4a03fc</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Submachine Guns|Colt M24A3 Water Carbine</sourceid>
 				<name>Colt M24A3 Water Carbine</name>
 				<name_english>Colt M24A3 Water Carbine</name_english>
 				<category>Submachine Guns</category>
@@ -2330,6 +2344,7 @@
 					<weaponmod>
 						<guid>66a63737-5254-48f0-9362-fe8e87ec5be2</guid>
 						<parentguid>64a2f577-c44a-4ab3-884c-b4d6fb4a03fc</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Foregrip</sourceid>
 						<name>Foregrip</name>
 						<slots>1</slots>
 						<avail>0</avail>
@@ -2345,6 +2360,7 @@
 					<weaponmod>
 						<guid>c15e034e-4e1f-416f-a828-fbbd3b55a66a</guid>
 						<parentguid>64a2f577-c44a-4ab3-884c-b4d6fb4a03fc</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2360,6 +2376,7 @@
 					<weaponmod>
 						<guid>77922670-8e61-4058-90f9-7db141d00454</guid>
 						<parentguid>64a2f577-c44a-4ab3-884c-b4d6fb4a03fc</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Sling</sourceid>
 						<name>Sling</name>
 						<slots>0</slots>
 						<avail>0</avail>
@@ -2390,6 +2407,7 @@
 			<weapon>
 				<guid>fcb3830d-857e-461f-8175-c70c6aebacdb</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ares Predator IV</sourceid>
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2416,6 +2434,7 @@
 					<weaponmod>
 						<guid>4f25ec7d-9dd8-4b05-84b5-783d45f65acb</guid>
 						<parentguid>fcb3830d-857e-461f-8175-c70c6aebacdb</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2446,6 +2465,7 @@
 			<weapon>
 				<guid>e482d3f1-ba82-428b-a54a-c12495754f69</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Survival Knife</sourceid>
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2487,6 +2507,7 @@
 			<cyberware>
 				<guid>346fd399-562b-4d14-9b71-7f21d3ca48aa</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2507,6 +2528,7 @@
 					<cyberware>
 						<guid>b1f745a4-de87-49ed-8fac-81fd871e83f0</guid>
 						<parentguid>346fd399-562b-4d14-9b71-7f21d3ca48aa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2529,6 +2551,7 @@
 					<cyberware>
 						<guid>1d9291b5-010d-41e3-ac69-74b986096985</guid>
 						<parentguid>346fd399-562b-4d14-9b71-7f21d3ca48aa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2551,6 +2574,7 @@
 					<cyberware>
 						<guid>00ceca3f-50ca-4e50-ad0c-d695e61694fa</guid>
 						<parentguid>346fd399-562b-4d14-9b71-7f21d3ca48aa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Low-Light Vision</sourceid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2573,6 +2597,7 @@
 					<cyberware>
 						<guid>93b8ac47-3799-4917-97fa-8213e1174c1d</guid>
 						<parentguid>346fd399-562b-4d14-9b71-7f21d3ca48aa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2595,6 +2620,7 @@
 					<cyberware>
 						<guid>1369d9ee-1ee4-4b4a-b615-18c29d61c5f5</guid>
 						<parentguid>346fd399-562b-4d14-9b71-7f21d3ca48aa</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Thermographic Vision</sourceid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2620,6 +2646,7 @@
 			<cyberware>
 				<guid>99249163-0490-43b3-8d10-3784c1a2be69</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Cerebral Booster</sourceid>
 				<name>Cerebral Booster</name>
 				<category>Cultured</category>
 				<ess>0.2</ess>
@@ -2642,6 +2669,7 @@
 			<cyberware>
 				<guid>5464a67c-9dd3-4b74-892d-a645933f3186</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Internal Air Tank</sourceid>
 				<name>Internal Air Tank</name>
 				<category>Bodyware</category>
 				<ess>0.25</ess>
@@ -2664,6 +2692,7 @@
 			<cyberware>
 				<guid>45e2f93f-c84e-42fd-be5d-9e786873aec4</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Extended Volume</sourceid>
 				<name>Extended Volume</name>
 				<category>Basic</category>
 				<ess>0.3</ess>
@@ -2686,6 +2715,7 @@
 			<cyberware>
 				<guid>c347d727-e4d2-4694-83cf-08491d8174ee</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Toner</sourceid>
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2708,6 +2738,7 @@
 			<cyberware>
 				<guid>58fdb7f6-16f6-49e4-9505-78bd47c0ca5d</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Bone Lacing (Plastic)</sourceid>
 				<name>Bone Lacing (Plastic)</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>
@@ -2730,6 +2761,7 @@
 			<cyberware>
 				<guid>c9c9afee-d51c-47e2-bc86-31e0e1e8fc8c</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Synaptic Booster</sourceid>
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>1</ess>
@@ -2755,6 +2787,7 @@
 			<lifestyle>
 				<guid>289b8294-e947-4653-ba0e-7518120b8228</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2778,6 +2811,7 @@
 			<gear>
 				<guid>e7a4786d-69fc-4da5-a3dd-496fb3fbfc6e</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Custom Commlink</sourceid>
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -2814,6 +2848,7 @@
 					<gear>
 						<guid>08a339fb-8531-48fb-a865-64f30921e230</guid>
 						<parentguid>e7a4786d-69fc-4da5-a3dd-496fb3fbfc6e</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Custom Commlink OS</sourceid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -2845,6 +2880,7 @@
 							<gear>
 								<guid>c066f482-2ff8-4359-9ddc-64eb787778aa</guid>
 								<parentguid>08a339fb-8531-48fb-a865-64f30921e230</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|Firewall 5</sourceid>
 								<name>Firewall 5</name>
 								<name_english>Firewall 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2878,6 +2914,7 @@
 							<gear>
 								<guid>a771a0b4-9b4f-462d-8eab-5946db70afc0</guid>
 								<parentguid>08a339fb-8531-48fb-a865-64f30921e230</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|System 5</sourceid>
 								<name>System 5</name>
 								<name_english>System 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2917,6 +2954,7 @@
 			<gear>
 				<guid>7ed144d5-d3ae-4e3d-ab53-a43d8c579851</guid>
 				<parentguid />
+				<sourceid>gears|gear|Biotech|Medkit</sourceid>
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -2950,6 +2988,7 @@
 			<gear>
 				<guid>2d479f26-1fc9-4aa2-adbc-b2ce37be956f</guid>
 				<parentguid />
+				<sourceid>gears|gear|Underwater Gear|OXSYS Artificial Gill</sourceid>
 				<name>OXSYS Artificial Gill</name>
 				<name_english>OXSYS Artificial Gill</name_english>
 				<category>Underwater Gear</category>
@@ -2983,6 +3022,7 @@
 			<gear>
 				<guid>239da2ed-1334-4f29-981a-e61135496e68</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Ammunition Pouch</sourceid>
 				<name>Smart Pouch System, Ammunition Pouch</name>
 				<name_english>Smart Pouch System, Ammunition Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -3016,6 +3056,7 @@
 			<gear>
 				<guid>521b10e3-733c-4ca4-97d2-186551d3e5fc</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Combat Load Vest</sourceid>
 				<name>Smart Pouch System, Combat Load Vest</name>
 				<name_english>Smart Pouch System, Combat Load Vest</name_english>
 				<category>Odds and Ends</category>
@@ -3049,6 +3090,7 @@
 			<gear>
 				<guid>0f086dfc-eb9f-485e-a164-c6e69386871d</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Ration Pouch</sourceid>
 				<name>Smart Pouch System, Ration Pouch</name>
 				<name_english>Smart Pouch System, Ration Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -3082,6 +3124,7 @@
 			<gear>
 				<guid>bccfe142-1fee-41b6-b450-da7856ccf1ad</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Smart Canteen</sourceid>
 				<name>Smart Pouch System, Smart Canteen</name>
 				<name_english>Smart Pouch System, Smart Canteen</name_english>
 				<category>Odds and Ends</category>
@@ -3115,6 +3158,7 @@
 			<gear>
 				<guid>2987f928-4cde-456c-99e5-f11c404796e2</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|Subvocal Microphone</sourceid>
 				<name>Subvocal Microphone</name>
 				<name_english>Subvocal Microphone</name_english>
 				<category>Commlink Accessories</category>
@@ -3148,6 +3192,7 @@
 			<gear>
 				<guid>4a1c7829-fe8c-4ef5-a4f8-893ef2ccfbed</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: APDS</sourceid>
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>
@@ -3184,6 +3229,7 @@
 			<gear>
 				<guid>dd009ae7-1aad-4642-adf1-700180581c4a</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3217,6 +3263,7 @@
 			<gear>
 				<guid>28e92555-eda4-41ba-b291-e1643b3ceefd</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: APDS</sourceid>
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>
@@ -3253,6 +3300,7 @@
 			<gear>
 				<guid>b61d4826-2be2-41bd-a55e-8b9987f22d82</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3286,6 +3334,7 @@
 			<gear>
 				<guid>a9ef7d8d-cf3f-4d18-b06c-168a91395041</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: APDS</sourceid>
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>

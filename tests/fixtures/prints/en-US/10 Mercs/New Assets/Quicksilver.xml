@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5, Fly: 20/50</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2602,6 +2604,7 @@
 			<power>
 				<guid>ef723c4b-d07b-4bc9-b836-ca628634c19d</guid>
 				<parentguid />
+				<sourceid>powers|power||Attribute Boost</sourceid>
 				<name>Attribute Boost</name>
 				<extra>AGI</extra>
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2614,6 +2617,7 @@
 			<power>
 				<guid>38cfc7e5-6452-4014-b81b-21a755be81a6</guid>
 				<parentguid />
+				<sourceid>powers|power||Attribute Boost</sourceid>
 				<name>Attribute Boost</name>
 				<extra>BOD</extra>
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2626,6 +2630,7 @@
 			<power>
 				<guid>55895b01-916c-492f-afec-b77e095b3351</guid>
 				<parentguid />
+				<sourceid>powers|power||Attribute Boost</sourceid>
 				<name>Attribute Boost</name>
 				<extra>REA</extra>
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2638,6 +2643,7 @@
 			<power>
 				<guid>518f6a08-f9c8-44f3-8487-2fc415c0a962</guid>
 				<parentguid />
+				<sourceid>powers|power||Attribute Boost</sourceid>
 				<name>Attribute Boost</name>
 				<extra>STR</extra>
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2650,6 +2656,7 @@
 			<power>
 				<guid>48542f37-b804-4f2e-8c49-b49114627489</guid>
 				<parentguid />
+				<sourceid>powers|power||Combat Sense</sourceid>
 				<name>Combat Sense</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2662,6 +2669,7 @@
 			<power>
 				<guid>2ca1e579-f9e8-4afc-ac70-e2ceae7114d1</guid>
 				<parentguid />
+				<sourceid>powers|power||Critical Strike</sourceid>
 				<name>Critical Strike</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2674,6 +2682,7 @@
 			<power>
 				<guid>4841fbd3-1a83-4531-902b-d0b2df3dd8d9</guid>
 				<parentguid />
+				<sourceid>powers|power||Facial Sculpt</sourceid>
 				<name>Facial Sculpt</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2686,6 +2695,7 @@
 			<power>
 				<guid>417167a5-4700-401d-9708-ae42b39e41e7</guid>
 				<parentguid />
+				<sourceid>powers|power||Improved Reflexes 3</sourceid>
 				<name>Improved Reflexes 3</name>
 				<extra />
 				<pointsperlevel>4</pointsperlevel>
@@ -2698,6 +2708,7 @@
 			<power>
 				<guid>3fda00b4-9254-474e-8953-49402449435e</guid>
 				<parentguid />
+				<sourceid>powers|power||Killing Hands</sourceid>
 				<name>Killing Hands</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2710,6 +2721,7 @@
 			<power>
 				<guid>280dd4fb-d92f-4a14-97fa-c6e5c07b1d62</guid>
 				<parentguid />
+				<sourceid>powers|power||Kinesics</sourceid>
 				<name>Kinesics</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2722,6 +2734,7 @@
 			<power>
 				<guid>a75e20fc-916e-42f6-8b35-8491860c6f2a</guid>
 				<parentguid />
+				<sourceid>powers|power||Penetrating Strike</sourceid>
 				<name>Penetrating Strike</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2734,6 +2747,7 @@
 			<power>
 				<guid>0232aa52-50e8-4b91-a7bf-a4269f740d71</guid>
 				<parentguid />
+				<sourceid>powers|power||Mystic Armor</sourceid>
 				<name>Mystic Armor</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2748,6 +2762,7 @@
 		<techprograms />
 		<martialarts>
 			<martialart>
+				<sourceid>martialarts|martialart||Savate</sourceid>
 				<name>Savate</name>
 				<source>AR</source>
 				<page>158</page>
@@ -2755,11 +2770,13 @@
 				<martialartadvantages>
 					<martialartadvantage>
 						<guid>e7ad410d-477a-4f5a-ba9b-933f612a4047</guid>
+						<sourceid>martialarts|martialart||Savate|advantage|+1 DV on Unarmed Combat attacks</sourceid>
 						<name>+1 DV on Unarmed Combat attacks</name>
 						<notes />
 					</martialartadvantage>
 					<martialartadvantage>
 						<guid>245176d0-0cc8-4aca-bc60-cb8c18f9f8bd</guid>
+						<sourceid>martialarts|martialart||Savate|advantage|+1 DV on Unarmed Combat attacks</sourceid>
 						<name>+1 DV on Unarmed Combat attacks</name>
 						<notes />
 					</martialartadvantage>
@@ -2772,6 +2789,7 @@
 			<armor>
 				<guid>202b0a81-392c-4911-8d3d-3dac7eea49f1</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2794,6 +2812,7 @@
 			<armor>
 				<guid>dd8531a1-d10f-4f61-ba80-abc7c7693dc2</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Chameleon Suit</sourceid>
 				<name>Chameleon Suit</name>
 				<name_english>Chameleon Suit</name_english>
 				<category>Armor</category>
@@ -2811,6 +2830,7 @@
 					<armormod>
 						<guid>9a4505b0-9f5b-4e1f-aad4-3f1e0cb065e3</guid>
 						<parentguid>dd8531a1-d10f-4f61-ba80-abc7c7693dc2</parentguid>
+						<sourceid>mods|mod|General|Thermal Damping</sourceid>
 						<name>Thermal Damping</name>
 						<name_english>Thermal Damping</name_english>
 						<category>General</category>
@@ -2840,6 +2860,7 @@
 			<weapon>
 				<guid>cceda852-811f-4964-991c-fde12ac5cd19</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2879,6 +2900,7 @@
 			<weapon>
 				<guid>20cbf91b-0beb-4311-bbb2-a0796917cf8c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Assault Rifles|Ares Alpha</sourceid>
 				<name>Ares Alpha</name>
 				<name_english>Ares Alpha</name_english>
 				<category>Assault Rifles</category>
@@ -2905,6 +2927,7 @@
 					<weaponmod>
 						<guid>8743034e-79ac-4129-bcc6-4c9c1649c704</guid>
 						<parentguid>20cbf91b-0beb-4311-bbb2-a0796917cf8c</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2920,6 +2943,7 @@
 					<weaponmod>
 						<guid>33330c8d-550b-4922-bba5-973f8d603427</guid>
 						<parentguid>20cbf91b-0beb-4311-bbb2-a0796917cf8c</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Underbarrel Weight, Auto-Adjusting</sourceid>
 						<name>Underbarrel Weight, Auto-Adjusting</name>
 						<slots>4</slots>
 						<avail>10</avail>
@@ -2935,6 +2959,7 @@
 					<weaponmod>
 						<guid>2b2780cb-7412-43b1-9ff0-ad4a7bd64396</guid>
 						<parentguid>20cbf91b-0beb-4311-bbb2-a0796917cf8c</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Gas Vent 3</sourceid>
 						<name>Gas Vent 3</name>
 						<slots>2</slots>
 						<avail>6R</avail>
@@ -2950,6 +2975,7 @@
 					<weaponmod>
 						<guid>71a7a8bd-d33c-45d6-b6ea-42ca101a4e0a</guid>
 						<parentguid>20cbf91b-0beb-4311-bbb2-a0796917cf8c</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Personalized Grip</sourceid>
 						<name>Personalized Grip</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2973,6 +2999,7 @@
 					<weapon>
 						<guid>01f2188f-7f71-4c6a-8e55-03ec545ff98c</guid>
 						<parentguid>20cbf91b-0beb-4311-bbb2-a0796917cf8c</parentguid>
+						<sourceid>weapons|weapon|Underbarrel Weapons|Ares Alpha Grenade Launcher</sourceid>
 						<name>Ares Alpha Grenade Launcher</name>
 						<name_english>Ares Alpha Grenade Launcher</name_english>
 						<category>Underbarrel Weapons</category>
@@ -3021,6 +3048,7 @@
 			<weapon>
 				<guid>9bcd5459-35b4-485d-b83f-0efb20f6e47e</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Colt Government 2066</sourceid>
 				<name>Colt Government 2066</name>
 				<name_english>Colt Government 2066</name_english>
 				<category>Heavy Pistols</category>
@@ -3047,6 +3075,7 @@
 					<weaponmod>
 						<guid>b3a2795e-23e0-4e98-aea7-e3eceda893c4</guid>
 						<parentguid>9bcd5459-35b4-485d-b83f-0efb20f6e47e</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Electronic Firing</sourceid>
 						<name>Electronic Firing</name>
 						<slots>2</slots>
 						<avail>10R</avail>
@@ -3062,6 +3091,7 @@
 					<weaponmod>
 						<guid>8fb19bd9-0e0f-4025-9d95-5dd77a249c8b</guid>
 						<parentguid>9bcd5459-35b4-485d-b83f-0efb20f6e47e</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Personalized Grip</sourceid>
 						<name>Personalized Grip</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -3092,6 +3122,7 @@
 			<weapon>
 				<guid>7b94f861-48ce-4a1a-807b-e5044091b154</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Shock Glove</sourceid>
 				<name>Shock Glove</name>
 				<name_english>Shock Glove</name_english>
 				<category>Unarmed</category>
@@ -3131,6 +3162,7 @@
 			<weapon>
 				<guid>620e2582-1a91-4402-ae58-c1651b42c4a0</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Minigrenade: Fragmentation</sourceid>
 				<name>Minigrenade: Fragmentation</name>
 				<name_english>Minigrenade: Fragmentation</name_english>
 				<category>Gear</category>
@@ -3170,6 +3202,7 @@
 			<weapon>
 				<guid>eaf56a46-d521-46cc-a55f-c68d99117f5b</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Minigrenade: High Explosive</sourceid>
 				<name>Minigrenade: High Explosive</name>
 				<name_english>Minigrenade: High Explosive</name_english>
 				<category>Gear</category>
@@ -3209,6 +3242,7 @@
 			<weapon>
 				<guid>96d97729-ddc2-41b0-8b32-aee4935e4b4c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Minigrenade: Flash-Bang</sourceid>
 				<name>Minigrenade: Flash-Bang</name>
 				<name_english>Minigrenade: Flash-Bang</name_english>
 				<category>Gear</category>
@@ -3251,6 +3285,7 @@
 			<quality>
 				<guid>ddb8d497-5fb4-4595-a049-1279e73e944b</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Adept</sourceid>
 				<name>Adept</name>
 				<extra />
 				<bp>5</bp>
@@ -3264,6 +3299,7 @@
 			<quality>
 				<guid>746c70ea-db22-4e07-bd92-b19b55c76bec</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Astral Beacon</sourceid>
 				<name>Astral Beacon</name>
 				<extra />
 				<bp>-5</bp>
@@ -3277,6 +3313,7 @@
 			<quality>
 				<guid>e0f77391-4299-46de-84f6-af823ab32cc2</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Common Sense</sourceid>
 				<name>Common Sense</name>
 				<extra />
 				<bp>5</bp>
@@ -3290,6 +3327,7 @@
 			<quality>
 				<guid>723ea897-c6bf-4ef9-85da-58a5b384c506</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Day Job (40 hrs/week)</sourceid>
 				<name>Day Job (40 hrs/week)</name>
 				<extra />
 				<bp>-15</bp>
@@ -3303,6 +3341,7 @@
 			<quality>
 				<guid>a9fd7b29-1b5d-4c09-bb80-4e1ab3ec744a</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Drake</sourceid>
 				<name>Drake</name>
 				<extra />
 				<bp>65</bp>
@@ -3316,6 +3355,7 @@
 			<quality>
 				<guid>fe0292d7-76e6-41dc-b37b-fcee29db08cd</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Distinctive Style</sourceid>
 				<name>Distinctive Style</name>
 				<extra />
 				<bp>0</bp>
@@ -3329,6 +3369,7 @@
 			<quality>
 				<guid>f1db87d1-cae9-4ba8-952c-af776ed90347</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Fame (National)</sourceid>
 				<name>Fame (National)</name>
 				<extra />
 				<bp>10</bp>
@@ -3342,6 +3383,7 @@
 			<quality>
 				<guid>d52b5ecc-f186-45f9-a132-a72113852105</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|First Impression</sourceid>
 				<name>First Impression</name>
 				<extra />
 				<bp>5</bp>
@@ -3355,6 +3397,7 @@
 			<quality>
 				<guid>4b1f7871-b384-4aa9-bc5a-f965d27473cf</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|SINner (Standard)</sourceid>
 				<name>SINner (Standard)</name>
 				<extra />
 				<bp>-5</bp>
@@ -3368,6 +3411,7 @@
 			<quality>
 				<guid>46731c87-fa0c-43b8-8299-96c5ae50d297</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Spirit Bane</sourceid>
 				<name>Spirit Bane</name>
 				<extra>Blood</extra>
 				<bp>-10</bp>
@@ -3381,6 +3425,7 @@
 			<quality>
 				<guid>f9ff3602-d012-4be2-97a2-530dcc48339e</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Tough as Nails (Rating 1)</sourceid>
 				<name>Tough as Nails (Rating 1)</name>
 				<extra />
 				<bp>10</bp>
@@ -3394,6 +3439,7 @@
 			<quality>
 				<guid>b0213387-a464-4b95-bc22-630b41d934d4</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Trustworthy (Skill Group)</sourceid>
 				<name>Trustworthy (Skill Group)</name>
 				<extra />
 				<bp>20</bp>
@@ -3407,6 +3453,7 @@
 			<quality>
 				<guid>58a92a32-299e-4c36-a661-bf6a95fbb3c1</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|The Warrior's Way</sourceid>
 				<name>The Warrior's Way</name>
 				<extra />
 				<bp>10</bp>
@@ -3422,6 +3469,7 @@
 			<lifestyle>
 				<guid>b190a7a6-1eac-4801-a593-da9de7ae01ef</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -3445,6 +3493,7 @@
 			<gear>
 				<guid>4afa5c14-6cdd-45f3-b981-6085dc917063</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: APDS</sourceid>
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>
@@ -3481,6 +3530,7 @@
 			<gear>
 				<guid>e6305c98-f428-49ca-8ae6-73f0983d71b5</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: EX-Explosive Rounds</sourceid>
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -3517,6 +3567,7 @@
 			<gear>
 				<guid>e8108595-316a-4b59-94fd-8e1e9b4be127</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Explosive Rounds</sourceid>
 				<name>Ammo: Explosive Rounds</name>
 				<name_english>Ammo: Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -3553,6 +3604,7 @@
 			<gear>
 				<guid>e9e09089-9a5a-4483-94ca-28511c8ad0bc</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Gel Rounds</sourceid>
 				<name>Ammo: Gel Rounds</name>
 				<name_english>Ammo: Gel Rounds</name_english>
 				<category>Ammunition</category>
@@ -3589,6 +3641,7 @@
 			<gear>
 				<guid>b1312664-47ff-4e8a-af76-ac474d60788e</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3622,6 +3675,7 @@
 			<gear>
 				<guid>9cbbfa8d-e4df-49ea-b8ee-00859ec7a073</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Stick-n-Shock</sourceid>
 				<name>Ammo: Stick-n-Shock</name>
 				<name_english>Ammo: Stick-n-Shock</name_english>
 				<category>Ammunition</category>
@@ -3658,6 +3712,7 @@
 			<gear>
 				<guid>a1914810-ac00-479a-8891-1a3a5d744ae2</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Spare Clip</sourceid>
 				<name>Spare Clip</name>
 				<name_english>Spare Clip</name_english>
 				<category>Ammunition</category>
@@ -3691,6 +3746,7 @@
 			<gear>
 				<guid>268b13f2-97bf-402e-ad6f-37c1e673af3c</guid>
 				<parentguid />
+				<sourceid>gears|gear|Biotech|Biomonitor</sourceid>
 				<name>Biomonitor</name>
 				<name_english>Biomonitor</name_english>
 				<category>Biotech</category>
@@ -3724,6 +3780,7 @@
 			<gear>
 				<guid>01588c37-bdb0-4951-be35-d4fce23b511d</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Fairlight Caliban</sourceid>
 				<name>Fairlight Caliban</name>
 				<name_english>Fairlight Caliban</name_english>
 				<category>Commlink</category>
@@ -3760,6 +3817,7 @@
 					<gear>
 						<guid>b2eb1d69-a91b-4d8f-ad31-6ad1d12e8fef</guid>
 						<parentguid>01588c37-bdb0-4951-be35-d4fce23b511d</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -3791,6 +3849,7 @@
 							<gear>
 								<guid>fed5f042-e12e-4fbe-b91e-4a265a75a911</guid>
 								<parentguid>b2eb1d69-a91b-4d8f-ad31-6ad1d12e8fef</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|Firewall 5</sourceid>
 								<name>Firewall 5</name>
 								<name_english>Firewall 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -3824,6 +3883,7 @@
 							<gear>
 								<guid>1ce832ab-694e-42a0-851c-f87afe5d4670</guid>
 								<parentguid>b2eb1d69-a91b-4d8f-ad31-6ad1d12e8fef</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|System 5</sourceid>
 								<name>System 5</name>
 								<name_english>System 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -3860,6 +3920,7 @@
 					<gear>
 						<guid>58406a2e-820f-4e42-9c6b-9bf0fa9dac81</guid>
 						<parentguid>01588c37-bdb0-4951-be35-d4fce23b511d</parentguid>
+						<sourceid>gears|gear|Commlink Accessories|Nanopaste Trodes</sourceid>
 						<name>Nanopaste Trodes</name>
 						<name_english>Nanopaste Trodes</name_english>
 						<category>Commlink Accessories</category>
@@ -3893,6 +3954,7 @@
 					<gear>
 						<guid>8f2e7b9f-4e5d-4f3e-b1cf-4715e6372db7</guid>
 						<parentguid>01588c37-bdb0-4951-be35-d4fce23b511d</parentguid>
+						<sourceid>gears|gear|Commlink Accessories|Satellite Link</sourceid>
 						<name>Satellite Link</name>
 						<name_english>Satellite Link</name_english>
 						<category>Commlink Accessories</category>
@@ -3926,6 +3988,7 @@
 					<gear>
 						<guid>417db940-a8e0-45ae-a3fb-93858a815497</guid>
 						<parentguid>01588c37-bdb0-4951-be35-d4fce23b511d</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Analyze</sourceid>
 						<name>Analyze</name>
 						<name_english>Analyze</name_english>
 						<category>Matrix Programs</category>
@@ -3957,6 +4020,7 @@
 							<gear>
 								<guid>af1592d7-81be-48ad-bb6d-9779c74bb46f</guid>
 								<parentguid>417db940-a8e0-45ae-a3fb-93858a815497</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3990,6 +4054,7 @@
 							<gear>
 								<guid>78928533-871f-45ef-90b7-afe7e6be31f8</guid>
 								<parentguid>417db940-a8e0-45ae-a3fb-93858a815497</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4026,6 +4091,7 @@
 					<gear>
 						<guid>e6fe3aab-6068-4cc1-8e4e-2877ad4a0d16</guid>
 						<parentguid>01588c37-bdb0-4951-be35-d4fce23b511d</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Browse</sourceid>
 						<name>Browse</name>
 						<name_english>Browse</name_english>
 						<category>Matrix Programs</category>
@@ -4057,6 +4123,7 @@
 							<gear>
 								<guid>56f5d8a4-8bcf-402d-b659-3a86cbd01b9e</guid>
 								<parentguid>e6fe3aab-6068-4cc1-8e4e-2877ad4a0d16</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4090,6 +4157,7 @@
 							<gear>
 								<guid>17e0424c-3f02-4e19-a613-238c7f3f71cb</guid>
 								<parentguid>e6fe3aab-6068-4cc1-8e4e-2877ad4a0d16</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4126,6 +4194,7 @@
 					<gear>
 						<guid>e479cc8e-ce5e-485e-8aa2-60bf846093a0</guid>
 						<parentguid>01588c37-bdb0-4951-be35-d4fce23b511d</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Command</sourceid>
 						<name>Command</name>
 						<name_english>Command</name_english>
 						<category>Matrix Programs</category>
@@ -4157,6 +4226,7 @@
 							<gear>
 								<guid>56defc63-8538-4064-ae12-f00c8c424aef</guid>
 								<parentguid>e479cc8e-ce5e-485e-8aa2-60bf846093a0</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4190,6 +4260,7 @@
 							<gear>
 								<guid>12d928c6-b965-4e74-86e7-020f30d4c61d</guid>
 								<parentguid>e479cc8e-ce5e-485e-8aa2-60bf846093a0</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4226,6 +4297,7 @@
 					<gear>
 						<guid>78a56475-6175-4fb5-8f0a-f250f4fb32cc</guid>
 						<parentguid>01588c37-bdb0-4951-be35-d4fce23b511d</parentguid>
+						<sourceid>gears|gear|Matrix Programs|Edit</sourceid>
 						<name>Edit</name>
 						<name_english>Edit</name_english>
 						<category>Matrix Programs</category>
@@ -4257,6 +4329,7 @@
 							<gear>
 								<guid>59d30360-1c10-4ae6-b8b4-ad45907f79ea</guid>
 								<parentguid>78a56475-6175-4fb5-8f0a-f250f4fb32cc</parentguid>
+								<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4290,6 +4363,7 @@
 							<gear>
 								<guid>cac6acbf-cfc4-439d-8f11-2c081405889b</guid>
 								<parentguid>78a56475-6175-4fb5-8f0a-f250f4fb32cc</parentguid>
+								<sourceid>gears|gear|Program Options|Registration</sourceid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4329,6 +4403,7 @@
 			<gear>
 				<guid>dd5e6dd1-1d04-48da-bdb5-433e9e9a1bd1</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Custom Commlink</sourceid>
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -4365,6 +4440,7 @@
 					<gear>
 						<guid>89eb5aaf-cf9b-46a7-a9bd-ad2deaa6383d</guid>
 						<parentguid>dd5e6dd1-1d04-48da-bdb5-433e9e9a1bd1</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Custom Commlink OS</sourceid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -4396,6 +4472,7 @@
 							<gear>
 								<guid>ca2da067-7c9d-467c-b194-cf517c19a8f2</guid>
 								<parentguid>89eb5aaf-cf9b-46a7-a9bd-ad2deaa6383d</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|Firewall 1</sourceid>
 								<name>Firewall 1</name>
 								<name_english>Firewall 1</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -4429,6 +4506,7 @@
 							<gear>
 								<guid>c0d7e7ba-f2f9-4d93-b5a3-5282531f9ccc</guid>
 								<parentguid>89eb5aaf-cf9b-46a7-a9bd-ad2deaa6383d</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|System 1</sourceid>
 								<name>System 1</name>
 								<name_english>System 1</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -4468,6 +4546,7 @@
 			<gear>
 				<guid>8c4a2923-e929-49dc-9531-f39b53b2d244</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake License</sourceid>
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -4501,6 +4580,7 @@
 			<gear>
 				<guid>d842c5ff-5b5d-47ad-afae-d1ca6b8353da</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake SIN</sourceid>
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -4534,6 +4614,7 @@
 			<gear>
 				<guid>0ed365d3-2c4d-4095-82ff-f2090b267745</guid>
 				<parentguid />
+				<sourceid>gears|gear|Biotech|Medkit</sourceid>
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -4567,6 +4648,7 @@
 			<gear>
 				<guid>3b9681d9-962f-4063-ae61-d506add068a6</guid>
 				<parentguid />
+				<sourceid>gears|gear|Biotech|Medkit Supplies</sourceid>
 				<name>Medkit Supplies</name>
 				<name_english>Medkit Supplies</name_english>
 				<category>Biotech</category>
@@ -4600,6 +4682,7 @@
 			<gear>
 				<guid>0002a735-4f16-4f6d-acae-65e8f1ae4815</guid>
 				<parentguid />
+				<sourceid>gears|gear|Disguise|Nanopaste Disguise (Small Container)</sourceid>
 				<name>Nanopaste Disguise (Small Container)</name>
 				<name_english>Nanopaste Disguise (Small Container)</name_english>
 				<category>Disguise</category>
@@ -4633,6 +4716,7 @@
 			<gear>
 				<guid>96ee3204-f6fa-4418-a4db-907ef2bfba5f</guid>
 				<parentguid />
+				<sourceid>gears|gear|Slap Patches|Stimulant Patch</sourceid>
 				<name>Stimulant Patch</name>
 				<name_english>Stimulant Patch</name_english>
 				<category>Slap Patches</category>
@@ -4666,6 +4750,7 @@
 			<gear>
 				<guid>472a1017-9bb6-4d21-8734-d0e80ccfd00a</guid>
 				<parentguid />
+				<sourceid>gears|gear|Slap Patches|Tranq Patch</sourceid>
 				<name>Tranq Patch</name>
 				<name_english>Tranq Patch</name_english>
 				<category>Slap Patches</category>
@@ -4699,6 +4784,7 @@
 			<gear>
 				<guid>4553bc99-7b0a-4a77-93ab-825979c2c924</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Minigrenade: Fragmentation</sourceid>
 				<name>Minigrenade: Fragmentation</name>
 				<name_english>Minigrenade: Fragmentation</name_english>
 				<category>Ammunition</category>
@@ -4732,6 +4818,7 @@
 			<gear>
 				<guid>a684307e-317f-48b4-976d-9e3cebdca87a</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Minigrenade: High Explosive</sourceid>
 				<name>Minigrenade: High Explosive</name>
 				<name_english>Minigrenade: High Explosive</name_english>
 				<category>Ammunition</category>
@@ -4765,6 +4852,7 @@
 			<gear>
 				<guid>9cf85ad5-9fd3-48e7-b557-19549b48bbe2</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Minigrenade: Flash-Bang</sourceid>
 				<name>Minigrenade: Flash-Bang</name>
 				<name_english>Minigrenade: Flash-Bang</name_english>
 				<category>Ammunition</category>
@@ -4801,6 +4889,7 @@
 			<metamagic>
 				<guid>e0df1304-17ac-40d2-abd3-116aad44fc42</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Adept Centering</sourceid>
 				<name>Adept Centering</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -4810,6 +4899,7 @@
 			<metamagic>
 				<guid>edf760ba-3495-48e5-95fc-3f5cf8c08817</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Attunement (Item)</sourceid>
 				<name>Attunement (Item) (Motorcycle)</name>
 				<source>SM</source>
 				<page>54</page>
@@ -4819,6 +4909,7 @@
 			<metamagic>
 				<guid>bc2ae58a-f03d-4890-9a08-4398c4bce6aa</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Attunement (Item)</sourceid>
 				<name>Attunement (Item) (Pistol)</name>
 				<source>SM</source>
 				<page>54</page>
@@ -4828,6 +4919,7 @@
 			<metamagic>
 				<guid>15add532-f726-4ee7-afdb-ff6fc1aa7ae9</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Adept Centering</sourceid>
 				<name>Adept Centering</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -4837,6 +4929,7 @@
 			<metamagic>
 				<guid>8662537b-e89c-4165-8d42-ce61050ba92a</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Dragonspeech</sourceid>
 				<name>Dragonspeech</name>
 				<source>RW</source>
 				<page>210</page>
@@ -4846,6 +4939,7 @@
 			<metamagic>
 				<guid>3311f02d-15c1-4aaf-926e-c483d94934d7</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Flexible Signature</sourceid>
 				<name>Flexible Signature</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -4855,6 +4949,7 @@
 			<metamagic>
 				<guid>efec8ca6-887a-4652-a865-8eca00e6e0c8</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Infusion</sourceid>
 				<name>Infusion</name>
 				<source>SM</source>
 				<page>61</page>
@@ -4864,6 +4959,7 @@
 			<metamagic>
 				<guid>def054be-08f6-4bad-b106-7893f1fa76fc</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Masking</sourceid>
 				<name>Masking</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -4875,6 +4971,7 @@
 			<critterpower>
 				<guid>7f879626-8383-43cd-b091-6534785fa262</guid>
 				<parentguid />
+				<sourceid>powers|power|Shapeshifter|Shift (Drake)</sourceid>
 				<name>Shift (Drake)</name>
 				<extra />
 				<category>Shapeshifter</category>
@@ -4889,6 +4986,7 @@
 			<critterpower>
 				<guid>69d93f9e-211e-4b0f-806c-e3d40cb488bc</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Elemental Attack</sourceid>
 				<name>Elemental Attack</name>
 				<extra>Fire</extra>
 				<category>Paranormal</category>
@@ -4903,6 +5001,7 @@
 			<critterpower>
 				<guid>a38b13af-3750-4c72-b00d-3ac49a5f8d73</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Enhanced Senses</sourceid>
 				<name>Enhanced Senses</name>
 				<extra>Hearing, Low-Light Vision, Smell, Thermographic Sense</extra>
 				<category>Mundane</category>
@@ -4917,6 +5016,7 @@
 			<critterpower>
 				<guid>9ede3e7c-66a6-401b-b0bd-93166239e72c</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Hardened Armor</sourceid>
 				<name>Hardened Armor</name>
 				<extra>4</extra>
 				<category>Paranormal</category>
@@ -4931,6 +5031,7 @@
 			<critterpower>
 				<guid>f7de4f8a-c06b-4410-8407-a991e07c6a9f</guid>
 				<parentguid />
+				<sourceid>powers|power|Paranormal|Mystic Armor</sourceid>
 				<name>Mystic Armor</name>
 				<extra>4</extra>
 				<category>Paranormal</category>
@@ -4945,6 +5046,7 @@
 			<critterpower>
 				<guid>f57031f0-65b0-4cde-9890-2288e92a8a0e</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Natural Weapon</sourceid>
 				<name>Natural Weapon</name>
 				<extra>Bite/Claws (STR/2+2)P, AP 0</extra>
 				<category>Mundane</category>

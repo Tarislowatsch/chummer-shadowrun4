@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2027,6 +2029,7 @@
 			<weapon>
 				<guid>da62203c-daf9-4ab9-9f86-d1e483d94c6c</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Cyberware Blades|Spur</sourceid>
 				<name>Spur</name>
 				<name_english>Spur</name_english>
 				<category>Cyberware</category>
@@ -2066,6 +2069,7 @@
 			<weapon>
 				<guid>870d8550-bdbc-4033-bbb6-2a3bd69ef2cd</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Remington Roomsweeper</sourceid>
 				<name>Remington Roomsweeper</name>
 				<name_english>Remington Roomsweeper</name_english>
 				<category>Heavy Pistols</category>
@@ -2107,6 +2111,7 @@
 			<cyberware>
 				<guid>ec26c54e-dd28-49dd-bf7f-dac0b1895f65</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Dermal Plating</sourceid>
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2129,6 +2134,7 @@
 			<cyberware>
 				<guid>58a60f03-49ce-47e0-9234-90a6d344f73e</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Cyberweapon|Spur</sourceid>
 				<name>Spur</name>
 				<category>Cyberweapon</category>
 				<ess>0.3</ess>
@@ -2155,6 +2161,7 @@
 			<gear>
 				<guid>108f096d-4afa-435c-8504-14d070e9a0e6</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Meta Link</sourceid>
 				<name>Meta Link</name>
 				<name_english>Meta Link</name_english>
 				<category>Commlink</category>
@@ -2191,6 +2198,7 @@
 					<gear>
 						<guid>635f2c72-e5ee-4242-bd3b-c4dceeaf33ff</guid>
 						<parentguid>108f096d-4afa-435c-8504-14d070e9a0e6</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Renraku Ichi</sourceid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>
@@ -2227,6 +2235,7 @@
 			<gear>
 				<guid>e8da7944-1bdf-441e-bb99-a981772e00de</guid>
 				<parentguid />
+				<sourceid>gears|gear|Compounds|Molotov Cocktail</sourceid>
 				<name>Molotov Cocktail</name>
 				<name_english>Molotov Cocktail</name_english>
 				<category>Compounds</category>
@@ -2260,6 +2269,7 @@
 			<gear>
 				<guid>396f64e0-608c-41b2-9ec6-0724eb7cbff5</guid>
 				<parentguid />
+				<sourceid>gears|gear|Drugs|Cram</sourceid>
 				<name>Cram</name>
 				<name_english>Cram</name_english>
 				<category>Drugs</category>
@@ -2293,6 +2303,7 @@
 			<gear>
 				<guid>266f9cb6-117b-4f63-b31a-41858e7a1b9f</guid>
 				<parentguid />
+				<sourceid>gears|gear|Drugs|Jazz</sourceid>
 				<name>Jazz</name>
 				<name_english>Jazz</name_english>
 				<category>Drugs</category>

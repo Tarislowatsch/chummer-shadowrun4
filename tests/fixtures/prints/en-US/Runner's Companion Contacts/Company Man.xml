@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Ork</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>0</movementswim>
@@ -2120,6 +2122,7 @@
 			<cyberware>
 				<guid>64f44e42-fa7f-4357-9424-4723ee8b64d3</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Skillwires</sourceid>
 				<name>Skillwires</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2142,6 +2145,7 @@
 			<cyberware>
 				<guid>baa33532-31ac-4920-b98c-04df863707c8</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Synaptic Booster</sourceid>
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>1</ess>
@@ -2164,6 +2168,7 @@
 			<cyberware>
 				<guid>0c2a950b-7b8f-4abd-895f-79d7941ec0a2</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Synthacardium</sourceid>
 				<name>Synthacardium</name>
 				<category>Basic</category>
 				<ess>0.2</ess>

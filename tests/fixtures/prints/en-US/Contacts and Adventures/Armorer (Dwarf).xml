@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Dwarf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>8/20, Swim: 4</movement>
 		<movementwalk>8/20</movementwalk>
 		<movementswim>4</movementswim>
@@ -2143,6 +2145,7 @@
 			<cyberware>
 				<guid>62371079-e35e-4ab1-a012-cca7ead12fb3</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Olfactory Booster</sourceid>
 				<name>Olfactory Booster</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2165,6 +2168,7 @@
 			<cyberware>
 				<guid>b6daba3f-d000-49f2-94ad-05226e1b976d</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Reaction Enhancers</sourceid>
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.3</ess>
@@ -2187,6 +2191,7 @@
 			<cyberware>
 				<guid>50445f13-fdec-4024-be5e-817a7a594518</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 				<name>Smartlink</name>
 				<category>Eyeware</category>
 				<ess>0.1</ess>
