@@ -12,7 +12,7 @@ namespace Chummer
 	public static class CharacterPrint
 	{
 		// Goes up with every change to the document, see docs/EXPORT-FORMAT.md.
-		public const int SchemaVersion = 6;
+		public const int SchemaVersion = 7;
 
 		/// <summary>
 		/// The print document of the characters as text.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="6" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -3362,6 +3362,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
+				<ammooptions />
 				<conceal>+0</conceal>
 				<avail>0</avail>
 				<avail_english>0</avail_english>
@@ -3381,14 +3382,23 @@
 				</ranges>
 				<currentammo />
 				<currentammo_english />
+				<activeammoslot>1</activeammoslot>
 				<ammoslot1 />
 				<ammoslot1_english />
+				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
+				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
+				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
+				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>7</dicepool>
 				<notes />
 			</weapon>
@@ -3412,6 +3422,18 @@
 				<rc>1</rc>
 				<ammo>10(m)/10(c)</ammo>
 				<ammo_english>10(m)/10(c)</ammo_english>
+				<ammooptions>
+					<ammooption>
+						<count>1</count>
+						<rounds>10</rounds>
+						<feed>m</feed>
+					</ammooption>
+					<ammooption>
+						<count>1</count>
+						<rounds>10</rounds>
+						<feed>c</feed>
+					</ammooption>
+				</ammooptions>
 				<conceal>+0</conceal>
 				<avail>0</avail>
 				<avail_english>0</avail_english>
@@ -3431,14 +3453,23 @@
 				</ranges>
 				<currentammo>Ammo: Regular Ammo</currentammo>
 				<currentammo_english>Ammo: Regular Ammo</currentammo_english>
+				<activeammoslot>1</activeammoslot>
 				<ammoslot1>Ammo: Regular Ammo</ammoslot1>
 				<ammoslot1_english>Ammo: Regular Ammo</ammoslot1_english>
+				<ammoslot1_guid>1d4e9803-de52-483d-9989-ecf7b2714686</ammoslot1_guid>
+				<ammoslot1_remaining>10</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
+				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
+				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
+				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>0</dicepool>
 				<notes />
 			</weapon>
@@ -3462,6 +3493,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
+				<ammooptions />
 				<conceal>+0</conceal>
 				<avail>0</avail>
 				<avail_english>0</avail_english>
@@ -3481,14 +3513,23 @@
 				</ranges>
 				<currentammo />
 				<currentammo_english />
+				<activeammoslot>1</activeammoslot>
 				<ammoslot1 />
 				<ammoslot1_english />
+				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
+				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
+				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
+				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>7 (9)</dicepool>
 				<notes />
 			</weapon>
@@ -3512,6 +3553,13 @@
 				<rc>4</rc>
 				<ammo>32(d)</ammo>
 				<ammo_english>32(d)</ammo_english>
+				<ammooptions>
+					<ammooption>
+						<count>1</count>
+						<rounds>32</rounds>
+						<feed>d</feed>
+					</ammooption>
+				</ammooptions>
 				<conceal>+6</conceal>
 				<avail>18R</avail>
 				<avail_english>18R</avail_english>
@@ -3593,14 +3641,23 @@
 				</ranges>
 				<currentammo>Ammo: Regular Ammo</currentammo>
 				<currentammo_english>Ammo: Regular Ammo</currentammo_english>
+				<activeammoslot>1</activeammoslot>
 				<ammoslot1>Ammo: Regular Ammo</ammoslot1>
 				<ammoslot1_english>Ammo: Regular Ammo</ammoslot1_english>
+				<ammoslot1_guid>40332dc3-f89b-4026-a4b8-ae3d900a904f</ammoslot1_guid>
+				<ammoslot1_remaining>32</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
+				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
+				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
+				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3624,6 +3681,13 @@
 				<rc>2</rc>
 				<ammo>32(c)</ammo>
 				<ammo_english>32(c)</ammo_english>
+				<ammooptions>
+					<ammooption>
+						<count>1</count>
+						<rounds>32</rounds>
+						<feed>c</feed>
+					</ammooption>
+				</ammooptions>
 				<conceal>+4</conceal>
 				<avail>5R</avail>
 				<avail_english>5R</avail_english>
@@ -3687,14 +3751,23 @@
 				</ranges>
 				<currentammo>Ammo: Regular Ammo</currentammo>
 				<currentammo_english>Ammo: Regular Ammo</currentammo_english>
+				<activeammoslot>1</activeammoslot>
 				<ammoslot1>Ammo: Regular Ammo</ammoslot1>
 				<ammoslot1_english>Ammo: Regular Ammo</ammoslot1_english>
+				<ammoslot1_guid>21f9c115-6178-4a63-83bc-5c917d36cd4d</ammoslot1_guid>
+				<ammoslot1_remaining>32</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
+				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
+				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
+				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
 				<notes />
 			</weapon>
@@ -3718,6 +3791,7 @@
 				<rc>1</rc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
+				<ammooptions />
 				<conceal>-2</conceal>
 				<avail>0</avail>
 				<avail_english>0</avail_english>
@@ -3737,14 +3811,23 @@
 				</ranges>
 				<currentammo />
 				<currentammo_english />
+				<activeammoslot>1</activeammoslot>
 				<ammoslot1 />
 				<ammoslot1_english />
+				<ammoslot1_guid />
+				<ammoslot1_remaining>0</ammoslot1_remaining>
 				<ammoslot2 />
 				<ammoslot2_english />
+				<ammoslot2_guid />
+				<ammoslot2_remaining>0</ammoslot2_remaining>
 				<ammoslot3 />
 				<ammoslot3_english />
+				<ammoslot3_guid />
+				<ammoslot3_remaining>0</ammoslot3_remaining>
 				<ammoslot4 />
 				<ammoslot4_english />
+				<ammoslot4_guid />
+				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>7</dicepool>
 				<notes />
 			</weapon>

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
@@ -590,6 +591,7 @@ namespace Chummer
 			objWriter.WriteElementString("rc", TotalRC);
 			objWriter.WriteElementString("ammo", CalculatedAmmo());
 			objWriter.WriteElementString("ammo_english", CalculatedAmmo(true));
+			PrintAmmoOptions(objWriter);
 			objWriter.WriteElementString("conceal", CalculatedConcealability());
 			if (objGear != null)
 			{
@@ -651,11 +653,12 @@ namespace Chummer
 			else if (_intActiveAmmoSlot == 4)
 				guiAmmo = _guiAmmoLoaded4;
 
-			PrintAmmo(objWriter, "currentammo", guiAmmo);
-			PrintAmmo(objWriter, "ammoslot1", _guiAmmoLoaded);
-			PrintAmmo(objWriter, "ammoslot2", _guiAmmoLoaded2);
-			PrintAmmo(objWriter, "ammoslot3", _guiAmmoLoaded3);
-			PrintAmmo(objWriter, "ammoslot4", _guiAmmoLoaded4);
+			PrintAmmo(objWriter, "currentammo", FindAmmo(guiAmmo));
+			objWriter.WriteElementString("activeammoslot", _intActiveAmmoSlot.ToString());
+			PrintAmmoSlot(objWriter, "ammoslot1", _guiAmmoLoaded, _intAmmoRemaining);
+			PrintAmmoSlot(objWriter, "ammoslot2", _guiAmmoLoaded2, _intAmmoRemaining2);
+			PrintAmmoSlot(objWriter, "ammoslot3", _guiAmmoLoaded3, _intAmmoRemaining3);
+			PrintAmmoSlot(objWriter, "ammoslot4", _guiAmmoLoaded4, _intAmmoRemaining4);
 
 			objWriter.WriteElementString("dicepool", DicePool);
 
@@ -665,24 +668,56 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Writes the name of Ammo from the character or Vehicle, empty if there is none.
+		/// Writes each way to feed the Weapon, such as 2, 50 and d for 2x50(d).
 		/// </summary>
-		/// <param name="strElement">Name of the element.</param>
-		/// <param name="guiAmmo">InternalId of the Ammo to find.</param>
-		private void PrintAmmo(XmlTextWriter objWriter, string strElement, Guid guiAmmo)
+		private void PrintAmmoOptions(XmlTextWriter objWriter)
 		{
-			Gear objAmmo = null;
-			if (guiAmmo != Guid.Empty)
+			objWriter.WriteStartElement("ammooptions");
+			foreach (string strOption in Regex.Split(CalculatedAmmo(true), @" or | \+ |/").Where(strOption => strOption != "" && strOption != "0"))
 			{
-				CommonFunctions objFunctions = new CommonFunctions(_objCharacter);
-				objAmmo = objFunctions.FindGear(guiAmmo.ToString(), _objCharacter.Gear);
-				if (objAmmo == null)
-				{
-					Vehicle objVehicle;
-					objAmmo = objFunctions.FindVehicleGear(guiAmmo.ToString(), _objCharacter.Vehicles, out objVehicle);
-				}
+				// - old saves have the number of clips at the end: 10(ml)x4
+				// - a feed without a number has no parentheses: belt
+				Match objOption = Regex.Match(strOption, @"^(?:(?<count>\d+)x)?(?:(?<rounds>\d+)(?:\((?<feed>\w+)\))?|(?<feed>.+?))(?:x(?<count>\d+))?$");
+				string strFeed = objOption.Groups["feed"].Value;
+				objWriter.WriteStartElement("ammooption");
+				objWriter.WriteElementString("count", objOption.Groups["count"].Success ? objOption.Groups["count"].Value : "1");
+				objWriter.WriteElementString("rounds", objOption.Groups["rounds"].Value);
+				objWriter.WriteElementString("feed", strFeed == "external" ? "external source" : strFeed);
+				objWriter.WriteEndElement();
 			}
+			objWriter.WriteEndElement();
+		}
 
+		/// <summary>
+		/// Writes the name and the guid of the Ammo in a slot, empty if the print does not have it, and the rounds left.
+		/// </summary>
+		private void PrintAmmoSlot(XmlTextWriter objWriter, string strElement, Guid guiAmmo, int intRemaining)
+		{
+			Gear objAmmo = FindAmmo(guiAmmo);
+			PrintAmmo(objWriter, strElement, objAmmo);
+			objWriter.WriteElementString(strElement + "_guid", objAmmo == null ? "" : objAmmo.InternalId);
+			objWriter.WriteElementString(strElement + "_remaining", intRemaining.ToString());
+		}
+
+		/// <summary>
+		/// Finds Ammo of the character or a Vehicle, null if there is none.
+		/// </summary>
+		private Gear FindAmmo(Guid guiAmmo)
+		{
+			if (guiAmmo == Guid.Empty)
+				return null;
+
+			CommonFunctions objFunctions = new CommonFunctions(_objCharacter);
+			Vehicle objVehicle;
+			return objFunctions.FindGear(guiAmmo.ToString(), _objCharacter.Gear)
+				?? objFunctions.FindVehicleGear(guiAmmo.ToString(), _objCharacter.Vehicles, out objVehicle);
+		}
+
+		/// <summary>
+		/// Writes the name of Ammo, empty if there is none.
+		/// </summary>
+		private static void PrintAmmo(XmlTextWriter objWriter, string strElement, Gear objAmmo)
+		{
 			objWriter.WriteTranslated(strElement, objAmmo == null ? "" : objAmmo.DisplayNameShort, objAmmo == null ? "" : objAmmo.Name);
 		}
 		#endregion

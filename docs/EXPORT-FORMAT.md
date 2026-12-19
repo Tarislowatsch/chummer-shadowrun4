@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="6" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -103,6 +103,35 @@ exactly one.
 - **`drainattributes`** in `character` holds the attributes of the drain or fading
   test, such as `WIL + CHA`, without the value that `drain` adds.
 - **A character without a name** has a text in the program language as `name`.
+
+## Ammunition of a weapon
+
+`ammooptions` holds the parts of `ammo_english`, one `ammooption` per way to feed
+the weapon. `2x50(d) or belt` gives two of them.
+
+| Element | Meaning |
+| --- | --- |
+| `count` | number of clips or barrels, `1` for most weapons |
+| `rounds` | rounds or charges in each of them, empty when the data files name no number |
+| `feed` | code of the feed, see below |
+
+- **`feed`** is `b` break action, `c` clip, `cy` cylinder, `d` drum, `m` internal
+  magazine, `ml` muzzle loader, `battery`, `belt`, `box`, `external source`,
+  `Energy` or `Special`. It is empty when the data files have the number alone.
+- **The options are alternatives**, except `Energy`: that weapon needs its clip and
+  the energy.
+- **No option** means that the weapon uses no ammunition, such as a sword.
+- **`activeammoslot`** is the number of the slot `currentammo` comes from. It is not
+  saved: after loading a character it is `1`.
+- **`ammoslot1_guid` to `ammoslot4_guid`** are the `guid` of the `gear` loaded in
+  the slot. They are empty when the slot is empty or the gear is gone, so the gear
+  is always in the same print.
+- **`ammoslot1_remaining` to `ammoslot4_remaining`** are the rounds left in the slot.
+  A slot can have rounds without a `guid`, such as one fed by an external source.
+- **Loaded rounds and `qty`.** Reloading takes the rounds out of the `qty` of the
+  ammunition. A full `Spare Clip` is different: the `qty` of the clip goes down by
+  one, and the `qty` of the ammunition in it stays, as it counts per clip. The
+  `guid` of the slot still names the ammunition. See also the known exceptions.
 
 ## Spells
 
@@ -422,6 +451,12 @@ has the `sourceguid`.
 - **`dicepool` of an exotic weapon** can be too low if the specialization of the
   skill was saved in another program language than the one of the print. The
   weapon then does not find its skill.
+- **Loaded rounds can be counted twice.** If ammunition lies in a container other
+  than a `Spare Clip` and all of it is loaded at once, its `qty` does not go down.
+- **Two feeds separated by `/`**, such as `10(c)/15(c)`: a modification that
+  changes the number of rounds changes the first one only. `Additional Clip`
+  changes the `count` of the first one only, also with `or`: `2x30(c) or 45(c)`.
+  `ammo` and `ammooptions` both show that.
 
 ## Versions
 
@@ -433,3 +468,4 @@ has the `sourceguid`.
 | 4 | `improvements` |
 | 5 | an `_english` element next to every translated field but those of spells, `drainattributes`; the Living Persona is the same in every program language |
 | 6 | in `spell` an `_english` element next to every translated field, `rangecode`, `area`, `drainbase`, `drainoffset`, `limited` and `extended` |
+| 7 | in `weapon` `ammooptions`, `activeammoslot`, `ammoslot1_guid` to `ammoslot4_guid` and `ammoslot1_remaining` to `ammoslot4_remaining` |
