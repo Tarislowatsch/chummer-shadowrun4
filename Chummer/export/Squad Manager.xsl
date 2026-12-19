@@ -597,8 +597,8 @@
 								</Amount>
 								<xsl:element name="DV">
 									<xsl:choose>
-										<xsl:when test="count(weaponbonus/damage_english) &gt; 0">
-											<xsl:value-of select="weaponbonus/damage_english" />
+										<xsl:when test="count(weaponbonus/damage) &gt; 0">
+											<xsl:value-of select="weaponbonus/damage" />
 										</xsl:when>
 										<xsl:when test="count(weaponbonus/damagereplace) &gt; 0">
 											<xsl:attribute name="isFixed">true</xsl:attribute>
@@ -629,7 +629,7 @@
 										<xsl:otherwise>0</xsl:otherwise>
 									</xsl:choose>
 								</AP>
-								<xsl:if test="count(weaponbonus/damgereplace) + count(weaponbonus/damagetype) &gt; 0">
+								<xsl:if test="count(weaponbonus/damagereplace) + count(weaponbonus/damagetype) &gt; 0">
 									<ChangeDamage>
 										<xsl:choose>
 											<xsl:when test="contains(weaponbonus/damagetype, 'S')">changeToStun</xsl:when>

@@ -84,6 +84,27 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.True(found > 50, "Only " + found + " gear entries change a weapon");
 		}
 
+		// - DV, AP, ChangeDamage and Damage of the exported ammunition
+		// - the stylesheet reads the block, not the flat fields
+		[Theory]
+		[InlineData("<damage>1</damage><ap>-1</ap>", "1 -1  Bullets")]
+		[InlineData("<damage>2</damage><damagetype>P(f)</damagetype><ap>5</ap>", "2 5 changeToPhysical FlechetteOnly")]
+		[InlineData("<damagereplace>6S(e)</damagereplace><apreplace>-half</apreplace>", "6 0 changeToStun Electrical")]
+		public void TheSquadManagerGetsTheWeaponBonus(string block, string expected)
+		{
+			Character character = Fixtures.Load(@"examples\Street Samurai.chum", new RecordingMugshotStore());
+			character.Gear.Clear();
+			character.Gear.Add(new Gear(character) { Name = "Ammo: Test", Category = "Ammunition", WeaponBonus = Node("<weaponbonus>" + block + "</weaponbonus>") });
+			XmlDocument print = new XmlDocument();
+			print.LoadXml(Fixtures.PrintLoaded(character));
+
+			XmlDocument export = new XmlDocument();
+			export.LoadXml(ExportStylesheet.Transform(Path.Combine(Fixtures.RepoRoot, "Chummer", "export", "Squad Manager.xsl"), print));
+
+			Assert.Equal(expected, string.Join(" ", new[] { "DV", "AP", "ChangeDamage", "Damage" }.Select(field =>
+				export.SelectSingleNode("//*[local-name() = 'Ammunition']/*[local-name() = '" + field + "']")?.InnerText)));
+		}
+
 		private static void AssertFlatFieldsAgree(XmlNode gear)
 		{
 			XmlNode block = gear["weaponbonus"];
