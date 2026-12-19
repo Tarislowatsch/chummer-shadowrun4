@@ -12,18 +12,14 @@ namespace Chummer
 	/// <summary>
 	/// A piece of Cyberware.
 	/// </summary>
-	public class Cyberware
+	public class Cyberware : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strCategory = "";
 		private string _strLimbSlot = "";
 		private string _strESS = "";
 		private string _strCapacity = "";
 		private string _strAvail = "";
 		private string _strCost = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private int _intRating = 0;
 		private int _intMinRating = 0;
 		private int _intMaxRating = 0;
@@ -37,7 +33,6 @@ namespace Chummer
 		private XmlNode _nodBonus;
 		private XmlNode _nodAllowGear;
 		private Improvement.ImprovementSource _objImprovementSource = Improvement.ImprovementSource.Cyberware;
-		private string _strNotes = "";
 		private int _intEssenceDiscount = 0;
 		private string _strAltName = "";
 		private string _strAltCategory = "";
@@ -45,8 +40,6 @@ namespace Chummer
 		private string _strForceGrade = "";
 		private bool _blnDiscountCost = false;
 		private Cyberware _objParent;
-
-		private readonly Character _objCharacter;
 
 		#region Helper Methods
 		/// <summary>
@@ -79,11 +72,8 @@ namespace Chummer
 		#endregion
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Cyberware(Character objCharacter)
+		public Cyberware(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new piece of Cyberware.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Cyberware from an XmlNode and return the TreeNodes for it.
@@ -576,24 +566,16 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("cyberware");
 			if (_strLimbSlot == "")
-				objWriter.WriteElementString("name", DisplayNameShort);
+				PrintHeader(objWriter, DisplayNameShort);
 			else
-				objWriter.WriteElementString("name", DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")");
+				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")");
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("ess", CalculatedESS.ToString());
 			objWriter.WriteElementString("capacity", _strCapacity);
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
-			try
-			{
-				objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			}
-			catch
-			{
-				objWriter.WriteElementString("source", _strSource);
-			}
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("rating", _intRating.ToString());
 			objWriter.WriteElementString("minrating", _intMinRating.ToString());
 			objWriter.WriteElementString("maxrating", _intMaxRating.ToString());
@@ -632,24 +614,12 @@ namespace Chummer
 				objChild.Print(objWriter);
 			}
 			objWriter.WriteEndElement();
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this piece of Cyberware in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
 		/// <summary>
 		/// Guid of a Cyberware Weapon.
 		/// </summary>
@@ -707,21 +677,6 @@ namespace Chummer
 			set
 			{
 				_objImprovementSource = value;
-			}
-		}
-
-		/// <summary>
-		/// Cyberware name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
 			}
 		}
 
@@ -892,24 +847,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -1049,21 +989,6 @@ namespace Chummer
 			get
 			{
 				return _lstGear;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

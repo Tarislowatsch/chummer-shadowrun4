@@ -11,21 +11,12 @@ namespace Chummer
 	/// <summary>
 	/// A Martial Art Maneuver.
 	/// </summary>
-	public class MartialArtManeuver
+	public class MartialArtManeuver : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
-		private string _strSource = "";
-		private string _strPage = "";
-		private string _strNotes = "";
-		private readonly Character _objCharacter;
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public MartialArtManeuver(Character objCharacter)
+		public MartialArtManeuver(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Martial Art Maneuver.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Martial Art Maneuver from an XmlNode and return the TreeNodes for it.
@@ -82,42 +73,14 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("martialartmaneuver");
-			objWriter.WriteElementString("name", DisplayNameShort);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintHeader(objWriter, DisplayNameShort);
+			PrintSource(objWriter);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this Martial Art Maneuver in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
-			}
-		}
-
 		/// <summary>
 		/// The name of the object as it should be displayed on printouts (translated name only).
 		/// </summary>
@@ -156,24 +119,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Page.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -198,20 +146,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
-			}
-		}
 		#endregion
 	}
 }

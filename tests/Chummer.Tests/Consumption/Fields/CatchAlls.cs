@@ -48,7 +48,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "CommonFunctions", 2 },
 				{ "Contact", 7 },
 				{ "CritterPower", 4 },
-				{ "Cyberware", 23 },
+				{ "Cyberware", 22 },
 				{ "ExpenseLogEntry", 2 },
 				{ "Gear", 45 },
 				{ "GlobalOptions", 12 },

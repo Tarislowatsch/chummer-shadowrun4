@@ -12,10 +12,8 @@ namespace Chummer
 	/// <summary>
 	/// A Weapon.
 	/// </summary>
-	public class Weapon
+	public class Weapon : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strCategory = "";
 		private string _strType = "";
 		private int _intReach = 0;
@@ -39,8 +37,6 @@ namespace Chummer
 		private int _intCost = 0;
 		private string _strRange = "";
 		private double _dblRangeMultiplier = 1;
-		private string _strSource = "";
-		private string _strPage = "";
 		private string _strWeaponName = "";
 		private int _intFullBurst = 10;
 		private int _intSuppressive = 20;
@@ -49,7 +45,6 @@ namespace Chummer
 		private List<Weapon> _lstUnderbarrel = new List<Weapon>();
 		private bool _blnUnderbarrel = false;
 		private bool _blnVehicleMounted = false;
-		private string _strNotes = "";
 		private string _strAltName = "";
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
@@ -62,14 +57,9 @@ namespace Chummer
 		private bool _blnDiscountCost = false;
 		private bool _blnRequireAmmo = true;
 
-		private readonly Character _objCharacter;
-
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Weapon(Character objCharacter)
+		public Weapon(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Weapon.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Weapon from an XmlNode and return the TreeNodes for it.
@@ -586,7 +576,7 @@ namespace Chummer
 			Gear objGear = objFunctions.FindGearByWeaponID(_guiID.ToString(), _objCharacter.Gear);
 
 			objWriter.WriteStartElement("weapon");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
@@ -613,8 +603,7 @@ namespace Chummer
 				objWriter.WriteElementString("cost", TotalCost.ToString());
 				objWriter.WriteElementString("owncost", OwnCost.ToString());
 			}
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("weaponname", _strWeaponName);
 			objWriter.WriteElementString("location", _strLocation);
 			if (_lstAccessories.Count > 0)
@@ -670,8 +659,7 @@ namespace Chummer
 
 			objWriter.WriteElementString("dicepool", DicePool);
 
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 
 			objWriter.WriteEndElement();
 		}
@@ -751,17 +739,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Internal identifier which will be used to identify this Weapon.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
 		public string DisplayNameShort
 		{
 			get
@@ -789,21 +766,6 @@ namespace Chummer
 				}
 
 				return strReturn;
-			}
-		}
-
-		/// <summary>
-		/// Name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
 			}
 		}
 
@@ -1189,24 +1151,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -1234,21 +1181,6 @@ namespace Chummer
 			set
 			{
 				_strLocation = value;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

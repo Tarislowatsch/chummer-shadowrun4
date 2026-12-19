@@ -12,10 +12,8 @@ namespace Chummer
 	/// <summary>
 	/// Weapon Accessory.
 	/// </summary>
-	public class WeaponAccessory
+	public class WeaponAccessory : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strMount = "";
 		private string _strRC = "";
 		private int _intRCGroup = 0;
@@ -24,10 +22,6 @@ namespace Chummer
 		private string _strCost = "";
 		private bool _blnIncludedInWeapon = false;
 		private bool _blnInstalled = true;
-		private string _strSource = "";
-		private string _strPage = "";
-		private string _strNotes = "";
-		private readonly Character _objCharacter;
 		private string _strAltName = "";
 		private string _strAltPage = "";
 		private XmlNode _nodAllowGear;
@@ -37,11 +31,8 @@ namespace Chummer
 		private string _strDicePool = "";
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public WeaponAccessory(Character objCharacter)
+		public WeaponAccessory(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Weapon.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Weapon Accessory from an XmlNode and return the TreeNodes for it.
@@ -268,7 +259,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("accessory");
-			objWriter.WriteElementString("name", DisplayName);
+			PrintHeader(objWriter, DisplayName);
 			objWriter.WriteElementString("mount", _strMount);
 			objWriter.WriteElementString("rc", _strRC);
 			objWriter.WriteElementString("conceal", _intConceal.ToString());
@@ -276,8 +267,7 @@ namespace Chummer
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			objWriter.WriteElementString("included", _blnIncludedInWeapon.ToString());
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			if (_lstGear.Count > 0)
 			{
 				objWriter.WriteStartElement("gears");
@@ -303,39 +293,12 @@ namespace Chummer
 				}
 				objWriter.WriteEndElement();
 			}
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this Weapon.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
-			}
-		}
-
 		/// <summary>
 		/// The name of the object as it should appear on printouts (translated name only).
 		/// </summary>
@@ -455,24 +418,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -515,21 +463,6 @@ namespace Chummer
 			set
 			{
 				_blnInstalled = value;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

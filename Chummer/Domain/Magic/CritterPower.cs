@@ -11,30 +11,21 @@ namespace Chummer
 	/// <summary>
 	/// A Critter Power.
 	/// </summary>
-	public class CritterPower
+	public class CritterPower : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strCategory = "";
 		private string _strType = "";
 		private string _strAction = "";
 		private string _strRange = "";
 		private string _strDuration = "";
 		private string _strExtra = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private double _dblPowerPoints = 0.0;
 		private XmlNode _nodBonus;
-		private string _strNotes = "";
-		private readonly Character _objCharacter;
 		private bool _blnCountTowardsLimit = true;
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public CritterPower(Character objCharacter)
+		public CritterPower(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Power.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Critter Power from an XmlNode and return the TreeNodes for it.
@@ -154,48 +145,20 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("critterpower");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("type", DisplayType);
 			objWriter.WriteElementString("action", DisplayAction);
 			objWriter.WriteElementString("range", DisplayRange);
 			objWriter.WriteElementString("duration", DisplayDuration);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintSource(objWriter);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this Critter Power in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Power's name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
-			}
-		}
-
 		/// <summary>
 		/// The name of the object as it should be displayed on printouts (translated name only).
 		/// </summary>
@@ -265,24 +228,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -543,21 +491,6 @@ namespace Chummer
 			set
 			{
 				_dblPowerPoints = value;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

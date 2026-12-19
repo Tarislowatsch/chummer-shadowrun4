@@ -11,22 +11,16 @@ namespace Chummer
 	/// <summary>
 	/// A Quality.
 	/// </summary>
-	public class Quality
+	public class Quality : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strExtra = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private string _strMutant = "";
-		private string _strNotes = "";
 		private bool _blnContributeToLimit = true;
 		private bool _blnPrint = true;
 		private int _intBP = 0;
 		private QualityType _objQualityType = QualityType.Positive;
 		private QualitySource _objQualitySource = QualitySource.Selected;
 		private XmlNode _nodBonus;
-		private readonly Character _objCharacter;
 		private string _strAltName = "";
 		private string _strAltPage = "";
 		private Guid _guiWeaponID = new Guid();
@@ -66,11 +60,8 @@ namespace Chummer
 		#endregion
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Quality(Character objCharacter)
+		public Quality(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Quality.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// <summary>
@@ -254,7 +245,7 @@ namespace Chummer
 			if (_blnPrint)
 			{
 				objWriter.WriteStartElement("quality");
-				objWriter.WriteElementString("name", DisplayNameShort);
+				PrintHeader(objWriter, DisplayNameShort);
 				objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 				objWriter.WriteElementString("bp", _intBP.ToString());
 				string strQualityType = _objQualityType.ToString();
@@ -272,27 +263,14 @@ namespace Chummer
 				objWriter.WriteElementString("qualitytype", strQualityType);
 				objWriter.WriteElementString("qualitytype_english", _objQualityType.ToString());
 				objWriter.WriteElementString("qualitysource", _objQualitySource.ToString());
-				objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-				objWriter.WriteElementString("page", Page);
-				if (_objCharacter.Options.PrintNotes)
-					objWriter.WriteElementString("notes", _strNotes);
+				PrintSource(objWriter);
+				PrintNotes(objWriter);
 				objWriter.WriteEndElement();
 			}
 		}
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this Quality in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
 		/// <summary>
 		/// Guid of a Weapon.
 		/// </summary>
@@ -305,21 +283,6 @@ namespace Chummer
 			set
 			{
 				_guiWeaponID = Guid.Parse(value);
-			}
-		}
-
-		/// <summary>
-		/// Quality's name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
 			}
 		}
 
@@ -339,24 +302,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -583,20 +531,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
-			}
-		}
 		#endregion
 	}
 }

@@ -12,18 +12,14 @@ namespace Chummer
 	/// <summary>
 	/// Weapon Modification.
 	/// </summary>
-	public class WeaponMod
+	public class WeaponMod : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private int _intSlots = 0;
 		private string _strCost = "";
 		private string _strRC = "";
 		private int _intRCGroup = 0;
 		private int _intConceal = 0;
 		private string _strAvail = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private string _strAddMode = "";
 		private int _intAmmoBonus = 0;
 		private string _strAmmoReplace = "";
@@ -38,8 +34,6 @@ namespace Chummer
 		private string _strDicePool = "";
 		private bool _blnIncludedInWeapon = false;
 		private bool _blnInstalled = true;
-		private string _strNotes = "";
-		private readonly Character _objCharacter;
 		private string _strAltName = "";
 		private string _strAltPage = "";
 		private string _strExtra = "";
@@ -47,11 +41,8 @@ namespace Chummer
 		private Weapon _objParent;
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public WeaponMod(Character objCharacter)
+		public WeaponMod(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Mod.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Weapon Modification from an XmlNode and return the TreeNodes for it.
@@ -391,7 +382,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("weaponmod");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("slots", _intSlots.ToString());
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("rc", _strRC);
@@ -399,41 +390,13 @@ namespace Chummer
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			objWriter.WriteElementString("included", _blnIncludedInWeapon.ToString());
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintSource(objWriter);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this VehicleWeaponMod.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
-			}
-		}
-
 		/// <summary>
 		/// Slots used by the Mod.
 		/// </summary>
@@ -521,24 +484,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -671,21 +619,6 @@ namespace Chummer
 			set
 			{
 				_intRating = value;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

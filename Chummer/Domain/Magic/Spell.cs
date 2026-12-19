@@ -11,10 +11,8 @@ namespace Chummer
 	/// <summary>
 	/// A Magician Spell.
 	/// </summary>
-	public class Spell
+	public class Spell : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private string _strDescriptors = "";
 		private string _strCategory = "";
 		private string _strType = "";
@@ -22,23 +20,16 @@ namespace Chummer
 		private string _strDamage = "";
 		private string _strDuration = "";
 		private string _strDV = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private string _strExtra = "";
 		private bool _blnLimited = false;
 		private bool _blnExtended = false;
-		private string _strNotes = "";
-		private readonly Character _objCharacter;
 		private string _strAltName = "";
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Spell(Character objCharacter)
+		public Spell(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Spell.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Spell from an XmlNode and return the TreeNodes for it.
@@ -213,9 +204,9 @@ namespace Chummer
 		{
 			objWriter.WriteStartElement("spell");
 			if (_blnLimited)
-				objWriter.WriteElementString("name", DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_SpellLimited") + ")");
+				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_SpellLimited") + ")");
 			else
-				objWriter.WriteElementString("name", DisplayNameShort);
+				PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("descriptors", DisplayDescriptors);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("type", DisplayType);
@@ -223,42 +214,14 @@ namespace Chummer
 			objWriter.WriteElementString("damage", DisplayDamage);
 			objWriter.WriteElementString("duration", DisplayDuration);
 			objWriter.WriteElementString("dv", DisplayDV);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this Spell in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Spell's name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
-			}
-		}
-
 		/// <summary>
 		/// Spell's descriptors.
 		/// </summary>
@@ -655,24 +618,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Spell's Source.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -730,21 +678,6 @@ namespace Chummer
 			set
 			{
 				_blnExtended = value;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 

@@ -402,7 +402,7 @@ namespace Chummer
 		public new void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("gear");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
@@ -428,8 +428,7 @@ namespace Chummer
 			objWriter.WriteElementString("equipped", _blnEquipped.ToString());
 			objWriter.WriteElementString("homenode", _blnHomeNode.ToString());
 			objWriter.WriteElementString("gearname", _strGearName);
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteElementString("firewall", _intFirewall.ToString());
 			objWriter.WriteElementString("system", _intSystem.ToString());
 			objWriter.WriteStartElement("children");
@@ -454,8 +453,7 @@ namespace Chummer
 				}
 			}
 			objWriter.WriteEndElement();
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion

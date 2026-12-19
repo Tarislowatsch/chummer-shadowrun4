@@ -12,10 +12,8 @@ namespace Chummer
 	/// <summary>
 	/// Lifestyle.
 	/// </summary>
-	public class Lifestyle
+	public class Lifestyle : CatalogEntity
 	{
-		private Guid _guiID = new Guid();
-		private string _strName = "";
 		private int _intCost = 0;
 		private int _intDice = 0;
 		private int _intMultiplier = 0;
@@ -29,13 +27,8 @@ namespace Chummer
 		private string _strNecessities = "";
 		private string _strNeighborhood = "";
 		private string _strSecurity = "";
-		private string _strSource = "";
-		private string _strPage = "";
 		private LifestyleType _objType = LifestyleType.Standard;
 		private List<string> _lstQualities = new List<string>();
-		private string _strNotes = "";
-
-		private readonly Character _objCharacter;
 
 		#region Helper Methods
 		/// <summary>
@@ -59,11 +52,8 @@ namespace Chummer
 		#endregion
 
 		#region Constructor, Create, Save, Load, and Print Methods
-		public Lifestyle(Character objCharacter)
+		public Lifestyle(Character objCharacter) : base(objCharacter)
 		{
-			// Create the GUID for the new Lifestyle.
-			_guiID = Guid.NewGuid();
-			_objCharacter = objCharacter;
 		}
 
 		/// Create a Lifestyle from an XmlNode and return the TreeNodes for it.
@@ -212,7 +202,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("lifestyle");
-			objWriter.WriteElementString("name", DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort);
 			objWriter.WriteElementString("cost", _intCost.ToString());
 			objWriter.WriteElementString("dice", _intDice.ToString());
 			objWriter.WriteElementString("multiplier", _intMultiplier.ToString());
@@ -265,8 +255,7 @@ namespace Chummer
 			objWriter.WriteElementString("neighborhood", strNeighborhood);
 			objWriter.WriteElementString("security", strSecurity);
 
-			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
-			objWriter.WriteElementString("page", Page);
+			PrintSource(objWriter);
 			objWriter.WriteStartElement("qualities");
 
 			// Retrieve the Qualities for the Advanced Lifestyle if applicable.
@@ -290,39 +279,12 @@ namespace Chummer
 				}
 			}
 			objWriter.WriteEndElement();
-			if (_objCharacter.Options.PrintNotes)
-				objWriter.WriteElementString("notes", _strNotes);
+			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
 		#endregion
 
 		#region Properties
-		/// <summary>
-		/// Internal identifier which will be used to identify this Lifestyle in the Improvement system.
-		/// </summary>
-		public string InternalId
-		{
-			get
-			{
-				return _guiID.ToString();
-			}
-		}
-
-		/// <summary>
-		/// Name.
-		/// </summary>
-		public string Name
-		{
-			get
-			{
-				return _strName;
-			}
-			set
-			{
-				_strName = value;
-			}
-		}
-
 		/// <summary>
 		/// The name of the object as it should be displayed on printouts (translated name only).
 		/// </summary>
@@ -364,24 +326,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Sourcebook.
-		/// </summary>
-		public string Source
-		{
-			get
-			{
-				return _strSource;
-			}
-			set
-			{
-				_strSource = value;
-			}
-		}
-
-		/// <summary>
 		/// Sourcebook Page Number.
 		/// </summary>
-		public string Page
+		public override string Page
 		{
 			get
 			{
@@ -563,21 +510,6 @@ namespace Chummer
 			get
 			{
 				return _lstQualities;
-			}
-		}
-
-		/// <summary>
-		/// Notes.
-		/// </summary>
-		public string Notes
-		{
-			get
-			{
-				return _strNotes;
-			}
-			set
-			{
-				_strNotes = value;
 			}
 		}
 
