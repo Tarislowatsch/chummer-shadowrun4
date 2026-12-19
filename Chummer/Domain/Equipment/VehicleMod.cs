@@ -388,6 +388,7 @@ namespace Chummer
 			foreach (Cyberware objCyberware in _lstCyberware)
 				objCyberware.Print(objWriter, InternalId);
 			objWriter.WriteEndElement();
+			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

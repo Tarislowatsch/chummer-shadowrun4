@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="7">
+<printschema version="8">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
@@ -35,13 +35,21 @@
 	<element kind="armor/armormods">
 		<field name="armormod" />
 	</element>
+	<element kind="armor/bonus">
+		<field name="concealability" />
+	</element>
 	<element kind="armor/gears">
 		<field name="gear" />
+	</element>
+	<element kind="armormod/bonus">
+		<field name="armorencumbrancepenalty" />
+		<field name="specificskill" />
 	</element>
 	<element kind="armormods/armormod">
 		<field name="avail" />
 		<field name="avail_english" />
 		<field name="b" />
+		<field name="bonus" optional="True" />
 		<field name="category" />
 		<field name="category_english" />
 		<field name="cost" />
@@ -70,6 +78,7 @@
 		<field name="avail" />
 		<field name="avail_english" />
 		<field name="b" />
+		<field name="bonus" optional="True" />
 		<field name="category" />
 		<field name="category_english" />
 		<field name="cost" />
@@ -99,6 +108,56 @@
 		<field name="min" optional="True" />
 		<field name="name" />
 		<field name="total" optional="True" />
+	</element>
+	<element kind="bonus/armor">
+		<field name="b" optional="True" />
+		<field name="i" optional="True" />
+	</element>
+	<element kind="bonus/conditionmonitor">
+		<field name="physical" optional="True" />
+		<field name="thresholdoffset" optional="True" />
+	</element>
+	<element kind="bonus/livingpersona">
+		<field name="firewall" optional="True" />
+		<field name="response" optional="True" />
+	</element>
+	<element kind="bonus/selectattribute">
+		<field name="affectbase" optional="True" />
+		<field name="attribute" />
+		<field name="val" optional="True" />
+	</element>
+	<element kind="bonus/selectskill">
+		<field name="applytorating" optional="True" />
+		<field name="val" />
+	</element>
+	<element kind="bonus/selectskillgroup">
+		<field name="applytorating" />
+		<field name="bonus" />
+	</element>
+	<element kind="bonus/skillarticulation">
+		<field name="bonus" />
+	</element>
+	<element kind="bonus/skillattribute">
+		<field name="bonus" />
+		<field name="exclude" optional="True" />
+		<field name="name" />
+	</element>
+	<element kind="bonus/skillcategory">
+		<field name="bonus" />
+		<field name="name" />
+	</element>
+	<element kind="bonus/skillgroup">
+		<field name="bonus" />
+		<field name="name" />
+	</element>
+	<element kind="bonus/specificattribute">
+		<field name="name" />
+		<field name="val" />
+	</element>
+	<element kind="bonus/specificskill">
+		<field name="applytorating" optional="True" />
+		<field name="bonus" />
+		<field name="name" />
 	</element>
 	<element kind="character/armors">
 		<field name="armor" />
@@ -288,6 +347,7 @@
 	<element kind="children/cyberware">
 		<field name="avail" />
 		<field name="avail_english" />
+		<field name="bonus" optional="True" />
 		<field name="capacity" />
 		<field name="category" />
 		<field name="category_english" />
@@ -319,6 +379,7 @@
 		<field name="avail" />
 		<field name="avail_english" />
 		<field name="bonded" />
+		<field name="bonus" optional="True" />
 		<field name="capacity" optional="True" />
 		<field name="category" />
 		<field name="category_english" />
@@ -366,9 +427,14 @@
 		<field name="type" />
 		<field name="type_english" />
 	</element>
+	<element kind="critterpower/bonus">
+		<field name="armor" optional="True" />
+		<field name="selecttext" optional="True" />
+	</element>
 	<element kind="critterpowers/critterpower">
 		<field name="action" />
 		<field name="action_english" />
+		<field name="bonus" optional="True" />
 		<field name="category" />
 		<field name="category_english" />
 		<field name="duration" />
@@ -390,6 +456,28 @@
 		<field name="type" />
 		<field name="type_english" />
 	</element>
+	<element kind="cyberware/bonus">
+		<field name="armor" optional="True" />
+		<field name="conditionmonitor" optional="True" />
+		<field name="damageresistance" optional="True" />
+		<field name="initiativepass" optional="True" />
+		<field name="matrixinitiativepass" optional="True" />
+		<field name="movementpercent" optional="True" />
+		<field name="selectside" optional="True" />
+		<field name="selectskill" optional="True" />
+		<field name="selectskillgroup" optional="True" />
+		<field name="skillarticulation" optional="True" />
+		<field name="skillattribute" optional="True" />
+		<field name="skillcategory" optional="True" />
+		<field name="skillgroup" optional="True" />
+		<field name="skillsoftaccess" optional="True" />
+		<field name="skillwire" optional="True" />
+		<field name="smartlink" optional="True" />
+		<field name="specificattribute" optional="True" />
+		<field name="specificskill" optional="True" />
+		<field name="unarmeddv" optional="True" />
+		<field name="unarmeddvphysical" optional="True" />
+	</element>
 	<element kind="cyberware/children">
 		<field name="cyberware" />
 	</element>
@@ -399,6 +487,7 @@
 	<element kind="cyberwares/cyberware">
 		<field name="avail" />
 		<field name="avail_english" />
+		<field name="bonus" optional="True" />
 		<field name="capacity" />
 		<field name="category" />
 		<field name="category_english" />
@@ -435,14 +524,34 @@
 		<field name="refund" />
 		<field name="type" />
 	</element>
+	<element kind="gear/bonus">
+		<field name="matrixinitiative" optional="True" />
+		<field name="matrixinitiativepass" optional="True" />
+		<field name="selectrestricted" optional="True" />
+		<field name="selectskill" optional="True" />
+		<field name="selecttext" optional="True" />
+		<field name="selectweapon" optional="True" />
+		<field name="skillattribute" optional="True" />
+		<field name="skillsoftaccess" optional="True" />
+		<field name="smartlink" optional="True" />
+	</element>
 	<element kind="gear/children">
 		<field name="gear" />
+	</element>
+	<element kind="gear/weaponbonus">
+		<field name="ap" optional="True" />
+		<field name="apreplace" optional="True" />
+		<field name="damage" optional="True" />
+		<field name="damagereplace" optional="True" />
+		<field name="damagetype" optional="True" />
+		<field name="pool" optional="True" />
 	</element>
 	<element kind="gears/gear">
 		<field name="active" optional="True" />
 		<field name="avail" />
 		<field name="avail_english" />
 		<field name="bonded" />
+		<field name="bonus" optional="True" />
 		<field name="capacity" optional="True" />
 		<field name="category" />
 		<field name="category_english" />
@@ -481,6 +590,7 @@
 		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="system" optional="True" />
+		<field name="weaponbonus" optional="True" />
 		<field name="weaponbonusap" optional="True" />
 		<field name="weaponbonusdamage" optional="True" />
 		<field name="weaponbonusdamage_english" optional="True" />
@@ -566,7 +676,14 @@
 		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
+	<element kind="metamagic/bonus">
+		<field name="livingpersona" optional="True" />
+		<field name="matrixinitiativepassadd" optional="True" />
+		<field name="quickeningmetamagic" optional="True" />
+		<field name="selecttext" optional="True" />
+	</element>
 	<element kind="metamagics/metamagic">
+		<field name="bonus" optional="True" />
 		<field name="guid" />
 		<field name="improvementsource" />
 		<field name="name" />
@@ -579,12 +696,18 @@
 		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
+	<element kind="mod/bonus">
+		<field name="accel" optional="True" />
+		<field name="handling" optional="True" />
+		<field name="speed" optional="True" />
+	</element>
 	<element kind="mod/weapons">
 		<field name="weapon" />
 	</element>
 	<element kind="mods/mod">
 		<field name="avail" />
 		<field name="avail_english" />
+		<field name="bonus" optional="True" />
 		<field name="category" />
 		<field name="category_english" />
 		<field name="cost" />
@@ -626,7 +749,24 @@
 		<field name="source_english" />
 		<field name="sourceid" />
 	</element>
+	<element kind="power/bonus">
+		<field name="armor" optional="True" />
+		<field name="conditionmonitor" optional="True" />
+		<field name="initiativepass" optional="True" />
+		<field name="judgeintentions" optional="True" />
+		<field name="selectattribute" optional="True" />
+		<field name="selectskill" optional="True" />
+		<field name="selecttext" optional="True" />
+		<field name="skillcategory" optional="True" />
+		<field name="skillgroup" optional="True" />
+		<field name="specificattribute" optional="True" />
+		<field name="specificskill" optional="True" />
+		<field name="unarmedap" optional="True" />
+		<field name="unarmeddv" optional="True" />
+		<field name="unarmeddvphysical" optional="True" />
+	</element>
 	<element kind="powers/power">
+		<field name="bonus" optional="True" />
 		<field name="extra" />
 		<field name="extra_english" />
 		<field name="guid" />

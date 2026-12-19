@@ -477,6 +477,7 @@ namespace Chummer
 			objWriter.WriteEndElement();
 			PrintExtra(objWriter, _strExtra);
 			objWriter.WriteElementString("location", _strLocation);
+			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

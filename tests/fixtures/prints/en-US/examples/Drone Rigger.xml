@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -3021,6 +3021,12 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name>REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>
@@ -3283,6 +3289,10 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<matrixinitiative>1</matrixinitiative>
+					<matrixinitiativepass>2</matrixinitiativepass>
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3505,6 +3515,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3542,6 +3555,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3579,6 +3595,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3616,6 +3635,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3653,6 +3675,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3690,6 +3715,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3727,6 +3755,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4064,6 +4095,11 @@
 						<included>True</included>
 						<weapons />
 						<cyberwares />
+						<bonus>
+							<speed>-.5</speed>
+							<accel>-.5</accel>
+							<handling>1</handling>
+						</bonus>
 						<notes />
 					</mod>
 					<mod>

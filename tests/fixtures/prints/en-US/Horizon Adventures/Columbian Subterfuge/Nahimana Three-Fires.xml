@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2828,6 +2828,9 @@
 						<page>333</page>
 						<page_english>333</page_english>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</gear>
 				</gears>
@@ -3102,6 +3105,11 @@
 				<page>243</page>
 				<page_english>243</page_english>
 				<improvementsource>Echo</improvementsource>
+				<bonus>
+					<livingpersona>
+						<firewall>1</firewall>
+					</livingpersona>
+				</bonus>
 				<notes />
 			</metamagic>
 			<metamagic>
@@ -3115,6 +3123,12 @@
 				<page>244</page>
 				<page_english>244</page_english>
 				<improvementsource>Echo</improvementsource>
+				<bonus>
+					<livingpersona>
+						<response>1</response>
+					</livingpersona>
+					<matrixinitiativepassadd>1</matrixinitiativepassadd>
+				</bonus>
 				<notes />
 			</metamagic>
 		</metamagics>

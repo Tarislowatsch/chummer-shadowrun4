@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Centaur</metatype>
 		<metatype_english>Centaur</metatype_english>
@@ -2768,6 +2768,13 @@
 						<equipped>True</equipped>
 						<extra />
 						<extra_english />
+						<bonus>
+							<armorencumbrancepenalty>-Rating</armorencumbrancepenalty>
+							<specificskill>
+								<name>Running</name>
+								<bonus>Rating</bonus>
+							</specificskill>
+						</bonus>
 						<notes />
 					</armormod>
 					<armormod>
@@ -3666,6 +3673,9 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</cyberware>
 					<cyberware>
@@ -3783,6 +3793,12 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<armor>
+								<b>Rating</b>
+								<i>Rating</i>
+							</armor>
+						</bonus>
 						<notes />
 					</cyberware>
 					<cyberware>
@@ -3873,6 +3889,11 @@
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<conditionmonitor>
+						<physical>1</physical>
+					</conditionmonitor>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3931,6 +3952,12 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name>STR</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3960,6 +3987,13 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<initiativepass>Rating</initiativepass>
+					<specificattribute>
+						<name precedence="1">REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>
@@ -4430,6 +4464,9 @@
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
 				<weaponbonusap>+0</weaponbonusap>
+				<weaponbonus>
+					<pool>1</pool>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4470,6 +4507,9 @@
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
 				<weaponbonusap>+0</weaponbonusap>
+				<weaponbonus>
+					<pool>1</pool>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4547,6 +4587,9 @@
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
 				<weaponbonusap>+0</weaponbonusap>
+				<weaponbonus>
+					<pool>1</pool>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4612,6 +4655,9 @@
 				<source_english>RW</source_english>
 				<page>204</page>
 				<page_english>204</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -4660,6 +4706,9 @@
 				<source_english>RW</source_english>
 				<page>206</page>
 				<page_english>206</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>

@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -402,6 +402,86 @@ Exceptions:
 A source can be missing from the print, such as a hidden quality. Then no entry
 has the `sourceguid`.
 
+## The bonus block of an entry
+
+`bonus` in an entry is the `bonus` block of its data entry, unchanged: the same
+elements, attributes and English texts as in the files in `data/`.
+
+- **The character is already calculated.** `improvements` lists the effects of the
+  block with every choice and rating resolved. Use the block for what the list
+  does not have, such as the formula behind a value.
+- **It is the block from the time the entry was added.** In an old save it can
+  differ from the data files of today.
+- **These have it**: `armor`, `armormod`, `cyberware`, `gear`, `power`,
+  `critterpower`, `metamagic` and the `mod` of a vehicle. It is missing when the
+  entry has no bonus.
+- **These never have it**, even if their data entry has one: `quality`, `spell`,
+  `techprogram`, `programoption` and `martialartadvantage`. Chummer does not keep
+  the block for them. Find it in the data files with the `sourceid`.
+
+### Values in a bonus block
+
+These rules hold for the blocks in the data files too.
+
+| Form | Meaning |
+| --- | --- |
+| `2`, `-1`, `+2` | the number |
+| `Rating`, `-Rating`, `Rating * 2`, `Rating div 2` | a formula, see below |
+| `FixedValues(2,4,5)` | one number per rating: 2 at rating 1, 4 at rating 2, 5 at rating 3 |
+| `8-natural` | only in `max` of `specificattribute`: 8 minus the maximum of the metatype |
+
+- **A formula** is an XPath expression with `+`, `-`, `*`, `div` and parentheses.
+  The result is rounded down, so `Rating div 2` is 1 at rating 3 and `-1.5` becomes
+  `-2`.
+- **`Rating`** is the `rating` of the entry. For a `metamagic` it is the grade of
+  initiation or submersion. An entry without a rating, such as an `armor`, counts
+  as 1. A `critterpower` does not print its rating.
+- **Attribute codes**, such as `BOD` or `MAG`, are allowed in a formula and stand
+  for the total value of the attribute. No data entry uses one today.
+- **The attribute `precedence`** with the value `0`, `1` or `2` becomes the `unique`
+  value `precedence0`, `precedence1` or `precedence2` of the improvement, see
+  [Adding up](#adding-up). The attribute `unique` of the block becomes the `unique`
+  of its other improvements.
+
+### The bonus of a vehicle modification
+
+The block of a `mod` in a vehicle has rules of its own. It never gives an
+improvement. The values printed for the vehicle already include it.
+
+| Element | Meaning |
+| --- | --- |
+| `speed` | a factor such as `.2`, which adds 20 percent of the base value, or an amount with a `+` |
+| `accel` | the same; an amount has two parts, walking and running: `+(Rating * 5)/+(Rating * 10)` |
+| `armor` | a number or `Rating`; it replaces the armor of the vehicle |
+| `body`, `handling`, `devicerating` | a number that is added |
+| `improvesensor` | the sensor is one step better |
+| `selecttext` | the user enters a text |
+
+- **`+` marks an amount**, even a negative one: `+-5` takes off 5.
+- **Decimals** always use a point.
+- **A modification with `included` = `True`** does not count, except for its
+  `devicerating`.
+
+## The weapon bonus of ammunition
+
+`weaponbonus` in `gear` is the block from the data files that changes the weapon
+loaded with this gear, also unchanged.
+
+| Element | Meaning |
+| --- | --- |
+| `damage` | number added to the damage value |
+| `damagetype` | new damage type, such as `S` or `P(f)` |
+| `damagereplace` | damage that replaces that of the weapon, such as `6S(e)` |
+| `ap` | number added to the armor penetration |
+| `apreplace` | armor penetration that replaces that of the weapon, such as `-half` |
+| `rangebonus` | percent added to the range |
+| `pool` | number added to the dice pool |
+
+- **`weaponbonusdamage_english` and `weaponbonusap`** say the same in one text each.
+  They start with a sign: `damage` 1 without a `damagetype` is `+1`, and a missing
+  `damage` or `ap` is `+0`. A replacement is printed as it is, without a `+`.
+- **`rangebonus` and `pool`** are in the block only.
+
 ## Elements that can be missing
 
 | Element | Present when |
@@ -417,7 +497,8 @@ has the `sourceguid`.
 | `firewall`, `system` in `gear` | the gear is a commlink or an operating system |
 | `response`, `signal`, `processorlimit`, `conditionmonitor`, `active` in `gear` | the gear is a commlink |
 | `capacity`, `location` in `gear` | the gear is neither of the two |
-| `weaponbonusdamage`, `weaponbonusdamage_english`, `weaponbonusap` in `gear` | the gear changes the weapon's values |
+| `weaponbonusdamage`, `weaponbonusdamage_english`, `weaponbonusap`, `weaponbonus` in `gear` | the gear changes the weapon's values |
+| `bonus` in an entry | the entry has a bonus and is of a kind that keeps it, see [The bonus block of an entry](#the-bonus-block-of-an-entry) |
 
 ## Entries that depend on options or state
 
@@ -469,3 +550,4 @@ has the `sourceguid`.
 | 5 | an `_english` element next to every translated field but those of spells, `drainattributes`; the Living Persona is the same in every program language |
 | 6 | in `spell` an `_english` element next to every translated field, `rangecode`, `area`, `drainbase`, `drainoffset`, `limited` and `extended` |
 | 7 | in `weapon` `ammooptions`, `activeammoslot`, `ammoslot1_guid` to `ammoslot4_guid` and `ammoslot1_remaining` to `ammoslot4_remaining` |
+| 8 | `bonus` in `armor`, `armormod`, `cyberware`, `gear`, `power`, `critterpower`, `metamagic` and the `mod` of a vehicle, `weaponbonus` in `gear` |

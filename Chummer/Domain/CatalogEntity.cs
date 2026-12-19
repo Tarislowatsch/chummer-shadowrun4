@@ -152,6 +152,16 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Writes a block of the data entry unchanged, such as its bonus. An empty one is left out.
+		/// </summary>
+		/// <param name="objBlock">The block as the object keeps it, null for none.</param>
+		protected static void PrintBlock(XmlTextWriter objWriter, XmlNode objBlock)
+		{
+			if (objBlock != null && objBlock.HasChildNodes)
+				objBlock.WriteTo(objWriter);
+		}
+
+		/// <summary>
 		/// Writes the notes element at the end of the print, if the options ask for it.
 		/// </summary>
 		protected void PrintNotes(XmlTextWriter objWriter)

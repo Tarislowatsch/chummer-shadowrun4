@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2659,6 +2659,9 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<damageresistance>1</damageresistance>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -2688,6 +2691,13 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<initiativepass>Rating</initiativepass>
+					<specificattribute>
+						<name precedence="1">REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>

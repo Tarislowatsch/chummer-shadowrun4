@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2436,6 +2436,13 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<initiativepass>1</initiativepass>
+					<specificattribute>
+						<name>REA</name>
+						<val>1</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>

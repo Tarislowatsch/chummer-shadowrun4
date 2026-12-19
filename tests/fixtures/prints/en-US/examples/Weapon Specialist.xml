@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -3870,6 +3870,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3907,6 +3910,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4024,6 +4030,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<matrixinitiativepass>1</matrixinitiativepass>
+				</bonus>
 				<notes />
 			</gear>
 			<gear>

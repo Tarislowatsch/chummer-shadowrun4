@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2851,6 +2851,16 @@
 				<source_english>SR4</source_english>
 				<page>195</page>
 				<page_english>195</page_english>
+				<bonus>
+					<specificskill>
+						<name>Perception</name>
+						<bonus>Rating</bonus>
+					</specificskill>
+					<specificskill>
+						<name>Assensing</name>
+						<bonus>Rating</bonus>
+					</specificskill>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2868,6 +2878,13 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<initiativepass>1</initiativepass>
+					<specificattribute>
+						<name precedence="0">REA</name>
+						<val>1</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2902,6 +2919,13 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<judgeintentions>Rating</judgeintentions>
+					<skillcategory>
+						<name>Social Active</name>
+						<bonus>Rating</bonus>
+					</skillcategory>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3828,6 +3852,9 @@
 						<page>333</page>
 						<page_english>333</page_english>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</gear>
 					<gear>

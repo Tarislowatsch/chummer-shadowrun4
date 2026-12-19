@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3033,6 +3033,14 @@
 				<source_english>SR4</source_english>
 				<page>195</page>
 				<page_english>195</page_english>
+				<bonus>
+					<selectattribute>
+						<attribute>AGI</attribute>
+						<attribute>BOD</attribute>
+						<attribute>REA</attribute>
+						<attribute>STR</attribute>
+					</selectattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3050,6 +3058,14 @@
 				<source_english>SR4</source_english>
 				<page>195</page>
 				<page_english>195</page_english>
+				<bonus>
+					<selectattribute>
+						<attribute>AGI</attribute>
+						<attribute>BOD</attribute>
+						<attribute>REA</attribute>
+						<attribute>STR</attribute>
+					</selectattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3067,6 +3083,14 @@
 				<source_english>SR4</source_english>
 				<page>195</page>
 				<page_english>195</page_english>
+				<bonus>
+					<selectattribute>
+						<attribute>AGI</attribute>
+						<attribute>BOD</attribute>
+						<attribute>REA</attribute>
+						<attribute>STR</attribute>
+					</selectattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3084,6 +3108,14 @@
 				<source_english>SR4</source_english>
 				<page>195</page>
 				<page_english>195</page_english>
+				<bonus>
+					<selectattribute>
+						<attribute>AGI</attribute>
+						<attribute>BOD</attribute>
+						<attribute>REA</attribute>
+						<attribute>STR</attribute>
+					</selectattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3118,6 +3150,9 @@
 				<source_english>SR4</source_english>
 				<page>195</page>
 				<page_english>195</page_english>
+				<bonus>
+					<unarmeddv>Rating</unarmeddv>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3135,6 +3170,12 @@
 				<source_english>SM</source_english>
 				<page>177</page>
 				<page_english>177</page_english>
+				<bonus>
+					<specificskill>
+						<name>Disguise</name>
+						<bonus>Rating</bonus>
+					</specificskill>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3152,6 +3193,13 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<initiativepass>3</initiativepass>
+					<specificattribute>
+						<name precedence="0">REA</name>
+						<val>3</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3169,6 +3217,9 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<unarmeddvphysical />
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3186,6 +3237,13 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<judgeintentions>Rating</judgeintentions>
+					<skillcategory>
+						<name>Social Active</name>
+						<bonus>Rating</bonus>
+					</skillcategory>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3203,6 +3261,9 @@
 				<source_english>SM</source_english>
 				<page>179</page>
 				<page_english>179</page_english>
+				<bonus>
+					<unarmedap>-Rating</unarmedap>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3220,6 +3281,12 @@
 				<source_english>SR4</source_english>
 				<page>197</page>
 				<page_english>197</page_english>
+				<bonus>
+					<armor>
+						<b>Rating</b>
+						<i>Rating</i>
+					</armor>
+				</bonus>
 				<notes />
 			</power>
 		</powers>
@@ -4278,6 +4345,9 @@
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
 				<weaponbonusap>-4</weaponbonusap>
+				<weaponbonus>
+					<ap>-4</ap>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4318,6 +4388,10 @@
 				<weaponbonusdamage>+1</weaponbonusdamage>
 				<weaponbonusdamage_english>+1</weaponbonusdamage_english>
 				<weaponbonusap>-1</weaponbonusap>
+				<weaponbonus>
+					<ap>-1</ap>
+					<damage>1</damage>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4358,6 +4432,9 @@
 				<weaponbonusdamage>+1</weaponbonusdamage>
 				<weaponbonusdamage_english>+1</weaponbonusdamage_english>
 				<weaponbonusap>+0</weaponbonusap>
+				<weaponbonus>
+					<damage>1</damage>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4398,6 +4475,11 @@
 				<weaponbonusdamage>-1S</weaponbonusdamage>
 				<weaponbonusdamage_english>-1S</weaponbonusdamage_english>
 				<weaponbonusap>+2</weaponbonusap>
+				<weaponbonus>
+					<ap>2</ap>
+					<damage>-1</damage>
+					<damagetype>S</damagetype>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4475,6 +4557,10 @@
 				<weaponbonusdamage>6S(e)</weaponbonusdamage>
 				<weaponbonusdamage_english>6S(e)</weaponbonusdamage_english>
 				<weaponbonusap>-half</weaponbonusap>
+				<weaponbonus>
+					<apreplace>-half</apreplace>
+					<damagereplace>6S(e)</damagereplace>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4512,6 +4598,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selectweapon />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -5418,6 +5507,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selectrestricted />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -5455,6 +5547,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -5780,6 +5875,9 @@
 				<page>54</page>
 				<page_english>54</page_english>
 				<improvementsource>Metamagic</improvementsource>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</metamagic>
 			<metamagic>
@@ -5793,6 +5891,9 @@
 				<page>54</page>
 				<page_english>54</page_english>
 				<improvementsource>Metamagic</improvementsource>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</metamagic>
 			<metamagic>
@@ -5908,6 +6009,9 @@
 				<source_english>RW</source_english>
 				<page>210</page>
 				<page_english>210</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -5932,6 +6036,9 @@
 				<source_english>RW</source_english>
 				<page>204</page>
 				<page_english>204</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -6004,6 +6111,9 @@
 				<source_english>RW</source_english>
 				<page>206</page>
 				<page_english>206</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 		</critterpowers>

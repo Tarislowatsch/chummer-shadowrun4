@@ -119,6 +119,7 @@ namespace Chummer
 			PrintHeader(objWriter, DisplayNameShort);
 			PrintSource(objWriter);
 			objWriter.WriteElementString("improvementsource", _objImprovementSource.ToString());
+			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

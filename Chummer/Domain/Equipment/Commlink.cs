@@ -590,6 +590,7 @@ namespace Chummer
 				}
 			}
 			objWriter.WriteEndElement();
+			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

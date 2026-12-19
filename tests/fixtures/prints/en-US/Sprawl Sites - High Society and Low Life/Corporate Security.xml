@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2990,6 +2990,9 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</cyberware>
 					<cyberware>
@@ -3080,6 +3083,12 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<armor>
+						<b>Rating</b>
+						<i>Rating</i>
+					</armor>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3109,6 +3118,12 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<armor>
+						<i>2</i>
+					</armor>
+					<damageresistance>2</damageresistance>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3138,6 +3153,12 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name>STR</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3167,6 +3188,12 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name>AGI</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3196,6 +3223,12 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<skillgroup>
+						<name>Athletics</name>
+						<bonus>Rating</bonus>
+					</skillgroup>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3225,6 +3258,13 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<initiativepass>Rating</initiativepass>
+					<specificattribute>
+						<name precedence="1">REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>
@@ -3492,6 +3532,9 @@
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
 				<weaponbonusap>-4</weaponbonusap>
+				<weaponbonus>
+					<ap>-4</ap>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
