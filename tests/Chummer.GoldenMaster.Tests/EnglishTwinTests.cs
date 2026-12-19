@@ -22,28 +22,89 @@ namespace Chummer.GoldenMaster.Tests
 			"spell/dv:", "spell/range:", "spell/type:", "weapon/dicepool:",
 		};
 
+		// - the fields some fixture prints in German: one that turns English drops out
+		// - the comparison of the twins cannot see that
+		private static readonly string[] Twinned =
+		{
+			"accessory: avail name page",
+			"armor: avail category name page source",
+			"armormod: avail category name page",
+			"character: metatype metavariant movement",
+			"contact: type",
+			"critterpower: action category duration name page range source",
+			"cyberware: avail category name page source",
+			"gear: avail category extra name page source weaponbonusdamage",
+			"lifestyle: name page",
+			"martialart: name page",
+			"martialartadvantage: name",
+			"martialartmaneuver: name page",
+			"metamagic: name page source",
+			"mod: avail name page",
+			"power: extra name page source",
+			"programoption: name source",
+			"quality: extra name page qualitytype source",
+			"skill: attribute name page skillcategory skillgroup source",
+			"spell: name page",
+			"spirit: name",
+			"techprogram: name skill",
+			"vehicle: avail category name page",
+			"weapon: ammo ammoslot1 ap avail category currentammo damage mode name page source",
+			"weaponmod: avail name page source",
+		};
+
 		[Fact]
 		public void EveryTranslatedFieldHasAnEnglishTwin()
 		{
-			string[] missing = TranslatedLoad.InLanguage<Worker>("de", worker => worker.WithoutTwin())
-				.Where(line => !Untwinned.Any(field => line.StartsWith(field, StringComparison.Ordinal))).ToArray();
+			string[] lines = TranslatedLoad.InLanguage<Worker>("de", worker => worker.Differences());
+			string[] missing = lines.Where(line => line.Contains(":")
+				&& !Untwinned.Any(field => line.StartsWith(field, StringComparison.Ordinal))).ToArray();
 			Assert.True(missing.Length == 0, string.Join("\n", missing));
+			Assert.Equal(Twinned, lines.Where(line => !line.Contains(":")).GroupBy(line => line.Split('/')[0], line => line.Split('/')[1])
+				.Select(element => element.Key + ": " + string.Join(" ", element)));
 		}
 
-		// No fixture has an advanced lifestyle with a quality or a used implant.
+		// No fixture has an advanced lifestyle with a quality, a used implant or a character that swims and flies.
 		[Fact]
-		public void AnAdvancedLifestyleAndAUsedImplantKeepTheirEnglishText()
+		public void FieldsNoFixtureTranslatesKeepTheirEnglishText()
 		{
 			Assert.Equal(new[]
 			{
 				"comforts: Straße | Street",
 				"quality: Ausgerichtete Domäne [5LP]\n | Aspected Domain [5LP]\n",
 				"grade: Standard (Gebraucht) | Standard (Second-Hand)",
+				"movement: 10/25, Schwimmen: 5, Fliegen: 20 | 10/25, Swim: 5, Fly: 20",
 			}, TranslatedLoad.InLanguage<Worker>("de", worker => worker.Constructed()));
+		}
+
+		// The print builds these entries itself: the data files have no translation for them.
+		[Fact]
+		public void TheEntriesThePrintBuildsAreTranslated()
+		{
+			Assert.Equal(new[]
+			{
+				"Lebende Persona | Kommlink | SR4",
+				"Lebende Persona | Kommlink Betriebssystem | SR4",
+				"Biofeedback-Filter | Ausrüstung Lebende Persona | SR4",
+				"Führung, Befehl | 151",
+				"Führung, direkter Beschuss | 151",
+				"Arcana, Metamagie | 148",
+				"Arcana, Anschleichen | 148",
+			}, TranslatedLoad.InLanguage<Worker>("de", worker => worker.BuiltByThePrint()));
 		}
 
 		public sealed class Worker : LanguageWorker
 		{
+			public string[] BuiltByThePrint()
+			{
+				XmlDocument print = new XmlDocument();
+				print.LoadXml(Fixtures.Print(@"examples\Technomancer.chum"));
+				IEnumerable<string> persona = print.SelectNodes("//gear[ispersona = 'True']/descendant-or-self::gear").Cast<XmlNode>()
+					.Select(gear => gear["name"].InnerText + " | " + gear["category"].InnerText + " | " + gear["source"].InnerText);
+				IEnumerable<string> variants = print.SelectNodes("//skill[contains(name_english, ', ')]").Cast<XmlNode>()
+					.Select(skill => skill["name"].InnerText + " | " + skill["page"].InnerText);
+				return persona.Concat(variants).ToArray();
+			}
+
 			public string[] Constructed()
 			{
 				Character character = Fixtures.Load(@"examples\Street Samurai.chum", new RecordingMugshotStore());
@@ -53,19 +114,20 @@ namespace Chummer.GoldenMaster.Tests
 					Necessities = "Street", Security = "Street",
 				};
 				lifestyle.Qualities.Add("Aspected Domain [5LP]");
+				character.Movement = "10/25, Swim 5, Fly 20";
 				character.Lifestyles.Clear();
 				character.Lifestyles.Add(lifestyle);
 				character.Cyberware[0].Grade = GlobalOptions.CyberwareGrades.Cast<Grade>().Single(grade => grade.Name == "Standard (Second-Hand)");
 
 				XmlDocument print = new XmlDocument();
 				print.LoadXml(Fixtures.PrintLoaded(character));
-				return new[] { "//lifestyle/comforts", "//lifestyle/qualities/quality", "//cyberware[1]/grade" }
+				return new[] { "//lifestyle/comforts", "//lifestyle/qualities/quality", "//cyberware[1]/grade", "//movement" }
 					.Select(path => print.SelectSingleNode(path))
 					.Select(field => field.Name + ": " + field.InnerText + " | " + field.ParentNode[field.Name + Suffix].InnerText)
 					.ToArray();
 			}
 
-			public string[] WithoutTwin()
+			public string[] Differences()
 			{
 				HashSet<string> found = new HashSet<string>();
 				foreach (string fixture in Fixtures.RelativePaths())
@@ -97,7 +159,7 @@ namespace Chummer.GoldenMaster.Tests
 				string kind = translated.ParentNode.Name + "/" + translated.Name;
 				if (!expected.Select(child => child.Name).SequenceEqual(actual.Select(child => child.Name)))
 				{
-					found.Add(kind + " other fields in " + fixture);
+					found.Add(kind + ": other fields in " + fixture);
 					return;
 				}
 
@@ -107,8 +169,8 @@ namespace Chummer.GoldenMaster.Tests
 					return;
 
 				XmlNode twin = translated.NextSibling;
-				if (twin == null || twin.Name != translated.Name + Suffix)
-					found.Add(kind + ": " + english.InnerText + " -> " + translated.InnerText);
+				bool hasTwin = twin != null && twin.Name == translated.Name + Suffix;
+				found.Add(hasTwin ? kind : kind + ": " + english.InnerText + " -> " + translated.InnerText);
 			}
 		}
 	}
