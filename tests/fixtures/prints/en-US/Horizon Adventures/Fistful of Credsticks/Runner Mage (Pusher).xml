@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="5" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="6" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2351,12 +2351,25 @@
 				<name>Armor</name>
 				<name_english>Armor</name_english>
 				<descriptors>Physical</descriptors>
+				<descriptors_english>Physical</descriptors_english>
 				<category>Manipulation</category>
+				<category_english>Manipulation</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)+3</dv>
+				<dv_english>(F÷2)+3</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>3</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>210</page>
@@ -2372,12 +2385,25 @@
 				<name>Improved Invisibility</name>
 				<name_english>Improved Invisibility</name_english>
 				<descriptors>Realistic, Single-Sense</descriptors>
+				<descriptors_english>Realistic, Single-Sense</descriptors_english>
 				<category>Illusion</category>
+				<category_english>Illusion</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)+1</dv>
+				<dv_english>(F÷2)+1</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>1</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>209</page>
@@ -2393,12 +2419,25 @@
 				<name>Stunbolt</name>
 				<name_english>Stunbolt</name_english>
 				<descriptors>Direct</descriptors>
+				<descriptors_english>Direct</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage>S</damage>
+				<damage_english>S</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)-1</dv>
+				<dv_english>(F÷2)-1</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>-1</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>205</page>
@@ -2414,12 +2453,25 @@
 				<name>Mob Mood</name>
 				<name_english>Mob Mood</name_english>
 				<descriptors>Mental, Area</descriptors>
+				<descriptors_english>Mental, Area</descriptors_english>
 				<category>Manipulation</category>
+				<category_english>Manipulation</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>LOS (A)</range>
+				<range_english>LOS (A)</range_english>
+				<rangecode>LOS</rangecode>
+				<area>True</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)+2</dv>
+				<dv_english>(F÷2)+2</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>2</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>210</page>
@@ -2435,12 +2487,25 @@
 				<name>Mob Mind</name>
 				<name_english>Mob Mind</name_english>
 				<descriptors>Mental, Area</descriptors>
+				<descriptors_english>Mental, Area</descriptors_english>
 				<category>Manipulation</category>
+				<category_english>Manipulation</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>LOS (A)</range>
+				<range_english>LOS (A)</range_english>
+				<rangecode>LOS</rangecode>
+				<area>True</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)+4</dv>
+				<dv_english>(F÷2)+4</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>4</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>210</page>

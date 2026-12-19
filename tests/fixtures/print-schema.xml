@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="5">
+<printschema version="6">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
@@ -699,14 +699,24 @@
 		<field name="total" />
 	</element>
 	<element kind="spells/spell">
+		<field name="area" />
 		<field name="category" />
+		<field name="category_english" />
 		<field name="damage" />
+		<field name="damage_english" />
 		<field name="descriptors" />
+		<field name="descriptors_english" />
+		<field name="drainbase" />
+		<field name="drainoffset" />
 		<field name="duration" />
+		<field name="duration_english" />
 		<field name="dv" />
+		<field name="dv_english" />
+		<field name="extended" />
 		<field name="extra" />
 		<field name="extra_english" />
 		<field name="guid" />
+		<field name="limited" />
 		<field name="name" />
 		<field name="name_english" />
 		<field name="notes" />
@@ -714,10 +724,13 @@
 		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="range" />
+		<field name="range_english" />
+		<field name="rangecode" />
 		<field name="source" />
 		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="type" />
+		<field name="type_english" />
 	</element>
 	<element kind="spirits/spirit">
 		<field name="bound" />

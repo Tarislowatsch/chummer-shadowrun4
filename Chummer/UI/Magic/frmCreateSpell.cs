@@ -610,7 +610,7 @@ namespace Chummer
 			if (cboCategory.SelectedValue.ToString() == "Health" && chkModifier1.Checked)
 			{
 				// Health Spells use (Damage Value) as their base.
-				strBase = "(" + LanguageManager.Instance.GetString("String_SpellDamageValue") + ")";
+				strBase = "(Damage Value)";
 			}
 			else
 			{

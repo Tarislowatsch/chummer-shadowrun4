@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
@@ -207,17 +208,45 @@ namespace Chummer
 				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_SpellLimited") + ")");
 			else
 				PrintHeader(objWriter, DisplayNameShort);
-			objWriter.WriteElementString("descriptors", DisplayDescriptors);
-			objWriter.WriteElementString("category", DisplayCategory);
-			objWriter.WriteElementString("type", DisplayType);
-			objWriter.WriteElementString("range", DisplayRange);
-			objWriter.WriteElementString("damage", DisplayDamage);
-			objWriter.WriteElementString("duration", DisplayDuration);
-			objWriter.WriteElementString("dv", DisplayDV);
+			objWriter.WriteTranslated("descriptors", DisplayDescriptors, string.Join(", ", DescriptorCodes()));
+			objWriter.WriteTranslated("category", DisplayCategory, _strCategory);
+			objWriter.WriteTranslated("type", DisplayType, _strType);
+			objWriter.WriteTranslated("range", DisplayRange, _strRange);
+			objWriter.WriteElementString("rangecode", _strRange.Replace("(A)", "").Trim());
+			objWriter.WriteElementString("area", _strRange.Contains("(A)").ToString());
+			objWriter.WriteTranslated("damage", DisplayDamage, _strDamage == "0" ? "" : _strDamage);
+			objWriter.WriteTranslated("duration", DisplayDuration, _strDuration);
+			objWriter.WriteTranslated("dv", DisplayDV, EnglishDV);
+			PrintDrain(objWriter);
+			objWriter.WriteElementString("limited", _blnLimited.ToString());
+			objWriter.WriteElementString("extended", _blnExtended.ToString());
 			PrintSource(objWriter);
 			PrintExtra(objWriter, _strExtra);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
+		}
+
+		/// <summary>
+		/// Writes the two parts of the Drain Value, such as F/2 and 3 for (F/2)+3.
+		/// </summary>
+		private void PrintDrain(XmlTextWriter objWriter)
+		{
+			Match objDrain = Regex.Match(EnglishDV, @"^\((.+)\)([+-]\d+)?$");
+			objWriter.WriteElementString("drainbase", objDrain.Groups[1].Value.Replace("÷", "/"));
+			objWriter.WriteElementString("drainoffset", !objDrain.Success ? "" : objDrain.Groups[2].Success ? objDrain.Groups[2].Value.TrimStart('+') : "0");
+		}
+
+		/// <summary>
+		/// The English Descriptors, with the area that the Extended flag widens.
+		/// </summary>
+		private List<string> DescriptorCodes()
+		{
+			const string strExtendedArea = "Extended Area";
+			List<string> lstCodes = _strDescriptors.Split(',').Select(strCode => strCode.Trim()).Where(strCode => strCode != "")
+				.Select(strCode => _blnExtended && strCode == "Area" ? strExtendedArea : strCode).ToList();
+			if (_blnExtended && !lstCodes.Contains(strExtendedArea))
+				lstCodes.Add(strExtendedArea);
+			return lstCodes;
 		}
 		#endregion
 
@@ -258,25 +287,16 @@ namespace Chummer
 			get
 			{
 				string strReturn = "";
-				bool blnExtendedFound = false;
 
-				string[] strDescriptorsIn = _strDescriptors.Split(',');
-				foreach (string strDescriptor in strDescriptorsIn)
+				foreach (string strDescriptor in DescriptorCodes())
 				{
-					switch (strDescriptor.Trim())
+					switch (strDescriptor)
 					{
 						case "Active":
 							strReturn += LanguageManager.Instance.GetString("String_DescActive") + ", ";
 							break;
 						case "Area":
-							if (_blnExtended)
-							{
-								// Replace Area with Extended Area if the Extended flag is enabled.
-								strReturn += LanguageManager.Instance.GetString("String_DescExtendedArea") + ", ";
-								blnExtendedFound = true;
-							}
-							else
-								strReturn += LanguageManager.Instance.GetString("String_DescArea") + ", ";
+							strReturn += LanguageManager.Instance.GetString("String_DescArea") + ", ";
 							break;
 						case "Direct":
 							strReturn += LanguageManager.Instance.GetString("String_DescDirect") + ", ";
@@ -292,7 +312,6 @@ namespace Chummer
 							break;
 						case "Extended Area":
 							strReturn += LanguageManager.Instance.GetString("String_DescExtendedArea") + ", ";
-							blnExtendedFound = true;
 							break;
 						case "Indirect":
 							strReturn += LanguageManager.Instance.GetString("String_DescIndirect") + ", ";
@@ -332,10 +351,6 @@ namespace Chummer
 							break;
 					}
 				}
-
-				// If Extended Area was not found and the Extended flag is enabled, add Extended Area to the list of Descriptors.
-				if (_blnExtended && !blnExtendedFound)
-					strReturn += LanguageManager.Instance.GetString("String_DescExtendedArea") + ", ";
 
 				// Remove the trailing comma.
 				if (strReturn != string.Empty)
@@ -420,13 +435,26 @@ namespace Chummer
 		{
 			get
 			{
-				string strReturn = _strDV.Replace("/", "÷");
+				string strReturn = EnglishDV;
 				strReturn = strReturn.Replace("F", LanguageManager.Instance.GetString("String_SpellForce"));
 				strReturn = strReturn.Replace("Overflow damage", LanguageManager.Instance.GetString("String_SpellOverflowDamage"));
 				strReturn = strReturn.Replace("Damage Value", LanguageManager.Instance.GetString("String_SpellDamageValue"));
 				strReturn = strReturn.Replace("Toxin DV", LanguageManager.Instance.GetString("String_SpellToxinDV"));
 				strReturn = strReturn.Replace("Disease DV", LanguageManager.Instance.GetString("String_SpellDiseaseDV"));
 				strReturn = strReturn.Replace("Radiation Power", LanguageManager.Instance.GetString("String_SpellRadiationPower"));
+
+				return strReturn;
+			}
+		}
+
+		/// <summary>
+		/// The Drain Value as an English program shows it.
+		/// </summary>
+		private string EnglishDV
+		{
+			get
+			{
+				string strReturn = _strDV.Replace("/", "÷");
 
 				if (_blnExtended)
 				{

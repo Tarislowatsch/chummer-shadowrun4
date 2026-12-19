@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="5" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="6" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2349,12 +2349,25 @@
 				<name>Detect Life</name>
 				<name_english>Detect Life</name_english>
 				<descriptors>Active, Area</descriptors>
+				<descriptors_english>Active, Area</descriptors_english>
 				<category>Detection</category>
+				<category_english>Detection</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>T</range>
+				<range_english>T</range_english>
+				<rangecode>T</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)</dv>
+				<dv_english>(F÷2)</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>0</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>206</page>
@@ -2370,12 +2383,25 @@
 				<name>Light</name>
 				<name_english>Light</name_english>
 				<descriptors>Environmental, Area</descriptors>
+				<descriptors_english>Environmental, Area</descriptors_english>
 				<category>Manipulation</category>
+				<category_english>Manipulation</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS (A)</range>
+				<range_english>LOS (A)</range_english>
+				<rangecode>LOS</rangecode>
+				<area>True</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)-1</dv>
+				<dv_english>(F÷2)-1</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>-1</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>211</page>
@@ -2391,12 +2417,25 @@
 				<name>Physical Barrier</name>
 				<name_english>Physical Barrier</name_english>
 				<descriptors>Environmental, Area</descriptors>
+				<descriptors_english>Environmental, Area</descriptors_english>
 				<category>Manipulation</category>
+				<category_english>Manipulation</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS (A)</range>
+				<range_english>LOS (A)</range_english>
+				<rangecode>LOS</rangecode>
+				<area>True</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)+3</dv>
+				<dv_english>(F÷2)+3</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>3</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>211</page>
@@ -2412,12 +2451,25 @@
 				<name>Powerbolt</name>
 				<name_english>Powerbolt</name_english>
 				<descriptors>Direct</descriptors>
+				<descriptors_english>Direct</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage>P</damage>
+				<damage_english>P</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)+1</dv>
+				<dv_english>(F÷2)+1</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>1</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>205</page>
@@ -2433,12 +2485,25 @@
 				<name>Silence</name>
 				<name_english>Silence</name_english>
 				<descriptors>Realistic, Single-Sense, Area</descriptors>
+				<descriptors_english>Realistic, Single-Sense, Area</descriptors_english>
 				<category>Illusion</category>
+				<category_english>Illusion</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS (A)</range>
+				<range_english>LOS (A)</range_english>
+				<rangecode>LOS</rangecode>
+				<area>True</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)+3</dv>
+				<dv_english>(F÷2)+3</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>3</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>209</page>
@@ -2454,12 +2519,25 @@
 				<name>Stunball</name>
 				<name_english>Stunball</name_english>
 				<descriptors>Direct, Area</descriptors>
+				<descriptors_english>Direct, Area</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>LOS (A)</range>
+				<range_english>LOS (A)</range_english>
+				<rangecode>LOS</rangecode>
+				<area>True</area>
 				<damage>S</damage>
+				<damage_english>S</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)+1</dv>
+				<dv_english>(F÷2)+1</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>1</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>205</page>

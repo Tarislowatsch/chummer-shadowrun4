@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="5" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="6" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2351,12 +2351,25 @@
 				<name>Antidote</name>
 				<name_english>Antidote</name_english>
 				<descriptors />
+				<descriptors_english />
 				<category>Health</category>
+				<category_english>Health</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>T</range>
+				<range_english>T</range_english>
+				<rangecode>T</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>P</duration>
+				<duration_english>P</duration_english>
 				<dv>(Toxin DV)-2</dv>
+				<dv_english>(Toxin DV)-2</dv_english>
+				<drainbase>Toxin DV</drainbase>
+				<drainoffset>-2</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>207</page>
@@ -2372,12 +2385,25 @@
 				<name>Blast</name>
 				<name_english>Blast</name_english>
 				<descriptors>Indirect, Area</descriptors>
+				<descriptors_english>Indirect, Area</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS (A)</range>
+				<range_english>LOS (A)</range_english>
+				<rangecode>LOS</rangecode>
+				<area>True</area>
 				<damage>S</damage>
+				<damage_english>S</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)+2</dv>
+				<dv_english>(F÷2)+2</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>2</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>204</page>
@@ -2393,12 +2419,25 @@
 				<name>Cure Disease</name>
 				<name_english>Cure Disease</name_english>
 				<descriptors />
+				<descriptors_english />
 				<category>Health</category>
+				<category_english>Health</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>T</range>
+				<range_english>T</range_english>
+				<rangecode>T</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>P</duration>
+				<duration_english>P</duration_english>
 				<dv>(Disease DV)-2</dv>
+				<dv_english>(Disease DV)-2</dv_english>
+				<drainbase>Disease DV</drainbase>
+				<drainoffset>-2</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>207</page>
@@ -2414,12 +2453,25 @@
 				<name>Firewater</name>
 				<name_english>Firewater</name_english>
 				<descriptors>Indirect, Elemental</descriptors>
+				<descriptors_english>Indirect, Elemental</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage>P</damage>
+				<damage_english>P</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)+5</dv>
+				<dv_english>(F÷2)+5</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>5</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>164</page>
@@ -2435,12 +2487,25 @@
 				<name>Flamethrower</name>
 				<name_english>Flamethrower</name_english>
 				<descriptors>Indirect, Elemental</descriptors>
+				<descriptors_english>Indirect, Elemental</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage>P</damage>
+				<damage_english>P</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)+3</dv>
+				<dv_english>(F÷2)+3</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>3</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>204</page>
@@ -2456,12 +2521,25 @@
 				<name>Heal</name>
 				<name_english>Heal</name_english>
 				<descriptors />
+				<descriptors_english />
 				<category>Health</category>
+				<category_english>Health</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>T</range>
+				<range_english>T</range_english>
+				<rangecode>T</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>P</duration>
+				<duration_english>P</duration_english>
 				<dv>(Damage Value)-2</dv>
+				<dv_english>(Damage Value)-2</dv_english>
+				<drainbase>Damage Value</drainbase>
+				<drainoffset>-2</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>208</page>
@@ -2477,12 +2555,25 @@
 				<name>Manabolt</name>
 				<name_english>Manabolt</name_english>
 				<descriptors>Direct</descriptors>
+				<descriptors_english>Direct</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage>P</damage>
+				<damage_english>P</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)</dv>
+				<dv_english>(F÷2)</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>0</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>204</page>
@@ -2498,12 +2589,25 @@
 				<name>Powerball</name>
 				<name_english>Powerball</name_english>
 				<descriptors>Direct, Area</descriptors>
+				<descriptors_english>Direct, Area</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS (A)</range>
+				<range_english>LOS (A)</range_english>
+				<rangecode>LOS</rangecode>
+				<area>True</area>
 				<damage>P</damage>
+				<damage_english>P</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)+3</dv>
+				<dv_english>(F÷2)+3</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>3</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>205</page>

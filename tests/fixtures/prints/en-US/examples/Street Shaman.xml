@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="5" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="6" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2582,12 +2582,25 @@
 				<name>Confusion</name>
 				<name_english>Confusion</name_english>
 				<descriptors>Realistic, Multi-Sense</descriptors>
+				<descriptors_english>Realistic, Multi-Sense</descriptors_english>
 				<category>Illusion</category>
+				<category_english>Illusion</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)</dv>
+				<dv_english>(F÷2)</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>0</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page />
@@ -2603,12 +2616,25 @@
 				<name>Heal</name>
 				<name_english>Heal</name_english>
 				<descriptors />
+				<descriptors_english />
 				<category>Health</category>
+				<category_english>Health</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>T</range>
+				<range_english>T</range_english>
+				<rangecode>T</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>P</duration>
+				<duration_english>P</duration_english>
 				<dv>(Damage Value)-2</dv>
+				<dv_english>(Damage Value)-2</dv_english>
+				<drainbase>Damage Value</drainbase>
+				<drainoffset>-2</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page />
@@ -2624,12 +2650,25 @@
 				<name>Improved Invisibility</name>
 				<name_english>Improved Invisibility</name_english>
 				<descriptors>Realistic, Single-Sense</descriptors>
+				<descriptors_english>Realistic, Single-Sense</descriptors_english>
 				<category>Illusion</category>
+				<category_english>Illusion</category_english>
 				<type>P</type>
+				<type_english>P</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage />
+				<damage_english />
 				<duration>S</duration>
+				<duration_english>S</duration_english>
 				<dv>(F÷2)+1</dv>
+				<dv_english>(F÷2)+1</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>1</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page />
@@ -2645,12 +2684,25 @@
 				<name>Manabolt</name>
 				<name_english>Manabolt</name_english>
 				<descriptors>Direct</descriptors>
+				<descriptors_english>Direct</descriptors_english>
 				<category>Combat</category>
+				<category_english>Combat</category_english>
 				<type>M</type>
+				<type_english>M</type_english>
 				<range>LOS</range>
+				<range_english>LOS</range_english>
+				<rangecode>LOS</rangecode>
+				<area>False</area>
 				<damage>P</damage>
+				<damage_english>P</damage_english>
 				<duration>I</duration>
+				<duration_english>I</duration_english>
 				<dv>(F÷2)</dv>
+				<dv_english>(F÷2)</dv_english>
+				<drainbase>F/2</drainbase>
+				<drainoffset>0</drainoffset>
+				<limited>False</limited>
+				<extended>False</extended>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page />
