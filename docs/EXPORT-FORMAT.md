@@ -128,7 +128,10 @@ the weapon. `2x50(d) or belt` gives two of them.
   is always in the same print.
 - **`ammoslot1_remaining` to `ammoslot4_remaining`** are the rounds left in the slot.
   A slot can have rounds without a `guid`, such as one fed by an external source.
-  The rounds are not in the `qty` of the gear: reloading takes them out.
+- **Loaded rounds and `qty`.** Reloading takes the rounds out of the `qty` of the
+  ammunition. A full `Spare Clip` is different: the `qty` of the clip goes down by
+  one, and the `qty` of the ammunition in it stays, as it counts per clip. The
+  `guid` of the slot still names the ammunition. See also the known exceptions.
 
 ## Spells
 
@@ -448,6 +451,11 @@ has the `sourceguid`.
 - **`dicepool` of an exotic weapon** can be too low if the specialization of the
   skill was saved in another program language than the one of the print. The
   weapon then does not find its skill.
+- **Loaded rounds can be counted twice.** If ammunition lies in a container other
+  than a `Spare Clip` and all of it is loaded at once, its `qty` does not go down.
+- **Two feeds separated by `/`**, such as `10(c)/15(c)`: a modification that
+  changes the number of rounds or clips changes the first one only. `ammo` and
+  `ammooptions` both show that.
 
 ## Versions
 
