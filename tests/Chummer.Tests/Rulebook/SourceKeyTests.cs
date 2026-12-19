@@ -67,6 +67,43 @@ namespace Chummer.Tests.Rulebook
 				printed.Where(key => !keys.Contains(key)).ToArray());
 		}
 
+		// - an empty key is right only for an entry the data lacks or holds twice
+		// - a new line here needs that reason, otherwise the lookup misses an entry
+		[Fact]
+		public void TheEntriesWithoutAKeyArePinned()
+		{
+			string[] expected =
+			{
+				"armor Military Helmet",
+				"armormod Full Body Armor Helmet",
+				"armormod Helmet",
+				"cyberware Chloroplash Skin",
+				"cyberware Cyberears Rating 2",
+				"cyberware Cybereyes Basic System Rating 2",
+				"cyberware Cybereyes Basic System Rating 3",
+				"cyberware Wired Reflexes Rating 1",
+				"cyberware Wired Reflexes Rating 2",
+				"gear Ammo: Wooden Sliver Rounds",
+				"gear Autosoft",
+				"gear Cavalier Arms Personal Defense Sprayer",
+				"gear Certified Credstick",
+				"gear Living Persona",
+				"gear Microphone",
+				"gear Spellcasting Focus",
+				"gear Stacked Focus: Sustaining Focus (Manipulation) (Rating 3), Sustaining Focus (Health) (Rating 2)",
+				"gear Weaponized Sawdust",
+				"weapon Remington 990 w/ flechettes",
+				"weapon Remington Roomsweeper w/ flechettes",
+				"weapon Walter MA-2100",
+			};
+
+			string prints = Path.Combine(DataPaths.RepoRoot, "tests", "fixtures", "prints", "en-US");
+			Assert.Equal(expected, Directory.EnumerateFiles(prints, "*.xml", SearchOption.AllDirectories)
+				.SelectMany(path => Xml.Load(path).SelectNodes("//*[sourceid = '']").Cast<XmlNode>())
+				.Select(entry => entry.Name + " " + (entry["name_english"] ?? entry["name"]).InnerText)
+				.Distinct().OrderBy(entry => entry, StringComparer.Ordinal));
+		}
+
 		// - grades get no key: cyberware.xml and bioware.xml share five of them
 		private static IEnumerable<XmlNode> Entries(XmlDocument data)
 		{

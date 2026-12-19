@@ -49,7 +49,9 @@ exactly one.
 - **No `guid`**: `attribute`, `skill`, `contact`, `spirit` and `martialart`.
   `martialartadvantage` and `expense` have a `guid` but no `parentguid`.
 - **`sourceid`** is the key of the entry in the data files, see below. It is
-  empty for an entry the data files do not have.
+  empty for an entry the data files do not have, such as a spell, a lifestyle or
+  a natural weapon the user built. That holds even if it has the name of an
+  entry in the data files.
 - **No `sourceid`**: `attribute`, `skill`, `contact`, `spirit` and `expense`.
 - **English next to translated.** A translated field gets its English value in
   a second element with the suffix `_english`, such as `name` and
@@ -95,6 +97,9 @@ For example, `spells|spell|Combat|Manabolt`.
   or category contains `|`, stray blanks or decomposed Unicode characters.
 - **Unique** over all data files. The grades of cyberware and bioware are the
   exception, they get no key.
+- **A suffix in the name** is not part of the key. Some metamagics and echoes
+  carry the user's choice, such as `Attunement (Animal) (Cheetah)`. The suffix of
+  an aerodynamic grenade is in the program language, even in `name_english`.
 - **The category is the one in the data files.** It can differ from the
   `category` of an item from an old save.
 - **A key changes** when the entry is renamed or gets another category. The
@@ -138,8 +143,12 @@ For example, `spells|spell|Combat|Manabolt`.
   time the character is loaded, until the character is saved again.
 - **The Living Persona** and the two entries under it have fixed ids, the same
   for every character.
-- **Old saves** can hold a name the data files no longer have, such as
-  `Wired Reflexes Rating 1`. The `sourceid` of such an entry is empty.
+- **Old saves** can hold entries with an empty `sourceid`:
+  - The data files no longer have the name, such as `Wired Reflexes Rating 1`.
+  - The entry is of another kind today: `Helmet` and `Full Body Armor Helmet` are
+    an `armormod` in old saves and an armor in the data files.
+  - Two entries of `gear.xml` share the name, such as `Microphone`, and the
+    category in the save is neither of theirs.
 - **The Living Persona** has no `sourceid`. The biofeedback filter under it has one
   only if the program language is English.
 - **The Living Persona**, the gear entry every technomancer gets, and the two

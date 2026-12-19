@@ -1,4 +1,5 @@
-﻿using System.Xml;
+﻿using System;
+using System.Xml;
 
 namespace Chummer
 {
@@ -9,7 +10,7 @@ namespace Chummer
 		private const string Separator = "|";
 
 		/// <summary>
-		/// Key of the entry with this name, empty if the data has none.
+		/// Key of the entry with this name, empty if the data has none or several in other categories.
 		/// </summary>
 		/// <param name="strFileName">Data file, such as gear.xml.</param>
 		/// <param name="strPath">Collection and tag of the entry, such as gears/gear.</param>
@@ -17,14 +18,32 @@ namespace Chummer
 		/// <param name="strCategory">Category that decides between entries of the same name.</param>
 		public static string Of(string strFileName, string strPath, string strName, string strCategory = "")
 		{
-			XmlNode objFirst = null;
-			foreach (XmlNode objEntry in XmlManager.Instance.Load(strFileName).SelectNodes("/chummer/" + strPath + "[name = " + XPathLiteral.Of(strName) + "]"))
+			XmlNodeList objNamesakes = XmlManager.Instance.Load(strFileName).SelectNodes("/chummer/" + strPath + "[name = " + XPathLiteral.Of(strName) + "]");
+			foreach (XmlNode objEntry in objNamesakes)
 			{
 				if (CategoryOf(objEntry) == strCategory)
 					return Of(objEntry);
-				objFirst = objFirst ?? objEntry;
 			}
-			return Of(objFirst);
+			return objNamesakes.Count == 1 ? Of(objNamesakes[0]) : "";
+		}
+
+		/// <summary>
+		/// Key of the entry with this name, or with the name before a suffix that Create added in brackets.
+		/// </summary>
+		/// <param name="strFileName">Data file, such as gear.xml.</param>
+		/// <param name="strPath">Collection and tag of the entry, such as gears/gear.</param>
+		/// <param name="strName">English name of the entry, maybe with the suffix.</param>
+		public static string OfSuffixed(string strFileName, string strPath, string strName)
+		{
+			// - the full name first: some entries have brackets in their own name
+			// - then from the right: the suffix can hold brackets too
+			string strKey = Of(strFileName, strPath, strName);
+			while (strKey == "" && strName.Contains(" ("))
+			{
+				strName = strName.Substring(0, strName.LastIndexOf(" (", StringComparison.Ordinal));
+				strKey = Of(strFileName, strPath, strName);
+			}
+			return strKey;
 		}
 
 		/// <summary>

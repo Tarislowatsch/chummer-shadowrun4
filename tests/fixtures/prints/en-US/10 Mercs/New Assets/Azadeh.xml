@@ -4578,7 +4578,7 @@
 			<metamagic>
 				<guid>c70c2bda-a249-4b9a-9a63-1f39f2ea3168</guid>
 				<parentguid />
-				<sourceid />
+				<sourceid>metamagics|metamagic||Attunement (Item)</sourceid>
 				<name>Attunement (Item) (Dagger)</name>
 				<source>SM</source>
 				<page>54</page>

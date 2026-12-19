@@ -289,7 +289,8 @@ namespace Chummer
 		{
 			get
 			{
-				return CatalogKey.Of("lifestyles.xml", "lifestyles/lifestyle", _strName);
+				// Only a lifestyle the user built has comforts, and its name is free.
+				return _strComforts == "" ? CatalogKey.Of("lifestyles.xml", "lifestyles/lifestyle", _strName) : "";
 			}
 		}
 

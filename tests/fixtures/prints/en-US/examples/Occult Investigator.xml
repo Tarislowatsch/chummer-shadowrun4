@@ -3055,7 +3055,7 @@
 			<gear>
 				<guid>a8828baa-7fe4-4d9c-9c9d-7f22cc1c011d</guid>
 				<parentguid />
-				<sourceid>gears|gear|Audio Enhancers|Microphone</sourceid>
+				<sourceid />
 				<name>Microphone</name>
 				<name_english>Microphone</name_english>
 				<category>Audio Sensors and Enhancers</category>

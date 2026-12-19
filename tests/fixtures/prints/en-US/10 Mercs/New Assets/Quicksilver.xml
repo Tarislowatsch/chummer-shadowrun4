@@ -4899,7 +4899,7 @@
 			<metamagic>
 				<guid>edf760ba-3495-48e5-95fc-3f5cf8c08817</guid>
 				<parentguid />
-				<sourceid />
+				<sourceid>metamagics|metamagic||Attunement (Item)</sourceid>
 				<name>Attunement (Item) (Motorcycle)</name>
 				<source>SM</source>
 				<page>54</page>
@@ -4909,7 +4909,7 @@
 			<metamagic>
 				<guid>bc2ae58a-f03d-4890-9a08-4398c4bce6aa</guid>
 				<parentguid />
-				<sourceid />
+				<sourceid>metamagics|metamagic||Attunement (Item)</sourceid>
 				<name>Attunement (Item) (Pistol)</name>
 				<source>SM</source>
 				<page>54</page>

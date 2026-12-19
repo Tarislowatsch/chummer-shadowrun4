@@ -2514,7 +2514,7 @@
 			<metamagic>
 				<guid>ffc38066-dab9-424a-9d5e-a0d8cdd0f3ca</guid>
 				<parentguid />
-				<sourceid />
+				<sourceid>metamagics|metamagic||Attunement (Animal)</sourceid>
 				<name>Attunement (Animal) (Cheetah)</name>
 				<source>SM</source>
 				<page>53</page>
@@ -2524,7 +2524,7 @@
 			<metamagic>
 				<guid>c7773a25-3727-4299-a632-9c01a2ee0014</guid>
 				<parentguid />
-				<sourceid />
+				<sourceid>metamagics|metamagic||Empower Animal</sourceid>
 				<name>Empower Animal (Cheetah)</name>
 				<source>SM</source>
 				<page>60</page>

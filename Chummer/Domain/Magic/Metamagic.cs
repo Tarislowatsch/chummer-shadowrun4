@@ -130,8 +130,8 @@ namespace Chummer
 			get
 			{
 				return _objImprovementSource == Improvement.ImprovementSource.Metamagic
-					? CatalogKey.Of("metamagic.xml", "metamagics/metamagic", _strName)
-					: CatalogKey.Of("echoes.xml", "echoes/echo", _strName);
+					? CatalogKey.OfSuffixed("metamagic.xml", "metamagics/metamagic", _strName)
+					: CatalogKey.OfSuffixed("echoes.xml", "echoes/echo", _strName);
 			}
 		}
 

@@ -4889,7 +4889,7 @@
 			<metamagic>
 				<guid>e6720dd6-b2e1-4f8b-8944-0b23367d0399</guid>
 				<parentguid />
-				<sourceid />
+				<sourceid>metamagics|metamagic||Attunement (Item)</sourceid>
 				<name>Attunement (Item) (Short Sword)</name>
 				<source>SM</source>
 				<page>54</page>

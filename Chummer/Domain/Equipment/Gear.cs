@@ -1017,6 +1017,9 @@ namespace Chummer
 		{
 			get
 			{
+				// Create adds a translated suffix to an aerodynamic grenade.
+				if (_strName.StartsWith("Grenade:", StringComparison.Ordinal))
+					return CatalogKey.OfSuffixed("gear.xml", "gears/gear", _strName);
 				// Only gear.xml holds a name in two categories.
 				return CatalogKey.Of("gear.xml", "gears/gear", _strName, _strCategory);
 			}

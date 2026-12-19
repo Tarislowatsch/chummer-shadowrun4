@@ -226,7 +226,9 @@ namespace Chummer
 		{
 			get
 			{
-				return CatalogKey.Of("spells.xml", "spells/spell", _strName);
+				// A spell of the user's own has a free name.
+				return CatalogKey.Of("spells.xml", "spells/spell[source = " + XPathLiteral.Of(_strSource)
+					+ " and category = " + XPathLiteral.Of(_strCategory) + "]", _strName);
 			}
 		}
 
