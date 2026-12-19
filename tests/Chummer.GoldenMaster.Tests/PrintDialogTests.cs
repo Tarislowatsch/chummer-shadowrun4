@@ -46,6 +46,25 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(1, CharactersIn(received));
 		}
 
+		// Called directly: RefreshView runs it on a pool thread, outside the dialog hook.
+		[Fact]
+		public void RefreshingTheViewerPrintsItsCharactersAgain()
+		{
+			XmlDocument refreshed = null;
+			FormHost.Shared.OpenChecked(CreatedFixture(), (form, character) =>
+			{
+				using (frmViewer viewer = new frmViewer())
+				{
+					viewer.Characters = new List<Character> { character };
+					typeof(frmViewer).GetMethod("AsyncRefresh", BindingFlags.NonPublic | BindingFlags.Instance)
+						.Invoke(viewer, null);
+					refreshed = DocumentOf<frmViewer>(viewer);
+				}
+			});
+
+			Assert.Equal(1, CharactersIn(refreshed));
+		}
+
 		[Fact]
 		public void PrintMultipleShowsEveryCharacterInOneDocument()
 		{
