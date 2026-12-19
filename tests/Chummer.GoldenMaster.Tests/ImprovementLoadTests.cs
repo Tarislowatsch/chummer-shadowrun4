@@ -44,18 +44,34 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(3, loaded.Value);
 		}
 
+		// Saved as Skill, it would load as a concealability bonus the next time.
+		[Fact]
+		public void AnUnknownTypeIsSavedAsItWas()
+		{
+			Improvement loaded = Reloaded(new Improvement(), "NotAType");
+
+			Assert.Equal("NotAType", Saved(loaded)["improvementttype"].InnerText);
+			Assert.Equal(Improvement.ImprovementType.Skill, Reloaded(loaded).ImproveType);
+		}
+
 		private static Improvement Reloaded(Improvement improvement, string savedType = null)
+		{
+			XmlNode saved = Saved(improvement);
+			if (savedType != null)
+				saved["improvementttype"].InnerText = savedType;
+			Improvement loaded = new Improvement();
+			loaded.Load(saved);
+			return loaded;
+		}
+
+		private static XmlNode Saved(Improvement improvement)
 		{
 			using (StringWriter text = new StringWriter())
 			{
 				improvement.Save(new XmlTextWriter(text));
 				XmlDocument document = new XmlDocument();
 				document.LoadXml(text.ToString());
-				if (savedType != null)
-					document.DocumentElement["improvementttype"].InnerText = savedType;
-				Improvement loaded = new Improvement();
-				loaded.Load(document.DocumentElement);
-				return loaded;
+				return document.DocumentElement;
 			}
 		}
 	}
