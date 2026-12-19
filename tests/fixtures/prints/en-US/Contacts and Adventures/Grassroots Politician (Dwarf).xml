@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Dwarf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>8/20, Swim: 4</movement>
 		<movementwalk>8/20</movementwalk>
 		<movementswim>4</movementswim>
@@ -2143,6 +2145,7 @@
 			<cyberware>
 				<guid>dafe50e5-5603-4f64-8a55-a3d0b42e10c9</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Sleep Regulator</sourceid>
 				<name>Sleep Regulator</name>
 				<category>Cultured</category>
 				<ess>0.15</ess>
@@ -2165,6 +2168,7 @@
 			<cyberware>
 				<guid>f114a9be-9445-4dfe-acab-b28f26f05029</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Tailored Pheromones</sourceid>
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2187,6 +2191,7 @@
 			<cyberware>
 				<guid>31f6e84d-f9f8-4586-b18d-bdd826c41faa</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Voice Modulator</sourceid>
 				<name>Voice Modulator</name>
 				<category>Headware</category>
 				<ess>0.2</ess>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Ork</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<spell>
 				<guid>2c43338f-bd12-451b-ae1d-e745ff79aebf</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Detect Life</sourceid>
 				<name>Detect Life</name>
 				<descriptors>Active, Area</descriptors>
 				<category>Detection</category>
@@ -2042,6 +2045,7 @@
 			<spell>
 				<guid>92ecb0fa-6db9-421f-8012-fda9c3f07328</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Light</sourceid>
 				<name>Light</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2058,6 +2062,7 @@
 			<spell>
 				<guid>81f4242b-edb8-422c-9ee6-d2c9a7577530</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Physical Barrier</sourceid>
 				<name>Physical Barrier</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2074,6 +2079,7 @@
 			<spell>
 				<guid>68395e95-cd33-47b2-bb34-b6c3fd96feaf</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Powerbolt</sourceid>
 				<name>Powerbolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2090,6 +2096,7 @@
 			<spell>
 				<guid>79f86d1d-3be4-4368-9fc1-8843acf7dad9</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Silence</sourceid>
 				<name>Silence</name>
 				<descriptors>Realistic, Single-Sense, Area</descriptors>
 				<category>Illusion</category>
@@ -2106,6 +2113,7 @@
 			<spell>
 				<guid>a3cc4838-990a-4366-8fba-b5f158933282</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Stunball</sourceid>
 				<name>Stunball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -2129,6 +2137,7 @@
 			<armor>
 				<guid>adaf9a01-d45d-4f79-89c9-4398b402c803</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Vest</sourceid>
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2153,6 +2162,7 @@
 			<weapon>
 				<guid>e82660d0-8e50-44bf-9178-af923ed7b766</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Light Pistols|Fichetti Security 600</sourceid>
 				<name>Fichetti Security 600</name>
 				<name_english>Fichetti Security 600</name_english>
 				<category>Light Pistols</category>
@@ -2179,6 +2189,7 @@
 					<accessory>
 						<guid>aa12c9d7-ab42-453a-a928-125df62ec206</guid>
 						<parentguid>e82660d0-8e50-44bf-9178-af923ed7b766</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2194,6 +2205,7 @@
 					<accessory>
 						<guid>ac5895de-7a37-445b-aac4-d41c6ff6dbab</guid>
 						<parentguid>e82660d0-8e50-44bf-9178-af923ed7b766</parentguid>
+						<sourceid>accessories|accessory||Laser Sight</sourceid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2227,6 +2239,7 @@
 			<quality>
 				<guid>1fdc3327-ec76-4286-8af8-0ff4653baceb</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Magician</sourceid>
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2243,6 +2256,7 @@
 			<gear>
 				<guid>a4ffba19-f2d5-4082-85ca-47b7e0185a32</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Transys Avalon</sourceid>
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2279,6 +2293,7 @@
 					<gear>
 						<guid>36423c41-298e-4e09-8df8-6ee359323474</guid>
 						<parentguid>a4ffba19-f2d5-4082-85ca-47b7e0185a32</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2315,6 +2330,7 @@
 			<gear>
 				<guid>2b577af2-47fb-49ef-9b9d-194bcf094774</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Mage Sight Goggles</sourceid>
 				<name>Mage Sight Goggles</name>
 				<name_english>Mage Sight Goggles</name_english>
 				<category>Vision Enhancers</category>
@@ -2348,6 +2364,7 @@
 			<gear>
 				<guid>8cc9584b-3a6b-4837-97cd-8643b52b7a72</guid>
 				<parentguid />
+				<sourceid />
 				<name>Spellcasting Focus (Bonded Foci)</name>
 				<name_english>Spellcasting Focus</name_english>
 				<category>Foci</category>

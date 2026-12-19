@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>57f119b0-8e79-4e40-a64d-178aef878f83</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Vest</sourceid>
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>27b32536-9869-458b-9fbd-a664c6f59fb3</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Light Pistols|Fichetti Security 600</sourceid>
 				<name>Fichetti Security 600</name>
 				<name_english>Fichetti Security 600</name_english>
 				<category>Light Pistols</category>
@@ -2076,6 +2080,7 @@
 					<accessory>
 						<guid>99c8b5e1-79d3-4345-bfb0-eee8e1be34a7</guid>
 						<parentguid>27b32536-9869-458b-9fbd-a664c6f59fb3</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2091,6 +2096,7 @@
 					<accessory>
 						<guid>5096b864-abfc-4cae-9847-d9f09ae8a1c1</guid>
 						<parentguid>27b32536-9869-458b-9fbd-a664c6f59fb3</parentguid>
+						<sourceid>accessories|accessory||Laser Sight</sourceid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2121,6 +2127,7 @@
 			<weapon>
 				<guid>92ffcb0e-16d2-4578-ad57-696a85afe271</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Submachine Guns|HK 227-X</sourceid>
 				<name>HK 227-X</name>
 				<name_english>HK 227-X</name_english>
 				<category>Submachine Guns</category>
@@ -2147,6 +2154,7 @@
 					<accessory>
 						<guid>94198b14-1d8a-4ae8-bb56-3fb67c99c433</guid>
 						<parentguid>92ffcb0e-16d2-4578-ad57-696a85afe271</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2162,6 +2170,7 @@
 					<accessory>
 						<guid>21f7a62c-6c6a-489f-9337-b1ed963d5d65</guid>
 						<parentguid>92ffcb0e-16d2-4578-ad57-696a85afe271</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2177,6 +2186,7 @@
 					<accessory>
 						<guid>aad07fe8-53ab-4de2-8938-f1b2cd71d996</guid>
 						<parentguid>92ffcb0e-16d2-4578-ad57-696a85afe271</parentguid>
+						<sourceid>accessories|accessory||Sound Suppressor</sourceid>
 						<name>Sound Suppressor</name>
 						<mount>Barrel</mount>
 						<rc />
@@ -2207,6 +2217,7 @@
 			<weapon>
 				<guid>aeba0f12-171a-4965-8216-b9f27663b065</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Clubs|Stun Baton</sourceid>
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2249,6 +2260,7 @@
 			<quality>
 				<guid>5209ae03-7121-4cda-9ac7-b4f88aabc2e6</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Home Ground</sourceid>
 				<name>Home Ground</name>
 				<extra>Corporate Facility</extra>
 				<bp>10</bp>
@@ -2265,6 +2277,7 @@
 			<gear>
 				<guid>310eeabc-d320-4236-852c-56dad43973cc</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Transys Avalon</sourceid>
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2301,6 +2314,7 @@
 					<gear>
 						<guid>d7faa29f-5d21-454a-9eb6-51bdc14bd2d3</guid>
 						<parentguid>310eeabc-d320-4236-852c-56dad43973cc</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>

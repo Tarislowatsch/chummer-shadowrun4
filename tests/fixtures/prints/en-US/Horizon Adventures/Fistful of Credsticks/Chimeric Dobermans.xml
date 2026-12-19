@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dog</metatype>
 		<metatype_english>Dog</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Mundane Critters|Dog</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/45</movement>
 		<movementwalk>10/45</movementwalk>
 		<movementswim>0</movementswim>
@@ -2027,6 +2029,7 @@
 			<weapon>
 				<guid>ca63cbb1-6950-47bc-8844-3809cf631376</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2070,6 +2073,7 @@
 			<lifestyle>
 				<guid>8fcf4e21-3574-4916-b0d6-c5d2bd72177d</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2096,6 +2100,7 @@
 			<critterpower>
 				<guid>62e733b8-958a-4213-8c96-dc04b1a23e66</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Enhanced Senses</sourceid>
 				<name>Enhanced Senses</name>
 				<extra>Smell</extra>
 				<category>Mundane</category>
@@ -2110,6 +2115,7 @@
 			<critterpower>
 				<guid>35232bac-0837-4859-9e0c-7bcb475d7c68</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Natural Weapon</sourceid>
 				<name>Natural Weapon</name>
 				<extra>Claws/Bite: DV 2P, AP 0</extra>
 				<category>Mundane</category>
@@ -2124,6 +2130,7 @@
 			<critterpower>
 				<guid>ce54f837-c6ae-4d71-890a-9e61322d846a</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Armor (Ballistic)</sourceid>
 				<name>Armor (Ballistic)</name>
 				<extra>2</extra>
 				<category>Mundane</category>
@@ -2138,6 +2145,7 @@
 			<critterpower>
 				<guid>7f1c8380-f82e-434a-84dc-802215624a0d</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Armor (Impact)</sourceid>
 				<name>Armor (Impact)</name>
 				<extra>2</extra>
 				<category>Mundane</category>
@@ -2152,6 +2160,7 @@
 			<critterpower>
 				<guid>80812c9e-f909-4d4b-9079-b4cbadbe9476</guid>
 				<parentguid />
+				<sourceid>powers|power|Mundane|Enhanced Senses</sourceid>
 				<name>Enhanced Senses</name>
 				<extra>Echolocation</extra>
 				<category>Mundane</category>

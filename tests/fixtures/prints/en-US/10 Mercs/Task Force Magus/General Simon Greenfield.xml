@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2418,6 +2420,7 @@
 			<spell>
 				<guid>b53816a3-6a37-4bcf-84c4-ca54d63a0638</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Acid Stream</sourceid>
 				<name>Acid Stream</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2434,6 +2437,7 @@
 			<spell>
 				<guid>7bad37af-39a3-4c31-9a61-7f23adfb8709</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Armor</sourceid>
 				<name>Armor</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2450,6 +2454,7 @@
 			<spell>
 				<guid>6f00bafa-3d82-4f8c-8c81-c362156afae6</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Ball Lightning</sourceid>
 				<name>Ball Lightning</name>
 				<descriptors>Indirect, Elemental, Area</descriptors>
 				<category>Combat</category>
@@ -2466,6 +2471,7 @@
 			<spell>
 				<guid>8fb19b78-3f87-46c4-9cdc-ffd54508e8c5</guid>
 				<parentguid />
+				<sourceid>spells|spell|Detection|Combat Sense</sourceid>
 				<name>Combat Sense</name>
 				<descriptors>Active, Psychic</descriptors>
 				<category>Detection</category>
@@ -2482,6 +2488,7 @@
 			<spell>
 				<guid>a835250d-77ab-45a9-8bba-46c5d05c43a2</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Control Actions</sourceid>
 				<name>Control Actions</name>
 				<descriptors>Mental</descriptors>
 				<category>Manipulation</category>
@@ -2498,6 +2505,7 @@
 			<spell>
 				<guid>432dd9c8-e4bd-4bf1-937c-36d742a97f5e</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Control Emotions</sourceid>
 				<name>Control Emotions</name>
 				<descriptors>Mental</descriptors>
 				<category>Manipulation</category>
@@ -2514,6 +2522,7 @@
 			<spell>
 				<guid>3a2961d1-2519-4919-8623-1e9f948dfc25</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Control Thoughts</sourceid>
 				<name>Control Thoughts</name>
 				<descriptors>Mental</descriptors>
 				<category>Manipulation</category>
@@ -2530,6 +2539,7 @@
 			<spell>
 				<guid>6ea0ad1e-a98d-42a0-b962-19a7f4fde878</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Flamethrower</sourceid>
 				<name>Flamethrower</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2546,6 +2556,7 @@
 			<spell>
 				<guid>7f42bdcb-65cd-4498-a51d-695d7fba792d</guid>
 				<parentguid />
+				<sourceid>spells|spell|Health|Heal</sourceid>
 				<name>Heal</name>
 				<descriptors />
 				<category>Health</category>
@@ -2562,6 +2573,7 @@
 			<spell>
 				<guid>2e6b3d32-d7b5-4087-ad4b-4cb8b882aecc</guid>
 				<parentguid />
+				<sourceid>spells|spell|Illusion|Improved Invisibility</sourceid>
 				<name>Improved Invisibility</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2578,6 +2590,7 @@
 			<spell>
 				<guid>95c66556-e613-44ea-b81b-033d2db2391d</guid>
 				<parentguid />
+				<sourceid>spells|spell|Health|Increase Reflexes</sourceid>
 				<name>Increase Reflexes</name>
 				<descriptors />
 				<category>Health</category>
@@ -2594,6 +2607,7 @@
 			<spell>
 				<guid>64343e4e-8a11-4b32-baf6-9137319b7f6d</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Levitate</sourceid>
 				<name>Levitate</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2610,6 +2624,7 @@
 			<spell>
 				<guid>149c4bdb-f959-4134-a06a-342040f48616</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Lightning Bolt</sourceid>
 				<name>Lightning Bolt</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2626,6 +2641,7 @@
 			<spell>
 				<guid>0e2b3fe9-7512-4aa9-9917-54f630ef2a70</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Magic Fingers</sourceid>
 				<name>Magic Fingers</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2642,6 +2658,7 @@
 			<spell>
 				<guid>bb261677-d156-487c-b9a8-16491dac5cdb</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Manabolt</sourceid>
 				<name>Manabolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2658,6 +2675,7 @@
 			<spell>
 				<guid>4736b0ee-82dc-4864-b417-8a9061bfc023</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Manaball</sourceid>
 				<name>Manaball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -2674,6 +2692,7 @@
 			<spell>
 				<guid>129997e4-9be1-4833-a60c-8481f01bd679</guid>
 				<parentguid />
+				<sourceid>spells|spell|Manipulation|Physical Barrier</sourceid>
 				<name>Physical Barrier</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2690,6 +2709,7 @@
 			<spell>
 				<guid>91799c62-4df4-446f-bd8b-ad00a0d68bbc</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Powerbolt</sourceid>
 				<name>Powerbolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2706,6 +2726,7 @@
 			<spell>
 				<guid>8acbba60-2ef0-4100-bb88-63c60a7ee008</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Powerball</sourceid>
 				<name>Powerball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -2722,6 +2743,7 @@
 			<spell>
 				<guid>5519e38c-8a60-4bcc-afb5-929cbc142b63</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Punch</sourceid>
 				<name>Punch</name>
 				<descriptors>Indirect, Touch</descriptors>
 				<category>Combat</category>
@@ -2738,6 +2760,7 @@
 			<spell>
 				<guid>64811c88-acd5-495e-826f-8b04837f18fd</guid>
 				<parentguid />
+				<sourceid>spells|spell|Combat|Shatter</sourceid>
 				<name>Shatter</name>
 				<descriptors>Direct, Touch</descriptors>
 				<category>Combat</category>
@@ -2761,6 +2784,7 @@
 			<armor>
 				<guid>06b13069-0594-4f4d-954d-f40778ad9d0e</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Camouflage Suit</sourceid>
 				<name>Camouflage Suit</name>
 				<name_english>Camouflage Suit</name_english>
 				<category>Armor</category>
@@ -2783,6 +2807,7 @@
 			<armor>
 				<guid>ecf8b406-84d6-4f69-b5e6-e024f95f3573</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Form-Fitting Full-Body Suit</sourceid>
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2807,6 +2832,7 @@
 			<weapon>
 				<guid>b4a2ce5f-251a-4108-a424-eebe704bab64</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2846,6 +2872,7 @@
 			<weapon>
 				<guid>b4d3b2f1-2c03-4635-9f2b-eb9dfd2b5b80</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Submachine Guns|Shiawase Arms Tactical Model 71</sourceid>
 				<name>Shiawase Arms Tactical Model 71</name>
 				<name_english>Shiawase Arms Tactical Model 71</name_english>
 				<category>Submachine Guns</category>
@@ -2872,6 +2899,7 @@
 					<weaponmod>
 						<guid>2d5fbc52-e059-470e-bc9e-17164554488b</guid>
 						<parentguid>b4d3b2f1-2c03-4635-9f2b-eb9dfd2b5b80</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Electronic Firing</sourceid>
 						<name>Electronic Firing</name>
 						<slots>2</slots>
 						<avail>10R</avail>
@@ -2887,6 +2915,7 @@
 					<weaponmod>
 						<guid>6e32d882-716a-4af8-be48-9e791e4ee6bb</guid>
 						<parentguid>b4d3b2f1-2c03-4635-9f2b-eb9dfd2b5b80</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Folding Stock</sourceid>
 						<name>Folding Stock</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2902,6 +2931,7 @@
 					<weaponmod>
 						<guid>bf21d440-310d-40ed-a613-0206721f1363</guid>
 						<parentguid>b4d3b2f1-2c03-4635-9f2b-eb9dfd2b5b80</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Foregrip</sourceid>
 						<name>Foregrip</name>
 						<slots>1</slots>
 						<avail>0</avail>
@@ -2917,6 +2947,7 @@
 					<weaponmod>
 						<guid>63fd3e67-5cb3-4525-a0db-1c7383f3b5c1</guid>
 						<parentguid>b4d3b2f1-2c03-4635-9f2b-eb9dfd2b5b80</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Melee Hardening</sourceid>
 						<name>Melee Hardening</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2932,6 +2963,7 @@
 					<weaponmod>
 						<guid>526365bd-bacd-48a5-ade3-7e198c35ac74</guid>
 						<parentguid>b4d3b2f1-2c03-4635-9f2b-eb9dfd2b5b80</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Reduced Weight</sourceid>
 						<name>Reduced Weight</name>
 						<slots>1</slots>
 						<avail>6</avail>
@@ -2947,6 +2979,7 @@
 					<weaponmod>
 						<guid>6024e019-d7bf-4dae-a937-8c5fe6a0362c</guid>
 						<parentguid>b4d3b2f1-2c03-4635-9f2b-eb9dfd2b5b80</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Safe Target System</sourceid>
 						<name>Safe Target System</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2962,6 +2995,7 @@
 					<weaponmod>
 						<guid>d567f952-5990-4292-b703-a5503a7aeaa8</guid>
 						<parentguid>b4d3b2f1-2c03-4635-9f2b-eb9dfd2b5b80</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2992,6 +3026,7 @@
 			<weapon>
 				<guid>9c9b6103-dcb7-448f-b454-09857c7cbb5f</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ares Predator IV</sourceid>
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -3018,6 +3053,7 @@
 					<weaponmod>
 						<guid>2f532679-27eb-4677-b3cb-5b628224dc29</guid>
 						<parentguid>9c9b6103-dcb7-448f-b454-09857c7cbb5f</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -3048,6 +3084,7 @@
 			<weapon>
 				<guid>9400fa36-3476-4030-a500-3e2d275d7127</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Survival Knife</sourceid>
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -3090,6 +3127,7 @@
 			<quality>
 				<guid>6e2ee0fd-4258-4356-b4dd-42272be1f378</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Low-Light Vision</sourceid>
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -3103,6 +3141,7 @@
 			<quality>
 				<guid>6ae2a631-c1d5-42ec-92c9-6b5f26731eb0</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Magician</sourceid>
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -3116,6 +3155,7 @@
 			<quality>
 				<guid>c13ec373-c79b-4b5b-8401-193f5ffe7844</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Toughness</sourceid>
 				<name>Toughness</name>
 				<extra />
 				<bp>10</bp>
@@ -3129,6 +3169,7 @@
 			<quality>
 				<guid>6b29a8c6-2303-4827-a322-58c3b272fbd7</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Focused Concentration (Rating 1)</sourceid>
 				<name>Focused Concentration (Rating 1)</name>
 				<extra />
 				<bp>10</bp>
@@ -3144,6 +3185,7 @@
 			<lifestyle>
 				<guid>0d3f871a-e407-4543-977e-2de3e502fa6e</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -3167,6 +3209,7 @@
 			<gear>
 				<guid>509e64aa-3a93-454a-aa38-ebb49435a8c7</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Custom Commlink</sourceid>
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -3203,6 +3246,7 @@
 					<gear>
 						<guid>ad828ff5-5aef-4663-bfa6-bfa4ebe87fdc</guid>
 						<parentguid>509e64aa-3a93-454a-aa38-ebb49435a8c7</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Custom Commlink OS</sourceid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -3234,6 +3278,7 @@
 							<gear>
 								<guid>540d02a1-3a65-4fce-a088-aff2f4c7b5a5</guid>
 								<parentguid>ad828ff5-5aef-4663-bfa6-bfa4ebe87fdc</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|Firewall 5</sourceid>
 								<name>Firewall 5</name>
 								<name_english>Firewall 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -3267,6 +3312,7 @@
 							<gear>
 								<guid>efaf0c06-71bc-4890-8a2b-0b647f0d23ac</guid>
 								<parentguid>ad828ff5-5aef-4663-bfa6-bfa4ebe87fdc</parentguid>
+								<sourceid>gears|gear|Commlink Operating System Upgrade|System 5</sourceid>
 								<name>System 5</name>
 								<name_english>System 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -3306,6 +3352,7 @@
 			<gear>
 				<guid>67828c23-0b9d-45a8-81cf-64e7cee15cec</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Glasses</sourceid>
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>
@@ -3337,6 +3384,7 @@
 					<gear>
 						<guid>531dbf13-0d79-41ef-9e3c-6f6bf84c226a</guid>
 						<parentguid>67828c23-0b9d-45a8-81cf-64e7cee15cec</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Image Link</sourceid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -3370,6 +3418,7 @@
 					<gear>
 						<guid>e2b57aec-438b-4033-a445-d87ea68ff37a</guid>
 						<parentguid>67828c23-0b9d-45a8-81cf-64e7cee15cec</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Thermographic</sourceid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>
@@ -3403,6 +3452,7 @@
 					<gear>
 						<guid>a17d1e58-0efe-4e01-882b-509939ba5002</guid>
 						<parentguid>67828c23-0b9d-45a8-81cf-64e7cee15cec</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -3439,6 +3489,7 @@
 			<gear>
 				<guid>6f62fe6a-fb0c-4035-b136-de6ddde41db4</guid>
 				<parentguid />
+				<sourceid>gears|gear|Biotech|Medkit</sourceid>
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -3472,6 +3523,7 @@
 			<gear>
 				<guid>cb3e819e-e684-4f79-9fc0-cf33ecd3350c</guid>
 				<parentguid />
+				<sourceid>gears|gear|Foci|Power Focus</sourceid>
 				<name>Power Focus (Bonded Foci)</name>
 				<name_english>Power Focus</name_english>
 				<category>Foci</category>
@@ -3505,6 +3557,7 @@
 			<gear>
 				<guid>ed1a6e3a-e4b4-4ab8-8182-c861557480b0</guid>
 				<parentguid />
+				<sourceid>gears|gear|Magical Supplies|Task Force Magus Mobile Lodge</sourceid>
 				<name>Task Force Magus Mobile Lodge</name>
 				<name_english>Task Force Magus Mobile Lodge</name_english>
 				<category>Magical Supplies</category>
@@ -3538,6 +3591,7 @@
 			<gear>
 				<guid>7d1f357a-f251-435a-907f-a1374f6bbe49</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Ammunition Pouch</sourceid>
 				<name>Smart Pouch System, Ammunition Pouch</name>
 				<name_english>Smart Pouch System, Ammunition Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -3571,6 +3625,7 @@
 			<gear>
 				<guid>1bdd36d0-612a-49a2-9ec6-f7fd50b33490</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Combat Load Vest</sourceid>
 				<name>Smart Pouch System, Combat Load Vest</name>
 				<name_english>Smart Pouch System, Combat Load Vest</name_english>
 				<category>Odds and Ends</category>
@@ -3604,6 +3659,7 @@
 			<gear>
 				<guid>20a48500-ff8d-48fd-8bf7-e71779ba5b6f</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Ration Pouch</sourceid>
 				<name>Smart Pouch System, Ration Pouch</name>
 				<name_english>Smart Pouch System, Ration Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -3637,6 +3693,7 @@
 			<gear>
 				<guid>d7005fc4-7c03-402d-aded-a33c48562b86</guid>
 				<parentguid />
+				<sourceid>gears|gear|Odds and Ends|Smart Pouch System, Smart Canteen</sourceid>
 				<name>Smart Pouch System, Smart Canteen</name>
 				<name_english>Smart Pouch System, Smart Canteen</name_english>
 				<category>Odds and Ends</category>
@@ -3670,6 +3727,7 @@
 			<gear>
 				<guid>04040d58-987f-4ef1-9eb6-2209580f22c7</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|Subvocal Microphone</sourceid>
 				<name>Subvocal Microphone</name>
 				<name_english>Subvocal Microphone</name_english>
 				<category>Commlink Accessories</category>
@@ -3703,6 +3761,7 @@
 			<gear>
 				<guid>4ab2ea9f-d210-4ec1-9285-086afbbe2201</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: APDS</sourceid>
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>
@@ -3739,6 +3798,7 @@
 			<gear>
 				<guid>8715744b-8709-4ab4-a672-691a26149116</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: APDS</sourceid>
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>
@@ -3778,6 +3838,7 @@
 			<metamagic>
 				<guid>9f5552b6-2644-40da-b9a1-4ca9a3ede948</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Centering</sourceid>
 				<name>Centering</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -3787,6 +3848,7 @@
 			<metamagic>
 				<guid>57f8df83-8c37-4571-ab7b-b8da23b1e2ac</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Masking</sourceid>
 				<name>Masking</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -3796,6 +3858,7 @@
 			<metamagic>
 				<guid>186ee46b-b3ac-4f4f-aba5-b8c6d46692b4</guid>
 				<parentguid />
+				<sourceid>metamagics|metamagic||Shielding</sourceid>
 				<name>Shielding</name>
 				<source>SR4</source>
 				<page>198</page>

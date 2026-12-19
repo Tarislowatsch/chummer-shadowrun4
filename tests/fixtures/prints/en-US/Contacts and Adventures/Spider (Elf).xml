@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2166,6 +2168,7 @@
 			<cyberware>
 				<guid>2aae9b61-e73a-4df2-a346-f07a244272cf</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Commlink</sourceid>
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2188,6 +2191,7 @@
 			<cyberware>
 				<guid>8be033ab-4c0c-4013-8809-15483c1f885c</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2210,6 +2214,7 @@
 			<cyberware>
 				<guid>a572c311-a015-45b2-b84c-2880dbef2f63</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Control Rig</sourceid>
 				<name>Control Rig</name>
 				<category>Headware</category>
 				<ess>0.5</ess>
@@ -2232,6 +2237,7 @@
 			<cyberware>
 				<guid>a49dae61-ba46-40bd-b0b1-0755c3c358e9</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Simrig</sourceid>
 				<name>Simrig</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>

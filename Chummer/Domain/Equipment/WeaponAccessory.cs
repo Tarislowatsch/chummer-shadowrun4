@@ -300,6 +300,14 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return CatalogKey.Of("weapons.xml", "accessories/accessory", _strName);
+			}
+		}
+
 		/// <summary>
 		/// The name of the object as it should appear on printouts (translated name only).
 		/// </summary>

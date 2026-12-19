@@ -484,6 +484,14 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return CatalogKey.Of("armor.xml", "armors/armor", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Bonus node from the XML file.
 		/// </summary>

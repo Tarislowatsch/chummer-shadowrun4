@@ -271,6 +271,14 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return CatalogKey.Of("qualities.xml", "qualities/quality", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Guid of a Weapon.
 		/// </summary>

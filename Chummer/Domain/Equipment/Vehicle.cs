@@ -596,6 +596,14 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return CatalogKey.Of("vehicles.xml", "vehicles/vehicle", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Translated Category.
 		/// </summary>

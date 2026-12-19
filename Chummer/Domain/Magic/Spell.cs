@@ -222,6 +222,14 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return CatalogKey.Of("spells.xml", "spells/spell", _strName);
+			}
+		}
+
 		/// <summary>
 		/// Spell's descriptors.
 		/// </summary>

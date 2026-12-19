@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>2ea033b6-ed70-4923-bcc3-fafd0b36dea2</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>147c2289-ab0c-49b9-84b4-42bd981d6aa7</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>bec737d5-c786-4546-9c0a-46fcfbf2b865</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ares Predator IV</sourceid>
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2115,6 +2120,7 @@
 					<accessory>
 						<guid>e91f13b9-fd5d-4f7d-8e9c-b4d3b0d9c7e5</guid>
 						<parentguid>bec737d5-c786-4546-9c0a-46fcfbf2b865</parentguid>
+						<sourceid>accessories|accessory||Concealable Holster</sourceid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2132,6 +2138,7 @@
 					<weaponmod>
 						<guid>abe7fb50-4be2-4583-b512-453b33d978b8</guid>
 						<parentguid>bec737d5-c786-4546-9c0a-46fcfbf2b865</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2164,6 +2171,7 @@
 			<cyberware>
 				<guid>77125652-ff31-4376-b8a2-ee02d36d0085</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Cerebral Booster</sourceid>
 				<name>Cerebral Booster</name>
 				<category>Cultured</category>
 				<ess>0.2</ess>
@@ -2186,6 +2194,7 @@
 			<cyberware>
 				<guid>5e882e4a-8806-4014-9025-ffa570b87720</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Commlink</sourceid>
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2206,6 +2215,7 @@
 					<gear>
 						<guid>0f68edb1-b004-47d9-bccd-1a4352e23a32</guid>
 						<parentguid>5e882e4a-8806-4014-9025-ffa570b87720</parentguid>
+						<sourceid>gears|gear|Commlink|Erika Elite</sourceid>
 						<name>Erika Elite</name>
 						<name_english>Erika Elite</name_english>
 						<category>Commlink</category>
@@ -2242,6 +2252,7 @@
 							<gear>
 								<guid>f2ba2f61-a87e-454f-a0dc-27b9135f40e8</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Commlink Operating System|Novatech Navi</sourceid>
 								<name>Novatech Navi</name>
 								<name_english>Novatech Navi</name_english>
 								<category>Commlink Operating System</category>
@@ -2275,6 +2286,7 @@
 							<gear>
 								<guid>1806f01b-7261-4e42-8cd1-e941d0827355</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Analyze</sourceid>
 								<name>Analyze</name>
 								<name_english>Analyze</name_english>
 								<category>Matrix Programs</category>
@@ -2306,6 +2318,7 @@
 									<gear>
 										<guid>4620ff7f-bc5b-45cc-9c6b-5c877f539edd</guid>
 										<parentguid>1806f01b-7261-4e42-8cd1-e941d0827355</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -2339,6 +2352,7 @@
 									<gear>
 										<guid>177207a1-bed5-4165-85b0-4a4a3b45e979</guid>
 										<parentguid>1806f01b-7261-4e42-8cd1-e941d0827355</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -2375,6 +2389,7 @@
 							<gear>
 								<guid>2d5d231f-d3fd-4248-928c-d9e1be5ef2ad</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Armor</sourceid>
 								<name>Armor</name>
 								<name_english>Armor</name_english>
 								<category>Matrix Programs</category>
@@ -2406,6 +2421,7 @@
 									<gear>
 										<guid>09426e00-0a52-4ba2-a944-b12d46f89e61</guid>
 										<parentguid>2d5d231f-d3fd-4248-928c-d9e1be5ef2ad</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -2439,6 +2455,7 @@
 									<gear>
 										<guid>beaa4da9-b801-412c-a087-283127895cb7</guid>
 										<parentguid>2d5d231f-d3fd-4248-928c-d9e1be5ef2ad</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -2475,6 +2492,7 @@
 							<gear>
 								<guid>27f99930-7574-4d4f-8320-3d85085ec182</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Attack</sourceid>
 								<name>Attack</name>
 								<name_english>Attack</name_english>
 								<category>Matrix Programs</category>
@@ -2506,6 +2524,7 @@
 									<gear>
 										<guid>eba3dd19-7df8-41d5-a781-797faca6f7b8</guid>
 										<parentguid>27f99930-7574-4d4f-8320-3d85085ec182</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -2539,6 +2558,7 @@
 									<gear>
 										<guid>d36107e7-dd25-4354-8df3-03ae4675fd26</guid>
 										<parentguid>27f99930-7574-4d4f-8320-3d85085ec182</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -2575,6 +2595,7 @@
 							<gear>
 								<guid>21e0e143-73a9-4cc2-96ef-ead5504b44f8</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Biofeedback Filter</sourceid>
 								<name>Biofeedback Filter</name>
 								<name_english>Biofeedback Filter</name_english>
 								<category>Matrix Programs</category>
@@ -2606,6 +2627,7 @@
 									<gear>
 										<guid>c222dd08-1a87-4b52-98c1-461fa3c00f2a</guid>
 										<parentguid>21e0e143-73a9-4cc2-96ef-ead5504b44f8</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -2639,6 +2661,7 @@
 									<gear>
 										<guid>f306b6a3-2f65-479e-adc8-2886151fa090</guid>
 										<parentguid>21e0e143-73a9-4cc2-96ef-ead5504b44f8</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -2675,6 +2698,7 @@
 							<gear>
 								<guid>9c5cc1ab-fde0-4ef8-bb6a-1554f3ed7cf7</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Black Hammer</sourceid>
 								<name>Black Hammer</name>
 								<name_english>Black Hammer</name_english>
 								<category>Matrix Programs</category>
@@ -2706,6 +2730,7 @@
 									<gear>
 										<guid>c7c6e82a-4420-4274-88c1-6f4d73b2c189</guid>
 										<parentguid>9c5cc1ab-fde0-4ef8-bb6a-1554f3ed7cf7</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -2739,6 +2764,7 @@
 									<gear>
 										<guid>8474cd1f-c83c-4fe6-b5c0-4e59324dc381</guid>
 										<parentguid>9c5cc1ab-fde0-4ef8-bb6a-1554f3ed7cf7</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -2775,6 +2801,7 @@
 							<gear>
 								<guid>9310fe11-0946-4dea-8dc8-c198eaf085a6</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Browse</sourceid>
 								<name>Browse</name>
 								<name_english>Browse</name_english>
 								<category>Matrix Programs</category>
@@ -2806,6 +2833,7 @@
 									<gear>
 										<guid>5ef74c01-45e0-4d65-9bac-dfccd0399dae</guid>
 										<parentguid>9310fe11-0946-4dea-8dc8-c198eaf085a6</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -2839,6 +2867,7 @@
 									<gear>
 										<guid>7ade9aa0-cfa9-4b89-be5a-478caf046e3a</guid>
 										<parentguid>9310fe11-0946-4dea-8dc8-c198eaf085a6</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -2875,6 +2904,7 @@
 							<gear>
 								<guid>f51b4047-0c38-4fac-81d1-625634e64fb9</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Command</sourceid>
 								<name>Command</name>
 								<name_english>Command</name_english>
 								<category>Matrix Programs</category>
@@ -2906,6 +2936,7 @@
 									<gear>
 										<guid>21121a6d-0a5f-4798-bcec-64c09455a3ab</guid>
 										<parentguid>f51b4047-0c38-4fac-81d1-625634e64fb9</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -2939,6 +2970,7 @@
 									<gear>
 										<guid>9e2425f7-96d4-4a24-9e5c-42b60090b98b</guid>
 										<parentguid>f51b4047-0c38-4fac-81d1-625634e64fb9</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -2975,6 +3007,7 @@
 							<gear>
 								<guid>90810350-b66e-4c54-961e-c3316654d3f3</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Decrypt</sourceid>
 								<name>Decrypt</name>
 								<name_english>Decrypt</name_english>
 								<category>Matrix Programs</category>
@@ -3006,6 +3039,7 @@
 									<gear>
 										<guid>7990bbd7-452f-44de-a84b-56c875005d6c</guid>
 										<parentguid>90810350-b66e-4c54-961e-c3316654d3f3</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -3039,6 +3073,7 @@
 									<gear>
 										<guid>9104f0e1-dd9f-4d6c-a1b6-9f37e5e3edea</guid>
 										<parentguid>90810350-b66e-4c54-961e-c3316654d3f3</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -3075,6 +3110,7 @@
 							<gear>
 								<guid>59cc3b00-0ea0-4199-ae96-edb14d7521b5</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Edit</sourceid>
 								<name>Edit</name>
 								<name_english>Edit</name_english>
 								<category>Matrix Programs</category>
@@ -3106,6 +3142,7 @@
 									<gear>
 										<guid>b02585d9-80d8-486f-ba1a-f54542465a6b</guid>
 										<parentguid>59cc3b00-0ea0-4199-ae96-edb14d7521b5</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -3139,6 +3176,7 @@
 									<gear>
 										<guid>6e745837-d4a4-40dc-aaeb-e72ae476f505</guid>
 										<parentguid>59cc3b00-0ea0-4199-ae96-edb14d7521b5</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -3175,6 +3213,7 @@
 							<gear>
 								<guid>7d68aa28-a73b-45aa-973f-c0cd4398b849</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Encrypt</sourceid>
 								<name>Encrypt</name>
 								<name_english>Encrypt</name_english>
 								<category>Matrix Programs</category>
@@ -3206,6 +3245,7 @@
 									<gear>
 										<guid>4cdd2efb-9001-4797-b11b-70f161e35c09</guid>
 										<parentguid>7d68aa28-a73b-45aa-973f-c0cd4398b849</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -3239,6 +3279,7 @@
 									<gear>
 										<guid>50d114a1-9827-4d1f-8484-bec6cbd1a257</guid>
 										<parentguid>7d68aa28-a73b-45aa-973f-c0cd4398b849</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -3275,6 +3316,7 @@
 							<gear>
 								<guid>431b28e8-5239-4777-b5a6-b67ee3d0d671</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Scan</sourceid>
 								<name>Scan</name>
 								<name_english>Scan</name_english>
 								<category>Matrix Programs</category>
@@ -3306,6 +3348,7 @@
 									<gear>
 										<guid>22b3c4ae-8458-4769-8c95-ddbc3ba80165</guid>
 										<parentguid>431b28e8-5239-4777-b5a6-b67ee3d0d671</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -3339,6 +3382,7 @@
 									<gear>
 										<guid>77f30b90-250a-42fd-a0dc-271f7d0c7450</guid>
 										<parentguid>431b28e8-5239-4777-b5a6-b67ee3d0d671</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -3375,6 +3419,7 @@
 							<gear>
 								<guid>23f52cc3-bc19-46f9-a5b5-9a0ce3a3cbf0</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Stealth</sourceid>
 								<name>Stealth</name>
 								<name_english>Stealth</name_english>
 								<category>Matrix Programs</category>
@@ -3406,6 +3451,7 @@
 									<gear>
 										<guid>7b11cda0-97d7-4b1b-8a1f-e6554a5367de</guid>
 										<parentguid>23f52cc3-bc19-46f9-a5b5-9a0ce3a3cbf0</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -3439,6 +3485,7 @@
 									<gear>
 										<guid>b43b6640-60c8-4695-9767-11a27ef889da</guid>
 										<parentguid>23f52cc3-bc19-46f9-a5b5-9a0ce3a3cbf0</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -3475,6 +3522,7 @@
 							<gear>
 								<guid>5ad605c3-3f08-4f9c-9b73-4a47c0b152f3</guid>
 								<parentguid>0f68edb1-b004-47d9-bccd-1a4352e23a32</parentguid>
+								<sourceid>gears|gear|Matrix Programs|Track</sourceid>
 								<name>Track</name>
 								<name_english>Track</name_english>
 								<category>Matrix Programs</category>
@@ -3506,6 +3554,7 @@
 									<gear>
 										<guid>b1d24529-6aaf-42b4-8128-660f7ac6d9a0</guid>
 										<parentguid>5ad605c3-3f08-4f9c-9b73-4a47c0b152f3</parentguid>
+										<sourceid>gears|gear|Program Options|Copy Protection</sourceid>
 										<name>Copy Protection</name>
 										<name_english>Copy Protection</name_english>
 										<category>Program Options</category>
@@ -3539,6 +3588,7 @@
 									<gear>
 										<guid>f6a2341b-0c46-4ade-bc58-1fd16f62f033</guid>
 										<parentguid>5ad605c3-3f08-4f9c-9b73-4a47c0b152f3</parentguid>
+										<sourceid>gears|gear|Program Options|Registration</sourceid>
 										<name>Registration</name>
 										<name_english>Registration</name_english>
 										<category>Program Options</category>
@@ -3582,6 +3632,7 @@
 			<cyberware>
 				<guid>af20127b-1428-43cb-9207-1d9b5f9df13b</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -3604,6 +3655,7 @@
 			<cyberware>
 				<guid>38427409-ed27-4e82-bad5-fc77cb3bca90</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Encephalon Rating 1</sourceid>
 				<name>Encephalon Rating 1</name>
 				<category>Headware</category>
 				<ess>0.75</ess>
@@ -3629,6 +3681,7 @@
 			<lifestyle>
 				<guid>0e18deaa-b274-487e-b9d2-1e88e412acb7</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -3652,6 +3705,7 @@
 			<gear>
 				<guid>9a3cba22-9346-46f8-a12d-6af48e530635</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Contact Lenses</sourceid>
 				<name>Contact Lenses</name>
 				<name_english>Contact Lenses</name_english>
 				<category>Vision Enhancers</category>
@@ -3683,6 +3737,7 @@
 					<gear>
 						<guid>b3e89743-7ac1-41f9-b60b-137325a13c82</guid>
 						<parentguid>9a3cba22-9346-46f8-a12d-6af48e530635</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Image Link</sourceid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -3716,6 +3771,7 @@
 					<gear>
 						<guid>dadec8c8-4048-47f4-bd98-da959d916e3d</guid>
 						<parentguid>9a3cba22-9346-46f8-a12d-6af48e530635</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -3749,6 +3805,7 @@
 					<gear>
 						<guid>467ca477-ae94-4b40-8fc5-747b138aa2ee</guid>
 						<parentguid>9a3cba22-9346-46f8-a12d-6af48e530635</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Thermographic</sourceid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>
@@ -3785,6 +3842,7 @@
 			<gear>
 				<guid>9d21a68b-991e-418b-b0d5-c94a68880252</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

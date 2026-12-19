@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>ff5cd660-b568-480b-a570-a3c1f289cabf</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Vest</sourceid>
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>d6e4fd4a-7669-46fa-8282-81028ebe3eaf</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>e62ddd4d-b5cd-43a7-9c03-d468fb2252a4</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Gear|Grenade: High Explosive</sourceid>
 				<name>Grenade: High Explosive</name>
 				<name_english>Grenade: High Explosive</name_english>
 				<category>Gear</category>
@@ -2132,6 +2137,7 @@
 			<lifestyle>
 				<guid>69676fba-959e-4937-86df-0148bc11e858</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2155,6 +2161,7 @@
 			<gear>
 				<guid>34c70414-eb0e-4b52-9bf6-345d53d74d50</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Grenade: High Explosive</sourceid>
 				<name>Grenade: High Explosive</name>
 				<name_english>Grenade: High Explosive</name_english>
 				<category>Ammunition</category>

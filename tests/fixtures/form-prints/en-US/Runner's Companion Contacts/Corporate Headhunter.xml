@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>0</movementswim>
@@ -2189,6 +2191,7 @@
 			<cyberware>
 				<guid>087928d2-136c-40b0-bafe-22e7c01648c7</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Attention Coprocessor</sourceid>
 				<name>Attention Coprocessor</name>
 				<category>Headware</category>
 				<ess>0.3</ess>
@@ -2211,6 +2214,7 @@
 			<cyberware>
 				<guid>5261a9e8-667c-4ae6-b146-cc9189586728</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Commlink</sourceid>
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2233,6 +2237,7 @@
 			<cyberware>
 				<guid>9100fe7c-4d09-4f39-aa63-895e1cc70083</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2255,6 +2260,7 @@
 			<cyberware>
 				<guid>a70b4779-087f-412d-bec6-b9630db4bbcd</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Tailored Pheromones</sourceid>
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.2</ess>

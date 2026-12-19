@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Dwarf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>8/20, Swim: 4</movement>
 		<movementwalk>8/20</movementwalk>
 		<movementswim>4</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>873f1fce-a9bb-4612-9c7e-fe743575e935</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>28259c49-45e0-4c4f-9e2e-ffca6ef50e29</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2092,6 +2096,7 @@
 			<quality>
 				<guid>a818c58e-3250-4502-bd83-65c1c5cd22b1</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Thermographic Vision</sourceid>
 				<name>Thermographic Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2105,6 +2110,7 @@
 			<quality>
 				<guid>7c1a193e-92de-4fe4-814c-fa9f519a3f06</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Changeling (Class II SURGE)</sourceid>
 				<name>Changeling (Class II SURGE)</name>
 				<extra />
 				<bp>10</bp>
@@ -2118,6 +2124,7 @@
 			<quality>
 				<guid>b957496e-7f89-45fb-bc6e-e4ebd52f143c</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Distinctive Style</sourceid>
 				<name>Distinctive Style</name>
 				<extra />
 				<bp>0</bp>
@@ -2131,6 +2138,7 @@
 			<quality>
 				<guid>55afa3f8-0965-4e96-bfb3-9e743da2a66d</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Bioluminescence</sourceid>
 				<name>Bioluminescence</name>
 				<extra />
 				<bp>-5</bp>
@@ -2144,6 +2152,7 @@
 			<quality>
 				<guid>2a2a7e86-1284-42fb-8ad1-cbb50c048f78</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Bone Spikes</sourceid>
 				<name>Bone Spikes</name>
 				<extra />
 				<bp>5</bp>
@@ -2157,6 +2166,7 @@
 			<quality>
 				<guid>daffc9b7-b4a6-47b4-b0e0-3cc3c0446c74</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Critter Spook</sourceid>
 				<name>Critter Spook</name>
 				<extra />
 				<bp>-5</bp>
@@ -2170,6 +2180,7 @@
 			<quality>
 				<guid>22e567e3-4c2b-4f3d-9598-2ea6a7773fb5</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Keen-Eared</sourceid>
 				<name>Keen-Eared</name>
 				<extra />
 				<bp>5</bp>
@@ -2183,6 +2194,7 @@
 			<quality>
 				<guid>78488694-2217-4fa7-8d35-081c16c1ebb4</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Magnetosense</sourceid>
 				<name>Magnetosense</name>
 				<extra />
 				<bp>5</bp>
@@ -2196,6 +2208,7 @@
 			<quality>
 				<guid>535d73c6-a47d-44e6-8b60-21e5ad68899a</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Thermal Sensitivity</sourceid>
 				<name>Thermal Sensitivity</name>
 				<extra />
 				<bp>5</bp>
@@ -2211,6 +2224,7 @@
 			<lifestyle>
 				<guid>fa4b8fe4-e183-42c9-a390-7315c9a3386d</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2234,6 +2248,7 @@
 			<gear>
 				<guid>06009857-71da-4621-bbf9-d3c7dd858896</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Erika Elite</sourceid>
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2270,6 +2285,7 @@
 					<gear>
 						<guid>e9f47db7-7c60-4b60-96c7-fd64f6bcb3fc</guid>
 						<parentguid>06009857-71da-4621-bbf9-d3c7dd858896</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Iris Orb</sourceid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>

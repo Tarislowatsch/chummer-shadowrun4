@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Elf</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 6</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>6</movementswim>
@@ -2256,6 +2258,7 @@
 			<armor>
 				<guid>c8617437-80d0-435d-85a5-074f5ea02b4e</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Lined Coat</sourceid>
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2280,6 +2283,7 @@
 			<weapon>
 				<guid>fb8d5806-4142-4835-8392-26a93ac8a891</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2319,6 +2323,7 @@
 			<weapon>
 				<guid>1e869ad9-2ff0-4af5-8658-497d71e879f0</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ruger Super Warhawk</sourceid>
 				<name>Ruger Super Warhawk</name>
 				<name_english>Ruger Super Warhawk</name_english>
 				<category>Heavy Pistols</category>
@@ -2345,6 +2350,7 @@
 					<accessory>
 						<guid>771801cc-6390-421e-8a3b-9c6ffe8e3468</guid>
 						<parentguid>1e869ad9-2ff0-4af5-8658-497d71e879f0</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2360,6 +2366,7 @@
 					<accessory>
 						<guid>f42ae31d-9b02-4af2-9ad4-055fb8e99beb</guid>
 						<parentguid>1e869ad9-2ff0-4af5-8658-497d71e879f0</parentguid>
+						<sourceid>accessories|accessory||Speed Loader</sourceid>
 						<name>Speed Loader</name>
 						<mount />
 						<rc />
@@ -2390,6 +2397,7 @@
 			<weapon>
 				<guid>63bfc30b-d76e-416d-9d8a-6e236fea3f34</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ruger Super Warhawk</sourceid>
 				<name>Ruger Super Warhawk</name>
 				<name_english>Ruger Super Warhawk</name_english>
 				<category>Heavy Pistols</category>
@@ -2416,6 +2424,7 @@
 					<accessory>
 						<guid>f1d2defa-6f7d-4e6c-a7b1-a6c97c13ed14</guid>
 						<parentguid>63bfc30b-d76e-416d-9d8a-6e236fea3f34</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2431,6 +2440,7 @@
 					<accessory>
 						<guid>2be35cbd-5362-4097-867a-2885100ae966</guid>
 						<parentguid>63bfc30b-d76e-416d-9d8a-6e236fea3f34</parentguid>
+						<sourceid>accessories|accessory||Speed Loader</sourceid>
 						<name>Speed Loader</name>
 						<mount />
 						<rc />
@@ -2463,6 +2473,7 @@
 			<cyberware>
 				<guid>165e2bac-aa3b-435a-8ac7-928ddc86bda3</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2483,6 +2494,7 @@
 					<cyberware>
 						<guid>6220a0ea-9f45-4feb-aa18-cf3756c9714d</guid>
 						<parentguid>165e2bac-aa3b-435a-8ac7-928ddc86bda3</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2505,6 +2517,7 @@
 					<cyberware>
 						<guid>57c81cbf-ab71-4ecc-a063-7d63d780b9b0</guid>
 						<parentguid>165e2bac-aa3b-435a-8ac7-928ddc86bda3</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2527,6 +2540,7 @@
 					<cyberware>
 						<guid>56d61b23-9dfc-4c95-a397-e0917b35265d</guid>
 						<parentguid>165e2bac-aa3b-435a-8ac7-928ddc86bda3</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2549,6 +2563,7 @@
 					<cyberware>
 						<guid>e5dbc5c9-2eec-4e7b-b9e9-6d212c64d28b</guid>
 						<parentguid>165e2bac-aa3b-435a-8ac7-928ddc86bda3</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2571,6 +2586,7 @@
 					<cyberware>
 						<guid>4d21aa71-99d4-46b4-992c-cbd9f2726d56</guid>
 						<parentguid>165e2bac-aa3b-435a-8ac7-928ddc86bda3</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Thermographic Vision</sourceid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2596,6 +2612,7 @@
 			<cyberware>
 				<guid>165ee3d8-6db4-45a2-8f7c-e8ba9db5b8cb</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Encephalon Rating 1</sourceid>
 				<name>Encephalon Rating 1</name>
 				<category>Headware</category>
 				<ess>0.75</ess>
@@ -2618,6 +2635,7 @@
 			<cyberware>
 				<guid>f9637d88-a92e-41fe-8029-7b84d368d28d</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Earware|Cyberears</sourceid>
 				<name>Cyberears</name>
 				<category>Earware</category>
 				<ess>0.3</ess>
@@ -2638,6 +2656,7 @@
 					<cyberware>
 						<guid>98e5e31c-e3b5-4d19-b968-3ff88bad105c</guid>
 						<parentguid>f9637d88-a92e-41fe-8029-7b84d368d28d</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Ear Recording Unit</sourceid>
 						<name>Ear Recording Unit</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2660,6 +2679,7 @@
 					<cyberware>
 						<guid>8fc94afe-4389-497a-9b57-b7be99c44344</guid>
 						<parentguid>f9637d88-a92e-41fe-8029-7b84d368d28d</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Sound Link</sourceid>
 						<name>Sound Link</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2682,6 +2702,7 @@
 					<cyberware>
 						<guid>9e2f82da-d1e2-47de-b4be-ee7eaf171a89</guid>
 						<parentguid>f9637d88-a92e-41fe-8029-7b84d368d28d</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Audio Enhancement</sourceid>
 						<name>Audio Enhancement</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2704,6 +2725,7 @@
 					<cyberware>
 						<guid>60110a3b-fb35-4e6b-ba18-fe364db1ebc0</guid>
 						<parentguid>f9637d88-a92e-41fe-8029-7b84d368d28d</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Balance Augmenter</sourceid>
 						<name>Balance Augmenter</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2726,6 +2748,7 @@
 					<cyberware>
 						<guid>5733f669-d5ef-4136-9cfe-52fe936167d8</guid>
 						<parentguid>f9637d88-a92e-41fe-8029-7b84d368d28d</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Damper</sourceid>
 						<name>Damper</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2748,6 +2771,7 @@
 					<cyberware>
 						<guid>dfdfa9ee-d40d-4eba-bc95-6d3a802cd241</guid>
 						<parentguid>f9637d88-a92e-41fe-8029-7b84d368d28d</parentguid>
+						<sourceid>cyberwares|cyberware|Earware|Select Sound Filter</sourceid>
 						<name>Select Sound Filter</name>
 						<category>Earware</category>
 						<ess>0.1</ess>
@@ -2773,6 +2797,7 @@
 			<cyberware>
 				<guid>327bdb9c-628c-4e3f-8558-e08215110046</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Enhanced Articulation</sourceid>
 				<name>Enhanced Articulation</name>
 				<category>Basic</category>
 				<ess>0.3</ess>
@@ -2795,6 +2820,7 @@
 			<cyberware>
 				<guid>ac2d12bd-fc5b-4d89-9575-79cb8693725b</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Synthacardium</sourceid>
 				<name>Synthacardium</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2817,6 +2843,7 @@
 			<cyberware>
 				<guid>01f1b5b1-bcd8-40e8-9976-7b173f697d73</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Cultured|Synaptic Booster</sourceid>
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>1</ess>
@@ -2839,6 +2866,7 @@
 			<cyberware>
 				<guid>6c22c8d0-3a37-4374-a335-027e459243d3</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Bone Density Augmentation</sourceid>
 				<name>Bone Density Augmentation</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2863,6 +2891,7 @@
 			<quality>
 				<guid>4a34a45b-2aa5-4c1b-99b7-669d20a64411</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Low-Light Vision</sourceid>
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2878,6 +2907,7 @@
 			<lifestyle>
 				<guid>b7803563-d30a-49ca-b4c6-ab72b8afded5</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2901,6 +2931,7 @@
 			<gear>
 				<guid>a27ca0a7-38d8-4ba0-97af-42bc023dcc87</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Transys Avalon</sourceid>
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2937,6 +2968,7 @@
 					<gear>
 						<guid>3e9bdcfb-721f-4d69-b414-6d1e29f3bf08</guid>
 						<parentguid>a27ca0a7-38d8-4ba0-97af-42bc023dcc87</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Iris Orb</sourceid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>
@@ -2973,6 +3005,7 @@
 			<gear>
 				<guid>07c8a78f-1688-46ec-90ea-7dbc8d089e0f</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3006,6 +3039,7 @@
 			<gear>
 				<guid>bff9faf7-1889-4708-b8f7-1397739741dd</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Explosive Rounds</sourceid>
 				<name>Ammo: Explosive Rounds</name>
 				<name_english>Ammo: Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -3044,6 +3078,7 @@
 			<vehicle>
 				<guid>a65abbb3-6319-429a-9f9e-ba0ba240ea6d</guid>
 				<parentguid />
+				<sourceid>vehicles|vehicle|Bikes|Harley-Davidson Scorpion (Chopper)</sourceid>
 				<name>Harley-Davidson Scorpion (Chopper)</name>
 				<category>Bikes</category>
 				<handling>2</handling>
@@ -3074,6 +3109,7 @@
 					<gear>
 						<guid>bdb0b58d-4504-4c40-aa4e-451a6f123802</guid>
 						<parentguid>a65abbb3-6319-429a-9f9e-ba0ba240ea6d</parentguid>
+						<sourceid>gears|gear|Sensors|Vehicle Sensor</sourceid>
 						<name>Vehicle Sensor</name>
 						<name_english>Vehicle Sensor</name_english>
 						<category>Sensors</category>

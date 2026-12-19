@@ -135,6 +135,14 @@ namespace Chummer
 		#endregion
 
 		#region Properties
+		protected override string SourceId
+		{
+			get
+			{
+				return CatalogKey.Of("powers.xml", "powers/power", _strName);
+			}
+		}
+
 		/// <summary>
 		/// The Character object being used by the Power.
 		/// </summary>

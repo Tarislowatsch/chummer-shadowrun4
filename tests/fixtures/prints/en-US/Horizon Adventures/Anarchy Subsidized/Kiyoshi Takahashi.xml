@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>426df0fd-deef-4222-9381-3cccfad8b4cb</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Clothing</sourceid>
 				<name>Armor Clothing</name>
 				<name_english>Armor Clothing</name_english>
 				<category>Armor</category>
@@ -2050,6 +2053,7 @@
 			<weapon>
 				<guid>3b68991c-44c5-4eec-a611-0b293d37835b</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,7 @@
 			<weapon>
 				<guid>6616c467-5205-485e-b57e-5c72054a27cf</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Light Pistols|Hammerli 620S</sourceid>
 				<name>Hammerli 620S</name>
 				<name_english>Hammerli 620S</name_english>
 				<category>Light Pistols</category>
@@ -2115,6 +2120,7 @@
 					<weaponmod>
 						<guid>a8acece8-90cc-4ea1-b6ba-6cbb56e49cf5</guid>
 						<parentguid>6616c467-5205-485e-b57e-5c72054a27cf</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Smartgun System</sourceid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2149,6 +2155,7 @@
 			<lifestyle>
 				<guid>d7a51a0f-d33c-4eb9-80fa-78278c513abd</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2172,6 +2179,7 @@
 			<gear>
 				<guid>b70f73c0-a82e-43f7-a0b1-7d202ca514ed</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

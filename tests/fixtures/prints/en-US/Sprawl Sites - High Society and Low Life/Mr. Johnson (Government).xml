@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2095,6 +2097,7 @@
 			<armor>
 				<guid>38303137-1816-4b62-b235-ce74b727ae49</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Actioneer Business Clothes</sourceid>
 				<name>Actioneer Business Clothes</name>
 				<name_english>Actioneer Business Clothes</name_english>
 				<category>Armor</category>
@@ -2119,6 +2122,7 @@
 			<weapon>
 				<guid>514e1150-749b-4085-9b3f-fd651b11beb4</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2158,6 +2162,7 @@
 			<weapon>
 				<guid>d6df6e2c-9f22-49b0-8f39-f6628e6521d4</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Tasers|Defiance Protector</sourceid>
 				<name>Defiance Protector</name>
 				<name_english>Defiance Protector</name_english>
 				<category>Tasers</category>
@@ -2184,6 +2189,7 @@
 					<weaponmod>
 						<guid>a123d138-46e8-4902-bb56-cb91bf4f8f1f</guid>
 						<parentguid>d6df6e2c-9f22-49b0-8f39-f6628e6521d4</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Laser Sight</sourceid>
 						<name>Laser Sight</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2199,6 +2205,7 @@
 					<weaponmod>
 						<guid>6ff523ce-c750-4f9f-9c9a-dc034a1c26e3</guid>
 						<parentguid>d6df6e2c-9f22-49b0-8f39-f6628e6521d4</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Gecko Grip</sourceid>
 						<name>Gecko Grip</name>
 						<slots>1</slots>
 						<avail>6</avail>
@@ -2231,6 +2238,7 @@
 			<cyberware>
 				<guid>67ef483f-80a9-41f3-b2a6-f123777777ef</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Attention Coprocessor</sourceid>
 				<name>Attention Coprocessor</name>
 				<category>Headware</category>
 				<ess>0.3</ess>
@@ -2253,6 +2261,7 @@
 			<cyberware>
 				<guid>85ff6aef-43f0-468f-9bba-7d150683b72e</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Encephalon Rating 1</sourceid>
 				<name>Encephalon Rating 1</name>
 				<category>Headware</category>
 				<ess>0.75</ess>
@@ -2277,6 +2286,7 @@
 			<quality>
 				<guid>6f67b74f-e85d-4dc6-aa45-452bbfdc9fe6</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Blandness</sourceid>
 				<name>Blandness</name>
 				<extra />
 				<bp>10</bp>
@@ -2292,6 +2302,7 @@
 			<lifestyle>
 				<guid>ddf7c7f7-b54a-4b4b-b7e2-7fb0ea0b4bca</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2315,6 +2326,7 @@
 			<gear>
 				<guid>6aedad34-8dee-43e1-bca9-7d2437ff8d61</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Custom Commlink</sourceid>
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -2351,6 +2363,7 @@
 					<gear>
 						<guid>ce082ec8-6d85-45d8-97ba-f1f3930d6786</guid>
 						<parentguid>6aedad34-8dee-43e1-bca9-7d2437ff8d61</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Custom Commlink OS</sourceid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -2382,6 +2395,7 @@
 							<gear>
 								<guid>95004848-3565-4a25-9fce-06e5ccc6fb03</guid>
 								<parentguid>ce082ec8-6d85-45d8-97ba-f1f3930d6786</parentguid>
+								<sourceid>gears|gear|Commlink Upgrade|Response 4</sourceid>
 								<name>Response 4</name>
 								<name_english>Response 4</name_english>
 								<category>Commlink Upgrade</category>
@@ -2420,6 +2434,7 @@
 							<gear>
 								<guid>c2a016e6-cfe2-4eaf-9e1d-91120cdeac12</guid>
 								<parentguid>ce082ec8-6d85-45d8-97ba-f1f3930d6786</parentguid>
+								<sourceid>gears|gear|Commlink Upgrade|Signal 4</sourceid>
 								<name>Signal 4</name>
 								<name_english>Signal 4</name_english>
 								<category>Commlink Upgrade</category>
@@ -2464,6 +2479,7 @@
 			<gear>
 				<guid>639d5d74-cb46-465b-9952-24476b1ad7f3</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Taser Dart</sourceid>
 				<name>Ammo: Taser Dart</name>
 				<name_english>Ammo: Taser Dart</name_english>
 				<category>Ammunition</category>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Troll</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>15/35, Swim: 7</movement>
 		<movementwalk>15/35</movementwalk>
 		<movementswim>7</movementswim>
@@ -2186,6 +2188,7 @@
 			<armor>
 				<guid>4c572260-c987-4a7d-b76c-51cfbf91625d</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Lined Coat</sourceid>
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2210,6 +2213,7 @@
 			<weapon>
 				<guid>8976fa46-607d-4eb0-8fba-3be45bc98bc1</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Heavy Pistols|Ares Predator IV</sourceid>
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2236,6 +2240,7 @@
 					<accessory>
 						<guid>e8814047-be3c-43a4-868c-dab72b2ce9d7</guid>
 						<parentguid>8976fa46-607d-4eb0-8fba-3be45bc98bc1</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2251,6 +2256,7 @@
 					<accessory>
 						<guid>6a514d88-79fd-4389-ad74-79460392f620</guid>
 						<parentguid>8976fa46-607d-4eb0-8fba-3be45bc98bc1</parentguid>
+						<sourceid>accessories|accessory||Concealable Holster</sourceid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2281,6 +2287,7 @@
 			<weapon>
 				<guid>65ada2ab-cbde-448d-ab7b-85e8d9262991</guid>
 				<parentguid />
+				<sourceid />
 				<name>Remington 990 w/ flechettes</name>
 				<name_english>Remington 990 w/ flechettes</name_english>
 				<category>Shotguns</category>
@@ -2307,6 +2314,7 @@
 					<accessory>
 						<guid>f0e187a5-8527-452e-8bcb-b3a556ae0ef8</guid>
 						<parentguid>65ada2ab-cbde-448d-ab7b-85e8d9262991</parentguid>
+						<sourceid>accessories|accessory||Imaging Scope</sourceid>
 						<name>Imaging Scope</name>
 						<mount>Top</mount>
 						<rc />
@@ -2322,6 +2330,7 @@
 					<accessory>
 						<guid>275811a3-cbae-4f3e-a0f2-ae6683c7bdb3</guid>
 						<parentguid>65ada2ab-cbde-448d-ab7b-85e8d9262991</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2337,6 +2346,7 @@
 					<accessory>
 						<guid>b1cca7a2-efc4-42f0-aec3-db3bb95c32dc</guid>
 						<parentguid>65ada2ab-cbde-448d-ab7b-85e8d9262991</parentguid>
+						<sourceid>accessories|accessory||Shock Pad</sourceid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2352,6 +2362,7 @@
 					<accessory>
 						<guid>776bb3c2-c684-4dd0-a51e-adb892c16e19</guid>
 						<parentguid>65ada2ab-cbde-448d-ab7b-85e8d9262991</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2382,6 +2393,7 @@
 			<weapon>
 				<guid>26e54553-febd-4f84-8fc5-75e111fb2bef</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Monofilament Sword</sourceid>
 				<name>Monofilament Sword</name>
 				<name_english>Monofilament Sword</name_english>
 				<category>Blades</category>
@@ -2421,6 +2433,7 @@
 			<weapon>
 				<guid>1ebaaf41-30cf-415d-8fc5-67f6b25c8e61</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Shock Glove</sourceid>
 				<name>Shock Glove</name>
 				<name_english>Shock Glove</name_english>
 				<category>Unarmed</category>
@@ -2462,6 +2475,7 @@
 			<cyberware>
 				<guid>92bad402-efe7-4a37-9afd-a717c76d532a</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Headware|Datajack</sourceid>
 				<name>Datajack</name>
 				<category />
 				<ess>0.1</ess>
@@ -2484,6 +2498,7 @@
 			<cyberware>
 				<guid>e289b103-7a8f-4bc2-805a-d5c47b6e6497</guid>
 				<parentguid />
+				<sourceid />
 				<name>Wired Reflexes Rating 2</name>
 				<category />
 				<ess>3</ess>
@@ -2508,6 +2523,7 @@
 			<quality>
 				<guid>0393db4a-c07f-4c59-8738-dc6a67606a58</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Addiction (Mild)</sourceid>
 				<name>Addiction (Mild)</name>
 				<extra>BTL</extra>
 				<bp>-5</bp>
@@ -2521,6 +2537,7 @@
 			<quality>
 				<guid>061bcf1d-1973-4200-a520-ceec2c4dc84e</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Scorched</sourceid>
 				<name>Scorched</name>
 				<extra />
 				<bp>-5</bp>
@@ -2534,6 +2551,7 @@
 			<quality>
 				<guid>3ae2068a-6107-4fe0-a651-e7103a446db3</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Uncouth</sourceid>
 				<name>Uncouth</name>
 				<extra />
 				<bp>-20</bp>
@@ -2547,6 +2565,7 @@
 			<quality>
 				<guid>54dda5b2-4a0b-41f3-b425-df8b33628c9e</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Home Ground</sourceid>
 				<name>Home Ground</name>
 				<extra>Chosen Location</extra>
 				<bp>10</bp>
@@ -2560,6 +2579,7 @@
 			<quality>
 				<guid>0c23fef2-3040-4cf0-9e27-953c056835cc</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Toughness</sourceid>
 				<name>Toughness</name>
 				<extra />
 				<bp>10</bp>
@@ -2575,6 +2595,7 @@
 			<lifestyle>
 				<guid>not in the save</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Middle</sourceid>
 				<name>Middle</name>
 				<cost>5000</cost>
 				<dice>4</dice>
@@ -2598,6 +2619,7 @@
 			<gear>
 				<guid>3c1bfa9d-b845-4b24-aec0-0d64d3e037b0</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Explosive Rounds</sourceid>
 				<name>Ammo: Explosive Rounds</name>
 				<name_english>Ammo: Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -2631,6 +2653,7 @@
 			<gear>
 				<guid>0335ade2-5a81-469f-8dfc-74c047842575</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Flechette Rounds</sourceid>
 				<name>Ammo: Flechette Rounds</name>
 				<name_english>Ammo: Flechette Rounds</name_english>
 				<category>Ammunition</category>
@@ -2664,6 +2687,7 @@
 			<gear>
 				<guid>bc2dbebc-8d0c-47f6-b621-ed39263dd4b9</guid>
 				<parentguid />
+				<sourceid>gears|gear|Simsense|BTL Recording</sourceid>
 				<name>BTL Recording</name>
 				<name_english>BTL Recording</name_english>
 				<category>Simsense</category>
@@ -2697,6 +2721,7 @@
 			<gear>
 				<guid>d5764569-ec4c-4fce-be7c-bfddda00e700</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake SIN</sourceid>
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2730,6 +2755,7 @@
 			<gear>
 				<guid>379f0e3a-2331-436e-9025-0fd90629bf4f</guid>
 				<parentguid />
+				<sourceid>gears|gear|ID/Credsticks|Fake License</sourceid>
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -2763,6 +2789,7 @@
 			<gear>
 				<guid>6d6f6b09-00aa-4977-bd35-04705844e297</guid>
 				<parentguid />
+				<sourceid>gears|gear|Skillsofts|Linguasoft</sourceid>
 				<name>Linguasoft</name>
 				<name_english>Linguasoft</name_english>
 				<category>Skillsofts</category>
@@ -2796,6 +2823,7 @@
 			<gear>
 				<guid>6b8b00cf-5ca7-4619-8ea8-786c003331b9</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Transys Avalon</sourceid>
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2832,6 +2860,7 @@
 					<gear>
 						<guid>1fbd731b-fd84-4f92-905a-45f037c00e91</guid>
 						<parentguid>6b8b00cf-5ca7-4619-8ea8-786c003331b9</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Renraku Ichi</sourceid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>
@@ -2868,6 +2897,7 @@
 			<gear>
 				<guid>2a7fe0ac-d894-446a-b748-67a7d5b5973d</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|Sim Module (Hot)</sourceid>
 				<name>Sim Module (Hot)</name>
 				<name_english>Sim Module (Hot)</name_english>
 				<category>Commlink Accessories</category>
@@ -2901,6 +2931,7 @@
 			<gear>
 				<guid>5820aed3-9cae-425e-aac0-2d49a9aa3d30</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Analyze</sourceid>
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2934,6 +2965,7 @@
 			<gear>
 				<guid>7e6cc38c-498c-40fc-b20d-23d2d35d0cb4</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Browse</sourceid>
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -2967,6 +2999,7 @@
 			<gear>
 				<guid>f0d1e600-56ba-4352-a72d-681ab8cf5d8d</guid>
 				<parentguid />
+				<sourceid>gears|gear|Matrix Programs|Edit</sourceid>
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -3000,6 +3033,7 @@
 			<gear>
 				<guid>e907d803-363b-4c8c-8dd6-ca47b120a6e9</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink Accessories|AR Gloves</sourceid>
 				<name>AR Gloves</name>
 				<name_english>AR Gloves</name_english>
 				<category>Commlink Accessories</category>
@@ -3033,6 +3067,7 @@
 			<gear>
 				<guid>17c6b77f-80f6-41ee-9f98-6821bdca08ed</guid>
 				<parentguid />
+				<sourceid>gears|gear|Vision Enhancers|Glasses</sourceid>
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>
@@ -3064,6 +3099,7 @@
 					<gear>
 						<guid>34948704-2465-46e9-8c24-7ca828c29c19</guid>
 						<parentguid>17c6b77f-80f6-41ee-9f98-6821bdca08ed</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Image Link</sourceid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -3097,6 +3133,7 @@
 					<gear>
 						<guid>76b50c0d-a146-420b-8a58-0c8ed96e5f0b</guid>
 						<parentguid>17c6b77f-80f6-41ee-9f98-6821bdca08ed</parentguid>
+						<sourceid>gears|gear|Vision Enhancements|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>

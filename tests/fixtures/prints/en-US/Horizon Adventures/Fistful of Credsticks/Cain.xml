@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="3" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
+		<metatype_sourceid>metatypes|metatype|Metahuman|Human</metatype_sourceid>
 		<metavariant />
 		<metavariant_english />
+		<metavariant_sourceid />
 		<movement>10/25, Swim: 5</movement>
 		<movementwalk>10/25</movementwalk>
 		<movementswim>5</movementswim>
@@ -2026,6 +2028,7 @@
 			<armor>
 				<guid>aa353d5b-a3ac-4e05-b36e-7fcbae1cc1ac</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Armor Jacket</sourceid>
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2048,6 +2051,7 @@
 			<armor>
 				<guid>1f1a6821-9175-4e92-9c36-63c844844a8e</guid>
 				<parentguid />
+				<sourceid>armors|armor|Armor|Form-Fitting Half-Body Suit</sourceid>
 				<name>Form-Fitting Half-Body Suit</name>
 				<name_english>Form-Fitting Half-Body Suit</name_english>
 				<category>Armor</category>
@@ -2072,6 +2076,7 @@
 			<weapon>
 				<guid>94ee7efa-5246-4f96-9df8-5fe6ce6e8992</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Unarmed|Unarmed Attack</sourceid>
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2111,6 +2116,7 @@
 			<weapon>
 				<guid>a46d2f5e-b594-44ab-8687-76d5387913b4</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Cyberware|Aluminum Bone Lacing</sourceid>
 				<name>Aluminum Bone Lacing</name>
 				<name_english>Aluminum Bone Lacing</name_english>
 				<category>Cyberware</category>
@@ -2150,6 +2156,7 @@
 			<weapon>
 				<guid>3da765af-39b8-4057-b5e0-64a2f72f8796</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Sniper Rifles|Ares Desert Strike</sourceid>
 				<name>Ares Desert Strike</name>
 				<name_english>Ares Desert Strike</name_english>
 				<category>Sniper Rifles</category>
@@ -2176,6 +2183,7 @@
 					<accessory>
 						<guid>9e706f0b-0ede-4a1b-8759-1fc2dd03fa23</guid>
 						<parentguid>3da765af-39b8-4057-b5e0-64a2f72f8796</parentguid>
+						<sourceid>accessories|accessory||Stock</sourceid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2191,6 +2199,7 @@
 					<accessory>
 						<guid>cfdc21b9-1042-4d46-8f30-33dbe4a64267</guid>
 						<parentguid>3da765af-39b8-4057-b5e0-64a2f72f8796</parentguid>
+						<sourceid>accessories|accessory||Shock Pad</sourceid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2206,6 +2215,7 @@
 					<accessory>
 						<guid>f21c329d-8a53-4896-b37d-4db521684002</guid>
 						<parentguid>3da765af-39b8-4057-b5e0-64a2f72f8796</parentguid>
+						<sourceid>accessories|accessory||Imaging Scope</sourceid>
 						<name>Imaging Scope</name>
 						<mount>Top</mount>
 						<rc />
@@ -2221,6 +2231,7 @@
 					<accessory>
 						<guid>468dfc51-576e-42b1-94dc-383cee2c4a3d</guid>
 						<parentguid>3da765af-39b8-4057-b5e0-64a2f72f8796</parentguid>
+						<sourceid>accessories|accessory||Smartgun System, Internal</sourceid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2238,6 +2249,7 @@
 					<weaponmod>
 						<guid>16ee09de-fae7-4069-b30d-0f36a51c6dae</guid>
 						<parentguid>3da765af-39b8-4057-b5e0-64a2f72f8796</parentguid>
+						<sourceid>mods|mod|Weapon Mod|Barrel Extension</sourceid>
 						<name>Barrel Extension</name>
 						<slots>1</slots>
 						<avail>8R</avail>
@@ -2268,6 +2280,7 @@
 			<weapon>
 				<guid>8d77c097-ef17-4b2f-a4fd-78080917311d</guid>
 				<parentguid />
+				<sourceid>weapons|weapon|Blades|Cougar Fineblade Knife, Long</sourceid>
 				<name>Cougar Fineblade Knife, Long</name>
 				<name_english>Cougar Fineblade Knife, Long</name_english>
 				<category>Blades</category>
@@ -2309,6 +2322,7 @@
 			<cyberware>
 				<guid>87cc465d-3858-4afa-ba21-87ce3a1ebf34</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Bone Lacing (Aluminum)</sourceid>
 				<name>Bone Lacing (Aluminum)</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2331,6 +2345,7 @@
 			<cyberware>
 				<guid>ffae9cb8-6df7-406b-8783-2ed91431dece</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Eyeware|Cybereyes Basic System</sourceid>
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2351,6 +2366,7 @@
 					<cyberware>
 						<guid>ed51ceb7-77a7-4777-88f2-deb0faf8b073</guid>
 						<parentguid>ffae9cb8-6df7-406b-8783-2ed91431dece</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Eye Recording Unit</sourceid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2373,6 +2389,7 @@
 					<cyberware>
 						<guid>cb4c9515-2ada-48b4-b2dd-86ff2c4d040e</guid>
 						<parentguid>ffae9cb8-6df7-406b-8783-2ed91431dece</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Image Link</sourceid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2395,6 +2412,7 @@
 					<cyberware>
 						<guid>d298f806-3cf5-45f9-a23b-6f345cfec314</guid>
 						<parentguid>ffae9cb8-6df7-406b-8783-2ed91431dece</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Flare Compensation</sourceid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2417,6 +2435,7 @@
 					<cyberware>
 						<guid>e676a782-ada8-468b-a272-989b370a9d2a</guid>
 						<parentguid>ffae9cb8-6df7-406b-8783-2ed91431dece</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Low-Light Vision</sourceid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2439,6 +2458,7 @@
 					<cyberware>
 						<guid>1d55783c-a9bc-4afd-8a19-59e905902040</guid>
 						<parentguid>ffae9cb8-6df7-406b-8783-2ed91431dece</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Thermographic Vision</sourceid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2461,6 +2481,7 @@
 					<cyberware>
 						<guid>fee6635f-9040-423c-adb8-6d48f59a8aab</guid>
 						<parentguid>ffae9cb8-6df7-406b-8783-2ed91431dece</parentguid>
+						<sourceid>cyberwares|cyberware|Eyeware|Smartlink</sourceid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2486,6 +2507,7 @@
 			<cyberware>
 				<guid>b7b6a1b8-4c14-43bc-99b1-6797f7807b39</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Augmentation</sourceid>
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2508,6 +2530,7 @@
 			<cyberware>
 				<guid>10a9e779-144d-4d3b-9760-0b7148fc543c</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Muscle Toner</sourceid>
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2530,6 +2553,7 @@
 			<cyberware>
 				<guid>88dde44b-ff51-41a8-8a73-bdb74d46d0a8</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Basic|Synthacardium</sourceid>
 				<name>Synthacardium</name>
 				<category>Basic</category>
 				<ess>0.1</ess>
@@ -2552,6 +2576,7 @@
 			<cyberware>
 				<guid>24c1f255-69ce-4d96-a311-954eb5be660a</guid>
 				<parentguid />
+				<sourceid>biowares|bioware|Biosculpting|Biosculpting, Minor Modification</sourceid>
 				<name>Biosculpting, Minor Modification</name>
 				<category>Biosculpting</category>
 				<ess>0</ess>
@@ -2574,6 +2599,7 @@
 			<cyberware>
 				<guid>cf239e12-d0a7-4e27-ac21-4160f5281123</guid>
 				<parentguid />
+				<sourceid>cyberwares|cyberware|Bodyware|Wired Reflexes</sourceid>
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>3</ess>
@@ -2598,6 +2624,7 @@
 			<quality>
 				<guid>413aa78b-64ca-4591-a2ef-aa860525eedc</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Buggy 'Ware (Rating 1)</sourceid>
 				<name>Buggy 'Ware (Rating 1)</name>
 				<extra />
 				<bp>-5</bp>
@@ -2611,6 +2638,7 @@
 			<quality>
 				<guid>744d3863-b8a8-4f92-9b9c-8fd7701602b4</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|Black Market Pipeline</sourceid>
 				<name>Black Market Pipeline</name>
 				<extra />
 				<bp>10</bp>
@@ -2624,6 +2652,7 @@
 			<quality>
 				<guid>45045bf0-91fa-4418-b991-3328e98dc2b9</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|Poor Self Control (Compulsive - Moderate Danger)</sourceid>
 				<name>Poor Self Control (Compulsive - Moderate Danger)</name>
 				<extra />
 				<bp>-10</bp>
@@ -2637,6 +2666,7 @@
 			<quality>
 				<guid>097dd1ae-998b-4e04-beda-6ce3fa7534ea</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Positive|High Pain Tolerance (Rating 2)</sourceid>
 				<name>High Pain Tolerance (Rating 2)</name>
 				<extra />
 				<bp>10</bp>
@@ -2650,6 +2680,7 @@
 			<quality>
 				<guid>ad8a5e19-a11f-49d1-aead-479334e064ff</guid>
 				<parentguid />
+				<sourceid>qualities|quality|Negative|SINner (Criminal)</sourceid>
 				<name>SINner (Criminal)</name>
 				<extra>Cain</extra>
 				<bp>-10</bp>
@@ -2665,6 +2696,7 @@
 			<lifestyle>
 				<guid>d3ddd4e1-989b-4d39-9500-14c243c632ca</guid>
 				<parentguid />
+				<sourceid>lifestyles|lifestyle||Street</sourceid>
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2688,6 +2720,7 @@
 			<gear>
 				<guid>3aab2173-9bdd-4ac5-a45f-bc212c5fe485</guid>
 				<parentguid />
+				<sourceid>gears|gear|Commlink|Novatech Airware</sourceid>
 				<name>Novatech Airware</name>
 				<name_english>Novatech Airware</name_english>
 				<category>Commlink</category>
@@ -2724,6 +2757,7 @@
 					<gear>
 						<guid>8d0a6f7d-2e2d-4638-a2f9-9b1e0a9ed6ee</guid>
 						<parentguid>3aab2173-9bdd-4ac5-a45f-bc212c5fe485</parentguid>
+						<sourceid>gears|gear|Commlink Operating System|Iris Orb</sourceid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>
@@ -2760,6 +2794,7 @@
 			<gear>
 				<guid>4d1939cd-cee6-4589-8406-290904acf676</guid>
 				<parentguid />
+				<sourceid>gears|gear|Ammunition|Ammo: Regular Ammo</sourceid>
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

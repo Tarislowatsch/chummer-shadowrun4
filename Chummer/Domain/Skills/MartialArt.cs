@@ -101,6 +101,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("martialart");
+			objWriter.WriteElementString("sourceid", CatalogKey.Of("martialarts.xml", "martialarts/martialart", _strName));
 			objWriter.WriteElementString("name", DisplayNameShort);
 			objWriter.WriteElementString("source", _objCharacter.Options.LanguageBookShort(_strSource));
 			objWriter.WriteElementString("page", Page);
