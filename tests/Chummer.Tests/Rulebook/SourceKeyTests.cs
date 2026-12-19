@@ -104,6 +104,15 @@ namespace Chummer.Tests.Rulebook
 				.Distinct().OrderBy(entry => entry, StringComparer.Ordinal));
 		}
 
+		// Spell.SourceId takes a spell on this page for one the user built.
+		[Fact]
+		public void NoSpellIsOnThePageOfTheUsersOwnSpells()
+		{
+			Assert.Empty(DataPaths.FilesWithPacks("spells.xml")
+				.SelectMany(path => Xml.Load(path).SelectNodes("//spell[source = 'SM' and page = '159']/name").Cast<XmlNode>())
+				.Select(name => name.InnerText));
+		}
+
 		// - grades get no key: cyberware.xml and bioware.xml share five of them
 		private static IEnumerable<XmlNode> Entries(XmlDocument data)
 		{

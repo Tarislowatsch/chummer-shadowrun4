@@ -90,12 +90,16 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData("Combat", "SR4", "spells|spell|Combat|Manabolt")]
-		[InlineData("Combat", "SM", "")]
-		[InlineData("Health", "SR4", "")]
-		public void ASpellOfTheUsersOwnHasNoKey(string category, string source, string key)
+		[InlineData("Manabolt", "Combat", "SR4", "204", "spells|spell|Combat|Manabolt")]
+		[InlineData("Manabolt", "Combat", "SR4", "159", "spells|spell|Combat|Manabolt")]
+		[InlineData("Manabolt", "Combat", "SM", "159", "")]
+		[InlineData("Manabolt", "Combat", "SM", "1", "")]
+		[InlineData("Manabolt", "Health", "SR4", "204", "")]
+		[InlineData("Firewater", "Combat", "SM", "1", "spells|spell|Combat|Firewater")]
+		[InlineData("Firewater", "Combat", "SM", "159", "")]
+		public void ASpellOfTheUsersOwnHasNoKey(string name, string category, string source, string page, string key)
 		{
-			Spell spell = new Spell(new Character()) { Name = "Manabolt", Category = category, Source = source };
+			Spell spell = new Spell(new Character()) { Name = name, Category = category, Source = source, Page = page };
 
 			Assert.Equal(key, KeyOf(spell.Print));
 		}

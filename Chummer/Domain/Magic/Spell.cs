@@ -226,7 +226,10 @@ namespace Chummer
 		{
 			get
 			{
-				// A spell of the user's own has a free name.
+				// - a spell of the user's own has a free name, and the source and page frmCreateSpell sets
+				// - no spell in the data is on that page
+				if (_strSource == "SM" && _strPage == "159")
+					return "";
 				return CatalogKey.Of("spells.xml", "spells/spell[source = " + XPathLiteral.Of(_strSource)
 					+ " and category = " + XPathLiteral.Of(_strCategory) + "]", _strName);
 			}
