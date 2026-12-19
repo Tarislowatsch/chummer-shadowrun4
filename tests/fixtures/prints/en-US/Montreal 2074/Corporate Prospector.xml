@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2143,6 +2143,8 @@ Quebec is a nation rich in untapped natural resources. Fear of the NAN has cowed
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>094cf82e-0c9b-47e7-a9fb-8a78b0bd2dd1</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2184,6 +2186,8 @@ Quebec is a nation rich in untapped natural resources. Fear of the NAN has cowed
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>228f6510-6430-47be-8bd9-ce42812bd4e5</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

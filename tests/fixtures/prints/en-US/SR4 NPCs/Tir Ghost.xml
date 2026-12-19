@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>77f6c883-e1b3-4978-bb29-d3fd55bd8c5e</guid>
+				<parentguid />
 				<name>Full Body Armor</name>
 				<name_english>Full Body Armor</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>05ebad4f-b7fb-494f-b68f-6d86b7040ce3</guid>
+				<parentguid />
 				<name>HK 227-X</name>
 				<name_english>HK 227-X</name_english>
 				<category>Submachine Guns</category>
@@ -2070,6 +2074,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>462cc991-d65a-402b-af9e-a294fc1b3b70</guid>
+						<parentguid>05ebad4f-b7fb-494f-b68f-6d86b7040ce3</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2083,6 +2089,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>80c02e0f-a59e-40e4-8c73-8ad059d88458</guid>
+						<parentguid>05ebad4f-b7fb-494f-b68f-6d86b7040ce3</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2096,6 +2104,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>093624a7-927a-4255-8e1b-8c899da259de</guid>
+						<parentguid>05ebad4f-b7fb-494f-b68f-6d86b7040ce3</parentguid>
 						<name>Sound Suppressor</name>
 						<mount>Barrel</mount>
 						<rc />
@@ -2124,6 +2134,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>a9b9272f-4aa7-49d5-a348-b3beb866a390</guid>
+				<parentguid />
 				<name>Grenade: Smoke</name>
 				<name_english>Grenade: Smoke</name_english>
 				<category>Gear</category>
@@ -2161,6 +2173,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>123c272c-5c46-43ef-a948-b7f5ae0fa750</guid>
+				<parentguid />
 				<name>Grenade: Thermal Smoke</name>
 				<name_english>Grenade: Thermal Smoke</name_english>
 				<category>Gear</category>
@@ -2200,6 +2214,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>aa9cb473-d2a4-4baf-8267-7e95f57567a8</guid>
+				<parentguid />
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2220,6 +2236,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>9007d269-d9d5-4b6b-8af2-ad34a58e7413</guid>
+				<parentguid />
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2240,6 +2258,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>710bc638-952b-40cb-8539-5f49a08afeaf</guid>
+				<parentguid />
 				<name>Synthacardium</name>
 				<category>Basic</category>
 				<ess>0.3</ess>
@@ -2260,6 +2280,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>26f4baab-ec99-4598-8be5-d9bef1149fb5</guid>
+				<parentguid />
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>1</ess>
@@ -2284,6 +2306,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>87d5a67e-48e4-42e5-ac84-7fef92e638a4</guid>
+				<parentguid />
 				<name>Grapple Gun</name>
 				<name_english>Grapple Gun</name_english>
 				<category>Grapple Gun and Accessories</category>
@@ -2315,6 +2339,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2aeac797-b9e7-477c-96e9-3cbeabbfae15</guid>
+				<parentguid />
 				<name>Contact Lenses</name>
 				<name_english>Contact Lenses</name_english>
 				<category>Vision Enhancers</category>
@@ -2344,6 +2370,8 @@
 				<page>332</page>
 				<children>
 					<gear>
+						<guid>e715ca43-712e-423f-971e-bcbbd45d7e4b</guid>
+						<parentguid>2aeac797-b9e7-477c-96e9-3cbeabbfae15</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2375,6 +2403,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>935f7d00-6310-432b-bbfd-70d8b0d5bf92</guid>
+						<parentguid>2aeac797-b9e7-477c-96e9-3cbeabbfae15</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2409,6 +2439,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2de42d4b-2f7a-4edc-85f0-c35541073211</guid>
+				<parentguid />
 				<name>Grenade: Smoke</name>
 				<name_english>Grenade: Smoke</name_english>
 				<category>Ammunition</category>
@@ -2440,6 +2472,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ea9e4ed0-573d-43e2-a1bb-f110b6f418e4</guid>
+				<parentguid />
 				<name>Grenade: Thermal Smoke</name>
 				<name_english>Grenade: Thermal Smoke</name_english>
 				<category>Ammunition</category>
@@ -2471,6 +2505,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2ed11266-c760-4164-9f75-17d7102dd834</guid>
+				<parentguid />
 				<name>Fairlight Caliban</name>
 				<name_english>Fairlight Caliban</name_english>
 				<category>Commlink</category>
@@ -2505,6 +2541,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>45891fe8-242f-4382-8b81-a680eee87800</guid>
+						<parentguid>2ed11266-c760-4164-9f75-17d7102dd834</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>

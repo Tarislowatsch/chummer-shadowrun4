@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2047,6 +2047,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>e58f35e9-f097-4429-ae2c-b4a147a298ca</guid>
+				<parentguid />
 				<name>Mortimer of London: Greatcoat Line</name>
 				<name_english>Mortimer of London: Greatcoat Line</name_english>
 				<category>Clothing</category>
@@ -2062,6 +2064,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>2c716829-6580-4787-9e4b-c15a0b24ee70</guid>
+						<parentguid>e58f35e9-f097-4429-ae2c-b4a147a298ca</parentguid>
 						<name>Chemical Protection</name>
 						<name_english>Chemical Protection</name_english>
 						<category>General</category>
@@ -2081,6 +2085,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>c1ad0a62-fa14-4034-bbcd-8d159e858330</guid>
+						<parentguid>e58f35e9-f097-4429-ae2c-b4a147a298ca</parentguid>
 						<name>Insulation</name>
 						<name_english>Insulation</name_english>
 						<category>General</category>
@@ -2108,6 +2114,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>9607be8c-9969-4567-a638-dc63c8c13291</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2145,6 +2153,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>86f58742-d0e3-47d5-bc70-f0c9b6cb8e37</guid>
+				<parentguid />
 				<name>Fang Implants</name>
 				<name_english>Fang Implants</name_english>
 				<category>Cyberware Exotic Melee Weapons</category>
@@ -2182,6 +2192,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>39f5ff67-cfaa-4f3f-8b48-9cbd15bc001c</guid>
+				<parentguid />
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2221,6 +2233,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>697e55a2-f87a-4dea-a3ba-ecbf21bf3b60</guid>
+				<parentguid />
 				<name>Fang Implants</name>
 				<category>Cosmetic Implant</category>
 				<ess>0.1</ess>
@@ -2241,6 +2255,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>fb71d96a-9e79-4dda-b3b8-a9ac3a568f36</guid>
+				<parentguid />
 				<name>Transgenic Alteration, Animal Features</name>
 				<category>Genetech: Transgenics</category>
 				<ess>0.3</ess>
@@ -2261,6 +2277,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>f62cedda-ac2e-4c61-9ddf-ad56c1c44ba5</guid>
+				<parentguid />
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2281,6 +2299,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>dfca4891-802f-4d78-aa3b-280542a97d48</guid>
+				<parentguid />
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2299,6 +2319,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<gears>
 					<gear>
+						<guid>2422f2fe-2483-4f29-8548-0897a4458cdd</guid>
+						<parentguid>dfca4891-802f-4d78-aa3b-280542a97d48</parentguid>
 						<name>Transys Avalon</name>
 						<name_english>Transys Avalon</name_english>
 						<category>Commlink</category>
@@ -2333,6 +2355,8 @@
 						<active>False</active>
 						<children>
 							<gear>
+								<guid>08c9cf1c-ab8b-4f5b-8c14-3de4d9738eee</guid>
+								<parentguid>2422f2fe-2483-4f29-8548-0897a4458cdd</parentguid>
 								<name>Iris Orb</name>
 								<name_english>Iris Orb</name_english>
 								<category>Commlink Operating System</category>
@@ -2371,6 +2395,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>451c6c37-386c-4d10-9a1c-0cb98ec24c6c</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2389,6 +2415,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>f6e6e84d-f919-44d0-8050-721ede22145c</guid>
+						<parentguid>451c6c37-386c-4d10-9a1c-0cb98ec24c6c</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2409,6 +2437,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>18db6b43-ddc4-4d6f-8be6-64af0a74082f</guid>
+						<parentguid>451c6c37-386c-4d10-9a1c-0cb98ec24c6c</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2429,6 +2459,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>9b6561bd-c065-4b68-8efd-587cb447cd31</guid>
+						<parentguid>451c6c37-386c-4d10-9a1c-0cb98ec24c6c</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2449,6 +2481,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>e59e10ae-a339-4a87-a21b-a3d64ec790ea</guid>
+						<parentguid>451c6c37-386c-4d10-9a1c-0cb98ec24c6c</parentguid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2469,6 +2503,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>157fea21-0156-41ee-a9bc-f352c21a75cf</guid>
+						<parentguid>451c6c37-386c-4d10-9a1c-0cb98ec24c6c</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2492,6 +2528,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>a0f0b8a0-6789-4e61-a317-6a905b50399e</guid>
+				<parentguid />
 				<name>Bone Density Augmentation</name>
 				<category>Basic</category>
 				<ess>0.3</ess>
@@ -2512,6 +2550,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>8f8777de-58e0-4874-a543-97cae08f6640</guid>
+				<parentguid />
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>0.5</ess>
@@ -2532,6 +2572,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>00724855-c0f4-4533-b4ca-62918b8b9732</guid>
+				<parentguid />
 				<name>Simrig</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>
@@ -2554,6 +2596,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>8b9ff1fd-36c3-4eac-ae90-6c82fdc4a09c</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2567,6 +2611,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>41393eb0-a423-4b98-a31b-0a5560954a6b</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

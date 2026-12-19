@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2141,6 +2141,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>f650ab74-acad-48e6-97fd-27949d3dce98</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>

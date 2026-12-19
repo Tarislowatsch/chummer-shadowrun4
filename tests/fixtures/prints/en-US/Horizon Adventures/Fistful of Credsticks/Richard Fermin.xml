@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2116,6 +2116,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>cdf1cba1-772f-441b-b1a7-135f77e8d48a</guid>
+				<parentguid />
 				<name>Mortimer of London: Berwick Suit Jacket (Ensemble)</name>
 				<name_english>Mortimer of London: Berwick Suit Jacket (Ensemble)</name_english>
 				<category>Clothing</category>
@@ -2138,6 +2140,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>4263a7e4-9a43-4039-b314-6784cd82cbd4</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2175,6 +2179,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4dc57896-9900-4df0-b7e0-047d759a7cea</guid>
+				<parentguid />
 				<name>Colt America L36</name>
 				<name_english>Colt America L36</name_english>
 				<category>Light Pistols</category>
@@ -2215,6 +2221,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>d87f9528-43ce-4645-b33a-72feca29629c</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2226,6 +2234,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>ad0d375b-298d-47f6-9cc8-fc67e07542b0</guid>
+				<parentguid />
 				<name>First Impression</name>
 				<extra />
 				<bp>5</bp>
@@ -2237,6 +2247,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>4c4a74d5-0861-491e-a2c5-f7c1d54b8141</guid>
+				<parentguid />
 				<name>Trustworthy (1 Skill)</name>
 				<extra>Etiquette</extra>
 				<bp>5</bp>
@@ -2248,6 +2260,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>3aa10141-81a9-4b82-8eba-27f43379673c</guid>
+				<parentguid />
 				<name>Day Job (40 hrs/week)</name>
 				<extra />
 				<bp>-15</bp>
@@ -2259,6 +2273,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>292dd646-469a-4170-808f-ceafb39c239f</guid>
+				<parentguid />
 				<name>SINner (Standard)</name>
 				<extra>Richard Fermin</extra>
 				<bp>-5</bp>
@@ -2272,6 +2288,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>0cece56e-b4eb-4893-b492-54a69d1a5293</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2293,6 +2311,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>acda8056-ae2e-4584-b731-8e3c336e5355</guid>
+				<parentguid />
 				<name>Hermes Ikon</name>
 				<name_english>Hermes Ikon</name_english>
 				<category>Commlink</category>
@@ -2327,6 +2347,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>31e09cf1-137a-462f-abcd-a40d83ceb987</guid>
+						<parentguid>acda8056-ae2e-4584-b731-8e3c336e5355</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2361,6 +2383,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f01bf2df-5b6d-4237-abe1-bd7ff65029cc</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

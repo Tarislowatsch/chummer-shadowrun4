@@ -385,7 +385,7 @@ namespace Chummer
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			Improvement objImprovement = new Improvement();
-			_guiID = Guid.Parse(objNode["guid"].InnerText);
+			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
 			try
@@ -562,13 +562,14 @@ namespace Chummer
 		/// Print the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
-		public void Print(XmlTextWriter objWriter)
+		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
+		public void Print(XmlTextWriter objWriter, string strParentGuid)
 		{
 			objWriter.WriteStartElement("cyberware");
 			if (_strLimbSlot == "")
-				PrintHeader(objWriter, DisplayNameShort);
+				PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			else
-				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")");
+				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")", strParentGuid);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("ess", CalculatedESS.ToString());
 			objWriter.WriteElementString("capacity", _strCapacity);
@@ -593,17 +594,17 @@ namespace Chummer
 					{
 						Commlink objCommlink = new Commlink(_objCharacter);
 						objCommlink = (Commlink)objGear;
-						objCommlink.Print(objWriter);
+						objCommlink.Print(objWriter, InternalId);
 					}
 					else if (objGear.GetType() == typeof(OperatingSystem))
 					{
 						OperatingSystem objOperatinSystem = new OperatingSystem(_objCharacter);
 						objOperatinSystem = (OperatingSystem)objGear;
-						objOperatinSystem.Print(objWriter);
+						objOperatinSystem.Print(objWriter, InternalId);
 					}
 					else
 					{
-						objGear.Print(objWriter);
+						objGear.Print(objWriter, InternalId);
 					}
 				}
 				objWriter.WriteEndElement();
@@ -611,7 +612,7 @@ namespace Chummer
 			objWriter.WriteStartElement("children");
 			foreach (Cyberware objChild in _objChildren)
 			{
-				objChild.Print(objWriter);
+				objChild.Print(objWriter, InternalId);
 			}
 			objWriter.WriteEndElement();
 			PrintNotes(objWriter);

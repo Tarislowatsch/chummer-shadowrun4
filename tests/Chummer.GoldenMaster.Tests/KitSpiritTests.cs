@@ -204,30 +204,20 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.ControlField<NumericUpDown>(control, "nudForce").Enabled;
 		}
 
-		// - category, then kit, then OK, as a user would
-		// - posted: OK closes the dialog only from its own modal loop
-		// - a failure cancels the dialog: left open, it would hang until the host's timeout
 		private static bool ChooseKit(Form dialog, List<string> preview)
 		{
-			if (!(dialog is frmSelectPACKSKit))
-				return false;
-			dialog.BeginInvoke((Action)(() =>
+			return FormHost.Confirm<frmSelectPACKSKit>(dialog, () =>
 			{
-				try
-				{
-					FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = Category;
-					FormHost.ControlField<ListBox>(dialog, "lstKits").SelectedValue = Kit;
-					TreeView contents = FormHost.ControlField<TreeView>(dialog, "treContents");
-					preview.AddRange(SpiritLines(contents));
-					FormHost.Click(dialog, "cmdOK_Click");
-				}
-				catch
-				{
-					dialog.DialogResult = DialogResult.Cancel;
-					throw;
-				}
-			}));
-			return true;
+				SelectKit(dialog, Category, Kit);
+				TreeView contents = FormHost.ControlField<TreeView>(dialog, "treContents");
+				preview.AddRange(SpiritLines(contents));
+			});
+		}
+
+		internal static void SelectKit(Form dialog, string category, string kit)
+		{
+			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = category;
+			FormHost.ControlField<ListBox>(dialog, "lstKits").SelectedValue = kit;
 		}
 
 		// The preview line of each kit spirit: its name, then its details in brackets.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2246,6 +2246,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>6ed066ab-6256-4526-bc24-e2185e782332</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2268,6 +2270,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>d0111f53-020d-426d-aeb4-f73ae01f92ea</guid>
+				<parentguid />
 				<name>HK MP-5 TX</name>
 				<name_english>HK MP-5 TX</name_english>
 				<category>Submachine Guns</category>
@@ -2292,6 +2296,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>b801e03e-1a38-4633-b900-dcd7bf257c6d</guid>
+						<parentguid>d0111f53-020d-426d-aeb4-f73ae01f92ea</parentguid>
 						<name>Gas-Vent 2 System</name>
 						<mount>Barrel</mount>
 						<rc>2</rc>
@@ -2305,6 +2311,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>82ff92fa-ab74-4247-bfcd-04fdfc3675d3</guid>
+						<parentguid>d0111f53-020d-426d-aeb4-f73ae01f92ea</parentguid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2318,6 +2326,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>cc1ff42a-d331-4276-a59c-7cf04d3ff8a1</guid>
+						<parentguid>d0111f53-020d-426d-aeb4-f73ae01f92ea</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2348,6 +2358,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>5dde9441-665a-45af-8ff8-12f82cf6bf0d</guid>
+				<parentguid />
 				<name>Control Rig</name>
 				<category />
 				<ess>0.5</ess>
@@ -2368,6 +2380,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>c094ffee-4782-45ae-9e28-ff0add93f6ed</guid>
+				<parentguid />
 				<name>Cybereyes Basic System Rating 2</name>
 				<category />
 				<ess>0.3</ess>
@@ -2386,6 +2400,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>9a178b9c-55ed-4c61-86b4-47e2c84c4354</guid>
+						<parentguid>c094ffee-4782-45ae-9e28-ff0add93f6ed</parentguid>
 						<name>Eye Recording Unit</name>
 						<category />
 						<ess>0.1</ess>
@@ -2406,6 +2422,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>3dbb88e8-9017-46b5-9733-c3c63dc78ebb</guid>
+						<parentguid>c094ffee-4782-45ae-9e28-ff0add93f6ed</parentguid>
 						<name>Image Link</name>
 						<category />
 						<ess>0.1</ess>
@@ -2426,6 +2444,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>2dd5057e-9f75-4a46-acab-6511702ae28a</guid>
+						<parentguid>c094ffee-4782-45ae-9e28-ff0add93f6ed</parentguid>
 						<name>Flare Compensation</name>
 						<category />
 						<ess>0.1</ess>
@@ -2446,6 +2466,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>5260766b-8cea-44a9-a807-0f7d9c6e5ae0</guid>
+						<parentguid>c094ffee-4782-45ae-9e28-ff0add93f6ed</parentguid>
 						<name>Low-Light Vision</name>
 						<category />
 						<ess>0.1</ess>
@@ -2466,6 +2488,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>997b5f17-314c-4a73-a7c7-a3c84bd976cb</guid>
+						<parentguid>c094ffee-4782-45ae-9e28-ff0add93f6ed</parentguid>
 						<name>Thermographic Vision</name>
 						<category />
 						<ess>0.1</ess>
@@ -2489,6 +2513,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>63cd5a50-982c-47c1-ba48-3f99af4b845d</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category />
 				<ess>0.1</ess>
@@ -2509,6 +2535,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>b4210dea-caf1-4d6a-9a42-83e0124c6da0</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category />
 				<ess>0.6</ess>
@@ -2531,6 +2559,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>e59e4b54-cda1-4859-8287-c3d83213b809</guid>
+				<parentguid />
 				<name>Aptitude</name>
 				<extra>Pilot Aircraft</extra>
 				<bp>10</bp>
@@ -2542,6 +2572,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>3e92d97f-ee7e-432e-806c-4b32e73f9708</guid>
+				<parentguid />
 				<name>Low Pain Tolerance</name>
 				<extra />
 				<bp>-10</bp>
@@ -2553,6 +2585,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>eb484ad0-1746-44e0-97e8-fe20aa22b19b</guid>
+				<parentguid />
 				<name>Allergy (Uncommon, Moderate)</name>
 				<extra>Gold</extra>
 				<bp>-10</bp>
@@ -2564,6 +2598,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>02e7ca46-b74e-4a19-8927-c9bf6df8da00</guid>
+				<parentguid />
 				<name>Weak Immune System</name>
 				<extra />
 				<bp>-5</bp>
@@ -2577,6 +2613,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2598,6 +2636,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>a336929b-94c8-44b2-a10a-0291a428dd6a</guid>
+				<parentguid />
 				<name>Ammo: Explosive Rounds</name>
 				<name_english>Ammo: Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -2629,6 +2669,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e122e715-c752-4535-b2b5-ebf17d7706cb</guid>
+				<parentguid />
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2663,6 +2705,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>ed96ec9e-977e-42d5-91a1-0a1b1ffbcb17</guid>
+						<parentguid>e122e715-c752-4535-b2b5-ebf17d7706cb</parentguid>
 						<name>Vector Xim</name>
 						<name_english>Vector Xim</name_english>
 						<category>Commlink Operating System</category>
@@ -2697,6 +2741,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>24ecff3e-b904-42f7-9f65-6d31f47cb5d4</guid>
+				<parentguid />
 				<name>Sim Module (Hot)</name>
 				<name_english>Sim Module (Hot)</name_english>
 				<category>Commlink Accessories</category>
@@ -2728,6 +2774,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>eecfa251-1c94-420f-9241-5be25b2715d9</guid>
+				<parentguid />
 				<name>Scan</name>
 				<name_english>Scan</name_english>
 				<category>Matrix Programs</category>
@@ -2759,6 +2807,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>275cb2a4-e8cf-4e69-a36d-52d19c8dabee</guid>
+				<parentguid />
 				<name>ECCM</name>
 				<name_english>ECCM</name_english>
 				<category>Matrix Programs</category>
@@ -2790,6 +2840,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2cab23c8-06c6-47d8-b7c8-8a4e1746e9d7</guid>
+				<parentguid />
 				<name>Encrypt</name>
 				<name_english>Encrypt</name_english>
 				<category>Matrix Programs</category>
@@ -2821,6 +2873,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>7910feb6-ea37-4b69-9f5b-bf051cb4b62a</guid>
+				<parentguid />
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -2852,6 +2906,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e315af80-f583-4e2c-a52e-25be81007b2c</guid>
+				<parentguid />
 				<name>Stealth</name>
 				<name_english>Stealth</name_english>
 				<category>Matrix Programs</category>
@@ -2883,6 +2939,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c8c9e1bf-cd87-4541-a669-bf24b61e30f9</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -2914,6 +2972,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>19a3d3f6-94aa-426a-b301-f9b49f792d8c</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -2945,6 +3005,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0d58187a-6a23-4ef0-bb1d-6fe89b32d70d</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -2976,6 +3038,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2e8017ce-0f61-4d39-9008-d438a8c381e3</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -3007,6 +3071,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>4d818f65-1a45-44ce-ba2d-7c806204e2a9</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -3038,6 +3104,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>bd64616e-4c06-4ea9-a98c-8f3c80dc611b</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -3069,6 +3137,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>20eaffd4-c7d0-4810-ba68-96ac0e49fcab</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -3100,6 +3170,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0acfda08-f75e-4160-855f-d6c95646f603</guid>
+				<parentguid />
 				<name>Tool Shop</name>
 				<name_english>Tool Shop</name_english>
 				<category>Tools</category>
@@ -3131,6 +3203,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>df803b3b-37aa-440a-9c62-41f00b499fb1</guid>
+				<parentguid />
 				<name>Autopicker</name>
 				<name_english>Autopicker</name_english>
 				<category>B&amp;E Gear</category>
@@ -3162,6 +3236,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0987ef0d-9e51-451c-95b9-d756fdf8a3ee</guid>
+				<parentguid />
 				<name>Maglock Passkey</name>
 				<name_english>Maglock Passkey</name_english>
 				<category>B&amp;E Gear</category>
@@ -3193,6 +3269,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>dd2d4a6b-a34c-4fe0-bcd0-e569bb73df10</guid>
+				<parentguid />
 				<name>Tool Kit</name>
 				<name_english>Tool Kit</name_english>
 				<category>Tools</category>
@@ -3226,6 +3304,8 @@
 		</gears>
 		<vehicles>
 			<vehicle>
+				<guid>8412f16d-edd6-4b28-af28-b63cfd540807</guid>
+				<parentguid />
 				<name>GMC Bulldog Step-Van (Van)</name>
 				<category>Trucks</category>
 				<handling>0</handling>
@@ -3253,6 +3333,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>cf3405e6-c2f5-4999-af77-61b5a268cbba</guid>
+						<parentguid>8412f16d-edd6-4b28-af28-b63cfd540807</parentguid>
 						<name>Rigger Adaptation</name>
 						<category>Standard</category>
 						<limit />
@@ -3274,6 +3356,8 @@
 				<notes />
 			</vehicle>
 			<vehicle>
+				<guid>f329e146-6f09-47ed-8881-2ab5637ccf2c</guid>
+				<parentguid />
 				<name>Lockheed Optic-X (Small)</name>
 				<category>Drones</category>
 				<handling>0</handling>
@@ -3301,6 +3385,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>54fbf9a4-cd5b-4723-b2ed-7f647c16ff4b</guid>
+						<parentguid>f329e146-6f09-47ed-8881-2ab5637ccf2c</parentguid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -3322,6 +3408,8 @@
 				<notes />
 			</vehicle>
 			<vehicle>
+				<guid>b5afe6a6-1100-47d7-9860-911385bd01f2</guid>
+				<parentguid />
 				<name>GM-Nissan Doberman (Medium)</name>
 				<category>Drones</category>
 				<handling>0</handling>
@@ -3349,6 +3437,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>cad1eb1f-e04d-49ac-a952-795722f5f0fe</guid>
+						<parentguid>b5afe6a6-1100-47d7-9860-911385bd01f2</parentguid>
 						<name>Walker Mode</name>
 						<category>All</category>
 						<limit />
@@ -3365,6 +3455,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>fc270e87-e318-4e46-ac74-272d8981c09b</guid>
+						<parentguid>b5afe6a6-1100-47d7-9860-911385bd01f2</parentguid>
 						<name>Weapon Mount (Normal, External, Fixed, Remote)</name>
 						<category>Standard</category>
 						<limit />
@@ -3378,6 +3470,8 @@
 						<included>True</included>
 						<weapons>
 							<weapon>
+								<guid>258d68e5-708e-4d12-a774-1bc010bfb96f</guid>
+								<parentguid>fc270e87-e318-4e46-ac74-272d8981c09b</parentguid>
 								<name>Ingram White Knight</name>
 								<name_english>Ingram White Knight</name_english>
 								<category>Light Machine Guns</category>
@@ -3402,6 +3496,8 @@
 								<location />
 								<accessories>
 									<accessory>
+										<guid>7cc7dbdb-4385-4022-b44a-01c394c01b85</guid>
+										<parentguid>258d68e5-708e-4d12-a774-1bc010bfb96f</parentguid>
 										<name>Stock</name>
 										<mount />
 										<rc>(1)</rc>
@@ -3434,6 +3530,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>27b0729f-a5a8-43f5-bf27-a3a7beba09fc</guid>
+						<parentguid>b5afe6a6-1100-47d7-9860-911385bd01f2</parentguid>
 						<name>Weapon Mount (Normal, External, Fixed, Remote)</name>
 						<category>Standard</category>
 						<limit />
@@ -3447,6 +3545,8 @@
 						<included>False</included>
 						<weapons>
 							<weapon>
+								<guid>be799d9c-27b5-4dec-80b0-d8017fbba018</guid>
+								<parentguid>27b0729f-a5a8-43f5-bf27-a3a7beba09fc</parentguid>
 								<name>Ingram White Knight</name>
 								<name_english>Ingram White Knight</name_english>
 								<category>Light Machine Guns</category>
@@ -3471,6 +3571,8 @@
 								<location />
 								<accessories>
 									<accessory>
+										<guid>955431a4-80ed-4b32-b8b5-7164da047cae</guid>
+										<parentguid>be799d9c-27b5-4dec-80b0-d8017fbba018</parentguid>
 										<name>Stock</name>
 										<mount />
 										<rc>(1)</rc>
@@ -3508,6 +3610,8 @@
 				<notes />
 			</vehicle>
 			<vehicle>
+				<guid>2541938c-a22c-435c-8ae7-668688ee15c7</guid>
+				<parentguid />
 				<name>MCT-Nissan Roto-drone (Medium)</name>
 				<category>Drones</category>
 				<handling>0</handling>
@@ -3535,6 +3639,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>4d8e52f1-531b-4fb2-9ca0-af86609f5d1e</guid>
+						<parentguid>2541938c-a22c-435c-8ae7-668688ee15c7</parentguid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -3551,6 +3657,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>5ea05d9c-8ce3-4677-9abb-87e2bd204c0c</guid>
+						<parentguid>2541938c-a22c-435c-8ae7-668688ee15c7</parentguid>
 						<name>Weapon Mount (Normal, External, Fixed, Remote)</name>
 						<category>Standard</category>
 						<limit />
@@ -3564,6 +3672,8 @@
 						<included>False</included>
 						<weapons>
 							<weapon>
+								<guid>123bfaf0-61de-441e-b649-0b8d9e156068</guid>
+								<parentguid>5ea05d9c-8ce3-4677-9abb-87e2bd204c0c</parentguid>
 								<name>HK 227-X</name>
 								<name_english>HK 227-X</name_english>
 								<category>Submachine Guns</category>
@@ -3588,6 +3698,8 @@
 								<location />
 								<accessories>
 									<accessory>
+										<guid>eb437de8-cd62-455a-ba69-08b1d474f245</guid>
+										<parentguid>123bfaf0-61de-441e-b649-0b8d9e156068</parentguid>
 										<name>Stock</name>
 										<mount />
 										<rc>(1)</rc>
@@ -3601,6 +3713,8 @@
 										<notes />
 									</accessory>
 									<accessory>
+										<guid>2b995b52-bc4b-42b2-8701-e4ac5541e20c</guid>
+										<parentguid>123bfaf0-61de-441e-b649-0b8d9e156068</parentguid>
 										<name>Smartgun System, Internal</name>
 										<mount />
 										<rc />
@@ -3614,6 +3728,8 @@
 										<notes />
 									</accessory>
 									<accessory>
+										<guid>a1f9f2ff-ebf4-4639-b65d-7958424cc348</guid>
+										<parentguid>123bfaf0-61de-441e-b649-0b8d9e156068</parentguid>
 										<name>Sound Suppressor</name>
 										<mount>Barrel</mount>
 										<rc />
@@ -3651,6 +3767,8 @@
 				<notes />
 			</vehicle>
 			<vehicle>
+				<guid>fedfea1c-8193-42d0-8444-3ce8efefa8f6</guid>
+				<parentguid />
 				<name>MCT-Nissan Roto-drone (Medium)</name>
 				<category>Drones</category>
 				<handling>0</handling>
@@ -3678,6 +3796,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>e3b2d3cb-1057-4030-baf9-a29f5401fabf</guid>
+						<parentguid>fedfea1c-8193-42d0-8444-3ce8efefa8f6</parentguid>
 						<name>Improved Takeoff and Landing Level 2</name>
 						<category>Standard</category>
 						<limit>Aircraft Only</limit>
@@ -3694,6 +3814,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>a3c61398-4365-4bf3-8226-0658387d8c21</guid>
+						<parentguid>fedfea1c-8193-42d0-8444-3ce8efefa8f6</parentguid>
 						<name>Weapon Mount (Normal, External, Fixed, Remote)</name>
 						<category>Standard</category>
 						<limit />
@@ -3707,6 +3829,8 @@
 						<included>False</included>
 						<weapons>
 							<weapon>
+								<guid>81d2bdff-b47f-4829-9027-88e9f0ed5455</guid>
+								<parentguid>a3c61398-4365-4bf3-8226-0658387d8c21</parentguid>
 								<name>HK 227-X</name>
 								<name_english>HK 227-X</name_english>
 								<category>Submachine Guns</category>
@@ -3731,6 +3855,8 @@
 								<location />
 								<accessories>
 									<accessory>
+										<guid>978aae11-b145-470b-b391-6b05ac8ddee6</guid>
+										<parentguid>81d2bdff-b47f-4829-9027-88e9f0ed5455</parentguid>
 										<name>Stock</name>
 										<mount />
 										<rc>(1)</rc>
@@ -3744,6 +3870,8 @@
 										<notes />
 									</accessory>
 									<accessory>
+										<guid>a852e2ab-4cfc-4ae9-aaca-f815eaf72994</guid>
+										<parentguid>81d2bdff-b47f-4829-9027-88e9f0ed5455</parentguid>
 										<name>Smartgun System, Internal</name>
 										<mount />
 										<rc />
@@ -3757,6 +3885,8 @@
 										<notes />
 									</accessory>
 									<accessory>
+										<guid>aff6c6b0-151d-413d-be88-dc450cfcc762</guid>
+										<parentguid>81d2bdff-b47f-4829-9027-88e9f0ed5455</parentguid>
 										<name>Sound Suppressor</name>
 										<mount>Barrel</mount>
 										<rc />
@@ -3794,6 +3924,8 @@
 				<notes />
 			</vehicle>
 			<vehicle>
+				<guid>4edfbba3-9f92-4129-9331-c9ba32a22636</guid>
+				<parentguid />
 				<name>Shiawase Kanmushi (Microdrone)</name>
 				<category>Drones</category>
 				<handling>1</handling>
@@ -3821,6 +3953,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>4092c838-3e67-4ae4-91d6-4d8621d068ea</guid>
+						<parentguid>4edfbba3-9f92-4129-9331-c9ba32a22636</parentguid>
 						<name>Gecko Tips</name>
 						<category>All</category>
 						<limit>Medium and Smaller Drones Only</limit>
@@ -3842,6 +3976,8 @@
 				<notes />
 			</vehicle>
 			<vehicle>
+				<guid>ab0261a5-ff80-4237-b7dc-726691be162e</guid>
+				<parentguid />
 				<name>Lone Star iBall (Minidrone)</name>
 				<category>Drones</category>
 				<handling>1</handling>
@@ -3869,6 +4005,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>52054bb4-5aa0-40a1-a752-435e46b08af3</guid>
+						<parentguid>ab0261a5-ff80-4237-b7dc-726691be162e</parentguid>
 						<name>Limited Maneuverability</name>
 						<category>Minidrones</category>
 						<limit />

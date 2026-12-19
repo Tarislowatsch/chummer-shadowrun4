@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2140,6 +2140,8 @@
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>1434ac99-4e1f-4023-b2eb-765f2688c3b3</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2179,6 +2181,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>c882f352-70c1-4a89-a48e-3f9f07e4bbe9</guid>
+				<parentguid />
 				<name>Biosculpting, Minor Modification</name>
 				<category>Biosculpting</category>
 				<ess>0</ess>
@@ -2201,6 +2205,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>ab10e2ed-850d-46d4-adfe-64175e0c7a43</guid>
+				<parentguid />
 				<name>Thermographic Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2212,6 +2218,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>bb7439f0-5a9e-4c1e-9337-7c919b0c6fb3</guid>
+				<parentguid />
 				<name>First Impression</name>
 				<extra />
 				<bp>5</bp>
@@ -2223,6 +2231,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>21abb44d-94fe-4d08-8718-7a78e7a4abc8</guid>
+				<parentguid />
 				<name>Hawk Eye</name>
 				<extra />
 				<bp>5</bp>
@@ -2234,6 +2244,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>1d656900-17f8-4ac5-ba86-ce92b41d8b6d</guid>
+				<parentguid />
 				<name>Fame (National)</name>
 				<extra />
 				<bp>10</bp>
@@ -2245,6 +2257,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>a342cf8a-4c71-439c-936c-94f32550f9a5</guid>
+				<parentguid />
 				<name>SINner (Standard)</name>
 				<extra>Benjamin Howard</extra>
 				<bp>-5</bp>
@@ -2256,6 +2270,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>c8ecb4a0-b1e0-477e-8bdb-a7be39649e5c</guid>
+				<parentguid />
 				<name>College Education</name>
 				<extra />
 				<bp>5</bp>
@@ -2269,6 +2285,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>d376c6e9-4d3d-4d3f-8926-3458b84ecd82</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2290,6 +2308,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>84fda906-d484-4300-a2d4-17f7b2f28c5a</guid>
+				<parentguid />
 				<name>Hermes Ikon</name>
 				<name_english>Hermes Ikon</name_english>
 				<category>Commlink</category>
@@ -2324,6 +2344,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>a4a1e38c-0993-467d-a0f8-3ef8a3780431</guid>
+						<parentguid>84fda906-d484-4300-a2d4-17f7b2f28c5a</parentguid>
 						<name>Mangadyne Deva</name>
 						<name_english>Mangadyne Deva</name_english>
 						<category>Commlink Operating System</category>

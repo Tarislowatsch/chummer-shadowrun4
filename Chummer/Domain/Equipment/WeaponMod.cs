@@ -208,7 +208,7 @@ namespace Chummer
 		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
-			_guiID = Guid.Parse(objNode["guid"].InnerText);
+			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			_intSlots = Convert.ToInt32(objNode["slots"].InnerText);
 			_strAvail = objNode["avail"].InnerText;
@@ -379,10 +379,11 @@ namespace Chummer
 		/// Print the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
-		public void Print(XmlTextWriter objWriter)
+		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
+		public void Print(XmlTextWriter objWriter, string strParentGuid)
 		{
 			objWriter.WriteStartElement("weaponmod");
-			PrintHeader(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			objWriter.WriteElementString("slots", _intSlots.ToString());
 			objWriter.WriteElementString("avail", TotalAvail);
 			objWriter.WriteElementString("rc", _strRC);

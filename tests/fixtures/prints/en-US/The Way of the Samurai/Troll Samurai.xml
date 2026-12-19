@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2154,6 +2154,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>7dec3ee6-3c5f-4b48-a5ef-1c9942140d71</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2169,6 +2171,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>b829910b-c170-44b5-88c1-cc4fbdff5456</guid>
+						<parentguid>7dec3ee6-3c5f-4b48-a5ef-1c9942140d71</parentguid>
 						<name>Nonconductivity</name>
 						<name_english>Nonconductivity</name_english>
 						<category>General</category>
@@ -2194,6 +2198,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>0460b1a7-2687-4830-987f-eb521833d74f</guid>
+				<parentguid />
 				<name>Riot Control Armor</name>
 				<name_english>Riot Control Armor</name_english>
 				<category>Armor</category>
@@ -2209,6 +2215,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>d28af3ed-3a28-4dcf-babe-319500d5d1d0</guid>
+						<parentguid>0460b1a7-2687-4830-987f-eb521833d74f</parentguid>
 						<name>Shock Frills</name>
 						<name_english>Shock Frills</name_english>
 						<category>General</category>
@@ -2228,6 +2236,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>23c12f07-7458-4c4d-83c9-0f747b8f2c8f</guid>
+						<parentguid>0460b1a7-2687-4830-987f-eb521833d74f</parentguid>
 						<name>Fire Resistance</name>
 						<name_english>Fire Resistance</name_english>
 						<category>General</category>
@@ -2253,6 +2263,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>1d58c28d-4580-4fa9-91d1-20f713e32551</guid>
+				<parentguid />
 				<name>Riot Control Helmet</name>
 				<name_english>Riot Control Helmet</name_english>
 				<category>Helmets and Shields</category>
@@ -2269,6 +2281,8 @@
 				<armormods />
 				<gears>
 					<gear>
+						<guid>3fe64b9f-11af-4f08-b239-6d221bd468d9</guid>
+						<parentguid>1d58c28d-4580-4fa9-91d1-20f713e32551</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2307,6 +2321,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>c3a23870-66d3-40e2-9a17-bcbe4a3574db</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2344,6 +2360,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>adb896a2-6ce1-4a19-839c-6d0511f2c1f1</guid>
+				<parentguid />
 				<name>Grenade Launcher</name>
 				<name_english>Grenade Launcher</name_english>
 				<category>Cyberware Grenade Launchers</category>
@@ -2381,6 +2399,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>327076cc-24ae-44a1-96c6-5aaa166bfd39</guid>
+				<parentguid />
 				<name>Titanium Bone Lacing</name>
 				<name_english>Titanium Bone Lacing</name_english>
 				<category>Cyberware</category>
@@ -2418,6 +2438,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>fb59d228-f013-422c-ad92-ead96548085b</guid>
+				<parentguid />
 				<name>Foot Anchor</name>
 				<name_english>Foot Anchor</name_english>
 				<category>Cyberware Clubs</category>
@@ -2455,6 +2477,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>829d67fe-e437-48e1-a414-03014459b330</guid>
+				<parentguid />
 				<name>Foot Anchor</name>
 				<name_english>Foot Anchor</name_english>
 				<category>Cyberware Clubs</category>
@@ -2492,6 +2516,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>ed7f4373-08d7-4ef9-809c-ad94686fc567</guid>
+				<parentguid />
 				<name>Minigrenade: Flash-Bang</name>
 				<name_english>Minigrenade: Flash-Bang</name_english>
 				<category>Gear</category>
@@ -2529,6 +2555,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4deb4da9-9e5e-4850-bbd1-24bb45bfbb94</guid>
+				<parentguid />
 				<name>Shock Glove</name>
 				<name_english>Shock Glove</name_english>
 				<category>Unarmed</category>
@@ -2566,6 +2594,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>c163103b-0bdf-40db-8a42-4f9eccdbfb22</guid>
+				<parentguid />
 				<name>Combat Axe</name>
 				<name_english>Combat Axe</name_english>
 				<category>Blades</category>
@@ -2590,6 +2620,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>5e0dc4a5-ba4c-4eb2-a138-cd327b8940b0</guid>
+						<parentguid>c163103b-0bdf-40db-8a42-4f9eccdbfb22</parentguid>
 						<name>Personalized Grip, Melee</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2618,6 +2650,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>ad3387cc-d514-4e80-9240-28d7ea7ebce1</guid>
+				<parentguid />
 				<name>Stoner-Ares M202</name>
 				<name_english>Stoner-Ares M202</name_english>
 				<category>Medium Machine Guns</category>
@@ -2642,6 +2676,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>250319f9-a69a-457a-99b0-b3d05bfb47df</guid>
+						<parentguid>ad3387cc-d514-4e80-9240-28d7ea7ebce1</parentguid>
 						<name>Smartgun System, External</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2655,6 +2691,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>de355fc1-ecfd-4029-ae88-14ac5ed7b128</guid>
+						<parentguid>ad3387cc-d514-4e80-9240-28d7ea7ebce1</parentguid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2670,6 +2708,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>4dfc3046-f576-4a64-949e-fd147126b979</guid>
+						<parentguid>ad3387cc-d514-4e80-9240-28d7ea7ebce1</parentguid>
 						<name>Gas Vent 3</name>
 						<slots>2</slots>
 						<avail>6R</avail>
@@ -2683,6 +2723,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>2be91731-090e-4197-8d59-d23122ec3d30</guid>
+						<parentguid>ad3387cc-d514-4e80-9240-28d7ea7ebce1</parentguid>
 						<name>Underbarrel Weight, Auto-Adjusting</name>
 						<slots>4</slots>
 						<avail>10</avail>
@@ -2711,6 +2753,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>e9c30329-858e-474d-9c67-39a51010d12c</guid>
+				<parentguid />
 				<name>ArmTech MGL-12</name>
 				<name_english>ArmTech MGL-12</name_english>
 				<category>Grenade Launchers</category>
@@ -2735,6 +2779,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>b7855b0a-92d9-4137-bd29-b5fec2f5e5f5</guid>
+						<parentguid>e9c30329-858e-474d-9c67-39a51010d12c</parentguid>
 						<name>Smartgun System, External</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2748,6 +2794,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>a0aa65a2-600b-4f28-ad79-27795bff350a</guid>
+						<parentguid>e9c30329-858e-474d-9c67-39a51010d12c</parentguid>
 						<name>Airburst Link</name>
 						<mount />
 						<rc />
@@ -2761,6 +2809,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>abea750f-e9f7-4d66-9f75-88da0edc94f5</guid>
+						<parentguid>e9c30329-858e-474d-9c67-39a51010d12c</parentguid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2789,6 +2839,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>50842950-3c42-4f1a-9ed4-8d1f3ec4d19e</guid>
+				<parentguid />
 				<name>ArmTech MGL-6</name>
 				<name_english>ArmTech MGL-6</name_english>
 				<category>Grenade Launchers</category>
@@ -2813,6 +2865,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>348efe00-caaa-441c-9ab6-8c1c1c343ec4</guid>
+						<parentguid>50842950-3c42-4f1a-9ed4-8d1f3ec4d19e</parentguid>
 						<name>Smartgun System, External</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2826,6 +2880,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>aa3ee606-57be-4f51-8a98-330304ea6fcb</guid>
+						<parentguid>50842950-3c42-4f1a-9ed4-8d1f3ec4d19e</parentguid>
 						<name>Airburst Link</name>
 						<mount />
 						<rc />
@@ -2839,6 +2895,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>a58a4049-629f-4c6a-a43d-b85b41986c4a</guid>
+						<parentguid>50842950-3c42-4f1a-9ed4-8d1f3ec4d19e</parentguid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2867,6 +2925,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>400d06b2-0b72-4943-817c-c80217f1d879</guid>
+				<parentguid />
 				<name>Panther XXL</name>
 				<name_english>Panther XXL</name_english>
 				<category>Assault Cannons</category>
@@ -2891,6 +2951,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>7de0f102-b9e6-4691-a65c-33316e2abca4</guid>
+						<parentguid>400d06b2-0b72-4943-817c-c80217f1d879</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2919,6 +2981,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>135579aa-8644-4dc9-bc78-2e8c56101afb</guid>
+				<parentguid />
 				<name>Aztechnology Striker</name>
 				<name_english>Aztechnology Striker</name_english>
 				<category>Missile Launchers</category>
@@ -2956,6 +3020,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>c464a987-cd03-461b-96ae-c7afd73d2d7f</guid>
+				<parentguid />
 				<name>Minigrenade: High Explosive</name>
 				<name_english>Minigrenade: High Explosive</name_english>
 				<category>Gear</category>
@@ -2993,6 +3059,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>df157e34-3a16-4e53-83a2-a00489e0b4f8</guid>
+				<parentguid />
 				<name>Rocket: Zapper</name>
 				<name_english>Rocket: Zapper</name_english>
 				<category>Gear</category>
@@ -3032,6 +3100,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>92bc4e7a-54cd-4c63-8787-a8c857631ef0</guid>
+				<parentguid />
 				<name>Obvious Full Arm (BOD 6, AGI 4, STR 9)</name>
 				<category>Cyberlimb</category>
 				<ess>0.9</ess>
@@ -3050,6 +3120,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>7d896d23-3809-4a7b-a4c0-3a239a3a434b</guid>
+						<parentguid>92bc4e7a-54cd-4c63-8787-a8c857631ef0</parentguid>
 						<name>Customized Body</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0.0</ess>
@@ -3070,6 +3142,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>ded3ea55-fa47-469a-bb92-3df7ae84527c</guid>
+						<parentguid>92bc4e7a-54cd-4c63-8787-a8c857631ef0</parentguid>
 						<name>Customized Strength</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0.0</ess>
@@ -3090,6 +3164,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>9cc9f4a9-4c5c-45da-b8b6-995a7332a540</guid>
+						<parentguid>92bc4e7a-54cd-4c63-8787-a8c857631ef0</parentguid>
 						<name>Customized Agility</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0.0</ess>
@@ -3110,6 +3186,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>462b32b1-5df8-4b12-9e3c-16f3096f0f7c</guid>
+						<parentguid>92bc4e7a-54cd-4c63-8787-a8c857631ef0</parentguid>
 						<name>Armor</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0.0</ess>
@@ -3130,6 +3208,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>15f79ff0-b75f-4f48-b160-501fecbbd1a0</guid>
+						<parentguid>92bc4e7a-54cd-4c63-8787-a8c857631ef0</parentguid>
 						<name>Cyberarm Gyromount</name>
 						<category>Cyberlimb Accessory</category>
 						<ess>0.0</ess>
@@ -3150,6 +3230,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>8c5ddc9a-ceb3-412b-bad2-b4f43f124d1e</guid>
+						<parentguid>92bc4e7a-54cd-4c63-8787-a8c857631ef0</parentguid>
 						<name>Enhanced Strength</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0.0</ess>
@@ -3173,6 +3255,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>f3424ada-8a27-407e-81f6-2322c8039300</guid>
+				<parentguid />
 				<name>Obvious Full Arm (BOD 6, AGI 4, STR 6)</name>
 				<category>Cyberlimb</category>
 				<ess>0.9</ess>
@@ -3191,6 +3275,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>c6421644-d09e-4c25-9280-88538130cc53</guid>
+						<parentguid>f3424ada-8a27-407e-81f6-2322c8039300</parentguid>
 						<name>Customized Body</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0.0</ess>
@@ -3211,6 +3297,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>6335ceb5-e5cd-41b6-96a3-58e534a289c3</guid>
+						<parentguid>f3424ada-8a27-407e-81f6-2322c8039300</parentguid>
 						<name>Customized Strength</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0.0</ess>
@@ -3231,6 +3319,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>086ddb4b-2f45-4b17-a384-516c08ac6c9a</guid>
+						<parentguid>f3424ada-8a27-407e-81f6-2322c8039300</parentguid>
 						<name>Customized Agility</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0.0</ess>
@@ -3251,6 +3341,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>a900ebc0-b1e4-4d14-8b79-ec8619208b53</guid>
+						<parentguid>f3424ada-8a27-407e-81f6-2322c8039300</parentguid>
 						<name>Grenade Launcher</name>
 						<category>Cyberweapon</category>
 						<ess>1.35</ess>
@@ -3274,6 +3366,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>04fcb768-fba3-4295-b31b-85e9b6195161</guid>
+				<parentguid />
 				<name>Single Cybereye</name>
 				<category>Eyeware</category>
 				<ess>0.23</ess>
@@ -3292,6 +3386,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>cf64a235-be06-498a-ba58-234f68917c94</guid>
+						<parentguid>04fcb768-fba3-4295-b31b-85e9b6195161</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3312,6 +3408,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>a8cc6a02-bf7e-4c91-8dd8-0f1aaca5b830</guid>
+						<parentguid>04fcb768-fba3-4295-b31b-85e9b6195161</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3332,6 +3430,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>35de1c71-7f93-4ffe-830f-73ee1bb6096a</guid>
+						<parentguid>04fcb768-fba3-4295-b31b-85e9b6195161</parentguid>
 						<name>Eye Laser System</name>
 						<category>Eyeware</category>
 						<ess>0.0</ess>
@@ -3350,6 +3450,8 @@
 						<improvementsource>Cyberware</improvementsource>
 						<children>
 							<cyberware>
+								<guid>138d47d1-a79a-4d5d-9eae-cde6363335d0</guid>
+								<parentguid>35de1c71-7f93-4ffe-830f-73ee1bb6096a</parentguid>
 								<name>Eye Laser Designator</name>
 								<category>Eyeware</category>
 								<ess>0.0</ess>
@@ -3373,6 +3475,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>1e4bf33b-927e-4535-952b-d01ae780e17d</guid>
+						<parentguid>04fcb768-fba3-4295-b31b-85e9b6195161</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.09</ess>
@@ -3393,6 +3497,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>f7560907-ac7a-42f2-a341-169091da2c8c</guid>
+						<parentguid>04fcb768-fba3-4295-b31b-85e9b6195161</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.09</ess>
@@ -3416,6 +3522,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>08769d0c-c763-4a84-aec6-076957a355da</guid>
+				<parentguid />
 				<name>Bone Lacing (Titanium)</name>
 				<category>Bodyware</category>
 				<ess>1.35</ess>
@@ -3436,6 +3544,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>28646e26-f9a3-4132-af74-34f6ea78f331</guid>
+				<parentguid />
 				<name>Obvious Foot</name>
 				<category>Cyberlimb</category>
 				<ess>0.23</ess>
@@ -3454,6 +3564,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>c0fdac20-b311-4798-b5fb-10f8129270e9</guid>
+						<parentguid>28646e26-f9a3-4132-af74-34f6ea78f331</parentguid>
 						<name>Foot Anchor</name>
 						<category>Bodyware</category>
 						<ess>0.36</ess>
@@ -3477,6 +3589,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>95b5519f-1438-47da-9f24-bf790ea5503b</guid>
+				<parentguid />
 				<name>Obvious Foot</name>
 				<category>Cyberlimb</category>
 				<ess>0.23</ess>
@@ -3495,6 +3609,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>1107c347-751d-4349-9e7a-821d595a9186</guid>
+						<parentguid>95b5519f-1438-47da-9f24-bf790ea5503b</parentguid>
 						<name>Foot Anchor</name>
 						<category>Bodyware</category>
 						<ess>0.36</ess>
@@ -3518,6 +3634,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>5e968529-91eb-4e86-a10b-cc3b0b9fdb36</guid>
+				<parentguid />
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>0.5</ess>
@@ -3538,6 +3656,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>78564355-3b56-4ae5-b5ad-1aac9479fe9d</guid>
+				<parentguid />
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -3560,6 +3680,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>83f9e383-a540-4ed6-b59b-ac4ca0e802bb</guid>
+				<parentguid />
 				<name>Thermographic Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -3571,6 +3693,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>b1086c08-2948-4b43-9021-7cca8c51b4a6</guid>
+				<parentguid />
 				<name>Addiction (Moderate)</name>
 				<extra>Nitro</extra>
 				<bp>-10</bp>
@@ -3582,6 +3706,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>83ec89ab-c4ce-41b3-86d6-84dee92b484c</guid>
+				<parentguid />
 				<name>Allergy (Common, Severe)</name>
 				<extra>Gold</extra>
 				<bp>-20</bp>
@@ -3593,6 +3719,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>817bd190-a7b4-45f7-89a4-49998e2c1f56</guid>
+				<parentguid />
 				<name>Incompetent</name>
 				<extra>Hacking</extra>
 				<bp>-5</bp>
@@ -3604,6 +3732,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>f7f9ee48-25de-4b58-a579-7c783132a697</guid>
+				<parentguid />
 				<name>Incompetent</name>
 				<extra>Electronic Warfare</extra>
 				<bp>-5</bp>
@@ -3615,6 +3745,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>92ee2133-369e-4b8a-a94e-be9602f4bc8e</guid>
+				<parentguid />
 				<name>Panzer</name>
 				<extra />
 				<bp>10</bp>
@@ -3626,6 +3758,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>1138afbc-80b4-4778-8b55-24a753192b47</guid>
+				<parentguid />
 				<name>Restricted Gear (Rating 2)</name>
 				<extra />
 				<bp>10</bp>
@@ -3639,6 +3773,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>b6029a29-32ef-4d51-b3ef-fd74dff33ba7</guid>
+				<parentguid />
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -3660,6 +3796,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>65ca7001-dcea-4a95-8c5c-1574cfa212cf</guid>
+				<parentguid />
 				<name>Minigrenade: Flash-Bang</name>
 				<name_english>Minigrenade: Flash-Bang</name_english>
 				<category>Ammunition</category>
@@ -3691,6 +3829,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>381e90e7-76c4-4d7c-8b78-ac4b372dbf7f</guid>
+				<parentguid />
 				<name>CMT Clip</name>
 				<name_english>CMT Clip</name_english>
 				<category>Commlink</category>
@@ -3725,6 +3865,8 @@
 				<active>True</active>
 				<children>
 					<gear>
+						<guid>5591b7a0-dcde-48d0-8057-fc89ee8b2cb9</guid>
+						<parentguid>381e90e7-76c4-4d7c-8b78-ac4b372dbf7f</parentguid>
 						<name>Redcap Nix</name>
 						<name_english>Redcap Nix</name_english>
 						<category>Commlink Operating System</category>
@@ -3759,6 +3901,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0c9384a2-75eb-49ae-92b3-a11128a0ad6b</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -3790,6 +3934,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>1eb1f12b-f889-4073-b903-ae422761b3cf</guid>
+				<parentguid />
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -3821,6 +3967,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>388ff31c-5cc0-428c-b4bd-546775fda631</guid>
+				<parentguid />
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -3852,6 +4000,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>799418c6-9b3a-469a-87a6-4d73eef7225f</guid>
+				<parentguid />
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -3883,6 +4033,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d5887cc5-53d8-48ca-9fd9-0188c4d28762</guid>
+				<parentguid />
 				<name>Miniwelder</name>
 				<name_english>Miniwelder</name_english>
 				<category>B&amp;E Gear</category>
@@ -3914,6 +4066,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>8b3da119-eda4-4aa2-bef6-c685e2f26658</guid>
+				<parentguid />
 				<name>Respirator</name>
 				<name_english>Respirator</name_english>
 				<category>Toxic Environment Gear</category>
@@ -3945,6 +4099,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>9a494b05-b546-49d5-976e-d225fe670342</guid>
+				<parentguid />
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -3976,6 +4132,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b6bb0d51-1127-4a74-8c53-34a30b8ccced</guid>
+				<parentguid />
 				<name>Stimulant Patch</name>
 				<name_english>Stimulant Patch</name_english>
 				<category>Slap Patches</category>
@@ -4007,6 +4165,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>651b0d08-e15f-46bf-a3d5-31c7a7ee5341</guid>
+				<parentguid />
 				<name>Nitro</name>
 				<name_english>Nitro</name_english>
 				<category>Drugs</category>
@@ -4038,6 +4198,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>550b69be-503a-4494-80fe-b99340d716b5</guid>
+				<parentguid />
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -4072,6 +4234,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>08a5e554-91f0-43e0-bf07-bb88f1f88ad7</guid>
+				<parentguid />
 				<name>Minigrenade: High Explosive</name>
 				<name_english>Minigrenade: High Explosive</name_english>
 				<category>Ammunition</category>
@@ -4103,6 +4267,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>1bed8611-a1fc-4a41-92a0-dcfd4043b7a3</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -4134,6 +4300,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b09c10cf-fd7c-42ea-ae34-8c6995518f84</guid>
+				<parentguid />
 				<name>Rocket: Zapper</name>
 				<name_english>Rocket: Zapper</name_english>
 				<category>Ammunition</category>
@@ -4167,6 +4335,8 @@
 		</gears>
 		<vehicles>
 			<vehicle>
+				<guid>9706f719-f5eb-4e8d-836c-284c208360f8</guid>
+				<parentguid />
 				<name>Harley-Davidson Scorpion (Chopper)</name>
 				<category>Bikes</category>
 				<handling>2</handling>
@@ -4195,6 +4365,8 @@
 				<mods />
 				<gears>
 					<gear>
+						<guid>3c9c522e-ea7a-4e80-be45-f0a5c293e805</guid>
+						<parentguid>9706f719-f5eb-4e8d-836c-284c208360f8</parentguid>
 						<name>Vehicle Sensor</name>
 						<name_english>Vehicle Sensor</name_english>
 						<category>Sensors</category>

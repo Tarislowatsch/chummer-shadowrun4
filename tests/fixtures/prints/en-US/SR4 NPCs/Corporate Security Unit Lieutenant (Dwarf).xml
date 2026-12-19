@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2024,6 +2024,8 @@
 		<contacts />
 		<spells>
 			<spell>
+				<guid>e8842cec-7e18-4716-9b00-c1c0fde4d424</guid>
+				<parentguid />
 				<name>Detect Life</name>
 				<descriptors>Active, Area</descriptors>
 				<category>Detection</category>
@@ -2038,6 +2040,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>0f58748d-3011-489e-8dc2-08d8eab4fca4</guid>
+				<parentguid />
 				<name>Light</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2052,6 +2056,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>661a4074-96b6-4f0c-8a1c-e73c94043a1e</guid>
+				<parentguid />
 				<name>Physical Barrier</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2066,6 +2072,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>4fbc0cbc-5e3d-45f4-9a6b-92581438dc23</guid>
+				<parentguid />
 				<name>Powerbolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2080,6 +2088,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>31d477a6-4747-44ee-9e9c-38072b559845</guid>
+				<parentguid />
 				<name>Silence</name>
 				<descriptors>Realistic, Single-Sense, Area</descriptors>
 				<category>Illusion</category>
@@ -2094,6 +2104,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>d5a8f1f6-3a99-4395-a234-cde1c9d0eb50</guid>
+				<parentguid />
 				<name>Stunball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -2115,6 +2127,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>d70140e0-6cf8-404a-90b6-a0e4783ad92d</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2137,6 +2151,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>8aedd5a8-3cbe-449d-9d4c-d84b84f7b61d</guid>
+				<parentguid />
 				<name>Fichetti Security 600</name>
 				<name_english>Fichetti Security 600</name_english>
 				<category>Light Pistols</category>
@@ -2161,6 +2177,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>23004a48-5afa-4693-bd61-61df6e8c7929</guid>
+						<parentguid>8aedd5a8-3cbe-449d-9d4c-d84b84f7b61d</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2174,6 +2192,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>7531a497-8f40-4fb1-a476-462858e8513c</guid>
+						<parentguid>8aedd5a8-3cbe-449d-9d4c-d84b84f7b61d</parentguid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2205,6 +2225,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>6b6a300c-e1aa-4a65-8ba0-c49df9a9dad0</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2219,6 +2241,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>3a447539-7db1-44ec-b8b1-71a2a73fac78</guid>
+				<parentguid />
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2253,6 +2277,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>a918af10-5e18-422b-9a0d-db72336153b4</guid>
+						<parentguid>3a447539-7db1-44ec-b8b1-71a2a73fac78</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2287,6 +2313,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b1489a7e-a4b2-4e00-8804-68491030bd52</guid>
+				<parentguid />
 				<name>Mage Sight Goggles</name>
 				<name_english>Mage Sight Goggles</name_english>
 				<category>Vision Enhancers</category>
@@ -2318,6 +2346,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>40dd845a-a35b-4b39-88a3-d3757b031142</guid>
+				<parentguid />
 				<name>Spellcasting Focus (Bonded Foci)</name>
 				<name_english>Spellcasting Focus</name_english>
 				<category>Foci</category>

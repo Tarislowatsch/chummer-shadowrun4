@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2141,6 +2141,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>3be8a9fb-b557-42af-a8eb-a00edd476fae</guid>
+				<parentguid />
 				<name>Sleep Regulator</name>
 				<category>Cultured</category>
 				<ess>0.15</ess>
@@ -2161,6 +2163,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>bb314e51-2457-4675-8e0b-f9dc9b7db629</guid>
+				<parentguid />
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2181,6 +2185,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>ca817e5c-9bdc-48f0-bf11-0dcfc430e0a1</guid>
+				<parentguid />
 				<name>Voice Modulator</name>
 				<category>Headware</category>
 				<ess>0.2</ess>

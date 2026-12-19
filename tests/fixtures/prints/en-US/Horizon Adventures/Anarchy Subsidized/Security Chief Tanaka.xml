@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>8eb68e03-625d-4024-8d87-1dedfceca40b</guid>
+				<parentguid />
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2039,6 +2041,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>5af1a9c4-0d5d-4300-acf4-bc4c7a0a6879</guid>
+						<parentguid>8eb68e03-625d-4024-8d87-1dedfceca40b</parentguid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2066,6 +2070,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>11989a40-cb6d-4ef4-abcc-4ad621b4c6ba</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2103,6 +2109,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>dc877603-3909-4bc3-9347-0158ee7ce7f5</guid>
+				<parentguid />
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2140,6 +2148,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>d93e1aaa-5759-452f-aa66-8af7eca23e29</guid>
+				<parentguid />
 				<name>Ruger Super Warhawk</name>
 				<name_english>Ruger Super Warhawk</name_english>
 				<category>Heavy Pistols</category>
@@ -2177,6 +2187,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>1c440c65-759f-4f2e-9af6-9904918695ef</guid>
+				<parentguid />
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Gear</category>
@@ -2216,6 +2228,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>22f34163-9ec8-4ba2-aa03-27ce680ed247</guid>
+				<parentguid />
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2236,6 +2250,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>78382540-6bd8-4504-b5fb-d5a489077154</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2259,6 +2275,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>a4525027-4220-4f54-984d-bbb594a1394e</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2280,6 +2298,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>baacea3c-e0be-4a37-a4ae-68fd4a2c8096</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2311,6 +2331,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f988563f-467f-43ca-953c-1a330d9d1087</guid>
+				<parentguid />
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Ammunition</category>
@@ -2340,6 +2362,8 @@
 				<page>324</page>
 				<children>
 					<gear>
+						<guid>77fd4c79-9993-410d-b020-9a61b9203ee1</guid>
+						<parentguid>f988563f-467f-43ca-953c-1a330d9d1087</parentguid>
 						<name>Neuro-Stun</name>
 						<name_english>Neuro-Stun</name_english>
 						<category>Toxins</category>

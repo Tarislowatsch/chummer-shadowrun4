@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>5012645a-3903-4be2-8a41-226f51d39c30</guid>
+				<parentguid />
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2039,6 +2041,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>7df1afdc-5071-4900-9b06-a7f074ace9c2</guid>
+						<parentguid>5012645a-3903-4be2-8a41-226f51d39c30</parentguid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2058,6 +2062,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>bede7d4d-206e-4abc-bf27-860daaa20c22</guid>
+						<parentguid>5012645a-3903-4be2-8a41-226f51d39c30</parentguid>
 						<name>Chemical Protection</name>
 						<name_english>Chemical Protection</name_english>
 						<category>General</category>
@@ -2077,6 +2083,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>b1a6affc-f696-432b-ad06-1cfaf37b4613</guid>
+						<parentguid>5012645a-3903-4be2-8a41-226f51d39c30</parentguid>
 						<name>Fire Resistance</name>
 						<name_english>Fire Resistance</name_english>
 						<category>General</category>
@@ -2104,6 +2112,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>9ff994b9-2ec2-469f-86a7-dbb6a9468043</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2141,6 +2151,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>2bb5bd12-5dbb-4d83-a286-e83e8f2697ee</guid>
+				<parentguid />
 				<name>AK-97</name>
 				<name_english>AK-97</name_english>
 				<category>Assault Rifles</category>
@@ -2165,6 +2177,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>9b67273b-2c92-4928-87af-5753793868eb</guid>
+						<parentguid>2bb5bd12-5dbb-4d83-a286-e83e8f2697ee</parentguid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2180,6 +2194,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>e83bb8e3-8e29-439d-bc8a-92817a937e2f</guid>
+						<parentguid>2bb5bd12-5dbb-4d83-a286-e83e8f2697ee</parentguid>
 						<name>Safe Target System</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2193,6 +2209,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>be57e005-577c-48e0-be59-48ba50579614</guid>
+						<parentguid>2bb5bd12-5dbb-4d83-a286-e83e8f2697ee</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2221,6 +2239,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>dfea5605-dabc-424a-b99a-d50a511438e1</guid>
+				<parentguid />
 				<name>Browning Ultra-Power</name>
 				<name_english>Browning Ultra-Power</name_english>
 				<category>Heavy Pistols</category>
@@ -2245,6 +2265,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>9de799eb-b8c0-4e40-9776-f905564f23b2</guid>
+						<parentguid>dfea5605-dabc-424a-b99a-d50a511438e1</parentguid>
 						<name>Laser Sight</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2273,6 +2295,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>b00b22de-18c7-47ec-9767-c0ee014a8bbb</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2314,6 +2338,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>384f2735-66d7-4723-9bcb-eea04410869e</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2335,6 +2361,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>2b16dfca-b1b4-4d90-8e3e-b60bad3efcbf</guid>
+				<parentguid />
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -2369,6 +2397,8 @@
 				<active>True</active>
 				<children>
 					<gear>
+						<guid>ca1423e0-6a0c-43a4-a762-cc40c69e0595</guid>
+						<parentguid>2b16dfca-b1b4-4d90-8e3e-b60bad3efcbf</parentguid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -2398,6 +2428,8 @@
 						<system>0</system>
 						<children>
 							<gear>
+								<guid>e4a88f9c-d7f0-4b81-8761-5e5570fe092e</guid>
+								<parentguid>ca1423e0-6a0c-43a4-a762-cc40c69e0595</parentguid>
 								<name>Firewall 4</name>
 								<name_english>Firewall 4</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2429,6 +2461,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>4221d4f4-b833-4825-b284-caeabb0f8a9d</guid>
+								<parentguid>ca1423e0-6a0c-43a4-a762-cc40c69e0595</parentguid>
 								<name>System 4</name>
 								<name_english>System 4</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2466,6 +2500,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f93f6915-ee2a-437e-8635-1cd998f22b31</guid>
+				<parentguid />
 				<name>Goggles</name>
 				<name_english>Goggles</name_english>
 				<category>Vision Enhancers</category>
@@ -2495,6 +2531,8 @@
 				<page>332</page>
 				<children>
 					<gear>
+						<guid>edc2af72-d71e-42ff-9f82-5efbdbac8a45</guid>
+						<parentguid>f93f6915-ee2a-437e-8635-1cd998f22b31</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2526,6 +2564,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>5915abf9-74ec-4be2-bbab-a6116cdbb654</guid>
+						<parentguid>f93f6915-ee2a-437e-8635-1cd998f22b31</parentguid>
 						<name>Low Light</name>
 						<name_english>Low Light</name_english>
 						<category>Vision Enhancements</category>
@@ -2557,6 +2597,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>7a97bf3c-e34c-4a6a-bd74-0d7e624dedcd</guid>
+						<parentguid>f93f6915-ee2a-437e-8635-1cd998f22b31</parentguid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>
@@ -2588,6 +2630,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>9eae38de-214b-4a90-8373-59cfabf438be</guid>
+						<parentguid>f93f6915-ee2a-437e-8635-1cd998f22b31</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2619,6 +2663,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>04b1d849-827f-4945-9cfc-c4f83bbf7489</guid>
+						<parentguid>f93f6915-ee2a-437e-8635-1cd998f22b31</parentguid>
 						<name>Vision Magnification</name>
 						<name_english>Vision Magnification</name_english>
 						<category>Vision Enhancements</category>
@@ -2653,6 +2699,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d3126eff-356c-44c2-b46e-5eb66010f90a</guid>
+				<parentguid />
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -2684,6 +2732,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c6690467-565c-489e-a2ee-ffcb69e5a05a</guid>
+				<parentguid />
 				<name>Antidote Patch</name>
 				<name_english>Antidote Patch</name_english>
 				<category>Slap Patches</category>
@@ -2715,6 +2765,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>01ff8177-b787-40b1-9ba5-ed1e7c0214a4</guid>
+				<parentguid />
 				<name>Stimulant Patch</name>
 				<name_english>Stimulant Patch</name_english>
 				<category>Slap Patches</category>
@@ -2746,6 +2798,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b4455189-480d-43b9-bb9e-6178ca37b02b</guid>
+				<parentguid />
 				<name>Tranq Patch</name>
 				<name_english>Tranq Patch</name_english>
 				<category>Slap Patches</category>
@@ -2777,6 +2831,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c5c7a0f9-90b7-4b52-975d-e76aa1ae2d3e</guid>
+				<parentguid />
 				<name>Trauma Patch</name>
 				<name_english>Trauma Patch</name_english>
 				<category>Slap Patches</category>
@@ -2808,6 +2864,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5c438553-1274-4ce1-b2a5-857fce91b270</guid>
+				<parentguid />
 				<name>Subvocal Microphone</name>
 				<name_english>Subvocal Microphone</name_english>
 				<category>Commlink Accessories</category>
@@ -2839,6 +2897,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>044faf96-19ff-4728-bc44-87cffdc37f48</guid>
+				<parentguid />
 				<name>Survival Kit</name>
 				<name_english>Survival Kit</name_english>
 				<category>Camping and Survival Gear</category>
@@ -2870,6 +2930,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a87fdfb6-7173-4554-b53d-5bd3d8e018c5</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2901,6 +2963,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f100b098-1642-4423-a124-f4af9e47e64a</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

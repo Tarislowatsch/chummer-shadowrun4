@@ -91,7 +91,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Result result = FormHost.Shared.Open(relativePath, (form, character) =>
 			{
 				dirty = FormHost.IsDirty(form);
-				return Fixtures.PrintLoaded(character);
+				return Fixtures.WithoutNewIds(relativePath, Fixtures.PrintLoaded(character));
 			});
 
 			string[] dialogs;

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>d70140e0-6cf8-404a-90b6-a0e4783ad92d</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>8aedd5a8-3cbe-449d-9d4c-d84b84f7b61d</guid>
+				<parentguid />
 				<name>Fichetti Security 600</name>
 				<name_english>Fichetti Security 600</name_english>
 				<category>Light Pistols</category>
@@ -2070,6 +2074,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>23004a48-5afa-4693-bd61-61df6e8c7929</guid>
+						<parentguid>8aedd5a8-3cbe-449d-9d4c-d84b84f7b61d</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2083,6 +2089,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>7531a497-8f40-4fb1-a476-462858e8513c</guid>
+						<parentguid>8aedd5a8-3cbe-449d-9d4c-d84b84f7b61d</parentguid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2111,6 +2119,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>464b32fb-6089-4907-a237-f97d82d0e3fc</guid>
+				<parentguid />
 				<name>HK 227-X</name>
 				<name_english>HK 227-X</name_english>
 				<category>Submachine Guns</category>
@@ -2135,6 +2145,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>dc946170-7d47-4c3c-a109-c912866cbef1</guid>
+						<parentguid>464b32fb-6089-4907-a237-f97d82d0e3fc</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2148,6 +2160,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>86f9beb8-ea22-4b29-a676-e2d6ebca6aab</guid>
+						<parentguid>464b32fb-6089-4907-a237-f97d82d0e3fc</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2161,6 +2175,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>054d9cb6-0259-426a-bb92-9fb71eea8355</guid>
+						<parentguid>464b32fb-6089-4907-a237-f97d82d0e3fc</parentguid>
 						<name>Sound Suppressor</name>
 						<mount>Barrel</mount>
 						<rc />
@@ -2189,6 +2205,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>fa418661-ddab-4066-99bb-0cd002846197</guid>
+				<parentguid />
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2229,6 +2247,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>3ca2b5ff-9da8-4a06-bb38-120d8885befa</guid>
+				<parentguid />
 				<name>Home Ground</name>
 				<extra>Corporate Facility</extra>
 				<bp>10</bp>
@@ -2243,6 +2263,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>3a447539-7db1-44ec-b8b1-71a2a73fac78</guid>
+				<parentguid />
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2277,6 +2299,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>a918af10-5e18-422b-9a0d-db72336153b4</guid>
+						<parentguid>3a447539-7db1-44ec-b8b1-71a2a73fac78</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>

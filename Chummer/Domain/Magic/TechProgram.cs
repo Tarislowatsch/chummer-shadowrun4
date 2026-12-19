@@ -113,7 +113,7 @@ namespace Chummer
 		{
 			try
 			{
-				_guiID = Guid.Parse(objNode["guid"].InnerText);
+				_guiID = LoadGuid(objNode);
 			}
 			catch
 			{
@@ -216,7 +216,7 @@ namespace Chummer
 			PrintSource(objWriter);
 			objWriter.WriteStartElement("programoptions");
 			foreach (TechProgramOption objOption in _lstOptions)
-				objOption.Print(objWriter);
+				objOption.Print(objWriter, InternalId);
 			objWriter.WriteEndElement();
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();

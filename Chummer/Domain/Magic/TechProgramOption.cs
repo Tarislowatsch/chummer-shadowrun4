@@ -101,7 +101,7 @@ namespace Chummer
 		{
 			try
 			{
-				_guiID = Guid.Parse(objNode["guid"].InnerText);
+				_guiID = LoadGuid(objNode);
 			}
 			catch
 			{
@@ -154,10 +154,11 @@ namespace Chummer
 		/// Print the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
-		public void Print(XmlTextWriter objWriter)
+		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
+		public void Print(XmlTextWriter objWriter, string strParentGuid)
 		{
 			objWriter.WriteStartElement("programoption");
-			PrintHeader(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			objWriter.WriteElementString("rating", _intRating.ToString());
 			objWriter.WriteElementString("extra", LanguageManager.Instance.TranslateExtra(_strExtra));
 			PrintSource(objWriter);

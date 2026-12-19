@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>d0540e8a-df09-424b-aad7-bbe62739e842</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>9487c33d-c3b8-4da3-8479-f48a0ac920bf</guid>
+				<parentguid />
 				<name>Hand Razors</name>
 				<name_english>Hand Razors</name_english>
 				<category>Cyberware</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4a881e41-5367-4b7f-a543-7ffc9cadeba9</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2107,6 +2113,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>958ae3a2-c47a-42b1-ae6b-0de45589193b</guid>
+						<parentguid>4a881e41-5367-4b7f-a543-7ffc9cadeba9</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2135,6 +2143,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>58f5dd81-9ab4-4ecd-a39e-3df7ae5940b1</guid>
+				<parentguid />
 				<name>Steyr TMP</name>
 				<name_english>Steyr TMP</name_english>
 				<category>Machine Pistols</category>
@@ -2172,6 +2182,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>91851bae-0c49-4bdf-9405-d0d28c6a35de</guid>
+				<parentguid />
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2211,6 +2223,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>b8c95775-2354-42b6-b58a-52b14e48cd1a</guid>
+				<parentguid />
 				<name>Hand Razors</name>
 				<category>Cyberweapon</category>
 				<ess>0.2</ess>
@@ -2233,6 +2247,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>f1c1dbd8-1f51-4993-b563-6ad3efa65db1</guid>
+				<parentguid />
 				<name>Toughness</name>
 				<extra />
 				<bp>10</bp>
@@ -2247,6 +2263,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>1c6bf714-a9a1-4f70-b659-8cc59c7b10a8</guid>
+				<parentguid />
 				<name>Cram</name>
 				<name_english>Cram</name_english>
 				<category>Drugs</category>
@@ -2278,6 +2296,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0584a9e9-4482-4b7f-a96d-a742c62bea44</guid>
+				<parentguid />
 				<name>Jazz</name>
 				<name_english>Jazz</name_english>
 				<category>Drugs</category>
@@ -2309,6 +2329,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c287a9c3-9609-4f10-8744-4a84e396640a</guid>
+				<parentguid />
 				<name>Meta Link</name>
 				<name_english>Meta Link</name_english>
 				<category>Commlink</category>
@@ -2343,6 +2365,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>01b9f438-5be9-49fd-ab2a-d347f7a1ce11</guid>
+						<parentguid>c287a9c3-9609-4f10-8744-4a84e396640a</parentguid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>

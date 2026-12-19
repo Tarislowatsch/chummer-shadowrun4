@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2120,6 +2120,8 @@ The Frère-Chasseur has an agenda; he won't try to hide that. He sure as shit is
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>4fc4d252-2c1c-4190-9270-57ba01a4b5a9</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2159,6 +2161,8 @@ The Frère-Chasseur has an agenda; he won't try to hide that. He sure as shit is
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>c0d8d1cb-90e0-435f-aa7b-759bf43f3301</guid>
+				<parentguid />
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2182,6 +2186,8 @@ The Frère-Chasseur has an agenda; he won't try to hide that. He sure as shit is
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>27c565a9-0057-450c-9034-4ce01d4c8bbb</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2194,6 +2194,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>3e235236-8171-4dee-bdc4-eaedb1657b29</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>

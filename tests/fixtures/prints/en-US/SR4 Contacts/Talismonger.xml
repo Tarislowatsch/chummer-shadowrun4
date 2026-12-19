@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2125,6 +2125,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>1bed2566-5541-453b-8a86-989eedbfebfe</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>

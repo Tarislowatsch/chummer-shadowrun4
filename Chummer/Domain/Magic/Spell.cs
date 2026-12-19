@@ -128,7 +128,7 @@ namespace Chummer
 		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode)
 		{
-			_guiID = Guid.Parse(objNode["guid"].InnerText);
+			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			_strDescriptors = objNode["descriptors"].InnerText;
 			_strCategory = objNode["category"].InnerText;

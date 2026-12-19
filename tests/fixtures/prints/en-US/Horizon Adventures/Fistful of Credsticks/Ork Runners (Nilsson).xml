@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>dd175e61-891a-448a-a679-2a852f2d4efd</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>817176e4-e471-4ecf-b803-aecd9ff06257</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>d7518a69-9303-4057-8be7-114408245c38</guid>
+				<parentguid />
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2120,6 +2126,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>f5d90bc3-bc72-464b-a0bd-93c694bd4f46</guid>
+				<parentguid />
 				<name>Colt Manhunter</name>
 				<name_english>Colt Manhunter</name_english>
 				<category>Heavy Pistols</category>
@@ -2144,6 +2152,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>325982b2-3eaa-4737-bcdf-b3e1df70e3f3</guid>
+						<parentguid>f5d90bc3-bc72-464b-a0bd-93c694bd4f46</parentguid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2159,6 +2169,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>1ac494f2-6f7d-4cbf-b203-811db98946d6</guid>
+						<parentguid>f5d90bc3-bc72-464b-a0bd-93c694bd4f46</parentguid>
 						<name>Laser Sight</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2187,6 +2199,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>b30b0489-f707-436b-9990-580d84df72c1</guid>
+				<parentguid />
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Gear</category>
@@ -2224,6 +2238,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>28eca8ca-8275-4e15-a15f-494d483e9904</guid>
+				<parentguid />
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2264,6 +2280,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>f275d2e6-a316-492f-9c7a-9ec7656d02a3</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2275,6 +2293,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>845af4b7-408b-481b-af7c-9b661b5ed4fd</guid>
+				<parentguid />
 				<name>Toughness</name>
 				<extra />
 				<bp>10</bp>
@@ -2288,6 +2308,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>594e593e-ce11-4c7d-ac3d-f4877ed68d7d</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2309,6 +2331,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>66fb1615-4b6b-4f6c-94ca-2f5c224de93e</guid>
+				<parentguid />
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2343,6 +2367,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>0af9744a-8c17-4fa4-85c9-7dd929e27b81</guid>
+						<parentguid>66fb1615-4b6b-4f6c-94ca-2f5c224de93e</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2377,6 +2403,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>95992bf6-ed04-4373-8575-e478582aa48a</guid>
+				<parentguid />
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Ammunition</category>
@@ -2406,6 +2434,8 @@
 				<page>324</page>
 				<children>
 					<gear>
+						<guid>be27e239-c235-47fd-a8c8-a3e66bebf2bb</guid>
+						<parentguid>95992bf6-ed04-4373-8575-e478582aa48a</parentguid>
 						<name>CS/Tear Gas</name>
 						<name_english>CS/Tear Gas</name_english>
 						<category>Toxins</category>
@@ -2440,6 +2470,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ec6c3d3f-4ff7-499c-9a72-7cb128a5bd7d</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

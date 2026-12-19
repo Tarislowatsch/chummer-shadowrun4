@@ -28,7 +28,7 @@ namespace Chummer.GoldenMaster.Tests
 					character.FileName = saved;
 					character.Save();
 					Character reloaded = Fixtures.LoadFile(saved, new RecordingMugshotStore());
-					return Fixtures.PrintLoaded(reloaded);
+					return Fixtures.WithoutNewIds(relativePath, Fixtures.PrintLoaded(reloaded));
 				});
 
 				// Mismatch never writes: the baselines belong to PrintTests.

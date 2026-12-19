@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Xml;
 
@@ -49,8 +50,17 @@ namespace Chummer.GoldenMaster.Tests
 		// - UI culture stays untouched: Chummer ships no satellite resources
 		public static string Print(string relativePath, IMugshotStore mugshots = null, CultureInfo culture = null)
 		{
-			return InCulture(culture ?? Baseline,
-				() => PrintLoaded(Load(relativePath, mugshots ?? new RecordingMugshotStore())));
+			return WithoutNewIds(relativePath, InCulture(culture ?? Baseline,
+				() => PrintLoaded(Load(relativePath, mugshots ?? new RecordingMugshotStore()))));
+		}
+
+		// - an old save has no id for a lifestyle: Load gives it a new one each time
+		// - lifestyles only: any other id that changes must fail its baseline
+		internal static string WithoutNewIds(string relativePath, string print)
+		{
+			string save = File.ReadAllText(Path.Combine(CharactersDir, relativePath));
+			return Regex.Replace(print, "(?<=<lifestyle><guid>)[^<]+",
+				id => save.Contains(id.Value) ? id.Value : "not in the save");
 		}
 
 		internal static T InCulture<T>(CultureInfo culture, Func<T> body)

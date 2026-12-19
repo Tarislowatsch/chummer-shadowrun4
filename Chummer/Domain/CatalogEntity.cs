@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Windows.Forms;
 using System.Xml;
 
 namespace Chummer
@@ -82,11 +83,56 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Writes the head of the print, so far only the name element.
+		/// Set the InternalId, for an object that stands in for another one.
+		/// </summary>
+		/// <param name="strInternalId">InternalId to set.</param>
+		public void SetInternalId(string strInternalId)
+		{
+			_guiID = Guid.Parse(strInternalId);
+		}
+
+		/// <summary>
+		/// Gives the object a new id if its Create was cancelled, for a caller that keeps it.
+		/// </summary>
+		/// <param name="objNode">TreeNode that Create was given.</param>
+		public void KeepWithoutChoice(TreeNode objNode)
+		{
+			if (_guiID != Guid.Empty)
+				return;
+
+			_guiID = Guid.NewGuid();
+			objNode.Tag = InternalId;
+		}
+
+		/// <summary>
+		/// Reads the id from a save, a new one if the save has the empty id.
+		/// </summary>
+		/// <param name="objNode">XmlNode to load.</param>
+		protected static Guid LoadGuid(XmlNode objNode)
+		{
+			// Older versions saved it after a cancelled choice.
+			Guid guiSaved = Guid.Parse(objNode["guid"].InnerText);
+			return guiSaved == Guid.Empty ? Guid.NewGuid() : guiSaved;
+		}
+
+		/// <summary>
+		/// Writes the head of the print for an object that is never inside another one.
 		/// </summary>
 		/// <param name="strDisplayName">The class's own display name, translated.</param>
 		protected void PrintHeader(XmlTextWriter objWriter, string strDisplayName)
 		{
+			PrintHeader(objWriter, strDisplayName, "");
+		}
+
+		/// <summary>
+		/// Writes the head of the print: the ids and the name element.
+		/// </summary>
+		/// <param name="strDisplayName">The class's own display name, translated.</param>
+		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
+		protected void PrintHeader(XmlTextWriter objWriter, string strDisplayName, string strParentGuid)
+		{
+			objWriter.WriteElementString("guid", InternalId);
+			objWriter.WriteElementString("parentguid", strParentGuid);
 			objWriter.WriteElementString("name", strDisplayName);
 		}
 

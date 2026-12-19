@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2118,6 +2118,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>a6858d4e-e9f3-471d-a412-a17eb2f766ef</guid>
+				<parentguid />
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2138,6 +2140,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>56a8da53-3dbd-45e4-a9d7-59a8a87d7230</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.3</ess>
@@ -2158,6 +2162,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>ed8bcfc2-95dd-492d-bf63-8c9c89b5a779</guid>
+				<parentguid />
 				<name>Smartlink</name>
 				<category>Eyeware</category>
 				<ess>0.1</ess>

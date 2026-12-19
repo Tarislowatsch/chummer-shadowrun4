@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2047,6 +2047,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>63d7343a-4d7b-4ea6-8993-b1d0d08bdc5a</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2069,6 +2071,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>5aa11b44-ce98-4438-be30-7d553f39e1ca</guid>
+				<parentguid />
 				<name>Colt America L36</name>
 				<name_english>Colt America L36</name_english>
 				<category>Light Pistols</category>
@@ -2106,6 +2110,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>183eb871-805f-4e16-91b2-45e62480975d</guid>
+				<parentguid />
 				<name>Defiance EX Shocker</name>
 				<name_english>Defiance EX Shocker</name_english>
 				<category>Tasers</category>
@@ -2143,6 +2149,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>f345819f-2886-48a2-a08c-1acc81461b71</guid>
+				<parentguid />
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2185,6 +2193,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>281c4511-899f-43a6-85ab-5711ea05c5c1</guid>
+				<parentguid />
 				<name>Jazz</name>
 				<name_english>Jazz</name_english>
 				<category>Drugs</category>
@@ -2216,6 +2226,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>16c0a009-caff-4c32-a5b5-14332aa7ac2b</guid>
+				<parentguid />
 				<name>Novatech Airware</name>
 				<name_english>Novatech Airware</name_english>
 				<category>Commlink</category>
@@ -2250,6 +2262,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>eff005e5-799f-412d-b404-982f32391ae3</guid>
+						<parentguid>16c0a009-caff-4c32-a5b5-14332aa7ac2b</parentguid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>

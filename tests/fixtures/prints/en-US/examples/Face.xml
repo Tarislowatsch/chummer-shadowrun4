@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2290,6 +2290,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>6d3d1b75-4113-4848-8739-30c3557ad5b4</guid>
+				<parentguid />
 				<name>Armor Clothing</name>
 				<name_english>Armor Clothing</name_english>
 				<category>Armor</category>
@@ -2312,6 +2314,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>62e26b07-5cde-4ffd-94c8-5dcb494b2573</guid>
+				<parentguid />
 				<name>Fichetti Security 600</name>
 				<name_english>Fichetti Security 600</name_english>
 				<category>Light Pistols</category>
@@ -2336,6 +2340,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>013dc1ae-1349-4efa-855f-d1671597ff80</guid>
+						<parentguid>62e26b07-5cde-4ffd-94c8-5dcb494b2573</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2349,6 +2355,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>7f88faaa-70b2-4ca8-82c9-a86fcaea183a</guid>
+						<parentguid>62e26b07-5cde-4ffd-94c8-5dcb494b2573</parentguid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2362,6 +2370,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>dc16ec41-1219-476d-9e60-c09bd254ee7d</guid>
+						<parentguid>62e26b07-5cde-4ffd-94c8-5dcb494b2573</parentguid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2392,6 +2402,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>75fac269-cf6b-4ea5-886f-4f3d5d0b66fc</guid>
+				<parentguid />
 				<name>Commlink</name>
 				<category />
 				<ess>0.2</ess>
@@ -2412,6 +2424,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>f286883e-9cdd-42f4-b1ed-70c98f83af78</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category />
 				<ess>0.1</ess>
@@ -2434,6 +2448,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>39c4cf39-ad4b-4a87-8401-445f1f24de80</guid>
+				<parentguid />
 				<name>Exceptional Attribute</name>
 				<extra>CHA</extra>
 				<bp>20</bp>
@@ -2445,6 +2461,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>f183b900-43bc-4c99-b6f0-b566302c832d</guid>
+				<parentguid />
 				<name>First Impression</name>
 				<extra />
 				<bp>5</bp>
@@ -2456,6 +2474,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>e56355ff-3bca-47ac-b7b2-a2c5ab522a3f</guid>
+				<parentguid />
 				<name>Combat Paralysis</name>
 				<extra />
 				<bp>-20</bp>
@@ -2467,6 +2487,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>08a32c73-cfd9-4838-aae5-2d71fe17e6de</guid>
+				<parentguid />
 				<name>Gremlins (Rating 2)</name>
 				<extra />
 				<bp>-10</bp>
@@ -2480,6 +2502,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>High</name>
 				<cost>10000</cost>
 				<dice>4</dice>
@@ -2501,6 +2525,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>6dd8b29a-74f3-48b1-8a9e-ec1aaadf7817</guid>
+				<parentguid />
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2535,6 +2561,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>a8bb0d46-727d-40cb-ad9f-0294c296472c</guid>
+						<parentguid>6dd8b29a-74f3-48b1-8a9e-ec1aaadf7817</parentguid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>
@@ -2569,6 +2597,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>04867f4e-1281-4240-9d5a-a3360ce5d664</guid>
+				<parentguid />
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2600,6 +2630,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b89277c1-e703-4876-80c5-728234343003</guid>
+				<parentguid />
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -2631,6 +2663,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b69f8767-6c42-4c90-8c33-5320844bf74a</guid>
+				<parentguid />
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -2662,6 +2696,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ce480245-67af-4b14-b80d-c441cc94e49a</guid>
+				<parentguid />
 				<name>AR Gloves</name>
 				<name_english>AR Gloves</name_english>
 				<category>Commlink Accessories</category>
@@ -2693,6 +2729,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>63589ca6-9498-4d51-b62c-7e43bc7bc716</guid>
+				<parentguid />
 				<name>DocWagon Contract: Basic</name>
 				<name_english>DocWagon Contract: Basic</name_english>
 				<category>DocWagon Contract</category>
@@ -2724,6 +2762,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>6c1c1d73-c722-4184-b7b5-900844443970</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2755,6 +2795,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>92f641c4-e3bc-4b6a-9eb1-16104a04f223</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2786,6 +2828,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>807fe89e-1086-4553-a721-a3b494b8aaad</guid>
+				<parentguid />
 				<name>Jammer, Area</name>
 				<name_english>Jammer, Area</name_english>
 				<category>Communications</category>
@@ -2817,6 +2861,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>46bae210-8303-4ff6-a616-f5f327ebd16c</guid>
+				<parentguid />
 				<name>Certified Credstick</name>
 				<name_english>Certified Credstick</name_english>
 				<category>ID/Credsticks</category>
@@ -2848,6 +2894,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a471abf8-da85-4b0e-8eac-25b8fd3ce9f6</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2881,6 +2929,8 @@
 		</gears>
 		<vehicles>
 			<vehicle>
+				<guid>cf22415c-d0b3-4fef-b0ad-e2ea6161cbdf</guid>
+				<parentguid />
 				<name>Mercury Comet (Sedan)</name>
 				<category>Cars</category>
 				<handling>0</handling>

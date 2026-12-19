@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2025,6 +2025,8 @@
 		<spells />
 		<powers>
 			<power>
+				<guid>86384cd2-2539-49b6-ac75-7826a5e9daa7</guid>
+				<parentguid />
 				<name>Astral Perception</name>
 				<extra />
 				<pointsperlevel>1</pointsperlevel>
@@ -2035,6 +2037,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>03caac41-9c92-4d3a-8130-e065295cbad1</guid>
+				<parentguid />
 				<name>Combat Sense</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2045,6 +2049,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>eb9b8cea-32ef-4142-9149-db0807f7e558</guid>
+				<parentguid />
 				<name>Counterstrike</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2055,6 +2061,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>54368c2c-0f84-4336-b6df-99e9fcd44bc1</guid>
+				<parentguid />
 				<name>Critical Strike</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2065,6 +2073,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>d0d5173f-8c29-4a1c-97e5-35243f663bde</guid>
+				<parentguid />
 				<name>Elemental Strike</name>
 				<extra>Fire</extra>
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2075,6 +2085,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>62d83ee8-8892-403e-ae24-f4dcec0787da</guid>
+				<parentguid />
 				<name>Empathic Healing</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2085,6 +2097,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>c8870e1a-df34-4c4e-8c51-387c2c0e9ef5</guid>
+				<parentguid />
 				<name>Mystic Armor</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2095,6 +2109,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>d1852756-730e-49d3-94d1-88228478935b</guid>
+				<parentguid />
 				<name>Nerve Strike</name>
 				<extra />
 				<pointsperlevel>1</pointsperlevel>
@@ -2111,6 +2127,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>ba8844c7-7e06-4f0e-bf28-a5bf26ce4688</guid>
+				<parentguid />
 				<name>Medium Military Armor</name>
 				<name_english>Medium Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2126,6 +2144,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>afa9d9e6-8a08-4d16-84c7-fcda4c0c326b</guid>
+						<parentguid>ba8844c7-7e06-4f0e-bf28-a5bf26ce4688</parentguid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2145,6 +2165,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>12fcffd1-3233-404b-a84a-d1733bcf8cc7</guid>
+						<parentguid>ba8844c7-7e06-4f0e-bf28-a5bf26ce4688</parentguid>
 						<name>Nonconductivity</name>
 						<name_english>Nonconductivity</name_english>
 						<category>General</category>
@@ -2164,6 +2186,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>5a2299f0-5bad-4329-afa8-3f7f8fd4266b</guid>
+						<parentguid>ba8844c7-7e06-4f0e-bf28-a5bf26ce4688</parentguid>
 						<name>Mobility Upgrade</name>
 						<name_english>Mobility Upgrade</name_english>
 						<category>Military Grade Armor</category>
@@ -2191,6 +2215,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>251dbf10-587a-4b7f-8c31-e78f7f97ca8b</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2228,6 +2254,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>1fb1be91-ca7b-4b56-8c8d-e4919be27da5</guid>
+				<parentguid />
 				<name>Cougar Fineblade Knife, Long</name>
 				<name_english>Cougar Fineblade Knife, Long</name_english>
 				<category>Blades</category>
@@ -2265,6 +2293,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>1af61dff-c312-4f8e-a468-cd1b96a36e3a</guid>
+				<parentguid />
 				<name>Nitama NeMax</name>
 				<name_english>Nitama NeMax</name_english>
 				<category>Heavy Pistols</category>
@@ -2289,6 +2319,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>1b86694d-1cc9-4a35-ae75-3c70c0e2c8e3</guid>
+						<parentguid>1af61dff-c312-4f8e-a468-cd1b96a36e3a</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2304,6 +2336,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>a82ee085-a0a0-4db1-822f-d1ecb4833ddd</guid>
+						<parentguid>1af61dff-c312-4f8e-a468-cd1b96a36e3a</parentguid>
 						<name>Safe Target System</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2317,6 +2351,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>deecf3b8-6640-4248-9f54-70d37921ed59</guid>
+						<parentguid>1af61dff-c312-4f8e-a468-cd1b96a36e3a</parentguid>
 						<name>Advanced Safety, Basic System</name>
 						<slots>1</slots>
 						<avail>0</avail>
@@ -2348,6 +2384,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>2cdabfb9-7f00-4434-8fa0-c0ef97d82bc1</guid>
+				<parentguid />
 				<name>Animal Empathy</name>
 				<extra />
 				<bp>10</bp>
@@ -2359,6 +2397,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>5a3117fa-77b4-45f9-a477-0bdcfb62392a</guid>
+				<parentguid />
 				<name>Tough as Nails (Rating 2)</name>
 				<extra />
 				<bp>20</bp>
@@ -2370,6 +2410,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>e8b2ae3a-da83-4df1-b715-dd99b2b10f7e</guid>
+				<parentguid />
 				<name>Adept</name>
 				<extra />
 				<bp>5</bp>
@@ -2383,6 +2425,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>f3acbe67-b0b3-4dc8-820d-780cc5879d8e</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2404,6 +2448,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>a98f5993-ba9a-4270-84f6-385d007ecaec</guid>
+				<parentguid />
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -2441,6 +2487,8 @@
 		<vehicles />
 		<metamagics>
 			<metamagic>
+				<guid>ffc38066-dab9-424a-9d5e-a0d8cdd0f3ca</guid>
+				<parentguid />
 				<name>Attunement (Animal) (Cheetah)</name>
 				<source>SM</source>
 				<page>53</page>
@@ -2448,6 +2496,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>c7773a25-3727-4299-a632-9c01a2ee0014</guid>
+				<parentguid />
 				<name>Empower Animal (Cheetah)</name>
 				<source>SM</source>
 				<page>60</page>

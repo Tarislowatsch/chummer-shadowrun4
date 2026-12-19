@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>81afa0d7-85c3-40dc-b8de-ddc956315938</guid>
+				<parentguid />
 				<name>Form-Fitting Shirt</name>
 				<name_english>Form-Fitting Shirt</name_english>
 				<category>Armor</category>
@@ -2044,6 +2046,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>de897a16-6574-480f-8a47-8df41db5fb2e</guid>
+				<parentguid />
 				<name>Vashon Island: Synergist Suit Jacket (Ensemble)</name>
 				<name_english>Vashon Island: Synergist Suit Jacket (Ensemble)</name_english>
 				<category>Clothing</category>
@@ -2066,6 +2070,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>b5d83e24-4ce9-47c1-9d60-4e767ed28e1d</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2103,6 +2109,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>604c7f24-3b3d-4228-84ac-a45ed2f8516f</guid>
+				<parentguid />
 				<name>Hammerli 620S</name>
 				<name_english>Hammerli 620S</name_english>
 				<category>Light Pistols</category>
@@ -2127,6 +2135,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>38e28c54-524f-48d3-a86a-5012a90b0e24</guid>
+						<parentguid>604c7f24-3b3d-4228-84ac-a45ed2f8516f</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2157,6 +2167,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>89b44a66-b80c-4491-94ae-c59d64605436</guid>
+				<parentguid />
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2179,6 +2191,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>b9ac3177-79c5-43d1-a26c-ab917b267a72</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2192,6 +2206,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>26ad58bf-383d-44c1-805c-bc245059f51e</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2213,6 +2229,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>328da8d6-4ccc-4395-9a30-77a5a0a40bfb</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

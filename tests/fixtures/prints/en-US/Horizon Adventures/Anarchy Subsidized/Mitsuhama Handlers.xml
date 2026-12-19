@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>dfa7fc41-44b1-44a6-8d32-bc1b9f8c55c3</guid>
+				<parentguid />
 				<name>Victory: Globetrotter Heavy Armor Clothing</name>
 				<name_english>Victory: Globetrotter Heavy Armor Clothing</name_english>
 				<category>Clothing</category>
@@ -2044,6 +2046,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>7004a3a5-0514-4121-8e1f-6b14aa197e8d</guid>
+				<parentguid />
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2066,6 +2070,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>c0a3d1c4-2479-43f0-9013-24e5af6486ff</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2103,6 +2109,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>47332554-6787-4912-86f8-5410b278cf6a</guid>
+				<parentguid />
 				<name>Aluminum Bone Lacing</name>
 				<name_english>Aluminum Bone Lacing</name_english>
 				<category>Cyberware</category>
@@ -2140,6 +2148,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>8506a80a-9589-4aa7-a572-f60eb867904f</guid>
+				<parentguid />
 				<name>Nitama NeMax</name>
 				<name_english>Nitama NeMax</name_english>
 				<category>Heavy Pistols</category>
@@ -2164,6 +2174,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>2758588d-b029-45cd-9ee5-87ac9798acbc</guid>
+						<parentguid>8506a80a-9589-4aa7-a572-f60eb867904f</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2179,6 +2191,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>3bba63e7-8812-47c9-a62a-fe60b0114355</guid>
+						<parentguid>8506a80a-9589-4aa7-a572-f60eb867904f</parentguid>
 						<name>Safe Target System</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2207,6 +2221,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>6d934dc5-c7ba-44f8-8044-6704643228ad</guid>
+				<parentguid />
 				<name>Sap</name>
 				<name_english>Sap</name_english>
 				<category>Clubs</category>
@@ -2246,6 +2262,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>6947206e-4aa1-4ac8-a9c6-84d8532c4343</guid>
+				<parentguid />
 				<name>Bone Lacing (Aluminum)</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2266,6 +2284,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>ea51afc7-0a2a-4827-be48-a1c90feaf8d5</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.2</ess>
@@ -2284,6 +2304,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>f3422451-3727-4e9b-8fd7-b6ba997d10e4</guid>
+						<parentguid>ea51afc7-0a2a-4827-be48-a1c90feaf8d5</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2304,6 +2326,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>7e338ffb-5d6f-4e3d-90e6-90fb4fed5482</guid>
+						<parentguid>ea51afc7-0a2a-4827-be48-a1c90feaf8d5</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2324,6 +2348,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>a5d93777-55c8-429c-9d0b-70ee4c3b6adb</guid>
+						<parentguid>ea51afc7-0a2a-4827-be48-a1c90feaf8d5</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2344,6 +2370,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>1b6ddf35-cecf-4367-bdc7-562033b4f1c1</guid>
+						<parentguid>ea51afc7-0a2a-4827-be48-a1c90feaf8d5</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2367,6 +2395,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>0d546a8f-8c77-4614-a0c0-3018cdf062a8</guid>
+				<parentguid />
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2387,6 +2417,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>feacc9a8-a917-4fe9-8829-3ce8201439d8</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>3</ess>
@@ -2410,6 +2442,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>9437dd6b-48ef-46fb-a9be-ece9f21e7d33</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2431,6 +2465,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>ae492be4-242e-4263-9711-ce95cf7aad0f</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2207,6 +2207,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>52ffd332-5a3f-46e7-840f-730679faa3af</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2229,6 +2231,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>c7cb585f-aac5-491c-acb1-5b4bcb02e90f</guid>
+				<parentguid />
 				<name>Grenade: Flash-Pak</name>
 				<name_english>Grenade: Flash-Pak</name_english>
 				<category>Gear</category>
@@ -2266,6 +2270,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>40e3fa53-85be-421f-ba09-c8cd7989d425</guid>
+				<parentguid />
 				<name>Combat Axe</name>
 				<name_english>Combat Axe</name_english>
 				<category>Blades</category>
@@ -2303,6 +2309,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>35ec413b-31ce-4b9f-934e-58d3747c1517</guid>
+				<parentguid />
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2340,6 +2348,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>43552a81-6fa1-43be-9606-4274345a213f</guid>
+				<parentguid />
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2377,6 +2387,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>30363241-8da6-45bc-90a0-4ec0a72fad6b</guid>
+				<parentguid />
 				<name>Medium Crossbow</name>
 				<name_english>Medium Crossbow</name_english>
 				<category>Crossbows</category>
@@ -2414,6 +2426,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>cb78cc69-fb42-4fab-9dea-b23068f69178</guid>
+				<parentguid />
 				<name>Grenade: Fragmentation</name>
 				<name_english>Grenade: Fragmentation</name_english>
 				<category>Gear</category>
@@ -2451,6 +2465,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>8717f93a-1008-4117-a007-3aea377f1177</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2475,6 +2491,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>927b9d62-4074-4770-a194-80925aa22d9b</guid>
+						<parentguid>8717f93a-1008-4117-a007-3aea377f1177</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2488,6 +2506,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>691a1343-789c-49e6-a432-3743a13f5601</guid>
+						<parentguid>8717f93a-1008-4117-a007-3aea377f1177</parentguid>
 						<name>Quick-Draw Holster</name>
 						<mount />
 						<rc />
@@ -2516,6 +2536,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>0e4933de-b8bd-4202-8fb9-0c3ce9c5c791</guid>
+				<parentguid />
 				<name>Yamaha Sakura Fubuki</name>
 				<name_english>Yamaha Sakura Fubuki</name_english>
 				<category>Light Pistols</category>
@@ -2540,6 +2562,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>f584e4ed-8509-446c-8ae9-95b3e50b272e</guid>
+						<parentguid>0e4933de-b8bd-4202-8fb9-0c3ce9c5c791</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2553,6 +2577,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>1274dcb2-f38a-4490-8b9d-9c0dd7756514</guid>
+						<parentguid>0e4933de-b8bd-4202-8fb9-0c3ce9c5c791</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2566,6 +2592,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>c399f6fd-8d48-481c-baad-dfb2953f6677</guid>
+						<parentguid>0e4933de-b8bd-4202-8fb9-0c3ce9c5c791</parentguid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2594,6 +2622,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>15d198a4-a0ee-4c30-8ac2-3efd6e70443a</guid>
+				<parentguid />
 				<name>Walter MA-2100</name>
 				<name_english>Walter MA-2100</name_english>
 				<category>Sniper Rifles</category>
@@ -2618,6 +2648,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>57ae2e34-6052-47d8-8674-e1617862f4b9</guid>
+						<parentguid>15d198a4-a0ee-4c30-8ac2-3efd6e70443a</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2631,6 +2663,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>5190f9a3-7938-4c19-8b67-d3f3f396623e</guid>
+						<parentguid>15d198a4-a0ee-4c30-8ac2-3efd6e70443a</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2644,6 +2678,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>53388812-b741-4449-868a-6c4391703305</guid>
+						<parentguid>15d198a4-a0ee-4c30-8ac2-3efd6e70443a</parentguid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2672,6 +2708,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>0a76c4fb-674b-4ebe-bcf5-30feec0b4c06</guid>
+				<parentguid />
 				<name>Aztechnology Striker</name>
 				<name_english>Aztechnology Striker</name_english>
 				<category>Missile Launchers</category>
@@ -2709,6 +2747,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>58948ad9-29a3-4481-856f-d408a5d32281</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2746,6 +2786,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>a31a5b3d-123a-4089-b45b-a883d89d17b7</guid>
+				<parentguid />
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2783,6 +2825,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>9f89e400-48bf-4135-9418-15a3e5563124</guid>
+				<parentguid />
 				<name>Shuriken</name>
 				<name_english>Shuriken</name_english>
 				<category>Gear</category>
@@ -2820,6 +2864,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>822f3a30-7de6-418f-a298-7c1f97f56990</guid>
+				<parentguid />
 				<name>Throwing Knife</name>
 				<name_english>Throwing Knife</name_english>
 				<category>Gear</category>
@@ -2860,6 +2906,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>b0d206b5-1689-4937-bf88-043056f4f96c</guid>
+				<parentguid />
 				<name>Guts</name>
 				<extra />
 				<bp>5</bp>
@@ -2871,6 +2919,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>b7e116f8-b304-48c6-9e81-5bd54324c7b1</guid>
+				<parentguid />
 				<name>Lucky</name>
 				<extra />
 				<bp>20</bp>
@@ -2882,6 +2932,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>0a53a9fd-ac0c-41ea-9eca-5a70ef88df21</guid>
+				<parentguid />
 				<name>Addiction (Mild)</name>
 				<extra>Stimulants</extra>
 				<bp>-5</bp>
@@ -2893,6 +2945,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>00d4e6eb-5be2-4270-a50a-1bcc17148807</guid>
+				<parentguid />
 				<name>Allergy (Common, Mild)</name>
 				<extra>Seawater</extra>
 				<bp>-10</bp>
@@ -2906,6 +2960,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>Middle</name>
 				<cost>5000</cost>
 				<dice>4</dice>
@@ -2927,6 +2983,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>84205434-9938-4129-ae40-4c25a4508c09</guid>
+				<parentguid />
 				<name>Grenade: Flash-Pak</name>
 				<name_english>Grenade: Flash-Pak</name_english>
 				<category>Ammunition</category>
@@ -2958,6 +3016,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0fad8925-a6c2-4400-8ab6-4b02c700a59d</guid>
+				<parentguid />
 				<name>Tool Facility</name>
 				<name_english>Tool Facility</name_english>
 				<category>Tools</category>
@@ -2989,6 +3049,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>83d8be82-b271-4ef5-b0d9-fcc1c678bf14</guid>
+				<parentguid />
 				<name>Tool Kit</name>
 				<name_english>Tool Kit</name_english>
 				<category>Tools</category>
@@ -3020,6 +3082,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>431c0fb1-a20d-487d-b5c5-362b9fba7ecc</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -3051,6 +3115,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>7ede919a-bbd1-4485-aa93-58a0e168efdc</guid>
+				<parentguid />
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -3082,6 +3148,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>37703439-c163-487d-899d-27ebdebef454</guid>
+				<parentguid />
 				<name>Novatech Airware</name>
 				<name_english>Novatech Airware</name_english>
 				<category>Commlink</category>
@@ -3116,6 +3184,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>7d2cb72d-419c-49b5-881e-4f21239be76e</guid>
+						<parentguid>37703439-c163-487d-899d-27ebdebef454</parentguid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>
@@ -3150,6 +3220,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>7c81272c-82ec-4979-9ae5-b3f6625c8bc1</guid>
+				<parentguid />
 				<name>Sim Module (Cold)</name>
 				<name_english>Sim Module (Cold)</name_english>
 				<category>Commlink Accessories</category>
@@ -3181,6 +3253,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>56361c1d-b0e5-4159-af98-891e325f96b1</guid>
+				<parentguid />
 				<name>Contact Lenses</name>
 				<name_english>Contact Lenses</name_english>
 				<category>Vision Enhancers</category>
@@ -3210,6 +3284,8 @@
 				<page />
 				<children>
 					<gear>
+						<guid>3d1b2d4d-ebc9-481d-ae15-c28830a386ac</guid>
+						<parentguid>56361c1d-b0e5-4159-af98-891e325f96b1</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -3241,6 +3317,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>558d258c-9249-483a-99b7-3ddd2f81e599</guid>
+						<parentguid>56361c1d-b0e5-4159-af98-891e325f96b1</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -3275,6 +3353,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>8e52f53f-e79f-49ba-88f5-7739e8dcf8d1</guid>
+				<parentguid />
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -3306,6 +3386,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5555250f-d802-44a7-9926-aaab1fd82407</guid>
+				<parentguid />
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -3337,6 +3419,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>fd05d8e1-de39-4738-b721-84030a61d595</guid>
+				<parentguid />
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -3368,6 +3452,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f9b82cfc-bb55-410f-88ac-a782b84dcfcc</guid>
+				<parentguid />
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -3399,6 +3485,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a7896665-2ef8-43de-9f6b-7252830cbc56</guid>
+				<parentguid />
 				<name>Ammo: Bolt</name>
 				<name_english>Ammo: Bolt</name_english>
 				<category>Ammunition</category>
@@ -3430,6 +3518,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b49f02c1-2483-46dc-86e1-90102163b80d</guid>
+				<parentguid />
 				<name>Grenade: Fragmentation</name>
 				<name_english>Grenade: Fragmentation</name_english>
 				<category>Ammunition</category>
@@ -3461,6 +3551,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>42d5fd12-16e2-423a-8e15-26e2c2076c24</guid>
+				<parentguid />
 				<name>Ammo: Explosive Rounds</name>
 				<name_english>Ammo: Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -3492,6 +3584,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c4588f63-6dc2-400a-aeb3-a366c5bfa0a8</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3523,6 +3617,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>adf3d467-c2f8-46d4-a5e7-15e2e70ecf9a</guid>
+				<parentguid />
 				<name>Throwing: Shuriken</name>
 				<name_english>Throwing: Shuriken</name_english>
 				<category>Ammunition</category>
@@ -3554,6 +3650,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b7ea4307-ea78-43c5-8ac8-e9d0d8ab6a0d</guid>
+				<parentguid />
 				<name>Throwing: Throwing Knife</name>
 				<name_english>Throwing: Throwing Knife</name_english>
 				<category>Ammunition</category>

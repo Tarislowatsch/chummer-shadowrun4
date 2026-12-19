@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2223,6 +2223,8 @@
 		</contacts>
 		<spells>
 			<spell>
+				<guid>66a116c6-777b-45a2-8cd1-079240d0e873</guid>
+				<parentguid />
 				<name>Confusion</name>
 				<descriptors>Realistic, Multi-Sense</descriptors>
 				<category>Illusion</category>
@@ -2237,6 +2239,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>e011626e-121b-48db-89e5-a992f02fe6c2</guid>
+				<parentguid />
 				<name>Heal</name>
 				<descriptors />
 				<category>Health</category>
@@ -2251,6 +2255,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>781c220a-adf3-4838-97cc-68c4e36bfdf4</guid>
+				<parentguid />
 				<name>Improved Invisibility</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2265,6 +2271,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>8c0aa45d-20dd-4538-bf22-529c62e78f69</guid>
+				<parentguid />
 				<name>Manabolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2286,6 +2294,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>25a90a9a-ef59-4a05-9c80-2b62f8bd7e95</guid>
+				<parentguid />
 				<name>Leather Jacket</name>
 				<name_english>Leather Jacket</name_english>
 				<category>Clothing</category>
@@ -2308,6 +2318,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>f90d1d4b-6ff6-45c2-9de7-5c35cb482d75</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2348,6 +2360,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>ae3e8814-c603-4c15-8402-5e366df4bad8</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2359,6 +2373,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>a4f16b97-74ec-41dd-b49c-0ddac5a95186</guid>
+				<parentguid />
 				<name>Combat Paralysis</name>
 				<extra />
 				<bp>-20</bp>
@@ -2370,6 +2386,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>f3e70d8a-7fac-4d07-99cd-e1708b37c02b</guid>
+				<parentguid />
 				<name>Gremlins (Rating 1)</name>
 				<extra />
 				<bp>-5</bp>
@@ -2381,6 +2399,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>b759bc79-02e1-45ed-8be4-f3412deca492</guid>
+				<parentguid />
 				<name>Mentor Spirit</name>
 				<extra>Rat</extra>
 				<bp>5</bp>
@@ -2394,6 +2414,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>Squatter</name>
 				<cost>500</cost>
 				<dice>2</dice>
@@ -2415,6 +2437,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>45bf4300-f289-4bdb-86a8-d008bc3b7e0c</guid>
+				<parentguid />
 				<name>Meta Link</name>
 				<name_english>Meta Link</name_english>
 				<category>Commlink</category>
@@ -2449,6 +2473,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>4212adff-9678-4e52-a12c-22dd2dd1d95e</guid>
+						<parentguid>45bf4300-f289-4bdb-86a8-d008bc3b7e0c</parentguid>
 						<name>Vector Xim</name>
 						<name_english>Vector Xim</name_english>
 						<category>Commlink Operating System</category>
@@ -2483,6 +2509,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>825d1d0b-5ed1-4b40-adae-d3671870bb45</guid>
+				<parentguid />
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2514,6 +2542,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>75d93d57-7e56-4f38-98af-7eb8607c79e3</guid>
+				<parentguid />
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -2545,6 +2575,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ff0d848f-997d-44e5-8420-da9c5a430909</guid>
+				<parentguid />
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -2576,6 +2608,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>31055660-6ac0-4cc8-8de9-76c3b47f46d0</guid>
+				<parentguid />
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -2607,6 +2641,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>7ad8c4a3-e871-45ad-add7-acb357683541</guid>
+				<parentguid />
 				<name>Goggles</name>
 				<name_english>Goggles</name_english>
 				<category>Vision Enhancers</category>
@@ -2636,6 +2672,8 @@
 				<page />
 				<children>
 					<gear>
+						<guid>f01182f2-9193-44b6-8043-c52048874429</guid>
+						<parentguid>7ad8c4a3-e871-45ad-add7-acb357683541</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2670,6 +2708,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ad1f76f3-a0fa-49cf-ba67-ad4a39d68a60</guid>
+				<parentguid />
 				<name>Magical Lodge Materials</name>
 				<name_english>Magical Lodge Materials</name_english>
 				<category>Magical Supplies</category>
@@ -2701,6 +2741,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>7490eb3e-4607-47ef-acba-41f4d934b3c0</guid>
+				<parentguid />
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -2732,6 +2774,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>8a9c7085-8487-4ccf-bb64-7ebb6d94c60a</guid>
+				<parentguid />
 				<name>Gas Mask</name>
 				<name_english>Gas Mask</name_english>
 				<category>Toxic Environment Gear</category>

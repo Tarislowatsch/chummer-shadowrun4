@@ -297,7 +297,7 @@ namespace Chummer
 		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
-			_guiID = Guid.Parse(objNode["guid"].InnerText);
+			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			if (objNode["category"].InnerText == "Hold-Outs")
 				objNode["category"].InnerText = "Holdouts";
@@ -569,14 +569,15 @@ namespace Chummer
 		/// Print the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
-		public void Print(XmlTextWriter objWriter)
+		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
+		public void Print(XmlTextWriter objWriter, string strParentGuid)
 		{
 			// Find the piece of Gear that created this item if applicable.
 			CommonFunctions objFunctions = new CommonFunctions(_objCharacter);
 			Gear objGear = objFunctions.FindGearByWeaponID(_guiID.ToString(), _objCharacter.Gear);
 
 			objWriter.WriteStartElement("weapon");
-			PrintHeader(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
@@ -610,14 +611,14 @@ namespace Chummer
 			{
 				objWriter.WriteStartElement("accessories");
 				foreach (WeaponAccessory objAccessory in _lstAccessories)
-					objAccessory.Print(objWriter);
+					objAccessory.Print(objWriter, InternalId);
 				objWriter.WriteEndElement();
 			}
 			if (_lstWeaponMods.Count > 0)
 			{
 				objWriter.WriteStartElement("mods");
 				foreach (WeaponMod objMod in _lstWeaponMods)
-					objMod.Print(objWriter);
+					objMod.Print(objWriter, InternalId);
 				objWriter.WriteEndElement();
 			}
 
@@ -635,7 +636,7 @@ namespace Chummer
 				foreach (Weapon objUnderbarrel in _lstUnderbarrel)
 				{
 					objWriter.WriteStartElement("underbarrel");
-					objUnderbarrel.Print(objWriter);
+					objUnderbarrel.Print(objWriter, InternalId);
 					objWriter.WriteEndElement();
 				}
 			}

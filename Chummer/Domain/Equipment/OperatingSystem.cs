@@ -254,7 +254,7 @@ namespace Chummer
 		/// <param name="objNode">XmlNode to load.</param>
 		public new void Load(XmlNode objNode, bool blnCopy = false)
 		{
-			_guiID = Guid.Parse(objNode["guid"].InnerText);
+			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
 			_intMaxRating = Convert.ToInt32(objNode["maxrating"].InnerText);
@@ -399,10 +399,11 @@ namespace Chummer
 		/// Print the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
-		public new void Print(XmlTextWriter objWriter)
+		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
+		public new void Print(XmlTextWriter objWriter, string strParentGuid)
 		{
 			objWriter.WriteStartElement("gear");
-			PrintHeader(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			objWriter.WriteElementString("name_english", _strName);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("category_english", _strCategory);
@@ -439,17 +440,17 @@ namespace Chummer
 				{
 					Commlink objCommlink = new Commlink(_objCharacter);
 					objCommlink = (Commlink)objGear;
-					objCommlink.Print(objWriter);
+					objCommlink.Print(objWriter, InternalId);
 				}
 				else if (objGear.GetType() == typeof(OperatingSystem))
 				{
 					OperatingSystem objOperatinSystem = new OperatingSystem(_objCharacter);
 					objOperatinSystem = (OperatingSystem)objGear;
-					objOperatinSystem.Print(objWriter);
+					objOperatinSystem.Print(objWriter, InternalId);
 				}
 				else
 				{
-					objGear.Print(objWriter);
+					objGear.Print(objWriter, InternalId);
 				}
 			}
 			objWriter.WriteEndElement();

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2346,6 +2346,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>832030cf-9669-4af8-822b-8fb683574f9d</guid>
+				<parentguid />
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2366,6 +2368,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>a9c3dba6-f819-4674-8071-588c0b758916</guid>
+				<parentguid />
 				<name>Military Helmet (Rating 6)</name>
 				<name_english>Military Helmet (Rating 6)</name_english>
 				<category>Helmets and Shields</category>
@@ -2382,6 +2386,8 @@
 				<armormods />
 				<gears>
 					<gear>
+						<guid>25ccd601-1832-4069-ada3-71c9065c8aa0</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Camera</name>
 						<name_english>Camera</name_english>
 						<category>Sensor Functions</category>
@@ -2413,6 +2419,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>539bb927-cc24-4363-a7dd-96b48581310e</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2444,6 +2452,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>b3719b84-3fd7-47dd-9d09-5211f65312f1</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2475,6 +2485,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>e70ed791-3bab-4193-9adc-715523039c6a</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2506,6 +2518,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a45eba29-3407-4a41-af22-1eb009d5aa65</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Custom Commlink</name>
 						<name_english>Custom Commlink</name_english>
 						<category>Commlink</category>
@@ -2542,6 +2556,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>78f9e113-9447-4dfd-acc3-ca465a6ab9fd</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Firewall 6</name>
 						<name_english>Firewall 6</name_english>
 						<category>Commlink Operating System Upgrade</category>
@@ -2573,6 +2589,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>274f4c97-2c5a-4bb9-8ce0-38f6bb4ef085</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Response 6</name>
 						<name_english>Response 6</name_english>
 						<category>Commlink Upgrade</category>
@@ -2609,6 +2627,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>cb50aa9c-f458-4ac0-8b49-8c1f5319553b</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Signal 6</name>
 						<name_english>Signal 6</name_english>
 						<category>Commlink Upgrade</category>
@@ -2645,6 +2665,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>1e81db00-10c0-4f00-9f94-a14fa04a471d</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>System 6</name>
 						<name_english>System 6</name_english>
 						<category>Commlink Operating System Upgrade</category>
@@ -2676,6 +2698,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>39793a12-6c6d-419d-bf8d-3112e46e350c</guid>
+						<parentguid>a9c3dba6-f819-4674-8071-588c0b758916</parentguid>
 						<name>Encrypt</name>
 						<name_english>Encrypt</name_english>
 						<category>Matrix Programs</category>
@@ -2705,6 +2729,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>4de22271-7e3a-4100-9d17-9051d484ffa8</guid>
+								<parentguid>39793a12-6c6d-419d-bf8d-3112e46e350c</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -2736,6 +2762,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>f09687a4-281f-45e8-9646-d961dc071b8e</guid>
+								<parentguid>39793a12-6c6d-419d-bf8d-3112e46e350c</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -2775,6 +2803,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>cf2765df-f04d-471d-a1b5-565edae56f21</guid>
+				<parentguid />
 				<name>Victory: Globetrotter Camouflage Jumpsuit</name>
 				<name_english>Victory: Globetrotter Camouflage Jumpsuit</name_english>
 				<category>Clothing</category>
@@ -2797,6 +2827,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>e0fa7c33-2879-4f16-a246-17f9d5f87cf0</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2834,6 +2866,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>d2b8d43a-b295-415c-991e-eaaa91068914</guid>
+				<parentguid />
 				<name>Colt Cobra TZ-118</name>
 				<name_english>Colt Cobra TZ-118</name_english>
 				<category>Submachine Guns</category>
@@ -2858,6 +2892,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>dd4cd98c-2c52-443d-905d-d9ab6287d54b</guid>
+						<parentguid>d2b8d43a-b295-415c-991e-eaaa91068914</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2873,6 +2909,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>90d1d47c-f857-4770-a7ff-66352e968a6a</guid>
+						<parentguid>d2b8d43a-b295-415c-991e-eaaa91068914</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2901,6 +2939,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>08a4d995-afe6-447c-90f9-ae3de1087cb5</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2940,6 +2980,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>b34cd974-25c2-4424-b527-df4166213999</guid>
+				<parentguid />
 				<name>Control Rig</name>
 				<category>Headware</category>
 				<ess>0.5</ess>
@@ -2960,6 +3002,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>feda3f41-cda6-43c0-b07a-40390341b62b</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.4</ess>
@@ -2978,6 +3022,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>c4b37baa-aba4-400e-800d-592a85486ada</guid>
+						<parentguid>feda3f41-cda6-43c0-b07a-40390341b62b</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2998,6 +3044,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>929ff765-aedd-4ff5-81f3-3160d23f6ede</guid>
+						<parentguid>feda3f41-cda6-43c0-b07a-40390341b62b</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3018,6 +3066,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>0c903907-7a72-4220-8590-d13f1b27dea5</guid>
+						<parentguid>feda3f41-cda6-43c0-b07a-40390341b62b</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3038,6 +3088,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>308b3c7a-3165-476f-bfe6-b189a2086da6</guid>
+						<parentguid>feda3f41-cda6-43c0-b07a-40390341b62b</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3058,6 +3110,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>77cc4f54-eefb-4b8b-9e9f-5a54b4555044</guid>
+						<parentguid>feda3f41-cda6-43c0-b07a-40390341b62b</parentguid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3081,6 +3135,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>be6ae515-3872-4659-a691-98f48357f082</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -3101,6 +3157,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>20171d2e-ae5f-4358-a770-62dd9929f77c</guid>
+				<parentguid />
 				<name>Skillwires</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -3121,6 +3179,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>3d3a5d5b-a0ff-4cc0-b0ee-bdd7a6064954</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.9</ess>
@@ -3143,6 +3203,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>5698075b-ac3f-4479-add9-529f95616514</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -3154,6 +3216,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>cd43c50d-2db6-4ac4-98f8-1af128dcdd08</guid>
+				<parentguid />
 				<name>Guts</name>
 				<extra />
 				<bp>5</bp>
@@ -3165,6 +3229,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>6b3ff41f-9650-4bca-8cb9-de67e8141648</guid>
+				<parentguid />
 				<name>SINner (Standard)</name>
 				<extra />
 				<bp>-5</bp>
@@ -3178,6 +3244,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>f8153c77-5b1b-4764-87bf-840f1910c191</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -3199,6 +3267,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>7aa48dba-a33e-4206-8887-c1fde55bd9c3</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3228,6 +3298,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>9cffdca0-03c0-42b4-9438-b3697f7d48a4</guid>
+						<parentguid>7aa48dba-a33e-4206-8887-c1fde55bd9c3</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3259,6 +3331,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>653bdddd-8f29-4b2d-9b75-bdb369932d47</guid>
+						<parentguid>7aa48dba-a33e-4206-8887-c1fde55bd9c3</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3293,6 +3367,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a07cefd1-5ef6-42c5-82c7-de240f3bd9fa</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3322,6 +3398,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>d21a3cb8-229a-4022-8a19-789a64812d2f</guid>
+						<parentguid>a07cefd1-5ef6-42c5-82c7-de240f3bd9fa</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3353,6 +3431,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>75c4dca7-8f5b-4dbb-83f5-1af7c74e063c</guid>
+						<parentguid>a07cefd1-5ef6-42c5-82c7-de240f3bd9fa</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3387,6 +3467,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>06cfcb46-cfb9-43f8-a74d-e3c333d8c33e</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3416,6 +3498,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>8cfe14cd-8f13-4cf4-ae6d-348438eb853f</guid>
+						<parentguid>06cfcb46-cfb9-43f8-a74d-e3c333d8c33e</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3447,6 +3531,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>e26d3206-348b-48a3-b24f-53929b36cba7</guid>
+						<parentguid>06cfcb46-cfb9-43f8-a74d-e3c333d8c33e</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3481,6 +3567,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>346f3345-afff-4a50-856a-3a58c0c5bae2</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3510,6 +3598,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>54ea7e3a-cd7d-4f86-9296-bd0686f53274</guid>
+						<parentguid>346f3345-afff-4a50-856a-3a58c0c5bae2</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3541,6 +3631,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>7400a1af-eb01-4714-86d8-83135c162192</guid>
+						<parentguid>346f3345-afff-4a50-856a-3a58c0c5bae2</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3575,6 +3667,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>6b095421-140e-4cd2-af90-2d2eb6cc04ec</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3604,6 +3698,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>f1c7e878-5a08-45ed-960e-a6a4d0f31ddf</guid>
+						<parentguid>6b095421-140e-4cd2-af90-2d2eb6cc04ec</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3635,6 +3731,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>d654dfdc-c3f1-4fd9-9324-3db815736bd6</guid>
+						<parentguid>6b095421-140e-4cd2-af90-2d2eb6cc04ec</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3669,6 +3767,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5de0dc8d-cbe3-440b-bcbe-9a5da3b32dd2</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3698,6 +3798,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>227287e0-4cae-4f53-bee1-1f57da0163a9</guid>
+						<parentguid>5de0dc8d-cbe3-440b-bcbe-9a5da3b32dd2</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3729,6 +3831,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>0f6b2ade-5a4a-4316-a332-194e02fc6f83</guid>
+						<parentguid>5de0dc8d-cbe3-440b-bcbe-9a5da3b32dd2</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3763,6 +3867,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>996a879c-2302-4604-bae4-4304200c3bb4</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3792,6 +3898,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>4663710d-8d88-4adc-9d31-2b5614eec6dd</guid>
+						<parentguid>996a879c-2302-4604-bae4-4304200c3bb4</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3823,6 +3931,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>ca1d5a37-b8e9-4f91-9cc7-6f216228018b</guid>
+						<parentguid>996a879c-2302-4604-bae4-4304200c3bb4</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3857,6 +3967,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>4dda7a3b-4500-423f-b525-c475f4a02620</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3886,6 +3998,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>d7d3d709-d747-4c3e-9454-7d744c8a1b64</guid>
+						<parentguid>4dda7a3b-4500-423f-b525-c475f4a02620</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3917,6 +4031,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>c7b1a196-f9c0-475e-8ed3-537096480ec6</guid>
+						<parentguid>4dda7a3b-4500-423f-b525-c475f4a02620</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3951,6 +4067,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>051c56e8-1d1c-482d-a809-5810d95b31af</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3980,6 +4098,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>a1f4533b-9aca-4d97-b8d6-6174b0dbbf0f</guid>
+						<parentguid>051c56e8-1d1c-482d-a809-5810d95b31af</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -4011,6 +4131,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>d521556a-af0a-4b5f-a98a-1dafdefd81dd</guid>
+						<parentguid>051c56e8-1d1c-482d-a809-5810d95b31af</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -4045,6 +4167,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>15278efb-3ce4-4496-b26a-929ed622039c</guid>
+				<parentguid />
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -4079,6 +4203,8 @@
 				<active>True</active>
 				<children>
 					<gear>
+						<guid>c8bc17e7-8fda-40fb-8a07-54c41f815be5</guid>
+						<parentguid>15278efb-3ce4-4496-b26a-929ed622039c</parentguid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -4108,6 +4234,8 @@
 						<system>0</system>
 						<children>
 							<gear>
+								<guid>1de36235-cf39-46d2-af1f-afedad1c3958</guid>
+								<parentguid>c8bc17e7-8fda-40fb-8a07-54c41f815be5</parentguid>
 								<name>Firewall 6</name>
 								<name_english>Firewall 6</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -4139,6 +4267,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>b8639479-76e6-44f7-9900-6914ff295fda</guid>
+								<parentguid>c8bc17e7-8fda-40fb-8a07-54c41f815be5</parentguid>
 								<name>System 6</name>
 								<name_english>System 6</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -4173,6 +4303,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>b901ff65-0e6e-4154-b791-b12a13b0c41b</guid>
+						<parentguid>15278efb-3ce4-4496-b26a-929ed622039c</parentguid>
 						<name>Sim Module (Hot)</name>
 						<name_english>Sim Module (Hot)</name_english>
 						<category>Commlink Accessories</category>
@@ -4207,6 +4339,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c6840310-837a-4ea1-9fb3-a11ac05e1cbd</guid>
+				<parentguid />
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -4238,6 +4372,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a511034d-95d1-4674-beaa-0e5d3d51d6c7</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

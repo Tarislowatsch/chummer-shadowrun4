@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>6998020b-3234-42f9-a2ee-319bff1cdeb9</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>41216f38-ac1e-43d0-9dc8-25a9084f3f86</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>3482f8e2-c3c4-48cc-aaef-f06659332d9e</guid>
+				<parentguid />
 				<name>Baseball Bat</name>
 				<name_english>Baseball Bat</name_english>
 				<category>Clubs</category>
@@ -2120,6 +2126,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>12c589ab-97b6-42b0-a39e-e6da20bbafb1</guid>
+				<parentguid />
 				<name>SA Nemesis LMG</name>
 				<name_english>SA Nemesis LMG</name_english>
 				<category>Light Machine Guns</category>
@@ -2144,6 +2152,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>5ed6940d-53f7-4269-9bb5-b2e7ac5b4d3b</guid>
+						<parentguid>12c589ab-97b6-42b0-a39e-e6da20bbafb1</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2157,6 +2167,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>717faed9-653d-418d-9b3b-fbd2145c7ae7</guid>
+						<parentguid>12c589ab-97b6-42b0-a39e-e6da20bbafb1</parentguid>
 						<name>Safe Target System</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2170,6 +2182,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>4e1d5607-fe38-4e21-9789-bb299c352399</guid>
+						<parentguid>12c589ab-97b6-42b0-a39e-e6da20bbafb1</parentguid>
 						<name>Gas Vent 2</name>
 						<slots>1</slots>
 						<avail>4R</avail>
@@ -2198,6 +2212,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>1c9c92c5-e328-4147-8987-f53215bb7537</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2238,6 +2254,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>85bffa6c-53fe-4183-91d6-2b1d841f230e</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2249,6 +2267,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>b3769c55-85da-47b3-97bc-4777e3568e15</guid>
+				<parentguid />
 				<name>Human-Looking</name>
 				<extra />
 				<bp>5</bp>
@@ -2262,6 +2282,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>36923247-443b-4d46-b170-54fba24fc7aa</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2283,6 +2305,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>67913978-41bf-4f71-9550-fe8cb847aa1a</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

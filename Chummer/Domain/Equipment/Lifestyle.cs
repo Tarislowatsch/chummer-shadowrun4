@@ -113,7 +113,7 @@ namespace Chummer
 		{
 			try
 			{
-				_guiID = Guid.Parse(objNode["guid"].InnerText);
+				_guiID = LoadGuid(objNode);
 			}
 			catch
 			{
@@ -604,17 +604,6 @@ namespace Chummer
 
 				return Convert.ToInt32((Convert.ToDouble(_intCost, GlobalOptions.Instance.CultureInfo) * dblMultiplier) * dblRoommates * dblPercentage);
 			}
-		}
-		#endregion
-
-		#region Methods
-		/// <summary>
-		/// Set the InternalId for the Lifestyle. Used when editing an Advanced Lifestyle.
-		/// </summary>
-		/// <param name="strInternalId">InternalId to set.</param>
-		public void SetInternalId(string strInternalId)
-		{
-			_guiID = Guid.Parse(strInternalId);
 		}
 		#endregion
 	}

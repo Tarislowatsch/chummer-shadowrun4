@@ -13759,6 +13759,7 @@ namespace Chummer
 					XmlDocument objXmlQualityDocument = XmlManager.Instance.Load("qualities.xml");
 					XmlNode objXmlQualityNode = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objEntry.Undo.ObjectId + "\"]");
 					objAddQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objQualityNode, objWeapons, objWeaponNodes, objEntry.Undo.Extra);
+					objAddQuality.KeepWithoutChoice(objQualityNode);
 
 					objQualityNode.ContextMenuStrip = cmsQuality;
 
@@ -26826,6 +26827,7 @@ namespace Chummer
 				strForced = objXmlItem["name"].Attributes["select"].InnerText;
 
 			objCyberware.Create(objXmlNode, _objCharacter, objGrade, objSource, intRating, objNode, objWeapons, objWeaponNodes, true, true, strForced);
+			objCyberware.KeepWithoutChoice(objNode);
 			objCyberware.Suite = true;
 
 			foreach (Weapon objWeapon in objWeapons)

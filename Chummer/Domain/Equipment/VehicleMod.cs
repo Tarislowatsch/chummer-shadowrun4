@@ -236,7 +236,7 @@ namespace Chummer
 		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
-			_guiID = Guid.Parse(objNode["guid"].InnerText);
+			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
 			_strLimit = objNode["limit"].InnerText;
@@ -366,10 +366,11 @@ namespace Chummer
 		/// Print the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
-		public void Print(XmlTextWriter objWriter)
+		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
+		public void Print(XmlTextWriter objWriter, string strParentGuid)
 		{
 			objWriter.WriteStartElement("mod");
-			PrintHeader(objWriter, DisplayNameShort);
+			PrintHeader(objWriter, DisplayNameShort, strParentGuid);
 			objWriter.WriteElementString("category", DisplayCategory);
 			objWriter.WriteElementString("limit", _strLimit);
 			objWriter.WriteElementString("slots", _strSlots);
@@ -381,11 +382,11 @@ namespace Chummer
 			objWriter.WriteElementString("included", _blnIncludeInVehicle.ToString());
 			objWriter.WriteStartElement("weapons");
 			foreach (Weapon objWeapon in _lstVehicleWeapons)
-				objWeapon.Print(objWriter);
+				objWeapon.Print(objWriter, InternalId);
 			objWriter.WriteEndElement();
 			objWriter.WriteStartElement("cyberwares");
 			foreach (Cyberware objCyberware in _lstCyberware)
-				objCyberware.Print(objWriter);
+				objCyberware.Print(objWriter, InternalId);
 			objWriter.WriteEndElement();
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();

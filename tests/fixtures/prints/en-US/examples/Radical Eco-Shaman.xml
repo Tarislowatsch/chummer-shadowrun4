@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2223,6 +2223,8 @@
 		</contacts>
 		<spells>
 			<spell>
+				<guid>91248a1f-fe91-49a0-884d-c507b1c471c1</guid>
+				<parentguid />
 				<name>Chaotic World</name>
 				<descriptors>Realistic, Multi-Sense, Area</descriptors>
 				<category>Illusion</category>
@@ -2237,6 +2239,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>a5682573-a2f9-4180-a139-665bd7bf8058</guid>
+				<parentguid />
 				<name>Critter Form [Critter]</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2251,6 +2255,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>6099d7c6-7338-41d1-aee1-8399fdb3a76a</guid>
+				<parentguid />
 				<name>Flamethrower</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2265,6 +2271,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>56d1e189-7279-4454-accb-4f7611516aac</guid>
+				<parentguid />
 				<name>Heal</name>
 				<descriptors />
 				<category>Health</category>
@@ -2279,6 +2287,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>dfa45583-bed9-4db0-94f5-2814d0c71fc8</guid>
+				<parentguid />
 				<name>Manabolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2293,6 +2303,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>a4539099-7a80-4c95-851e-bb598d9b2d12</guid>
+				<parentguid />
 				<name>Mob Mood</name>
 				<descriptors>Mental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2314,6 +2326,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>dfd94558-5595-48ec-8f85-a63969b6c698</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2334,6 +2348,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>49beb5cf-cd83-4744-bbff-a102ae228f85</guid>
+				<parentguid />
 				<name>Camouflage Suit</name>
 				<name_english>Camouflage Suit</name_english>
 				<category>Armor</category>
@@ -2356,6 +2372,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>0d127491-3825-4ccb-b815-342c5fd3749d</guid>
+				<parentguid />
 				<name>Colt Manhunter</name>
 				<name_english>Colt Manhunter</name_english>
 				<category>Heavy Pistols</category>
@@ -2380,6 +2398,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>f96b0ea5-c13e-4b8c-aca8-28884eaa77d0</guid>
+						<parentguid>0d127491-3825-4ccb-b815-342c5fd3749d</parentguid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2408,6 +2428,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>6e6d5889-233c-452f-a1e2-4cc3c01aafed</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2448,6 +2470,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>5612bda0-708d-425e-8d09-753668d24212</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2459,6 +2483,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>cc67b75f-be67-4587-a9de-a05e0b72621e</guid>
+				<parentguid />
 				<name>Mentor Spirit</name>
 				<extra>Wolf</extra>
 				<bp>5</bp>
@@ -2470,6 +2496,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>cb08360a-ad35-461d-bea0-b9c1ff01b721</guid>
+				<parentguid />
 				<name>Allergy (Common, Moderate)</name>
 				<extra>Pollutants</extra>
 				<bp>-15</bp>
@@ -2481,6 +2509,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>0284e6de-22bc-4dbd-9373-60e001969651</guid>
+				<parentguid />
 				<name>Spirit Bane</name>
 				<extra>Fire Spirits</extra>
 				<bp>-10</bp>
@@ -2492,6 +2522,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>8c181559-c181-42e5-bc69-6390ae457442</guid>
+				<parentguid />
 				<name>Low Pain Tolerance</name>
 				<extra />
 				<bp>-10</bp>
@@ -2505,6 +2537,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2526,6 +2560,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>ad4b1355-222a-486a-8f81-a262e46c1e6f</guid>
+				<parentguid />
 				<name>Sony Emperor</name>
 				<name_english>Sony Emperor</name_english>
 				<category>Commlink</category>
@@ -2560,6 +2596,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>32acc08d-58d6-4dd4-9c39-aeffbc9c7985</guid>
+						<parentguid>ad4b1355-222a-486a-8f81-a262e46c1e6f</parentguid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>
@@ -2594,6 +2632,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0425b4e8-e464-450a-a2f6-43fb99d941a5</guid>
+				<parentguid />
 				<name>Tranq Patch</name>
 				<name_english>Tranq Patch</name_english>
 				<category>Slap Patches</category>
@@ -2625,6 +2665,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>007fd0aa-2fda-47ca-bf72-0e8587089690</guid>
+				<parentguid />
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -2656,6 +2698,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b0696347-2dde-4b49-93bf-5528b5a37464</guid>
+				<parentguid />
 				<name>Trauma Patch</name>
 				<name_english>Trauma Patch</name_english>
 				<category>Slap Patches</category>
@@ -2687,6 +2731,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>8d39e629-697b-421b-af47-0e0b2a08c139</guid>
+				<parentguid />
 				<name>Magical Lodge Materials</name>
 				<name_english>Magical Lodge Materials</name_english>
 				<category>Magical Supplies</category>
@@ -2718,6 +2764,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a141c12e-cd11-4b0a-95b2-fed717eb2215</guid>
+				<parentguid />
 				<name>Foam Explosive</name>
 				<name_english>Foam Explosive</name_english>
 				<category>Explosives</category>
@@ -2747,6 +2795,8 @@
 				<page />
 				<children>
 					<gear>
+						<guid>fdce5f26-5708-4a78-9518-9faae41ac2e2</guid>
+						<parentguid>a141c12e-cd11-4b0a-95b2-fed717eb2215</parentguid>
 						<name>Detonator Cap</name>
 						<name_english>Detonator Cap</name_english>
 						<category>Detonators</category>
@@ -2781,6 +2831,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a9be6b3f-0b62-47f1-b753-acc37f3beefe</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>2e6c9ea7-630a-401c-9244-01484b5eac7d</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>a653693b-2afc-4320-8014-aad001ee290b</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>65a7bd65-11e4-4ec7-9e04-695d4d1c4b46</guid>
+				<parentguid />
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2120,6 +2126,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>3eae4275-db2d-4332-b4a7-3e9b782a809c</guid>
+				<parentguid />
 				<name>Colt Manhunter</name>
 				<name_english>Colt Manhunter</name_english>
 				<category>Heavy Pistols</category>
@@ -2144,6 +2152,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>d44050e8-97f7-4c92-97d8-75f660eec57e</guid>
+						<parentguid>3eae4275-db2d-4332-b4a7-3e9b782a809c</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2157,6 +2167,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>09d7e753-482b-4c5e-b783-c4fe8d4692cb</guid>
+						<parentguid>3eae4275-db2d-4332-b4a7-3e9b782a809c</parentguid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2172,6 +2184,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>0d714c59-2713-4922-8907-c170f3e53270</guid>
+						<parentguid>3eae4275-db2d-4332-b4a7-3e9b782a809c</parentguid>
 						<name>Laser Sight</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2200,6 +2214,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>3a68c8ee-6457-4867-9b07-b761b14cb854</guid>
+				<parentguid />
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Gear</category>
@@ -2237,6 +2253,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>92d08f10-6ec1-441f-82d9-e85bc16fef85</guid>
+				<parentguid />
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2276,6 +2294,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>66787896-3d58-46e5-a1dc-ac4d624c25c3</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2299,6 +2319,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>d58549cd-cd53-4e51-8240-0085d51643c6</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2320,6 +2342,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>c90dbb24-7830-4764-8fc6-3c335653a5c4</guid>
+				<parentguid />
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2354,6 +2378,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>d2cf9a65-e400-4826-9856-2735b76c74cb</guid>
+						<parentguid>c90dbb24-7830-4764-8fc6-3c335653a5c4</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2388,6 +2414,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>8f0a750c-f9f6-4013-b6a0-c293f3c5dd1d</guid>
+				<parentguid />
 				<name>Contact Lenses</name>
 				<name_english>Contact Lenses</name_english>
 				<category>Vision Enhancers</category>
@@ -2417,6 +2445,8 @@
 				<page>332</page>
 				<children>
 					<gear>
+						<guid>02dec20e-4466-46e5-9d2e-41e274b8e494</guid>
+						<parentguid>8f0a750c-f9f6-4013-b6a0-c293f3c5dd1d</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2448,6 +2478,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>c2b53875-bff4-47b7-b0c6-8e4889c5a94e</guid>
+						<parentguid>8f0a750c-f9f6-4013-b6a0-c293f3c5dd1d</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2479,6 +2511,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>bc751908-2c16-4336-9583-483b41bc7365</guid>
+						<parentguid>8f0a750c-f9f6-4013-b6a0-c293f3c5dd1d</parentguid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>
@@ -2513,6 +2547,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>12b6d51d-10dd-4518-928f-29bc843cf692</guid>
+				<parentguid />
 				<name>Grenade: Gas</name>
 				<name_english>Grenade: Gas</name_english>
 				<category>Ammunition</category>
@@ -2542,6 +2578,8 @@
 				<page>324</page>
 				<children>
 					<gear>
+						<guid>600fb1cd-5eea-4755-a7aa-bf6651cd5e11</guid>
+						<parentguid>12b6d51d-10dd-4518-928f-29bc843cf692</parentguid>
 						<name>CS/Tear Gas</name>
 						<name_english>CS/Tear Gas</name_english>
 						<category>Toxins</category>
@@ -2576,6 +2614,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>94aa5666-9cb4-4c2a-8fc5-6ad12c8f4e04</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

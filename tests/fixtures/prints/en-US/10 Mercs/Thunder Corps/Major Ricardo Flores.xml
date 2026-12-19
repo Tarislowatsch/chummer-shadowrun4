@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2346,6 +2346,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>81869c35-6dd7-44dd-863d-11f01bf3ecd8</guid>
+				<parentguid />
 				<name>Medium Military Armor</name>
 				<name_english>Medium Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2361,6 +2363,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>16940459-0b7a-4e68-a13c-2d8ef27e12c5</guid>
+						<parentguid>81869c35-6dd7-44dd-863d-11f01bf3ecd8</parentguid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2380,6 +2384,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>c5198022-2564-47f4-a9db-33a0179dfb6b</guid>
+						<parentguid>81869c35-6dd7-44dd-863d-11f01bf3ecd8</parentguid>
 						<name>Fire Resistance</name>
 						<name_english>Fire Resistance</name_english>
 						<category>General</category>
@@ -2399,6 +2405,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>e8ef780b-86e3-44f1-b2e0-c55d62f769a9</guid>
+						<parentguid>81869c35-6dd7-44dd-863d-11f01bf3ecd8</parentguid>
 						<name>Mobility Upgrade</name>
 						<name_english>Mobility Upgrade</name_english>
 						<category>Military Grade Armor</category>
@@ -2418,6 +2426,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>b98d9bbb-5381-4fad-964f-9eaaabc5e056</guid>
+						<parentguid>81869c35-6dd7-44dd-863d-11f01bf3ecd8</parentguid>
 						<name>Quick Release</name>
 						<name_english>Quick Release</name_english>
 						<category>Military Grade Armor</category>
@@ -2443,6 +2453,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</guid>
+				<parentguid />
 				<name>Military Helmet (Rating 6)</name>
 				<name_english>Military Helmet (Rating 6)</name_english>
 				<category>Helmets and Shields</category>
@@ -2459,6 +2471,8 @@
 				<armormods />
 				<gears>
 					<gear>
+						<guid>a3000a42-e230-4938-ad1e-7de761f58802</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Camera</name>
 						<name_english>Camera</name_english>
 						<category>Sensor Functions</category>
@@ -2490,6 +2504,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>6feb25b8-7aa8-449f-bc59-e966a9b1e42f</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2521,6 +2537,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>f92b8a5b-fdc9-43cb-8801-85ff59c498eb</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2552,6 +2570,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>bc4cddca-9586-44cc-842c-2cf546a1087e</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2583,6 +2603,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>7c68ee45-6afd-4d3b-8355-84a9a4ebbad9</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Custom Commlink</name>
 						<name_english>Custom Commlink</name_english>
 						<category>Commlink</category>
@@ -2619,6 +2641,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>8bbb39cb-6cec-4501-91f0-1552aeb6c621</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Firewall 6</name>
 						<name_english>Firewall 6</name_english>
 						<category>Commlink Operating System Upgrade</category>
@@ -2650,6 +2674,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>65d4b158-14d3-4e6f-b6f9-0a68ae45f5a9</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Response 6</name>
 						<name_english>Response 6</name_english>
 						<category>Commlink Upgrade</category>
@@ -2686,6 +2712,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>bb22c545-36bd-468a-9d52-84b2a81bb727</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Signal 6</name>
 						<name_english>Signal 6</name_english>
 						<category>Commlink Upgrade</category>
@@ -2722,6 +2750,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a3c23989-2b8f-4fc0-9e4d-857fb2e05895</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>System 6</name>
 						<name_english>System 6</name_english>
 						<category>Commlink Operating System Upgrade</category>
@@ -2753,6 +2783,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>8129e904-0418-441b-bb94-aaff0b22168e</guid>
+						<parentguid>020f17fa-7fcc-4272-8fef-7e0fcdff659b</parentguid>
 						<name>Encrypt</name>
 						<name_english>Encrypt</name_english>
 						<category>Matrix Programs</category>
@@ -2782,6 +2814,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>e6c17aa9-61f9-4416-a8b5-daa5b76738e6</guid>
+								<parentguid>8129e904-0418-441b-bb94-aaff0b22168e</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -2813,6 +2847,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>dca31250-e939-4e18-b3ca-9ee9c208e769</guid>
+								<parentguid>8129e904-0418-441b-bb94-aaff0b22168e</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -2854,6 +2890,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>ed4ea5ac-0855-4215-96e1-66eebe56dfca</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2891,6 +2929,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>2fc6ca22-cd78-43a7-b334-f14a751176b3</guid>
+				<parentguid />
 				<name>Heavy Pistol</name>
 				<name_english>Heavy Pistol</name_english>
 				<category>Cyberware Heavy Pistols</category>
@@ -2928,6 +2968,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>e08213a2-5673-4a3a-8f34-1170e68dfb06</guid>
+				<parentguid />
 				<name>Hand Blade</name>
 				<name_english>Hand Blade</name_english>
 				<category>Cyberware Blades</category>
@@ -2965,6 +3007,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>348f4fd2-c810-4a79-8942-a69f2cb8d874</guid>
+				<parentguid />
 				<name>Auto-Assault 16</name>
 				<name_english>Auto-Assault 16</name_english>
 				<category>Shotguns</category>
@@ -2989,6 +3033,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>ed588c12-6bfc-4d73-88c3-f0b7d0b8dbd2</guid>
+						<parentguid>348f4fd2-c810-4a79-8942-a69f2cb8d874</parentguid>
 						<name>Gas Vent 2</name>
 						<slots>1</slots>
 						<avail>4R</avail>
@@ -3002,6 +3048,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>db18e5fa-97a0-46da-a83c-42e9c2e23a22</guid>
+						<parentguid>348f4fd2-c810-4a79-8942-a69f2cb8d874</parentguid>
 						<name>Sling</name>
 						<slots>0</slots>
 						<avail>0</avail>
@@ -3015,6 +3063,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>2b79e1e0-8878-4cdf-a691-55e30fb6d0d8</guid>
+						<parentguid>348f4fd2-c810-4a79-8942-a69f2cb8d874</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -3043,6 +3093,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>307f855d-c58a-4346-bf89-2ef7cef52c85</guid>
+				<parentguid />
 				<name>Colt Cobra TZ-118</name>
 				<name_english>Colt Cobra TZ-118</name_english>
 				<category>Submachine Guns</category>
@@ -3067,6 +3119,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>27ee6dc4-785b-46bd-b8f3-05921775ecc4</guid>
+						<parentguid>307f855d-c58a-4346-bf89-2ef7cef52c85</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -3082,6 +3136,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>309db399-4e77-4825-8697-8aad2222ae8f</guid>
+						<parentguid>307f855d-c58a-4346-bf89-2ef7cef52c85</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -3110,6 +3166,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>9d771008-2187-4207-b77d-223b0a6b89c9</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -3149,6 +3207,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>0ca6948a-9a55-4a03-9cde-e1ad38e0bbf1</guid>
+				<parentguid />
 				<name>Adrenaline Pump</name>
 				<category>Basic</category>
 				<ess>2.25</ess>
@@ -3169,6 +3229,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>6b6b2193-58bf-4b3b-b543-e322897d8e76</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.5</ess>
@@ -3187,6 +3249,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>48e2608c-72a7-4cab-ba47-2d0895448fc7</guid>
+						<parentguid>6b6b2193-58bf-4b3b-b543-e322897d8e76</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3207,6 +3271,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>d5076b45-af6f-437e-a223-e05eca52ce93</guid>
+						<parentguid>6b6b2193-58bf-4b3b-b543-e322897d8e76</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3227,6 +3293,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>cfd038d8-592c-4f7c-bec1-c1bb30a82991</guid>
+						<parentguid>6b6b2193-58bf-4b3b-b543-e322897d8e76</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3247,6 +3315,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>3df0b523-15e0-4879-8f68-091bf8438fa8</guid>
+						<parentguid>6b6b2193-58bf-4b3b-b543-e322897d8e76</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3267,6 +3337,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>ddd35a04-2565-48d7-a3aa-e64e585515b2</guid>
+						<parentguid>6b6b2193-58bf-4b3b-b543-e322897d8e76</parentguid>
 						<name>Protective Covers</name>
 						<category>Eyeware</category>
 						<ess>0</ess>
@@ -3287,6 +3359,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>2f718642-c168-41ff-807a-92e6ddd64e5b</guid>
+						<parentguid>6b6b2193-58bf-4b3b-b543-e322897d8e76</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3307,6 +3381,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>08fa5fbb-4f35-42d0-9648-84249790b71c</guid>
+						<parentguid>6b6b2193-58bf-4b3b-b543-e322897d8e76</parentguid>
 						<name>Vision Magnification</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -3330,6 +3406,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>c39d07e4-0f40-4905-a040-6cfa9ace76a0</guid>
+				<parentguid />
 				<name>Heavy Pistol</name>
 				<category>Cyberweapon</category>
 				<ess>0.6</ess>
@@ -3350,6 +3428,8 @@
 				<notes>Left hand</notes>
 			</cyberware>
 			<cyberware>
+				<guid>d10f1f24-76ad-43d7-8c9b-cffbfd1de42e</guid>
+				<parentguid />
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>1.5</ess>
@@ -3370,6 +3450,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>cc93f052-fffa-40d5-9d3a-cda709432b3c</guid>
+				<parentguid />
 				<name>Hand Blade</name>
 				<category>Cyberweapon</category>
 				<ess>0.25</ess>
@@ -3392,6 +3474,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>852676bf-a572-46b8-9382-7aeb148a1bab</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -3403,6 +3487,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>baf626c5-8ac3-4490-a94d-14a1bb2bcde9</guid>
+				<parentguid />
 				<name>Guts</name>
 				<extra />
 				<bp>5</bp>
@@ -3414,6 +3500,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>099fa3b9-48c8-415b-91a9-7b6c0e6012b7</guid>
+				<parentguid />
 				<name>Toughness</name>
 				<extra />
 				<bp>10</bp>
@@ -3425,6 +3513,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>8fcaf666-120c-4539-90c0-b8c199690569</guid>
+				<parentguid />
 				<name>SINner (Standard)</name>
 				<extra />
 				<bp>-5</bp>
@@ -3438,6 +3528,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>2b788e0d-808b-413c-b6d3-89a38ccd9d21</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -3459,6 +3551,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>0ee7ef76-c140-41b4-b039-54ed0bba885f</guid>
+				<parentguid />
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -3493,6 +3587,8 @@
 				<active>True</active>
 				<children>
 					<gear>
+						<guid>ee571d1b-7d77-4649-8eec-6709b6326686</guid>
+						<parentguid>0ee7ef76-c140-41b4-b039-54ed0bba885f</parentguid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -3522,6 +3618,8 @@
 						<system>0</system>
 						<children>
 							<gear>
+								<guid>2b8d630f-26c7-4202-9712-29faea3e65db</guid>
+								<parentguid>ee571d1b-7d77-4649-8eec-6709b6326686</parentguid>
 								<name>Firewall 6</name>
 								<name_english>Firewall 6</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -3553,6 +3651,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>9a4a0afc-987d-42c3-9fbc-f386b3ec310e</guid>
+								<parentguid>ee571d1b-7d77-4649-8eec-6709b6326686</parentguid>
 								<name>System 6</name>
 								<name_english>System 6</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -3587,6 +3687,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a6d3a723-54a6-4724-9509-43867b1c3baa</guid>
+						<parentguid>0ee7ef76-c140-41b4-b039-54ed0bba885f</parentguid>
 						<name>Sim Module (Hot)</name>
 						<name_english>Sim Module (Hot)</name_english>
 						<category>Commlink Accessories</category>
@@ -3621,6 +3723,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5edee9b9-18a3-4c64-9c17-2c6645283677</guid>
+				<parentguid />
 				<name>Monocle</name>
 				<name_english>Monocle</name_english>
 				<category>Vision Enhancers</category>
@@ -3650,6 +3754,8 @@
 				<page>332</page>
 				<children>
 					<gear>
+						<guid>74bca6f7-3f4f-488e-9640-aa7d56a11d6a</guid>
+						<parentguid>5edee9b9-18a3-4c64-9c17-2c6645283677</parentguid>
 						<name>Low Light</name>
 						<name_english>Low Light</name_english>
 						<category>Vision Enhancements</category>
@@ -3681,6 +3787,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a188df45-08ba-4535-8ce2-71f3990d8879</guid>
+						<parentguid>5edee9b9-18a3-4c64-9c17-2c6645283677</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -3715,6 +3823,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>1b1631c0-89bd-44a7-9b07-2b1e14cac21f</guid>
+				<parentguid />
 				<name>Smart Pouch System, Ammunition Pouch</name>
 				<name_english>Smart Pouch System, Ammunition Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -3746,6 +3856,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>371e9280-4cba-4031-8087-e930da8a8805</guid>
+				<parentguid />
 				<name>Smart Pouch System, Combat Load Vest</name>
 				<name_english>Smart Pouch System, Combat Load Vest</name_english>
 				<category>Odds and Ends</category>
@@ -3777,6 +3889,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>66fc5d43-4981-4bc8-89f4-7fecb3b5fb64</guid>
+				<parentguid />
 				<name>Smart Pouch System, Ration Pouch</name>
 				<name_english>Smart Pouch System, Ration Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -3808,6 +3922,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>df237385-4978-4846-bb72-d3bfc9e741d6</guid>
+				<parentguid />
 				<name>Smart Pouch System, Smart Canteen</name>
 				<name_english>Smart Pouch System, Smart Canteen</name_english>
 				<category>Odds and Ends</category>
@@ -3839,6 +3955,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>40332dc3-f89b-4026-a4b8-ae3d900a904f</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3870,6 +3988,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>21f9c115-6178-4a63-83bc-5c917d36cd4d</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3901,6 +4021,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>1d4e9803-de52-483d-9989-ecf7b2714686</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

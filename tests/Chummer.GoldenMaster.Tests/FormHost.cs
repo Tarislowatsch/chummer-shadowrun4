@@ -75,11 +75,12 @@ namespace Chummer.GoldenMaster.Tests
 		// - runs on the form's thread while the form is still open
 		// - loaded runs between Character.Load and the form's Load, as a settings file would
 		public Result Open(string relativePath, Func<Form, Character, string> whileOpen,
-			Func<Form, bool> answer = null, Action<Character> loaded = null)
+			Func<Form, bool> answer = null, Action<Character> loaded = null, int[] buttons = null)
 		{
 			return Run(relativePath, result =>
 			{
 				result.Answer = answer;
+				result.Buttons = buttons ?? result.Buttons;
 				return OpenFixture(relativePath, whileOpen, loaded, result);
 			});
 		}
@@ -87,13 +88,13 @@ namespace Chummer.GoldenMaster.Tests
 		// - rethrows what the form threw
 		// - without an answer every dialog fails the test: it would be dismissed unseen
 		internal Result OpenChecked(string relativePath, Action<Form, Character> whileOpen,
-			Func<Form, bool> answer = null, Action<Character> loaded = null)
+			Func<Form, bool> answer = null, Action<Character> loaded = null, int[] buttons = null)
 		{
 			Result result = Open(relativePath, (form, character) =>
 			{
 				whileOpen(form, character);
 				return null;
-			}, answer, loaded);
+			}, answer, loaded, buttons);
 			if (result.Error != null)
 				ExceptionDispatchInfo.Capture(result.Error).Throw();
 			if (answer == null)
@@ -311,6 +312,29 @@ namespace Chummer.GoldenMaster.Tests
 			MethodInfo method = Declared(control, "method " + handler,
 				(type, flags) => type.GetMethod(handler, flags));
 			method.Invoke(control, new object[] { null, EventArgs.Empty });
+		}
+
+		// - an Answer for one kind of dialog: choose, then OK, as a user would
+		// - posted: OK closes the dialog only from its own modal loop
+		// - a failure cancels the dialog: left open, it would hang until the host's timeout
+		internal static bool Confirm<T>(Form dialog, Action choose) where T : Form
+		{
+			if (!(dialog is T))
+				return false;
+			dialog.BeginInvoke((Action)(() =>
+			{
+				try
+				{
+					choose();
+					Click(dialog, "cmdOK_Click");
+				}
+				catch
+				{
+					dialog.DialogResult = DialogResult.Cancel;
+					throw;
+				}
+			}));
+			return true;
 		}
 
 		// Searched upwards: the Quiet subclasses declare no members of their own.

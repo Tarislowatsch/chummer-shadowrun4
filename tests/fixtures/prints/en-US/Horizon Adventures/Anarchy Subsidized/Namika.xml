@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>03a49bb0-a4ac-4b81-b64a-8e7a18f68c87</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2044,6 +2046,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>b9761004-5955-4780-acc5-4b5c9bee0fa7</guid>
+				<parentguid />
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2066,6 +2070,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>3b467b32-3542-4472-9475-fa8de552fd09</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2103,6 +2109,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>9232ed42-183b-49aa-acc2-5c80ad00a7ac</guid>
+				<parentguid />
 				<name>Hand Razors</name>
 				<name_english>Hand Razors</name_english>
 				<category>Cyberware Blades</category>
@@ -2140,6 +2148,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>6f31eaf2-c844-4346-bd85-dfd657e1049b</guid>
+				<parentguid />
 				<name>Nitama NeMax</name>
 				<name_english>Nitama NeMax</name_english>
 				<category>Heavy Pistols</category>
@@ -2164,6 +2174,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>d16e2162-8579-4b5d-af95-11c5818149f3</guid>
+						<parentguid>6f31eaf2-c844-4346-bd85-dfd657e1049b</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2179,6 +2191,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>d5149ccf-a6bd-4667-94a5-7e1aff8585e0</guid>
+						<parentguid>6f31eaf2-c844-4346-bd85-dfd657e1049b</parentguid>
 						<name>Safe Target System</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2192,6 +2206,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>91ac2633-9308-4e04-ab6b-862da481de8f</guid>
+						<parentguid>6f31eaf2-c844-4346-bd85-dfd657e1049b</parentguid>
 						<name>Advanced Safety, Basic System</name>
 						<slots>1</slots>
 						<avail>0</avail>
@@ -2222,6 +2238,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>bf5fdda1-bed6-475a-ba5b-e773db4f6f29</guid>
+				<parentguid />
 				<name>Hand Razors</name>
 				<category>Cyberweapon</category>
 				<ess>0.2</ess>
@@ -2242,6 +2260,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>dd658160-7518-404b-91be-e05e17aed8d5</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2265,6 +2285,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>9e94ea49-bea6-4c2a-aa5d-63da5ffb9e32</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2286,6 +2308,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>647a07ce-ff97-429f-a197-9a83a0272b08</guid>
+				<parentguid />
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>

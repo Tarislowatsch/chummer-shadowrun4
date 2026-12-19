@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Jaguar Shapeshifter</metatype>
 		<metatype_english>Jaguar Shapeshifter</metatype_english>
@@ -2030,6 +2030,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>c19819b4-bc4a-42a7-8ae3-7aa412cd2bfe</guid>
+				<parentguid />
 				<name>Full Body Armor</name>
 				<name_english>Full Body Armor</name_english>
 				<category>Armor</category>
@@ -2052,6 +2054,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>535f091e-3e85-4277-a0c6-b834984dcd77</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2089,6 +2093,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4dc5ca65-876b-404e-8193-8b9d75d8487a</guid>
+				<parentguid />
 				<name>Ares Alpha</name>
 				<name_english>Ares Alpha</name_english>
 				<category>Assault Rifles</category>
@@ -2113,6 +2119,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>67cd055e-ef39-4376-9877-9667f927aa4b</guid>
+						<parentguid>4dc5ca65-876b-404e-8193-8b9d75d8487a</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2126,6 +2134,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>e878c080-897e-426d-8dad-b8866da941d5</guid>
+						<parentguid>4dc5ca65-876b-404e-8193-8b9d75d8487a</parentguid>
 						<name>Additional Clip</name>
 						<slots>2</slots>
 						<avail>10R</avail>
@@ -2147,6 +2157,8 @@
 				</ranges>
 				<underbarrel>
 					<weapon>
+						<guid>aa350947-759d-4bda-a4c7-17949c9ed19e</guid>
+						<parentguid>4dc5ca65-876b-404e-8193-8b9d75d8487a</parentguid>
 						<name>Ares Alpha Grenade Launcher</name>
 						<name_english>Ares Alpha Grenade Launcher</name_english>
 						<category>Assault Rifles</category>
@@ -2193,6 +2205,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>c10be29e-9d79-4026-9a07-6e7e54738f43</guid>
+				<parentguid />
 				<name>Minigrenade: Fragmentation</name>
 				<name_english>Minigrenade: Fragmentation</name_english>
 				<category>Gear</category>
@@ -2233,6 +2247,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>70ce6e5c-4c22-4410-a808-4ea7040ad77c</guid>
+				<parentguid />
 				<name>Distinctive Style</name>
 				<extra />
 				<bp>0</bp>
@@ -2246,6 +2262,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>dd5e168d-9963-47b5-95b4-b13861e17eab</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2267,6 +2285,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>8ab23c72-8ad7-42af-b118-07572dbd69c2</guid>
+				<parentguid />
 				<name>Plastic Explosive</name>
 				<name_english>Plastic Explosive</name_english>
 				<category>Explosives</category>
@@ -2298,6 +2318,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5c2215ae-f231-445c-9b3f-fd79730f25b7</guid>
+				<parentguid />
 				<name>Pressure Detonator</name>
 				<name_english>Pressure Detonator</name_english>
 				<category>Detonators</category>
@@ -2329,6 +2351,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>56811797-cc2f-49f9-a3c8-892169491b85</guid>
+				<parentguid />
 				<name>Radio Detonator</name>
 				<name_english>Radio Detonator</name_english>
 				<category>Detonators</category>
@@ -2360,6 +2384,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>83f8da81-7c57-44a1-9eb9-d3335a6abd05</guid>
+				<parentguid />
 				<name>Shockwave Detonator</name>
 				<name_english>Shockwave Detonator</name_english>
 				<category>Detonators</category>
@@ -2391,6 +2417,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0c580673-58e9-49e8-a9ff-82654cd48a08</guid>
+				<parentguid />
 				<name>Minigrenade: Fragmentation</name>
 				<name_english>Minigrenade: Fragmentation</name_english>
 				<category>Ammunition</category>
@@ -2422,6 +2450,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c41969ce-ed1d-4d9c-900a-03204d27f963</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2457,6 +2487,8 @@
 		<metamagics />
 		<critterpowers>
 			<critterpower>
+				<guid>362c292d-ac2c-4cb4-a0a7-32126d63bcdd</guid>
+				<parentguid />
 				<name>Dual Natured</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2469,6 +2501,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>fc439d16-7c31-4dff-afcf-ba58f9bc8076</guid>
+				<parentguid />
 				<name>Regeneration</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2481,6 +2515,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>1f47534e-e720-4df2-839b-44d437db951c</guid>
+				<parentguid />
 				<name>Sapience</name>
 				<extra />
 				<category>Mundane</category>
@@ -2493,6 +2529,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>67809c5f-5836-4f23-a694-cb44c0173ba0</guid>
+				<parentguid />
 				<name>Enhanced Senses</name>
 				<extra>Hearing, Low Light Vision, Smell</extra>
 				<category>Mundane</category>
@@ -2505,6 +2543,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>d6875e2d-8e1b-4f42-b474-aa6286ba1705</guid>
+				<parentguid />
 				<name>Allergy</name>
 				<extra>Silver, Severe</extra>
 				<category>Weakness</category>
@@ -2517,6 +2557,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>b4cb1c58-1587-4fe9-a68c-374e7f407641</guid>
+				<parentguid />
 				<name>Vulnerability</name>
 				<extra>Silver</extra>
 				<category>Weakness</category>
@@ -2529,6 +2571,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>cf9bdf7b-0da4-4395-ab54-b33283eb79e9</guid>
+				<parentguid />
 				<name>Natural Weapon</name>
 				<extra>Claws/Bite: DV STR/2 + 2, AP 0</extra>
 				<category>Mundane</category>
@@ -2541,6 +2585,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>d000be81-e3cb-4f6b-94cb-2ec351d25e5c</guid>
+				<parentguid />
 				<name>Shift (Human)</name>
 				<extra />
 				<category>Shapeshifter</category>

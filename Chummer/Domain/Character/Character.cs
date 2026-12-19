@@ -40,6 +40,11 @@ namespace Chummer
 	/// </summary>
 	public class Character
 	{
+		// The Living Persona is built for each print: fixed ids keep it the same entry every time.
+		private const string LivingPersonaId = "6f0d7a52-3c1e-4b8f-9a47-d25be8c31f01";
+		private const string LivingPersonaSystemId = "6f0d7a52-3c1e-4b8f-9a47-d25be8c31f02";
+		private const string LivingPersonaFilterId = "6f0d7a52-3c1e-4b8f-9a47-d25be8c31f03";
+
 		private readonly ImprovementManager _objImprovementManager;
 		private readonly CharacterOptions _objOptions = new CharacterOptions();
 
@@ -2028,7 +2033,7 @@ namespace Chummer
 			objWriter.WriteStartElement("weapons");
 			foreach (Weapon objWeapon in _lstWeapons)
 			{
-				objWeapon.Print(objWriter);
+				objWeapon.Print(objWriter, "");
 			}
 			// </weapons>
 			objWriter.WriteEndElement();
@@ -2037,7 +2042,7 @@ namespace Chummer
 			objWriter.WriteStartElement("cyberwares");
 			foreach (Cyberware objCyberware in _lstCyberware)
 			{
-				objCyberware.Print(objWriter);
+				objCyberware.Print(objWriter, "");
 			}
 			// </cyberwares>
 			objWriter.WriteEndElement();
@@ -2072,17 +2077,17 @@ namespace Chummer
 				{
 					Commlink objCommlink = new Commlink(this);
 					objCommlink = (Commlink)objGear;
-					objCommlink.Print(objWriter);
+					objCommlink.Print(objWriter, "");
 				}
 				else if (objGear.GetType() == typeof(OperatingSystem))
 				{
 					OperatingSystem objOperatinSystem = new OperatingSystem(this);
 					objOperatinSystem = (OperatingSystem)objGear;
-					objOperatinSystem.Print(objWriter);
+					objOperatinSystem.Print(objWriter, "");
 				}
 				else
 				{
-					objGear.Print(objWriter);
+					objGear.Print(objWriter, "");
 				}
 			}
 			// If the character is a Technomander, write out the Living Persona "Commlink".
@@ -2100,6 +2105,7 @@ namespace Chummer
 				intSystem = Math.Min(intSystem, _attRES.TotalValue);
 
 				Commlink objLivingPersona = new Commlink(this);
+				objLivingPersona.SetInternalId(LivingPersonaId);
 				objLivingPersona.Name = LanguageManager.Instance.GetString("String_LivingPersona");
 				objLivingPersona.Category = LanguageManager.Instance.GetString("String_Commlink");
 				objLivingPersona.Response = intResponse;
@@ -2109,6 +2115,7 @@ namespace Chummer
 				objLivingPersona.IsLivingPersona = true;
 
 				OperatingSystem objLivingPersonaOS = new OperatingSystem(this);
+				objLivingPersonaOS.SetInternalId(LivingPersonaSystemId);
 				objLivingPersonaOS.Name = LanguageManager.Instance.GetString("String_LivingPersona");
 				objLivingPersonaOS.Category = LanguageManager.Instance.GetString("String_CommlinkOperatingSystem");
 				objLivingPersonaOS.Firewall = intFirewall;
@@ -2117,6 +2124,7 @@ namespace Chummer
 				objLivingPersonaOS.Page = "239";
 
 				Gear objLivingPersonaFilter = new Gear(this);
+				objLivingPersonaFilter.SetInternalId(LivingPersonaFilterId);
 				objLivingPersonaFilter.Name = LanguageManager.Instance.GetString("String_BiofeedbackFilter");
 				objLivingPersonaFilter.Category = LanguageManager.Instance.GetString("String_LivingPersonaGear");
 				objLivingPersonaFilter.MaxRating = _attCHA.TotalValue + _objImprovementManager.ValueOf(Improvement.ImprovementType.LivingPersonaBiofeedback);
@@ -2127,7 +2135,7 @@ namespace Chummer
 				objLivingPersona.Children.Add(objLivingPersonaOS);
 				objLivingPersona.Children.Add(objLivingPersonaFilter);
 
-				objLivingPersona.Print(objWriter);
+				objLivingPersona.Print(objWriter, "");
 			}
 			// </gears>
 			objWriter.WriteEndElement();
@@ -5839,6 +5847,7 @@ namespace Chummer
 					List<TreeNode> objWeaponNodes = new List<TreeNode>();
 					TreeNode objNode = new TreeNode();
 					objQuality.Create(objXmlQualityNode, this, QualitySource.Selected, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.KeepWithoutChoice(objNode);
 					_lstQualities.Add(objQuality);
 
 					// Add any created Weapons to the character.
@@ -5883,6 +5892,7 @@ namespace Chummer
 
 					XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlMetatypeQuality.InnerText + "\"]");
 					objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.KeepWithoutChoice(objNode);
 					_lstQualities.Add(objQuality);
 
 					// Add any created Weapons to the character.
@@ -5919,6 +5929,7 @@ namespace Chummer
 
 					XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlMetatypeQuality.InnerText + "\"]");
 					objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.KeepWithoutChoice(objNode);
 					_lstQualities.Add(objQuality);
 
 					// Add any created Weapons to the character.
@@ -5960,6 +5971,7 @@ namespace Chummer
 
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlMetatypeQuality.InnerText + "\"]");
 						objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.KeepWithoutChoice(objNode);
 						_lstQualities.Add(objQuality);
 
 						// Add any created Weapons to the character.
@@ -5996,6 +6008,7 @@ namespace Chummer
 
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlMetatypeQuality.InnerText + "\"]");
 						objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.KeepWithoutChoice(objNode);
 						_lstQualities.Add(objQuality);
 
 						// Add any created Weapons to the character.
