@@ -139,6 +139,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("expense");
+			objWriter.WriteElementString("guid", InternalId);
 			objWriter.WriteElementString("date", _datDate.ToString());
 			// date follows the Windows culture: day and month can be swapped there.
 			objWriter.WriteElementString("date_iso", _datDate.ToString("s"));

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2164,6 +2164,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>bcf8d8bc-45fc-44b4-a401-23414031ff91</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2184,6 +2186,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>29ca5590-b7fa-4b5c-96e6-d10d2037514f</guid>
+				<parentguid />
 				<name>Data Lock</name>
 				<category>Headware</category>
 				<ess>0.1</ess>

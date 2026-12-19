@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2118,6 +2118,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>73f8b5c5-66b2-44e6-ae82-8c91184b03ed</guid>
+				<parentguid />
 				<name>Simrig</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>

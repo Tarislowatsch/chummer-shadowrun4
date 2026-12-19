@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2047,6 +2047,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>ef6bd4f7-929e-4af7-892b-613c7d850004</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2069,6 +2071,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>cbfd660d-290f-4560-80bd-abecf4ef7e0f</guid>
+				<parentguid />
 				<name>Colt Manhunter</name>
 				<name_english>Colt Manhunter</name_english>
 				<category>Heavy Pistols</category>
@@ -2093,6 +2097,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>6dd0b4c6-d9ba-469c-8435-69765a9dc0e4</guid>
+						<parentguid>cbfd660d-290f-4560-80bd-abecf4ef7e0f</parentguid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2106,6 +2112,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>946d7176-c559-45b8-8915-dc34ccb7cb84</guid>
+						<parentguid>cbfd660d-290f-4560-80bd-abecf4ef7e0f</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2134,6 +2142,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>3b046b9c-5431-4818-b646-39a4589cb0dc</guid>
+				<parentguid />
 				<name>Defiance EX Shocker</name>
 				<name_english>Defiance EX Shocker</name_english>
 				<category>Tasers</category>
@@ -2171,6 +2181,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>60eaacc7-b626-4cbf-8a1f-dd3e2b031d49</guid>
+				<parentguid />
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2210,6 +2222,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>2e95c215-5627-4c2b-9885-a9cddcc9d200</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.6</ess>
@@ -2230,6 +2244,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>de71e40f-ab3b-41d0-8fe6-c3222953fd52</guid>
+				<parentguid />
 				<name>Smartlink</name>
 				<category>Eyeware</category>
 				<ess>0.1</ess>
@@ -2250,6 +2266,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>9fad4ba0-5eb3-4f31-8715-c14ffeca1229</guid>
+				<parentguid />
 				<name>Obvious Full Arm (BOD 3, AGI 5, STR 3)</name>
 				<category>Cyberlimb</category>
 				<ess>1</ess>
@@ -2268,6 +2286,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>874df500-0293-47d4-ad61-013bcccd3e32</guid>
+						<parentguid>9fad4ba0-5eb3-4f31-8715-c14ffeca1229</parentguid>
 						<name>Customized Agility</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0</ess>
@@ -2288,6 +2308,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>dccae534-1ec8-4c3e-b19c-faa55ba626bd</guid>
+						<parentguid>9fad4ba0-5eb3-4f31-8715-c14ffeca1229</parentguid>
 						<name>Armor</name>
 						<category>Cyberlimb Enhancement</category>
 						<ess>0</ess>
@@ -2315,6 +2337,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>8d6c372c-683d-4615-a378-f5197f05121d</guid>
+				<parentguid />
 				<name>Jazz</name>
 				<name_english>Jazz</name_english>
 				<category>Drugs</category>
@@ -2346,6 +2370,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>3ed127cf-6bd1-4cf4-83ee-043b6d8d1d90</guid>
+				<parentguid />
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2380,6 +2406,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>a8b01fc3-24fb-4470-9f34-a32767abf64f</guid>
+						<parentguid>3ed127cf-6bd1-4cf4-83ee-043b6d8d1d90</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>

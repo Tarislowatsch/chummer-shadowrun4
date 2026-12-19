@@ -82,11 +82,32 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Writes the head of the print, so far only the name element.
+		/// Set the InternalId, for an object that stands in for another one.
+		/// </summary>
+		/// <param name="strInternalId">InternalId to set.</param>
+		public void SetInternalId(string strInternalId)
+		{
+			_guiID = Guid.Parse(strInternalId);
+		}
+
+		/// <summary>
+		/// Writes the head of the print for an object that is never inside another one.
 		/// </summary>
 		/// <param name="strDisplayName">The class's own display name, translated.</param>
 		protected void PrintHeader(XmlTextWriter objWriter, string strDisplayName)
 		{
+			PrintHeader(objWriter, strDisplayName, "");
+		}
+
+		/// <summary>
+		/// Writes the head of the print: the ids and the name element.
+		/// </summary>
+		/// <param name="strDisplayName">The class's own display name, translated.</param>
+		/// <param name="strParentGuid">InternalId of the object it is in, empty for none.</param>
+		protected void PrintHeader(XmlTextWriter objWriter, string strDisplayName, string strParentGuid)
+		{
+			objWriter.WriteElementString("guid", InternalId);
+			objWriter.WriteElementString("parentguid", strParentGuid);
 			objWriter.WriteElementString("name", strDisplayName);
 		}
 

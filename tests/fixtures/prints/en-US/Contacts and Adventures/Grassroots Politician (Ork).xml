@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2141,6 +2141,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>9e7ed980-a76c-446d-995a-4b639055c568</guid>
+				<parentguid />
 				<name>Sleep Regulator</name>
 				<category>Cultured</category>
 				<ess>0.15</ess>
@@ -2161,6 +2163,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>6449530a-59d7-4105-a1dd-bfe3024fe2f8</guid>
+				<parentguid />
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2181,6 +2185,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>fef78383-f234-463d-95c0-458cc54f83a2</guid>
+				<parentguid />
 				<name>Voice Modulator</name>
 				<category>Headware</category>
 				<ess>0.2</ess>

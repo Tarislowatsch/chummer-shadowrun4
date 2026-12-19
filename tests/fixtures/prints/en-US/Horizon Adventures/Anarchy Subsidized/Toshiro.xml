@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>07d8f3ff-5697-4690-95bd-e2a6f0866bdb</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2044,6 +2046,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>63c1fe70-fa4c-45e1-9f6d-a2f62dea09b2</guid>
+				<parentguid />
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2066,6 +2070,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>33833764-b64c-40fa-ae7e-ede7eb84b0df</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2103,6 +2109,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>b67a0c91-5afd-45e9-a0f2-59a9a3a672a3</guid>
+				<parentguid />
 				<name>Nitama NeMax</name>
 				<name_english>Nitama NeMax</name_english>
 				<category>Heavy Pistols</category>
@@ -2127,6 +2135,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>96e6f351-a8f9-4e33-a19d-8bc3540d02e2</guid>
+						<parentguid>b67a0c91-5afd-45e9-a0f2-59a9a3a672a3</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2142,6 +2152,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>626edc90-9b6e-4b7f-b00e-7be490d8f7ad</guid>
+						<parentguid>b67a0c91-5afd-45e9-a0f2-59a9a3a672a3</parentguid>
 						<name>Safe Target System</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2155,6 +2167,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>a943fbc4-02b7-4df1-8ab5-129d0df34512</guid>
+						<parentguid>b67a0c91-5afd-45e9-a0f2-59a9a3a672a3</parentguid>
 						<name>Advanced Safety, Basic System</name>
 						<slots>1</slots>
 						<avail>0</avail>
@@ -2185,6 +2199,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>d18305f9-d2ae-4e09-be62-6bb1e3e1781c</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2208,6 +2224,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>5ced0d69-faa7-4af7-af6f-2795846ae2d8</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2229,6 +2247,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>3665839d-3703-400c-ab46-8221d8678ca2</guid>
+				<parentguid />
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>

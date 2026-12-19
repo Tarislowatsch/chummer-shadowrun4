@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>74da76e5-01fd-4262-8023-64c36acff91d</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>60e78622-6860-4490-9ec1-c8625e6b2d15</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>53e03d03-9702-42cd-a06e-cfcd0ba0ac1f</guid>
+				<parentguid />
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2122,6 +2128,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>9ae8d0ea-8a41-4a5f-bb3f-eff9880aa2d5</guid>
+				<parentguid />
 				<name>Chloroplash Skin</name>
 				<category>Cosmetic</category>
 				<ess>0.1</ess>
@@ -2142,6 +2150,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>8a3c0120-42c1-493b-9f4c-58fe06087210</guid>
+				<parentguid />
 				<name>Digestive Expansion</name>
 				<category>Basic</category>
 				<ess>0.5</ess>
@@ -2164,6 +2174,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>056cece9-1d0f-45c9-b949-8feceb2c09ad</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2177,6 +2189,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>9493a7fa-1c15-4223-9f90-f6701d39b57d</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2198,6 +2212,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>ca1e6386-4a55-43d4-8ffd-3d7ba3d87658</guid>
+				<parentguid />
 				<name>Hermes Ikon</name>
 				<name_english>Hermes Ikon</name_english>
 				<category>Commlink</category>
@@ -2232,6 +2248,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>12f365dc-d9d7-4904-97da-755029f345d0</guid>
+						<parentguid>ca1e6386-4a55-43d4-8ffd-3d7ba3d87658</parentguid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>
@@ -2266,6 +2284,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>7a1d11aa-d2ea-4251-827f-68f2293e9f2e</guid>
+				<parentguid />
 				<name>Contact Lenses</name>
 				<name_english>Contact Lenses</name_english>
 				<category>Vision Enhancers</category>
@@ -2295,6 +2315,8 @@
 				<page>332</page>
 				<children>
 					<gear>
+						<guid>b270efc1-3645-4f6c-8e7d-cf425151ebbb</guid>
+						<parentguid>7a1d11aa-d2ea-4251-827f-68f2293e9f2e</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2326,6 +2348,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>6f28c2e5-7be5-4d0d-9322-c2c7f852ca51</guid>
+						<parentguid>7a1d11aa-d2ea-4251-827f-68f2293e9f2e</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2357,6 +2381,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>6d41f632-7a0f-45e6-a0f2-c5694e3033d3</guid>
+						<parentguid>7a1d11aa-d2ea-4251-827f-68f2293e9f2e</parentguid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>

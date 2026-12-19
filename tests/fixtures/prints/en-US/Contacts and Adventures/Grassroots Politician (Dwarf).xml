@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2141,6 +2141,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>dafe50e5-5603-4f64-8a55-a3d0b42e10c9</guid>
+				<parentguid />
 				<name>Sleep Regulator</name>
 				<category>Cultured</category>
 				<ess>0.15</ess>
@@ -2161,6 +2163,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>f114a9be-9445-4dfe-acab-b28f26f05029</guid>
+				<parentguid />
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2181,6 +2185,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>31f6e84d-f9f8-4586-b18d-bdd826c41faa</guid>
+				<parentguid />
 				<name>Voice Modulator</name>
 				<category>Headware</category>
 				<ess>0.2</ess>

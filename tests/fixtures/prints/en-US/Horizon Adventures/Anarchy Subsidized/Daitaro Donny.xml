@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2025,6 +2025,8 @@
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>7e9d55bd-e407-4106-b35b-3143097e8dd2</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2062,6 +2064,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>d8287c16-9d8a-429d-88fd-63df0195eefc</guid>
+				<parentguid />
 				<name>Fichetti Tiffani Self-Defender</name>
 				<name_english>Fichetti Tiffani Self-Defender</name_english>
 				<category>Holdouts</category>
@@ -2101,6 +2105,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>4c69ba06-32dc-4b9b-bc7b-3b151e7bf1b3</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.2</ess>
@@ -2119,6 +2125,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>cef525fc-66ae-42bb-8762-0d2527075df3</guid>
+						<parentguid>4c69ba06-32dc-4b9b-bc7b-3b151e7bf1b3</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2139,6 +2147,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>ae895caf-7ba5-419c-96fc-8c1b57d2d70b</guid>
+						<parentguid>4c69ba06-32dc-4b9b-bc7b-3b151e7bf1b3</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2159,6 +2169,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>549cb974-6788-4e77-b3c8-eef5aa4d4b72</guid>
+						<parentguid>4c69ba06-32dc-4b9b-bc7b-3b151e7bf1b3</parentguid>
 						<name>Vision Enhancement</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2179,6 +2191,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>5845a700-6dc9-4c49-ac86-ef6d41af86ca</guid>
+						<parentguid>4c69ba06-32dc-4b9b-bc7b-3b151e7bf1b3</parentguid>
 						<name>Vision Magnification</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2202,6 +2216,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>c27cf0af-59ff-4a37-b76c-c4cff85b70cf</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2222,6 +2238,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>b6000d3c-6f42-442a-a565-d67fc11a44cf</guid>
+				<parentguid />
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2240,6 +2258,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<gears>
 					<gear>
+						<guid>a57b3ee9-17ef-4242-92ff-c235e22f03ab</guid>
+						<parentguid>b6000d3c-6f42-442a-a565-d67fc11a44cf</parentguid>
 						<name>Transys Avalon</name>
 						<name_english>Transys Avalon</name_english>
 						<category>Commlink</category>
@@ -2274,6 +2294,8 @@
 						<active>False</active>
 						<children>
 							<gear>
+								<guid>57f203e6-d338-40cd-b3a2-81de9ca530b4</guid>
+								<parentguid>a57b3ee9-17ef-4242-92ff-c235e22f03ab</parentguid>
 								<name>Novatech Navi</name>
 								<name_english>Novatech Navi</name_english>
 								<category>Commlink Operating System</category>
@@ -2315,6 +2337,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>e30492e4-d0d2-4082-8c2d-94d5061cc30f</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2336,6 +2360,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>237eb09d-9eb2-438f-b221-7a9d1fc66d03</guid>
+				<parentguid />
 				<name>Smart Jammer, Directional</name>
 				<name_english>Smart Jammer, Directional</name_english>
 				<category>Miscellaneous Electronics</category>
@@ -2367,6 +2393,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>983edb80-b204-4fd3-ab72-ab619f5e09d2</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2025,6 +2025,8 @@
 		<contacts />
 		<spells>
 			<spell>
+				<guid>fd4ff2eb-5e9d-401b-ba4c-66fdd1710585</guid>
+				<parentguid />
 				<name>Astral Armor</name>
 				<descriptors>Mana</descriptors>
 				<category>Manipulation</category>
@@ -2039,6 +2041,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>d6b2d564-9f84-4a10-876f-b6041da86a28</guid>
+				<parentguid />
 				<name>Lightning Bolt</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2053,6 +2057,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>55ef34cd-d529-4510-b7ba-3e39e21acf42</guid>
+				<parentguid />
 				<name>Mana Barrier</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2067,6 +2073,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>642b9b13-6950-4bfc-8a7a-5a474097ac27</guid>
+				<parentguid />
 				<name>Manaball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -2081,6 +2089,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>2ab2bee8-2cd3-43cc-a7b7-dcc3bef79e7e</guid>
+				<parentguid />
 				<name>Manabolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2095,6 +2105,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>4020607d-c616-4b04-870b-abd943498e5e</guid>
+				<parentguid />
 				<name>Detect Enemies</name>
 				<descriptors>Active, Area</descriptors>
 				<category>Detection</category>
@@ -2109,6 +2121,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>e6de6819-d050-47fc-85c9-cb727bd9b812</guid>
+				<parentguid />
 				<name>Physical Barrier</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2149,6 +2163,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>75e2a183-5272-428f-b414-e4b5a45c19c1</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2171,6 +2187,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>e510fb4e-1cd1-46ac-8131-4f28be92af4a</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2208,6 +2226,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>1f95e0c2-d57c-454e-89a1-cc6bfa37b2c7</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2232,6 +2252,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>c485b9f7-2a8c-4bab-a167-2b574e885f35</guid>
+						<parentguid>1f95e0c2-d57c-454e-89a1-cc6bfa37b2c7</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2263,6 +2285,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>716dc7df-6f49-4858-bb88-5d9ff05ccf75</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2274,6 +2298,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>49bffdaa-1130-4871-8479-065e9782c565</guid>
+				<parentguid />
 				<name>Erased (1 Week)</name>
 				<extra />
 				<bp>5</bp>
@@ -2285,6 +2311,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>7e7a45d1-a3b7-4de1-a8ea-e82e8cd0d778</guid>
+				<parentguid />
 				<name>Poor Self Control (Compulsive - Moderate Danger)</name>
 				<extra />
 				<bp>-10</bp>
@@ -2296,6 +2324,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>b342804f-44ca-46ae-bdb4-2b541df410df</guid>
+				<parentguid />
 				<name>Poor Self Control (Vindictive)</name>
 				<extra />
 				<bp>-10</bp>
@@ -2309,6 +2339,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>8be8a733-a30a-4736-969f-f5fc9b124ede</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2330,6 +2362,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>9e46c904-0ad4-4b39-9f22-fc41fadce9b1</guid>
+				<parentguid />
 				<name>Sustaining Focus (Manipulation) (Bonded Foci)</name>
 				<name_english>Sustaining Focus (Manipulation)</name_english>
 				<category>Foci</category>
@@ -2361,6 +2395,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>55e74ea9-76bc-493d-a827-060ee2b8bcea</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2392,6 +2428,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>51857afb-6a3d-41ac-bf8a-f79108dba92f</guid>
+				<parentguid />
 				<name>Novatech Airware</name>
 				<name_english>Novatech Airware</name_english>
 				<category>Commlink</category>
@@ -2426,6 +2464,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>d42d57c6-da2b-4f3c-a954-547309ca5c8c</guid>
+						<parentguid>51857afb-6a3d-41ac-bf8a-f79108dba92f</parentguid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>
@@ -2460,6 +2500,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b10eacbc-a7e3-45b3-a34b-af78258577c5</guid>
+				<parentguid />
 				<name>Tag Eraser</name>
 				<name_english>Tag Eraser</name_english>
 				<category>Communications</category>

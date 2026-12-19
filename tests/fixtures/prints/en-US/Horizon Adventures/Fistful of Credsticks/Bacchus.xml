@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2162,6 +2162,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>8a5616ab-e8bf-4a48-ad15-d7f770c59f73</guid>
+				<parentguid />
 				<name>Vashon Island: Steampunk Corset/Vest (Ensemble)</name>
 				<name_english>Vashon Island: Steampunk Corset/Vest (Ensemble)</name_english>
 				<category>Clothing</category>
@@ -2182,6 +2184,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>3b00152b-dd39-4031-a1f9-801b8b335c24</guid>
+				<parentguid />
 				<name>Vashon Island: Steampunk Slacks or Knickers/Petticoat and Skirt</name>
 				<name_english>Vashon Island: Steampunk Slacks or Knickers/Petticoat and Skirt</name_english>
 				<category>Clothing</category>
@@ -2204,6 +2208,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>e98b287f-f619-4ee6-8dd7-1dfc36fe2107</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2241,6 +2247,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>c3ab9f5c-19e1-40ed-aad9-439774348dd9</guid>
+				<parentguid />
 				<name>Ruger Super Warhawk</name>
 				<name_english>Ruger Super Warhawk</name_english>
 				<category>Heavy Pistols</category>
@@ -2265,6 +2273,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>12ae06ff-304e-4e87-b1ba-7f1c12fdbd68</guid>
+						<parentguid>c3ab9f5c-19e1-40ed-aad9-439774348dd9</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2295,6 +2305,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>718d8131-b019-409e-adee-e7ecd324d3a3</guid>
+				<parentguid />
 				<name>Simrig</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>
@@ -2315,6 +2327,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>bc873a60-6e42-4ca2-80a1-c9ee8adda804</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2335,6 +2349,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>8e992fe0-243f-40f6-8586-1c2d18bae865</guid>
+				<parentguid />
 				<name>Obvious Lower Leg</name>
 				<category>Cyberlimb</category>
 				<ess>0.45</ess>
@@ -2353,6 +2369,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>5b4aaae0-4fd0-491e-a5eb-424368e2bb0e</guid>
+						<parentguid>8e992fe0-243f-40f6-8586-1c2d18bae865</parentguid>
 						<name>Modular Cyberlimb</name>
 						<category>Cyberlimb Accessory</category>
 						<ess>0</ess>
@@ -2373,6 +2391,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>1384f0b4-a90b-4008-9028-297e596b4750</guid>
+						<parentguid>8e992fe0-243f-40f6-8586-1c2d18bae865</parentguid>
 						<name>Raptor Cyberlegs</name>
 						<category>Modular Plug-In</category>
 						<ess>0</ess>
@@ -2396,6 +2416,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>273752ca-827a-48b1-9e0d-3d39dce22c6d</guid>
+				<parentguid />
 				<name>Obvious Lower Leg</name>
 				<category>Cyberlimb</category>
 				<ess>0.45</ess>
@@ -2414,6 +2436,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>0d4d27d4-19f3-4832-a285-3fd6d038dc93</guid>
+						<parentguid>273752ca-827a-48b1-9e0d-3d39dce22c6d</parentguid>
 						<name>Modular Cyberlimb</name>
 						<category>Cyberlimb Accessory</category>
 						<ess>0</ess>
@@ -2434,6 +2458,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>70c670da-2a6c-41a0-9f86-f29b2402eb9e</guid>
+						<parentguid>273752ca-827a-48b1-9e0d-3d39dce22c6d</parentguid>
 						<name>Raptor Cyberlegs</name>
 						<category>Modular Plug-In</category>
 						<ess>0</ess>
@@ -2457,6 +2483,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>22345d82-2896-4f6d-9252-e7132e5ee7e9</guid>
+				<parentguid />
 				<name>Biosculpting, Minor Modification</name>
 				<category>Biosculpting</category>
 				<ess>0</ess>
@@ -2479,6 +2507,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>78a3bbad-9d26-40c8-ad05-85a0e554537a</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2492,6 +2522,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>2b05e56e-6236-4d54-85b7-c5cd44ee3ebd</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2513,6 +2545,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>7dd33406-6edf-471e-bd69-75ad682fb8b1</guid>
+				<parentguid />
 				<name>Hermes Ikon</name>
 				<name_english>Hermes Ikon</name_english>
 				<category>Commlink</category>
@@ -2547,6 +2581,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>6352c0c3-7a0e-4bdf-8355-04de0bdee789</guid>
+						<parentguid>7dd33406-6edf-471e-bd69-75ad682fb8b1</parentguid>
 						<name>Mangadyne Deva</name>
 						<name_english>Mangadyne Deva</name_english>
 						<category>Commlink Operating System</category>
@@ -2581,6 +2617,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e59bafa4-cee7-48f1-8889-07e8f630fdba</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2612,6 +2650,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>73a7c737-4c99-4d96-a047-9deb89abf528</guid>
+				<parentguid />
 				<name>Ammo: EX-Explosive Rounds</name>
 				<name_english>Ammo: EX-Explosive Rounds</name_english>
 				<category>Ammunition</category>

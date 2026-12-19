@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="1">
+<printschema version="2">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
@@ -8,12 +8,14 @@
 		<field name="conceal" />
 		<field name="cost" />
 		<field name="gears" optional="True" />
+		<field name="guid" />
 		<field name="included" />
 		<field name="mount" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="rc" />
 		<field name="source" />
 	</element>
@@ -34,6 +36,7 @@
 		<field name="cost" />
 		<field name="equipped" />
 		<field name="extra" />
+		<field name="guid" />
 		<field name="i" />
 		<field name="included" />
 		<field name="maxrating" />
@@ -42,6 +45,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="rating" />
 		<field name="source" />
 	</element>
@@ -56,6 +60,7 @@
 		<field name="equipped" />
 		<field name="extra" />
 		<field name="gears" />
+		<field name="guid" />
 		<field name="i" />
 		<field name="location" />
 		<field name="name" />
@@ -63,6 +68,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="source" />
 	</element>
 	<element kind="attributes/attribute">
@@ -259,6 +265,7 @@
 		<field name="cost" />
 		<field name="ess" />
 		<field name="grade" />
+		<field name="guid" />
 		<field name="improvementsource" />
 		<field name="location" />
 		<field name="maxrating" />
@@ -267,6 +274,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="rating" />
 		<field name="source" />
 		<field name="subsystems" />
@@ -286,6 +294,7 @@
 		<field name="extra" />
 		<field name="firewall" optional="True" />
 		<field name="gearname" />
+		<field name="guid" />
 		<field name="homenode" />
 		<field name="isammo" />
 		<field name="iscommlink" />
@@ -301,6 +310,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="processorlimit" optional="True" />
 		<field name="qty" />
 		<field name="rating" />
@@ -321,9 +331,11 @@
 		<field name="category" />
 		<field name="duration" />
 		<field name="extra" />
+		<field name="guid" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="range" />
 		<field name="source" />
 		<field name="type" />
@@ -343,6 +355,7 @@
 		<field name="ess" />
 		<field name="gears" optional="True" />
 		<field name="grade" />
+		<field name="guid" />
 		<field name="improvementsource" />
 		<field name="location" />
 		<field name="maxrating" />
@@ -351,6 +364,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="rating" />
 		<field name="source" />
 		<field name="subsystems" />
@@ -359,6 +373,7 @@
 		<field name="amount" />
 		<field name="date" />
 		<field name="date_iso" />
+		<field name="guid" />
 		<field name="reason" />
 		<field name="refund" />
 		<field name="type" />
@@ -381,6 +396,7 @@
 		<field name="extra" />
 		<field name="firewall" optional="True" />
 		<field name="gearname" />
+		<field name="guid" />
 		<field name="homenode" />
 		<field name="isammo" />
 		<field name="iscommlink" />
@@ -396,6 +412,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="processorlimit" optional="True" />
 		<field name="qty" />
 		<field name="rating" />
@@ -412,6 +429,7 @@
 		<field name="cost" />
 		<field name="dice" />
 		<field name="entertainment" />
+		<field name="guid" />
 		<field name="lifestylename" />
 		<field name="months" />
 		<field name="multiplier" />
@@ -420,6 +438,7 @@
 		<field name="neighborhood" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="purchased" />
 		<field name="qualities" />
 		<field name="security" />
@@ -430,13 +449,16 @@
 		<field name="martialartadvantage" />
 	</element>
 	<element kind="martialartadvantages/martialartadvantage">
+		<field name="guid" />
 		<field name="name" />
 		<field name="notes" />
 	</element>
 	<element kind="martialartmaneuvers/martialartmaneuver">
+		<field name="guid" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="source" />
 	</element>
 	<element kind="martialarts/martialart">
@@ -448,10 +470,12 @@
 		<field name="source" />
 	</element>
 	<element kind="metamagics/metamagic">
+		<field name="guid" />
 		<field name="improvementsource" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="source" />
 	</element>
 	<element kind="mod/weapons">
@@ -462,12 +486,14 @@
 		<field name="category" />
 		<field name="cost" />
 		<field name="cyberwares" />
+		<field name="guid" />
 		<field name="included" />
 		<field name="limit" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="rating" />
 		<field name="slots" />
 		<field name="source" />
@@ -476,11 +502,13 @@
 	<element kind="mods/weaponmod">
 		<field name="avail" />
 		<field name="cost" />
+		<field name="guid" />
 		<field name="included" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="rating" />
 		<field name="rc" />
 		<field name="slots" />
@@ -488,9 +516,11 @@
 	</element>
 	<element kind="powers/power">
 		<field name="extra" />
+		<field name="guid" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="pointsperlevel" />
 		<field name="rating" />
 		<field name="source" />
@@ -498,18 +528,22 @@
 	</element>
 	<element kind="programoptions/programoption">
 		<field name="extra" />
+		<field name="guid" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="rating" />
 		<field name="source" />
 	</element>
 	<element kind="qualities/quality">
 		<field name="bp" />
 		<field name="extra" />
+		<field name="guid" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="qualitysource" />
 		<field name="qualitytype" />
 		<field name="qualitytype_english" />
@@ -545,9 +579,11 @@
 		<field name="duration" />
 		<field name="dv" />
 		<field name="extra" />
+		<field name="guid" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="range" />
 		<field name="source" />
 		<field name="type" />
@@ -567,9 +603,11 @@
 	<element kind="techprograms/techprogram">
 		<field name="category" />
 		<field name="extra" />
+		<field name="guid" />
 		<field name="name" />
 		<field name="notes" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="programoptions" />
 		<field name="rating" />
 		<field name="skill" />
@@ -593,6 +631,7 @@
 		<field name="damage" />
 		<field name="damage_english" />
 		<field name="dicepool" />
+		<field name="guid" />
 		<field name="location" />
 		<field name="mode" />
 		<field name="mods" optional="True" />
@@ -601,6 +640,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="ranges" />
 		<field name="rawdamage" />
 		<field name="rc" />
@@ -625,6 +665,7 @@
 		<field name="devicerating" />
 		<field name="firewall" />
 		<field name="gears" />
+		<field name="guid" />
 		<field name="handling" />
 		<field name="homenode" />
 		<field name="maneuver" />
@@ -633,6 +674,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="physicalcm" />
 		<field name="physicalcmfilled" />
 		<field name="pilot" />
@@ -679,6 +721,7 @@
 		<field name="damage" />
 		<field name="damage_english" />
 		<field name="dicepool" />
+		<field name="guid" />
 		<field name="location" />
 		<field name="mode" />
 		<field name="mods" optional="True" />
@@ -687,6 +730,7 @@
 		<field name="notes" />
 		<field name="owncost" />
 		<field name="page" />
+		<field name="parentguid" />
 		<field name="ranges" />
 		<field name="rawdamage" />
 		<field name="rc" />

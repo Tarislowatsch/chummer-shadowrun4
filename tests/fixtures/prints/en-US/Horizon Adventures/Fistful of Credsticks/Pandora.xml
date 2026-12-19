@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2116,6 +2116,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>341d40b0-3e5a-4e47-8ef5-dbfdad972305</guid>
+				<parentguid />
 				<name>Mortimer of London: Berwick Blouse/Shirt</name>
 				<name_english>Mortimer of London: Berwick Blouse/Shirt</name_english>
 				<category>Clothing</category>
@@ -2136,6 +2138,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>4942eb42-bc90-4fba-a2c3-abc588209ceb</guid>
+				<parentguid />
 				<name>Mortimer of London: Berwick Skirt/Trousers</name>
 				<name_english>Mortimer of London: Berwick Skirt/Trousers</name_english>
 				<category>Clothing</category>
@@ -2158,6 +2162,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>46cf4ca6-e74e-410c-9463-05aa2f0aa860</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2197,6 +2203,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>30c05a04-0512-4657-92a0-ce32bcc8bb05</guid>
+				<parentguid />
 				<name>Simrig</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>
@@ -2217,6 +2225,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>939e462e-b67f-442b-a7a6-4fff862ef5a4</guid>
+				<parentguid />
 				<name>Voice Modulator</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2237,6 +2247,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>442fd4c2-a447-4b0b-b798-0b5a5fc7dd86</guid>
+				<parentguid />
 				<name>Biosculpting, Minor Modification</name>
 				<category>Biosculpting</category>
 				<ess>0</ess>
@@ -2259,6 +2271,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>ac610373-b98e-472a-9616-8e0695391695</guid>
+				<parentguid />
 				<name>Born Rich</name>
 				<extra />
 				<bp>10</bp>
@@ -2270,6 +2284,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>24ebb029-4428-4877-a037-946d5722676e</guid>
+				<parentguid />
 				<name>Fame (Global)</name>
 				<extra />
 				<bp>20</bp>
@@ -2281,6 +2297,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>de311d5e-fd58-48c9-a95d-26468b77e804</guid>
+				<parentguid />
 				<name>Ambidextrous</name>
 				<extra />
 				<bp>5</bp>
@@ -2292,6 +2310,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>0a6f9736-56ca-4adf-92aa-1f775692b00f</guid>
+				<parentguid />
 				<name>SINner (Standard)</name>
 				<extra>Rebecca Oswick</extra>
 				<bp>-5</bp>
@@ -2303,6 +2323,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>b3a54974-ada1-4b5d-b465-3b2d8dfff23e</guid>
+				<parentguid />
 				<name>Distinctive Style (10 pts)</name>
 				<extra />
 				<bp>-10</bp>
@@ -2316,6 +2338,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>ae71a7d7-8356-42a8-862a-68ac1c3994b5</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2337,6 +2361,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>f2fba08c-105e-4be3-8b07-02975dec707c</guid>
+				<parentguid />
 				<name>Fairlight Caliban</name>
 				<name_english>Fairlight Caliban</name_english>
 				<category>Commlink</category>
@@ -2371,6 +2397,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>958cc917-5308-4f6e-a802-442372b5e482</guid>
+						<parentguid>f2fba08c-105e-4be3-8b07-02975dec707c</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2405,6 +2433,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>1a4ee596-d0b0-4572-b3ca-1e157f96b2ae</guid>
+				<parentguid />
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>

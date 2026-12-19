@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>8f1da4e7-2cd4-418c-955a-a9ed512fbc25</guid>
+				<parentguid />
 				<name>Full Body Armor</name>
 				<name_english>Full Body Armor</name_english>
 				<category>Armor</category>
@@ -2039,6 +2041,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>64c087ee-01f6-496b-a0e1-be79e1baa297</guid>
+						<parentguid>8f1da4e7-2cd4-418c-955a-a9ed512fbc25</parentguid>
 						<name>Full Body Armor Helmet</name>
 						<name_english>Full Body Armor Helmet</name_english>
 						<category>Full Body Armor</category>
@@ -2066,6 +2070,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>66cfa981-3a72-4638-9959-2be0837e5988</guid>
+				<parentguid />
 				<name>FN HAR</name>
 				<name_english>FN HAR</name_english>
 				<category>Assault Rifles</category>
@@ -2090,6 +2096,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>16a3ff5e-0d45-413a-a398-c3d334dded65</guid>
+						<parentguid>66cfa981-3a72-4638-9959-2be0837e5988</parentguid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2103,6 +2111,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>0138e0cf-b5b5-4771-8332-76db5d6066bf</guid>
+						<parentguid>66cfa981-3a72-4638-9959-2be0837e5988</parentguid>
 						<name>Gas-Vent 2 System</name>
 						<mount>Barrel</mount>
 						<rc>2</rc>
@@ -2131,6 +2141,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>a428e002-b0f1-45f6-8fa8-f45ed3536dfc</guid>
+				<parentguid />
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2170,6 +2182,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>9e821cf3-7674-45a6-8f05-5ae846bb1601</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2190,6 +2204,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>ce7553d9-d90c-4477-b53e-d84d6c404cab</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.4</ess>
@@ -2208,6 +2224,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>e9c8de2c-fc26-4e4a-bb97-26d79bb21bcf</guid>
+						<parentguid>ce7553d9-d90c-4477-b53e-d84d6c404cab</parentguid>
 						<name>Eye Recording Unit</name>
 						<category />
 						<ess>0.1</ess>
@@ -2228,6 +2246,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>347e7afb-4984-4459-a663-4b229b7d411c</guid>
+						<parentguid>ce7553d9-d90c-4477-b53e-d84d6c404cab</parentguid>
 						<name>Image Link</name>
 						<category />
 						<ess>0.1</ess>
@@ -2248,6 +2268,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>da8ba4bf-9754-47f1-95a0-b5837180bcc0</guid>
+						<parentguid>ce7553d9-d90c-4477-b53e-d84d6c404cab</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2268,6 +2290,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>99beb139-d770-4b43-ad63-34a6e727e5a3</guid>
+						<parentguid>ce7553d9-d90c-4477-b53e-d84d6c404cab</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2288,6 +2312,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>2d702e1d-8770-4aa4-9188-ad5c57b77989</guid>
+						<parentguid>ce7553d9-d90c-4477-b53e-d84d6c404cab</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2311,6 +2337,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>91320ada-08e2-447d-95eb-c730b1df9903</guid>
+				<parentguid />
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2331,6 +2359,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>8f0464d4-f17b-4c64-8663-26414ec29af0</guid>
+				<parentguid />
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.6</ess>
@@ -2351,6 +2381,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>ff38c0d4-61ee-45ff-965b-e1c917bb7022</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>3</ess>
@@ -2375,6 +2407,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>3cfbb3fb-26da-4396-b783-6876a47158e0</guid>
+				<parentguid />
 				<name>Fairlight Caliban</name>
 				<name_english>Fairlight Caliban</name_english>
 				<category>Commlink</category>
@@ -2409,6 +2443,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>ff4d29c4-2157-46b3-a473-fb41762f8672</guid>
+						<parentguid>3cfbb3fb-26da-4396-b783-6876a47158e0</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2440,6 +2476,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>820c0418-7ef4-48d2-85db-fb8707b469ca</guid>
+						<parentguid>3cfbb3fb-26da-4396-b783-6876a47158e0</parentguid>
 						<name>Analyze</name>
 						<name_english>Analyze</name_english>
 						<category>Matrix Programs</category>
@@ -2471,6 +2509,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a9433346-c784-44b1-9423-f5adf39e3f29</guid>
+						<parentguid>3cfbb3fb-26da-4396-b783-6876a47158e0</parentguid>
 						<name>Attack</name>
 						<name_english>Attack</name_english>
 						<category>Matrix Programs</category>
@@ -2502,6 +2542,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>00cb4fac-ebe5-4303-8685-1e390c2fc36e</guid>
+						<parentguid>3cfbb3fb-26da-4396-b783-6876a47158e0</parentguid>
 						<name>Browse</name>
 						<name_english>Browse</name_english>
 						<category>Matrix Programs</category>
@@ -2533,6 +2575,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>8ff37c04-e43e-489c-ad9f-b251f1f2e710</guid>
+						<parentguid>3cfbb3fb-26da-4396-b783-6876a47158e0</parentguid>
 						<name>Encrypt</name>
 						<name_english>Encrypt</name_english>
 						<category>Matrix Programs</category>
@@ -2564,6 +2608,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>0646380f-4cf4-49e5-8d73-32c24deaad95</guid>
+						<parentguid>3cfbb3fb-26da-4396-b783-6876a47158e0</parentguid>
 						<name>Scan</name>
 						<name_english>Scan</name_english>
 						<category>Matrix Programs</category>
@@ -2595,6 +2641,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>6096c9d5-fab6-42ce-b542-8502313cf0b5</guid>
+						<parentguid>3cfbb3fb-26da-4396-b783-6876a47158e0</parentguid>
 						<name>Stealth</name>
 						<name_english>Stealth</name_english>
 						<category>Matrix Programs</category>

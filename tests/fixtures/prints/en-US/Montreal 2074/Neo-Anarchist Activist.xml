@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2145,6 +2145,8 @@ The Neo-Anarchist is slow to trust, since corporate infiltrators are everywhere.
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>1d535e1d-26fc-4f31-8acc-7ca7defe2b6a</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2186,6 +2188,8 @@ The Neo-Anarchist is slow to trust, since corporate infiltrators are everywhere.
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>4fbf571a-3ba0-42e3-81de-2d7ced50599e</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

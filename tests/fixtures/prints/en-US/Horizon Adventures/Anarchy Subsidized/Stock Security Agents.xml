@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>7ef882be-cb23-4118-ac36-0870c2e4b5d8</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>3d724e09-e6c7-4e03-9b05-d75566bcf70d</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>e2a9ef7a-6935-485a-82c6-e7db4fd6e943</guid>
+				<parentguid />
 				<name>Yamaha Sakura Fubuki</name>
 				<name_english>Yamaha Sakura Fubuki</name_english>
 				<category>Light Pistols</category>
@@ -2107,6 +2113,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>3c020d97-23c3-452b-92ff-e4103857ffca</guid>
+						<parentguid>e2a9ef7a-6935-485a-82c6-e7db4fd6e943</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2139,6 +2147,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>c799bdcc-3da0-4107-84e2-9cf0d6f58fe9</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2160,6 +2170,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>037cf541-3e75-4ee6-a9ed-16558d285565</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

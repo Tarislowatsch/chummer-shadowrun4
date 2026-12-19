@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2039,6 +2039,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>08c77845-8f20-40e6-95f9-e1648c2a7c5f</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2059,6 +2061,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>30d1f59a-ca5b-46a0-b578-b72816b84673</guid>
+				<parentguid />
 				<name>Chameleon Suit</name>
 				<name_english>Chameleon Suit</name_english>
 				<category>Armor</category>
@@ -2081,6 +2085,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>40dfde87-40db-4f86-8d34-6d87eec4b575</guid>
+				<parentguid />
 				<name>Spur</name>
 				<name_english>Spur</name_english>
 				<category>Cyberware</category>
@@ -2118,6 +2124,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>b926cacb-cc95-4f83-9e49-c6358ab6362d</guid>
+				<parentguid />
 				<name>Monofilament Sword</name>
 				<name_english>Monofilament Sword</name_english>
 				<category>Blades</category>
@@ -2155,6 +2163,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>6172f99f-09f7-4299-a36b-bd03e259fc22</guid>
+				<parentguid />
 				<name>Shock Glove</name>
 				<name_english>Shock Glove</name_english>
 				<category>Unarmed</category>
@@ -2192,6 +2202,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>d009440b-fc9e-4cd3-a39d-4d467f54c88e</guid>
+				<parentguid />
 				<name>Ingram Smartgun X</name>
 				<name_english>Ingram Smartgun X</name_english>
 				<category>Submachine Guns</category>
@@ -2216,6 +2228,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>be863ac0-197f-49c3-96a5-2344ab998df5</guid>
+						<parentguid>d009440b-fc9e-4cd3-a39d-4d467f54c88e</parentguid>
 						<name>Gas-Vent 2 System</name>
 						<mount>Barrel</mount>
 						<rc>2</rc>
@@ -2229,6 +2243,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>d830e2b7-bae8-4859-ab99-40f7941ab7e5</guid>
+						<parentguid>d009440b-fc9e-4cd3-a39d-4d467f54c88e</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2242,6 +2258,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>474841b3-47c1-45ad-9bab-21f288426d17</guid>
+						<parentguid>d009440b-fc9e-4cd3-a39d-4d467f54c88e</parentguid>
 						<name>Sound Suppressor</name>
 						<mount>Barrel</mount>
 						<rc />
@@ -2255,6 +2273,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>b45c39b5-e575-470f-9446-1f3b0de4d917</guid>
+						<parentguid>d009440b-fc9e-4cd3-a39d-4d467f54c88e</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2283,6 +2303,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>31499064-fb8e-42d6-a348-e840885d757b</guid>
+				<parentguid />
 				<name>Grenade: Flash-Pak</name>
 				<name_english>Grenade: Flash-Pak</name_english>
 				<category>Gear</category>
@@ -2320,6 +2342,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>33091201-1bcc-47f4-912f-6b09a7e18410</guid>
+				<parentguid />
 				<name>Grenade: Smoke</name>
 				<name_english>Grenade: Smoke</name_english>
 				<category>Gear</category>
@@ -2359,6 +2383,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>601619d3-3ef9-4d69-a996-0a00dc230de3</guid>
+				<parentguid />
 				<name>Cybereyes Basic System Rating 3</name>
 				<category />
 				<ess>0.4</ess>
@@ -2377,6 +2403,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>e591eea7-b5f9-4eba-b667-c83236f8a6a8</guid>
+						<parentguid>601619d3-3ef9-4d69-a996-0a00dc230de3</parentguid>
 						<name>Eye Recording Unit</name>
 						<category />
 						<ess>0.1</ess>
@@ -2397,6 +2425,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>90efa278-f837-4945-a8ab-bf78eec5ea27</guid>
+						<parentguid>601619d3-3ef9-4d69-a996-0a00dc230de3</parentguid>
 						<name>Image Link</name>
 						<category />
 						<ess>0.1</ess>
@@ -2417,6 +2447,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>f9cd935d-d5e0-40c9-bb58-fb5582cc1c5d</guid>
+						<parentguid>601619d3-3ef9-4d69-a996-0a00dc230de3</parentguid>
 						<name>Flare Compensation</name>
 						<category />
 						<ess>0.1</ess>
@@ -2437,6 +2469,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>7f2db40a-8b37-4dd5-86e3-3e97136851da</guid>
+						<parentguid>601619d3-3ef9-4d69-a996-0a00dc230de3</parentguid>
 						<name>Low-Light Vision</name>
 						<category />
 						<ess>0.1</ess>
@@ -2457,6 +2491,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>68d8aa8e-b3a1-4606-af05-d65ae75b4703</guid>
+						<parentguid>601619d3-3ef9-4d69-a996-0a00dc230de3</parentguid>
 						<name>Smartlink</name>
 						<category />
 						<ess>0.1</ess>
@@ -2477,6 +2513,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>20a36bad-9deb-4c5a-8f27-6d25025830d6</guid>
+						<parentguid>601619d3-3ef9-4d69-a996-0a00dc230de3</parentguid>
 						<name>Thermographic Vision</name>
 						<category />
 						<ess>0.1</ess>
@@ -2497,6 +2535,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>c858b9da-e5a5-4841-b958-e1435bb22065</guid>
+						<parentguid>601619d3-3ef9-4d69-a996-0a00dc230de3</parentguid>
 						<name>Vision Magnification</name>
 						<category />
 						<ess>0.1</ess>
@@ -2520,6 +2560,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>244baeb8-5917-4d48-a953-e41b591bf1b5</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category />
 				<ess>0.6</ess>
@@ -2540,6 +2582,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>5a7ae38c-f005-4088-8225-1d936effc7ac</guid>
+				<parentguid />
 				<name>Spur</name>
 				<category />
 				<ess>0.3</ess>
@@ -2562,6 +2606,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>1f110dff-e7f9-47de-831c-116558aae8b8</guid>
+				<parentguid />
 				<name>Blandness</name>
 				<extra />
 				<bp>10</bp>
@@ -2573,6 +2619,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>1ff9dce6-8c95-47a4-a210-26e14024c6db</guid>
+				<parentguid />
 				<name>Double Jointed</name>
 				<extra />
 				<bp>5</bp>
@@ -2584,6 +2632,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>99075e21-a5a3-4165-bcc9-1f2693791426</guid>
+				<parentguid />
 				<name>Murky Link</name>
 				<extra />
 				<bp>10</bp>
@@ -2595,6 +2645,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>fb241f12-11c9-415a-874a-e7f8079afe92</guid>
+				<parentguid />
 				<name>Incompetent</name>
 				<extra>First Aid</extra>
 				<bp>-5</bp>
@@ -2606,6 +2658,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>4c03b785-5f4e-40b0-a0ef-ec3b5b451388</guid>
+				<parentguid />
 				<name>Weak Immune System</name>
 				<extra />
 				<bp>-5</bp>
@@ -2617,6 +2671,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>a45b6e92-b3ed-47fc-b9f0-cc22ff2c895a</guid>
+				<parentguid />
 				<name>Allergy (Uncommon, Mild)</name>
 				<extra>Gold</extra>
 				<bp>-5</bp>
@@ -2630,6 +2686,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>High</name>
 				<cost>10000</cost>
 				<dice>4</dice>
@@ -2651,6 +2709,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>c5b8d6c9-b133-467b-adb7-d2f5b859e5c9</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2682,6 +2742,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e81de750-26cd-45ec-9955-5d837ed34c4e</guid>
+				<parentguid />
 				<name>Hermes Ikon</name>
 				<name_english>Hermes Ikon</name_english>
 				<category>Commlink</category>
@@ -2716,6 +2778,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>61451274-96f0-4de6-887b-02e5a11a7818</guid>
+						<parentguid>e81de750-26cd-45ec-9955-5d837ed34c4e</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2750,6 +2814,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e0a0155c-312e-44bb-9bdc-edeac3ed88f2</guid>
+				<parentguid />
 				<name>Sim Module (Cold)</name>
 				<name_english>Sim Module (Cold)</name_english>
 				<category>Commlink Accessories</category>
@@ -2781,6 +2847,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>687b1b0d-2edd-4740-ba01-b43bf795205c</guid>
+				<parentguid />
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2812,6 +2880,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>82682c2f-ed80-45ad-b8eb-ca1792b7fdcd</guid>
+				<parentguid />
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -2843,6 +2913,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>eda10c70-6975-4f72-a30d-a079ab48cffb</guid>
+				<parentguid />
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -2874,6 +2946,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>673bb167-407d-401a-8232-274e698f5607</guid>
+				<parentguid />
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -2905,6 +2979,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>08e791ca-fcca-4919-b732-e24766d0d474</guid>
+				<parentguid />
 				<name>Trodes</name>
 				<name_english>Trodes</name_english>
 				<category>Commlink Accessories</category>
@@ -2936,6 +3012,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>8485251c-e52d-49ab-82cd-e8f767e75c98</guid>
+				<parentguid />
 				<name>AR Gloves</name>
 				<name_english>AR Gloves</name_english>
 				<category>Commlink Accessories</category>
@@ -2967,6 +3045,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>3cdbeb10-1147-493c-96a9-19ce3b1ce711</guid>
+				<parentguid />
 				<name>Linguasoft</name>
 				<name_english>Linguasoft</name_english>
 				<category>Skillsofts</category>
@@ -2998,6 +3078,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e17c98e7-d093-41bf-9eb6-fb4166e70598</guid>
+				<parentguid />
 				<name>Grenade: Flash-Pak</name>
 				<name_english>Grenade: Flash-Pak</name_english>
 				<category>Ammunition</category>
@@ -3029,6 +3111,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e4df1f90-b097-41da-834a-f37a2e491771</guid>
+				<parentguid />
 				<name>Grenade: Smoke</name>
 				<name_english>Grenade: Smoke</name_english>
 				<category>Ammunition</category>
@@ -3060,6 +3144,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c21b0482-1562-4858-949b-b5c3c53ee687</guid>
+				<parentguid />
 				<name>Jammer, Area</name>
 				<name_english>Jammer, Area</name_english>
 				<category>Communications</category>
@@ -3091,6 +3177,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>454815a5-00ce-4a3b-8fc4-a334f242fc6c</guid>
+				<parentguid />
 				<name>White Noise Generator</name>
 				<name_english>White Noise Generator</name_english>
 				<category>Communications</category>
@@ -3122,6 +3210,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a1725281-38f4-48af-8661-fb3c44d934d8</guid>
+				<parentguid />
 				<name>Gas Mask</name>
 				<name_english>Gas Mask</name_english>
 				<category>Toxic Environment Gear</category>
@@ -3153,6 +3243,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a7b6b83c-2d43-4b3f-96db-2c2c4d82427b</guid>
+				<parentguid />
 				<name>Nanopaste Disguise (Small Container)</name>
 				<name_english>Nanopaste Disguise (Small Container)</name_english>
 				<category>Disguise</category>
@@ -3184,6 +3276,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>eab840ea-8f83-4f4b-bc70-f8fda7e15c98</guid>
+				<parentguid />
 				<name>Grapple Gun</name>
 				<name_english>Grapple Gun</name_english>
 				<category>Grapple Gun and Accessories</category>
@@ -3215,6 +3309,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>cb7e8a90-30a0-47c9-96cc-93849bec2864</guid>
+				<parentguid />
 				<name>Climbing Gear</name>
 				<name_english>Climbing Gear</name_english>
 				<category>Camping and Survival Gear</category>
@@ -3246,6 +3342,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b1ea1ac9-66ac-488e-a721-d6cc169cec6f</guid>
+				<parentguid />
 				<name>Stealth Rope (100 m)</name>
 				<name_english>Stealth Rope (100 m)</name_english>
 				<category>Grapple Gun and Accessories</category>
@@ -3277,6 +3375,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>824fc308-2fe0-49a7-bbb4-b42d6358cfa6</guid>
+				<parentguid />
 				<name>Catalyst Stick</name>
 				<name_english>Catalyst Stick</name_english>
 				<category>Grapple Gun and Accessories</category>
@@ -3308,6 +3408,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ce2417d4-2453-440f-8bcf-d56ad8a9dc68</guid>
+				<parentguid />
 				<name>Rappelling Gloves</name>
 				<name_english>Rappelling Gloves</name_english>
 				<category>Camping and Survival Gear</category>
@@ -3339,6 +3441,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>517e8cca-afd5-400c-9be6-e73c3d65bcbd</guid>
+				<parentguid />
 				<name>Gecko Tape Gloves</name>
 				<name_english>Gecko Tape Gloves</name_english>
 				<category>Camping and Survival Gear</category>
@@ -3370,6 +3474,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ff2463dd-d5bd-464e-9766-e0558134b64b</guid>
+				<parentguid />
 				<name>Autopicker</name>
 				<name_english>Autopicker</name_english>
 				<category>B&amp;E Gear</category>
@@ -3401,6 +3507,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>39c89274-be43-4bc0-ad5e-1ee42a8a166b</guid>
+				<parentguid />
 				<name>Wire Clippers</name>
 				<name_english>Wire Clippers</name_english>
 				<category>B&amp;E Gear</category>
@@ -3432,6 +3540,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d6ec881e-e6fd-4202-a0c9-e7071ef5c9c6</guid>
+				<parentguid />
 				<name>Maglock Passkey</name>
 				<name_english>Maglock Passkey</name_english>
 				<category>B&amp;E Gear</category>
@@ -3463,6 +3573,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>12ca8f03-0aec-4af7-bff2-b1db237aed47</guid>
+				<parentguid />
 				<name>Monofilament Chainsaw</name>
 				<name_english>Monofilament Chainsaw</name_english>
 				<category>B&amp;E Gear</category>
@@ -3494,6 +3606,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>07db808d-099b-4012-8000-c4adf9cb825c</guid>
+				<parentguid />
 				<name>Keycard Copier</name>
 				<name_english>Keycard Copier</name_english>
 				<category>B&amp;E Gear</category>
@@ -3525,6 +3639,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5a098c67-4020-4101-a54a-0975e813af14</guid>
+				<parentguid />
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -3556,6 +3672,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ff625446-e6c2-4128-b855-220087461bba</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -3587,6 +3705,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>fbad9b42-1ddb-4039-96a4-dc764478b9c8</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>

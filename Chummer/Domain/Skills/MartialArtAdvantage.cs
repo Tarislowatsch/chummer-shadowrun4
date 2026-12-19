@@ -90,6 +90,7 @@ namespace Chummer
 		public void Print(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("martialartadvantage");
+			objWriter.WriteElementString("guid", InternalId);
 			objWriter.WriteElementString("name", DisplayNameShort);
 			if (_objCharacter.Options.PrintNotes)
 				objWriter.WriteElementString("notes", _strNotes);

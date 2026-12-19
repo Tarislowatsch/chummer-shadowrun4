@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2207,6 +2207,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>5bdeb07d-6de9-4c2f-aa70-7de8c0451fdd</guid>
+				<parentguid />
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2222,6 +2224,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>173f391c-d45d-4375-8b50-58a448e81cc1</guid>
+						<parentguid>5bdeb07d-6de9-4c2f-aa70-7de8c0451fdd</parentguid>
 						<name>Helmet</name>
 						<name_english>Helmet</name_english>
 						<category>General</category>
@@ -2249,6 +2253,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>e4b5752a-c028-4a0e-a3cd-fa0146436e3f</guid>
+				<parentguid />
 				<name>Plastic Bone Lacing</name>
 				<name_english>Plastic Bone Lacing</name_english>
 				<category>Cyberware</category>
@@ -2286,6 +2292,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>989a02a7-0d7e-40a7-88c6-36108c607f4a</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2310,6 +2318,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>9ff9e77d-aece-4cbc-9a96-f195e88ce8ac</guid>
+						<parentguid>989a02a7-0d7e-40a7-88c6-36108c607f4a</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2323,6 +2333,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>bc09d7c1-f1c8-4e34-bb3e-cbe783fa2ca3</guid>
+						<parentguid>989a02a7-0d7e-40a7-88c6-36108c607f4a</parentguid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2353,6 +2365,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>d93a93b6-413c-495e-b33e-2cacb0e15a43</guid>
+				<parentguid />
 				<name>Bone Lacing (Plastic)</name>
 				<category />
 				<ess>0.5</ess>
@@ -2373,6 +2387,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>2b2d6126-783d-4cb0-9752-36ce72f9dbe8</guid>
+				<parentguid />
 				<name>Control Rig</name>
 				<category />
 				<ess>0.5</ess>
@@ -2393,6 +2409,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>9b47b92d-e90a-4461-9088-83c741a1aee3</guid>
+				<parentguid />
 				<name>Cybereyes Basic System Rating 3</name>
 				<category />
 				<ess>0.4</ess>
@@ -2411,6 +2429,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>5d9089b5-7702-4430-b59e-df78b3fd051c</guid>
+						<parentguid>9b47b92d-e90a-4461-9088-83c741a1aee3</parentguid>
 						<name>Eye Recording Unit</name>
 						<category />
 						<ess>0.1</ess>
@@ -2431,6 +2451,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>857d065a-96b9-4c93-a9c8-364e02ca8014</guid>
+						<parentguid>9b47b92d-e90a-4461-9088-83c741a1aee3</parentguid>
 						<name>Image Link</name>
 						<category />
 						<ess>0.1</ess>
@@ -2451,6 +2473,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>fcd544d4-c6ed-4e40-96bc-67da4ba9b693</guid>
+						<parentguid>9b47b92d-e90a-4461-9088-83c741a1aee3</parentguid>
 						<name>Flare Compensation</name>
 						<category />
 						<ess>0.1</ess>
@@ -2471,6 +2495,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>64bf191e-5951-49a3-af38-2395c81e9d41</guid>
+						<parentguid>9b47b92d-e90a-4461-9088-83c741a1aee3</parentguid>
 						<name>Low-Light Vision</name>
 						<category />
 						<ess>0.1</ess>
@@ -2491,6 +2517,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>b08386d4-b4a0-4119-984f-d51740a5c0ea</guid>
+						<parentguid>9b47b92d-e90a-4461-9088-83c741a1aee3</parentguid>
 						<name>Smartlink</name>
 						<category />
 						<ess>0.1</ess>
@@ -2511,6 +2539,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>2d30d706-7735-4b1f-b3b6-1d80be2518be</guid>
+						<parentguid>9b47b92d-e90a-4461-9088-83c741a1aee3</parentguid>
 						<name>Thermographic Vision</name>
 						<category />
 						<ess>0.1</ess>
@@ -2534,6 +2564,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>477fa17f-76ef-48fc-9766-294722d9f801</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category />
 				<ess>0.1</ess>
@@ -2554,6 +2586,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>5504fb6a-6dc5-492d-9fed-800207c673be</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category />
 				<ess>0.6</ess>
@@ -2574,6 +2608,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>43e942b8-e4a2-4043-b64d-1ce2542d5fe9</guid>
+				<parentguid />
 				<name>Smuggling Compartment</name>
 				<category />
 				<ess>0.2</ess>
@@ -2594,6 +2630,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>50bf691f-1acb-4e7d-8f53-6598d3d923e1</guid>
+				<parentguid />
 				<name>Smuggling Compartment</name>
 				<category />
 				<ess>0.2</ess>
@@ -2614,6 +2652,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>35edbeb5-5a89-4372-b19b-7dcc39a1b7db</guid>
+				<parentguid />
 				<name>Touch Link</name>
 				<category />
 				<ess>0.1</ess>
@@ -2636,6 +2676,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>3430ec08-d8c5-4beb-8f2a-84230a5470a9</guid>
+				<parentguid />
 				<name>Elf Poser</name>
 				<extra />
 				<bp>-5</bp>
@@ -2647,6 +2689,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>f292e1b6-348c-4f7b-9aa1-d013d38de411</guid>
+				<parentguid />
 				<name>Low Pain Tolerance</name>
 				<extra />
 				<bp>-10</bp>
@@ -2658,6 +2702,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>f4ecd973-167b-4957-a771-8d7ebf856fea</guid>
+				<parentguid />
 				<name>Allergy (Common, Moderate)</name>
 				<extra>Sunlight</extra>
 				<bp>-15</bp>
@@ -2671,6 +2717,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>b3f02ad1-20bb-461d-ac77-459bbe24ade5</guid>
+				<parentguid />
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2692,6 +2740,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>74c2fb1a-2876-4714-bbc8-72bb1d84ed87</guid>
+				<parentguid />
 				<name>Fairlight Caliban</name>
 				<name_english>Fairlight Caliban</name_english>
 				<category>Commlink</category>
@@ -2726,6 +2776,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>c363eed0-a5ae-4b22-bd2c-713620070354</guid>
+						<parentguid>74c2fb1a-2876-4714-bbc8-72bb1d84ed87</parentguid>
 						<name>Vector Xim</name>
 						<name_english>Vector Xim</name_english>
 						<category>Commlink Operating System</category>
@@ -2760,6 +2812,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2299887a-661c-4376-b2a0-961fbdfe4c29</guid>
+				<parentguid />
 				<name>Sim Module (Hot)</name>
 				<name_english>Sim Module (Hot)</name_english>
 				<category>Commlink Accessories</category>
@@ -2791,6 +2845,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>9c79f49c-8569-4f5a-b9f7-7f4a8610a103</guid>
+				<parentguid />
 				<name>Tool Kit</name>
 				<name_english>Tool Kit</name_english>
 				<category>Tools</category>
@@ -2822,6 +2878,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e456e767-d8fa-4b1a-9c41-10bf374cc68d</guid>
+				<parentguid />
 				<name>Tool Shop</name>
 				<name_english>Tool Shop</name_english>
 				<category>Tools</category>
@@ -2853,6 +2911,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>47f8606e-ebf5-44fa-bc90-d476fee95bff</guid>
+				<parentguid />
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -2884,6 +2944,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>09d1b9a5-b705-4c17-9d71-7d680dc08afb</guid>
+				<parentguid />
 				<name>ECCM</name>
 				<name_english>ECCM</name_english>
 				<category>Matrix Programs</category>
@@ -2915,6 +2977,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e5b3c455-66da-4c00-b6a0-5314e858de3d</guid>
+				<parentguid />
 				<name>Encrypt</name>
 				<name_english>Encrypt</name_english>
 				<category>Matrix Programs</category>
@@ -2946,6 +3010,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>edb84f14-bbc4-4f79-9d75-0093303ce4ac</guid>
+				<parentguid />
 				<name>Scan</name>
 				<name_english>Scan</name_english>
 				<category>Matrix Programs</category>
@@ -2977,6 +3043,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>307fe86c-4cda-4a13-933f-96d4bc203f92</guid>
+				<parentguid />
 				<name>Stealth</name>
 				<name_english>Stealth</name_english>
 				<category>Matrix Programs</category>
@@ -3008,6 +3076,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>3c901f9e-dcd9-4e98-a7cd-10f9acc086b4</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -3039,6 +3109,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>7a906e89-ae7c-4d36-b340-fc102beeca67</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -3070,6 +3142,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>09555f6f-e224-47d5-9604-bbe8232c01ef</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -3101,6 +3175,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>3c4a780d-0ba4-43f6-9a5c-e57073eacb07</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -3132,6 +3208,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>9ddfbf4c-aa00-4d82-9795-c5418e27246b</guid>
+				<parentguid />
 				<name>Autosoft</name>
 				<name_english>Autosoft</name_english>
 				<category>Matrix Programs</category>
@@ -3163,6 +3241,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>cfd607d1-72fd-4fa6-bafc-89cdbadf43b8</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -3196,6 +3276,8 @@
 		</gears>
 		<vehicles>
 			<vehicle>
+				<guid>250f911e-0146-4342-8a37-3062fac01498</guid>
+				<parentguid />
 				<name>Eurocar Westwind 3K (Sports Car)</name>
 				<category>Cars</category>
 				<handling>3</handling>
@@ -3223,6 +3305,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>bdf9ae0c-14cd-422a-91ea-15ca995c5d72</guid>
+						<parentguid>250f911e-0146-4342-8a37-3062fac01498</parentguid>
 						<name>Turbocharger</name>
 						<category>Standard</category>
 						<limit />
@@ -3239,6 +3323,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>619ca514-1e29-43b5-9b11-ec3d2c55fcc5</guid>
+						<parentguid>250f911e-0146-4342-8a37-3062fac01498</parentguid>
 						<name>Passenger Protection</name>
 						<category>Standard</category>
 						<limit />
@@ -3255,6 +3341,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>fabd8f23-e2f8-49a9-a54d-7d5e0adaf2c7</guid>
+						<parentguid>250f911e-0146-4342-8a37-3062fac01498</parentguid>
 						<name>Anti-Theft</name>
 						<category>Standard</category>
 						<limit />
@@ -3271,6 +3359,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>87c8247f-a64b-46e3-ac02-7bec4b686275</guid>
+						<parentguid>250f911e-0146-4342-8a37-3062fac01498</parentguid>
 						<name>Rigger Adaptation</name>
 						<category>Standard</category>
 						<limit />
@@ -3287,6 +3377,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>671f3f73-a6f1-4e29-b4e5-68cdaff607a9</guid>
+						<parentguid>250f911e-0146-4342-8a37-3062fac01498</parentguid>
 						<name>Pilot Program Rating 4</name>
 						<category>All</category>
 						<limit />
@@ -3303,6 +3395,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>1e6aae31-900f-44dc-b8fa-302ad94b94c9</guid>
+						<parentguid>250f911e-0146-4342-8a37-3062fac01498</parentguid>
 						<name>Firewall 4</name>
 						<category>All</category>
 						<limit />
@@ -3319,6 +3413,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>9d776e99-f583-498f-b2e2-1063618f121a</guid>
+						<parentguid>250f911e-0146-4342-8a37-3062fac01498</parentguid>
 						<name>Signal 4</name>
 						<category>All</category>
 						<limit />
@@ -3335,6 +3431,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>b740f3a3-1ac9-47cd-b448-d3711544d5d5</guid>
+						<parentguid>250f911e-0146-4342-8a37-3062fac01498</parentguid>
 						<name>Response 4</name>
 						<category>All</category>
 						<limit />
@@ -3356,6 +3454,8 @@
 				<notes />
 			</vehicle>
 			<vehicle>
+				<guid>c6d9c2e8-10fd-4b2e-ae37-b171f377b7b5</guid>
+				<parentguid />
 				<name>GMC Bulldog Step-Van (Van)</name>
 				<category>Trucks</category>
 				<handling>0</handling>
@@ -3383,6 +3483,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>6bf6e0f5-265a-479f-93ec-3b5f6c9a2ef1</guid>
+						<parentguid>c6d9c2e8-10fd-4b2e-ae37-b171f377b7b5</parentguid>
 						<name>Rigger Adaptation</name>
 						<category>Standard</category>
 						<limit />
@@ -3399,6 +3501,8 @@
 						<notes />
 					</mod>
 					<mod>
+						<guid>5d9e7371-7e56-450d-a7b7-51af44f1e4df</guid>
+						<parentguid>c6d9c2e8-10fd-4b2e-ae37-b171f377b7b5</parentguid>
 						<name>Weapon Mount (Normal, External, Fixed, Remote)</name>
 						<category>Standard</category>
 						<limit />
@@ -3412,6 +3516,8 @@
 						<included>False</included>
 						<weapons>
 							<weapon>
+								<guid>0c56fd0e-d7a9-4567-a1b9-480d10746faf</guid>
+								<parentguid>5d9e7371-7e56-450d-a7b7-51af44f1e4df</parentguid>
 								<name>Ingram White Knight</name>
 								<name_english>Ingram White Knight</name_english>
 								<category>Light Machine Guns</category>
@@ -3436,6 +3542,8 @@
 								<location />
 								<accessories>
 									<accessory>
+										<guid>69518321-02d0-4181-9cee-2f67fdcae374</guid>
+										<parentguid>0c56fd0e-d7a9-4567-a1b9-480d10746faf</parentguid>
 										<name>Stock</name>
 										<mount />
 										<rc>(1)</rc>

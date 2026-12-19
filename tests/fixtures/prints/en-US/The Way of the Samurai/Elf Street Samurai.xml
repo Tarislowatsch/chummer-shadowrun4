@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2253,6 +2253,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>b33e4ec7-b46c-4e37-84dc-e4e554a37e5c</guid>
+				<parentguid />
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2268,6 +2270,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>b92e08a5-525c-4eee-8719-d7e16afc1438</guid>
+						<parentguid>b33e4ec7-b46c-4e37-84dc-e4e554a37e5c</parentguid>
 						<name>Ruthenium Polymer Coating</name>
 						<name_english>Ruthenium Polymer Coating</name_english>
 						<category>General</category>
@@ -2287,6 +2291,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>25344e8f-d527-4239-b578-a7c1ea1b8d00</guid>
+						<parentguid>b33e4ec7-b46c-4e37-84dc-e4e554a37e5c</parentguid>
 						<name>Thermal Damping</name>
 						<name_english>Thermal Damping</name_english>
 						<category>General</category>
@@ -2312,6 +2318,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>b13461ec-8636-4c93-a53b-23cb87d9a400</guid>
+				<parentguid />
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2327,6 +2335,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>caf6a77e-9946-431a-bda4-4d5c108cf376</guid>
+						<parentguid>b13461ec-8636-4c93-a53b-23cb87d9a400</parentguid>
 						<name>Nonconductivity</name>
 						<name_english>Nonconductivity</name_english>
 						<category>General</category>
@@ -2354,6 +2364,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>1add7733-f86a-498f-862e-6a1b0e1d8829</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2391,6 +2403,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>3b54f4c1-0b22-41ee-bf3a-a84d8a060856</guid>
+				<parentguid />
 				<name>Spur</name>
 				<name_english>Spur</name_english>
 				<category>Cyberware Blades</category>
@@ -2428,6 +2442,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4534f874-7cc9-49c9-870a-344af464d1b9</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2452,6 +2468,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>60411816-20a4-4e41-bb05-cf4c1282236d</guid>
+						<parentguid>4534f874-7cc9-49c9-870a-344af464d1b9</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2480,6 +2498,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>c4f2d9f6-6d68-470b-8a0c-b5280d5e3436</guid>
+				<parentguid />
 				<name>Ingram Smartgun X</name>
 				<name_english>Ingram Smartgun X</name_english>
 				<category>Submachine Guns</category>
@@ -2504,6 +2524,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>4b26acf7-5df6-4982-b972-b4f593bbb3a9</guid>
+						<parentguid>c4f2d9f6-6d68-470b-8a0c-b5280d5e3436</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2519,6 +2541,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>38e0569c-8aee-48cf-b42c-8fc10394bf1d</guid>
+						<parentguid>c4f2d9f6-6d68-470b-8a0c-b5280d5e3436</parentguid>
 						<name>Gas Vent 2</name>
 						<slots>1</slots>
 						<avail>4R</avail>
@@ -2532,6 +2556,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>965072dc-05ec-42b8-8c03-1b64092b8c48</guid>
+						<parentguid>c4f2d9f6-6d68-470b-8a0c-b5280d5e3436</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2545,6 +2571,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>6fce737b-eb05-429c-adcc-6320907aefb5</guid>
+						<parentguid>c4f2d9f6-6d68-470b-8a0c-b5280d5e3436</parentguid>
 						<name>Sound Suppressor</name>
 						<slots>3</slots>
 						<avail>12F</avail>
@@ -2573,6 +2601,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>d13c0f10-7e72-4f24-98bd-2aea9d5e43ef</guid>
+				<parentguid />
 				<name>FN HAR</name>
 				<name_english>FN HAR</name_english>
 				<category>Assault Rifles</category>
@@ -2597,6 +2627,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>b1d3244e-7464-4ce1-9014-3887e707ff33</guid>
+						<parentguid>d13c0f10-7e72-4f24-98bd-2aea9d5e43ef</parentguid>
 						<name>Laser Sight</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2610,6 +2642,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>a806ba6a-2c10-429a-8e58-0837ebc5c068</guid>
+						<parentguid>d13c0f10-7e72-4f24-98bd-2aea9d5e43ef</parentguid>
 						<name>Gas Vent 2</name>
 						<slots>1</slots>
 						<avail>4R</avail>
@@ -2638,6 +2672,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>1699d453-525b-47fb-894e-a97c71c64333</guid>
+				<parentguid />
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2675,6 +2711,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4ac1750b-9ea6-471a-abb5-2688a3b40c0c</guid>
+				<parentguid />
 				<name>Ceramic Knife</name>
 				<name_english>Ceramic Knife</name_english>
 				<category>Blades</category>
@@ -2712,6 +2750,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>3d6e0811-9d72-47ee-afbb-8e0334f63559</guid>
+				<parentguid />
 				<name>Ceramic Knife</name>
 				<name_english>Ceramic Knife</name_english>
 				<category>Blades</category>
@@ -2751,6 +2791,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>6c58bcc8-8433-4b03-a051-6321fd211de1</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2771,6 +2813,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>f8b5ebbd-8ac5-4503-a828-b4d339620ea7</guid>
+				<parentguid />
 				<name>Enhanced Articulation</name>
 				<category>Basic</category>
 				<ess>0.3</ess>
@@ -2791,6 +2835,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>590710fe-2c34-4535-8deb-5372e11eb485</guid>
+				<parentguid />
 				<name>Move-by-Wire System</name>
 				<category>Bodyware</category>
 				<ess>3</ess>
@@ -2811,6 +2857,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>9a845e22-2278-4b2c-a0f6-cde869284b51</guid>
+				<parentguid />
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2831,6 +2879,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>1c828c12-e86d-4dab-9a73-4c7cae224bd1</guid>
+				<parentguid />
 				<name>Reflex Recorder (Skill)</name>
 				<category>Cultured</category>
 				<ess>0.1</ess>
@@ -2851,6 +2901,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>d1897c09-6f16-4f6b-a885-d758a2bc52b1</guid>
+				<parentguid />
 				<name>Smartlink</name>
 				<category>Eyeware</category>
 				<ess>0.1</ess>
@@ -2871,6 +2923,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>8515050a-b1ce-477d-8c43-27223494e112</guid>
+				<parentguid />
 				<name>Spur</name>
 				<category>Cyberweapon</category>
 				<ess>0.3</ess>
@@ -2891,6 +2945,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>a0085467-df00-4482-a460-fc998c6ed0dd</guid>
+				<parentguid />
 				<name>Synthacardium</name>
 				<category>Basic</category>
 				<ess>0.1</ess>
@@ -2913,6 +2969,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>ed506c0a-8da6-432c-afb1-9e650adfc867</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2924,6 +2982,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>1958fc0e-31d4-4004-89ce-91d754db22d8</guid>
+				<parentguid />
 				<name>Allergy (Common, Moderate)</name>
 				<extra>Silver</extra>
 				<bp>-15</bp>
@@ -2935,6 +2995,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>1dec6223-dc7b-4875-99f2-f1b9acc529aa</guid>
+				<parentguid />
 				<name>Catlike</name>
 				<extra />
 				<bp>10</bp>
@@ -2946,6 +3008,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>14f41dfa-5366-4ebb-a6fb-2d3efd335564</guid>
+				<parentguid />
 				<name>Poor Self Control (Compulsive - Low Danger)</name>
 				<extra>Braggart</extra>
 				<bp>-5</bp>
@@ -2957,6 +3021,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>b38d95a4-2b04-4c50-9843-c9fc4ce4e3cd</guid>
+				<parentguid />
 				<name>Prejudiced (Common, Outspoken)</name>
 				<extra>Orks, Trolls, Dwarves</extra>
 				<bp>-15</bp>
@@ -2968,6 +3034,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>97304e0d-16e9-44d4-883a-4e1e490fe1cf</guid>
+				<parentguid />
 				<name>Restricted Gear (Rating 1)</name>
 				<extra />
 				<bp>5</bp>
@@ -2979,6 +3047,8 @@
 				<notes>Move-By-Wire</notes>
 			</quality>
 			<quality>
+				<guid>7999bc3d-6456-4f31-8811-c7f9ec24de1c</guid>
+				<parentguid />
 				<name>Street Ninja</name>
 				<extra />
 				<bp>10</bp>
@@ -2990,6 +3060,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>7ab3c588-de54-4741-b10a-0236e71df227</guid>
+				<parentguid />
 				<name>Poor Self Control (Vindictive)</name>
 				<extra />
 				<bp>-10</bp>
@@ -3003,6 +3075,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>028a3a38-8d75-4625-a87c-d1e85a136d89</guid>
+				<parentguid />
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -3024,6 +3098,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>6fe3099a-1c73-43a8-bdb7-61acc2011277</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3053,6 +3129,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>2b800244-b24e-4b27-855e-94ba1eef844b</guid>
+						<parentguid>6fe3099a-1c73-43a8-bdb7-61acc2011277</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3084,6 +3162,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a3b5ee56-b6dd-4def-99e0-d1041e583eac</guid>
+						<parentguid>6fe3099a-1c73-43a8-bdb7-61acc2011277</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3118,6 +3198,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>fd1cc918-9478-4771-bc85-b1d885ad0b9e</guid>
+				<parentguid />
 				<name>Activesoft</name>
 				<name_english>Activesoft</name_english>
 				<category>Skillsofts</category>
@@ -3147,6 +3229,8 @@
 				<page>330</page>
 				<children>
 					<gear>
+						<guid>f7361045-0a40-41ab-af32-46041112a204</guid>
+						<parentguid>fd1cc918-9478-4771-bc85-b1d885ad0b9e</parentguid>
 						<name>Copy Protection</name>
 						<name_english>Copy Protection</name_english>
 						<category>Program Options</category>
@@ -3178,6 +3262,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>caeb7b4d-52c6-4c1c-8de6-673899ec889d</guid>
+						<parentguid>fd1cc918-9478-4771-bc85-b1d885ad0b9e</parentguid>
 						<name>Registration</name>
 						<name_english>Registration</name_english>
 						<category>Program Options</category>
@@ -3212,6 +3298,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a797ee72-a7c0-4e15-9a56-e6ce8cf97472</guid>
+				<parentguid />
 				<name>Certified Credstick, Standard</name>
 				<name_english>Certified Credstick, Standard</name_english>
 				<category>ID/Credsticks</category>
@@ -3243,6 +3331,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>4bbfd1ff-98be-4cb0-b52b-c9b1b2be9a97</guid>
+				<parentguid />
 				<name>Spare Clip</name>
 				<name_english>Spare Clip</name_english>
 				<category>Ammunition</category>
@@ -3274,6 +3364,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>de63caab-b118-4f00-a1bf-162debab02c3</guid>
+				<parentguid />
 				<name>Spare Clip</name>
 				<name_english>Spare Clip</name_english>
 				<category>Ammunition</category>
@@ -3305,6 +3397,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>722d5497-f596-41a1-b542-720ab1a27f3a</guid>
+				<parentguid />
 				<name>Spare Clip</name>
 				<name_english>Spare Clip</name_english>
 				<category>Ammunition</category>
@@ -3336,6 +3430,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>7dc76285-5301-4aa0-9a03-080f3ab86092</guid>
+				<parentguid />
 				<name>DocWagon Contract: Basic</name>
 				<name_english>DocWagon Contract: Basic</name_english>
 				<category>DocWagon Contract</category>
@@ -3367,6 +3463,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b09538da-55e9-4dad-baa3-bfab0ab97081</guid>
+				<parentguid />
 				<name>CMT Clip</name>
 				<name_english>CMT Clip</name_english>
 				<category>Commlink</category>
@@ -3401,6 +3499,8 @@
 				<active>True</active>
 				<children>
 					<gear>
+						<guid>93dcafc7-dafb-4a9c-9bc3-c34a04e7fe19</guid>
+						<parentguid>b09538da-55e9-4dad-baa3-bfab0ab97081</parentguid>
 						<name>Redcap Nix</name>
 						<name_english>Redcap Nix</name_english>
 						<category>Commlink Operating System</category>
@@ -3432,6 +3532,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>dfd9bbf4-be1f-403f-9d59-d48e512a4c12</guid>
+						<parentguid>b09538da-55e9-4dad-baa3-bfab0ab97081</parentguid>
 						<name>Analyze</name>
 						<name_english>Analyze</name_english>
 						<category>Matrix Programs</category>
@@ -3461,6 +3563,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>3e8e20af-5de8-4199-b808-2b18e074e07f</guid>
+								<parentguid>dfd9bbf4-be1f-403f-9d59-d48e512a4c12</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3492,6 +3596,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>49b63898-8473-4b2e-ac36-a55a6a7f8e6b</guid>
+								<parentguid>dfd9bbf4-be1f-403f-9d59-d48e512a4c12</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3526,6 +3632,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>f3c8326b-c4c2-477d-a70c-a34a6e668ade</guid>
+						<parentguid>b09538da-55e9-4dad-baa3-bfab0ab97081</parentguid>
 						<name>Browse</name>
 						<name_english>Browse</name_english>
 						<category>Matrix Programs</category>
@@ -3555,6 +3663,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>2bbd0696-b2e1-44fe-8424-99bc6eacfd8c</guid>
+								<parentguid>f3c8326b-c4c2-477d-a70c-a34a6e668ade</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3586,6 +3696,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>4142e6d9-a38b-4390-b622-36cdde70dc05</guid>
+								<parentguid>f3c8326b-c4c2-477d-a70c-a34a6e668ade</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3620,6 +3732,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>49270eef-23db-4b2b-aaa3-3a7a3373a7ac</guid>
+						<parentguid>b09538da-55e9-4dad-baa3-bfab0ab97081</parentguid>
 						<name>Command</name>
 						<name_english>Command</name_english>
 						<category>Matrix Programs</category>
@@ -3649,6 +3763,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>8d524316-06ef-4bd1-bbe7-d5e20c047b85</guid>
+								<parentguid>49270eef-23db-4b2b-aaa3-3a7a3373a7ac</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3680,6 +3796,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>fee82775-ac22-45b4-9635-eb70019398cb</guid>
+								<parentguid>49270eef-23db-4b2b-aaa3-3a7a3373a7ac</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3714,6 +3832,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>40cd07f3-540f-49dd-a06d-b8b3e985f2f0</guid>
+						<parentguid>b09538da-55e9-4dad-baa3-bfab0ab97081</parentguid>
 						<name>Edit</name>
 						<name_english>Edit</name_english>
 						<category>Matrix Programs</category>
@@ -3743,6 +3863,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>37f15349-1f29-4aef-9f9b-65fe1fb61807</guid>
+								<parentguid>40cd07f3-540f-49dd-a06d-b8b3e985f2f0</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3774,6 +3896,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>1b855d48-9f65-4fb4-b567-047d7d72b492</guid>
+								<parentguid>40cd07f3-540f-49dd-a06d-b8b3e985f2f0</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3811,6 +3935,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0b792b43-56e2-4c8b-b9bd-373d0a288fbe</guid>
+				<parentguid />
 				<name>Foam Explosive</name>
 				<name_english>Foam Explosive</name_english>
 				<category>Explosives</category>
@@ -3842,6 +3968,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>cfa28ace-38a8-49a0-af9f-0f3454e2e5ff</guid>
+				<parentguid />
 				<name>Detonator Cap</name>
 				<name_english>Detonator Cap</name_english>
 				<category>Detonators</category>
@@ -3873,6 +4001,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>6111b77a-64e7-4fa1-a92d-2d082b6da322</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -3904,6 +4034,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>03e127f1-8dcc-424e-87d7-a0b8021d4785</guid>
+				<parentguid />
 				<name>Knight Errant Self-Defence</name>
 				<name_english>Knight Errant Self-Defence</name_english>
 				<category>Skillsoft Clusters</category>
@@ -3933,6 +4065,8 @@
 				<page>128</page>
 				<children>
 					<gear>
+						<guid>cc9f0d9a-f7a2-4643-bf32-aedbbec22c6b</guid>
+						<parentguid>03e127f1-8dcc-424e-87d7-a0b8021d4785</parentguid>
 						<name>Activesoft</name>
 						<name_english>Activesoft</name_english>
 						<category>Skillsofts</category>
@@ -3962,6 +4096,8 @@
 						<page>330</page>
 						<children>
 							<gear>
+								<guid>3f019f0c-d81e-4b20-9e08-ecc687d153e7</guid>
+								<parentguid>cc9f0d9a-f7a2-4643-bf32-aedbbec22c6b</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3993,6 +4129,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>843c0572-463c-4e61-b920-ddb28617c4b9</guid>
+								<parentguid>cc9f0d9a-f7a2-4643-bf32-aedbbec22c6b</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4027,6 +4165,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>7b17d1f7-7016-48c0-bf1e-6268e4228bd9</guid>
+						<parentguid>03e127f1-8dcc-424e-87d7-a0b8021d4785</parentguid>
 						<name>Activesoft</name>
 						<name_english>Activesoft</name_english>
 						<category>Skillsofts</category>
@@ -4056,6 +4196,8 @@
 						<page>330</page>
 						<children>
 							<gear>
+								<guid>97cce247-3ed8-4f55-90bb-374b207dfaa7</guid>
+								<parentguid>7b17d1f7-7016-48c0-bf1e-6268e4228bd9</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4087,6 +4229,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>86f425a1-42b2-421e-a615-2e59df38136c</guid>
+								<parentguid>7b17d1f7-7016-48c0-bf1e-6268e4228bd9</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4124,6 +4268,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>1f5e1c58-aba9-4df9-a7c7-ca19a5ff7f4a</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -4155,6 +4301,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>040a4e6b-c6c4-4aed-a0ce-dd75fd70f989</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -4186,6 +4334,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f2ee02b1-2c29-45d3-8039-60f682405b67</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

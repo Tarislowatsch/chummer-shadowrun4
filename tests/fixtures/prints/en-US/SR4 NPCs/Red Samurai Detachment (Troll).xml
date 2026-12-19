@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>607524ed-73d0-4a6c-8aff-c63b867ace40</guid>
+				<parentguid />
 				<name>Full Body Armor</name>
 				<name_english>Full Body Armor</name_english>
 				<category>Armor</category>
@@ -2039,6 +2041,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>eb323d6d-351a-489c-842d-2afb831bb5ac</guid>
+						<parentguid>607524ed-73d0-4a6c-8aff-c63b867ace40</parentguid>
 						<name>Full Body Armor Helmet</name>
 						<name_english>Full Body Armor Helmet</name_english>
 						<category>Full Body Armor</category>
@@ -2066,6 +2070,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>5dcb148f-7bf2-4014-ac72-025b9f7f9fe2</guid>
+				<parentguid />
 				<name>FN HAR</name>
 				<name_english>FN HAR</name_english>
 				<category>Assault Rifles</category>
@@ -2090,6 +2096,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>875b01c6-027e-47ef-a0fd-ca40c30629a0</guid>
+						<parentguid>5dcb148f-7bf2-4014-ac72-025b9f7f9fe2</parentguid>
 						<name>Laser Sight</name>
 						<mount>Top/Under</mount>
 						<rc />
@@ -2103,6 +2111,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>2a7fbc01-4541-4417-b97b-7243f2cdaa69</guid>
+						<parentguid>5dcb148f-7bf2-4014-ac72-025b9f7f9fe2</parentguid>
 						<name>Gas-Vent 2 System</name>
 						<mount>Barrel</mount>
 						<rc>2</rc>
@@ -2131,6 +2141,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>ef17c24b-9be3-4fa9-8143-e4e79c1cc9db</guid>
+				<parentguid />
 				<name>Katana</name>
 				<name_english>Katana</name_english>
 				<category>Blades</category>
@@ -2170,6 +2182,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>8168df8d-e460-4392-9ad4-5c261afbc992</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.4</ess>
@@ -2188,6 +2202,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>09da34a1-fce9-4b74-bb75-40a91fdb6d49</guid>
+						<parentguid>8168df8d-e460-4392-9ad4-5c261afbc992</parentguid>
 						<name>Eye Recording Unit</name>
 						<category />
 						<ess>0.1</ess>
@@ -2208,6 +2224,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>27ff7c84-ede5-479a-be02-837ea24057cc</guid>
+						<parentguid>8168df8d-e460-4392-9ad4-5c261afbc992</parentguid>
 						<name>Image Link</name>
 						<category />
 						<ess>0.1</ess>
@@ -2228,6 +2246,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>0f5b7a24-b536-4a71-9614-4ea3aad5ebe8</guid>
+						<parentguid>8168df8d-e460-4392-9ad4-5c261afbc992</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2248,6 +2268,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>deb97a01-b8ae-4a17-9e5a-04b3aa7bb925</guid>
+						<parentguid>8168df8d-e460-4392-9ad4-5c261afbc992</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2268,6 +2290,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>f03b5b02-2fe8-429b-99c4-075544c6beb3</guid>
+						<parentguid>8168df8d-e460-4392-9ad4-5c261afbc992</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2291,6 +2315,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>09c00d5d-564a-4b02-b150-adc42bb38f92</guid>
+				<parentguid />
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2311,6 +2337,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>8deca946-487e-471a-8e4d-2912cb12a6c4</guid>
+				<parentguid />
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2331,6 +2359,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>d2d4f151-bb50-479e-8825-826b2866fe1a</guid>
+				<parentguid />
 				<name>Synthacardium</name>
 				<category>Basic</category>
 				<ess>0.3</ess>
@@ -2351,6 +2381,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>0bdd0d91-8c67-4c23-bd5a-71d58a84ad33</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>3</ess>
@@ -2375,6 +2407,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>0c48e0e2-8ad2-4a7f-a25e-69ee8e732f56</guid>
+				<parentguid />
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2409,6 +2443,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>e5dc2fc9-8f95-450c-abfd-4bed644f7ce0</guid>
+						<parentguid>0c48e0e2-8ad2-4a7f-a25e-69ee8e732f56</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>

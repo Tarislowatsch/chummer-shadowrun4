@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>e4e9be94-5ccd-430d-876e-54b7a09b8c6e</guid>
+				<parentguid />
 				<name>Team Zero Body Bag</name>
 				<name_english>Team Zero Body Bag</name_english>
 				<category>Armor</category>
@@ -2044,6 +2046,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>c51f909c-ce16-4af0-8076-7dbdba0fb042</guid>
+				<parentguid />
 				<name>Team Zero Body Bag</name>
 				<name_english>Team Zero Body Bag</name_english>
 				<category>Armor</category>
@@ -2064,6 +2068,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>24627d2b-c2a3-4909-b3e2-b936443a90ee</guid>
+				<parentguid />
 				<name>Team Zero Body Bag</name>
 				<name_english>Team Zero Body Bag</name_english>
 				<category>Armor</category>
@@ -2084,6 +2090,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>3364d75b-5c43-405d-a691-5cec296552a2</guid>
+				<parentguid />
 				<name>Camouflage Suit</name>
 				<name_english>Camouflage Suit</name_english>
 				<category>Armor</category>
@@ -2104,6 +2112,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>6e40e547-ba30-4f57-95c5-37ade8380168</guid>
+				<parentguid />
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2126,6 +2136,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>3a590633-9cd7-4050-9aff-6ac8d8fb9f84</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2163,6 +2175,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>f50c073a-082a-49c8-8d41-14500e6359b2</guid>
+				<parentguid />
 				<name>Ares HVAR</name>
 				<name_english>Ares HVAR</name_english>
 				<category>Assault Rifles</category>
@@ -2187,6 +2201,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>8c0c7930-9dfd-4f62-b71b-58a28e665e0e</guid>
+						<parentguid>f50c073a-082a-49c8-8d41-14500e6359b2</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2200,6 +2216,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>016b59a0-712d-473b-9e49-55275532b9b3</guid>
+						<parentguid>f50c073a-082a-49c8-8d41-14500e6359b2</parentguid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2215,6 +2233,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>b3fb9850-a15d-4d85-9b3a-f788b394808c</guid>
+						<parentguid>f50c073a-082a-49c8-8d41-14500e6359b2</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2243,6 +2263,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4aa3b9ae-64d2-4c34-83b6-a4b528078763</guid>
+				<parentguid />
 				<name>Colt M24A3 Water Carbine</name>
 				<name_english>Colt M24A3 Water Carbine</name_english>
 				<category>Submachine Guns</category>
@@ -2267,6 +2289,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>de0f66d1-2511-4f7d-a8a4-fea3b9fd5510</guid>
+						<parentguid>4aa3b9ae-64d2-4c34-83b6-a4b528078763</parentguid>
 						<name>Foregrip</name>
 						<slots>1</slots>
 						<avail>0</avail>
@@ -2280,6 +2304,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>e6a02b91-b39a-4ae6-9afe-86e93a3e5c9d</guid>
+						<parentguid>4aa3b9ae-64d2-4c34-83b6-a4b528078763</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2293,6 +2319,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>f702209d-d85a-44b7-8d1b-d547963db29a</guid>
+						<parentguid>4aa3b9ae-64d2-4c34-83b6-a4b528078763</parentguid>
 						<name>Sling</name>
 						<slots>0</slots>
 						<avail>0</avail>
@@ -2321,6 +2349,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>e4120220-cb51-4890-b7a9-8f521bc6e1df</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2345,6 +2375,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>fa7da5d9-cdda-4c72-b343-0d0bd76c2cf8</guid>
+						<parentguid>e4120220-cb51-4890-b7a9-8f521bc6e1df</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2373,6 +2405,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>8d812a12-fca4-4aac-a700-566e3d9e5785</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2412,6 +2446,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>f9e8c55f-40d1-4ba6-9ee7-bd9c9ce96452</guid>
+				<parentguid />
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2432,6 +2468,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>cd4d72c5-6a3d-426c-9d62-1f4f91831330</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2450,6 +2488,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>79583559-4875-4388-af2a-f4291ffd1458</guid>
+						<parentguid>cd4d72c5-6a3d-426c-9d62-1f4f91831330</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2470,6 +2510,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>87d1ab03-e5cd-43c6-a68c-00bad8144c1a</guid>
+						<parentguid>cd4d72c5-6a3d-426c-9d62-1f4f91831330</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2490,6 +2532,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>73f95294-b6d6-496c-8c27-7ddbab7e72b6</guid>
+						<parentguid>cd4d72c5-6a3d-426c-9d62-1f4f91831330</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2510,6 +2554,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>12af50ff-921f-4244-a15d-96f66b02a5b5</guid>
+						<parentguid>cd4d72c5-6a3d-426c-9d62-1f4f91831330</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2530,6 +2576,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>ca5db208-64ab-477f-9ca1-fc9d1d6bdb6e</guid>
+						<parentguid>cd4d72c5-6a3d-426c-9d62-1f4f91831330</parentguid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2553,6 +2601,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>624ea9ee-af76-493e-bcc8-0fd49635f168</guid>
+				<parentguid />
 				<name>Cerebral Booster</name>
 				<category>Cultured</category>
 				<ess>0.2</ess>
@@ -2573,6 +2623,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>2076e851-01fe-42a6-87c8-2ba6d0087be4</guid>
+				<parentguid />
 				<name>Control Rig</name>
 				<category>Headware</category>
 				<ess>0.5</ess>
@@ -2593,6 +2645,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>725f8363-ea42-4347-b678-265448c3d655</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2613,6 +2667,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>54f22182-ef49-4716-aa26-832be8c04ae1</guid>
+				<parentguid />
 				<name>Internal Air Tank</name>
 				<category>Bodyware</category>
 				<ess>0.25</ess>
@@ -2633,6 +2689,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>88a1e2cf-498d-4661-8b6e-5fda53c15d5a</guid>
+				<parentguid />
 				<name>Extended Volume</name>
 				<category>Basic</category>
 				<ess>0.3</ess>
@@ -2653,6 +2711,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>e3c29d6b-aa34-492b-974e-908497d36f0d</guid>
+				<parentguid />
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2673,6 +2733,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>aac66467-411d-493c-bfbf-173ab4207ba7</guid>
+				<parentguid />
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>1</ess>
@@ -2696,6 +2758,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>4d766605-2295-497d-ad3d-b77a5211c210</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2717,6 +2781,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>03388d91-5835-4077-a8c6-92f98d346835</guid>
+				<parentguid />
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -2751,6 +2817,8 @@
 				<active>True</active>
 				<children>
 					<gear>
+						<guid>861c16af-4415-4ba5-abd5-0eb3739d2398</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -2780,6 +2848,8 @@
 						<system>0</system>
 						<children>
 							<gear>
+								<guid>63b66b8b-79a8-4b75-8d8a-10f18cabd02f</guid>
+								<parentguid>861c16af-4415-4ba5-abd5-0eb3739d2398</parentguid>
 								<name>Firewall 5</name>
 								<name_english>Firewall 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2811,6 +2881,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>74753197-c39c-4822-a4f5-feed0a9e44f9</guid>
+								<parentguid>861c16af-4415-4ba5-abd5-0eb3739d2398</parentguid>
 								<name>System 5</name>
 								<name_english>System 5</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2845,6 +2917,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>edb04c89-8172-4a55-8539-0a87b21b2c47</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Sim Module (Hot)</name>
 						<name_english>Sim Module (Hot)</name_english>
 						<category>Commlink Accessories</category>
@@ -2876,6 +2950,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>f69bba94-f03e-46ff-9029-ddef727e06ee</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Analyze</name>
 						<name_english>Analyze</name_english>
 						<category>Matrix Programs</category>
@@ -2905,6 +2981,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>c473191d-4310-4beb-aaf0-57c370ed534d</guid>
+								<parentguid>f69bba94-f03e-46ff-9029-ddef727e06ee</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -2936,6 +3014,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>8bc26049-51e5-495f-89de-ed8125d756e2</guid>
+								<parentguid>f69bba94-f03e-46ff-9029-ddef727e06ee</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -2970,6 +3050,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>112f365e-a468-4d18-b7ca-b5e5d3b397b7</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Armor</name>
 						<name_english>Armor</name_english>
 						<category>Matrix Programs</category>
@@ -2999,6 +3081,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>f395249d-7445-42ef-bf9e-5c788706bf32</guid>
+								<parentguid>112f365e-a468-4d18-b7ca-b5e5d3b397b7</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3030,6 +3114,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>ebba24dc-5e96-41fb-9526-b7e9404a9bc6</guid>
+								<parentguid>112f365e-a468-4d18-b7ca-b5e5d3b397b7</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3064,6 +3150,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>51f6e108-fcc5-47c9-a0eb-0398bb6cbc58</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Attack</name>
 						<name_english>Attack</name_english>
 						<category>Matrix Programs</category>
@@ -3093,6 +3181,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>326f5a0d-1008-4039-8b5c-b0a2e96fc7a7</guid>
+								<parentguid>51f6e108-fcc5-47c9-a0eb-0398bb6cbc58</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3124,6 +3214,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>9ad00d07-4eba-4f95-8149-b64efc0f8350</guid>
+								<parentguid>51f6e108-fcc5-47c9-a0eb-0398bb6cbc58</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3158,6 +3250,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>01a50bf8-8376-459c-a857-acb445d31c67</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Biofeedback Filter</name>
 						<name_english>Biofeedback Filter</name_english>
 						<category>Matrix Programs</category>
@@ -3187,6 +3281,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>fec56dcd-35c5-4b7e-bb26-7fe5453c794d</guid>
+								<parentguid>01a50bf8-8376-459c-a857-acb445d31c67</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3218,6 +3314,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>456d0208-625e-414e-9c52-2eb9b2692a29</guid>
+								<parentguid>01a50bf8-8376-459c-a857-acb445d31c67</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3252,6 +3350,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>75f6bb3c-4cfa-48d4-9d62-8330782d2adc</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Browse</name>
 						<name_english>Browse</name_english>
 						<category>Matrix Programs</category>
@@ -3281,6 +3381,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>ced0f978-682f-4f59-a9d9-02381c23d45e</guid>
+								<parentguid>75f6bb3c-4cfa-48d4-9d62-8330782d2adc</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3312,6 +3414,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>01578209-8fc7-48d3-997f-73f42b7c769c</guid>
+								<parentguid>75f6bb3c-4cfa-48d4-9d62-8330782d2adc</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3346,6 +3450,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>463c5587-a270-42ab-9a5c-dd03ab4553cf</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Command</name>
 						<name_english>Command</name_english>
 						<category>Matrix Programs</category>
@@ -3375,6 +3481,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>08797983-ea34-4ef9-b02a-b0e04d166e49</guid>
+								<parentguid>463c5587-a270-42ab-9a5c-dd03ab4553cf</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3406,6 +3514,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>a92b38ac-1c00-44ab-8348-8dbe2ecb08e9</guid>
+								<parentguid>463c5587-a270-42ab-9a5c-dd03ab4553cf</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3440,6 +3550,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>5e361b79-bc52-4578-a9c7-fcd5809106c1</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Data Bomb</name>
 						<name_english>Data Bomb</name_english>
 						<category>Matrix Programs</category>
@@ -3469,6 +3581,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>f2c8b885-3f9e-49eb-92c3-9c957ae1512d</guid>
+								<parentguid>5e361b79-bc52-4578-a9c7-fcd5809106c1</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3500,6 +3614,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>1b0bcd60-2cb0-4fb2-abca-e34125299b54</guid>
+								<parentguid>5e361b79-bc52-4578-a9c7-fcd5809106c1</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3534,6 +3650,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>c97c646b-daba-4f3e-8f65-02068f3dc880</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Decrypt</name>
 						<name_english>Decrypt</name_english>
 						<category>Matrix Programs</category>
@@ -3563,6 +3681,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>f5af8465-6581-45c6-af0f-23ea7e837c7d</guid>
+								<parentguid>c97c646b-daba-4f3e-8f65-02068f3dc880</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3594,6 +3714,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>4bb7c855-9d51-4d23-b329-38d833cd04f6</guid>
+								<parentguid>c97c646b-daba-4f3e-8f65-02068f3dc880</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3628,6 +3750,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>bb5c1b45-3df3-4875-b964-c03b64b20d17</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Edit</name>
 						<name_english>Edit</name_english>
 						<category>Matrix Programs</category>
@@ -3657,6 +3781,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>54d4b4ab-50c6-49ad-951d-f614548f3b62</guid>
+								<parentguid>bb5c1b45-3df3-4875-b964-c03b64b20d17</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3688,6 +3814,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>e9bf1860-9949-4420-88ed-7f86da89316a</guid>
+								<parentguid>bb5c1b45-3df3-4875-b964-c03b64b20d17</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3722,6 +3850,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>0663cb61-c74c-4571-abea-2e69688db6b3</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Exploit</name>
 						<name_english>Exploit</name_english>
 						<category>Matrix Programs</category>
@@ -3751,6 +3881,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>b1678152-b1fc-443f-83f0-8a520995ef92</guid>
+								<parentguid>0663cb61-c74c-4571-abea-2e69688db6b3</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3782,6 +3914,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>8893dac6-5350-4666-b174-5ba24996d581</guid>
+								<parentguid>0663cb61-c74c-4571-abea-2e69688db6b3</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3816,6 +3950,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>969dbc26-bc32-4736-abda-b9aa75056aec</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Scan</name>
 						<name_english>Scan</name_english>
 						<category>Matrix Programs</category>
@@ -3845,6 +3981,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>8e280c1d-dd72-4193-88bd-bd9a398686f6</guid>
+								<parentguid>969dbc26-bc32-4736-abda-b9aa75056aec</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3876,6 +4014,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>fd1b08b2-2ac6-4d87-863b-947ef09c2859</guid>
+								<parentguid>969dbc26-bc32-4736-abda-b9aa75056aec</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3910,6 +4050,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>d2a25a96-11a9-41cf-97bf-cd0bdff80c21</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Spoof</name>
 						<name_english>Spoof</name_english>
 						<category>Matrix Programs</category>
@@ -3939,6 +4081,8 @@
 						<page>234</page>
 						<children>
 							<gear>
+								<guid>4cc4e454-0c1f-4347-8e43-7b3d64119afa</guid>
+								<parentguid>d2a25a96-11a9-41cf-97bf-cd0bdff80c21</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3970,6 +4114,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>924ff67f-45d4-4a3b-83f7-e4d127aa9630</guid>
+								<parentguid>d2a25a96-11a9-41cf-97bf-cd0bdff80c21</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4004,6 +4150,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>4fb20565-9627-4a97-94ca-2e52ef8e1319</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Stealth</name>
 						<name_english>Stealth</name_english>
 						<category>Matrix Programs</category>
@@ -4033,6 +4181,8 @@
 						<page>234</page>
 						<children>
 							<gear>
+								<guid>5d0367d2-b878-440b-a687-994ffe48ddcc</guid>
+								<parentguid>4fb20565-9627-4a97-94ca-2e52ef8e1319</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4064,6 +4214,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>6b088a4f-3cee-4791-9c8a-ce172dcf3945</guid>
+								<parentguid>4fb20565-9627-4a97-94ca-2e52ef8e1319</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4098,6 +4250,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>2e71cfba-3f7a-4687-84f1-f8e4e98fce89</guid>
+						<parentguid>03388d91-5835-4077-a8c6-92f98d346835</parentguid>
 						<name>Track</name>
 						<name_english>Track</name_english>
 						<category>Matrix Programs</category>
@@ -4127,6 +4281,8 @@
 						<page>234</page>
 						<children>
 							<gear>
+								<guid>487cefd8-d18b-4c8d-8ae3-9622295070ba</guid>
+								<parentguid>2e71cfba-3f7a-4687-84f1-f8e4e98fce89</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -4158,6 +4314,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>ae778a1e-db1b-437b-b178-f40464761ade</guid>
+								<parentguid>2e71cfba-3f7a-4687-84f1-f8e4e98fce89</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -4195,6 +4353,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>68a30c00-0ffa-4fc1-8a6a-bbc901e9f00b</guid>
+				<parentguid />
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -4226,6 +4386,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>722b07ef-62f3-4c26-8c7e-e83000ffcbe2</guid>
+				<parentguid />
 				<name>OXSYS Artificial Gill</name>
 				<name_english>OXSYS Artificial Gill</name_english>
 				<category>Underwater Gear</category>
@@ -4257,6 +4419,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e3753742-1f64-4e3a-b50e-c40661a42433</guid>
+				<parentguid />
 				<name>Smart Jammer, Directional</name>
 				<name_english>Smart Jammer, Directional</name_english>
 				<category>Miscellaneous Electronics</category>
@@ -4288,6 +4452,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>494b1513-764c-4ae1-ad7f-0a824de4cfc9</guid>
+				<parentguid />
 				<name>Smart Pouch System, Ammunition Pouch</name>
 				<name_english>Smart Pouch System, Ammunition Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -4319,6 +4485,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ed1a2e09-7d70-41ea-ae47-5691d20bcc32</guid>
+				<parentguid />
 				<name>Smart Pouch System, Combat Load Vest</name>
 				<name_english>Smart Pouch System, Combat Load Vest</name_english>
 				<category>Odds and Ends</category>
@@ -4350,6 +4518,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f8b4ee79-9198-4392-9fba-06fb61e7669f</guid>
+				<parentguid />
 				<name>Smart Pouch System, Ration Pouch</name>
 				<name_english>Smart Pouch System, Ration Pouch</name_english>
 				<category>Odds and Ends</category>
@@ -4381,6 +4551,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a5129e59-442f-488a-b09c-623e817d1261</guid>
+				<parentguid />
 				<name>Smart Pouch System, Smart Canteen</name>
 				<name_english>Smart Pouch System, Smart Canteen</name_english>
 				<category>Odds and Ends</category>
@@ -4412,6 +4584,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5c3a28d5-f3bf-4990-8665-c5183f44586b</guid>
+				<parentguid />
 				<name>Subvocal Microphone</name>
 				<name_english>Subvocal Microphone</name_english>
 				<category>Commlink Accessories</category>
@@ -4443,6 +4617,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>84caf048-200c-4d29-8044-91b754885045</guid>
+				<parentguid />
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>
@@ -4477,6 +4653,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5cb81a3a-29db-4172-b19a-1245161c6ad5</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -4508,6 +4686,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f67bffaa-9178-42a1-b35a-f0db71809836</guid>
+				<parentguid />
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>
@@ -4542,6 +4722,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>6c77381e-f349-4467-9477-edc82767c575</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -4573,6 +4755,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>45d4d654-33b2-492c-a38a-7b9eb9846b4d</guid>
+				<parentguid />
 				<name>Ammo: APDS</name>
 				<name_english>Ammo: APDS</name_english>
 				<category>Ammunition</category>

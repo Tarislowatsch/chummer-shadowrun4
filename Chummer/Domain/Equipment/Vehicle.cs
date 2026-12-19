@@ -562,7 +562,7 @@ namespace Chummer
 			objWriter.WriteElementString("homenode", _blnHomeNode.ToString());
 			objWriter.WriteStartElement("mods");
 			foreach (VehicleMod objMod in _lstVehicleMods)
-				objMod.Print(objWriter);
+				objMod.Print(objWriter, InternalId);
 			objWriter.WriteEndElement();
 			objWriter.WriteStartElement("gears");
 			foreach (Gear objGear in _lstGear)
@@ -572,23 +572,23 @@ namespace Chummer
 				{
 					Commlink objCommlink = new Commlink(_objCharacter);
 					objCommlink = (Commlink)objGear;
-					objCommlink.Print(objWriter);
+					objCommlink.Print(objWriter, InternalId);
 				}
 				else if (objGear.GetType() == typeof(OperatingSystem))
 				{
 					OperatingSystem objOperatinSystem = new OperatingSystem(_objCharacter);
 					objOperatinSystem = (OperatingSystem)objGear;
-					objOperatinSystem.Print(objWriter);
+					objOperatinSystem.Print(objWriter, InternalId);
 				}
 				else
 				{
-					objGear.Print(objWriter);
+					objGear.Print(objWriter, InternalId);
 				}
 			}
 			objWriter.WriteEndElement();
 			objWriter.WriteStartElement("weapons");
 			foreach (Weapon objWeapon in _lstWeapons)
-				objWeapon.Print(objWriter);
+				objWeapon.Print(objWriter, InternalId);
 			objWriter.WriteEndElement();
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();

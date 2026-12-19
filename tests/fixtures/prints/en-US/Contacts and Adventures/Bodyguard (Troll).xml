@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2118,6 +2118,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>8f237e36-ddd0-4f96-bae3-ef40d878e754</guid>
+				<parentguid />
 				<name>Cybereyes Basic System Rating 2</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2136,6 +2138,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>c397fffe-b2a1-40c3-8335-cc1ebf8b2447</guid>
+						<parentguid>8f237e36-ddd0-4f96-bae3-ef40d878e754</parentguid>
 						<name>Eye Recording Unit</name>
 						<category />
 						<ess>0.1</ess>
@@ -2156,6 +2160,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>46756919-7153-4edb-9863-2ac85fd6e09a</guid>
+						<parentguid>8f237e36-ddd0-4f96-bae3-ef40d878e754</parentguid>
 						<name>Image Link</name>
 						<category />
 						<ess>0.1</ess>
@@ -2176,6 +2182,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>06e2144b-72d3-45d4-b7e6-37412c302d66</guid>
+						<parentguid>8f237e36-ddd0-4f96-bae3-ef40d878e754</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2196,6 +2204,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>78487c58-d061-42d1-87ee-bb331e44179b</guid>
+						<parentguid>8f237e36-ddd0-4f96-bae3-ef40d878e754</parentguid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2216,6 +2226,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>468b0da7-f16c-4a74-81fb-9bbfdba3ae4b</guid>
+						<parentguid>8f237e36-ddd0-4f96-bae3-ef40d878e754</parentguid>
 						<name>Vision Magnification</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2239,6 +2251,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>a2277b11-bff1-4446-b222-88d1d5ed68f6</guid>
+				<parentguid />
 				<name>Wired Reflexes Rating 1</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2259,6 +2273,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>04e63635-e779-4821-88e5-0ff8affa1d94</guid>
+				<parentguid />
 				<name>Orthoskin</name>
 				<category>Basic</category>
 				<ess>0.75</ess>

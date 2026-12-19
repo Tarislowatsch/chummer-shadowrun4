@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2025,6 +2025,8 @@
 		<spells />
 		<powers>
 			<power>
+				<guid>49720fdd-39cb-4760-923d-4debca36f65d</guid>
+				<parentguid />
 				<name>Astral Perception</name>
 				<extra />
 				<pointsperlevel>1</pointsperlevel>
@@ -2035,6 +2037,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>d8d8d34e-669c-4898-a76d-31c7f8cc0d2a</guid>
+				<parentguid />
 				<name>Critical Strike</name>
 				<extra />
 				<pointsperlevel>0.25</pointsperlevel>
@@ -2045,6 +2049,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>0fc85165-f78f-410c-8499-c458902732cc</guid>
+				<parentguid />
 				<name>Elemental Strike</name>
 				<extra>Electricity</extra>
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2055,6 +2061,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>c4f89593-d5fb-44e6-8a6e-4e90891fc9c7</guid>
+				<parentguid />
 				<name>Improved Reflexes 2</name>
 				<extra />
 				<pointsperlevel>2.5</pointsperlevel>
@@ -2065,6 +2073,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>a4b8c2d5-e565-4399-8868-e3ae67ee55ed</guid>
+				<parentguid />
 				<name>Killing Hands</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2075,6 +2085,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>09bafef8-3c35-4dad-b2a6-f524f1fb48d4</guid>
+				<parentguid />
 				<name>Motion Sense</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2085,6 +2097,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>db450ccb-d455-4acb-a507-f353d662053f</guid>
+				<parentguid />
 				<name>Mystic Armor</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2095,6 +2109,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>76d58ec9-c16a-4451-8d3b-05bad6369e14</guid>
+				<parentguid />
 				<name>Pain Resistance</name>
 				<extra />
 				<pointsperlevel>0.5</pointsperlevel>
@@ -2105,6 +2121,8 @@
 				<notes />
 			</power>
 			<power>
+				<guid>5a2e13ef-8c05-414f-aa48-f066fea330f6</guid>
+				<parentguid />
 				<name>Smashing Blow</name>
 				<extra />
 				<pointsperlevel>1</pointsperlevel>
@@ -2121,6 +2139,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>87e943d3-9d0e-4875-88be-add181ae4a61</guid>
+				<parentguid />
 				<name>Full Body Armor</name>
 				<name_english>Full Body Armor</name_english>
 				<category>Armor</category>
@@ -2143,6 +2163,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>4c4dbde6-6d38-49f4-9cde-f1d46b5e1be2</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2180,6 +2202,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>bc532b70-54d8-4efe-8232-ad5f0825dd50</guid>
+				<parentguid />
 				<name>Ares Alpha</name>
 				<name_english>Ares Alpha</name_english>
 				<category>Assault Rifles</category>
@@ -2204,6 +2228,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>b33cc5d1-957b-4ac4-86e3-2654e0d136a0</guid>
+						<parentguid>bc532b70-54d8-4efe-8232-ad5f0825dd50</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2217,6 +2243,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>6ced9b1d-d4f7-4c7b-bbc8-6679124f83ed</guid>
+						<parentguid>bc532b70-54d8-4efe-8232-ad5f0825dd50</parentguid>
 						<name>Additional Clip</name>
 						<slots>2</slots>
 						<avail>10R</avail>
@@ -2248,6 +2276,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>4175c40b-0114-4058-b429-40bedffeface</guid>
+				<parentguid />
 				<name>Adept</name>
 				<extra />
 				<bp>5</bp>
@@ -2259,6 +2289,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>2f85cb24-15cc-42da-8a5f-1ce14706becb</guid>
+				<parentguid />
 				<name>Infected: Vampire</name>
 				<extra />
 				<bp>100</bp>
@@ -2270,6 +2302,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>54d4b050-cf24-4d47-b6ea-8783267ec09f</guid>
+				<parentguid />
 				<name>Distinctive Style</name>
 				<extra />
 				<bp>0</bp>
@@ -2283,6 +2317,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>eaae9ba1-1db4-48d7-9f8e-782d155a1f05</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2304,6 +2340,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>f0fbb3f1-d9da-4c48-85fd-63c5a1d94f7b</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2338,6 +2376,8 @@
 		<vehicles />
 		<metamagics>
 			<metamagic>
+				<guid>50fae605-b140-4c27-ba40-043b7336d11c</guid>
+				<parentguid />
 				<name>Adept Centering</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -2345,6 +2385,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>64683344-97d2-4753-abc3-b970b54cac3c</guid>
+				<parentguid />
 				<name>Flexible Signature</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -2352,6 +2394,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>4be8885d-65e9-40b5-94c2-8d508f033bf7</guid>
+				<parentguid />
 				<name>Masking</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -2359,6 +2403,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>0be0fb5e-3888-4d40-ac9b-a7179264aa3a</guid>
+				<parentguid />
 				<name>Somatic Control</name>
 				<source>SM</source>
 				<page>58</page>
@@ -2368,6 +2414,8 @@
 		</metamagics>
 		<critterpowers>
 			<critterpower>
+				<guid>63689fe4-8ccd-4611-9743-00c16c321a66</guid>
+				<parentguid />
 				<name>Enhanced Senses</name>
 				<extra>Hearing, Smell, Thermographic Vision</extra>
 				<category>Mundane</category>
@@ -2380,6 +2428,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>3dd8a7df-e58b-432f-9e1b-a8a9a2131b4f</guid>
+				<parentguid />
 				<name>Essence Drain</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2392,6 +2442,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>aa5483d3-80b8-4676-b42f-47dd90854da4</guid>
+				<parentguid />
 				<name>Immunity</name>
 				<extra>Age, Pathogens, Toxins</extra>
 				<category>Paranormal</category>
@@ -2404,6 +2456,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>1c39004b-95a0-4585-ac55-042e32747858</guid>
+				<parentguid />
 				<name>Infection</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2416,6 +2470,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>0740d183-25e6-4031-b67e-08fe1964ddb5</guid>
+				<parentguid />
 				<name>Mist Form</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2428,6 +2484,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>b95b6531-ce7e-4a60-b068-39b945120360</guid>
+				<parentguid />
 				<name>Natural Weapon</name>
 				<extra>Bite: (STR/2+1)P, AP 0, -1 Reach</extra>
 				<category>Mundane</category>
@@ -2440,6 +2498,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>9675daab-8bb1-42bc-859f-71333320cf4f</guid>
+				<parentguid />
 				<name>Regeneration</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2452,6 +2512,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>6a93b909-02e2-4301-a0ac-bcf69e1a5fc8</guid>
+				<parentguid />
 				<name>Allergy</name>
 				<extra>Sunlight, Moderate</extra>
 				<category>Weakness</category>
@@ -2464,6 +2526,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>8e208ff1-451d-4aec-8137-74e5d2983255</guid>
+				<parentguid />
 				<name>Allergy</name>
 				<extra>Wood, Severe</extra>
 				<category>Weakness</category>
@@ -2476,6 +2540,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>f52e6ab8-31ef-474d-825d-c3345c6f16a5</guid>
+				<parentguid />
 				<name>Dietary Requirement</name>
 				<extra>Metahuman Blood</extra>
 				<category>Weakness</category>
@@ -2488,6 +2554,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>2365a4cb-887f-47e9-9d0e-5145ae737837</guid>
+				<parentguid />
 				<name>Essence Loss</name>
 				<extra />
 				<category>Weakness</category>
@@ -2500,6 +2568,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>176140c7-dce2-4cab-addb-9b22423d9d29</guid>
+				<parentguid />
 				<name>Induced Dormancy</name>
 				<extra>Lack of Air</extra>
 				<category>Weakness</category>

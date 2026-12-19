@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2323,6 +2323,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>1f9f6ffd-f55e-4856-ac6a-b1cb120c5ff0</guid>
+				<parentguid />
 				<name>Form-Fitting Full-Body Suit</name>
 				<name_english>Form-Fitting Full-Body Suit</name_english>
 				<category>Armor</category>
@@ -2345,6 +2347,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>9b52ca2f-db60-488a-abb1-9821abbb49ac</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2382,6 +2386,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>7ca52edd-dbbc-44d5-94a9-721f2c1dcbb9</guid>
+				<parentguid />
 				<name>Walther PB-120</name>
 				<name_english>Walther PB-120</name_english>
 				<category>Light Pistols</category>
@@ -2419,6 +2425,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>fe698fc1-6de3-439b-a7df-7f02cf246878</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2458,6 +2466,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>2b618769-908d-46e2-8e90-b40e9a166d98</guid>
+				<parentguid />
 				<name>Control Rig</name>
 				<category>Headware</category>
 				<ess>0.5</ess>
@@ -2478,6 +2488,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>26c48341-2249-4688-bf3e-6560a3b60b9c</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2498,6 +2510,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>28f96ddf-ad87-4eb9-89d1-e71144fcb4c4</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.9</ess>
@@ -2520,6 +2534,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>fb46bd42-496a-46f6-84a0-6770498c4f89</guid>
+				<parentguid />
 				<name>Thermographic Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2533,6 +2549,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>20b9c222-f119-462f-9697-0807fa5c08c6</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2554,6 +2572,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>1a98ac05-bde3-4b02-9512-382df2821e33</guid>
+				<parentguid />
 				<name>Custom Commlink</name>
 				<name_english>Custom Commlink</name_english>
 				<category>Commlink</category>
@@ -2588,6 +2608,8 @@
 				<active>True</active>
 				<children>
 					<gear>
+						<guid>385764c8-4725-42ac-af29-61b1b3b00b19</guid>
+						<parentguid>1a98ac05-bde3-4b02-9512-382df2821e33</parentguid>
 						<name>Custom Commlink OS</name>
 						<name_english>Custom Commlink OS</name_english>
 						<category>Commlink Operating System</category>
@@ -2617,6 +2639,8 @@
 						<system>0</system>
 						<children>
 							<gear>
+								<guid>b1378a89-8594-4382-a2e7-c914e3743693</guid>
+								<parentguid>385764c8-4725-42ac-af29-61b1b3b00b19</parentguid>
 								<name>Firewall 6</name>
 								<name_english>Firewall 6</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2648,6 +2672,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>9ac5455e-240a-4b38-8372-bf6f9a0e1b41</guid>
+								<parentguid>385764c8-4725-42ac-af29-61b1b3b00b19</parentguid>
 								<name>System 6</name>
 								<name_english>System 6</name_english>
 								<category>Commlink Operating System Upgrade</category>
@@ -2682,6 +2708,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>38b109c0-f363-42c0-8b03-ad88b50545b3</guid>
+						<parentguid>1a98ac05-bde3-4b02-9512-382df2821e33</parentguid>
 						<name>Sim Module (Hot)</name>
 						<name_english>Sim Module (Hot)</name_english>
 						<category>Commlink Accessories</category>
@@ -2716,6 +2744,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>02401361-3ac0-43f1-899a-c31c988d6e44</guid>
+				<parentguid />
 				<name>Medkit</name>
 				<name_english>Medkit</name_english>
 				<category>Biotech</category>
@@ -2747,6 +2777,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>33c979a9-1ee5-4813-9cda-8f099388cab7</guid>
+				<parentguid />
 				<name>Survival Kit</name>
 				<name_english>Survival Kit</name_english>
 				<category>Camping and Survival Gear</category>
@@ -2778,6 +2810,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2705d67d-4aa1-4d5f-ae15-feb9a67de34a</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

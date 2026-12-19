@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2025,6 +2025,8 @@
 		<contacts />
 		<spells>
 			<spell>
+				<guid>9235fb83-2276-46ff-8eb6-836fcfca3840</guid>
+				<parentguid />
 				<name>Antidote</name>
 				<descriptors />
 				<category>Health</category>
@@ -2039,6 +2041,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>82e1b846-91c9-4949-a34b-a4a2b216ecc3</guid>
+				<parentguid />
 				<name>Blast</name>
 				<descriptors>Indirect, Area</descriptors>
 				<category>Combat</category>
@@ -2053,6 +2057,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>02a676c0-9d1a-4ec0-b72b-54b168629180</guid>
+				<parentguid />
 				<name>Cure Disease</name>
 				<descriptors />
 				<category>Health</category>
@@ -2067,6 +2073,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>7eda00a4-2436-4b80-8e38-7534a57e636c</guid>
+				<parentguid />
 				<name>Firewater</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2081,6 +2089,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>49fc7765-4076-48e5-9cb5-9a72e3444d66</guid>
+				<parentguid />
 				<name>Flamethrower</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2095,6 +2105,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>7a8bdd9c-8b2b-49bb-9e9a-9deb3ae13661</guid>
+				<parentguid />
 				<name>Heal</name>
 				<descriptors />
 				<category>Health</category>
@@ -2109,6 +2121,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>11617c24-4bde-46bb-9b42-3fdb6134be9b</guid>
+				<parentguid />
 				<name>Manabolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2123,6 +2137,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>3742e4c6-37c7-474a-aa35-9337cf403268</guid>
+				<parentguid />
 				<name>Powerball</name>
 				<descriptors>Direct, Area</descriptors>
 				<category>Combat</category>
@@ -2172,6 +2188,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>a974af40-9c97-4bac-a761-a848afdd055f</guid>
+				<parentguid />
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2187,6 +2205,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>85aa22b4-2839-4224-a0e9-e100ae4c4836</guid>
+						<parentguid>a974af40-9c97-4bac-a761-a848afdd055f</parentguid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2206,6 +2226,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>9af368d7-315f-4984-b03f-55f9a32f4db2</guid>
+						<parentguid>a974af40-9c97-4bac-a761-a848afdd055f</parentguid>
 						<name>Chemical Seal</name>
 						<name_english>Chemical Seal</name_english>
 						<category>Chemical Seal</category>
@@ -2231,6 +2253,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>0b309255-4645-427c-972b-dacd8ece633f</guid>
+				<parentguid />
 				<name>Military Helmet</name>
 				<name_english>Military Helmet</name_english>
 				<category>Helmets and Shields</category>
@@ -2247,6 +2271,8 @@
 				<armormods />
 				<gears>
 					<gear>
+						<guid>a3a7537e-f31a-4d71-8dfc-c460495f4027</guid>
+						<parentguid>0b309255-4645-427c-972b-dacd8ece633f</parentguid>
 						<name>Camera</name>
 						<name_english>Camera</name_english>
 						<category>Sensor Functions</category>
@@ -2278,6 +2304,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>dae21ba9-5c2f-450f-bae3-6f3067255177</guid>
+						<parentguid>0b309255-4645-427c-972b-dacd8ece633f</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2309,6 +2337,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>c0675aa0-9f99-4037-a221-8c8acc2e8b4a</guid>
+						<parentguid>0b309255-4645-427c-972b-dacd8ece633f</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2340,6 +2370,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>e464714b-f327-4e16-85a9-a28cd7d05fdf</guid>
+						<parentguid>0b309255-4645-427c-972b-dacd8ece633f</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2378,6 +2410,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>5d807d96-ef4c-4899-8db3-4cbba6351aec</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2415,6 +2449,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4c50a3cb-b9e0-403a-bfcf-21ca269ccdb6</guid>
+				<parentguid />
 				<name>Cougar Fineblade Knife, Long</name>
 				<name_english>Cougar Fineblade Knife, Long</name_english>
 				<category>Blades</category>
@@ -2455,6 +2491,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>d8dd05fc-a416-4944-b930-37562e4d6dde</guid>
+				<parentguid />
 				<name>Thermographic Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2466,6 +2504,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>ab15f21c-500f-4f5e-b061-abad5dcf4fc0</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2479,6 +2519,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>597f27a2-543d-40d7-b01e-7648a7b6047b</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2500,6 +2542,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>a2ff8767-5d8c-47d0-bbb5-7a86dc85f984</guid>
+				<parentguid />
 				<name>Sustaining Focus (Health) (Bonded Foci)</name>
 				<name_english>Sustaining Focus (Health)</name_english>
 				<category>Foci</category>
@@ -2534,6 +2578,8 @@
 		<vehicles />
 		<metamagics>
 			<metamagic>
+				<guid>f50b1560-873f-47d1-9ff8-ca6f9bec1139</guid>
+				<parentguid />
 				<name>Centering</name>
 				<source>SR4</source>
 				<page>198</page>
@@ -2541,6 +2587,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>ced638d9-2f44-49d4-8213-c553d31c8425</guid>
+				<parentguid />
 				<name>Shielding</name>
 				<source>SR4</source>
 				<page>198</page>

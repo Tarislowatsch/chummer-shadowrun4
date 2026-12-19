@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2253,6 +2253,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>6c8616cc-7075-48a7-89ac-3726aa22b09c</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2275,6 +2277,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>e03e3315-1389-429f-8697-37b05447a0c9</guid>
+				<parentguid />
 				<name>Hammerli 620S</name>
 				<name_english>Hammerli 620S</name_english>
 				<category>Light Pistols</category>
@@ -2299,6 +2303,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>52d7aad8-0998-4da0-ae6c-a0b372e2e8ec</guid>
+						<parentguid>e03e3315-1389-429f-8697-37b05447a0c9</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2329,6 +2335,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>2cc95563-adee-4201-ac9b-35bc3c2585eb</guid>
+				<parentguid />
 				<name>Commlink</name>
 				<category />
 				<ess>0.2</ess>
@@ -2349,6 +2357,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>a636f742-e8b4-4151-be98-eb3b7cbd5ade</guid>
+				<parentguid />
 				<name>Control Rig</name>
 				<category />
 				<ess>0.5</ess>
@@ -2369,6 +2379,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>e9f8b876-def4-41c5-9dd1-41b4d2df7710</guid>
+				<parentguid />
 				<name>Cybereyes Basic System Rating 2</name>
 				<category />
 				<ess>0.3</ess>
@@ -2387,6 +2399,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>a8dfa562-73e9-449a-bfb1-79e9d39d78c5</guid>
+						<parentguid>e9f8b876-def4-41c5-9dd1-41b4d2df7710</parentguid>
 						<name>Eye Recording Unit</name>
 						<category />
 						<ess>0.1</ess>
@@ -2407,6 +2421,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>94be08ec-c991-499d-aa7d-e9fb71165d21</guid>
+						<parentguid>e9f8b876-def4-41c5-9dd1-41b4d2df7710</parentguid>
 						<name>Image Link</name>
 						<category />
 						<ess>0.1</ess>
@@ -2427,6 +2443,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>69bf2821-ebb6-47de-8174-4c8ece48be1a</guid>
+						<parentguid>e9f8b876-def4-41c5-9dd1-41b4d2df7710</parentguid>
 						<name>Low-Light Vision</name>
 						<category />
 						<ess>0.1</ess>
@@ -2447,6 +2465,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>e7bee5cb-73fb-4c1a-a52c-646ab352dde2</guid>
+						<parentguid>e9f8b876-def4-41c5-9dd1-41b4d2df7710</parentguid>
 						<name>Smartlink</name>
 						<category />
 						<ess>0.1</ess>
@@ -2467,6 +2487,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>ac75b3fc-62ff-4614-a6c4-bf2ec5c0329d</guid>
+						<parentguid>e9f8b876-def4-41c5-9dd1-41b4d2df7710</parentguid>
 						<name>Thermographic Vision</name>
 						<category />
 						<ess>0.1</ess>
@@ -2487,6 +2509,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>0dbdd4f3-cb83-43e8-ace1-2687b4239e4a</guid>
+						<parentguid>e9f8b876-def4-41c5-9dd1-41b4d2df7710</parentguid>
 						<name>Protective Covers</name>
 						<category />
 						<ess>0</ess>
@@ -2510,6 +2534,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>3cd4b431-54bf-4385-abbc-58a7fe17d52e</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category />
 				<ess>0.1</ess>
@@ -2530,6 +2556,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>6fe7ac14-a1cd-40f7-b1b7-1d173eadb4fa</guid>
+				<parentguid />
 				<name>Data Lock</name>
 				<category />
 				<ess>0.1</ess>
@@ -2550,6 +2578,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>778f0039-1a97-4107-b4dd-c9166c22d3cc</guid>
+				<parentguid />
 				<name>Enhanced Articulation</name>
 				<category />
 				<ess>0.3</ess>
@@ -2570,6 +2600,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>910fe763-5310-45e0-89e4-f1e8e2299f0c</guid>
+				<parentguid />
 				<name>Skin Pocket</name>
 				<category />
 				<ess>0.1</ess>
@@ -2590,6 +2622,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>39d1ea25-4727-4dfb-9a7b-eedabb3da663</guid>
+				<parentguid />
 				<name>Sleep Regulator</name>
 				<category />
 				<ess>0.15</ess>
@@ -2612,6 +2646,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>f61b841d-bbe9-4e85-a227-4b70cd6ec864</guid>
+				<parentguid />
 				<name>Uncouth</name>
 				<extra />
 				<bp>-20</bp>
@@ -2623,6 +2659,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>e183ea8c-d7d0-475e-8743-4d61183f9ce6</guid>
+				<parentguid />
 				<name>Codeslinger</name>
 				<extra />
 				<bp>10</bp>
@@ -2634,6 +2672,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>8179de60-ce96-4b06-80e9-2b4be3852079</guid>
+				<parentguid />
 				<name>Photographic Memory</name>
 				<extra />
 				<bp>10</bp>
@@ -2647,6 +2687,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2668,6 +2710,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>6c5efef9-7eba-4317-a0ff-a97be68095f1</guid>
+				<parentguid />
 				<name>Sony Emperor</name>
 				<name_english>Sony Emperor</name_english>
 				<category>Commlink</category>
@@ -2702,6 +2746,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>9f002023-63d8-4e43-b5d9-fddba2871f4c</guid>
+						<parentguid>6c5efef9-7eba-4317-a0ff-a97be68095f1</parentguid>
 						<name>Vector Xim</name>
 						<name_english>Vector Xim</name_english>
 						<category>Commlink Operating System</category>
@@ -2736,6 +2782,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>56525f73-4bea-4e1e-bcc4-08ebc0b94e3b</guid>
+				<parentguid />
 				<name>Sim Module (Hot)</name>
 				<name_english>Sim Module (Hot)</name_english>
 				<category>Commlink Accessories</category>
@@ -2767,6 +2815,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e984a41a-00ab-44d8-971d-7dfaa0dc1acd</guid>
+				<parentguid />
 				<name>Biometric Reader</name>
 				<name_english>Biometric Reader</name_english>
 				<category>Commlink Accessories</category>
@@ -2798,6 +2848,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2938e6aa-eb72-4997-a47c-ed4fe73acd89</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2829,6 +2881,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ff1582a9-8bdf-49fa-aff7-7ea75681ea38</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2860,6 +2914,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>45e04b52-5866-481f-9e17-b602c17d372e</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2891,6 +2947,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>eb6d44e7-5e8d-49f3-8c9a-7074a20586bf</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2922,6 +2980,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b7847550-bce3-4256-82d5-4038d80bec00</guid>
+				<parentguid />
 				<name>Subvocal Microphone</name>
 				<name_english>Subvocal Microphone</name_english>
 				<category>Commlink Accessories</category>
@@ -2953,6 +3013,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0c4f97c3-7cba-455c-a206-e3b07fb7ee41</guid>
+				<parentguid />
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2984,6 +3046,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b44d2aad-8234-4043-8752-e874b8fe4a4d</guid>
+				<parentguid />
 				<name>Armor</name>
 				<name_english>Armor</name_english>
 				<category>Matrix Programs</category>
@@ -3015,6 +3079,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ce41da42-5086-4dcc-a15c-57b5e653851b</guid>
+				<parentguid />
 				<name>Attack</name>
 				<name_english>Attack</name_english>
 				<category>Matrix Programs</category>
@@ -3046,6 +3112,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>b32ba442-f0ee-41d6-8b15-857528fd6718</guid>
+				<parentguid />
 				<name>Biofeedback Filter</name>
 				<name_english>Biofeedback Filter</name_english>
 				<category>Matrix Programs</category>
@@ -3077,6 +3145,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>9a4dd9bf-c82c-4ac8-aaa2-ccde5f15f9f4</guid>
+				<parentguid />
 				<name>Black Hammer</name>
 				<name_english>Black Hammer</name_english>
 				<category>Matrix Programs</category>
@@ -3108,6 +3178,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>6a9e27b5-e5ce-40ea-9924-17e68d80d444</guid>
+				<parentguid />
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -3139,6 +3211,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>08c5a719-f04f-48f8-931e-41e8cd915cbc</guid>
+				<parentguid />
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -3170,6 +3244,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>40f8d12b-8144-4132-a269-e3f661f2d51f</guid>
+				<parentguid />
 				<name>Data Bomb</name>
 				<name_english>Data Bomb</name_english>
 				<category>Matrix Programs</category>
@@ -3201,6 +3277,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>522a32a9-7439-40a7-bb41-0e0451a277db</guid>
+				<parentguid />
 				<name>Decrypt</name>
 				<name_english>Decrypt</name_english>
 				<category>Matrix Programs</category>
@@ -3232,6 +3310,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>22e97530-ac1b-4850-a40a-1bfcaa3262c9</guid>
+				<parentguid />
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -3263,6 +3343,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>998dc882-ceee-4cd3-8fb9-2b89bc842a78</guid>
+				<parentguid />
 				<name>Exploit</name>
 				<name_english>Exploit</name_english>
 				<category>Matrix Programs</category>
@@ -3294,6 +3376,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>023ae67d-18d4-4471-b95e-5a2d25c2d6af</guid>
+				<parentguid />
 				<name>Scan</name>
 				<name_english>Scan</name_english>
 				<category>Matrix Programs</category>
@@ -3325,6 +3409,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>cd0c8613-70a1-4e34-8bf1-0ebb447257aa</guid>
+				<parentguid />
 				<name>Spoof</name>
 				<name_english>Spoof</name_english>
 				<category>Matrix Programs</category>
@@ -3356,6 +3442,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>00f1dad0-f3d6-4e7d-abc7-5f67ecd51de4</guid>
+				<parentguid />
 				<name>Stealth</name>
 				<name_english>Stealth</name_english>
 				<category>Matrix Programs</category>
@@ -3387,6 +3475,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d73004dc-8784-4454-91ee-66c9690b63a8</guid>
+				<parentguid />
 				<name>Track</name>
 				<name_english>Track</name_english>
 				<category>Matrix Programs</category>
@@ -3418,6 +3508,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d8cb2165-2b70-4946-ac88-ad43c50cac97</guid>
+				<parentguid />
 				<name>VR Game</name>
 				<name_english>VR Game</name_english>
 				<category>Simsense</category>
@@ -3449,6 +3541,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>776310e2-1d8d-4505-a153-3509f9cfb5ea</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

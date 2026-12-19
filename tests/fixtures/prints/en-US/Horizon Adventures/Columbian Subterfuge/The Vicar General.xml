@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2025,6 +2025,8 @@
 		<contacts />
 		<spells>
 			<spell>
+				<guid>93c36e65-0fec-4383-b833-2e8c25968021</guid>
+				<parentguid />
 				<name>[Elemental] Wall (Limited)</name>
 				<descriptors>Environmental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2039,6 +2041,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>75e242ee-40b3-460a-8721-baea93dfc2fd</guid>
+				<parentguid />
 				<name>Heal</name>
 				<descriptors />
 				<category>Health</category>
@@ -2053,6 +2057,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>0a0d7fb6-fd44-4c65-856a-f0191bb35db9</guid>
+				<parentguid />
 				<name>Mass Agony (Limited)</name>
 				<descriptors>Realistic, Single-Sense, Area</descriptors>
 				<category>Illusion</category>
@@ -2067,6 +2073,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>80f3f452-01d8-416a-8c25-2fc1689707d8</guid>
+				<parentguid />
 				<name>Melt [Object]</name>
 				<descriptors>Indirect, Elemental</descriptors>
 				<category>Combat</category>
@@ -2081,6 +2089,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>5f5ce5bc-82ba-4c8c-844b-3bf5dc859029</guid>
+				<parentguid />
 				<name>Napalm (Limited)</name>
 				<descriptors>Indirect, Area, Elemental</descriptors>
 				<category>Combat</category>
@@ -2095,6 +2105,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>5544b31a-9aa4-4001-a422-b57336972746</guid>
+				<parentguid />
 				<name>One Less [Metatype/Species]</name>
 				<descriptors>Direct, Touch</descriptors>
 				<category>Combat</category>
@@ -2109,6 +2121,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>765fb51a-95d7-42dd-9563-fe838bb7377a</guid>
+				<parentguid />
 				<name>Powerbolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2149,6 +2163,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>b32e37e0-f88e-40b7-87e7-fb0497549bea</guid>
+				<parentguid />
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2164,6 +2180,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>ccf78e40-282e-48ef-9e16-288c48101689</guid>
+						<parentguid>b32e37e0-f88e-40b7-87e7-fb0497549bea</parentguid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2183,6 +2201,8 @@
 						<notes />
 					</armormod>
 					<armormod>
+						<guid>5141ce5c-77bd-450d-8224-80f5d1f2c8f8</guid>
+						<parentguid>b32e37e0-f88e-40b7-87e7-fb0497549bea</parentguid>
 						<name>Mobility Upgrade</name>
 						<name_english>Mobility Upgrade</name_english>
 						<category>Military Grade Armor</category>
@@ -2210,6 +2230,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>7a237b16-300e-44be-9e41-7f708a7bac4e</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2247,6 +2269,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>89bba6e6-b5be-4bf8-b855-fc909b2e2a24</guid>
+				<parentguid />
 				<name>Cougar Fineblade Knife, Long</name>
 				<name_english>Cougar Fineblade Knife, Long</name_english>
 				<category>Blades</category>
@@ -2271,6 +2295,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>6ae8b255-49b2-44bc-82aa-46d591bf7fa4</guid>
+						<parentguid>89bba6e6-b5be-4bf8-b855-fc909b2e2a24</parentguid>
 						<name>Weapon Focus</name>
 						<slots>0</slots>
 						<avail>0</avail>
@@ -2302,6 +2328,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>96237d22-880e-4f00-9894-22e82f8892f1</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2313,6 +2341,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>c7795c42-6757-4597-a5f1-ac7b1a76c97f</guid>
+				<parentguid />
 				<name>Mentor Spirit</name>
 				<extra>Thunderbird</extra>
 				<bp>5</bp>
@@ -2326,6 +2356,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>d7ca6310-6f14-447d-8884-bf76af4c3b43</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2347,6 +2379,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>21bee934-178d-4c35-99d3-d109205d8271</guid>
+				<parentguid />
 				<name>Blood Fetish</name>
 				<name_english>Blood Fetish</name_english>
 				<category>Fetishes</category>
@@ -2378,6 +2412,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>991d6560-15c1-4a6b-b503-58d139960315</guid>
+				<parentguid />
 				<name>Sustaining Focus (Health) (Bonded Foci)</name>
 				<name_english>Sustaining Focus (Health)</name_english>
 				<category>Foci</category>
@@ -2409,6 +2445,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>6f286ca9-5fa0-48a6-a6a7-7d6b39ba2d92</guid>
+				<parentguid />
 				<name>Weapon Focus (Bonded Foci)</name>
 				<name_english>Weapon Focus</name_english>
 				<category>Foci</category>
@@ -2443,6 +2481,8 @@
 		<vehicles />
 		<metamagics>
 			<metamagic>
+				<guid>ddb3f61f-54de-455c-9c3b-ae0ffd6773c0</guid>
+				<parentguid />
 				<name>Great Ritual</name>
 				<source>SM</source>
 				<page>57</page>
@@ -2450,6 +2490,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>20b4257f-16db-46f3-8bad-d779c4d87ddb</guid>
+				<parentguid />
 				<name>Invoking</name>
 				<source>SM</source>
 				<page>57</page>
@@ -2457,6 +2499,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>8e3929d9-315a-4fe9-9f5c-3b5392dc607b</guid>
+				<parentguid />
 				<name>Invoking Blood Spirits</name>
 				<source>SM</source>
 				<page>140</page>
@@ -2464,6 +2508,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>deb9329c-fc73-4ef9-93b0-2f761d035424</guid>
+				<parentguid />
 				<name>Reflecting</name>
 				<source>SM</source>
 				<page>61</page>
@@ -2471,6 +2517,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>0c7f7fae-704f-4639-91b3-88027f533dfd</guid>
+				<parentguid />
 				<name>Sacrifice</name>
 				<source>SM</source>
 				<page>140</page>
@@ -2478,6 +2526,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>974f8896-6eae-4de0-b0b7-6dea0392714f</guid>
+				<parentguid />
 				<name>Shielding</name>
 				<source>SR4</source>
 				<page>198</page>

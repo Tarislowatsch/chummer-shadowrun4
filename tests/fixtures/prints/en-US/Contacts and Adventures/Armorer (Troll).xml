@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2141,6 +2141,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>67ca9340-487c-4b8b-9c3f-904600d89d83</guid>
+				<parentguid />
 				<name>Olfactory Booster</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2161,6 +2163,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>844efd61-ec54-4c1c-babc-40ff24cf22e6</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.3</ess>
@@ -2181,6 +2185,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>d8714997-181f-41e2-a94b-c4c83e7e9f35</guid>
+				<parentguid />
 				<name>Smartlink</name>
 				<category>Eyeware</category>
 				<ess>0.1</ess>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2059,6 +2059,8 @@
 		</spirits>
 		<techprograms>
 			<techprogram>
+				<guid>ccb2c879-18f2-46c8-8a34-3a46ca9e52ed</guid>
+				<parentguid />
 				<name>Analyze</name>
 				<category>Common Use</category>
 				<rating>5</rating>
@@ -2070,6 +2072,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>631be69f-0cc7-4cce-86f9-e162105381d3</guid>
+				<parentguid />
 				<name>Armor</name>
 				<category>Hacking</category>
 				<rating>5</rating>
@@ -2081,6 +2085,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>98a7e06b-1790-4475-a2dd-84433ea7bba2</guid>
+				<parentguid />
 				<name>Browse</name>
 				<category>Common Use</category>
 				<rating>3</rating>
@@ -2092,6 +2098,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>214eafcb-3102-42c2-b992-ebd3e88d1cf9</guid>
+				<parentguid />
 				<name>Attack</name>
 				<category>Hacking</category>
 				<rating>6</rating>
@@ -2103,6 +2111,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>891fa280-96c1-4334-a4ab-034181993d01</guid>
+				<parentguid />
 				<name>Decrypt</name>
 				<category>Hacking</category>
 				<rating>6</rating>
@@ -2114,6 +2124,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>b5a2d562-c98f-4a63-b438-5fc8cd2e470b</guid>
+				<parentguid />
 				<name>Defuse</name>
 				<category>Hacking</category>
 				<rating>4</rating>
@@ -2125,6 +2137,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>0d6a8b26-74f2-458b-8445-9efa8a2ab277</guid>
+				<parentguid />
 				<name>Exploit</name>
 				<category>Hacking</category>
 				<rating>4</rating>
@@ -2136,6 +2150,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>bd649ec1-fef5-404f-a8e1-87b822fec1c2</guid>
+				<parentguid />
 				<name>Edit</name>
 				<category>Common Use</category>
 				<rating>4</rating>
@@ -2147,6 +2163,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>f8d29c59-d50c-4766-8b04-2f271b38a6f3</guid>
+				<parentguid />
 				<name>Scan</name>
 				<category>Common Use</category>
 				<rating>2</rating>
@@ -2158,6 +2176,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>7e13f31b-8a14-451c-8bb8-d694b58c0043</guid>
+				<parentguid />
 				<name>Stealth</name>
 				<category>Hacking</category>
 				<rating>5</rating>
@@ -2169,6 +2189,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>3ae48b06-31b3-452f-992a-2aa0ee7b527a</guid>
+				<parentguid />
 				<name>Track</name>
 				<category>Hacking</category>
 				<rating>5</rating>
@@ -2184,6 +2206,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>f851feb9-5928-40c6-a0a6-30ed5ec12b47</guid>
+				<parentguid />
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2199,6 +2223,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>41668f43-26ab-43be-a9b0-f420ce77b6fa</guid>
+						<parentguid>f851feb9-5928-40c6-a0a6-30ed5ec12b47</parentguid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2224,6 +2250,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>388b973b-5fdb-43a0-b838-73f5aa03c9b0</guid>
+				<parentguid />
 				<name>Military Helmet</name>
 				<name_english>Military Helmet</name_english>
 				<category>Helmets and Shields</category>
@@ -2240,6 +2268,8 @@
 				<armormods />
 				<gears>
 					<gear>
+						<guid>dc70f129-b247-4a45-90e0-8a018cbfedb5</guid>
+						<parentguid>388b973b-5fdb-43a0-b838-73f5aa03c9b0</parentguid>
 						<name>Camera</name>
 						<name_english>Camera</name_english>
 						<category>Sensor Functions</category>
@@ -2271,6 +2301,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>be005268-7cdc-46cf-bdfa-19ad454df37e</guid>
+						<parentguid>388b973b-5fdb-43a0-b838-73f5aa03c9b0</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2302,6 +2334,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>10559023-274c-4784-8a25-f6292b29ccf7</guid>
+						<parentguid>388b973b-5fdb-43a0-b838-73f5aa03c9b0</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2333,6 +2367,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>6c7da8da-7033-4f62-b35d-a86362c3d23c</guid>
+						<parentguid>388b973b-5fdb-43a0-b838-73f5aa03c9b0</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2371,6 +2407,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>f5566a19-b079-4e48-bb9b-d38ff0896cfc</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2411,6 +2449,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>44fff03b-6970-4e18-b7ed-2e0e0a9110b1</guid>
+				<parentguid />
 				<name>Exceptional Attribute</name>
 				<extra>LOG</extra>
 				<bp>20</bp>
@@ -2422,6 +2462,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>182c3f98-8068-4167-b834-dfcfbb56c392</guid>
+				<parentguid />
 				<name>Technomancer</name>
 				<extra />
 				<bp>5</bp>
@@ -2435,6 +2477,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>a70ba36d-b972-4479-a1dd-4964526c45f1</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2456,6 +2500,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f01</guid>
+				<parentguid />
 				<name>Living Persona</name>
 				<name_english>Living Persona</name_english>
 				<category>Commlink</category>
@@ -2490,6 +2536,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f02</guid>
+						<parentguid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f01</parentguid>
 						<name>Living Persona</name>
 						<name_english>Living Persona</name_english>
 						<category>Commlink Operating System</category>
@@ -2521,6 +2569,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f03</guid>
+						<parentguid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f01</parentguid>
 						<name>Biofeedback Filter</name>
 						<name_english>Biofeedback Filter</name_english>
 						<category>Living Persona Gear</category>
@@ -2558,6 +2608,8 @@
 		<vehicles />
 		<metamagics>
 			<metamagic>
+				<guid>ae66d8c5-e9bf-42c8-a3cc-1f85abeaccbf</guid>
+				<parentguid />
 				<name>Firewall Upgrade</name>
 				<source>SR4</source>
 				<page>243</page>
@@ -2565,6 +2617,8 @@
 				<notes />
 			</metamagic>
 			<metamagic>
+				<guid>0cf9d336-a674-4621-9b32-c5bc7505141e</guid>
+				<parentguid />
 				<name>Overclocking</name>
 				<source>SR4</source>
 				<page>244</page>

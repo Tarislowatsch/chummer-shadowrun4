@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2120,6 +2120,8 @@ The CDQ isn't the enemy. A richer nation is a better nation, and contrary to wha
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>81310a10-ef0b-4c2e-b868-ac8ca3b0dd7d</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2159,6 +2161,8 @@ The CDQ isn't the enemy. A richer nation is a better nation, and contrary to wha
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>f5e0a4f2-8249-451a-b0df-7ab0e4981a65</guid>
+				<parentguid />
 				<name>Tailored Pheromones</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2182,6 +2186,8 @@ The CDQ isn't the enemy. A richer nation is a better nation, and contrary to wha
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>c21b2da4-d444-41ff-b047-2530590f54af</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

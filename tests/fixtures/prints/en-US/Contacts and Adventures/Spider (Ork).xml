@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2164,6 +2164,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>2f1efb8f-3dde-427f-ba07-e103a05b0e95</guid>
+				<parentguid />
 				<name>Commlink</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2184,6 +2186,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>d1bd4bce-187d-4a01-8b67-ef2b89ada251</guid>
+				<parentguid />
 				<name>Datajack</name>
 				<category>Headware</category>
 				<ess>0.1</ess>
@@ -2204,6 +2208,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>4add0c50-dcfa-4ee3-ba75-cfac6c6eff41</guid>
+				<parentguid />
 				<name>Control Rig</name>
 				<category>Headware</category>
 				<ess>0.5</ess>
@@ -2224,6 +2230,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>9209028d-b4ab-4ced-805a-cc210f219b6c</guid>
+				<parentguid />
 				<name>Simrig</name>
 				<category>Bodyware</category>
 				<ess>0.5</ess>

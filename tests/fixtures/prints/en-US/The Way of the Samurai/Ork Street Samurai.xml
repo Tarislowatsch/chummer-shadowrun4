@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2214,6 +2214,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>adcb9889-0d96-4501-bd30-6e98af8c9214</guid>
+				<parentguid />
 				<name>Actioneer Business Clothes</name>
 				<name_english>Actioneer Business Clothes</name_english>
 				<category>Armor</category>
@@ -2234,6 +2236,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>d75667ab-617a-448c-a2b9-48b636833239</guid>
+				<parentguid />
 				<name>Form-Fitting Half-Body Suit</name>
 				<name_english>Form-Fitting Half-Body Suit</name_english>
 				<category>Armor</category>
@@ -2256,6 +2260,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>0c01f771-57d9-4775-986e-be7db90a744c</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2293,6 +2299,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>b5000c93-e99a-4dd2-9456-f9e6757f04d8</guid>
+				<parentguid />
 				<name>Spur</name>
 				<name_english>Spur</name_english>
 				<category>Cyberware Blades</category>
@@ -2330,6 +2338,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>d1403bc2-3cd1-412b-8768-93e423fc786d</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2354,6 +2364,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>25de66bb-54ed-4cac-807d-fbf2404f1e56</guid>
+						<parentguid>d1403bc2-3cd1-412b-8768-93e423fc786d</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2382,6 +2394,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>cf1c92b0-46d9-4ce5-854c-ba34aed90532</guid>
+				<parentguid />
 				<name>AK-97</name>
 				<name_english>AK-97</name_english>
 				<category>Assault Rifles</category>
@@ -2406,6 +2420,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>1046aac9-6262-46fc-a128-475d49847194</guid>
+						<parentguid>cf1c92b0-46d9-4ce5-854c-ba34aed90532</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2436,6 +2452,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>46738904-813e-4938-a62b-aa654dd66b85</guid>
+				<parentguid />
 				<name>Attention Coprocessor</name>
 				<category>Headware</category>
 				<ess>0.60</ess>
@@ -2456,6 +2474,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>e8a8f7dd-9a14-4a43-bf73-fb6a51b03b71</guid>
+				<parentguid />
 				<name>Cyberears</name>
 				<category>Earware</category>
 				<ess>0.40</ess>
@@ -2474,6 +2494,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>39cd90af-fa0d-4efe-a568-b1012db86fb4</guid>
+						<parentguid>e8a8f7dd-9a14-4a43-bf73-fb6a51b03b71</parentguid>
 						<name>Ear Recording Unit</name>
 						<category>Earware</category>
 						<ess>0.20</ess>
@@ -2494,6 +2516,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>75df289c-f272-4ea6-8a96-b6b3aada749e</guid>
+						<parentguid>e8a8f7dd-9a14-4a43-bf73-fb6a51b03b71</parentguid>
 						<name>Sound Link</name>
 						<category>Earware</category>
 						<ess>0.20</ess>
@@ -2514,6 +2538,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>215fa0ae-f7cc-40be-a715-72db6a09b0ff</guid>
+						<parentguid>e8a8f7dd-9a14-4a43-bf73-fb6a51b03b71</parentguid>
 						<name>Audio Enhancement</name>
 						<category>Earware</category>
 						<ess>0.20</ess>
@@ -2534,6 +2560,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>e31e0a68-78d8-4cab-9767-8b10412819e6</guid>
+						<parentguid>e8a8f7dd-9a14-4a43-bf73-fb6a51b03b71</parentguid>
 						<name>Damper</name>
 						<category>Earware</category>
 						<ess>0.20</ess>
@@ -2557,6 +2585,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>f24fa0f2-80f8-4354-84a6-b66a7487eb14</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.80</ess>
@@ -2575,6 +2605,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>6f3d54d3-f545-4113-8357-47ece800258f</guid>
+						<parentguid>f24fa0f2-80f8-4354-84a6-b66a7487eb14</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.20</ess>
@@ -2595,6 +2627,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>1726dd56-574e-42ee-844a-7935fa67edc9</guid>
+						<parentguid>f24fa0f2-80f8-4354-84a6-b66a7487eb14</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.20</ess>
@@ -2615,6 +2649,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>cb776a79-7e92-4e9c-9847-874aed86f4fa</guid>
+						<parentguid>f24fa0f2-80f8-4354-84a6-b66a7487eb14</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.20</ess>
@@ -2635,6 +2671,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>7a694990-a283-42d6-ba02-1645d8895997</guid>
+						<parentguid>f24fa0f2-80f8-4354-84a6-b66a7487eb14</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.20</ess>
@@ -2655,6 +2693,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>eeaf28a5-dae7-4beb-9cec-429fd8fd335b</guid>
+						<parentguid>f24fa0f2-80f8-4354-84a6-b66a7487eb14</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.20</ess>
@@ -2675,6 +2715,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>248178a3-0c0a-41fe-8b3c-09eee0d974c1</guid>
+						<parentguid>f24fa0f2-80f8-4354-84a6-b66a7487eb14</parentguid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.20</ess>
@@ -2695,6 +2737,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>ccb097bf-689d-44af-897e-1143dde15f6e</guid>
+						<parentguid>f24fa0f2-80f8-4354-84a6-b66a7487eb14</parentguid>
 						<name>Vision Enhancement</name>
 						<category>Eyeware</category>
 						<ess>0.20</ess>
@@ -2718,6 +2762,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>18624f98-810d-457d-9eef-c2bfe6853697</guid>
+				<parentguid />
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2738,6 +2784,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>89e572b6-9fd1-4149-93c8-bb0f85559459</guid>
+				<parentguid />
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2758,6 +2806,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>6846916c-90df-402f-b6e3-712ce52b2701</guid>
+				<parentguid />
 				<name>Reflex Recorder (Skill)</name>
 				<category>Cultured</category>
 				<ess>0.1</ess>
@@ -2778,6 +2828,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>b1418328-a4aa-4f0e-bf17-4b1a21df426b</guid>
+				<parentguid />
 				<name>Spur</name>
 				<category>Cyberweapon</category>
 				<ess>0.60</ess>
@@ -2798,6 +2850,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>8cf60322-39e6-4222-b721-491fdb0ba5fb</guid>
+				<parentguid />
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>1</ess>
@@ -2820,6 +2874,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>63d331ec-87b3-44c2-a9ff-7db83cb5554d</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2831,6 +2887,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>7e6cf26b-14ad-41fc-ac77-c8212d96fb08</guid>
+				<parentguid />
 				<name>Aptitude</name>
 				<extra>Pistols</extra>
 				<bp>10</bp>
@@ -2842,6 +2900,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>de7eb9f3-368a-4f51-bb72-d5017517b664</guid>
+				<parentguid />
 				<name>Bodyguard</name>
 				<extra />
 				<bp>10</bp>
@@ -2853,6 +2913,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>fa794f5e-d022-415f-ace1-28ee7e5d74dd</guid>
+				<parentguid />
 				<name>Guts</name>
 				<extra />
 				<bp>5</bp>
@@ -2864,6 +2926,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>deef1eb8-952e-4e8f-898b-040cdef9a5e1</guid>
+				<parentguid />
 				<name>Media Junkie (Mild)</name>
 				<extra />
 				<bp>-5</bp>
@@ -2875,6 +2939,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>27495d9a-24eb-41fa-be09-b94cc5f45f43</guid>
+				<parentguid />
 				<name>Records on File</name>
 				<extra />
 				<bp>-10</bp>
@@ -2886,6 +2952,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>2dd7ebc0-ca33-4641-9423-6e92503c9f67</guid>
+				<parentguid />
 				<name>Sensitive System</name>
 				<extra />
 				<bp>-15</bp>
@@ -2897,6 +2965,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>33c90ba7-63db-402c-b526-c1aa926af541</guid>
+				<parentguid />
 				<name>SINner (Standard)</name>
 				<extra />
 				<bp>-5</bp>
@@ -2910,6 +2980,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>4056fda4-4af3-4ec1-9ec8-eaaf63b88bde</guid>
+				<parentguid />
 				<name>Middle</name>
 				<cost>5000</cost>
 				<dice>4</dice>
@@ -2931,6 +3003,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>618018cc-900c-4041-b92a-bd23dde5a7fb</guid>
+				<parentguid />
 				<name>Certified Credstick, Standard</name>
 				<name_english>Certified Credstick, Standard</name_english>
 				<category>ID/Credsticks</category>
@@ -2962,6 +3036,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0fb01b78-609e-47f8-9ace-2701c5620a2c</guid>
+				<parentguid />
 				<name>Spare Clip</name>
 				<name_english>Spare Clip</name_english>
 				<category>Ammunition</category>
@@ -2993,6 +3069,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>9668d62a-904a-40de-bc76-c8d7f272c7ce</guid>
+				<parentguid />
 				<name>Spare Clip</name>
 				<name_english>Spare Clip</name_english>
 				<category>Ammunition</category>
@@ -3024,6 +3102,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>761091fb-a8f7-433b-9107-79d6bdd985ec</guid>
+				<parentguid />
 				<name>Ammo: Explosive Rounds</name>
 				<name_english>Ammo: Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -3058,6 +3138,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>eb41d873-c436-4e68-ae99-743bd52e275b</guid>
+				<parentguid />
 				<name>Ammo: Explosive Rounds</name>
 				<name_english>Ammo: Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -3092,6 +3174,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c539edfa-3060-43a0-9ed2-bc12813963b1</guid>
+				<parentguid />
 				<name>DocWagon Contract: Basic</name>
 				<name_english>DocWagon Contract: Basic</name_english>
 				<category>DocWagon Contract</category>
@@ -3123,6 +3207,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d7108b3c-1c09-49ea-a27e-55fcfc89191b</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -3154,6 +3240,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d183f6a8-2c54-4151-9246-d77813b32118</guid>
+				<parentguid />
 				<name>Hermes Ikon</name>
 				<name_english>Hermes Ikon</name_english>
 				<category>Commlink</category>
@@ -3188,6 +3276,8 @@
 				<active>True</active>
 				<children>
 					<gear>
+						<guid>bc77282b-e512-4fde-88e6-47fe9fbf727d</guid>
+						<parentguid>d183f6a8-2c54-4151-9246-d77813b32118</parentguid>
 						<name>Iris Orb</name>
 						<name_english>Iris Orb</name_english>
 						<category>Commlink Operating System</category>
@@ -3219,6 +3309,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>7ac2faa1-d046-4f45-95ba-927c8ec6c2d5</guid>
+						<parentguid>d183f6a8-2c54-4151-9246-d77813b32118</parentguid>
 						<name>Analyze</name>
 						<name_english>Analyze</name_english>
 						<category>Matrix Programs</category>
@@ -3248,6 +3340,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>e2c038e5-7ef5-4fdc-9e4b-4344a45dc6df</guid>
+								<parentguid>7ac2faa1-d046-4f45-95ba-927c8ec6c2d5</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3279,6 +3373,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>d8d6b8f9-6df1-4571-ae81-d264a4bcd741</guid>
+								<parentguid>7ac2faa1-d046-4f45-95ba-927c8ec6c2d5</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3313,6 +3409,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>e698d416-1b55-4858-8d86-6c560a2c22d2</guid>
+						<parentguid>d183f6a8-2c54-4151-9246-d77813b32118</parentguid>
 						<name>Browse</name>
 						<name_english>Browse</name_english>
 						<category>Matrix Programs</category>
@@ -3342,6 +3440,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>5d62fcfc-a311-45bc-9619-002a2551d752</guid>
+								<parentguid>e698d416-1b55-4858-8d86-6c560a2c22d2</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3373,6 +3473,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>f5e3c4ce-84ea-4555-8bf6-110e8d3fe7ff</guid>
+								<parentguid>e698d416-1b55-4858-8d86-6c560a2c22d2</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3407,6 +3509,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>41561f21-04cd-49dd-8fd1-42b4d51e0238</guid>
+						<parentguid>d183f6a8-2c54-4151-9246-d77813b32118</parentguid>
 						<name>Command</name>
 						<name_english>Command</name_english>
 						<category>Matrix Programs</category>
@@ -3436,6 +3540,8 @@
 						<page>232</page>
 						<children>
 							<gear>
+								<guid>daffe57b-b5c6-4db9-be10-60bd83be0d70</guid>
+								<parentguid>41561f21-04cd-49dd-8fd1-42b4d51e0238</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3467,6 +3573,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>76f1b71e-715f-464c-819f-09f66d9b7102</guid>
+								<parentguid>41561f21-04cd-49dd-8fd1-42b4d51e0238</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3501,6 +3609,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>24c02021-39d6-4cae-ae0f-e9629df8b5cd</guid>
+						<parentguid>d183f6a8-2c54-4151-9246-d77813b32118</parentguid>
 						<name>Edit</name>
 						<name_english>Edit</name_english>
 						<category>Matrix Programs</category>
@@ -3530,6 +3640,8 @@
 						<page>233</page>
 						<children>
 							<gear>
+								<guid>380d2769-ed4f-46d3-aa8b-0918d0355193</guid>
+								<parentguid>24c02021-39d6-4cae-ae0f-e9629df8b5cd</parentguid>
 								<name>Copy Protection</name>
 								<name_english>Copy Protection</name_english>
 								<category>Program Options</category>
@@ -3561,6 +3673,8 @@
 								<notes />
 							</gear>
 							<gear>
+								<guid>59f6a8e3-7dbd-4841-bb76-9c8e7ee0f080</guid>
+								<parentguid>24c02021-39d6-4cae-ae0f-e9629df8b5cd</parentguid>
 								<name>Registration</name>
 								<name_english>Registration</name_english>
 								<category>Program Options</category>
@@ -3600,6 +3714,8 @@
 		</gears>
 		<vehicles>
 			<vehicle>
+				<guid>70283d72-621c-40a3-9f81-5d9c30d61451</guid>
+				<parentguid />
 				<name>Mercury Comet (Sedan)</name>
 				<category>Cars</category>
 				<handling>0</handling>
@@ -3628,6 +3744,8 @@
 				<mods />
 				<gears>
 					<gear>
+						<guid>ddf25de0-dcea-4a8f-93c4-0aa03e4169ce</guid>
+						<parentguid>70283d72-621c-40a3-9f81-5d9c30d61451</parentguid>
 						<name>Vehicle Sensor</name>
 						<name_english>Vehicle Sensor</name_english>
 						<category>Sensors</category>

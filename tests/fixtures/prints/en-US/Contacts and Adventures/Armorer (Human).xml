@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2141,6 +2141,8 @@
 		<weapons />
 		<cyberwares>
 			<cyberware>
+				<guid>b721a2aa-f674-4bbf-995b-98b09e6c1f61</guid>
+				<parentguid />
 				<name>Olfactory Booster</name>
 				<category>Headware</category>
 				<ess>0.2</ess>
@@ -2161,6 +2163,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>db8e8702-219f-4fa4-a2d1-6558f4e1977b</guid>
+				<parentguid />
 				<name>Reaction Enhancers</name>
 				<category>Bodyware</category>
 				<ess>0.3</ess>
@@ -2181,6 +2185,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>1871c681-4ff2-486e-8859-d38af21e4ae2</guid>
+				<parentguid />
 				<name>Smartlink</name>
 				<category>Eyeware</category>
 				<ess>0.1</ess>

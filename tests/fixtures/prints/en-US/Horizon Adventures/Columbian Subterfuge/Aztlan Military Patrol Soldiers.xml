@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>3893d775-97b0-46c3-bb7a-0a0bfb554053</guid>
+				<parentguid />
 				<name>Light Military Armor</name>
 				<name_english>Light Military Armor</name_english>
 				<category>Military Grade Armor</category>
@@ -2039,6 +2041,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>b970e3ea-4bab-4d60-b420-c948d54abb56</guid>
+						<parentguid>3893d775-97b0-46c3-bb7a-0a0bfb554053</parentguid>
 						<name>Biomonitor</name>
 						<name_english>Biomonitor</name_english>
 						<category>General</category>
@@ -2066,6 +2070,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>ae669b8f-9021-4e55-8ec4-36badd7da668</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2103,6 +2109,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>f0d9d308-cc2e-40f1-a9f0-cb8f2dd78668</guid>
+				<parentguid />
 				<name>Ballista</name>
 				<name_english>Ballista</name_english>
 				<category>Missile Launchers</category>
@@ -2127,6 +2135,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>05730e24-95b5-4e44-9b90-f7a871df1a44</guid>
+						<parentguid>f0d9d308-cc2e-40f1-a9f0-cb8f2dd78668</parentguid>
 						<name>Laser Designator Rating 1</name>
 						<mount />
 						<rc />
@@ -2155,6 +2165,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>af3b17cc-65b0-4265-8086-d9570b6682be</guid>
+				<parentguid />
 				<name>Bayonet</name>
 				<name_english>Bayonet</name_english>
 				<category>Blades</category>
@@ -2192,6 +2204,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>0a849d78-2896-4bea-bf9a-b1882cde7b18</guid>
+				<parentguid />
 				<name>HK G12A3z</name>
 				<name_english>HK G12A3z</name_english>
 				<category>Assault Rifles</category>
@@ -2216,6 +2230,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>6279a69a-7896-4c07-9b68-d944af7566c4</guid>
+						<parentguid>0a849d78-2896-4bea-bf9a-b1882cde7b18</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2231,6 +2247,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>5f263b08-d963-4caf-b73f-1db8e8910e81</guid>
+						<parentguid>0a849d78-2896-4bea-bf9a-b1882cde7b18</parentguid>
 						<name>Gas Vent 2</name>
 						<slots>1</slots>
 						<avail>4R</avail>
@@ -2244,6 +2262,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>e2f4c93e-584a-4f9a-a0f2-a3b14e12a51d</guid>
+						<parentguid>0a849d78-2896-4bea-bf9a-b1882cde7b18</parentguid>
 						<name>Laser Sight</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2272,6 +2292,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>a9ea868c-e3a6-42ad-883e-cc59155cb447</guid>
+				<parentguid />
 				<name>SA Nemesis LMG</name>
 				<name_english>SA Nemesis LMG</name_english>
 				<category>Light Machine Guns</category>
@@ -2296,6 +2318,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>316ff79d-1f9a-46bf-8991-81afd3d5957f</guid>
+						<parentguid>a9ea868c-e3a6-42ad-883e-cc59155cb447</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2309,6 +2333,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>33da8384-1dee-462b-905f-94ad5fae948f</guid>
+						<parentguid>a9ea868c-e3a6-42ad-883e-cc59155cb447</parentguid>
 						<name>Safe Target System</name>
 						<slots>1</slots>
 						<avail>4</avail>
@@ -2322,6 +2348,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>3d036544-0451-4030-b441-3e65f26caad2</guid>
+						<parentguid>a9ea868c-e3a6-42ad-883e-cc59155cb447</parentguid>
 						<name>Gas Vent 2</name>
 						<slots>1</slots>
 						<avail>4R</avail>
@@ -2335,6 +2363,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>db71e5d2-8990-465a-80ce-5f51a2326ae1</guid>
+						<parentguid>a9ea868c-e3a6-42ad-883e-cc59155cb447</parentguid>
 						<name>Additional Clip</name>
 						<slots>2</slots>
 						<avail>10R</avail>
@@ -2363,6 +2393,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>1d747c9e-d981-4e32-9411-d4e15bd24871</guid>
+				<parentguid />
 				<name>Savalette Guardian</name>
 				<name_english>Savalette Guardian</name_english>
 				<category>Heavy Pistols</category>
@@ -2387,6 +2419,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>693e142b-94dd-434d-965d-fb6e5b802942</guid>
+						<parentguid>1d747c9e-d981-4e32-9411-d4e15bd24871</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2415,6 +2449,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>783be5aa-8e54-4346-8a9e-ac21ba9ef096</guid>
+				<parentguid />
 				<name>Survival Knife</name>
 				<name_english>Survival Knife</name_english>
 				<category>Blades</category>
@@ -2452,6 +2488,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>47c607ec-12ab-4319-8169-1b28e5830f23</guid>
+				<parentguid />
 				<name>Missile: Zapper</name>
 				<name_english>Missile: Zapper</name_english>
 				<category>Gear</category>
@@ -2491,6 +2529,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>4b8dd4bd-6653-4820-90d3-d2969ac80b4f</guid>
+				<parentguid />
 				<name>Blood Circuit Control System</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2511,6 +2551,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.5</ess>
@@ -2529,6 +2571,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>6265f32c-9b24-4126-8cdf-495c24bd24fe</guid>
+						<parentguid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2549,6 +2593,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>8ab32230-509a-4edb-9964-b339ccef9bfb</guid>
+						<parentguid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2569,6 +2615,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>25de61fc-1ec9-4b3c-9238-b80f21f2b369</guid>
+						<parentguid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2589,6 +2637,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>19d292e5-5164-4bde-99a3-a1300bcebdb2</guid>
+						<parentguid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2609,6 +2659,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>675f6cdb-966d-4fa4-bad1-9affef17c0f0</guid>
+						<parentguid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2629,6 +2681,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>c86844c2-6914-46aa-918d-145f47be26c8</guid>
+						<parentguid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</parentguid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2649,6 +2703,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>b3ced2d7-b87c-4560-a4da-17d22b928209</guid>
+						<parentguid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</parentguid>
 						<name>Vision Enhancement</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2669,6 +2725,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>74203d55-8eb6-42ce-9827-02c5418e3c8c</guid>
+						<parentguid>e44b997a-7a5d-4b34-9baf-fb6ccfe69f4c</parentguid>
 						<name>Vision Magnification</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2692,6 +2750,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>bef730c6-c378-47c9-948c-9b8553414620</guid>
+				<parentguid />
 				<name>Sideways</name>
 				<category>Genetic Infusions</category>
 				<ess>0.4</ess>
@@ -2712,6 +2772,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>764bf80d-065b-47a9-a60f-959ad9775767</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2</ess>
@@ -2735,6 +2797,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>12479dc3-aafa-4ba3-aab7-9e29f9a430ef</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2756,6 +2820,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>93255ba7-c586-4c66-a904-172ca9a81a61</guid>
+				<parentguid />
 				<name>Plastic Explosive</name>
 				<name_english>Plastic Explosive</name_english>
 				<category>Explosives</category>
@@ -2787,6 +2853,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>9a6ce430-6dbd-4502-a356-f6fd8a5c98d8</guid>
+				<parentguid />
 				<name>Pressure Detonator</name>
 				<name_english>Pressure Detonator</name_english>
 				<category>Detonators</category>
@@ -2818,6 +2886,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>365318a5-abc0-4faa-b457-8defaaa22de8</guid>
+				<parentguid />
 				<name>Shockwave Detonator</name>
 				<name_english>Shockwave Detonator</name_english>
 				<category>Detonators</category>
@@ -2849,6 +2919,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c8bd0399-7ca2-459f-832d-3e469dc56962</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2880,6 +2952,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2c2af149-4a67-4129-ba2f-6de4a5288f0a</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2911,6 +2985,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d1ff84c5-faab-43d4-9d5c-2a9f71762683</guid>
+				<parentguid />
 				<name>Ammo: Explosive Rounds</name>
 				<name_english>Ammo: Explosive Rounds</name_english>
 				<category>Ammunition</category>
@@ -2945,6 +3021,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>70ac6a1a-f296-4edc-8fea-ecf705c4bb42</guid>
+				<parentguid />
 				<name>Missile: Zapper</name>
 				<name_english>Missile: Zapper</name_english>
 				<category>Ammunition</category>

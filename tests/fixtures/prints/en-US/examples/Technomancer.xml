@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2266,6 +2266,8 @@
 		<spirits />
 		<techprograms>
 			<techprogram>
+				<guid>1fbcfac1-15f6-4a45-9cf1-181a242ad0f5</guid>
+				<parentguid />
 				<name>Analyze</name>
 				<category>Common Use</category>
 				<rating>2</rating>
@@ -2277,6 +2279,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>f20734b3-2fde-435d-a714-c1ccb95f770c</guid>
+				<parentguid />
 				<name>Armor</name>
 				<category>Hacking</category>
 				<rating>3</rating>
@@ -2288,6 +2292,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>2649f5d8-f2a4-4117-83dd-434ef1e9e082</guid>
+				<parentguid />
 				<name>Browse</name>
 				<category>Common Use</category>
 				<rating>3</rating>
@@ -2299,6 +2305,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>55a2f245-59f2-4046-ada2-344945153b52</guid>
+				<parentguid />
 				<name>Attack</name>
 				<category>Hacking</category>
 				<rating>4</rating>
@@ -2310,6 +2318,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>6f4a2989-7c3c-4c8c-8010-90b9393d7533</guid>
+				<parentguid />
 				<name>Decrypt</name>
 				<category>Hacking</category>
 				<rating>3</rating>
@@ -2321,6 +2331,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>669ce3d1-d0db-4ce8-a51f-bf675f116dca</guid>
+				<parentguid />
 				<name>Exploit</name>
 				<category>Hacking</category>
 				<rating>5</rating>
@@ -2332,6 +2344,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>3da8bf23-29e9-4a83-82d9-e739b4b11e5c</guid>
+				<parentguid />
 				<name>Edit</name>
 				<category>Common Use</category>
 				<rating>3</rating>
@@ -2343,6 +2357,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>c8bb6549-7d13-4496-92ee-a41339941874</guid>
+				<parentguid />
 				<name>Scan</name>
 				<category>Common Use</category>
 				<rating>3</rating>
@@ -2354,6 +2370,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>c0b5d485-471f-4a33-bbcd-510fb04c706b</guid>
+				<parentguid />
 				<name>Stealth</name>
 				<category>Hacking</category>
 				<rating>5</rating>
@@ -2365,6 +2383,8 @@
 				<notes />
 			</techprogram>
 			<techprogram>
+				<guid>215c532f-dc20-4913-9b51-b1d386909546</guid>
+				<parentguid />
 				<name>Track</name>
 				<category>Hacking</category>
 				<rating>4</rating>
@@ -2380,6 +2400,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>5e092165-fc2d-4346-83b7-7e89a5c17d74</guid>
+				<parentguid />
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2402,6 +2424,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>93a19186-e62b-4271-a51f-4bd83af7c42e</guid>
+				<parentguid />
 				<name>Colt America L36</name>
 				<name_english>Colt America L36</name_english>
 				<category>Light Pistols</category>
@@ -2426,6 +2450,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>09ab8a8c-a007-43aa-8d2a-26c3c1ee807d</guid>
+						<parentguid>93a19186-e62b-4271-a51f-4bd83af7c42e</parentguid>
 						<name>Smartgun System, Internal</name>
 						<mount />
 						<rc />
@@ -2439,6 +2465,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>1a4fbfc8-0ce3-4607-9add-cb97bb4e5a3a</guid>
+						<parentguid>93a19186-e62b-4271-a51f-4bd83af7c42e</parentguid>
 						<name>Hidden Gun Arm Slide</name>
 						<mount />
 						<rc />
@@ -2470,6 +2498,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>5ea9602a-af1a-478d-95b3-ef61e40b905a</guid>
+				<parentguid />
 				<name>Natural Hardening</name>
 				<extra />
 				<bp>10</bp>
@@ -2481,6 +2511,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>ffa12597-d413-48ea-9b3a-8486f4b628dd</guid>
+				<parentguid />
 				<name>Technomancer</name>
 				<extra />
 				<bp>5</bp>
@@ -2492,6 +2524,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>226cef71-e8ca-45a0-861a-b3a1f0884a45</guid>
+				<parentguid />
 				<name>Combat Paralysis</name>
 				<extra />
 				<bp>-20</bp>
@@ -2503,6 +2537,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>1405b054-751b-46f8-b39e-a1a166d708af</guid>
+				<parentguid />
 				<name>Weak Immune System</name>
 				<extra />
 				<bp>-5</bp>
@@ -2516,6 +2552,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2537,6 +2575,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>1ad947f5-a180-4ee8-87b7-d924a5e178c0</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>
@@ -2568,6 +2608,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>69facf12-0dea-40d3-a061-22bfdae2eeec</guid>
+				<parentguid />
 				<name>Meta Link</name>
 				<name_english>Meta Link</name_english>
 				<category>Commlink</category>
@@ -2602,6 +2644,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>90935f80-a88a-43a8-89ba-047a676035a4</guid>
+						<parentguid>69facf12-0dea-40d3-a061-22bfdae2eeec</parentguid>
 						<name>Vector Xim</name>
 						<name_english>Vector Xim</name_english>
 						<category>Commlink Operating System</category>
@@ -2636,6 +2680,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>90c53ef0-65ac-4dc4-ab17-c9edfdabf884</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2667,6 +2713,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f01</guid>
+				<parentguid />
 				<name>Living Persona</name>
 				<name_english>Living Persona</name_english>
 				<category>Commlink</category>
@@ -2701,6 +2749,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f02</guid>
+						<parentguid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f01</parentguid>
 						<name>Living Persona</name>
 						<name_english>Living Persona</name_english>
 						<category>Commlink Operating System</category>
@@ -2732,6 +2782,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f03</guid>
+						<parentguid>6f0d7a52-3c1e-4b8f-9a47-d25be8c31f01</parentguid>
 						<name>Biofeedback Filter</name>
 						<name_english>Biofeedback Filter</name_english>
 						<category>Living Persona Gear</category>
@@ -2768,6 +2820,8 @@
 		</gears>
 		<vehicles>
 			<vehicle>
+				<guid>1bb9c1b4-9084-4aba-81b1-3bc696c2e83f</guid>
+				<parentguid />
 				<name>Dodge Scoot (Scooter)</name>
 				<category>Bikes</category>
 				<handling>1</handling>
@@ -2795,6 +2849,8 @@
 				<homenode>False</homenode>
 				<mods>
 					<mod>
+						<guid>171e8366-80d1-42da-9a9d-e8b518eee888</guid>
+						<parentguid>1bb9c1b4-9084-4aba-81b1-3bc696c2e83f</parentguid>
 						<name>Improved Economy</name>
 						<category>All</category>
 						<limit />

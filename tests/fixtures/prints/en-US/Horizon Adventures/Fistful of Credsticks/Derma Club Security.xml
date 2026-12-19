@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2028,10 +2028,12 @@
 				<rating>1</rating>
 				<martialartadvantages>
 					<martialartadvantage>
+						<guid>7bf99449-e3c3-43f0-8927-c6359c6902bd</guid>
 						<name>+1 DV on Unarmed Combat attacks</name>
 						<notes />
 					</martialartadvantage>
 					<martialartadvantage>
+						<guid>09b98299-1721-44d6-b67e-9c37f86667b7</guid>
 						<name>+1 on Defense Tests again unarmed attacks</name>
 						<notes />
 					</martialartadvantage>
@@ -2042,6 +2044,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>d58a4825-6abf-4588-9f47-cf281c3dc288</guid>
+				<parentguid />
 				<name>Armor Vest</name>
 				<name_english>Armor Vest</name_english>
 				<category>Armor</category>
@@ -2062,6 +2066,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>9defba2e-ec49-4330-ac80-61085d32f41d</guid>
+				<parentguid />
 				<name>Form-Fitting Shirt</name>
 				<name_english>Form-Fitting Shirt</name_english>
 				<category>Armor</category>
@@ -2084,6 +2090,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>1a74d986-ca73-4859-afbf-4df256578a5a</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2121,6 +2129,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>3cfbdf1e-b08f-4e86-a2d0-cb00883d74f7</guid>
+				<parentguid />
 				<name>Extendable Baton</name>
 				<name_english>Extendable Baton</name_english>
 				<category>Clubs</category>
@@ -2158,6 +2168,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>c2d9b270-691c-4b88-9055-5eb4cbcce505</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2182,6 +2194,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>53e714d9-98c9-476c-841d-8dc46250b3e6</guid>
+						<parentguid>c2d9b270-691c-4b88-9055-5eb4cbcce505</parentguid>
 						<name>Concealable Holster</name>
 						<mount />
 						<rc />
@@ -2197,6 +2211,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>349b4cf6-1f7b-4260-b168-716d54505550</guid>
+						<parentguid>c2d9b270-691c-4b88-9055-5eb4cbcce505</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2227,6 +2243,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>2e8820b5-b071-4d7d-b1e3-14b4aa451f5a</guid>
+				<parentguid />
 				<name>Bone Lacing (Kevlar)</name>
 				<category>Bodyware</category>
 				<ess>0.8</ess>
@@ -2247,6 +2265,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>1e541c8b-c498-430f-a26f-5829857804ec</guid>
+				<parentguid />
 				<name>Cybereyes Basic System</name>
 				<category>Eyeware</category>
 				<ess>0.3</ess>
@@ -2265,6 +2285,8 @@
 				<improvementsource>Cyberware</improvementsource>
 				<children>
 					<cyberware>
+						<guid>be145bbd-967c-4369-bb2a-0ca9dc62a146</guid>
+						<parentguid>1e541c8b-c498-430f-a26f-5829857804ec</parentguid>
 						<name>Eye Recording Unit</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2285,6 +2307,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>7afc30ca-7557-4032-b0b1-f905933fa438</guid>
+						<parentguid>1e541c8b-c498-430f-a26f-5829857804ec</parentguid>
 						<name>Image Link</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2305,6 +2329,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>75beb404-31bb-445c-8797-566c81ec6026</guid>
+						<parentguid>1e541c8b-c498-430f-a26f-5829857804ec</parentguid>
 						<name>Flare Compensation</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2325,6 +2351,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>40063a48-db93-4fdd-8a82-0aa0a2086036</guid>
+						<parentguid>1e541c8b-c498-430f-a26f-5829857804ec</parentguid>
 						<name>Low-Light Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2345,6 +2373,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>b13096fe-6118-40bd-bf14-64fd179881a5</guid>
+						<parentguid>1e541c8b-c498-430f-a26f-5829857804ec</parentguid>
 						<name>Smartlink</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2365,6 +2395,8 @@
 						<notes />
 					</cyberware>
 					<cyberware>
+						<guid>c428ff92-e56d-494a-9fc3-fdbb84627fdb</guid>
+						<parentguid>1e541c8b-c498-430f-a26f-5829857804ec</parentguid>
 						<name>Thermographic Vision</name>
 						<category>Eyeware</category>
 						<ess>0.1</ess>
@@ -2388,6 +2420,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>bdca5eb3-36b3-4e45-a5aa-df1cf203ad28</guid>
+				<parentguid />
 				<name>Smart Articulation</name>
 				<category>Bodyware</category>
 				<ess>0.64</ess>
@@ -2408,6 +2442,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>60f9ec4b-0911-42ea-95b1-e8f27d7de9b3</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>1.6</ess>
@@ -2430,6 +2466,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>c76f1eca-a25c-42a7-b9d0-8ba27033067b</guid>
+				<parentguid />
 				<name>Tough as Nails (Rating 2)</name>
 				<extra />
 				<bp>20</bp>
@@ -2443,6 +2481,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>07552ccc-7618-4211-819f-ee8077c0402f</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2464,6 +2504,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>569c3b9a-4f68-4790-9d43-afa4f010c357</guid>
+				<parentguid />
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2498,6 +2540,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>2c54b796-2290-4a92-93de-83c3524f2c0a</guid>
+						<parentguid>569c3b9a-4f68-4790-9d43-afa4f010c357</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2532,6 +2576,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>c7b1c14c-3271-4e91-a632-1ce0505dad8a</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

@@ -451,7 +451,7 @@ namespace Chummer
 			objWriter.WriteStartElement("armormods");
 			foreach (ArmorMod objMod in _lstArmorMods)
 			{
-				objMod.Print(objWriter);
+				objMod.Print(objWriter, InternalId);
 			}
 			objWriter.WriteEndElement();
 			objWriter.WriteStartElement("gears");
@@ -462,17 +462,17 @@ namespace Chummer
 				{
 					Commlink objCommlink = new Commlink(_objCharacter);
 					objCommlink = (Commlink)objGear;
-					objCommlink.Print(objWriter);
+					objCommlink.Print(objWriter, InternalId);
 				}
 				else if (objGear.GetType() == typeof(OperatingSystem))
 				{
 					OperatingSystem objOperatinSystem = new OperatingSystem(_objCharacter);
 					objOperatinSystem = (OperatingSystem)objGear;
-					objOperatinSystem.Print(objWriter);
+					objOperatinSystem.Print(objWriter, InternalId);
 				}
 				else
 				{
-					objGear.Print(objWriter);
+					objGear.Print(objWriter, InternalId);
 				}
 			}
 			objWriter.WriteEndElement();

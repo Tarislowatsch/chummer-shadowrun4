@@ -41,6 +41,13 @@ exactly one.
   as a new element or attribute.
 - **The version counts up** with every change to the document, see the table
   below. A reader can ignore a newer version: what it knows is still there.
+- **`guid`** is the id of one entry of the character. It is unique within the
+  print and stays the same when the character is saved and loaded. Two copies of
+  the same item have different ids.
+- **`parentguid`** is the `guid` of the entry this one is in, such as the weapon
+  of an accessory. It is empty for an entry directly on the character.
+- **No `guid`**: `attribute`, `skill`, `contact`, `spirit` and `martialart`.
+  `martialartadvantage` and `expense` have a `guid` but no `parentguid`.
 - **English next to translated.** A translated field gets its English value in
   a second element with the suffix `_english`, such as `name` and
   `name_english`. Not every field has one yet. The Living Persona of a
@@ -94,6 +101,11 @@ exactly one.
 
 ## Known exceptions
 
+- **Old saves** can lack the id of a `lifestyle`, `techprogram` or
+  `programoption`. Such an entry gets a new `guid` each time the character is
+  loaded, until the character is saved again.
+- **The Living Persona** and the two entries under it have fixed ids, the same
+  for every character.
 - **The Living Persona**, the gear entry every technomancer gets, and the two
   entries under it have translated text in `name_english` and
   `category_english`. Use `ispersona` to find the entry.
@@ -105,3 +117,4 @@ exactly one.
 | Version | Change |
 | --- | --- |
 | 1 | `lang`, `schemaversion`, `decimalseparator` and `groupseparator` on the root, `date_iso` in `expense` |
+| 2 | `guid` and `parentguid` |

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>d3dfb97a-7f0a-41f3-b393-59af4a68da7d</guid>
+				<parentguid />
 				<name>Full Body Armor</name>
 				<name_english>Full Body Armor</name_english>
 				<category>Armor</category>
@@ -2039,6 +2041,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>ee055781-b7d4-4290-a5c2-812c06c5d6c3</guid>
+						<parentguid>d3dfb97a-7f0a-41f3-b393-59af4a68da7d</parentguid>
 						<name>Ruthenium Polymer Coating</name>
 						<name_english>Ruthenium Polymer Coating</name_english>
 						<category>General</category>
@@ -2064,6 +2068,8 @@
 				<notes />
 			</armor>
 			<armor>
+				<guid>a06cf21f-0d78-43d5-8f00-9cb53cc74013</guid>
+				<parentguid />
 				<name>Full Body Armor Helmet</name>
 				<name_english>Full Body Armor Helmet</name_english>
 				<category>Helmets and Shields</category>
@@ -2079,6 +2085,8 @@
 				<equipped>True</equipped>
 				<armormods>
 					<armormod>
+						<guid>f01438bc-5a06-406e-b30c-0cb4b52403a1</guid>
+						<parentguid>a06cf21f-0d78-43d5-8f00-9cb53cc74013</parentguid>
 						<name>Ruthenium Polymer Coating</name>
 						<name_english>Ruthenium Polymer Coating</name_english>
 						<category>General</category>
@@ -2100,6 +2108,8 @@
 				</armormods>
 				<gears>
 					<gear>
+						<guid>37162b15-965a-45c5-8d2f-e17944005a0a</guid>
+						<parentguid>a06cf21f-0d78-43d5-8f00-9cb53cc74013</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2131,6 +2141,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>44838ae3-d078-4d67-9d97-8ac7b23d4bf5</guid>
+						<parentguid>a06cf21f-0d78-43d5-8f00-9cb53cc74013</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2162,6 +2174,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>eee0efbf-360b-436e-8c41-42a23b157294</guid>
+						<parentguid>a06cf21f-0d78-43d5-8f00-9cb53cc74013</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2193,6 +2207,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>b1c4d3a1-c2ca-4dbc-8c85-e7eb8cd4fa74</guid>
+						<parentguid>a06cf21f-0d78-43d5-8f00-9cb53cc74013</parentguid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>
@@ -2231,6 +2247,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>c8390741-c5dc-4f46-b2ed-e0c150bff0b2</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2268,6 +2286,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>d6fb506a-fbd9-48de-865c-3fa890133317</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2292,6 +2312,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>e6da723d-be99-4b6e-9409-fcce06c59f00</guid>
+						<parentguid>d6fb506a-fbd9-48de-865c-3fa890133317</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2320,6 +2342,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>43a865cc-5e9a-4abf-b800-cf45904c9e96</guid>
+				<parentguid />
 				<name>Shock Glove</name>
 				<name_english>Shock Glove</name_english>
 				<category>Unarmed</category>
@@ -2357,6 +2381,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>5bffcae5-b245-45eb-9fe6-f93610f83e2d</guid>
+				<parentguid />
 				<name>HK XM30</name>
 				<name_english>HK XM30</name_english>
 				<category>Assault Rifles</category>
@@ -2381,6 +2407,8 @@
 				<location />
 				<accessories>
 					<accessory>
+						<guid>f6d9b473-0680-4e2b-8adc-659d6cfe4eae</guid>
+						<parentguid>5bffcae5-b245-45eb-9fe6-f93610f83e2d</parentguid>
 						<name>Stock</name>
 						<mount />
 						<rc>(1)</rc>
@@ -2394,6 +2422,8 @@
 						<notes />
 					</accessory>
 					<accessory>
+						<guid>eb9e7d3b-e09e-4cb3-8701-d25e28af2c18</guid>
+						<parentguid>5bffcae5-b245-45eb-9fe6-f93610f83e2d</parentguid>
 						<name>Shock Pad</name>
 						<mount />
 						<rc>1</rc>
@@ -2409,6 +2439,8 @@
 				</accessories>
 				<mods>
 					<weaponmod>
+						<guid>182115f8-a9f7-41b1-8f97-1e87007cc11e</guid>
+						<parentguid>5bffcae5-b245-45eb-9fe6-f93610f83e2d</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2422,6 +2454,8 @@
 						<notes />
 					</weaponmod>
 					<weaponmod>
+						<guid>87d233ba-c3f1-43a8-ac2a-7299ff003495</guid>
+						<parentguid>5bffcae5-b245-45eb-9fe6-f93610f83e2d</parentguid>
 						<name>Sound Suppressor</name>
 						<slots>3</slots>
 						<avail>12F</avail>
@@ -2450,6 +2484,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>07be09ac-f7c3-4a07-a506-f1a950a1171b</guid>
+				<parentguid />
 				<name>Cougar Fineblade Knife, Long</name>
 				<name_english>Cougar Fineblade Knife, Long</name_english>
 				<category>Blades</category>
@@ -2489,6 +2525,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>81361c0c-7eff-41d6-a8f7-7a3b4f06869f</guid>
+				<parentguid />
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2509,6 +2547,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>f3c276c2-6a12-4c47-b011-0f7e5404e7da</guid>
+				<parentguid />
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.4</ess>
@@ -2529,6 +2569,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>3cb035f0-3c3e-427b-8631-39fdb745783a</guid>
+				<parentguid />
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>1</ess>
@@ -2551,6 +2593,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>d9fc25f8-e8ea-4e19-86b3-c38b5e97c1c7</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2564,6 +2608,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>f3300a48-8d45-40c0-a287-99449b6cfe42</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2585,6 +2631,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>df4706dd-12b0-4dde-b4c4-a648ddc1a9b9</guid>
+				<parentguid />
 				<name>Transys Avalon</name>
 				<name_english>Transys Avalon</name_english>
 				<category>Commlink</category>
@@ -2619,6 +2667,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>e582d8cd-b58d-405d-9007-b0726fe65ba5</guid>
+						<parentguid>df4706dd-12b0-4dde-b4c4-a648ddc1a9b9</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2650,6 +2700,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>d7c201e0-763e-4dc0-bd9f-afa1056a94de</guid>
+						<parentguid>df4706dd-12b0-4dde-b4c4-a648ddc1a9b9</parentguid>
 						<name>Tacsoft</name>
 						<name_english>Tacsoft</name_english>
 						<category>Tactical AR Software</category>
@@ -2684,6 +2736,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>aa9af63b-75b3-47ae-9b7f-ffecf160aa49</guid>
+				<parentguid />
 				<name>Slap Patch</name>
 				<name_english>Slap Patch</name_english>
 				<category>Chemtech</category>
@@ -2713,6 +2767,8 @@
 				<page>80</page>
 				<children>
 					<gear>
+						<guid>a1494456-9b12-41a4-abf3-f6a7255b6ee8</guid>
+						<parentguid>aa9af63b-75b3-47ae-9b7f-ffecf160aa49</parentguid>
 						<name>Laés</name>
 						<name_english>Laés</name_english>
 						<category>Awakened Drugs</category>
@@ -2747,6 +2803,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>1f9c69df-b7ac-4e4c-86b7-4a05ab617e14</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>
@@ -2778,6 +2836,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d0df9844-806a-4c57-a911-250f283af5a1</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

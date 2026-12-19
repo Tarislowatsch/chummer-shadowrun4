@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2244,6 +2244,8 @@
 		</contacts>
 		<spells>
 			<spell>
+				<guid>044c025e-b1c7-48e2-a48a-c38ec0f9b3ff</guid>
+				<parentguid />
 				<name>Ignite</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2258,6 +2260,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>4e45fbe7-bf86-4644-9c4f-52d2e259e4d3</guid>
+				<parentguid />
 				<name>Improved Invisibility</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2272,6 +2276,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>807fcb99-04c5-4db1-8e4e-8a3f267e735e</guid>
+				<parentguid />
 				<name>Influence</name>
 				<descriptors>Mental</descriptors>
 				<category>Manipulation</category>
@@ -2286,6 +2292,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>0eea50c6-843d-4a8b-ab1d-5d895bc34f0d</guid>
+				<parentguid />
 				<name>Mind Probe</name>
 				<descriptors>Active, Directional</descriptors>
 				<category>Detection</category>
@@ -2300,6 +2308,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>990c7c38-5c79-470a-9246-2b0c397d43ed</guid>
+				<parentguid />
 				<name>Stunbolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2321,6 +2331,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>00d267fa-ee18-4e3c-b2ed-333f96cf327f</guid>
+				<parentguid />
 				<name>Lined Coat</name>
 				<name_english>Lined Coat</name_english>
 				<category>Armor</category>
@@ -2345,6 +2357,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>816db9d3-1c85-4049-8a5f-c0e32e2bb654</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2356,6 +2370,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>3dfe414a-744e-4ba5-a4fc-96366462ab94</guid>
+				<parentguid />
 				<name>Addiction (Mild)</name>
 				<extra>Alcohol</extra>
 				<bp>-5</bp>
@@ -2367,6 +2383,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>c6cfd6c7-5b39-461a-b42a-39d97c676323</guid>
+				<parentguid />
 				<name>Bad Luck</name>
 				<extra />
 				<bp>-20</bp>
@@ -2380,6 +2398,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>not in the save</guid>
+				<parentguid />
 				<name>Low</name>
 				<cost>2000</cost>
 				<dice>3</dice>
@@ -2401,6 +2421,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>110a13a1-b8df-4fd9-bc9f-402f56a2fd14</guid>
+				<parentguid />
 				<name>Sony Emperor</name>
 				<name_english>Sony Emperor</name_english>
 				<category>Commlink</category>
@@ -2435,6 +2457,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>56c566f2-3a23-44ba-a61f-144f114882b1</guid>
+						<parentguid>110a13a1-b8df-4fd9-bc9f-402f56a2fd14</parentguid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>
@@ -2469,6 +2493,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>712463ec-f1a9-45d2-af61-882f26e43bdc</guid>
+				<parentguid />
 				<name>Analyze</name>
 				<name_english>Analyze</name_english>
 				<category>Matrix Programs</category>
@@ -2500,6 +2526,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>eb7f5d5b-e5d3-4273-adb0-4d9f063d01d7</guid>
+				<parentguid />
 				<name>Browse</name>
 				<name_english>Browse</name_english>
 				<category>Matrix Programs</category>
@@ -2531,6 +2559,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>72caae7a-d2a2-44d4-8de2-abf162d7ba39</guid>
+				<parentguid />
 				<name>Command</name>
 				<name_english>Command</name_english>
 				<category>Matrix Programs</category>
@@ -2562,6 +2592,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>3487f88f-b528-4b68-839a-16f895f344c8</guid>
+				<parentguid />
 				<name>Edit</name>
 				<name_english>Edit</name_english>
 				<category>Matrix Programs</category>
@@ -2593,6 +2625,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</guid>
+				<parentguid />
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>
@@ -2622,6 +2656,8 @@
 				<page />
 				<children>
 					<gear>
+						<guid>22efeb77-c91e-4138-91a9-f083cb6344da</guid>
+						<parentguid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2653,6 +2689,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>05a702d0-81b2-457c-bd1f-77db91510a93</guid>
+						<parentguid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</parentguid>
 						<name>Low Light</name>
 						<name_english>Low Light</name_english>
 						<category>Vision Enhancements</category>
@@ -2684,6 +2722,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a7819eb2-6468-4372-985a-18469694ad6b</guid>
+						<parentguid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2715,6 +2755,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>8eec36b8-eea8-4134-8b87-39f6e233d783</guid>
+						<parentguid>89a10ca3-cd07-41cc-a346-f04b3b9d70b5</parentguid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>
@@ -2749,6 +2791,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0dfbc30c-b15f-49d0-a5f7-5bf5dded1967</guid>
+				<parentguid />
 				<name>Earbuds</name>
 				<name_english>Earbuds</name_english>
 				<category>Audio Enhancers</category>
@@ -2778,6 +2822,8 @@
 				<page />
 				<children>
 					<gear>
+						<guid>d25025ee-97f5-4879-b057-94539e9c051c</guid>
+						<parentguid>0dfbc30c-b15f-49d0-a5f7-5bf5dded1967</parentguid>
 						<name>Audio Enhancement</name>
 						<name_english>Audio Enhancement</name_english>
 						<category>Audio Enhancements</category>
@@ -2809,6 +2855,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a7e45435-dca2-4f07-99bc-beb2924f3c69</guid>
+						<parentguid>0dfbc30c-b15f-49d0-a5f7-5bf5dded1967</parentguid>
 						<name>Select Sound Filter</name>
 						<name_english>Select Sound Filter</name_english>
 						<category>Audio Enhancements</category>
@@ -2843,6 +2891,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>d6f96099-c106-46a7-ac6f-adbcc915e744</guid>
+				<parentguid />
 				<name>AR Gloves</name>
 				<name_english>AR Gloves</name_english>
 				<category>Commlink Accessories</category>
@@ -2874,6 +2924,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>1ea640a6-01a1-4523-a90d-a692f501bcdf</guid>
+				<parentguid />
 				<name>Radio Signal Scanner</name>
 				<name_english>Radio Signal Scanner</name_english>
 				<category>Sensors</category>
@@ -2905,6 +2957,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>96af9f61-ae4b-449d-9c77-499e065fb3ce</guid>
+				<parentguid />
 				<name>Security Tags</name>
 				<name_english>Security Tags</name_english>
 				<category>RFID Tags</category>
@@ -2936,6 +2990,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ca584408-7c5b-4879-a29e-8e8ae4ba6462</guid>
+				<parentguid />
 				<name>Directional Microphone</name>
 				<name_english>Directional Microphone</name_english>
 				<category>Sensors</category>
@@ -2967,6 +3023,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>a8828baa-7fe4-4d9c-9c9d-7f22cc1c011d</guid>
+				<parentguid />
 				<name>Microphone</name>
 				<name_english>Microphone</name_english>
 				<category>Audio Sensors and Enhancers</category>
@@ -2998,6 +3056,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ccf74f30-be91-4604-b2b5-70c95df1ee49</guid>
+				<parentguid />
 				<name>Lockpick Set</name>
 				<name_english>Lockpick Set</name_english>
 				<category>B&amp;E Gear</category>
@@ -3029,6 +3089,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>4526d02a-f845-412e-83c1-7221c3cd4a07</guid>
+				<parentguid />
 				<name>Camera, Micro</name>
 				<name_english>Camera, Micro</name_english>
 				<category>Vision Enhancers</category>
@@ -3060,6 +3122,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5ac08079-eb02-4f6c-a7e5-5df6ae068b88</guid>
+				<parentguid />
 				<name>Autopicker</name>
 				<name_english>Autopicker</name_english>
 				<category>B&amp;E Gear</category>
@@ -3091,6 +3155,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>ba886413-d7d3-49c9-a62b-4406d778cfee</guid>
+				<parentguid />
 				<name>Magical Lodge Materials</name>
 				<name_english>Magical Lodge Materials</name_english>
 				<category>Magical Supplies</category>
@@ -3122,6 +3188,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>e9eb9417-57f6-49d6-81d8-6da34108c234</guid>
+				<parentguid />
 				<name>Mage Sight Goggles</name>
 				<name_english>Mage Sight Goggles</name_english>
 				<category>Vision Enhancers</category>
@@ -3153,6 +3221,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2f63803a-4324-44e0-8e30-1c1767a04c19</guid>
+				<parentguid />
 				<name>Maglock Passkey</name>
 				<name_english>Maglock Passkey</name_english>
 				<category>B&amp;E Gear</category>
@@ -3184,6 +3254,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>2a943609-cc87-43e3-9951-9dc66714db1a</guid>
+				<parentguid />
 				<name>Fake License</name>
 				<name_english>Fake License</name_english>
 				<category>ID/Credsticks</category>
@@ -3215,6 +3287,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f5a9216f-ad6c-429f-8cfb-a896d0a65f4d</guid>
+				<parentguid />
 				<name>Fake SIN</name>
 				<name_english>Fake SIN</name_english>
 				<category>ID/Credsticks</category>

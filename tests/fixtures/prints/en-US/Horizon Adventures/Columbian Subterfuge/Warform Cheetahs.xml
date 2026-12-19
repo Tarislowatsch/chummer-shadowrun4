@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Cheetah</metatype>
 		<metatype_english>Cheetah</metatype_english>
@@ -2025,6 +2025,8 @@
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>db297bf0-ad6c-4dc9-bcca-b1b90e42b82a</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2064,6 +2066,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>f51cb968-d593-4e48-9e43-d2096ccbb2a5</guid>
+				<parentguid />
 				<name>Orthoskin</name>
 				<category>Basic</category>
 				<ess>0.75</ess>
@@ -2087,6 +2091,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>263b6f30-9b60-4549-8f1e-5d3de2976455</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2111,6 +2117,8 @@
 		<metamagics />
 		<critterpowers>
 			<critterpower>
+				<guid>9153dcb8-90d8-4ea1-847b-8761ce78dbce</guid>
+				<parentguid />
 				<name>Natural Weapon</name>
 				<extra>Claws/Bite: DV 5P, AP 0</extra>
 				<category>Mundane</category>

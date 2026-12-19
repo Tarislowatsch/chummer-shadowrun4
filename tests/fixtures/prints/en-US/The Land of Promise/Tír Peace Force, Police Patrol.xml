@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>d1fa53af-78ac-413c-ab5b-f41b4dd6f9d2</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>bd974bf9-70ec-4f40-8f4f-9b5a71150ee4</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>b3e686b2-7de4-463a-b716-33d6b73a3e06</guid>
+				<parentguid />
 				<name>Ares Predator IV</name>
 				<name_english>Ares Predator IV</name_english>
 				<category>Heavy Pistols</category>
@@ -2107,6 +2113,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>c2d5068d-b5c3-46e3-a678-4a4585f80e00</guid>
+						<parentguid>b3e686b2-7de4-463a-b716-33d6b73a3e06</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2135,6 +2143,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>8097c53f-906a-412e-a8b7-d35939d0eb4f</guid>
+				<parentguid />
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2172,6 +2182,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>4a2df355-2678-49c7-ab17-6d2c147d45f1</guid>
+				<parentguid />
 				<name>Yamaha Pulsar</name>
 				<name_english>Yamaha Pulsar</name_english>
 				<category>Tasers</category>
@@ -2211,6 +2223,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>0ccc3e83-b05c-494f-a661-82ab9d1f2026</guid>
+				<parentguid />
 				<name>Muscle Augmentation</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2231,6 +2245,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>44c43547-e3f0-4a8a-8bd1-a65d82252851</guid>
+				<parentguid />
 				<name>Muscle Toner</name>
 				<category>Basic</category>
 				<ess>0.2</ess>
@@ -2251,6 +2267,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>3e802745-34b8-40db-a357-086b9a85aab9</guid>
+				<parentguid />
 				<name>Synaptic Booster</name>
 				<category>Cultured</category>
 				<ess>0.5</ess>
@@ -2273,6 +2291,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>1716e4f8-1c52-4147-a9c1-1ab6645c683c</guid>
+				<parentguid />
 				<name>Low-Light Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2286,6 +2306,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>a65d7127-1639-4a79-8052-31acae90cdcf</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2307,6 +2329,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>647cf3f4-5a15-4103-acfe-098c941915fa</guid>
+				<parentguid />
 				<name>Glasses</name>
 				<name_english>Glasses</name_english>
 				<category>Vision Enhancers</category>
@@ -2336,6 +2360,8 @@
 				<page>332</page>
 				<children>
 					<gear>
+						<guid>3990b860-2b85-42b8-9d07-c20e34c483e2</guid>
+						<parentguid>647cf3f4-5a15-4103-acfe-098c941915fa</parentguid>
 						<name>Flare Compensation</name>
 						<name_english>Flare Compensation</name_english>
 						<category>Vision Enhancements</category>
@@ -2367,6 +2393,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>67a464fa-deef-4c59-9f84-50e34874882f</guid>
+						<parentguid>647cf3f4-5a15-4103-acfe-098c941915fa</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2398,6 +2426,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>7fa6ba87-abac-47ea-aec4-a0125d83ac77</guid>
+						<parentguid>647cf3f4-5a15-4103-acfe-098c941915fa</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2432,6 +2462,8 @@
 				<notes>Mirror shades</notes>
 			</gear>
 			<gear>
+				<guid>f619be9e-d33c-4502-9a07-3de191328131</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

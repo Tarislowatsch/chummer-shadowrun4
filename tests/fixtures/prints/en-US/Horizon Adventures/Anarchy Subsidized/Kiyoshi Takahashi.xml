@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>426df0fd-deef-4222-9381-3cccfad8b4cb</guid>
+				<parentguid />
 				<name>Armor Clothing</name>
 				<name_english>Armor Clothing</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>3b68991c-44c5-4eec-a611-0b293d37835b</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>6616c467-5205-485e-b57e-5c72054a27cf</guid>
+				<parentguid />
 				<name>Hammerli 620S</name>
 				<name_english>Hammerli 620S</name_english>
 				<category>Light Pistols</category>
@@ -2107,6 +2113,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>a8acece8-90cc-4ea1-b6ba-6cbb56e49cf5</guid>
+						<parentguid>6616c467-5205-485e-b57e-5c72054a27cf</parentguid>
 						<name>Smartgun System</name>
 						<slots>1</slots>
 						<avail>6R</avail>
@@ -2139,6 +2147,8 @@
 		<qualities />
 		<lifestyles>
 			<lifestyle>
+				<guid>d7a51a0f-d33c-4eb9-80fa-78278c513abd</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2160,6 +2170,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>b70f73c0-a82e-43f7-a0b1-7d202ca514ed</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

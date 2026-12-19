@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2031,6 +2031,8 @@
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>ab32bfe3-6050-49cd-a9a4-129b04e00a4b</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2068,6 +2070,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>8a7e3a62-5f4c-48ee-b2f3-89287a4ccdaa</guid>
+				<parentguid />
 				<name>Combat Axe</name>
 				<name_english>Combat Axe</name_english>
 				<category>Blades</category>
@@ -2108,6 +2112,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>30b4c7ea-0ffa-477a-b668-0a161ad3514b</guid>
+				<parentguid />
 				<name>Thermographic Vision</name>
 				<extra />
 				<bp>5</bp>
@@ -2119,6 +2125,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>156b44d0-a896-4007-84b7-b9995325d2c7</guid>
+				<parentguid />
 				<name>Drake</name>
 				<extra />
 				<bp>65</bp>
@@ -2130,6 +2138,8 @@
 				<notes />
 			</quality>
 			<quality>
+				<guid>47db0524-2b53-42b4-9e57-c99ef8e74d81</guid>
+				<parentguid />
 				<name>Distinctive Style</name>
 				<extra />
 				<bp>0</bp>
@@ -2143,6 +2153,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>aba4f1a7-791c-4afa-8683-21c6f07a1c12</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2167,6 +2179,8 @@
 		<metamagics />
 		<critterpowers>
 			<critterpower>
+				<guid>6577a614-41f6-40ac-aefc-ef5d53a22a48</guid>
+				<parentguid />
 				<name>Shift (Drake)</name>
 				<extra />
 				<category>Shapeshifter</category>
@@ -2179,6 +2193,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>f192ed54-69fe-47dd-8acf-8a8531aa8ed4</guid>
+				<parentguid />
 				<name>Dual Natured</name>
 				<extra />
 				<category>Paranormal</category>
@@ -2191,6 +2207,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>04fd1778-20d4-4cc2-ae1e-b22424e37557</guid>
+				<parentguid />
 				<name>Elemental Attack</name>
 				<extra>Fire</extra>
 				<category>Paranormal</category>
@@ -2203,6 +2221,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>9ccd43d7-ad47-4fac-b1e7-31221bf0faac</guid>
+				<parentguid />
 				<name>Enhanced Senses</name>
 				<extra>Hearing, Low-Light Vision, Smell, Thermographic Sense</extra>
 				<category>Mundane</category>
@@ -2215,6 +2235,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>f9a83928-69a5-4e1b-974f-8ef0322f8259</guid>
+				<parentguid />
 				<name>Hardened Armor</name>
 				<extra>4</extra>
 				<category>Paranormal</category>
@@ -2227,6 +2249,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>2548f4a5-8ca2-45d1-a9a6-1380719f9a2b</guid>
+				<parentguid />
 				<name>Natural Weapon</name>
 				<extra>Bite/Claw DV 8P AP 0</extra>
 				<category>Mundane</category>
@@ -2239,6 +2263,8 @@
 				<notes />
 			</critterpower>
 			<critterpower>
+				<guid>020a6bca-2e1d-4eac-91cf-30755d79e255</guid>
+				<parentguid />
 				<name>Venom</name>
 				<extra />
 				<category>Mundane</category>

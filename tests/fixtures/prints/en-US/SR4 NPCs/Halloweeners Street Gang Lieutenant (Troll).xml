@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2025,6 +2025,8 @@
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>0d8a76e2-dbf3-4050-b0b0-dbd18204aaa3</guid>
+				<parentguid />
 				<name>Spur</name>
 				<name_english>Spur</name_english>
 				<category>Cyberware</category>
@@ -2062,6 +2064,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>e1eebb6e-9b1b-4b2e-83f3-609937b34df9</guid>
+				<parentguid />
 				<name>Remington Roomsweeper</name>
 				<name_english>Remington Roomsweeper</name_english>
 				<category>Heavy Pistols</category>
@@ -2101,6 +2105,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>82864f21-19a0-490d-929e-84c4ae10fa14</guid>
+				<parentguid />
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>1</ess>
@@ -2121,6 +2127,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>a274452d-d986-4140-b609-40c8e451a423</guid>
+				<parentguid />
 				<name>Spur</name>
 				<category>Cyberweapon</category>
 				<ess>0.3</ess>
@@ -2145,6 +2153,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>95e34957-cf15-42f3-8274-a2b80c9383b3</guid>
+				<parentguid />
 				<name>Meta Link</name>
 				<name_english>Meta Link</name_english>
 				<category>Commlink</category>
@@ -2179,6 +2189,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>48f3b657-a376-437e-8903-fe19b8b62363</guid>
+						<parentguid>95e34957-cf15-42f3-8274-a2b80c9383b3</parentguid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>
@@ -2213,6 +2225,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>83ad09f1-edb0-4383-bbd5-b05e9b7cb374</guid>
+				<parentguid />
 				<name>Molotov Cocktail</name>
 				<name_english>Molotov Cocktail</name_english>
 				<category>Compounds</category>
@@ -2244,6 +2258,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>5df67a76-aada-4558-8f7f-73d9e218d930</guid>
+				<parentguid />
 				<name>Cram</name>
 				<name_english>Cram</name_english>
 				<category>Drugs</category>
@@ -2275,6 +2291,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>56d8f308-2b5f-493f-a6b5-0881f43e9758</guid>
+				<parentguid />
 				<name>Jazz</name>
 				<name_english>Jazz</name_english>
 				<category>Drugs</category>

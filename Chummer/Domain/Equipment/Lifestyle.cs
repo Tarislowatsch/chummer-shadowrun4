@@ -606,16 +606,5 @@ namespace Chummer
 			}
 		}
 		#endregion
-
-		#region Methods
-		/// <summary>
-		/// Set the InternalId for the Lifestyle. Used when editing an Advanced Lifestyle.
-		/// </summary>
-		/// <param name="strInternalId">InternalId to set.</param>
-		public void SetInternalId(string strInternalId)
-		{
-			_guiID = Guid.Parse(strInternalId);
-		}
-		#endregion
 	}
 }

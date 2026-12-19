@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2025,6 +2025,8 @@
 		<contacts />
 		<spells>
 			<spell>
+				<guid>bc1e08de-1195-40d2-a50f-d191d33b34ec</guid>
+				<parentguid />
 				<name>Armor</name>
 				<descriptors>Physical</descriptors>
 				<category>Manipulation</category>
@@ -2039,6 +2041,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>9bac6608-47da-46a5-b8d8-ef6bf1778b02</guid>
+				<parentguid />
 				<name>Improved Invisibility</name>
 				<descriptors>Realistic, Single-Sense</descriptors>
 				<category>Illusion</category>
@@ -2053,6 +2057,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>478f8d9b-2819-4588-802f-0887b4aa05db</guid>
+				<parentguid />
 				<name>Stunbolt</name>
 				<descriptors>Direct</descriptors>
 				<category>Combat</category>
@@ -2067,6 +2073,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>5a89726e-57d1-480e-bcab-9f902aac6b37</guid>
+				<parentguid />
 				<name>Mob Mood</name>
 				<descriptors>Mental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2081,6 +2089,8 @@
 				<notes />
 			</spell>
 			<spell>
+				<guid>ac68ca95-bfa8-4466-a13f-8cc2fa8af182</guid>
+				<parentguid />
 				<name>Mob Mind</name>
 				<descriptors>Mental, Area</descriptors>
 				<category>Manipulation</category>
@@ -2102,6 +2112,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>cbaae27d-0797-4383-9739-f2281298ef19</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2124,6 +2136,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>6a05673f-2865-45b1-8de0-5c5421cf87d2</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2161,6 +2175,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>b3f62dc4-af71-47bb-9552-01c799b98af0</guid>
+				<parentguid />
 				<name>Stun Baton</name>
 				<name_english>Stun Baton</name_english>
 				<category>Clubs</category>
@@ -2198,6 +2214,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>559ed922-5faf-4613-9c5f-32d0f2eb3d4c</guid>
+				<parentguid />
 				<name>Colt Manhunter</name>
 				<name_english>Colt Manhunter</name_english>
 				<category>Heavy Pistols</category>
@@ -2222,6 +2240,8 @@
 				<location />
 				<mods>
 					<weaponmod>
+						<guid>9e50e9a4-219a-45eb-956f-05249616bf91</guid>
+						<parentguid>559ed922-5faf-4613-9c5f-32d0f2eb3d4c</parentguid>
 						<name>Laser Sight</name>
 						<slots>1</slots>
 						<avail>2</avail>
@@ -2250,6 +2270,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>01ddbfa7-dece-49c9-b6d1-47bb45e945b8</guid>
+				<parentguid />
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2290,6 +2312,8 @@
 		<cyberwares />
 		<qualities>
 			<quality>
+				<guid>11455f92-777a-463e-b97e-af7eb49758d1</guid>
+				<parentguid />
 				<name>Magician</name>
 				<extra />
 				<bp>15</bp>
@@ -2303,6 +2327,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>00521e1f-fccb-41c8-8166-3d5b4aee5b82</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>
@@ -2324,6 +2350,8 @@
 		</lifestyles>
 		<gears>
 			<gear>
+				<guid>23b7ccfe-a1a7-4393-8988-4435f5402a5f</guid>
+				<parentguid />
 				<name>Erika Elite</name>
 				<name_english>Erika Elite</name_english>
 				<category>Commlink</category>
@@ -2358,6 +2386,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>73b329dd-b1c0-473f-9b52-71e49bbf03b6</guid>
+						<parentguid>23b7ccfe-a1a7-4393-8988-4435f5402a5f</parentguid>
 						<name>Novatech Navi</name>
 						<name_english>Novatech Navi</name_english>
 						<category>Commlink Operating System</category>
@@ -2392,6 +2422,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>f678505a-8149-40cb-902f-8387c95e1aad</guid>
+				<parentguid />
 				<name>Contact Lenses</name>
 				<name_english>Contact Lenses</name_english>
 				<category>Vision Enhancers</category>
@@ -2421,6 +2453,8 @@
 				<page>332</page>
 				<children>
 					<gear>
+						<guid>f49c246d-4015-4617-919f-bf0c6d07d75f</guid>
+						<parentguid>f678505a-8149-40cb-902f-8387c95e1aad</parentguid>
 						<name>Image Link</name>
 						<name_english>Image Link</name_english>
 						<category>Vision Enhancements</category>
@@ -2452,6 +2486,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>61e846c8-e173-45ec-92f2-e61bfb856f90</guid>
+						<parentguid>f678505a-8149-40cb-902f-8387c95e1aad</parentguid>
 						<name>Smartlink</name>
 						<name_english>Smartlink</name_english>
 						<category>Vision Enhancements</category>
@@ -2483,6 +2519,8 @@
 						<notes />
 					</gear>
 					<gear>
+						<guid>a894ace8-0365-491b-b1d9-56dbbe663cec</guid>
+						<parentguid>f678505a-8149-40cb-902f-8387c95e1aad</parentguid>
 						<name>Thermographic</name>
 						<name_english>Thermographic</name_english>
 						<category>Vision Enhancements</category>
@@ -2517,6 +2555,8 @@
 				<notes />
 			</gear>
 			<gear>
+				<guid>0d25ef9d-6cec-44d6-8014-f25e87d8b735</guid>
+				<parentguid />
 				<name>Ammo: Regular Ammo</name>
 				<name_english>Ammo: Regular Ammo</name_english>
 				<category>Ammunition</category>

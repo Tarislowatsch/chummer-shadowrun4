@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2024,6 +2024,8 @@
 		<martialartmaneuvers />
 		<armors>
 			<armor>
+				<guid>afb8da4b-fa2b-4e01-a5a1-8b3530fce57f</guid>
+				<parentguid />
 				<name>Armor Jacket</name>
 				<name_english>Armor Jacket</name_english>
 				<category>Armor</category>
@@ -2046,6 +2048,8 @@
 		</armors>
 		<weapons>
 			<weapon>
+				<guid>c39b57ad-9f61-4cb3-88ed-753cfbcb5998</guid>
+				<parentguid />
 				<name>Unarmed Attack</name>
 				<name_english>Unarmed Attack</name_english>
 				<category>Unarmed</category>
@@ -2083,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>539b60d8-cc5e-484e-9122-e0a454d9443e</guid>
+				<parentguid />
 				<name>Hand Razors</name>
 				<name_english>Hand Razors</name_english>
 				<category>Cyberware Blades</category>
@@ -2122,6 +2128,8 @@
 		</weapons>
 		<cyberwares>
 			<cyberware>
+				<guid>b6679136-d707-44f7-a3ce-684d605f4e32</guid>
+				<parentguid />
 				<name>Dermal Plating</name>
 				<category>Bodyware</category>
 				<ess>0.8</ess>
@@ -2142,6 +2150,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>022d3558-a8ca-42e5-8b1d-77a5172fc106</guid>
+				<parentguid />
 				<name>Hand Razors</name>
 				<category>Cyberweapon</category>
 				<ess>0.16</ess>
@@ -2162,6 +2172,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>d8336524-a56f-4f39-9ca4-853c7d41dc62</guid>
+				<parentguid />
 				<name>Muscle Replacement</name>
 				<category>Bodyware</category>
 				<ess>1.6</ess>
@@ -2182,6 +2194,8 @@
 				<notes />
 			</cyberware>
 			<cyberware>
+				<guid>1e24174e-1ef3-4b32-8dab-46cec96fc943</guid>
+				<parentguid />
 				<name>Wired Reflexes</name>
 				<category>Bodyware</category>
 				<ess>2.4</ess>
@@ -2204,6 +2218,8 @@
 		</cyberwares>
 		<qualities>
 			<quality>
+				<guid>22d71639-74a1-4eab-a55b-7ea365287496</guid>
+				<parentguid />
 				<name>High Pain Tolerance (Rating 1)</name>
 				<extra />
 				<bp>5</bp>
@@ -2217,6 +2233,8 @@
 		</qualities>
 		<lifestyles>
 			<lifestyle>
+				<guid>44614a4d-5ba8-4ecf-bd0b-8eda58cbfe4b</guid>
+				<parentguid />
 				<name>Street</name>
 				<cost>0</cost>
 				<dice>1</dice>

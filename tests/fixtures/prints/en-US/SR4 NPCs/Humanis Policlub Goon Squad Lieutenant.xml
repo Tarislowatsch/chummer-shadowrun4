@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="1" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="2" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2048,6 +2048,8 @@
 		<armors />
 		<weapons>
 			<weapon>
+				<guid>60aec29b-7179-4724-a484-7ef1dbc73ac2</guid>
+				<parentguid />
 				<name>Colt America L36</name>
 				<name_english>Colt America L36</name_english>
 				<category>Light Pistols</category>
@@ -2085,6 +2087,8 @@
 				<notes />
 			</weapon>
 			<weapon>
+				<guid>66e27a4c-e003-4dca-95d8-cb6f7ddc60bd</guid>
+				<parentguid />
 				<name>Knife</name>
 				<name_english>Knife</name_english>
 				<category>Blades</category>
@@ -2127,6 +2131,8 @@
 		<lifestyles />
 		<gears>
 			<gear>
+				<guid>332dc1fd-c277-49e7-9d66-ec41cf9790a0</guid>
+				<parentguid />
 				<name>Meta Link</name>
 				<name_english>Meta Link</name_english>
 				<category>Commlink</category>
@@ -2161,6 +2167,8 @@
 				<active>False</active>
 				<children>
 					<gear>
+						<guid>f91bbcdb-914e-4630-8187-c483b4a40c71</guid>
+						<parentguid>332dc1fd-c277-49e7-9d66-ec41cf9790a0</parentguid>
 						<name>Renraku Ichi</name>
 						<name_english>Renraku Ichi</name_english>
 						<category>Commlink Operating System</category>

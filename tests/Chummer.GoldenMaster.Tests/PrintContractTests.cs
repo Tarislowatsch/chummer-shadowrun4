@@ -73,6 +73,71 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void EveryParentGuidNamesTheEntryAround()
+		{
+			Assert.Empty(Baselines.Files(Fixtures.Baseline)
+				.SelectMany(file => WrongParents(Read(file)).Select(entry => file + ": " + entry)));
+		}
+
+		// The fixtures leave out most pairs, such as a commlink in a vehicle.
+		[Fact]
+		public void EveryContainerPassesItsGuidToItsEntries()
+		{
+			const string fixture = @"examples\Drone Rigger.chum";
+			XmlDocument print = Fixtures.InCulture(Fixtures.Baseline, () =>
+			{
+				Character character = Fixtures.Load(fixture, new RecordingMugshotStore());
+				// A second load: an entry must not hold its own container.
+				Character source = Fixtures.Load(fixture, new RecordingMugshotStore());
+				Gear[] entries = { OfType<Gear>(source), OfType<Commlink>(source), OfType<OperatingSystem>(source) };
+
+				VehicleMod mod = character.Vehicles.SelectMany(vehicle => vehicle.Mods).First();
+				mod.Weapons.Add(source.Weapons[0]);
+				mod.Cyberware.Add(source.Cyberware[0]);
+				foreach (List<Gear> container in new[] { character.Armor[0].Gear, character.Vehicles[0].Gear,
+					character.Cyberware[0].Gear, character.Weapons.SelectMany(weapon => weapon.WeaponAccessories).First().Gear,
+					OfType<Gear>(character).Children, OfType<Commlink>(character).Children,
+					OfType<OperatingSystem>(character).Children })
+					container.AddRange(entries);
+
+				XmlDocument document = new XmlDocument();
+				document.LoadXml(Fixtures.PrintLoaded(character));
+				return document;
+			});
+
+			Assert.Equal(new[] { "accessory", "armor", "cyberware", "gear", "vehicle" },
+				print.SelectNodes("//gear[iscommlink = 'True']/../..").Cast<XmlNode>().Select(container => container.Name)
+					.Where(name => name != "character").Distinct().OrderBy(name => name, StringComparer.Ordinal));
+			Assert.NotEmpty(print.SelectNodes("//mod/weapons/weapon").Cast<XmlNode>());
+			Assert.NotEmpty(print.SelectNodes("//mod/cyberwares/cyberware").Cast<XmlNode>());
+			Assert.Empty(WrongParents(print));
+		}
+
+		private static Gear OfType<TGear>(Character character)
+		{
+			return character.Gear.SelectMany(gear => new[] { gear }.Concat(gear.Children))
+				.First(gear => gear.GetType() == typeof(TGear));
+		}
+
+		private static IEnumerable<string> WrongParents(XmlDocument print)
+		{
+			foreach (XmlElement entry in print.SelectNodes("//*[parentguid]").Cast<XmlElement>())
+			{
+				XmlNode around = entry.SelectSingleNode("ancestor::*[guid][1]/guid");
+				if (entry["parentguid"].InnerText != (around == null ? "" : around.InnerText))
+					yield return entry.Name + " " + entry["name"].InnerText;
+			}
+		}
+
+		[Fact]
+		public void NoGuidIsUsedTwiceInAPrint()
+		{
+			Assert.DoesNotContain(Baselines.Files(Fixtures.Baseline), file =>
+				Read(file).SelectNodes("//guid[. != 'not in the save']").Cast<XmlNode>()
+					.GroupBy(guid => guid.InnerText).Any(same => same.Count() > 1 || same.Key == Guid.Empty.ToString()));
+		}
+
+		[Fact]
 		public void BooleansAreCapitalized()
 		{
 			Assert.DoesNotContain(Baselines.Files(Fixtures.Baseline), file =>
