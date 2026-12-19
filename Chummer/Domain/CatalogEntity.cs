@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Windows.Forms;
 using System.Xml;
 
 namespace Chummer
@@ -88,6 +89,30 @@ namespace Chummer
 		public void SetInternalId(string strInternalId)
 		{
 			_guiID = Guid.Parse(strInternalId);
+		}
+
+		/// <summary>
+		/// Gives the object a new id if its Create was cancelled, for a caller that keeps it.
+		/// </summary>
+		/// <param name="objNode">TreeNode that Create was given.</param>
+		public void KeepWithoutChoice(TreeNode objNode)
+		{
+			if (_guiID != Guid.Empty)
+				return;
+
+			_guiID = Guid.NewGuid();
+			objNode.Tag = InternalId;
+		}
+
+		/// <summary>
+		/// Reads the id from a save, a new one if the save has the empty id.
+		/// </summary>
+		/// <param name="objNode">XmlNode to load.</param>
+		protected static Guid LoadGuid(XmlNode objNode)
+		{
+			// Older versions saved it after a cancelled choice.
+			Guid guiSaved = Guid.Parse(objNode["guid"].InnerText);
+			return guiSaved == Guid.Empty ? Guid.NewGuid() : guiSaved;
 		}
 
 		/// <summary>

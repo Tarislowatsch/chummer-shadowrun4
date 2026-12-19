@@ -313,6 +313,29 @@ namespace Chummer.GoldenMaster.Tests
 			method.Invoke(control, new object[] { null, EventArgs.Empty });
 		}
 
+		// - an Answer for one kind of dialog: choose, then OK, as a user would
+		// - posted: OK closes the dialog only from its own modal loop
+		// - a failure cancels the dialog: left open, it would hang until the host's timeout
+		internal static bool Confirm<T>(Form dialog, Action choose) where T : Form
+		{
+			if (!(dialog is T))
+				return false;
+			dialog.BeginInvoke((Action)(() =>
+			{
+				try
+				{
+					choose();
+					Click(dialog, "cmdOK_Click");
+				}
+				catch
+				{
+					dialog.DialogResult = DialogResult.Cancel;
+					throw;
+				}
+			}));
+			return true;
+		}
+
 		// Searched upwards: the Quiet subclasses declare no members of their own.
 		private static T Declared<T>(Control control, string what, Func<Type, BindingFlags, T> find)
 			where T : MemberInfo

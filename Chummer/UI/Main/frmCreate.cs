@@ -20179,6 +20179,7 @@ namespace Chummer
 				strForced = objXmlItem["name"].Attributes["select"].InnerText;
 
 			objCyberware.Create(objXmlNode, _objCharacter, objGrade, objSource, intRating, objNode, objWeapons, objWeaponNodes, true, true, strForced);
+			objCyberware.KeepWithoutChoice(objNode);
 			objCyberware.Suite = true;
 
 			foreach (Weapon objWeapon in objWeapons)
@@ -20254,6 +20255,7 @@ namespace Chummer
 						strForceValue = objXmlQuality.Attributes["select"].InnerText;
 
 					objQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.KeepWithoutChoice(objNode);
 					_objCharacter.Qualities.Add(objQuality);
 
 					treQualities.Nodes[0].Nodes.Add(objNode);
@@ -20287,6 +20289,7 @@ namespace Chummer
 						strForceValue = objXmlQuality.Attributes["select"].InnerText;
 
 					objQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.KeepWithoutChoice(objNode);
 					_objCharacter.Qualities.Add(objQuality);
 
 					treQualities.Nodes[1].Nodes.Add(objNode);
@@ -20669,6 +20672,7 @@ namespace Chummer
 					TreeNode objNode = new TreeNode();
 					TechProgram objProgram = new TechProgram(_objCharacter);
 					objProgram.Create(objXmlProgramNode, _objCharacter, objNode, strForceValue);
+					objProgram.KeepWithoutChoice(objNode);
 
 					// Set the Rating of the Power if applicable.
 					if (objXmlProgram["rating"] != null)
@@ -20686,6 +20690,7 @@ namespace Chummer
 						TreeNode objChildNode = new TreeNode();
 						TechProgramOption objOption = new TechProgramOption(_objCharacter);
 						objOption.Create(objXmlOptionNode, _objCharacter, objChildNode, strChildForceValue);
+						objOption.KeepWithoutChoice(objChildNode);
 						objChildNode.ContextMenuStrip = cmsComplexFormPlugin;
 
 						// Set the Rating of the Option if applicable.
@@ -20773,6 +20778,7 @@ namespace Chummer
 						Spell objSpell = new Spell(_objCharacter);
 						TreeNode objNode = new TreeNode();
 						objSpell.Create(objXmlSpellNode, _objCharacter, objNode, strForceValue);
+						objSpell.KeepWithoutChoice(objNode);
 						objNode.ContextMenuStrip = cmsSpell;
 						_objCharacter.Spells.Add(objSpell);
 
@@ -20936,6 +20942,7 @@ namespace Chummer
 							if (objXmlMod["rating"] != null)
 								intRating = Convert.ToInt32(objXmlMod["rating"].InnerText);
 							objMod.Create(objXmlModNode, objModNode, intRating, lstWeapons, lstWeaponNodes);
+							objMod.KeepWithoutChoice(objModNode);
 							objModNode.ContextMenuStrip = cmsArmorMod;
 							objMod.Parent = objArmor;
 
@@ -21083,6 +21090,7 @@ namespace Chummer
 
 					XmlNode objXmlCyberwareNode = objXmlCyberwareDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + objXmlCyberware["name"].InnerText + "\"]");
 					objCyberware.Create(objXmlCyberwareNode, _objCharacter, objGrade, Improvement.ImprovementSource.Cyberware, intRating, objNode, objWeapons, objWeaponNodes, true, blnCreateChildren);
+					objCyberware.KeepWithoutChoice(objNode);
 					_objCharacter.Cyberware.Add(objCyberware);
 
 					// Add any children.
@@ -21099,6 +21107,7 @@ namespace Chummer
 
 							XmlNode objXmlChildNode = objXmlCyberwareDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + objXmlChild["name"].InnerText + "\"]");
 							objChildCyberware.Create(objXmlChildNode, _objCharacter, objGrade, Improvement.ImprovementSource.Cyberware, intChildRating, objChildNode, objWeapons, objWeaponNodes, true, blnCreateChildren);
+							objChildCyberware.KeepWithoutChoice(objChildNode);
 							objCyberware.Children.Add(objChildCyberware);
 							objChildNode.ContextMenuStrip = cmsCyberware;
 
@@ -21162,6 +21171,7 @@ namespace Chummer
 
 					XmlNode objXmlBiowareNode = objXmlBiowareDocument.SelectSingleNode("/chummer/biowares/bioware[name = \"" + objXmlBioware["name"].InnerText + "\"]");
 					objCyberware.Create(objXmlBiowareNode, _objCharacter, objGrade, Improvement.ImprovementSource.Bioware, intRating, objNode, objWeapons, objWeaponNodes, true, blnCreateChildren);
+					objCyberware.KeepWithoutChoice(objNode);
 					_objCharacter.Cyberware.Add(objCyberware);
 
 					objNode.ContextMenuStrip = cmsBioware;
@@ -21287,6 +21297,7 @@ namespace Chummer
 
 							XmlNode objXmlGearNode = objXmlGearDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlGear["name"].InnerText + "\"]");
 							objGear.Create(objXmlGearNode, _objCharacter, objGearNode, intRating, objWeapons, objWeaponNodes, strForceValue, false, false, false, blnCreateChildren, false);
+							objGear.KeepWithoutChoice(objGearNode);
 							objGear.Quantity = intQty;
 							objGearNode.Text = objGear.DisplayName;
 							objVehicle.Gear.Add(objGear);
@@ -22843,6 +22854,7 @@ namespace Chummer
 					objNewGear = objGear;
 					break;
 			}
+			objNewGear.KeepWithoutChoice(objNode);
 
 			if (objParentObject.GetType() == typeof(Character))
 				((Character)objParentObject).Gear.Add(objNewGear);

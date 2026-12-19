@@ -385,7 +385,7 @@ namespace Chummer
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			Improvement objImprovement = new Improvement();
-			_guiID = Guid.Parse(objNode["guid"].InnerText);
+			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
 			try

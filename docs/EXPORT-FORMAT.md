@@ -101,13 +101,8 @@ exactly one.
 
 ## Known exceptions
 
-- **The empty id** `00000000-0000-0000-0000-000000000000` means that the entry
-  has no id. It can occur more than once in a print, so do not match entries by
-  it. An entry gets it when the user cancels its selection dialog while choosing
-  a metatype or adding a PACKS kit.
-- **Old saves** can lack the id of a `lifestyle`, `techprogram` or
-  `programoption`. Such an entry gets a new `guid` each time the character is
-  loaded, until the character is saved again.
+- **Old saves** can lack the id of an entry. Such an entry gets a new `guid` each
+  time the character is loaded, until the character is saved again.
 - **The Living Persona** and the two entries under it have fixed ids, the same
   for every character.
 - **The Living Persona**, the gear entry every technomancer gets, and the two

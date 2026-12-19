@@ -699,6 +699,7 @@ namespace Chummer
 					strForcedValue = objXmlPower.Attributes["select"].InnerText;
 
 				objPower.Create(objXmlCritterPower, objCharacter, objNode, intRating, strForcedValue);
+				objPower.KeepWithoutChoice(objNode);
 				objCharacter.CritterPowers.Add(objPower);
 			}
 

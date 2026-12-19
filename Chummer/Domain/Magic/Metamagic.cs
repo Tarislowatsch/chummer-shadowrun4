@@ -85,7 +85,7 @@ namespace Chummer
 		public void Load(XmlNode objNode)
 		{
 			Improvement objImprovement = new Improvement();
-			_guiID = Guid.Parse(objNode["guid"].InnerText);
+			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			_strSource = objNode["source"].InnerText;
 			_strPage = objNode["page"].InnerText;

@@ -533,6 +533,7 @@ namespace Chummer
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
 						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.KeepWithoutChoice(objNode);
 						_objCharacter.Qualities.Add(objQuality);
 						
 						// Add any created Weapons to the character.
@@ -554,6 +555,7 @@ namespace Chummer
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
 						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.KeepWithoutChoice(objNode);
 						_objCharacter.Qualities.Add(objQuality);
 
 						// Add any created Weapons to the character.
@@ -586,6 +588,7 @@ namespace Chummer
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
 						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.KeepWithoutChoice(objNode);
 						_objCharacter.Qualities.Add(objQuality);
 
 						// Add any created Weapons to the character.
@@ -607,6 +610,7 @@ namespace Chummer
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
 						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.KeepWithoutChoice(objNode);
 						_objCharacter.Qualities.Add(objQuality);
 
 						// Add any created Weapons to the character.
@@ -646,6 +650,7 @@ namespace Chummer
 						strForcedValue = objXmlPower.Attributes["select"].InnerText;
 
 					objPower.Create(objXmlCritterPower, _objCharacter, objNode, intRating, strForcedValue);
+					objPower.KeepWithoutChoice(objNode);
 					objPower.CountTowardsLimit = false;
 					_objCharacter.CritterPowers.Add(objPower);
 				}
@@ -668,6 +673,7 @@ namespace Chummer
 							strForcedValue = objXmlPower.Attributes["select"].InnerText;
 
 						objPower.Create(objXmlCritterPower, _objCharacter, objNode, intRating, strForcedValue);
+						objPower.KeepWithoutChoice(objNode);
 						objPower.CountTowardsLimit = false;
 						_objCharacter.CritterPowers.Add(objPower);
 					}

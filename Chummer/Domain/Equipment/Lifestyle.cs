@@ -113,7 +113,7 @@ namespace Chummer
 		{
 			try
 			{
-				_guiID = Guid.Parse(objNode["guid"].InnerText);
+				_guiID = LoadGuid(objNode);
 			}
 			catch
 			{
