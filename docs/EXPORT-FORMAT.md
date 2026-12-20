@@ -120,7 +120,7 @@ exactly one.
 | Element | Meaning |
 | --- | --- |
 | `base` | the Essence the metatype starts with, `6` for most |
-| `modifier` | sum of the improvements of type `Essence` |
+| `modifier` | what the improvements of type `Essence` come to, see [Adding up](#adding-up) |
 | `cyberwareloss`, `biowareloss` | what the implants of that kind take off |
 | `holeloss` | what an `Essence Hole` takes off |
 | `total` | the Essence left, the same as `base` of the attribute `ESS` |
