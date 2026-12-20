@@ -15038,23 +15038,22 @@ namespace Chummer
 		/// </summary>
 		private int CalculateBP()
 		{
-			int intPointsRemain = 0;
+			BuildPointBreakdown objPoints = new BuildPointBreakdown();
 			int intPointsUsed = 0;
 			int intEnemyPoints = 0;
 			int intNegativePoints = 0;
 			int intFreestyleBPMin = 0;
-			int intFreestyleBP = 0;
 			string strPoints = "";
 
 			// Determine if cost strings should end in "BP" or "Karma" based on the Build Method being used.
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 			{
-				intPointsRemain = _objCharacter.BuildPoints;
+				objPoints.Budget = _objCharacter.BuildPoints;
 				strPoints = LanguageManager.Instance.GetString("String_BP");
 			}
 			else
 			{
-				intPointsRemain = _objCharacter.BuildKarma;
+				objPoints.Budget = _objCharacter.BuildKarma;
 				strPoints = LanguageManager.Instance.GetString("String_Karma");
 			}
 
@@ -15063,9 +15062,9 @@ namespace Chummer
 			{
 				// Subtract the BP used for Metatype.
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					intPointsRemain -= _objCharacter.MetatypeBP;
+					objPoints.Metatype = _objCharacter.MetatypeBP;
 				else
-					intPointsRemain -= (_objCharacter.MetatypeBP * _objOptions.MetatypeCostsKarmaMultiplier);
+					objPoints.Metatype = _objCharacter.MetatypeBP * _objOptions.MetatypeCostsKarmaMultiplier;
 			}
 
 			// Calculate the BP used by Contacts.
@@ -15077,13 +15076,11 @@ namespace Chummer
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
 						// The Contact's BP cost = their Connection + Loyalty Rating.
-						intPointsRemain -= (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.BPContact;
 						intPointsUsed += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.BPContact;
 					}
 					else
 					{
 						// The Contact's Karma cost = their (Connection + Loyalty Rating ) x Karma multiplier.
-						intPointsRemain -= (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.KarmaContact;
 						intPointsUsed += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.KarmaContact;
 					}
 				}
@@ -15099,11 +15096,9 @@ namespace Chummer
 				if (intPointsUsed >= intFreePoints)
 				{
 					intPointsUsed -= intFreePoints;
-					intPointsRemain += intFreePoints;
 				}
 				else
 				{
-					intPointsRemain += intPointsUsed;
 					intPointsUsed = 0;
 				}
 			}
@@ -15117,16 +15112,13 @@ namespace Chummer
 				if (intPointsUsed >= intFreePoints)
 				{
 					intPointsUsed -= intFreePoints;
-					intPointsRemain += intFreePoints;
 				}
 				else
 				{
-					intPointsRemain += intPointsUsed;
 					intPointsUsed = 0;
 				}
 			}
-			lblContactsBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.Contacts = intPointsUsed;
 
 			// Calculate the BP used by Enemies. These are added to the BP since they are tehnically
 			// a Negative Quality.
@@ -15138,7 +15130,6 @@ namespace Chummer
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
 						// The Enemy's BP cost = their Connection + Loyalty Rating.
-						intPointsRemain += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.BPContact;
 						intPointsUsed -= (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.BPContact;
 						intEnemyPoints += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.BPContact;
 						intNegativePoints += intPointsUsed;
@@ -15146,15 +15137,13 @@ namespace Chummer
 					else
 					{
 						// The Enemy's Karma cost = their (Connection + Loyalty Rating) x Karma multiplier.
-						intPointsRemain += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.KarmaContact;
 						intPointsUsed -= (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.KarmaContact;
 						intEnemyPoints += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.KarmaContact;
 						intNegativePoints += intPointsUsed;
 					}
 				}
 			}
-			lblEnemiesBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.Enemies = intPointsUsed;
 
 			// Calculate the BP used by Positive Qualities.
 			intPointsUsed = 0;
@@ -15164,12 +15153,10 @@ namespace Chummer
 				{
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
-						intPointsRemain -= objQuality.BP;
 						intPointsUsed += objQuality.BP;
 					}
 					else
 					{
-						intPointsRemain -= (objQuality.BP * _objOptions.KarmaQuality);
 						intPointsUsed += (objQuality.BP * _objOptions.KarmaQuality);
 					}
 				}
@@ -15178,12 +15165,10 @@ namespace Chummer
 			// Deduct the amount for free Qualities.
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 			{
-				intPointsRemain += _objImprovementManager.ValueOf(Improvement.ImprovementType.FreePositiveQualities);
 				intPointsUsed -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreePositiveQualities);
 			}
 			else
 			{
-				intPointsRemain += _objImprovementManager.ValueOf(Improvement.ImprovementType.FreePositiveQualities) * _objOptions.KarmaQuality;
 				intPointsUsed -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreePositiveQualities) * _objOptions.KarmaQuality;
 			}
 
@@ -15193,16 +15178,13 @@ namespace Chummer
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					intPointsUsed += objMartialArt.Rating * _objOptions.BPMartialArt;
-					intPointsRemain -= objMartialArt.Rating * _objOptions.BPMartialArt;
 				}
 				else
 				{
 					intPointsUsed += (objMartialArt.Rating * 5) * _objOptions.KarmaQuality;
-					intPointsRemain -= (objMartialArt.Rating * 5) * _objOptions.KarmaQuality;
 				}
 			}
-			lblPositiveQualitiesBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.PositiveQualities = intPointsUsed;
 
 			// Calculate the BP used for Negative Qualities.
 			intPointsUsed = 0;
@@ -15212,13 +15194,11 @@ namespace Chummer
 				{
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
-						intPointsRemain -= objQuality.BP;
 						intPointsUsed += objQuality.BP;
 						intNegativePoints += objQuality.BP;
 					}
 					else
 					{
-						intPointsRemain -= (objQuality.BP * _objOptions.KarmaQuality);
 						intPointsUsed += (objQuality.BP * _objOptions.KarmaQuality);
 						intNegativePoints += (objQuality.BP * _objOptions.KarmaQuality);
 					}
@@ -15228,46 +15208,29 @@ namespace Chummer
 			// Deduct the amount for free Qualities.
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 			{
-				intPointsRemain += _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
 				intPointsUsed -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
 				intNegativePoints -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
 			}
 			else
 			{
-				intPointsRemain += _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities) * _objOptions.KarmaQuality;
 				intPointsUsed -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities) * _objOptions.KarmaQuality;
 				intNegativePoints -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities) * _objOptions.KarmaQuality;
 			}
-			lblNegativeQualitiesBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.NegativeQualities = intPointsUsed;
 
 			// If the character is only allowed to gain 35 BP (70 Karma) from Negative Qualities but allowed to take as many as they'd like, limit their refunded points.
 			if (_objOptions.ExceedNegativeQualitiesLimit)
 			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP && intNegativePoints < -35)
-				{
-					intNegativePoints += 35;
-					intPointsRemain += intNegativePoints;
-				}
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma && intNegativePoints < -70)
-				{
-					intNegativePoints += 70;
-					intPointsRemain += intNegativePoints;
-				}
+				int intLimit = _objCharacter.BuildMethod == CharacterBuildMethod.BP ? 35 : 70;
+				objPoints.NotRefunded = Math.Max(0, -intNegativePoints - intLimit);
 			}
 
 			// Update Primary Attributes and Special Attributes values.
-			intPointsRemain -= CalculatePrimaryAttributeBP();
-			intPointsUsed = CalculatePrimaryAttributeBP();
-			intFreestyleBPMin = CalculatePrimaryAttributeBP() * 2;
+			objPoints.Attributes = CalculatePrimaryAttributeBP();
+			intFreestyleBPMin = objPoints.Attributes * 2;
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
 				intFreestyleBPMin -= (_objCharacter.MetatypeBP * 2);
-			intFreestyleBP += intPointsUsed;
-			lblAttributesBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intPointsRemain -= CalculateSpecialAttributeBP();
-			intPointsUsed = CalculateSpecialAttributeBP();
-			lblSpecialAttributesBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.SpecialAttributes = CalculateSpecialAttributeBP();
 
 			// Calculate the BP used by Skill Groups.
 			intPointsUsed = 0;
@@ -15278,18 +15241,15 @@ namespace Chummer
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
 						// Each Group Rating costs 10 BP.
-						intPointsRemain -= objGroupControl.GroupRating * _objOptions.BPSkillGroup;
 						intPointsUsed += objGroupControl.GroupRating * _objOptions.BPSkillGroup;
 					}
 					else
 					{
 						// The first point in a Skill Group costs KaramNewSkillGroup.
 						// Each additional beyond 1 costs i x KarmaImproveSkillGroup.
-						intPointsRemain -= _objOptions.KarmaNewSkillGroup;
 						intPointsUsed += _objOptions.KarmaNewSkillGroup;
 						for (int i = 2; i <= objGroupControl.GroupRating; i++)
 						{
-							intPointsRemain -= i * _objOptions.KarmaImproveSkillGroup;
 							intPointsUsed += i * _objOptions.KarmaImproveSkillGroup;
 						}
 					}
@@ -15310,23 +15270,19 @@ namespace Chummer
 
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
-						intPointsRemain -= intMin * _objOptions.BPSkillGroup;
 						intPointsUsed += intMin * _objOptions.BPSkillGroup;
 					}
 					else
 					{
-						intPointsRemain -= _objOptions.KarmaNewSkillGroup;
 						intPointsUsed += _objOptions.KarmaNewSkillGroup;
 						for (int i = 2; i <= intMin; i++)
 						{
-							intPointsRemain -= i * _objOptions.KarmaImproveSkillGroup;
 							intPointsUsed += i * _objOptions.KarmaImproveSkillGroup;
 						}
 					}
 				}
 			}
-			lblSkillGroupsBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.SkillGroups = intPointsUsed;
 
 			// Calculate the BP used by Active Skills.
 			intPointsUsed = 0;
@@ -15341,23 +15297,19 @@ namespace Chummer
 						// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group). (doubled if Uneducated and Technical Active, Uncouth and Social Active, or Inform and Physical Active)
 						if ((_objCharacter.Uneducated && objSkillControl.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objSkillControl.SkillCategory == "Social Active") || (_objCharacter.Infirm && objSkillControl.SkillCategory == "Physical Active"))
 						{
-							intPointsRemain -= (objSkillControl.SkillRating * _objOptions.BPActiveSkill) * 2;
 							intPointsUsed += (objSkillControl.SkillRating * _objOptions.BPActiveSkill) * 2;
 							// BP cost is doubled when increasing a Skill's Rating above 6.
 							if (objSkillControl.SkillRating > 6)
 							{
-								intPointsRemain -= (objSkillControl.SkillRating - 6) * (_objOptions.BPActiveSkill * 2);
 								intPointsUsed += (objSkillControl.SkillRating - 6) * (_objOptions.BPActiveSkill * 2);
 							}
 						}
 						else
 						{
-							intPointsRemain -= objSkillControl.SkillRating * _objOptions.BPActiveSkill;
 							intPointsUsed += objSkillControl.SkillRating * _objOptions.BPActiveSkill;
 							// BP cost is doubled when increasing a Skill's Rating above 6.
 							if (objSkillControl.SkillRating > 6)
 							{
-								intPointsRemain -= (objSkillControl.SkillRating - 6) * _objOptions.BPActiveSkill;
 								intPointsUsed += (objSkillControl.SkillRating - 6) * _objOptions.BPActiveSkill;
 							}
 						}
@@ -15391,7 +15343,6 @@ namespace Chummer
 
 							if (blnApplyModifier)
 							{
-								intPointsRemain += intMin * _objOptions.BPActiveSkill;
 								intPointsUsed -= intMin * _objOptions.BPActiveSkill;
 							}
 						}
@@ -15402,35 +15353,29 @@ namespace Chummer
 						// Each additional beyond 1 costs i x KarmaImproveActiveSkill.
 						if ((_objCharacter.Uneducated && objSkillControl.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objSkillControl.SkillCategory == "Social Active") || (_objCharacter.Infirm && objSkillControl.SkillCategory == "Physical Active"))
 						{
-							intPointsRemain -= _objOptions.KarmaNewActiveSkill * 2;
 							intPointsUsed += _objOptions.KarmaNewActiveSkill * 2;
 						}
 						else
 						{
-							intPointsRemain -= _objOptions.KarmaNewActiveSkill;
 							intPointsUsed += _objOptions.KarmaNewActiveSkill;
 						}
 						for (int i = 2; i <= objSkillControl.SkillRating; i++)
 						{
 							if ((_objCharacter.Uneducated && objSkillControl.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objSkillControl.SkillCategory == "Social Active") || (_objCharacter.Infirm && objSkillControl.SkillCategory == "Physical Active"))
 							{
-								intPointsRemain -= (i * _objOptions.KarmaImproveActiveSkill) * 2;
 								intPointsUsed += (i * _objOptions.KarmaImproveActiveSkill * 2);
 								// Karma cost is doubled when increasing a Skill's Rating above 6.
 								if (i > 6)
 								{
-									intPointsRemain -= (i * _objOptions.KarmaImproveActiveSkill) * 2;
 									intPointsUsed += (i * _objOptions.KarmaImproveActiveSkill) * 2;
 								}
 							}
 							else
 							{
-								intPointsRemain -= i * _objOptions.KarmaImproveActiveSkill;
 								intPointsUsed += i * _objOptions.KarmaImproveActiveSkill;
 								// Karma cost is doubled when increasing a Skill's Rating above 6.
 								if (i > 6)
 								{
-									intPointsRemain -= i * _objOptions.KarmaImproveActiveSkill;
 									intPointsUsed += i * _objOptions.KarmaImproveActiveSkill;
 								}
 							}
@@ -15468,14 +15413,12 @@ namespace Chummer
 								// Refund the first X points of Karma cost for the Skill.
 								if (intMin >= 1)
 								{
-									intPointsRemain += _objOptions.KarmaNewActiveSkill;
 									intPointsUsed -= _objOptions.KarmaNewActiveSkill;
 								}
 								if (intMin > 1)
 								{
 									for (int i = 2; i <= intMin; i++)
 									{
-										intPointsRemain += i * _objOptions.KarmaImproveActiveSkill;
 										intPointsUsed -= i * _objOptions.KarmaImproveActiveSkill;
 									}
 								}
@@ -15490,19 +15433,16 @@ namespace Chummer
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
 						// Each Specialization costs an additional 2 BP.
-						intPointsRemain -= _objOptions.BPActiveSkillSpecialization;
 						intPointsUsed += _objOptions.BPActiveSkillSpecialization;
 					}
 					else
 					{
 						// Each Specialization costs KarmaSpecialization.
-						intPointsRemain -= _objOptions.KarmaSpecialization;
 						intPointsUsed += _objOptions.KarmaSpecialization;
 					}
 				}
 			}
-			lblActiveSkillsBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.ActiveSkills = intPointsUsed;
 
 			// Calculate the BP used by Knowledge Skills.
 			int intPointsInKnowledgeSkills = 0;
@@ -15541,7 +15481,6 @@ namespace Chummer
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					// Each additional Knowledge Skill costs 2 BP.
-					intPointsRemain -= (intPointsInKnowledgeSkills - _objCharacter.KnowledgeSkillPoints) * _objOptions.BPKnowledgeSkill;
 					intPointsUsed += (intPointsInKnowledgeSkills - _objCharacter.KnowledgeSkillPoints) * _objOptions.BPKnowledgeSkill;
 				}
 				else
@@ -15556,17 +15495,14 @@ namespace Chummer
 							// Adepts with the Linguist Power get the first point of a Language for free.
 							if (!(_objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptLinguistics) > 0 && objSkillControl.SkillCategory == "Language" && objSkillControl.SkillRating > 0))
 							{
-								intPointsRemain -= _objOptions.KarmaNewKnowledgeSkill;
 								intPointsUsed += _objOptions.KarmaNewKnowledgeSkill;
 							}
 							for (int i = 2; i <= objSkillControl.SkillRating; i++)
 							{
-								intPointsRemain -= i * _objOptions.KarmaImproveKnowledgeSkill;
 								intPointsUsed += i * _objOptions.KarmaImproveKnowledgeSkill;
 							}
 							if (objSkillControl.SkillSpec.Trim() != string.Empty)
 							{
-								intPointsRemain -= _objOptions.KarmaSpecialization;
 								intPointsUsed += _objOptions.KarmaSpecialization;
 							}
 						}
@@ -15591,12 +15527,10 @@ namespace Chummer
 									intKnowledgePointsUsed--;
 									if (intRating == 1)
 									{
-										intPointsRemain += _objOptions.KarmaNewKnowledgeSkill;
 										intPointsUsed -= _objOptions.KarmaNewKnowledgeSkill;
 									}
 									else
 									{
-										intPointsRemain += intRating * _objOptions.KarmaImproveKnowledgeSkill;
 										intPointsUsed -= intRating * _objOptions.KarmaImproveKnowledgeSkill;
 									}
 									if (intKnowledgePointsUsed == 0)
@@ -15614,13 +15548,10 @@ namespace Chummer
 				// Update the label that displays the number of free Knowledge Skill points remaining.
 				lblKnowledgeSkillPoints.Text = String.Format("{0} " + LanguageManager.Instance.GetString("String_Of") + " {1}", (_objCharacter.KnowledgeSkillPoints - intPointsInKnowledgeSkills).ToString(), _objCharacter.KnowledgeSkillPoints.ToString());
 			}
-			lblKnowledgeSkillsBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.KnowledgeSkills = intPointsUsed;
 
 			// Calculate the BP used by Resources/Nuyen.
-			intPointsRemain -= (int)nudNuyen.Value;
-			lblNuyenBP.Text = nudNuyen.Value.ToString() + " " + strPoints;
-			intFreestyleBP += (int)nudNuyen.Value;
+			objPoints.Nuyen = (int)nudNuyen.Value;
 
 			// Calculate the BP used by Spells.
 			intPointsUsed = 0;
@@ -15640,20 +15571,17 @@ namespace Chummer
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					// Each spell costs 3 BP.
-					intPointsRemain -= intSpellCount * _objOptions.BPSpell;
 					intPointsUsed += intSpellCount * _objOptions.BPSpell;
 					tipTooltip.SetToolTip(lblSpellsBP, intSpellCount.ToString() + " x 3 " + LanguageManager.Instance.GetString("String_BP") + " = " + intPointsUsed.ToString() + " " + LanguageManager.Instance.GetString("String_BP"));
 				}
 				else
 				{
 					// Each spell costs KarmaSpell.
-					intPointsRemain -= intSpellCount * _objOptions.KarmaSpell;
 					intPointsUsed += intSpellCount * _objOptions.KarmaSpell;
 					tipTooltip.SetToolTip(lblSpellsBP, intSpellCount.ToString() + " x " + _objOptions.KarmaSpell + " " + LanguageManager.Instance.GetString("String_Karma") + " = " + intPointsUsed.ToString() + " " + LanguageManager.Instance.GetString("String_Karma"));
 				}
 			}
-			lblSpellsBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.Spells = intPointsUsed;
 
 			// Calculate the BP used by Foci.
 			intPointsUsed = 0;
@@ -15662,7 +15590,6 @@ namespace Chummer
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					// Each Focus costs a number of BP equal to their Force.
-					intPointsRemain -= objFocus.Rating * _objOptions.BPFocus;
 					intPointsUsed += objFocus.Rating * _objOptions.BPFocus;
 				}
 				else
@@ -15727,7 +15654,6 @@ namespace Chummer
 							intKarmaMultiplier = 1;
 							break;
 					}
-					intPointsRemain -= objFocus.Rating * intKarmaMultiplier;
 					intPointsUsed += objFocus.Rating * intKarmaMultiplier;
 				}
 			}
@@ -15739,19 +15665,16 @@ namespace Chummer
 				{
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
-						intPointsRemain -= objFocus.TotalForce * _objOptions.BPFocus;
 						intPointsUsed += objFocus.TotalForce * _objOptions.BPFocus;
 					}
 					else
 					{
-						intPointsRemain -= objFocus.BindingCost;
 						intPointsUsed += objFocus.BindingCost;
 					}
 				}
 			}
 
-			lblFociBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.Foci = intPointsUsed;
 
 			// Calculate the BP used by Spirits.
 			intPointsUsed = 0;
@@ -15760,18 +15683,15 @@ namespace Chummer
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					// BP = the number of services owed.
-					intPointsRemain -= objSpiritControl.ServicesOwed * _objOptions.BPSpirit;
 					intPointsUsed += objSpiritControl.ServicesOwed * _objOptions.BPSpirit;
 				}
 				else
 				{
 					// Each Spirit costs KarmaSpirit x Services Owed.
-					intPointsRemain -= objSpiritControl.ServicesOwed * _objOptions.KarmaSpirit;
 					intPointsUsed += objSpiritControl.ServicesOwed * _objOptions.KarmaSpirit;
 				}
 			}
-			lblSpiritsBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.Spirits = intPointsUsed;
 
 			// Calculate the BP used by Sprites.
 			intPointsUsed = 0;
@@ -15780,18 +15700,15 @@ namespace Chummer
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					// BP = the number of tasks owed.
-					intPointsRemain -= objSpriteControl.ServicesOwed * _objOptions.BPSpirit;
 					intPointsUsed += objSpriteControl.ServicesOwed * _objOptions.BPSpirit;
 				}
 				else
 				{
 					// Each Sprite costs KarmaSpirit x Services Owed.
-					intPointsRemain -= objSpriteControl.ServicesOwed * _objOptions.KarmaSpirit;
 					intPointsUsed += objSpriteControl.ServicesOwed * _objOptions.KarmaSpirit;
 				}
 			}
-			lblSpritesBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.Sprites = intPointsUsed;
 
 			// Calculate the BP used by Complex Forms.
 			intPointsUsed = 0;
@@ -15802,13 +15719,11 @@ namespace Chummer
 					if (!_objOptions.AlternateComplexFormCost)
 					{
 						// BP = the program rating.
-						intPointsRemain -= objProgram.Rating * _objOptions.BPComplexForm;
 						intPointsUsed += objProgram.Rating * _objOptions.BPComplexForm;
 					}
 					else
 					{
 						// With the optional rule, BP = the same cost as Spells.
-						intPointsRemain -= _objOptions.BPSpell;
 						intPointsUsed += _objOptions.BPSpell;
 					}
 				}
@@ -15820,17 +15735,14 @@ namespace Chummer
 						// Each additional beyond 1 costs i x KarmaImproveComplexForm.
 						if (objProgram.Category == "Skillsofts")
 						{
-							intPointsRemain -= _objOptions.KarmaComplexFormSkillsoft * objProgram.Rating;
 							intPointsUsed += _objOptions.KarmaComplexFormSkillsoft * objProgram.Rating;
 						}
 						else
 						{
-							intPointsRemain -= _objOptions.KarmaNewComplexForm;
 							intPointsUsed += _objOptions.KarmaNewComplexForm;
 
 							for (int i = 2; i <= objProgram.Rating; i++)
 							{
-								intPointsRemain -= i * _objOptions.KarmaImproveComplexForm;
 								intPointsUsed += i * _objOptions.KarmaImproveComplexForm;
 							}
 						}
@@ -15838,7 +15750,6 @@ namespace Chummer
 					else
 					{
 						// With the optional rule, Complex Forms cost the same amount as Spells.
-						intPointsRemain -= _objOptions.KarmaSpell;
 						intPointsUsed += _objOptions.KarmaSpell;
 					}
 				}
@@ -15850,12 +15761,10 @@ namespace Chummer
 					{
 						if (objOption.Rating == 0)
 						{
-							intPointsRemain -= _objOptions.BPComplexFormOption;
 							intPointsUsed += _objOptions.BPComplexFormOption;
 						}
 						else
 						{
-							intPointsRemain -= objOption.Rating * _objOptions.BPComplexFormOption;
 							intPointsUsed += objOption.Rating * _objOptions.BPComplexFormOption;
 						}
 					}
@@ -15866,12 +15775,10 @@ namespace Chummer
 							// Skillsofts Options only cost KarmaImproveComplexForm Karma.
 							if (objProgram.Category == "Skillsofts")
 							{
-								intPointsRemain -= _objOptions.KarmaComplexFormSkillsoft;
 								intPointsUsed += _objOptions.KarmaComplexFormSkillsoft;
 							}
 							else
 							{
-								intPointsRemain -= _objOptions.KarmaComplexFormOption;
 								intPointsUsed += _objOptions.KarmaComplexFormOption;
 							}
 						}
@@ -15879,36 +15786,30 @@ namespace Chummer
 						{
 							if (objProgram.Category == "Skillsofts")
 							{
-								intPointsRemain -= (_objOptions.KarmaComplexFormSkillsoft * objOption.Rating);
 								intPointsUsed += (_objOptions.KarmaComplexFormSkillsoft * objOption.Rating);
 							}
 							else
 							{
-								intPointsRemain -= (_objOptions.KarmaComplexFormOption * objOption.Rating);
 								intPointsUsed += (_objOptions.KarmaComplexFormOption * objOption.Rating);
 							}
 						}
 					}
 				}
 			}
-			lblComplexFormsBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.ComplexForms = intPointsUsed;
 
 			// Calculate the BP used by Martial Art Maneuvers.
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 			{
 				// BP = Maneuvers * 2.
-				intPointsRemain -= _objCharacter.MartialArtManeuvers.Count * _objOptions.BPMartialArtManeuver;
 				intPointsUsed = _objCharacter.MartialArtManeuvers.Count * _objOptions.BPMartialArtManeuver;
 			}
 			else
 			{
 				// Each Maneuver costs KarmaManeuver.
-				intPointsRemain -= _objCharacter.MartialArtManeuvers.Count * _objOptions.KarmaManeuver;
 				intPointsUsed = _objCharacter.MartialArtManeuvers.Count * _objOptions.KarmaManeuver;
 			}
-			lblManeuversBP.Text = String.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.Maneuvers = intPointsUsed;
 
 			// Calculate the BP used by Initiation.
 			intPointsUsed = 0;
@@ -15927,28 +15828,46 @@ namespace Chummer
 			if (_objCharacter.GroupMember && _objCharacter.MAGEnabled)
 				intInitiationPoints += _objOptions.KarmaJoinGroup;
 
-			intPointsRemain -= intInitiationPoints;
 			intPointsUsed += intInitiationPoints;
-			lblInitiationBP.Text = string.Format("{0} " + strPoints, intPointsUsed.ToString());
-			intFreestyleBP += intPointsUsed;
+			objPoints.Initiation = intPointsUsed;
+
+			ShowBuildPoints(objPoints, strPoints);
 
 			// Update the number of BP remaining in the StatusBar.
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				tssBP.Text = _objCharacter.BuildPoints.ToString();
-			else
-				tssBP.Text = _objCharacter.BuildKarma.ToString();
-			tssBPRemain.Text = intPointsRemain.ToString();
+			tssBP.Text = objPoints.Budget.ToString();
+			tssBPRemain.Text = objPoints.Remaining.ToString();
 
 			if (_blnFreestyle)
 			{
-				tssBP.Text = Math.Max(intFreestyleBP, intFreestyleBPMin).ToString();
-				if (intFreestyleBP < intFreestyleBPMin)
+				tssBP.Text = Math.Max(objPoints.Spent, intFreestyleBPMin).ToString();
+				if (objPoints.Spent < intFreestyleBPMin)
 					tssBP.ForeColor = Color.OrangeRed;
 				else
 					tssBP.ForeColor = SystemColors.ControlText;
 			}
 
-			return Convert.ToInt32(tssBPRemain.Text);
+			return objPoints.Remaining;
+		}
+
+		private void ShowBuildPoints(BuildPointBreakdown objPoints, string strUnit)
+		{
+			lblContactsBP.Text = objPoints.Contacts + " " + strUnit;
+			lblEnemiesBP.Text = objPoints.Enemies + " " + strUnit;
+			lblPositiveQualitiesBP.Text = objPoints.PositiveQualities + " " + strUnit;
+			lblNegativeQualitiesBP.Text = objPoints.NegativeQualities + " " + strUnit;
+			lblAttributesBP.Text = objPoints.Attributes + " " + strUnit;
+			lblSpecialAttributesBP.Text = objPoints.SpecialAttributes + " " + strUnit;
+			lblSkillGroupsBP.Text = objPoints.SkillGroups + " " + strUnit;
+			lblActiveSkillsBP.Text = objPoints.ActiveSkills + " " + strUnit;
+			lblKnowledgeSkillsBP.Text = objPoints.KnowledgeSkills + " " + strUnit;
+			lblNuyenBP.Text = objPoints.Nuyen + " " + strUnit;
+			lblSpellsBP.Text = objPoints.Spells + " " + strUnit;
+			lblFociBP.Text = objPoints.Foci + " " + strUnit;
+			lblSpiritsBP.Text = objPoints.Spirits + " " + strUnit;
+			lblSpritesBP.Text = objPoints.Sprites + " " + strUnit;
+			lblComplexFormsBP.Text = objPoints.ComplexForms + " " + strUnit;
+			lblManeuversBP.Text = objPoints.Maneuvers + " " + strUnit;
+			lblInitiationBP.Text = objPoints.Initiation + " " + strUnit;
 		}
 
 		/// <summary>
