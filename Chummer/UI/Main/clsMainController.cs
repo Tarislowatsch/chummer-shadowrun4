@@ -715,6 +715,17 @@ namespace Chummer
 		#endregion
 
 		/// <summary>
+		/// Remove one row from a list of controls. The rows below move up.
+		/// </summary>
+		public void RemoveRow(Panel panRows, Control objRow)
+		{
+			int intIndex = panRows.Controls.GetChildIndex(objRow);
+			panRows.Controls.Remove(objRow);
+			for (int i = intIndex; i < panRows.Controls.Count; i++)
+				panRows.Controls[i].Top -= objRow.Height;
+		}
+
+		/// <summary>
 		/// Populate the list of Bonded Foci.
 		/// </summary>
 		public void PopulateFocusList(TreeView treFoci)

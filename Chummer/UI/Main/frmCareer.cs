@@ -4532,24 +4532,9 @@ namespace Chummer
 			if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteContact")))
 				return;
 
-			// Handle the DeleteContact Event for the ContactControl object.
 			ContactControl objSender = (ContactControl)sender;
-			bool blnFound = false;
-			foreach (ContactControl objContactControl in panContacts.Controls)
-			{
-				// Set the flag to show that we have found the Contact.
-				if (objContactControl == objSender)
-					blnFound = true;
-
-				// Once the Contact has been found, all of the other ContactControls on the Panel should move up 25 pixels to fill in the gap that deleting this one will cause.
-				if (blnFound)
-				{
-					_objCharacter.Contacts.Remove(objContactControl.ContactObject);
-					objContactControl.Top -= 25;
-				}
-			}
-			// Remove the ContactControl that raised the Event.
-			panContacts.Controls.Remove(objSender);
+			_objCharacter.Contacts.Remove(objSender.ContactObject);
+			_objController.RemoveRow(panContacts, objSender);
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
@@ -4618,23 +4603,8 @@ namespace Chummer
 				_objCharacter.Karma -= intKarmaCost;
 			}
 
-			// Handle the DeleteContact Event for the ContactControl object.
-			bool blnFound = false;
-			foreach (ContactControl objContactControl in panEnemies.Controls)
-			{
-				// Set the flag to show that we have found the contact.
-				if (objContactControl == objSender)
-					blnFound = true;
-
-				// Once the Enemy has been found, all of the other ContactControls on the Panel should move up 25 pixels to fill in the gap that deleting this one will cause.
-				if (blnFound)
-				{
-					_objCharacter.Contacts.Remove(objContactControl.ContactObject);
-					objContactControl.Top -= 25;
-				}
-			}
-			// Remove the ContactControl that raised the Event.
-			panEnemies.Controls.Remove(objSender);
+			_objCharacter.Contacts.Remove(objSender.ContactObject);
+			_objController.RemoveRow(panEnemies, objSender);
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
@@ -4657,20 +4627,8 @@ namespace Chummer
 			if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteContact")))
 				return;
 
-			// Handle the DeleteContact Event for the ContactControl object.
 			PetControl objSender = (PetControl)sender;
-			bool blnFound = false;
-			foreach (PetControl objContactControl in panPets.Controls)
-			{
-				// Set the flag to show that we have found the Contact.
-				if (objContactControl == objSender)
-					blnFound = true;
-
-				// Once the Contact has been found, all of the other ContactControls on the Panel should move up 25 pixels to fill in the gap that deleting this one will cause.
-				if (blnFound)
-					_objCharacter.Contacts.Remove(objContactControl.ContactObject);
-			}
-			// Remove the ContactControl that raised the Event.
+			_objCharacter.Contacts.Remove(objSender.ContactObject);
 			panPets.Controls.Remove(objSender);
 			UpdateCharacterInfo();
 
@@ -4714,24 +4672,9 @@ namespace Chummer
 			if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteSpirit")))
 				return;
 
-			// Handle the DeleteSpirit Event for the SpiritControl object.
 			SpiritControl objSender = (SpiritControl)sender;
-			bool blnFound = false;
-			foreach (SpiritControl objSpiritControl in panSpirits.Controls)
-			{
-				// Set the flag to show that we have found the Spirit.
-				if (objSpiritControl == objSender)
-					blnFound = true;
-
-				// Once the Spirit has been found, all of the other SpiritControls on the Panel should move up 25 pixels to fill in the gap that deleting this one will cause.
-				if (blnFound)
-				{
-					_objCharacter.Spirits.Remove(objSpiritControl.SpiritObject);
-					objSpiritControl.Top -= 25;
-				}
-			}
-			// Remove the SpiritControl that raised the Event.
-			panSpirits.Controls.Remove(objSender);
+			_objCharacter.Spirits.Remove(objSender.SpiritObject);
+			_objController.RemoveRow(panSpirits, objSender);
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
@@ -4774,24 +4717,9 @@ namespace Chummer
 			if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteSprite")))
 				return;
 
-			// Handle the DeleteSpirit Event for the SpiritControl object.
 			SpiritControl objSender = (SpiritControl)sender;
-			bool blnFound = false;
-			foreach (SpiritControl objSpriteControl in panSprites.Controls)
-			{
-				// Set the flag to show that we have found the Sprite.
-				if (objSpriteControl == objSender)
-					blnFound = true;
-
-				// Once the Spirit has been found, all of the other SpiritControls on the Panel should move up 25 pixels to fill in the gap that deleting this one will cause.
-				if (blnFound)
-				{
-					_objCharacter.Spirits.Remove(objSpriteControl.SpiritObject);
-					objSpriteControl.Top -= 25;
-				}
-			}
-			// Remove the SpiritControl that raised the Event.
-			panSprites.Controls.Remove(objSender);
+			_objCharacter.Spirits.Remove(objSender.SpiritObject);
+			_objController.RemoveRow(panSprites, objSender);
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
