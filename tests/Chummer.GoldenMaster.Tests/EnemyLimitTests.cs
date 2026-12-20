@@ -39,18 +39,63 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(BP, "6/6/0 6/4/0 1/1/0", 0, "connection", 2, "6/6/0 6/4/0 2/1/0 = -25 BP")]
 		[InlineData(BP, "6/6/0 6/4/0 1/1/0", 0, "loyalty", 4, "6/6/0 6/4/0 1/2/0 = -25 BP [25 BP]")]
 		[InlineData(Karma, "6/6/0 6/4/0 1/1/0", 0, "connection", 2, "6/6/0 6/4/0 2/1/0 = -50 Karma")]
-		[InlineData(Karma, "6/6/0 6/4/0 1/1/0", 0, "connection", 4, "ArgumentOutOfRangeException")]
-		[InlineData(Karma, "6/6/0 6/5/0 1/1/0", 0, "connection", 6, "ArgumentOutOfRangeException")]
-		[InlineData(Karma, "6/6/0 6/5/0 1/1/0", 0, "loyalty", 6, "ArgumentOutOfRangeException")]
+		[InlineData(Karma, "6/6/0 6/4/0 1/1/0", 0, "connection", 4, "6/6/0 6/4/0 2/1/0 = -50 Karma [50 Karma]")]
+		[InlineData(Karma, "6/6/0 6/5/0 1/1/0", 0, "connection", 6, "6/6/0 6/5/0 1/1/0 = -50 Karma [50 Karma]")]
+		[InlineData(Karma, "6/6/0 6/5/0 1/1/0", 0, "loyalty", 6, "6/6/0 6/5/0 1/1/0 = -50 Karma [50 Karma]")]
 		[InlineData(BP, "1/1/0", 32, "loyalty", 4, "1/2/0 = -3 BP [35 BP]")]
 		[InlineData(BP, "1/1/0", 32, "connection", 4, "2/1/0 = -3 BP [35 BP]")]
 		[InlineData(BP, "1/1/0", 32, "group", 4, "1/1/0 = -2 BP [35 BP]")]
 		[InlineData(Karma, "1/1/0", 32, "loyalty", 4, "1/2/0 = -6 Karma [70 Karma]")]
-		[InlineData(BP, "6/6/0free 6/5/0free 1/1/0", 0, "connection", 6, "6/6/0free 6/5/0free 1/1/0 = -2 BP [25 BP]")]
-		[InlineData(BP, "6/6/0 6/5/0 6/6/0free", 0, "free", 0, "6/6/0 6/5/0 6/6/0 = -23 BP [25 BP]")]
+		[InlineData(BP, "6/6/0free 6/5/0free 1/1/0", 0, "connection", 6, "6/6/0free 6/5/0free 6/1/0 = -7 BP")]
+		[InlineData(BP, "6/6/0 6/5/0 6/6/0free", 0, "free", 0, "6/6/0 6/5/0 6/6/0free = -23 BP [25 BP]")]
 		public void ChangingAnEnemy(CharacterBuildMethod method, string enemies, int qualities, string change, int value, string expected)
 		{
 			Assert.Equal(expected, After(method, enemies, qualities, form => Change(form, change, value)));
+		}
+
+		// A free enemy cannot make up for the others.
+		[Fact]
+		public void ChangingAFreeEnemyAboveTheLimit()
+		{
+			Assert.Equal("6/6/0 6/6/0 3/1/0free = -24 BP", After(BP, "6/6/0 6/6/0 1/1/0free", 35, form => Change(form, "connection", 3)));
+		}
+
+		// Enemy points over the limit of 50 Karma, total points over the limit of 70 Karma.
+		[Theory]
+		[InlineData("6/6/0 2/2/0", 0, 3, 0, 0)]
+		[InlineData("6/6/0 3/2/0", 0, 3, 1, 0)]
+		[InlineData("6/6/0 6/2/0", 0, 3, 4, 0)]
+		[InlineData("6/6/0", 11, 3, 0, 0)]
+		[InlineData("6/6/0", 12, 3, 0, 1)]
+		[InlineData("6/6/0 6/6/0", 12, 1, 0, 0)]
+		[InlineData("6/6/0 6/6/0", 12, 0, 0, 0)]
+		public void APartOfAPointCountsAsAWholeOne(string enemies, int qualities, int karma, int enemiesOver, int totalOver)
+		{
+			Character character = With(new Character(), Karma, enemies, qualities);
+			character.Options.KarmaQuality = karma;
+
+			EnemyLimit limit = new EnemyLimit(character);
+
+			Assert.Equal(new[] { enemiesOver, totalOver }, new[] { limit.EnemiesOver, limit.TotalOver });
+		}
+
+		[Fact]
+		public void OnlyEnemiesAndCountedNegativeQualitiesUseUpTheLimit()
+		{
+			Character character = With(new Character(), BP, "3/3/0", 30);
+			Assert.Equal(1, new EnemyLimit(character).TotalOver);
+
+			character.Contacts.Add(new Contact(character) { EntityType = ContactType.Contact, Connection = 6 });
+			character.Qualities.Add(new Quality(character) { Type = QualityType.Positive, BP = 10 });
+			character.Qualities.Add(new Quality(character) { Type = QualityType.Negative, BP = -10, ContributeToLimit = false });
+			Assert.Equal(1, new EnemyLimit(character).TotalOver);
+
+			// Free negative qualities are saved with a negative value.
+			character.Improvements.Add(new Improvement
+			{
+				ImproveType = Improvement.ImprovementType.FreeNegativeQualities, Value = -5, Enabled = true,
+			});
+			Assert.Equal(0, new EnemyLimit(character).TotalOver);
 		}
 
 		// - above the limit: saved with the house rule, opened without it
@@ -58,10 +103,10 @@ namespace Chummer.GoldenMaster.Tests
 		[Theory]
 		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "6/6/0 6/6/0 5/5/0 = -34 BP")]
 		[InlineData(Karma, "6/6/0 6/6/0 5/5/0", 0, "6/6/0 6/6/0 5/5/0 = -68 Karma")]
-		[InlineData(BP, "6/6/0 6/6/0 5/5/0 2/2/0", 0, "ArgumentOutOfRangeException")]
-		[InlineData(Karma, "6/6/0 6/6/0 5/5/0 2/2/0", 0, "ArgumentOutOfRangeException")]
-		[InlineData(BP, "3/3/0 2/2/0", 35, "ArgumentOutOfRangeException")]
-		[InlineData(BP, "5/5/0free 2/2/0", 31, "ArgumentOutOfRangeException")]
+		[InlineData(BP, "6/6/0 6/6/0 5/5/0 2/2/0", 0, "6/6/0 6/6/0 5/5/0 2/2/0 = -38 BP")]
+		[InlineData(Karma, "6/6/0 6/6/0 5/5/0 2/2/0", 0, "6/6/0 6/6/0 5/5/0 2/2/0 = -76 Karma")]
+		[InlineData(BP, "3/3/0 2/2/0", 35, "3/3/0 2/2/0 = -10 BP")]
+		[InlineData(BP, "5/5/0free 2/2/0", 31, "5/5/0free 2/2/0 = -4 BP")]
 		[InlineData(BP, "1/5/0free 6/6/0", 23, "1/5/0free 6/6/0 = -12 BP")]
 		public void Opening(CharacterBuildMethod method, string enemies, int qualities, string expected)
 		{
@@ -70,9 +115,9 @@ namespace Chummer.GoldenMaster.Tests
 
 		// Far above the limit: one step cannot make up for it.
 		[Theory]
-		[InlineData("connection", 4, "ArgumentOutOfRangeException")]
-		[InlineData("loyalty", 4, "ArgumentOutOfRangeException")]
-		[InlineData("loyalty", 1, "ArgumentOutOfRangeException")]
+		[InlineData("connection", 4, "6/6/0 6/6/0 1/3/0 = -28 BP [25 BP]")]
+		[InlineData("loyalty", 4, "6/6/0 6/6/0 3/1/0 = -28 BP [25 BP]")]
+		[InlineData("loyalty", 1, "6/6/0 6/6/0 3/1/0 = -28 BP [25 BP]")]
 		public void ChangingAnEnemyFarAboveTheLimit(string change, int value, string expected)
 		{
 			Assert.Equal(expected, After(BP, "6/6/0 6/6/0 3/3/0", 35, form => Change(form, change, value)));
@@ -136,18 +181,24 @@ namespace Chummer.GoldenMaster.Tests
 				return null;
 			}, answer: dialog => false, loaded: character =>
 			{
-				character.BuildMethod = method;
-				character.Contacts.Clear();
-				character.Qualities.Clear();
-				character.Qualities.Add(new Quality(character) { Name = "Probe", Type = QualityType.Negative, BP = -qualities });
-				foreach (string enemy in enemies.Split(' '))
-					character.Contacts.Add(Parse(character, enemy));
+				With(character, method, enemies, qualities);
 				if (options != null)
 					options(character);
 			});
 			if (result.Error != null)
 				return (result.Error.InnerException ?? result.Error).GetType().Name;
 			return seen + string.Concat(result.DialogTexts.Select(text => " [" + Limit(text) + "]"));
+		}
+
+		private static Character With(Character character, CharacterBuildMethod method, string enemies, int qualities)
+		{
+			character.BuildMethod = method;
+			character.Contacts.Clear();
+			character.Qualities.Clear();
+			character.Qualities.Add(new Quality(character) { Name = "Probe", Type = QualityType.Negative, BP = -qualities });
+			foreach (string enemy in enemies.Split(' '))
+				character.Contacts.Add(Parse(character, enemy));
+			return character;
 		}
 
 		// The message names the limit that was hit.

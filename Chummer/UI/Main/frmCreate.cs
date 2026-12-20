@@ -21,6 +21,7 @@ namespace Chummer
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
 		private bool _blnLoading = false;
+		private bool _blnLoweringEnemy = false;
 		private bool _blnIsDirty = false;
 		private bool _blnSkipToolStripRevert = false;
 		private bool _blnReapplyImprovements = false;
@@ -4719,218 +4720,44 @@ namespace Chummer
 
 		private void objEnemy_ConnectionRatingChanged(Object sender)
 		{
-			// Handle the ConnectionRatingChanged Event for the ContactControl object.
-			int intNegativeQualityBP = 0;
-			// Calculate the BP used for Negative Qualities.
-			foreach (Quality objQuality in _objCharacter.Qualities)
-			{
-				if (objQuality.Type == QualityType.Negative && objQuality.ContributeToLimit)
-					intNegativeQualityBP += objQuality.BP;
-			}
-			// Include the amount of free Negative Qualities from Improvements.
-			intNegativeQualityBP -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
-
-			// Adjust for Karma build method.
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
-				intNegativeQualityBP *= _objOptions.KarmaQuality;
-
-			int intBPUsed = 0;
-			foreach (ContactControl objContactControl in panEnemies.Controls)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					intBPUsed -= (objContactControl.ConnectionRating + objContactControl.LoyaltyRating + objContactControl.GroupRating);
-				else
-					intBPUsed -= (objContactControl.ConnectionRating + objContactControl.LoyaltyRating + objContactControl.GroupRating) * _objOptions.KarmaQuality;
-			}
-
-			int intEnemyMax = 0;
-			int intQualityMax = 0;
-			string strQualityPoints = "";
-			string strEnemyPoints = "";
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-			{
-				intEnemyMax = 25;
-				intQualityMax = 35;
-				strEnemyPoints = "25 " + LanguageManager.Instance.GetString("String_BP");
-				strQualityPoints = "35 " + LanguageManager.Instance.GetString("String_BP");
-			}
-			else
-			{
-				intEnemyMax = 50;
-				intQualityMax = 70;
-				strEnemyPoints = "50 " + LanguageManager.Instance.GetString("String_Karma");
-				strQualityPoints = "70 " + LanguageManager.Instance.GetString("String_Karma");
-			}
-
-			if (intBPUsed < (intEnemyMax * -1) && !_objCharacter.IgnoreRules)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_EnemyLimit").Replace("{0}", strEnemyPoints), LanguageManager.Instance.GetString("MessageTitle_EnemyLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				ContactControl objSender = (ContactControl)sender;
-				objSender.ConnectionRating -= (intEnemyMax * -1) - intBPUsed;
-				return;
-			}
-
-			if (!_objOptions.ExceedNegativeQualities)
-			{
-				if (intBPUsed + intNegativeQualityBP < (intQualityMax * -1) && !_objCharacter.IgnoreRules)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NegativeQualityLimit").Replace("{0}", strQualityPoints), LanguageManager.Instance.GetString("MessageTitle_NegativeQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					ContactControl objSender = (ContactControl)sender;
-					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-						objSender.ConnectionRating -= ((intQualityMax * -1) - (intBPUsed + intNegativeQualityBP));
-					else
-						objSender.ConnectionRating -= (((intQualityMax * -1) - (intBPUsed + intNegativeQualityBP)) / _objOptions.KarmaQuality);
-				}
-			}
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeEnemy((ContactControl)sender, (objRow, intPoints) => objRow.ConnectionRating = Math.Max(1, objRow.ConnectionRating - intPoints));
 		}
 
 		private void objEnemy_ConnectionGroupRatingChanged(Object sender)
 		{
-			// Handle the ConnectionRatingChanged Event for the ContactControl object.
-			int intNegativeQualityBP = 0;
-			// Calculate the BP used for Negative Qualities.
-			foreach (Quality objQuality in _objCharacter.Qualities)
+			ChangeEnemy((ContactControl)sender, (objRow, intPoints) =>
 			{
-				if (objQuality.Type == QualityType.Negative && objQuality.ContributeToLimit)
-					intNegativeQualityBP += objQuality.BP;
-			}
-			// Include the amount of free Negative Qualities from Improvements.
-			intNegativeQualityBP -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
-
-			// Adjust for Karma build method.
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
-				intNegativeQualityBP *= _objOptions.KarmaQuality;
-
-			int intBPUsed = 0;
-			foreach (ContactControl objContactControl in panEnemies.Controls)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					intBPUsed -= (objContactControl.ConnectionRating + objContactControl.LoyaltyRating + objContactControl.GroupRating);
-				else
-					intBPUsed -= (objContactControl.ConnectionRating + objContactControl.LoyaltyRating + objContactControl.GroupRating) * _objOptions.KarmaQuality;
-			}
-
-			int intEnemyMax = 0;
-			int intQualityMax = 0;
-			string strEnemyPoints = "";
-			string strQualityPoints = "";
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-			{
-				intEnemyMax = 25;
-				intQualityMax = 35;
-				strEnemyPoints = "25 " + LanguageManager.Instance.GetString("String_BP");
-				strQualityPoints = "35 " + LanguageManager.Instance.GetString("String_BP");
-			}
-			else
-			{
-				intEnemyMax = 50;
-				intQualityMax = 70;
-				strEnemyPoints = "50 " + LanguageManager.Instance.GetString("String_Karma");
-				strQualityPoints = "70 " + LanguageManager.Instance.GetString("String_Karma");
-			}
-
-			if (intBPUsed < (intEnemyMax * -1) && !_objCharacter.IgnoreRules)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_EnemyLimit").Replace("{0}", strEnemyPoints), LanguageManager.Instance.GetString("MessageTitle_EnemyLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				ContactControl objSender = (ContactControl)sender;
-				objSender.ContactObject.AreaOfInfluence = 0;
-				objSender.ContactObject.MagicalResources = 0;
-				objSender.ContactObject.MatrixResources = 0;
-				objSender.ContactObject.Membership = 0;
-				objSender.GroupRating = 0;
-				return;
-			}
-
-			if (!_objOptions.ExceedNegativeQualities)
-			{
-				if (intBPUsed + intNegativeQualityBP < (intQualityMax * -1) && !_objCharacter.IgnoreRules)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NegativeQualityLimit").Replace("{0}", strQualityPoints), LanguageManager.Instance.GetString("MessageTitle_NegativeQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					ContactControl objSender = (ContactControl)sender;
-					objSender.ContactObject.AreaOfInfluence = 0;
-					objSender.ContactObject.MagicalResources = 0;
-					objSender.ContactObject.MatrixResources = 0;
-					objSender.ContactObject.Membership = 0;
-					objSender.GroupRating = 0;
-					return;
-				}
-			}
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+				int intGroup = objRow.GroupRating;
+				objRow.ContactObject.AreaOfInfluence = 0;
+				objRow.ContactObject.MagicalResources = 0;
+				objRow.ContactObject.MatrixResources = 0;
+				objRow.ContactObject.Membership = 0;
+				objRow.GroupRating = 0;
+				// The dialog also sets Free: an Enemy that still does not fit stays free.
+				if (intPoints > intGroup)
+					objRow.Free = true;
+			});
 		}
 
 		private void objEnemy_LoyaltyRatingChanged(Object sender)
 		{
-			// Handle the LoyaltyRatingChanged Event for the ContactControl object.
-			int intNegativeQualityBP = 0;
-			// Calculate the BP used for Negative Qualities.
-			foreach (Quality objQuality in _objCharacter.Qualities)
-			{
-				if (objQuality.Type == QualityType.Negative && objQuality.ContributeToLimit)
-					intNegativeQualityBP += objQuality.BP;
-			}
-			// Include the amount of free Negative Qualities from Improvements.
-			intNegativeQualityBP -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
+			ChangeEnemy((ContactControl)sender, (objRow, intPoints) => objRow.LoyaltyRating = Math.Max(1, objRow.LoyaltyRating - intPoints));
+		}
 
-			// Adjust for Karma build method.
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
-				intNegativeQualityBP *= _objOptions.KarmaQuality;
-
-			int intBPUsed = 0;
-			foreach (ContactControl objContactControl in panEnemies.Controls)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					intBPUsed -= (objContactControl.ConnectionRating + objContactControl.LoyaltyRating + objContactControl.GroupRating);
-				else
-					intBPUsed -= (objContactControl.ConnectionRating + objContactControl.LoyaltyRating + objContactControl.GroupRating) * _objOptions.KarmaQuality;
-			}
-
-			int intEnemyMax = 0;
-			int intQualityMax = 0;
-			string strEnemyPoints = "";
-			string strQualityPoints = "";
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-			{
-				intEnemyMax = 25;
-				intQualityMax = 35;
-				strEnemyPoints = "25 " + LanguageManager.Instance.GetString("String_BP");
-				strQualityPoints = "35 " + LanguageManager.Instance.GetString("String_BP");
-			}
-			else
-			{
-				intEnemyMax = 50;
-				intQualityMax = 70;
-				strEnemyPoints = "50 " + LanguageManager.Instance.GetString("String_Karma");
-				strQualityPoints = "70 " +LanguageManager.Instance.GetString("String_Karma");
-			}
-
-			if (intBPUsed < (intEnemyMax * -1) && !_objCharacter.IgnoreRules)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_EnemyLimit").Replace("{0}", strEnemyPoints), LanguageManager.Instance.GetString("MessageTitle_EnemyLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				ContactControl objSender = (ContactControl)sender;
-				objSender.LoyaltyRating -= (intEnemyMax * -1) - intBPUsed;
+		// - no check while loading: it would change the saved Enemies
+		// - no check while lowering: setting the rating raises its event again
+		private void ChangeEnemy(ContactControl objRow, Action<ContactControl, int> lower)
+		{
+			if (_blnLoweringEnemy)
 				return;
-			}
 
-			if (!_objOptions.ExceedNegativeQualities)
+			EnemyLimit objLimit = new EnemyLimit(_objCharacter);
+			if (!_blnLoading && !objRow.Free && objLimit.PointsOver > 0)
 			{
-				if (intBPUsed + intNegativeQualityBP < (intQualityMax * -1) && !_objCharacter.IgnoreRules)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NegativeQualityLimit").Replace("{0}", strQualityPoints), LanguageManager.Instance.GetString("MessageTitle_NegativeQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					ContactControl objSender = (ContactControl)sender;
-					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-						objSender.LoyaltyRating -= ((intQualityMax * -1) - (intBPUsed + intNegativeQualityBP));
-					else
-						objSender.LoyaltyRating -= (((intQualityMax * -1) - (intBPUsed + intNegativeQualityBP)) / _objOptions.KarmaQuality);
-				}
+				ShowEnemyLimit(objLimit);
+				_blnLoweringEnemy = true;
+				lower(objRow, objLimit.PointsOver);
+				_blnLoweringEnemy = false;
 			}
 
 			UpdateCharacterInfo();
