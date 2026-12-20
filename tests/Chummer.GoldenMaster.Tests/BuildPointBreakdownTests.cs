@@ -4,16 +4,22 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
+	[Collection(AppHost.Collection)]
 	public class BuildPointBreakdownTests
 	{
 		private static readonly string[] NotSpent = { "Budget", "Metatype", "NotRefunded" };
+
+		internal static PropertyInfo[] Items()
+		{
+			return typeof(BuildPointBreakdown).GetProperties()
+				.Where(property => property.CanWrite && !NotSpent.Contains(property.Name)).ToArray();
+		}
 
 		// An item missing from the sum would silently give its points back.
 		[Fact]
 		public void EveryItemCountsOnceAsSpent()
 		{
-			PropertyInfo[] items = typeof(BuildPointBreakdown).GetProperties()
-				.Where(property => property.CanWrite && !NotSpent.Contains(property.Name)).ToArray();
+			PropertyInfo[] items = Items();
 
 			Assert.Equal(17, items.Length);
 			Assert.All(items, item =>

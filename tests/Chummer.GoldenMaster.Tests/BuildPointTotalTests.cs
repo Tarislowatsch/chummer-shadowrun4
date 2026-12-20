@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Reflection;
 using System.Windows.Forms;
 using Xunit;
 
@@ -57,6 +58,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - orange marks a total below that minimum
 		[Theory]
 		[InlineData(0, 370, false)]
+		[InlineData(-10, 360, false)]
 		[InlineData(-300, 360, true)]
 		public void WithoutABudgetTheSpentPointsShow(int quality, int expected, bool belowMinimum)
 		{
@@ -64,11 +66,31 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				ToolStripStatusLabel total = FormHost.ControlField<ToolStripStatusLabel>(form, "tssBP");
 				Assert.Equal(expected.ToString(), total.Text);
+				Assert.Equal("180 BP", FormHost.ControlField<Label>(form, "lblAttributesBP").Text);
 				Assert.Equal(belowMinimum ? Color.OrangeRed : SystemColors.ControlText, total.ForeColor);
 			}, loaded: character =>
 			{
 				character.BuildPoints = 0;
 				character.Qualities.Add(new Quality(character) { Name = "Probe", Type = QualityType.Negative, BP = quality });
+			});
+		}
+
+		// Distinct values: a label that shows its neighbour's item must fail.
+		[Fact]
+		public void EveryLabelShowsItsOwnItem()
+		{
+			BuildPointBreakdown points = new BuildPointBreakdown();
+			PropertyInfo[] items = BuildPointBreakdownTests.Items();
+			for (int i = 0; i < items.Length; i++)
+				items[i].SetValue(points, i + 1);
+
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				typeof(frmCreate).GetMethod("ShowBuildPoints", BindingFlags.Instance | BindingFlags.NonPublic)
+					.Invoke(form, new object[] { points, "BP" });
+
+				Assert.All(items, item => Assert.Equal(item.GetValue(points) + " BP",
+					FormHost.ControlField<Label>(form, "lbl" + item.Name + "BP").Text));
 			});
 		}
 
