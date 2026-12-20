@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2731,6 +2731,7 @@
 				<page_english>159</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2791,6 +2792,7 @@
 				<page_english>14</page_english>
 				<weaponname>Macuahuitl</weaponname>
 				<location />
+				<installed>True</installed>
 				<mods>
 					<weaponmod>
 						<guid>6ae8b255-49b2-44bc-82aa-46d591bf7fa4</guid>
@@ -2806,6 +2808,7 @@
 						<cost>0</cost>
 						<owncost>0</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page>199</page>

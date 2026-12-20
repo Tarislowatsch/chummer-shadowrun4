@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2596,6 +2596,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>e8814047-be3c-43a4-868c-dab72b2ce9d7</guid>
@@ -2611,6 +2612,7 @@
 						<cost>350</cost>
 						<owncost>350</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2631,6 +2633,7 @@
 						<cost>75</cost>
 						<owncost>75</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2704,6 +2707,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>f0e187a5-8527-452e-8bcb-b3a556ae0ef8</guid>
@@ -2719,6 +2723,7 @@
 						<cost>300</cost>
 						<owncost>300</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2739,6 +2744,7 @@
 						<cost>150</cost>
 						<owncost>150</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page />
@@ -2759,6 +2765,7 @@
 						<cost>50</cost>
 						<owncost>50</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2779,6 +2786,7 @@
 						<cost>550</cost>
 						<owncost>550</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2846,6 +2854,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2906,6 +2915,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />

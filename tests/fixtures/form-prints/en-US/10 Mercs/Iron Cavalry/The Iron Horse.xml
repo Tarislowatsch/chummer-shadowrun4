@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Centaur</metatype>
 		<metatype_english>Centaur</metatype_english>
@@ -2864,6 +2864,7 @@
 				<page_english>159</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2924,6 +2925,7 @@
 				<page_english>324</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>0-14</short>
 					<medium>15-28</medium>
@@ -2984,6 +2986,7 @@
 				<page_english>324</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>5-50</short>
 					<medium>51-100</medium>
@@ -3050,6 +3053,7 @@
 				<page_english>45</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<mods>
 					<weaponmod>
 						<guid>9f762ba9-e101-4707-9bd3-a520b8379c32</guid>
@@ -3065,6 +3069,7 @@
 						<cost>1000</cost>
 						<owncost>1000</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>150</page>
@@ -3085,6 +3090,7 @@
 						<cost>6250</cost>
 						<owncost>6250</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>152</page>
@@ -3105,6 +3111,7 @@
 						<cost>6250</cost>
 						<owncost>6250</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>WAR</source>
 						<source_english>WAR</source_english>
 						<page>156</page>
@@ -3125,6 +3132,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>152</page>
@@ -3145,6 +3153,7 @@
 						<cost>6250</cost>
 						<owncost>6250</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3218,6 +3227,7 @@
 				<page_english>320</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<mods>
 					<weaponmod>
 						<guid>3342698a-f8e7-4360-bfe9-35d33de38a67</guid>
@@ -3233,6 +3243,7 @@
 						<cost>2000</cost>
 						<owncost>2000</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3306,6 +3317,7 @@
 				<page_english>25</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<mods>
 					<weaponmod>
 						<guid>b7cc74f9-3599-4e63-8b8b-ad173b9ddbb6</guid>
@@ -3321,6 +3333,7 @@
 						<cost>2400</cost>
 						<owncost>2400</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3341,6 +3354,7 @@
 						<cost>600</cost>
 						<owncost>600</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3414,6 +3428,7 @@
 				<page_english>37</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<mods>
 					<weaponmod>
 						<guid>db18479d-b2b3-4861-8869-8767cb20ffd3</guid>
@@ -3429,6 +3444,7 @@
 						<cost>300</cost>
 						<owncost>300</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>152</page>
@@ -3496,6 +3512,7 @@
 				<page_english>315</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2436,6 +2436,7 @@
 				<page_english>317</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>6dd0b4c6-d9ba-469c-8435-69765a9dc0e4</guid>
@@ -2451,6 +2452,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page>322</page>
@@ -2471,6 +2473,7 @@
 						<cost>300</cost>
 						<owncost>300</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page>322</page>
@@ -2544,6 +2547,7 @@
 				<page_english>316</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>0-5</short>
 					<medium>6-10</medium>
@@ -2604,6 +2608,7 @@
 				<page_english>315</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />

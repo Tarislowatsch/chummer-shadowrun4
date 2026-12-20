@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="," groupseparator=".">
+<characters lang="en-us" schemaversion="9" decimalseparator="," groupseparator=".">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2772,6 +2772,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>063533d4-2b5f-4319-86fa-5abf74187bcf</guid>
@@ -2787,6 +2788,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2807,6 +2809,7 @@
 						<cost>300</cost>
 						<owncost>300</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2827,6 +2830,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2900,6 +2904,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>5e7dee25-3e31-4b28-8338-22c90a92616d</guid>
@@ -2915,6 +2920,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2935,6 +2941,7 @@
 						<cost>300</cost>
 						<owncost>300</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2955,6 +2962,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -3028,6 +3036,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>5179f6f6-7c51-4934-91df-8278d1f92a03</guid>
@@ -3043,6 +3052,7 @@
 						<cost>75</cost>
 						<owncost>75</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />

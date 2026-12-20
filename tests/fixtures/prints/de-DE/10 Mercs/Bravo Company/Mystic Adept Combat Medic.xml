@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="," groupseparator=".">
+<characters lang="en-us" schemaversion="9" decimalseparator="," groupseparator=".">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -3554,6 +3554,7 @@
 				<page_english>159</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -3620,6 +3621,7 @@
 				<page_english>22</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>2a46624c-1db2-49b1-989e-50dc0f0ce906</guid>
@@ -3635,6 +3637,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page>322</page>
@@ -3657,6 +3660,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>148</page>
@@ -3677,6 +3681,7 @@
 						<cost>2700</cost>
 						<owncost>2700</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>150</page>
@@ -3697,6 +3702,7 @@
 						<cost>300</cost>
 						<owncost>300</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>152</page>
@@ -3717,6 +3723,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>152</page>
@@ -3737,6 +3744,7 @@
 						<cost>50</cost>
 						<owncost>50</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3757,6 +3765,7 @@
 						<cost>2700</cost>
 						<owncost>2700</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3777,6 +3786,7 @@
 						<cost>600</cost>
 						<owncost>600</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3844,6 +3854,7 @@
 				<page_english>14</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />

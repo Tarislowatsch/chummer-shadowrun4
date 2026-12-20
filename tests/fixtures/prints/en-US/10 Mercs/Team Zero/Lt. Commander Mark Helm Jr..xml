@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2970,6 +2970,7 @@
 				<page_english>159</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -3030,6 +3031,7 @@
 				<page_english>342</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -3096,6 +3098,7 @@
 				<page_english>26</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>85510d3c-ab7c-49ef-901e-9b06c5a38d2a</guid>
@@ -3111,6 +3114,7 @@
 						<cost>150</cost>
 						<owncost>150</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>34</page>
@@ -3131,6 +3135,7 @@
 						<cost>50</cost>
 						<owncost>50</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page>322</page>
@@ -3153,6 +3158,7 @@
 						<cost>2400</cost>
 						<owncost>2400</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3226,6 +3232,7 @@
 				<page_english>24</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<mods>
 					<weaponmod>
 						<guid>b9568e09-5972-44da-9007-2a621f1b0152</guid>
@@ -3241,6 +3248,7 @@
 						<cost>50</cost>
 						<owncost>50</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>152</page>
@@ -3261,6 +3269,7 @@
 						<cost>1200</cost>
 						<owncost>1200</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3281,6 +3290,7 @@
 						<cost>10</cost>
 						<owncost>10</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3354,6 +3364,7 @@
 				<page_english>317</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<mods>
 					<weaponmod>
 						<guid>af0309b2-4eec-4dc3-b222-7c8554835c00</guid>
@@ -3369,6 +3380,7 @@
 						<cost>350</cost>
 						<owncost>350</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -3436,6 +3448,7 @@
 				<page_english>315</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />

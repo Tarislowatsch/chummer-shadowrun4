@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2669,6 +2669,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>b801e03e-1a38-4633-b900-dcd7bf257c6d</guid>
@@ -2684,6 +2685,7 @@
 						<cost>200</cost>
 						<owncost>200</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2704,6 +2706,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2724,6 +2727,7 @@
 						<cost>150</cost>
 						<owncost>150</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page />
@@ -4170,6 +4174,7 @@
 								<page_english />
 								<weaponname />
 								<location />
+								<installed>True</installed>
 								<accessories>
 									<accessory>
 										<guid>7cc7dbdb-4385-4022-b44a-01c394c01b85</guid>
@@ -4185,6 +4190,7 @@
 										<cost>150</cost>
 										<owncost>150</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>AR</source>
 										<source_english>AR</source_english>
 										<page />
@@ -4289,6 +4295,7 @@
 								<page_english />
 								<weaponname />
 								<location />
+								<installed>True</installed>
 								<accessories>
 									<accessory>
 										<guid>955431a4-80ed-4b32-b8b5-7164da047cae</guid>
@@ -4304,6 +4311,7 @@
 										<cost>150</cost>
 										<owncost>150</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>AR</source>
 										<source_english>AR</source_english>
 										<page />
@@ -4468,6 +4476,7 @@
 								<page_english />
 								<weaponname />
 								<location />
+								<installed>True</installed>
 								<accessories>
 									<accessory>
 										<guid>eb437de8-cd62-455a-ba69-08b1d474f245</guid>
@@ -4483,6 +4492,7 @@
 										<cost>150</cost>
 										<owncost>150</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>AR</source>
 										<source_english>AR</source_english>
 										<page />
@@ -4503,6 +4513,7 @@
 										<cost>800</cost>
 										<owncost>800</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>SR4</source>
 										<source_english>SR4</source_english>
 										<page />
@@ -4523,6 +4534,7 @@
 										<cost>300</cost>
 										<owncost>300</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>SR4</source>
 										<source_english>SR4</source_english>
 										<page />
@@ -4687,6 +4699,7 @@
 								<page_english />
 								<weaponname />
 								<location />
+								<installed>True</installed>
 								<accessories>
 									<accessory>
 										<guid>978aae11-b145-470b-b391-6b05ac8ddee6</guid>
@@ -4702,6 +4715,7 @@
 										<cost>150</cost>
 										<owncost>150</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>AR</source>
 										<source_english>AR</source_english>
 										<page />
@@ -4722,6 +4736,7 @@
 										<cost>800</cost>
 										<owncost>800</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>SR4</source>
 										<source_english>SR4</source_english>
 										<page />
@@ -4742,6 +4757,7 @@
 										<cost>300</cost>
 										<owncost>300</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>SR4</source>
 										<source_english>SR4</source_english>
 										<page />

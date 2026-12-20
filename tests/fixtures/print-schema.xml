@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="8">
+<printschema version="9">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
@@ -11,6 +11,7 @@
 		<field name="gears" optional="True" />
 		<field name="guid" />
 		<field name="included" />
+		<field name="installed" />
 		<field name="mount" />
 		<field name="name" />
 		<field name="name_english" />
@@ -736,6 +737,7 @@
 		<field name="cost" />
 		<field name="guid" />
 		<field name="included" />
+		<field name="installed" />
 		<field name="name" />
 		<field name="name_english" />
 		<field name="notes" />
@@ -947,6 +949,7 @@
 		<field name="damage_english" />
 		<field name="dicepool" />
 		<field name="guid" />
+		<field name="installed" />
 		<field name="location" />
 		<field name="mode" />
 		<field name="mode_english" />
@@ -1067,6 +1070,7 @@
 		<field name="damage_english" />
 		<field name="dicepool" />
 		<field name="guid" />
+		<field name="installed" />
 		<field name="location" />
 		<field name="mode" />
 		<field name="mode_english" />
