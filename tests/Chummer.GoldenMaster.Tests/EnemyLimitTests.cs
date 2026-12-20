@@ -35,7 +35,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Theory]
 		[InlineData(BP, "6/6/0 6/5/0 1/1/0", 0, "connection", 6, "6/6/0 6/5/0 1/1/0 = -25 BP [25 BP]")]
 		[InlineData(BP, "6/6/0 6/5/0 1/1/0", 0, "loyalty", 6, "6/6/0 6/5/0 1/1/0 = -25 BP [25 BP]")]
-		[InlineData(BP, "6/6/0 6/5/0 1/1/0", 0, "group", 3, "6/6/0 6/5/0 1/1/0 = -25 BP [25 BP]")]
+		[InlineData(BP, "6/6/0 6/5/0 1/1/0", 0, "members", 3, "6/6/0 6/5/0 1/1/0 = -25 BP [25 BP]")]
 		[InlineData(BP, "6/6/0 6/4/0 1/1/0", 0, "connection", 2, "6/6/0 6/4/0 2/1/0 = -25 BP")]
 		[InlineData(BP, "6/6/0 6/4/0 1/1/0", 0, "loyalty", 4, "6/6/0 6/4/0 1/2/0 = -25 BP [25 BP]")]
 		[InlineData(Karma, "6/6/0 6/4/0 1/1/0", 0, "connection", 2, "6/6/0 6/4/0 2/1/0 = -50 Karma")]
@@ -44,13 +44,18 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Karma, "6/6/0 6/5/0 1/1/0", 0, "loyalty", 6, "6/6/0 6/5/0 1/1/0 = -50 Karma [50 Karma]")]
 		[InlineData(BP, "1/1/0", 32, "loyalty", 4, "1/2/0 = -3 BP [35 BP]")]
 		[InlineData(BP, "1/1/0", 32, "connection", 4, "2/1/0 = -3 BP [35 BP]")]
-		[InlineData(BP, "1/1/0", 32, "group", 4, "1/1/0 = -2 BP [35 BP]")]
+		[InlineData(BP, "1/1/0", 32, "members", 3, "1/1/0 = -2 BP [35 BP]")]
 		[InlineData(Karma, "1/1/0", 32, "loyalty", 4, "1/2/0 = -6 Karma [70 Karma]")]
 		[InlineData(BP, "6/6/0free 6/5/0free 1/1/0", 0, "connection", 6, "6/6/0free 6/5/0free 6/1/0 = -7 BP")]
 		[InlineData(BP, "6/6/0 6/5/0 6/6/0free", 0, "free", 0, "6/6/0 6/5/0 6/6/0free = -23 BP [25 BP]")]
+		[InlineData(BP, "6/6/0 6/5/0 1/1/0free", 0, "free", 0, "6/6/0 6/5/0 1/1/0 = -25 BP")]
+		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "free", 1, "6/6/0 6/6/0 5/5/0free = -24 BP")]
+		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "nothing", 0, "6/6/0 6/6/0 5/5/0 = -34 BP [25 BP]")]
+		[InlineData(BP, "5/5/2 5/5/2 1/1/0", 0, "nothing", 0, "5/5/2 5/5/2 1/1/0 = -26 BP [25 BP]")]
 		public void ChangingAnEnemy(CharacterBuildMethod method, string enemies, int qualities, string change, int value, string expected)
 		{
-			Assert.Equal(expected, After(method, enemies, qualities, form => Change(form, change, value)));
+			Assert.Equal(expected, After(method, enemies, qualities, form => Change(form, change, value),
+				dialog: dialog => ChangeGroup(dialog, change, value)));
 		}
 
 		// A free enemy cannot make up for the others.
@@ -98,8 +103,9 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(0, new EnemyLimit(character).TotalOver);
 		}
 
-		// - above the limit: saved with the house rule, opened without it
-		// - the free enemy needs no house rule, the quality dialog does not count it
+		// - enemies above 25 BP: saved before the limit counted the group rating, or edited by hand
+		// - 35 BP of qualities with paid enemies: saved with the house rule, opened without it
+		// - the free enemy needs neither, the quality dialog does not count it
 		[Theory]
 		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "6/6/0 6/6/0 5/5/0 = -34 BP")]
 		[InlineData(Karma, "6/6/0 6/6/0 5/5/0", 0, "6/6/0 6/6/0 5/5/0 = -68 Karma")]
@@ -144,18 +150,23 @@ namespace Chummer.GoldenMaster.Tests
 				case "loyalty":
 					Enter(row, "nudLoyalty", value);
 					break;
-				// The dialog writes to the contact, then the row raises its event.
-				case "group":
-					row.ContactObject.Membership = value;
-					Call(form, "objEnemy_ConnectionGroupRatingChanged", row);
-					break;
+				case "members":
 				case "free":
-					row.ContactObject.Free = false;
-					Call(form, "objEnemy_ConnectionGroupRatingChanged", row);
+				case "nothing":
+					FormHost.Click(row, "cmdGroup_Click");
 					break;
 				default:
 					throw new ArgumentException(change);
 			}
+		}
+
+		// "nothing" is OK without a change, as after a new name or colour.
+		private static void ChangeGroup(Form dialog, string change, int value)
+		{
+			if (change == "members")
+				FormHost.ControlField<ComboBox>(dialog, "cboMembership").SelectedIndex = value;
+			if (change == "free")
+				FormHost.ControlField<CheckBox>(dialog, "chkFreeContact").Checked = value == 1;
 		}
 
 		// Through the field, as a user would: the property writes its own value back over the handler's.
@@ -170,7 +181,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		private static string After(CharacterBuildMethod method, string enemies, int qualities, Action<Form> act,
-			Action<Character> options = null)
+			Action<Character> options = null, Action<Form> dialog = null)
 		{
 			string seen = "";
 			FormHost.Result result = FormHost.Shared.Open(@"examples\Combat Mage.chum", (form, character) =>
@@ -179,7 +190,7 @@ namespace Chummer.GoldenMaster.Tests
 				seen = string.Join(" ", character.Contacts.Where(contact => contact.EntityType == ContactType.Enemy).Select(Describe))
 					+ " = " + FormHost.ControlField<Label>(form, "lblEnemiesBP").Text;
 				return null;
-			}, answer: dialog => false, loaded: character =>
+			}, answer: shown => dialog != null && FormHost.Confirm<frmSelectContactConnection>(shown, () => dialog(shown)), loaded: character =>
 			{
 				With(character, method, enemies, qualities);
 				if (options != null)
@@ -187,7 +198,8 @@ namespace Chummer.GoldenMaster.Tests
 			});
 			if (result.Error != null)
 				return (result.Error.InnerException ?? result.Error).GetType().Name;
-			return seen + string.Concat(result.DialogTexts.Select(text => " [" + Limit(text) + "]"));
+			return seen + string.Concat(result.DialogTexts
+				.Where(text => dialog == null || !text.Contains("'Advanced Contact Options'")).Select(text => " [" + Limit(text) + "]"));
 		}
 
 		private static Character With(Character character, CharacterBuildMethod method, string enemies, int qualities)

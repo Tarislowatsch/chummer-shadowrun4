@@ -4733,8 +4733,8 @@ namespace Chummer
 				objRow.ContactObject.MatrixResources = 0;
 				objRow.ContactObject.Membership = 0;
 				objRow.GroupRating = 0;
-				// The dialog also sets Free: an Enemy that still does not fit stays free.
-				if (intPoints > intGroup)
+				// The dialog also sets Free: an Enemy that was free and does not fit stays free.
+				if (objRow.WasFree && intPoints > intGroup)
 					objRow.Free = true;
 			});
 		}
