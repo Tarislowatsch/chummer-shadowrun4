@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Windows.Forms;
 using System.Xml;
 using Xunit;
 
@@ -109,6 +110,31 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Equal(5, character.MAG.TotalValue);
 			Assert.Equal(expected, points == null ? null : Values(points, "total", "used"));
+		}
+
+		// - one adept in creation, one in career, one mystic adept
+		// - a bonus point keeps the remainder off zero
+		[Theory]
+		[InlineData(@"SR4 NPCs\Triad Posse Lieutenant (Dwarf).chum", "5 4")]
+		[InlineData(@"10 Mercs\New Assets\Azadeh.chum", "10 9")]
+		[InlineData(@"10 Mercs\Bravo Company\Mystic Adept Combat Medic.chum", "4 3")]
+		public void TheFormShowsThePrintedPowerPoints(string fixture, string expected)
+		{
+			string label = null;
+			string printed = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				Improve(character, Improvement.ImprovementType.AdeptPowerPoints, 1);
+				if (form is frmCareer)
+					((frmCareer)form).UpdateCharacterInfo();
+				else
+					((frmCreate)form).UpdateCharacterInfo();
+				label = FormHost.ControlField<Label>(form, "lblPowerPoints").Text;
+				printed = Values(Print(character)["powerpoints"], "total", "used");
+			});
+
+			Assert.Equal(expected, printed);
+			Assert.StartsWith(expected.Split(' ')[0] + " (1", label);
 		}
 
 		// - the formulas of docs/EXPORT-FORMAT.md, on every print baseline
