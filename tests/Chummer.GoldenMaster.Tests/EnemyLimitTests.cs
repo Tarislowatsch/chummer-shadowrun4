@@ -50,8 +50,9 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(BP, "6/6/0 6/5/0 6/6/0free", 0, "free", 0, "6/6/0 6/5/0 6/6/0free = -23 BP [25 BP]")]
 		[InlineData(BP, "6/6/0 6/5/0 1/1/0free", 0, "free", 0, "6/6/0 6/5/0 1/1/0 = -25 BP")]
 		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "free", 1, "6/6/0 6/6/0 5/5/0free = -24 BP")]
-		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "nothing", 0, "6/6/0 6/6/0 5/5/0 = -34 BP [25 BP]")]
-		[InlineData(BP, "5/5/2 5/5/2 1/1/0", 0, "nothing", 0, "5/5/2 5/5/2 1/1/0 = -26 BP [25 BP]")]
+		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "nothing", 0, "6/6/0 6/6/0 5/5/0 = -34 BP")]
+		[InlineData(BP, "6/6/0 6/6/0 5/5/2", 0, "nothing", 0, "6/6/0 6/6/0 5/5/2 = -36 BP")]
+		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "members", 1, "6/6/0 6/6/0 5/5/0 = -34 BP [25 BP]")]
 		public void ChangingAnEnemy(CharacterBuildMethod method, string enemies, int qualities, string change, int value, string expected)
 		{
 			Assert.Equal(expected, After(method, enemies, qualities, form => Change(form, change, value),

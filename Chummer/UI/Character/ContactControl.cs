@@ -178,6 +178,7 @@ namespace Chummer
 				return;
 
 			WasFree = _objContact.Free;
+			PreviousGroup = _objContact.Group;
 
 			// Update the Connection Modifier values.
 			_objContact.Membership = frmPickContactConnection.Membership;
@@ -418,6 +419,11 @@ namespace Chummer
 		/// Whether this was a free Contact before the last change in the group dialog.
 		/// </summary>
 		public bool WasFree { get; private set; }
+
+		/// <summary>
+		/// Group Rating before the last change in the group dialog.
+		/// </summary>
+		public int PreviousGroup { get; private set; }
 
 		/// <summary>
 		/// Whether or not this is a free Contact.

@@ -4725,7 +4725,10 @@ namespace Chummer
 
 		private void objEnemy_ConnectionGroupRatingChanged(Object sender)
 		{
-			ChangeEnemy((ContactControl)sender, (objRow, intPoints) =>
+			// The dialog raises this event for a new name or colour, too.
+			ContactControl objSender = (ContactControl)sender;
+			bool blnNewPoints = objSender.GroupRating != objSender.PreviousGroup || objSender.Free != objSender.WasFree;
+			ChangeEnemy(objSender, (objRow, intPoints) =>
 			{
 				int intGroup = objRow.GroupRating;
 				objRow.ContactObject.AreaOfInfluence = 0;
@@ -4736,7 +4739,7 @@ namespace Chummer
 				// The dialog also sets Free: an Enemy that was free and does not fit stays free.
 				if (objRow.WasFree && intPoints > intGroup)
 					objRow.Free = true;
-			});
+			}, blnNewPoints);
 		}
 
 		private void objEnemy_LoyaltyRatingChanged(Object sender)
@@ -4746,13 +4749,13 @@ namespace Chummer
 
 		// - no check while loading: it would change the saved Enemies
 		// - no check while lowering: setting the rating raises its event again
-		private void ChangeEnemy(ContactControl objRow, Action<ContactControl, int> lower)
+		private void ChangeEnemy(ContactControl objRow, Action<ContactControl, int> lower, bool blnNewPoints = true)
 		{
 			if (_blnLoweringEnemy)
 				return;
 
 			EnemyLimit objLimit = new EnemyLimit(_objCharacter);
-			if (!_blnLoading && !objRow.Free && objLimit.PointsOver > 0)
+			if (blnNewPoints && !_blnLoading && !objRow.Free && objLimit.PointsOver > 0)
 			{
 				ShowEnemyLimit(objLimit);
 				_blnLoweringEnemy = true;
