@@ -504,6 +504,7 @@
 		<field name="grade" />
 		<field name="quality" />
 		<field name="sensitivesystem" />
+		<field name="suite" />
 	</element>
 	<element kind="cyberware/gears">
 		<field name="gear" />

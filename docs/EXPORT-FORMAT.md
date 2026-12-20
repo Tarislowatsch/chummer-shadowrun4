@@ -146,13 +146,14 @@ exactly one.
 | `grade` | multiplier of the grade, such as `0.8` for Alphaware |
 | `quality` | multiplier from `CyberwareEssCost` or `BiowareEssCost`, `1` without one and for genetech |
 | `basicbioware` | multiplier from `BasicBiowareEssCost`, `1` for anything but basic bioware |
-| `discount` | part taken off: `0.1` in a cyberware suite, plus the discount the user set |
+| `suite` | part taken off: `0.1` in a cyberware suite, otherwise `0` |
+| `discount` | part taken off for the discount the user set, such as `0.25` for 25 percent |
 | `sensitivesystem` | `2` for cyberware if the character has `SensitiveSystem`, otherwise `1` |
 
 The multipliers do not multiply each other, they add up what they take off:
 
 ```
-ess = base * (grade + quality + basicbioware - 2 - discount) * sensitivesystem
+ess = base * (grade + quality + basicbioware - 2 - suite - discount) * sensitivesystem
 ```
 
 The result is rounded to 2 decimals, or to 4 if the character's settings say so. A half

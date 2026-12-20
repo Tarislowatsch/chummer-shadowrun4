@@ -3982,6 +3982,7 @@
 					<grade>1</grade>
 					<quality>1</quality>
 					<basicbioware>1</basicbioware>
+					<suite>0</suite>
 					<discount>0.00</discount>
 					<sensitivesystem>1</sensitivesystem>
 				</esscost>
@@ -4017,6 +4018,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4054,6 +4056,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4091,6 +4094,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4128,6 +4132,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4165,6 +4170,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4202,6 +4208,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4245,6 +4252,7 @@
 					<grade>1</grade>
 					<quality>1</quality>
 					<basicbioware>1</basicbioware>
+					<suite>0</suite>
 					<discount>0.00</discount>
 					<sensitivesystem>1</sensitivesystem>
 				</esscost>
@@ -4288,6 +4296,7 @@
 					<grade>1</grade>
 					<quality>1</quality>
 					<basicbioware>1</basicbioware>
+					<suite>0</suite>
 					<discount>0.00</discount>
 					<sensitivesystem>1</sensitivesystem>
 				</esscost>
@@ -4323,6 +4332,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4360,6 +4370,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4397,6 +4408,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4443,6 +4455,7 @@
 					<grade>1</grade>
 					<quality>1</quality>
 					<basicbioware>1</basicbioware>
+					<suite>0</suite>
 					<discount>0.00</discount>
 					<sensitivesystem>1</sensitivesystem>
 				</esscost>
@@ -4478,6 +4491,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4515,6 +4529,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4552,6 +4567,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>
@@ -4598,6 +4614,7 @@
 					<grade>1</grade>
 					<quality>1</quality>
 					<basicbioware>1</basicbioware>
+					<suite>0</suite>
 					<discount>0.00</discount>
 					<sensitivesystem>1</sensitivesystem>
 				</esscost>
@@ -4633,6 +4650,7 @@
 							<grade>1</grade>
 							<quality>1</quality>
 							<basicbioware>1</basicbioware>
+							<suite>0</suite>
 							<discount>0.00</discount>
 							<sensitivesystem>1</sensitivesystem>
 						</esscost>

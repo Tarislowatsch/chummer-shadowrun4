@@ -20,6 +20,7 @@ namespace Chummer.GoldenMaster.Tests
 			"esscost/base",
 			"esscost/discount",
 			"esscost/grade",
+			"esscost/suite",
 			"essence/biowareloss",
 			"essence/cyberwareloss",
 			"essence/total",

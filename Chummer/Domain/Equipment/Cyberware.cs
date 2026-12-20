@@ -577,6 +577,7 @@ namespace Chummer
 			objWriter.WriteElementString("grade", Grade.Essence.ToString());
 			objWriter.WriteElementString("quality", Convert.ToDecimal(QualityESSMultiplier).ToString());
 			objWriter.WriteElementString("basicbioware", Convert.ToDecimal(BasicBiowareESSMultiplier).ToString());
+			objWriter.WriteElementString("suite", SuiteESSShare.ToString());
 			objWriter.WriteElementString("discount", ESSDiscountShare.ToString());
 			objWriter.WriteElementString("sensitivesystem", SensitiveSystemESSMultiplier.ToString());
 			objWriter.WriteEndElement();
@@ -1304,13 +1305,24 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Part of the Essence cost taken off for a Cyberware Suite and for the Essence discount.
+		/// Part of the Essence cost taken off for a Cyberware Suite.
+		/// </summary>
+		private decimal SuiteESSShare
+		{
+			get
+			{
+				return _blnSuite ? 0.1m : 0m;
+			}
+		}
+
+		/// <summary>
+		/// Part of the Essence cost taken off for the Essence discount.
 		/// </summary>
 		private decimal ESSDiscountShare
 		{
 			get
 			{
-				return (_blnSuite ? 0.1m : 0m) + _intEssenceDiscount * 0.01m;
+				return _intEssenceDiscount * 0.01m;
 			}
 		}
 
@@ -1388,7 +1400,7 @@ namespace Chummer
 				// The multipliers add up their reductions, only Sensitive System multiplies.
 				double dblMultiplier = QualityESSMultiplier;
 				dblMultiplier -= (1 - BasicBiowareESSMultiplier);
-				dblMultiplier -= (1 - Convert.ToDouble(Grade.Essence - ESSDiscountShare, GlobalOptions.Instance.CultureInfo));
+				dblMultiplier -= (1 - Convert.ToDouble(Grade.Essence - SuiteESSShare - ESSDiscountShare, GlobalOptions.Instance.CultureInfo));
 
 				decimal decReturn = BaseESS * Convert.ToDecimal(dblMultiplier, GlobalOptions.Instance.CultureInfo) * SensitiveSystemESSMultiplier;
 				return Math.Round(decReturn, _objCharacter.Options.EssenceDecimals, MidpointRounding.AwayFromZero);

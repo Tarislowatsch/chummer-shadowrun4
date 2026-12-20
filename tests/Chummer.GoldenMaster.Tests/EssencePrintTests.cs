@@ -11,18 +11,18 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class EssencePrintTests
 	{
-		private static readonly string[] CostParts = { "base", "grade", "quality", "basicbioware", "discount", "sensitivesystem" };
+		private static readonly string[] CostParts = { "base", "grade", "quality", "basicbioware", "suite", "discount", "sensitivesystem" };
 		private static readonly string[] Losses = { "cyberwareloss", "biowareloss", "holeloss" };
 
-		// - base, grade, quality, basic bioware, discount, Sensitive System, then ess
+		// - base, grade, quality, basic bioware, suite, discount, Sensitive System, then ess
 		// - every improvement is on the character: the entry must pick its own
 		[Theory]
-		[InlineData("Cyberware", "Bodyware", "2 1 0.9 1 0 2 = 3.6")]
-		[InlineData("Bioware", "Cultured", "2 1 0.8 1 0 1 = 1.6")]
-		[InlineData("Bioware", "Basic", "2 1 0.8 0.7 0 1 = 1")]
-		[InlineData("Bioware", "Genetech: Transgenics", "2 1 1 1 0 1 = 2")]
-		[InlineData("Bioware", "Genetic Infusions", "2 1 1 1 0 1 = 2")]
-		[InlineData("Cyberware", "Basic", "2 1 0.9 1 0 2 = 3.6")]
+		[InlineData("Cyberware", "Bodyware", "2 1 0.9 1 0 0 2 = 3.6")]
+		[InlineData("Bioware", "Cultured", "2 1 0.8 1 0 0 1 = 1.6")]
+		[InlineData("Bioware", "Basic", "2 1 0.8 0.7 0 0 1 = 1")]
+		[InlineData("Bioware", "Genetech: Transgenics", "2 1 1 1 0 0 1 = 2")]
+		[InlineData("Bioware", "Genetic Infusions", "2 1 1 1 0 0 1 = 2")]
+		[InlineData("Cyberware", "Basic", "2 1 0.9 1 0 0 2 = 3.6")]
 		public void AnImplantPrintsTheMultipliersOfItsKind(string source, string category, string expected)
 		{
 			Character character = new Character();
@@ -35,10 +35,10 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(false, 0, "0 = 2")]
-		[InlineData(true, 0, "0.1 = 1.8")]
-		[InlineData(false, 25, "0.25 = 1.5")]
-		[InlineData(true, 25, "0.35 = 1.3")]
+		[InlineData(false, 0, "0 0 = 2")]
+		[InlineData(true, 0, "0.1 0 = 1.8")]
+		[InlineData(false, 25, "0 0.25 = 1.5")]
+		[InlineData(true, 25, "0.1 0.25 = 1.3")]
 		public void ASuiteAndADiscountAddUp(bool suite, int discount, string expected)
 		{
 			Cyberware implant = Implant(new Character(), "Cyberware", "Bodyware", "2");
@@ -69,7 +69,7 @@ namespace Chummer.GoldenMaster.Tests
 			Improve(character, Improvement.ImprovementType.CyberwareEssCost, 50).Enabled = false;
 			Improve(character, Improvement.ImprovementType.SensitiveSystem, 0).Enabled = false;
 
-			Assert.Equal("2 1 0.7 1 0 1 = 1.4", Cost(Implant(character, "Cyberware", "Bodyware", "2")));
+			Assert.Equal("2 1 0.7 1 0 0 1 = 1.4", Cost(Implant(character, "Cyberware", "Bodyware", "2")));
 		}
 
 		[Theory]
@@ -159,7 +159,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					XmlNode cost = implant["esscost"];
 					decimal ess = Number(cost, "base") * Number(cost, "sensitivesystem")
-						* (Number(cost, "grade") + Number(cost, "quality") + Number(cost, "basicbioware") - 2 - Number(cost, "discount"));
+						* (Number(cost, "grade") + Number(cost, "quality") + Number(cost, "basicbioware") - 2 - Number(cost, "suite") - Number(cost, "discount"));
 					Assert.True(Math.Round(ess, 2, MidpointRounding.AwayFromZero) == Number(implant, "ess"), file + ": " + implant.OuterXml);
 					implants++;
 				}
