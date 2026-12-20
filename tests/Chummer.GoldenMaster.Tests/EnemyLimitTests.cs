@@ -15,13 +15,13 @@ namespace Chummer.GoldenMaster.Tests
 		private const CharacterBuildMethod Karma = CharacterBuildMethod.Karma;
 
 		[Theory]
-		[InlineData(BP, "5/5/2 5/5/2", 0, "5/5/2 5/5/2 1/1/0 = -26 BP")]
+		[InlineData(BP, "5/5/2 5/5/2", 0, "5/5/2 5/5/2 = -24 BP [25 BP]")]
 		[InlineData(BP, "6/6/0 6/6/0", 0, "6/6/0 6/6/0 = -24 BP [25 BP]")]
 		[InlineData(BP, "6/6/0 6/5/0", 0, "6/6/0 6/5/0 1/1/0 = -25 BP")]
-		[InlineData(Karma, "5/5/2 5/5/2", 0, "5/5/2 5/5/2 1/1/0 = -52 Karma")]
+		[InlineData(Karma, "5/5/2 5/5/2", 0, "5/5/2 5/5/2 = -48 Karma [50 Karma]")]
 		[InlineData(Karma, "6/6/0 6/6/0", 0, "6/6/0 6/6/0 = -48 Karma [50 Karma]")]
 		[InlineData(Karma, "6/6/0 6/5/0", 0, "6/6/0 6/5/0 1/1/0 = -50 Karma")]
-		[InlineData(BP, "6/6/0free 6/6/0free", 0, "6/6/0free 6/6/0free = 0 BP [25 BP]")]
+		[InlineData(BP, "6/6/0free 6/6/0free", 0, "6/6/0free 6/6/0free 1/1/0 = -2 BP")]
 		[InlineData(BP, "1/1/0", 31, "1/1/0 1/1/0 = -4 BP")]
 		[InlineData(BP, "1/1/0", 32, "1/1/0 = -2 BP [35 BP]")]
 		[InlineData(Karma, "1/1/0", 31, "1/1/0 1/1/0 = -8 Karma")]
