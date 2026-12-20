@@ -509,7 +509,7 @@ namespace Chummer.Tests.Rulebook
 			Rule("weapon mods", At("Weapon.Create",
 				"objXmlWeapon.SelectNodes(\"mods/mod\")"),
 				"weapons.xml", "/chummer/weapons/weapon/mods/mod", WeaponMods),
-			Rule("weapon useskill", At("Weapon.DicePool",
+			Rule("weapon useskill", At("Weapon.RequiredSkill",
 				"strSkill = _strUseSkill"),
 				"weapons.xml", "/chummer/weapons/weapon/useskill", Skills),
 			// - a miss returns -1 and the range shows empty (Weapon.Range)
