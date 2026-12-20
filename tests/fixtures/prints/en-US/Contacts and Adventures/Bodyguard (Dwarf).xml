@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -163,6 +163,14 @@
 				<base>3.325</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>2.3</cyberwareloss>
+			<biowareloss>0.375</biowareloss>
+			<holeloss>0</holeloss>
+			<total>3.325</total>
+		</essence>
 		<armorb>3</armorb>
 		<armori>3</armori>
 		<physicalcm>11</physicalcm>
@@ -2461,6 +2469,14 @@
 				<category>Eyeware</category>
 				<category_english>Eyeware</category_english>
 				<ess>0.3</ess>
+				<esscost>
+					<base>0.3</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>8</capacity>
 				<avail>4</avail>
 				<avail_english>4</avail_english>
@@ -2488,6 +2504,14 @@
 						<category />
 						<category_english />
 						<ess>0.1</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[*]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2517,6 +2541,14 @@
 						<category />
 						<category_english />
 						<ess>0.1</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[*]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2546,6 +2578,14 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.1</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[1]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2575,6 +2615,14 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.1</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[2]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2604,6 +2652,14 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.1</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[2]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2636,6 +2692,14 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>2</ess>
+				<esscost>
+					<base>2</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8R</avail>
 				<avail_english>8R</avail_english>
@@ -2672,6 +2736,14 @@
 				<category>Basic</category>
 				<category_english>Basic</category_english>
 				<ess>0.75</ess>
+				<esscost>
+					<base>0.75</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>12R</avail>
 				<avail_english>12R</avail_english>

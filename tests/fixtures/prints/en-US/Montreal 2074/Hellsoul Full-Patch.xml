@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -168,6 +168,14 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 				<base>3.5</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>2.5</cyberwareloss>
+			<biowareloss>0</biowareloss>
+			<holeloss>0</holeloss>
+			<total>3.5</total>
+		</essence>
 		<armorb>0</armorb>
 		<armori>0</armori>
 		<physicalcm>12</physicalcm>
@@ -2643,6 +2651,14 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>0.5</ess>
+				<esscost>
+					<base>0.5</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8F</avail>
 				<avail_english>8F</avail_english>
@@ -2675,6 +2691,14 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>2</ess>
+				<esscost>
+					<base>2</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8R</avail>
 				<avail_english>8R</avail_english>

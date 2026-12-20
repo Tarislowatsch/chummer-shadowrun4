@@ -572,6 +572,14 @@ namespace Chummer
 				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")", strParentGuid);
 			objWriter.WriteTranslated("category", DisplayCategory, _strCategory);
 			objWriter.WriteElementString("ess", CalculatedESS.ToString());
+			objWriter.WriteStartElement("esscost");
+			objWriter.WriteElementString("base", BaseESS.ToString());
+			objWriter.WriteElementString("grade", Grade.Essence.ToString());
+			objWriter.WriteElementString("quality", Convert.ToDecimal(QualityESSMultiplier).ToString());
+			objWriter.WriteElementString("basicbioware", Convert.ToDecimal(BasicBiowareESSMultiplier).ToString());
+			objWriter.WriteElementString("discount", ESSDiscountShare.ToString());
+			objWriter.WriteElementString("sensitivesystem", SensitiveSystemESSMultiplier.ToString());
+			objWriter.WriteEndElement();
 			objWriter.WriteElementString("capacity", _strCapacity);
 			objWriter.WriteTranslated("avail", TotalAvail, CalculateAvail(true));
 			objWriter.WriteElementString("cost", TotalCost.ToString());

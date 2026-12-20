@@ -1747,6 +1747,27 @@ namespace Chummer
 			// </attributes>
 			objWriter.WriteEndElement();
 
+			// <essence>
+			objWriter.WriteStartElement("essence");
+			objWriter.WriteElementString("base", _attESS.MetatypeMaximum.ToString());
+			objWriter.WriteElementString("modifier", _objImprovementManager.ValueOf(Improvement.ImprovementType.Essence).ToString());
+			objWriter.WriteElementString("cyberwareloss", CyberwareEssence.ToString());
+			objWriter.WriteElementString("biowareloss", BiowareEssence.ToString());
+			objWriter.WriteElementString("holeloss", EssenceHole.ToString());
+			objWriter.WriteElementString("total", Essence.ToString());
+			// </essence>
+			objWriter.WriteEndElement();
+
+			if (_blnAdeptEnabled)
+			{
+				// <powerpoints>
+				objWriter.WriteStartElement("powerpoints");
+				objWriter.WriteElementString("total", AdeptPowerPoints.ToString());
+				objWriter.WriteElementString("used", _lstPowers.Sum(objPower => objPower.PowerPoints).ToString());
+				// </powerpoints>
+				objWriter.WriteEndElement();
+			}
+
 			// <armorb />
 			objWriter.WriteElementString("armorb", TotalBallisticArmorRating.ToString());
 			// <armori />

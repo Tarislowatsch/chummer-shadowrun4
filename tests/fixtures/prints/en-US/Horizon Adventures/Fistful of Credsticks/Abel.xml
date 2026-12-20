@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -163,6 +163,14 @@
 				<base>4.06</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>1.74</cyberwareloss>
+			<biowareloss>0.2</biowareloss>
+			<holeloss>0</holeloss>
+			<total>4.06</total>
+		</essence>
 		<armorb>7</armorb>
 		<armori>7</armori>
 		<physicalcm>10</physicalcm>
@@ -2560,6 +2568,14 @@
 				<category>Cultured</category>
 				<category_english>Cultured</category_english>
 				<ess>0.4</ess>
+				<esscost>
+					<base>0.4</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>12</avail>
 				<avail_english>12</avail_english>
@@ -2595,6 +2611,14 @@
 				<category>Headware</category>
 				<category_english>Headware</category_english>
 				<ess>0.40</ess>
+				<esscost>
+					<base>0.5</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8</avail>
 				<avail_english>8</avail_english>
@@ -2624,6 +2648,14 @@
 				<category>Headware</category>
 				<category_english>Headware</category_english>
 				<ess>0.60</ess>
+				<esscost>
+					<base>0.75</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8</avail>
 				<avail_english>8</avail_english>
@@ -2659,6 +2691,14 @@
 				<category>Headware</category>
 				<category_english>Headware</category_english>
 				<ess>0.16</ess>
+				<esscost>
+					<base>0.2</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>[1]</capacity>
 				<avail>4</avail>
 				<avail_english>4</avail_english>
@@ -2694,6 +2734,14 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>0.48</ess>
+				<esscost>
+					<base>0.6</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>10R</avail>
 				<avail_english>10R</avail_english>
@@ -2729,6 +2777,14 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>0.1</ess>
+				<esscost>
+					<base>0.1</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>6</avail>
 				<avail_english>6</avail_english>

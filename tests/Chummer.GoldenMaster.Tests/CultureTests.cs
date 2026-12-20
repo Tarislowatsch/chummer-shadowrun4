@@ -17,8 +17,15 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			"attribute/base",
 			"cyberware/ess",
+			"esscost/base",
+			"esscost/discount",
+			"esscost/grade",
+			"essence/biowareloss",
+			"essence/cyberwareloss",
+			"essence/total",
 			"power/pointsperlevel",
 			"power/totalpoints",
+			"powerpoints/used",
 		};
 
 		[Fact]

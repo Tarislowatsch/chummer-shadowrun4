@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -163,6 +163,14 @@
 				<base>5.8</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>0.2</cyberwareloss>
+			<biowareloss>0</biowareloss>
+			<holeloss>0</holeloss>
+			<total>5.8</total>
+		</essence>
 		<armorb>7</armorb>
 		<armori>5</armori>
 		<physicalcm>12</physicalcm>
@@ -2661,6 +2669,14 @@
 				<category>Cyberweapon</category>
 				<category_english>Cyberweapon</category_english>
 				<ess>0.2</ess>
+				<esscost>
+					<base>0.2</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>[2]</capacity>
 				<avail>10F</avail>
 				<avail_english>10F</avail_english>

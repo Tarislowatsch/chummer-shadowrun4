@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -163,6 +163,18 @@
 				<base>10</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>11</base>
+			<modifier>-1</modifier>
+			<cyberwareloss>0</cyberwareloss>
+			<biowareloss>0</biowareloss>
+			<holeloss>0</holeloss>
+			<total>10</total>
+		</essence>
+		<powerpoints>
+			<total>7</total>
+			<used>5.500</used>
+		</powerpoints>
 		<armorb>2</armorb>
 		<armori>2</armori>
 		<physicalcm>10</physicalcm>

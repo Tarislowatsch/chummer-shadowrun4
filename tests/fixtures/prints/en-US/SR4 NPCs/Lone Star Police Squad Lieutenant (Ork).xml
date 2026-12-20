@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -163,6 +163,14 @@
 				<base>4.3</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>1.7</cyberwareloss>
+			<biowareloss>0</biowareloss>
+			<holeloss>0</holeloss>
+			<total>4.3</total>
+		</essence>
 		<armorb>12</armorb>
 		<armori>10</armori>
 		<physicalcm>12</physicalcm>
@@ -2648,6 +2656,14 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>0.6</ess>
+				<esscost>
+					<base>0.6</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>10R</avail>
 				<avail_english>10R</avail_english>
@@ -2683,6 +2699,14 @@
 				<category>Eyeware</category>
 				<category_english>Eyeware</category_english>
 				<ess>0.1</ess>
+				<esscost>
+					<base>0.1</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>[3]</capacity>
 				<avail>8R</avail>
 				<avail_english>8R</avail_english>
@@ -2712,6 +2736,14 @@
 				<category>Cyberlimb</category>
 				<category_english>Cyberlimb</category_english>
 				<ess>1</ess>
+				<esscost>
+					<base>1</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>15</capacity>
 				<avail>6</avail>
 				<avail_english>6</avail_english>
@@ -2739,6 +2771,14 @@
 						<category>Cyberlimb Enhancement</category>
 						<category_english>Cyberlimb Enhancement</category_english>
 						<ess>0</ess>
+						<esscost>
+							<base>0</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[0]</capacity>
 						<avail>+2</avail>
 						<avail_english>+2</avail_english>
@@ -2768,6 +2808,14 @@
 						<category>Cyberlimb Enhancement</category>
 						<category_english>Cyberlimb Enhancement</category_english>
 						<ess>0</ess>
+						<esscost>
+							<base>0</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[Rating * 2]</capacity>
 						<avail>20</avail>
 						<avail_english>20</avail_english>
