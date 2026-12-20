@@ -268,6 +268,7 @@ namespace Chummer
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			objWriter.WriteElementString("included", _blnIncludedInWeapon.ToString());
+			objWriter.WriteElementString("installed", _blnInstalled.ToString());
 			PrintSource(objWriter);
 			if (_lstGear.Count > 0)
 			{

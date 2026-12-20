@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -132,6 +132,23 @@ the weapon. `2x50(d) or belt` gives two of them.
   ammunition. A full `Spare Clip` is different: the `qty` of the clip goes down by
   one, and the `qty` of the ammunition in it stays, as it counts per clip. The
   `guid` of the slot still names the ammunition. See also the known exceptions.
+
+## Parts of a weapon
+
+A `weapon` can have `accessory` and `weaponmod` entries and underbarrel weapons.
+The user can switch each of them off.
+
+- **`installed` = `False`** marks a part that is switched off. It is still listed,
+  with its own values such as `rc`.
+- **These values of the weapon leave such a part out**: `damage`, `ap`, `rc`,
+  `conceal` and `dicepool`. An underbarrel weapon changes `conceal` only, by 4.
+- **These count every `weaponmod`, switched off or not**: `ammo`, `ammooptions`,
+  `mode`, `ranges` and `cost`. `cost` counts every accessory and underbarrel weapon
+  as well.
+- **`included`** = `True` marks an accessory or mod that came with the weapon. It
+  counts like any other, but `cost` leaves it out, and so does `ammo` for
+  `Additional Clip`.
+- **`installed` of any other weapon** is `True`.
 
 ## Spells
 
@@ -557,3 +574,4 @@ loaded with this gear, also unchanged.
 | 6 | in `spell` an `_english` element next to every translated field, `rangecode`, `area`, `drainbase`, `drainoffset`, `limited` and `extended` |
 | 7 | in `weapon` `ammooptions`, `activeammoslot`, `ammoslot1_guid` to `ammoslot4_guid` and `ammoslot1_remaining` to `ammoslot4_remaining` |
 | 8 | `bonus` in `armor`, `armormod`, `cyberware`, `gear`, `power`, `critterpower`, `metamagic` and the `mod` of a vehicle, `installed` in that `mod`, `weaponbonus` in `gear` |
+| 9 | `installed` in `weapon`, `accessory` and `weaponmod` |

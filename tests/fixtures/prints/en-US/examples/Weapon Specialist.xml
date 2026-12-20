@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2617,6 +2617,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>0-6</short>
 					<medium>7-12</medium>
@@ -2677,6 +2678,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2737,6 +2739,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2797,6 +2800,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2857,6 +2861,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>0-9</short>
 					<medium>10-36</medium>
@@ -2917,6 +2922,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>0-6</short>
 					<medium>7-12</medium>
@@ -2983,6 +2989,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>927b9d62-4074-4770-a194-80925aa22d9b</guid>
@@ -2998,6 +3005,7 @@
 						<cost>350</cost>
 						<owncost>350</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -3018,6 +3026,7 @@
 						<cost>100</cost>
 						<owncost>100</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -3091,6 +3100,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>f584e4ed-8509-446c-8ae9-95b3e50b272e</guid>
@@ -3106,6 +3116,7 @@
 						<cost>150</cost>
 						<owncost>150</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page />
@@ -3126,6 +3137,7 @@
 						<cost>2000</cost>
 						<owncost>2000</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -3146,6 +3158,7 @@
 						<cost>75</cost>
 						<owncost>75</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -3219,6 +3232,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>57ae2e34-6052-47d8-8674-e1617862f4b9</guid>
@@ -3234,6 +3248,7 @@
 						<cost>5000</cost>
 						<owncost>5000</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -3254,6 +3269,7 @@
 						<cost>150</cost>
 						<owncost>150</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page />
@@ -3274,6 +3290,7 @@
 						<cost>50</cost>
 						<owncost>50</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -3347,6 +3364,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>20-70</short>
 					<medium>71-150</medium>
@@ -3407,6 +3425,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -3467,6 +3486,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -3527,6 +3547,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>0-3</short>
 					<medium>4-6</medium>
@@ -3587,6 +3608,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>0-3</short>
 					<medium>4-6</medium>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2484,6 +2484,7 @@
 				<page_english>159</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2550,6 +2551,7 @@
 				<page_english>318</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>5a82aa85-6de5-41f6-8069-eaa4a619c615</guid>
@@ -2565,6 +2567,7 @@
 						<cost>400</cost>
 						<owncost>400</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page>322</page>
@@ -2638,6 +2641,7 @@
 				<page_english>317</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short>0-5</short>
 					<medium>6-15</medium>
@@ -2698,6 +2702,7 @@
 				<page_english>315</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />

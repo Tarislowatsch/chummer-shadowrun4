@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2457,6 +2457,7 @@
 				<page_english>159</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2523,6 +2524,7 @@
 				<page_english>24</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<mods>
 					<weaponmod>
 						<guid>e8ba01a6-954d-40e8-942b-470c20742b76</guid>
@@ -2538,6 +2540,7 @@
 						<cost>800</cost>
 						<owncost>800</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>AR</source>
 						<source_english>AR</source_english>
 						<page>153</page>
@@ -2605,6 +2608,7 @@
 				<page_english>315</page_english>
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />

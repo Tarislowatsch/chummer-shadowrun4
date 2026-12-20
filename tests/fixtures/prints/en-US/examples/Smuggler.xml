@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2644,6 +2644,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<ranges>
 					<short />
 					<medium />
@@ -2710,6 +2711,7 @@
 				<page_english />
 				<weaponname />
 				<location />
+				<installed>True</installed>
 				<accessories>
 					<accessory>
 						<guid>9ff9e77d-aece-4cbc-9a96-f195e88ce8ac</guid>
@@ -2725,6 +2727,7 @@
 						<cost>350</cost>
 						<owncost>350</owncost>
 						<included>True</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -2745,6 +2748,7 @@
 						<cost>75</cost>
 						<owncost>75</owncost>
 						<included>False</included>
+						<installed>True</installed>
 						<source>SR4</source>
 						<source_english>SR4</source_english>
 						<page />
@@ -4269,6 +4273,7 @@
 								<page_english />
 								<weaponname />
 								<location />
+								<installed>True</installed>
 								<accessories>
 									<accessory>
 										<guid>69518321-02d0-4181-9cee-2f67fdcae374</guid>
@@ -4284,6 +4289,7 @@
 										<cost>150</cost>
 										<owncost>150</owncost>
 										<included>True</included>
+										<installed>True</installed>
 										<source>AR</source>
 										<source_english>AR</source_english>
 										<page />

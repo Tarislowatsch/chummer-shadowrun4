@@ -608,6 +608,7 @@ namespace Chummer
 			PrintSource(objWriter);
 			objWriter.WriteElementString("weaponname", _strWeaponName);
 			objWriter.WriteElementString("location", _strLocation);
+			objWriter.WriteElementString("installed", _blnInstalled.ToString());
 			if (_lstAccessories.Count > 0)
 			{
 				objWriter.WriteStartElement("accessories");
