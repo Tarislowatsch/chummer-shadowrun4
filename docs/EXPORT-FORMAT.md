@@ -127,8 +127,14 @@ exactly one.
 
 - **`total`** is `base` plus `modifier` minus the three losses. With an enabled
   improvement of type `CyborgEssence` it is always `0.1`.
-- **The lower of the two sums counts half.** `cyberwareloss` and `biowareloss` have
-  that already. If both are the same, the cyberware counts half.
+- **Qualities** change the Essence in two ways. Both are in `improvements` too, where
+  `sourceguid` names the quality:
+  - Directly, such as `Infected: Vampire` with -1 or `True Drake` with 2. That is
+    `modifier`.
+  - Through the cost of the implants, such as `Sensitive System`, `Type O System` or
+    `Ronin (Cyberware)`. That is in `esscost` of each implant, see below.
+- **`cyberwareloss` and `biowareloss`** are the amounts taken off: the lower of the two
+  is already halved.
 - **Only implants directly on the character count.** An implant under `children`,
   or in a vehicle, has an `ess` too, but it takes nothing off.
 
