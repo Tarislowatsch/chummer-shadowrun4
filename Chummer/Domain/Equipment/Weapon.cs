@@ -2684,8 +2684,11 @@ namespace Chummer
 
 		// - the spec list stores the shown translation: a literal spec must match it too
 		// - callers look it up on the first mismatch only: each Load copies the whole document
-		private static string ShownSpec(string strSkill, string strSpec)
+		private string ShownSpec(string strSkill, string strSpec)
 		{
+			if (strSpec == _strName)
+				return DisplayNameShort;
+
 			XmlNode objXmlSpec = XmlManager.Instance.Load("skills.xml").SelectSingleNode("/chummer/skills/skill[name = " + XPathLiteral.Of(strSkill) + "]/specs/spec[. = " + XPathLiteral.Of(strSpec) + "]/@translate");
 			return objXmlSpec == null ? strSpec : objXmlSpec.Value;
 		}
@@ -2724,7 +2727,7 @@ namespace Chummer
 				case "Exotic Melee Weapons":
 				case "Cyberware Exotic Melee Weapons":
 					strSkill = "Exotic Melee Weapon";
-					strSpec = DisplayNameShort;
+					strSpec = _strName;
 					break;
 				case "Exotic Ranged Weapons":
 				case "Cyberware Exotic Ranged Weapons":
@@ -2737,7 +2740,7 @@ namespace Chummer
 				case "Cyberware Grenade Launchers":
 				case "Cyberware Tasers":
 					strSkill = "Exotic Ranged Weapon";
-					strSpec = DisplayNameShort;
+					strSpec = _strName;
 					break;
 				case "Flamethrowers":
 					strSkill = "Exotic Ranged Weapon";
@@ -2782,7 +2785,7 @@ namespace Chummer
 				strSpec = "";
 
 				if (_strUseSkill.Contains("Exotic"))
-					strSpec = DisplayNameShort;
+					strSpec = _strName;
 			}
 
 			return strSkill;
