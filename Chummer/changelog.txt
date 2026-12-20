@@ -2,6 +2,7 @@ Unreleased
 - data: the paragon category Disonance is now spelled Dissonance, which changes the sourceid keys of Abort, Disinformation, Jormungand, Nemesis, Noise, Snuff and Tiamat
 - an exotic weapon finds its skill in every program language if the specialization was saved in English; its dice pool was 0
 - the Squad Manager export now has the real Essence and Initiative Passes; it wrote 6 and 1 for every character
+- deleting a contact, enemy, pet, spirit or sprite no longer deletes all entries below it from the character
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases
