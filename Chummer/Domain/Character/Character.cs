@@ -1926,9 +1926,11 @@ namespace Chummer
 
 			// <foci>
 			objWriter.WriteStartElement("foci");
-			foreach (Focus objFocus in _lstFoci)
+			// A save can hold the entry of a focus whose gear is gone.
+			CommonFunctions objFunctions = new CommonFunctions(this);
+			foreach (Focus objFocus in _lstFoci.Where(objFocus => objFunctions.FindGear(objFocus.GearId, _lstGear) != null))
 				objFocus.Print(objWriter);
-			foreach (StackedFocus objStack in _lstStackedFoci)
+			foreach (StackedFocus objStack in _lstStackedFoci.Where(objStack => objFunctions.FindGear(objStack.GearId, _lstGear) != null))
 				objStack.Print(objWriter);
 			// </foci>
 			objWriter.WriteEndElement();
