@@ -350,6 +350,9 @@
 					<xs:element ref="bonus" minOccurs="0" maxOccurs="1" />
 					<xs:element name="childcostmultiplier" type="xs:integer" minOccurs="0" maxOccurs="1" />
 					<xs:element name="childavailmodifier" type="xs:integer" minOccurs="0" maxOccurs="1" />
+					<xs:element name="ammocontainer" minOccurs="0" maxOccurs="1">
+					  <xs:complexType />
+					</xs:element>
 					<xs:element name="ammofor" minOccurs="0" maxOccurs="1">
 					  <xs:complexType>
 					    <xs:sequence>

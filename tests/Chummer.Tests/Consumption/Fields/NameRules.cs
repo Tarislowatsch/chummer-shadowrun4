@@ -38,6 +38,8 @@ namespace Chummer.Tests.Consumption.Fields
 			new Rule("armor.xml", "formfitting", @"StartsWith\(""Form-Fitting",
 				entry => Flag("formfitting", entry.Name == "armor" && NameOf(entry).StartsWith("Form-Fitting", StringComparison.Ordinal))),
 			new Rule("gear.xml", "ammofor", @"""Ammunition""\s*&&|\bAmmoCategory\s*[!=]=", AmmoFor),
+			new Rule("gear.xml", "ammocontainer", @"StartsWith\(""Spare Clip",
+				entry => Flag("ammocontainer", entry.Name == "gear" && NameOf(entry).StartsWith("Spare Clip", StringComparison.Ordinal))),
 		};
 
 		// - the getter decides what the categories in ammofor are compared with

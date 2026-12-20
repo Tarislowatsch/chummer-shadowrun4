@@ -25,6 +25,7 @@ namespace Chummer.Tests.Consumption.Fields
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
 				{ "armor.xml <formfitting />", 6 },
+				{ "gear.xml <ammocontainer />", 2 },
 				{ "gear.xml <ammofor select=\"weaponcategory\" />", 45 },
 				{ "gear.xml <ammofor><category>Grenade Launchers</category></ammofor>", 21 },
 				{ "gear.xml <ammofor><category>Missile Launchers</category></ammofor>", 51 },
@@ -60,6 +61,7 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly IReadOnlyDictionary<string, string> PinnedCodeSites =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
+				{ "ammocontainer | frmCareer.cmdReloadWeapon_Click", "2 1760F2A0D3CDB6FB" },
 				{ "ammofor | Gear.Create", "1 B5127EBEE636303E" },
 				{ "ammofor | frmCareer.cmdReloadVehicleWeapon_Click", "8 4B739CA4CE1F11D5" },
 				{ "ammofor | frmCareer.cmdReloadWeapon_Click", "12 88AB3DAB0C83DE85" },

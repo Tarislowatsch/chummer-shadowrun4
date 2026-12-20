@@ -228,6 +228,7 @@ does not repeat them: find the entry with its `sourceid`.
 | Field | File | Meaning |
 | --- | --- | --- |
 | `formfitting` | `armor.xml` | form-fitting body armor, see [Armor worn together](#armor-worn-together) |
+| `ammocontainer` | `gear.xml` | a clip for ammunition, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
 | `ammofor` | `gear.xml` | the weapons this ammunition can be loaded into, see [Ammunition and weapons](#ammunition-and-weapons) |
 
 - **The field says what Chummer does**, which can differ from the book.

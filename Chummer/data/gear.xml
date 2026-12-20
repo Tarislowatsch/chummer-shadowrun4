@@ -7525,6 +7525,7 @@
 			<bonus>
 				<selectweapon />
 			</bonus>
+			<ammocontainer />
 			<source>SR4</source>
 			<page>332</page>
 		</gear>
@@ -7537,6 +7538,7 @@
 			<cost>5</cost>
 			<childcostmultiplier>2</childcostmultiplier>
 			<childavailmodifier>8</childavailmodifier>
+			<ammocontainer />
 			<source>SR4</source>
 			<page>332</page>
 		</gear>

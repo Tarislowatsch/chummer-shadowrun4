@@ -71,6 +71,7 @@ namespace Chummer.Tests.Consumption.Fields
 			new HashSet<string>(StringComparer.Ordinal)
 			{
 				"armor.xml formfitting",
+				"gear.xml ammocontainer",
 				"gear.xml ammofor",
 			};
 
