@@ -219,6 +219,62 @@ For example, `spells|spell|Combat|Manabolt`.
   changelog names such entries. Fall back to the English name for an unknown key.
 - **Custom content** builds its keys the same way. It can repeat a key.
 
+## Fields of the data files for external tools
+
+Chummer decides some things by the name of an entry. The data files have a field
+for each of these rules, so that a tool does not have to know the names. The print
+does not repeat them: find the entry with its `sourceid`.
+
+| Field | File | Meaning |
+| --- | --- | --- |
+| `formfitting` | `armor.xml` | form-fitting body armor, see [Armor worn together](#armor-worn-together) |
+| `ammocontainer` | `gear.xml` | a clip for ammunition, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
+| `ammofor` | `gear.xml` | the weapons this ammunition can be loaded into, see [Ammunition and weapons](#ammunition-and-weapons) |
+| `smartlink` | `weapons.xml` | an `accessory` or `mod` that makes the weapon a smartgun |
+
+- **The field says what Chummer does**, which can differ from the book.
+- **An entry the user built** has no `sourceid` and so none of these fields.
+- **Custom content** of the user can lack the fields.
+
+- **`smartlink` is not in the `weapon` itself.** A weapon with a smartgun system built
+  in lists the `accessory` or `mod` in its data entry and in the print.
+
+### Ammunition and weapons
+
+`ammofor` has one of two forms:
+
+```xml
+<ammofor><category>Missile Launchers</category></ammofor>
+<ammofor select="weaponcategory" />
+```
+
+- **`category`** is a weapon category of `weapons.xml`, in English. There can be
+  more than one. Ignore other elements, they can be added later.
+- **`select="weaponcategory"`**: the user picks the category when buying the
+  ammunition. It is the `extra_english` of the `gear` in the print.
+- **Compare it with the ammunition category of the weapon.** That is its
+  `ammocategory` in `weapons.xml`. Without one it is its `category`, less the word
+  `Cyberware` at the start.
+- **`Grenade Launchers`, `Missile Launchers` and `Mortar Launchers`** take only
+  ammunition that names them in a `category`, not one the user picked.
+- **Gear in the category `Ammunition` without `ammofor`** is not offered for any
+  weapon when reloading. Some of it is ammunition by the book, such as `Gyrojet Rocket` and
+  `Howitzer Round`.
+
+### Armor worn together
+
+`b` and `i` of an armor in the data files can start with a `+`. The print has the
+number without it. Chummer adds up the worn armor like this, for `b` and `i` alone:
+
+1. Take the highest value without a `+`. Leave out `formfitting` armor.
+2. Add up the values with a `+` in the category `Clothing`. If the sum is higher,
+   it replaces the value from step 1.
+3. Add all other values with a `+`.
+
+`armorb` and `armori` in `character` are the results, with the improvements
+`BallisticArmor` and `ImpactArmor` added. For the encumbrance, `formfitting` armor
+counts half, rounded down.
+
 ## Improvements
 
 `improvements` in `character` lists every effect on the character, one

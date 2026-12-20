@@ -66,6 +66,31 @@ namespace Chummer.Tests.Consumption.Fields
 			return names.Where(name => !identifiers.Contains(name.Name));
 		}
 
+		// - "file name" of the fields only an external tool reads, by docs/EXPORT-FORMAT.md
+		public static readonly IReadOnlyCollection<string> ExternalToolFields =
+			new HashSet<string>(StringComparer.Ordinal)
+			{
+				"armor.xml formfitting",
+				"gear.xml ammocontainer",
+				"gear.xml ammofor",
+			};
+
+		// - a pack file shares the fields of its base file
+		public static bool IsForExternalTools(ElementName name)
+		{
+			string baseFile = DataPaths.DataFilesWithPacks.FirstOrDefault(file => file.Label == name.File)?.BaseFileName;
+			return ExternalToolFields.Contains((baseFile ?? name.File) + " " + name.Name);
+		}
+
+		// - the code reads the field by now, or no data file has it
+		public static IEnumerable<string> StaleExternalToolFields(IEnumerable<string> fields,
+			IEnumerable<ElementName> names, IReadOnlyCollection<string> identifiers)
+		{
+			HashSet<string> unread = new HashSet<string>(UnreadNames(names, identifiers).Select(name => name.Entry),
+				StringComparer.Ordinal);
+			return fields.Where(field => !unread.Contains(field));
+		}
+
 		public static IReadOnlyList<ElementName> AllElementNames => CachedCorpus.Value.Names;
 
 		public enum ReadStyle

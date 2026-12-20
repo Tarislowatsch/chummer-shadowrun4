@@ -350,6 +350,17 @@
 					<xs:element ref="bonus" minOccurs="0" maxOccurs="1" />
 					<xs:element name="childcostmultiplier" type="xs:integer" minOccurs="0" maxOccurs="1" />
 					<xs:element name="childavailmodifier" type="xs:integer" minOccurs="0" maxOccurs="1" />
+					<xs:element name="ammocontainer" minOccurs="0" maxOccurs="1">
+					  <xs:complexType />
+					</xs:element>
+					<xs:element name="ammofor" minOccurs="0" maxOccurs="1">
+					  <xs:complexType>
+					    <xs:sequence>
+						  <xs:element name="category" type="xs:string" minOccurs="0" maxOccurs="unbounded" />
+						</xs:sequence>
+						<xs:attribute name="select" type="xs:string" use="optional" />
+					  </xs:complexType>
+					</xs:element>
                     <xs:element name="source" type="xs:string" minOccurs="1" maxOccurs="1" />
                     <xs:element name="page" type="xs:string" minOccurs="1" maxOccurs="1" />
 					<xs:element ref="gears" minOccurs="0" maxOccurs="1" />

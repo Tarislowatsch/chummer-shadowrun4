@@ -7525,6 +7525,7 @@
 			<bonus>
 				<selectweapon />
 			</bonus>
+			<ammocontainer />
 			<source>SR4</source>
 			<page>332</page>
 		</gear>
@@ -7537,6 +7538,7 @@
 			<cost>5</cost>
 			<childcostmultiplier>2</childcostmultiplier>
 			<childavailmodifier>8</childavailmodifier>
+			<ammocontainer />
 			<source>SR4</source>
 			<page>332</page>
 		</gear>
@@ -7561,6 +7563,7 @@
 			<avail>2</avail>
 			<costfor>1</costfor>
 			<cost>Rating * 5</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>315</page>
 		</gear>
@@ -7664,6 +7667,7 @@
 			<avail>8R</avail>
 			<costfor>1</costfor>
 			<cost>50</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>316</page>
 		</gear>
@@ -7675,6 +7679,7 @@
 			<avail>2</avail>
 			<costfor>1</costfor>
 			<cost>5</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>316</page>
 		</gear>
@@ -7687,6 +7692,7 @@
 			<avail>8R</avail>
 			<costfor>1</costfor>
 			<cost>50</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>316</page>
 		</gear>
@@ -7700,6 +7706,7 @@
 			<weaponbonus>
 				<ap>-4</ap>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>323</page>
 		</gear>
@@ -7710,6 +7717,7 @@
 			<avail>16F</avail>
 			<costfor>10</costfor>
 			<cost>450</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>323</page>
 		</gear>
@@ -7723,6 +7731,7 @@
 			<weaponbonus>
 				<damage>1</damage>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>323</page>
 		</gear>
@@ -7737,6 +7746,7 @@
 				<ap>-1</ap>
 				<damage>1</damage>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>323</page>
 		</gear>
@@ -7752,6 +7762,7 @@
 				<damage>2</damage>
 				<damagetype>P(f)</damagetype>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>323</page>
 		</gear>
@@ -7767,6 +7778,7 @@
 				<damage>-1</damage>
 				<damagetype>S</damagetype>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>323</page>
 		</gear>
@@ -7779,6 +7791,7 @@
 			<avail>4R</avail>
 			<costfor>10</costfor>
 			<cost>75</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -7789,6 +7802,7 @@
 			<avail>2R</avail>
 			<costfor>10</costfor>
 			<cost>20</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -7803,6 +7817,7 @@
 				<apreplace>-half</apreplace>
 				<damagereplace>6S(e)</damagereplace>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -7813,6 +7828,7 @@
 			<avail>5R</avail>
 			<costfor>10</costfor>
 			<cost>75</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -7823,6 +7839,7 @@
 			<avail>2</avail>
 			<costfor>10</costfor>
 			<cost>50</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -7836,6 +7853,7 @@
 			<weaponbonus>
 				<ap>-4</ap>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>34</page>
 		</gear>
@@ -7852,6 +7870,7 @@
 				<ap>2</ap>
 				<damagetype>S</damagetype>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>34</page>
 		</gear>
@@ -7865,6 +7884,7 @@
 			<weaponbonus>
 				<ap>2</ap>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>34</page>
 		</gear>
@@ -7875,6 +7895,7 @@
 			<avail>8F</avail>
 			<costfor>10</costfor>
 			<cost>150</cost>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>34</page>
 		</gear>
@@ -7889,6 +7910,7 @@
 				<ap>2</ap>
 				<damage>1</damage>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>34</page>
 		</gear>
@@ -7902,6 +7924,7 @@
 			<weaponbonus>
 				<ap>2</ap>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>34</page>
 		</gear>
@@ -7916,6 +7939,7 @@
 				<ap>2</ap>
 				<rangebonus>-20</rangebonus>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -7926,6 +7950,7 @@
 			<avail>6R</avail>
 			<costfor>10</costfor>
 			<cost>150</cost>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -7936,6 +7961,7 @@
 			<avail>8R</avail>
 			<costfor>10</costfor>
 			<cost>75</cost>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -7950,6 +7976,7 @@
 				<ap>2</ap>
 				<damage>-2</damage>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -7963,6 +7990,7 @@
 			<weaponbonus>
 				<damage>1</damage>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -7973,6 +8001,7 @@
 			<avail>20F</avail>
 			<costfor>10</costfor>
 			<cost>2500</cost>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -7983,6 +8012,7 @@
 			<avail>0</avail>
 			<costfor>1</costfor>
 			<cost>0</cost>
+			<ammofor select="weaponcategory" />
 			<source>SR4</source>
 			<page>315</page>
 		</gear>
@@ -7995,6 +8025,9 @@
 			<addweapon>Missile: Ballista Mk I</addweapon>
 			<costfor>1</costfor>
 			<cost>1000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8008,6 +8041,9 @@
 			<addweapon>Missile: Ballista Mk II</addweapon>
 			<costfor>1</costfor>
 			<cost>2500</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8018,6 +8054,7 @@
 			<avail>14F</avail>
 			<costfor>1</costfor>
 			<cost>5</cost>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8028,6 +8065,7 @@
 			<avail>18F</avail>
 			<costfor>10</costfor>
 			<cost>350</cost>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8041,6 +8079,9 @@
 			<addweapon>Missile: Great Dragon Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>3000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8345,6 +8386,9 @@
 			<addweapon>Minigrenade: Instant Snare</addweapon>
 			<costfor>1</costfor>
 			<cost>45</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SG</source>
 			<page>160</page>
 		</gear>
@@ -8356,6 +8400,9 @@
 			<addweapon>Minigrenade: Slick</addweapon>
 			<costfor>1</costfor>
 			<cost>40</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SG</source>
 			<page>160</page>
 		</gear>
@@ -8367,6 +8414,9 @@
 			<addweapon>Minigrenade: Esprit Petite Brume</addweapon>
 			<costfor>1</costfor>
 			<cost>1000</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>64</page>
 		</gear>
@@ -8378,6 +8428,9 @@
 			<addweapon>Minigrenade: Flare</addweapon>
 			<costfor>1</costfor>
 			<cost>40</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>36</page>
 		</gear>
@@ -8389,6 +8442,9 @@
 			<addweapon>Minigrenade: Flash</addweapon>
 			<costfor>1</costfor>
 			<cost>30</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>36</page>
 		</gear>
@@ -8400,6 +8456,9 @@
 			<addweapon>Minigrenade: Incendiary</addweapon>
 			<costfor>1</costfor>
 			<cost>50</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8411,6 +8470,9 @@
 			<addweapon>Minigrenade: Ink</addweapon>
 			<costfor>1</costfor>
 			<cost>35</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8424,6 +8486,9 @@
 			<addweapon>Minigrenade: Splash</addweapon>
 			<costfor>1</costfor>
 			<cost>20</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8435,6 +8500,9 @@
 			<addweapon>Minigrenade: White Phosphorus</addweapon>
 			<costfor>1</costfor>
 			<cost>120</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8446,6 +8514,9 @@
 			<addweapon>Minigrenade: Flash-Bang</addweapon>
 			<costfor>1</costfor>
 			<cost>30</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -8457,6 +8528,9 @@
 			<addweapon>Minigrenade: Flash-Pak</addweapon>
 			<costfor>1</costfor>
 			<cost>200</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -8468,6 +8542,9 @@
 			<addweapon>Minigrenade: Fragmentation</addweapon>
 			<costfor>1</costfor>
 			<cost>35</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -8479,6 +8556,9 @@
 			<addweapon>Minigrenade: High Explosive</addweapon>
 			<costfor>1</costfor>
 			<cost>45</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -8492,6 +8572,9 @@
 			<addweapon>Minigrenade: Gas</addweapon>
 			<costfor>1</costfor>
 			<cost>20</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -8503,6 +8586,9 @@
 			<addweapon>Minigrenade: Smoke</addweapon>
 			<costfor>1</costfor>
 			<cost>30</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>324</page>
 		</gear>
@@ -8514,6 +8600,9 @@
 			<addweapon>Minigrenade: Thermal Smoke</addweapon>
 			<costfor>1</costfor>
 			<cost>35</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>325</page>
 		</gear>
@@ -8525,6 +8614,9 @@
 			<addweapon>Minigrenade: Monofilament</addweapon>
 			<costfor>1</costfor>
 			<cost>150</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8537,6 +8629,9 @@
 			<addweapon>Rocket: Anti-Vehicle</addweapon>
 			<costfor>1</costfor>
 			<cost>1000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>325</page>
 		</gear>
@@ -8549,6 +8644,9 @@
 			<addweapon>Rocket: Fragmentation</addweapon>
 			<costfor>1</costfor>
 			<cost>500</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>325</page>
 		</gear>
@@ -8561,6 +8659,9 @@
 			<addweapon>Rocket: High Explosive</addweapon>
 			<costfor>1</costfor>
 			<cost>750</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>325</page>
 		</gear>
@@ -8573,6 +8674,9 @@
 			<addweapon>Rocket: Anti-Aircraft</addweapon>
 			<costfor>1</costfor>
 			<cost>2200</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8585,6 +8689,9 @@
 			<addweapon>Rocket: Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>2000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8597,6 +8704,9 @@
 			<addweapon>Rocket: Mine</addweapon>
 			<costfor>1</costfor>
 			<cost>1600</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8609,6 +8719,9 @@
 			<addweapon>Rocket: Sensor</addweapon>
 			<costfor>1</costfor>
 			<cost>600</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8621,6 +8734,9 @@
 			<addweapon>Missile: Anti-Vehicle</addweapon>
 			<costfor>1</costfor>
 			<cost>1000 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>325</page>
 		</gear>
@@ -8633,6 +8749,9 @@
 			<addweapon>Missile: Fragmentation</addweapon>
 			<costfor>1</costfor>
 			<cost>500 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>325</page>
 		</gear>
@@ -8645,6 +8764,9 @@
 			<addweapon>Missile: High Explosive</addweapon>
 			<costfor>1</costfor>
 			<cost>750 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>SR4</source>
 			<page>325</page>
 		</gear>
@@ -8657,6 +8779,9 @@
 			<addweapon>Missile: Anti-Aircraft</addweapon>
 			<costfor>1</costfor>
 			<cost>2200 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8669,6 +8794,9 @@
 			<addweapon>Missile: Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>2000 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8681,6 +8809,9 @@
 			<addweapon>Missile: Mine</addweapon>
 			<costfor>1</costfor>
 			<cost>1600 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8693,6 +8824,9 @@
 			<addweapon>Missile: Sensor</addweapon>
 			<costfor>1</costfor>
 			<cost>600 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>157</page>
 		</gear>
@@ -8705,6 +8839,9 @@
 			<addweapon>Mortar Round: Anti-Vehicle</addweapon>
 			<costfor>1</costfor>
 			<cost>210</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8717,6 +8854,9 @@
 			<addweapon>Mortar Round: Fragmentation</addweapon>
 			<costfor>1</costfor>
 			<cost>105</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8731,6 +8871,9 @@
 			<addweapon>Mortar Round: Gas</addweapon>
 			<costfor>1</costfor>
 			<cost>60</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8745,6 +8888,9 @@
 			<addweapon>Mortar Round: Splash</addweapon>
 			<costfor>1</costfor>
 			<cost>60</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8757,6 +8903,9 @@
 			<addweapon>Mortar Round: High Explosive</addweapon>
 			<costfor>1</costfor>
 			<cost>135</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8769,6 +8918,9 @@
 			<addweapon>Mortar Round: Incendiary</addweapon>
 			<costfor>1</costfor>
 			<cost>150</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8781,6 +8933,9 @@
 			<addweapon>Mortar Round: Smoke</addweapon>
 			<costfor>1</costfor>
 			<cost>90</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8793,6 +8948,9 @@
 			<addweapon>Mortar Round: Solar</addweapon>
 			<costfor>1</costfor>
 			<cost>120</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8805,6 +8963,9 @@
 			<addweapon>Mortar Round: Thermal Smoke</addweapon>
 			<costfor>1</costfor>
 			<cost>105</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8817,6 +8978,9 @@
 			<addweapon>Mortar Round: White Phosphorus</addweapon>
 			<costfor>1</costfor>
 			<cost>360</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>37</page>
 		</gear>
@@ -8829,6 +8993,9 @@
 			<addweapon>Rocket: Inferno</addweapon>
 			<costfor>1</costfor>
 			<cost>1500</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>38</page>
 		</gear>
@@ -8841,6 +9008,9 @@
 			<addweapon>Rocket: MP Jabberwocky II</addweapon>
 			<costfor>1</costfor>
 			<cost>1000 + (Rating * 300)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>38</page>
 		</gear>
@@ -8853,6 +9023,9 @@
 			<addweapon>Rocket: Zapper</addweapon>
 			<costfor>1</costfor>
 			<cost>1150</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>38</page>
 		</gear>
@@ -8865,6 +9038,9 @@
 			<addweapon>Missile: Inferno</addweapon>
 			<costfor>1</costfor>
 			<cost>1500 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>38</page>
 		</gear>
@@ -8877,6 +9053,9 @@
 			<addweapon>Missile: MP Jabberwocky II</addweapon>
 			<costfor>1</costfor>
 			<cost>1000 + (Rating * 300) + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>38</page>
 		</gear>
@@ -8889,6 +9068,9 @@
 			<addweapon>Missile: Zapper</addweapon>
 			<costfor>1</costfor>
 			<cost>1150 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>38</page>
 		</gear>
@@ -8901,6 +9083,9 @@
 			<addweapon>Missile: SAM</addweapon>
 			<costfor>1</costfor>
 			<cost>1250 + (Rating * 500)</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>38</page>
 		</gear>
@@ -9297,6 +9482,7 @@
 			<weaponbonus>
 				<ap>-6</ap>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>WAR</source>
 			<page>156</page>
 		</gear>
@@ -9311,6 +9497,7 @@
 				<damage>2</damage>
 				<rangebonus>-20</rangebonus>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>WAR</source>
 			<page>156</page>
 		</gear>
@@ -9324,6 +9511,7 @@
 			<weaponbonus>
 				<pool>-2</pool>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>WAR</source>
 			<page>156</page>
 		</gear>
@@ -9334,6 +9522,7 @@
 			<avail>2</avail>
 			<costfor>10</costfor>
 			<cost>20</cost>
+			<ammofor select="weaponcategory" />
 			<source>WAR</source>
 			<page>156</page>
 		</gear>
@@ -9347,6 +9536,7 @@
 			<weaponbonus>
 				<ap>6</ap>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>WAR</source>
 			<page>156</page>
 		</gear>
@@ -9360,6 +9550,7 @@
 			<weaponbonus>
 				<ap>1</ap>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>WAR</source>
 			<page>156</page>
 		</gear>
@@ -9462,6 +9653,9 @@
 			<addweapon>Mortar Round: Anti-Aircraft</addweapon>
 			<costfor>1</costfor>
 			<cost>220</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>158</page>
 		</gear>
@@ -9474,6 +9668,9 @@
 			<addweapon>Mortar Round: Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>200</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>158</page>
 		</gear>
@@ -9486,6 +9683,9 @@
 			<addweapon>Mortar Round: Cluster</addweapon>
 			<costfor>1</costfor>
 			<cost>140</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>158</page>
 		</gear>
@@ -9498,6 +9698,9 @@
 			<addweapon>Mortar Round: Drone</addweapon>
 			<costfor>1</costfor>
 			<cost>85</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>158</page>
 		</gear>
@@ -9510,6 +9713,9 @@
 			<addweapon>Mortar Round: ECM</addweapon>
 			<costfor>1</costfor>
 			<cost>Rating * 50</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>158</page>
 		</gear>
@@ -9522,6 +9728,9 @@
 			<addweapon>Mortar Round: Mine</addweapon>
 			<costfor>1</costfor>
 			<cost>210</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>158</page>
 		</gear>
@@ -9534,6 +9743,9 @@
 			<addweapon>Mortar Round: Sensor</addweapon>
 			<costfor>1</costfor>
 			<cost>400</cost>
+			<ammofor>
+				<category>Mortar Launchers</category>
+			</ammofor>
 			<source>WAR</source>
 			<page>159</page>
 		</gear>
@@ -12826,6 +13038,7 @@
 			<avail>9R</avail>
 			<costfor>1</costfor>
 			<cost>9</cost>
+			<ammofor select="weaponcategory" />
 			<source>ARG</source>
 			<page>0</page>
 		</gear>
@@ -13973,6 +14186,7 @@
 			<weaponbonus>
 				<pool>1</pool>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>GH2</source>
 			<page>33</page>
 		</gear>
@@ -13983,6 +14197,7 @@
 			<avail>(Rating)R</avail>
 			<costfor>1</costfor>
 			<cost>Rating * 4</cost>
+			<ammofor select="weaponcategory" />
 			<source>AR</source>
 			<page>82</page>
 		</gear>
@@ -13995,6 +14210,9 @@
 			<addweapon>Rocket: Basic HE Artillery</addweapon>
 			<costfor>1</costfor>
 			<cost>4800</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>MST2</source>
 			<page>13</page>
 		</gear>
@@ -14029,6 +14247,9 @@
 			<addweapon>Rocket: Dagger Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>1300</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>MST2</source>
 			<page>25</page>
 		</gear>
@@ -14096,6 +14317,9 @@
 			<addweapon>Missile: MTR Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>8000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>MST2</source>
 			<page>30</page>
 		</gear>
@@ -14108,6 +14332,9 @@
 			<addweapon>Rocket: Zuni IX</addweapon>
 			<costfor>1</costfor>
 			<cost>800</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>MST2</source>
 			<page>30</page>
 		</gear>
@@ -14120,6 +14347,9 @@
 			<addweapon>Missile: Inferno Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>8200</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>MST2</source>
 			<page>31</page>
 		</gear>
@@ -14349,6 +14579,7 @@
 			<weaponbonus>
 				<ap>-4</ap>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>2050</source>
 			<page>174</page>
 		</gear>
@@ -14359,6 +14590,7 @@
 			<avail>10F</avail>
 			<costfor>10</costfor>
 			<cost>450</cost>
+			<ammofor select="weaponcategory" />
 			<source>2050</source>
 			<page>174</page>
 		</gear>
@@ -14371,6 +14603,7 @@
 			<avail>4R</avail>
 			<costfor>10</costfor>
 			<cost>200</cost>
+			<ammofor select="weaponcategory" />
 			<source>2050</source>
 			<page>174</page>
 		</gear>
@@ -14386,6 +14619,7 @@
 				<damage>2</damage>
 				<damagetype>P(f)</damagetype>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>2050</source>
 			<page>174</page>
 		</gear>
@@ -14396,6 +14630,7 @@
 			<avail>6R</avail>
 			<costfor>10</costfor>
 			<cost>50</cost>
+			<ammofor select="weaponcategory" />
 			<source>2050</source>
 			<page>174</page>
 		</gear>
@@ -14451,6 +14686,9 @@
 			<addweapon>Minigrenade: Concussion (2050)</addweapon>
 			<costfor>1</costfor>
 			<cost>60</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>2050</source>
 			<page>176</page>
 		</gear>
@@ -14462,6 +14700,9 @@
 			<addweapon>Minigrenade: Defensive (2050)</addweapon>
 			<costfor>1</costfor>
 			<cost>60</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>2050</source>
 			<page>176</page>
 		</gear>
@@ -14473,6 +14714,9 @@
 			<addweapon>Minigrenade: Offensive (2050)</addweapon>
 			<costfor>1</costfor>
 			<cost>60</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>2050</source>
 			<page>176</page>
 		</gear>
@@ -14484,6 +14728,9 @@
 			<addweapon>Minigrenade: Smoke (2050)</addweapon>
 			<costfor>1</costfor>
 			<cost>60</cost>
+			<ammofor>
+				<category>Grenade Launchers</category>
+			</ammofor>
 			<source>2050</source>
 			<page>176</page>
 		</gear>
@@ -15710,6 +15957,9 @@
 			<addweapon>Missile: AIM-120 AMRAAM (Air-to-Air Missile System)</addweapon>
 			<costfor>1</costfor>
 			<cost>11000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>31</page>
 		</gear>
@@ -15722,6 +15972,9 @@
 			<addweapon>Missile: BGM-71 TOW</addweapon>
 			<costfor>1</costfor>
 			<cost>6000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>31</page>
 		</gear>
@@ -15734,6 +15987,9 @@
 			<addweapon>Missile: R-73 (AA-11 Archer)</addweapon>
 			<costfor>1</costfor>
 			<cost>9000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>46</page>
 		</gear>
@@ -15746,6 +16002,9 @@
 			<addweapon>Missile: R-77 (AA-12 Adder)</addweapon>
 			<costfor>1</costfor>
 			<cost>9700</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>46</page>
 		</gear>
@@ -15758,6 +16017,9 @@
 			<addweapon>Missile: Kornet (AT-14 Spriggan)</addweapon>
 			<costfor>1</costfor>
 			<cost>6500</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>47</page>
 		</gear>
@@ -15770,6 +16032,9 @@
 			<addweapon>Missile: Khrizantema (AT-15 Springer)</addweapon>
 			<costfor>1</costfor>
 			<cost>8000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>47</page>
 		</gear>
@@ -15782,6 +16047,9 @@
 			<addweapon>Missile: Vikhr (AT-16 Scallion)</addweapon>
 			<costfor>1</costfor>
 			<cost>8400</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>48</page>
 		</gear>
@@ -15794,6 +16062,9 @@
 			<addweapon>Missile: Vikhr (AT-16 Scallion), Thermobaric</addweapon>
 			<costfor>1</costfor>
 			<cost>8900</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>48</page>
 		</gear>
@@ -15806,6 +16077,9 @@
 			<addweapon>Missile: Vikhr (AT-16 Scallion), Fragmentation</addweapon>
 			<costfor>1</costfor>
 			<cost>8000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>48</page>
 		</gear>
@@ -15818,6 +16092,9 @@
 			<addweapon>Missile: Reflexes (AT-16 Sniper)</addweapon>
 			<costfor>1</costfor>
 			<cost>2400</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>48</page>
 		</gear>
@@ -15830,6 +16107,9 @@
 			<addweapon>Missile: IRIS-T (Air-to-Air Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>6000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>59</page>
 		</gear>
@@ -15842,6 +16122,9 @@
 			<addweapon>Missile: Meteor (Air-to-Air Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>8000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>59</page>
 		</gear>
@@ -15866,6 +16149,9 @@
 			<addweapon>Missile: AGM-65 Maverick (Air-to-Air Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>9000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>60</page>
 		</gear>
@@ -15878,6 +16164,9 @@
 			<addweapon>Missile: R-60 (AA-8 Aphid)</addweapon>
 			<costfor>1</costfor>
 			<cost>11000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>71</page>
 		</gear>
@@ -15890,6 +16179,9 @@
 			<addweapon>Missile: Hellfire (Anti-Tank Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>6500</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>71</page>
 		</gear>
@@ -15902,6 +16194,9 @@
 			<addweapon>Missile: GBU-39 (Glide Bomb)</addweapon>
 			<costfor>1</costfor>
 			<cost>2500</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>72</page>
 		</gear>
@@ -15914,6 +16209,9 @@
 			<addweapon>Missile: AGM-154 JSOW (Glide Bomb)</addweapon>
 			<costfor>1</costfor>
 			<cost>181000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>72</page>
 		</gear>
@@ -15926,6 +16224,9 @@
 			<addweapon>Missile: ASRAAM (Air-to-Air Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>8000</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>89</page>
 		</gear>
@@ -15938,6 +16239,9 @@
 			<addweapon>Missile: Scorpion (Surface-to-Air Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>2100</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>89</page>
 		</gear>
@@ -15950,6 +16254,9 @@
 			<addweapon>Missile: Brimstone (Air-to-Surface Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>11500</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>90</page>
 		</gear>
@@ -15962,6 +16269,9 @@
 			<addweapon>Missile: Magic IV (Air-to-Air Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>17500</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>90</page>
 		</gear>
@@ -15974,6 +16284,9 @@
 			<addweapon>Missile: Aster 18 (Surface-to-Air Missile)</addweapon>
 			<costfor>1</costfor>
 			<cost>14200</cost>
+			<ammofor>
+				<category>Missile Launchers</category>
+			</ammofor>
 			<source>EWA</source>
 			<page>91</page>
 		</gear>

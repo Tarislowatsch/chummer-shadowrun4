@@ -877,6 +877,7 @@
 			<armorcapacity>0</armorcapacity>
 			<avail>6</avail>
 			<cost>500</cost>
+			<formfitting />
 			<source>AR</source>
 			<page>48</page>
 		</armor>
@@ -888,6 +889,7 @@
 			<armorcapacity>0</armorcapacity>
 			<avail>7</avail>
 			<cost>900</cost>
+			<formfitting />
 			<source>AR</source>
 			<page>48</page>
 		</armor>
@@ -900,6 +902,7 @@
 			<avail>8</avail>
 			<cost>1600</cost>
 			<addmodcategory>Chemical Seal</addmodcategory>
+			<formfitting />
 			<source>AR</source>
 			<page>48</page>
 		</armor>
@@ -2363,6 +2366,7 @@
 			<armorcapacity>0</armorcapacity>
 			<avail>5</avail>
 			<cost>500</cost>
+			<formfitting />
 			<source>2050</source>
 			<page>177</page>
 		</armor>
@@ -2374,6 +2378,7 @@
 			<armorcapacity>0</armorcapacity>
 			<avail>4</avail>
 			<cost>250</cost>
+			<formfitting />
 			<source>2050</source>
 			<page>177</page>
 		</armor>
@@ -2385,6 +2390,7 @@
 			<armorcapacity>0</armorcapacity>
 			<avail>3</avail>
 			<cost>150</cost>
+			<formfitting />
 			<source>2050</source>
 			<page>177</page>
 		</armor>

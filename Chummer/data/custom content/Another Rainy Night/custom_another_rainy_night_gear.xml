@@ -12,6 +12,7 @@
 				<ap>2</ap>
 				<damage>-1</damage>
 			</weaponbonus>
+			<ammofor select="weaponcategory" />
 			<source>ARN</source>
 			<page>19</page>
 		</gear>
