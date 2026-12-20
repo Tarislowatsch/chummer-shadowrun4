@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2592,6 +2592,12 @@
 			</spell>
 		</spells>
 		<powers />
+		<foci>
+			<focus>
+				<gearguid>9e46c904-0ad4-4b39-9f22-fc41fadce9b1</gearguid>
+				<rating>4</rating>
+			</focus>
+		</foci>
 		<spirits>
 			<spirit>
 				<name>Spirit of Air</name>
@@ -2706,6 +2712,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>2</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2796,6 +2805,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>4</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

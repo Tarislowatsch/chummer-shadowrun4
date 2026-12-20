@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2626,6 +2626,12 @@
 			</spell>
 		</spells>
 		<powers />
+		<foci>
+			<focus>
+				<gearguid>a2ff8767-5d8c-47d0-bbb5-7a86dc85f984</gearguid>
+				<rating>3</rating>
+			</focus>
+		</foci>
 		<spirits>
 			<spirit>
 				<name>Guardian Spirit</name>
@@ -2982,6 +2988,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>7</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3043,6 +3052,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
+				<skill>Blades</skill>
+				<skill_english>Blades</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

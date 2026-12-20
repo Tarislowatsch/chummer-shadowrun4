@@ -662,6 +662,9 @@ namespace Chummer
 			PrintAmmoSlot(objWriter, "ammoslot4", _guiAmmoLoaded4, _intAmmoRemaining4);
 
 			objWriter.WriteElementString("dicepool", DicePool);
+			string strSkill = RequiredSkill(out _);
+			objWriter.WriteTranslated("skill", ShownSkill(strSkill), strSkill);
+			objWriter.WriteElementString("useskill", _strUseSkill);
 
 			PrintNotes(objWriter);
 

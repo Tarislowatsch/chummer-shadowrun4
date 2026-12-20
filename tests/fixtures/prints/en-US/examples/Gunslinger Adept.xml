@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2634,6 +2634,10 @@
 				<pointsperlevel>0.25</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>0.500</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source />
 				<source_english />
 				<page />
@@ -2659,6 +2663,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>1.00</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source />
 				<source_english />
 				<page />
@@ -2676,6 +2684,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>1.00</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source />
 				<source_english />
 				<page />
@@ -2698,6 +2710,10 @@
 				<pointsperlevel>2.5</pointsperlevel>
 				<rating>0</rating>
 				<totalpoints>2.50</totalpoints>
+				<levels>False</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source />
 				<source_english />
 				<page />
@@ -2712,6 +2728,7 @@
 				<notes />
 			</power>
 		</powers>
+		<foci />
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -2876,6 +2893,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>11</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3008,6 +3028,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>11</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3098,6 +3121,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>11</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

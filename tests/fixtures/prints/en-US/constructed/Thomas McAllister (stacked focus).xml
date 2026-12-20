@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3806,6 +3806,94 @@
 			</spell>
 		</spells>
 		<powers />
+		<foci>
+			<focus>
+				<gearguid>8f3b56e6-a36c-4160-90d2-9c8f0d47a740</gearguid>
+				<rating>3</rating>
+			</focus>
+			<stackedfocus>
+				<guid>015ddaf6-66e5-477f-828c-cca382258f3d</guid>
+				<gearguid>43437c21-c145-4080-9cf8-39f1da57fbb8</gearguid>
+				<bonded>False</bonded>
+				<rating>5</rating>
+				<gears>
+					<gear>
+						<guid>ff787c4d-3476-48fc-9ad9-524d394577d4</guid>
+						<parentguid>015ddaf6-66e5-477f-828c-cca382258f3d</parentguid>
+						<sourceid>gears|gear|Foci|Sustaining Focus (Manipulation)</sourceid>
+						<name>Sustaining Focus (Manipulation) (Bonded Foci)</name>
+						<name_english>Sustaining Focus (Manipulation)</name_english>
+						<category>Foci</category>
+						<category_english>Foci</category_english>
+						<iscommlink>False</iscommlink>
+						<ispersona>False</ispersona>
+						<isnexus>False</isnexus>
+						<isammo>False</isammo>
+						<isprogram>False</isprogram>
+						<isos>False</isos>
+						<issin>False</issin>
+						<capacity />
+						<maxrating>6</maxrating>
+						<rating>3</rating>
+						<qty>1</qty>
+						<avail>12R</avail>
+						<avail_english>12R</avail_english>
+						<cost>30000</cost>
+						<owncost>30000</owncost>
+						<extra />
+						<extra_english />
+						<bonded>True</bonded>
+						<equipped>True</equipped>
+						<homenode>False</homenode>
+						<location />
+						<gearname />
+						<source>SR4</source>
+						<source_english>SR4</source_english>
+						<page>199</page>
+						<page_english>199</page_english>
+						<children />
+						<notes>Military dogtags</notes>
+					</gear>
+					<gear>
+						<guid>8ce7b6fc-da58-4e8a-85e3-07e1c25b9c31</guid>
+						<parentguid>015ddaf6-66e5-477f-828c-cca382258f3d</parentguid>
+						<sourceid>gears|gear|Foci|Sustaining Focus (Health)</sourceid>
+						<name>Sustaining Focus (Health) (Bonded Foci)</name>
+						<name_english>Sustaining Focus (Health)</name_english>
+						<category>Foci</category>
+						<category_english>Foci</category_english>
+						<iscommlink>False</iscommlink>
+						<ispersona>False</ispersona>
+						<isnexus>False</isnexus>
+						<isammo>False</isammo>
+						<isprogram>False</isprogram>
+						<isos>False</isos>
+						<issin>False</issin>
+						<capacity />
+						<maxrating>6</maxrating>
+						<rating>2</rating>
+						<qty>1</qty>
+						<avail>8R</avail>
+						<avail_english>8R</avail_english>
+						<cost>20000</cost>
+						<owncost>20000</owncost>
+						<extra />
+						<extra_english />
+						<bonded>True</bonded>
+						<equipped>True</equipped>
+						<homenode>False</homenode>
+						<location />
+						<gearname />
+						<source>SR4</source>
+						<source_english>SR4</source_english>
+						<page>199</page>
+						<page_english>199</page_english>
+						<children />
+						<notes>Silver ring</notes>
+					</gear>
+				</gears>
+			</stackedfocus>
+		</foci>
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -3994,6 +4082,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

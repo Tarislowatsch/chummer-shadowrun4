@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="10">
+<printschema version="11">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
@@ -197,6 +197,10 @@
 	<element kind="character/expenses">
 		<field name="expense" />
 	</element>
+	<element kind="character/foci">
+		<field name="focus" />
+		<field name="stackedfocus" optional="True" />
+	</element>
 	<element kind="character/gears">
 		<field name="gear" />
 	</element>
@@ -289,6 +293,7 @@
 		<field name="essence" />
 		<field name="expenses" optional="True" />
 		<field name="eyes" />
+		<field name="foci" />
 		<field name="gamenotes" />
 		<field name="gears" />
 		<field name="groupmember" />
@@ -550,6 +555,17 @@
 		<field name="refund" />
 		<field name="type" />
 	</element>
+	<element kind="foci/focus">
+		<field name="gearguid" />
+		<field name="rating" />
+	</element>
+	<element kind="foci/stackedfocus">
+		<field name="bonded" />
+		<field name="gearguid" />
+		<field name="gears" />
+		<field name="guid" />
+		<field name="rating" />
+	</element>
 	<element kind="gear/bonus">
 		<field name="matrixinitiative" optional="True" />
 		<field name="matrixinitiativepass" optional="True" />
@@ -795,9 +811,13 @@
 	</element>
 	<element kind="powers/power">
 		<field name="bonus" optional="True" />
+		<field name="discountadeptway" />
+		<field name="discountgeas" />
 		<field name="extra" />
 		<field name="extra_english" />
 		<field name="guid" />
+		<field name="levels" />
+		<field name="maxlevel" />
 		<field name="name" />
 		<field name="name_english" />
 		<field name="notes" />
@@ -915,6 +935,9 @@
 		<field name="services" />
 		<field name="type" />
 	</element>
+	<element kind="stackedfocus/gears">
+		<field name="gear" />
+	</element>
 	<element kind="techprogram/programoptions">
 		<field name="programoption" />
 	</element>
@@ -990,10 +1013,13 @@
 		<field name="rawdamage" />
 		<field name="rc" />
 		<field name="reach" />
+		<field name="skill" />
+		<field name="skill_english" />
 		<field name="source" />
 		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="type" />
+		<field name="useskill" />
 		<field name="weaponname" />
 	</element>
 	<element kind="vehicle/gears">
@@ -1111,11 +1137,14 @@
 		<field name="rawdamage" />
 		<field name="rc" />
 		<field name="reach" />
+		<field name="skill" />
+		<field name="skill_english" />
 		<field name="source" />
 		<field name="source_english" />
 		<field name="sourceid" />
 		<field name="type" />
 		<field name="underbarrel" optional="True" />
+		<field name="useskill" />
 		<field name="weaponname" />
 	</element>
 </printschema>

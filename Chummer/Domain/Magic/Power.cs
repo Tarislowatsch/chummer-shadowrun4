@@ -128,6 +128,10 @@ namespace Chummer
 			else
 				objWriter.WriteElementString("rating", "0");
 			objWriter.WriteElementString("totalpoints", PowerPoints.ToString());
+			objWriter.WriteElementString("levels", _blnLevelsEnabled.ToString());
+			objWriter.WriteElementString("maxlevel", _intMaxLevel.ToString());
+			objWriter.WriteElementString("discountadeptway", _blnDiscountedAdeptWay.ToString());
+			objWriter.WriteElementString("discountgeas", _blnDiscountedGeas.ToString());
 			PrintSource(objWriter);
 			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);

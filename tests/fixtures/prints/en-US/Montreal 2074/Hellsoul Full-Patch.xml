@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2512,6 +2512,7 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 		<contacts />
 		<spells />
 		<powers />
+		<foci />
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -2577,6 +2578,9 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2638,6 +2642,9 @@ He might look like a pile of muscle with a bad attitude, but don't underestimate
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

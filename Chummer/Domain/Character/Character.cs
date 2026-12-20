@@ -1924,6 +1924,15 @@ namespace Chummer
 			// </powers>
 			objWriter.WriteEndElement();
 
+			// <foci>
+			objWriter.WriteStartElement("foci");
+			foreach (Focus objFocus in _lstFoci)
+				objFocus.Print(objWriter);
+			foreach (StackedFocus objStack in _lstStackedFoci)
+				objStack.Print(objWriter);
+			// </foci>
+			objWriter.WriteEndElement();
+
 			// <spirits>
 			objWriter.WriteStartElement("spirits");
 			foreach (Spirit objSpirit in _lstSpirits)

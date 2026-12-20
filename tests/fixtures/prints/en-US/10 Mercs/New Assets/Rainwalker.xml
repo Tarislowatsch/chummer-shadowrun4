@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Great Western Dragon</metatype>
 		<metatype_english>Great Western Dragon</metatype_english>
@@ -4078,6 +4078,7 @@
 			</spell>
 		</spells>
 		<powers />
+		<foci />
 		<spirits>
 			<spirit>
 				<name>Guardian Spirit</name>
@@ -4344,6 +4345,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>23</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

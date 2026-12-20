@@ -46,7 +46,7 @@ namespace Chummer.GoldenMaster.Tests
 			"spirit: name",
 			"techprogram: name skill",
 			"vehicle: avail category name page",
-			"weapon: ammo ammoslot1 ap avail category currentammo damage mode name page source",
+			"weapon: ammo ammoslot1 ap avail category currentammo damage mode name page skill source",
 			"weaponmod: avail name page source",
 		};
 
