@@ -15040,7 +15040,6 @@ namespace Chummer
 		{
 			BuildPointBreakdown objPoints = new BuildPointBreakdown();
 			int intPointsUsed = 0;
-			int intEnemyPoints = 0;
 			int intNegativePoints = 0;
 			int intFreestyleBPMin = 0;
 			string strPoints = "";
@@ -15068,22 +15067,12 @@ namespace Chummer
 			}
 
 			// Calculate the BP used by Contacts.
+			int intContactCost = _objCharacter.BuildMethod == CharacterBuildMethod.BP ? _objOptions.BPContact : _objOptions.KarmaContact;
 			intPointsUsed = 0;
-			foreach (ContactControl objContactControl in panContacts.Controls)
+			foreach (Contact objContact in _objCharacter.Contacts)
 			{
-				if (!objContactControl.Free)
-				{
-					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					{
-						// The Contact's BP cost = their Connection + Loyalty Rating.
-						intPointsUsed += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.BPContact;
-					}
-					else
-					{
-						// The Contact's Karma cost = their (Connection + Loyalty Rating ) x Karma multiplier.
-						intPointsUsed += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.KarmaContact;
-					}
-				}
+				if (objContact.EntityType == ContactType.Contact && !objContact.Free)
+					intPointsUsed += objContact.Points * intContactCost;
 			}
 
 			// If the option for CHA * X free points of Contacts is enabled, deduct that amount of points (or as many points have been spent if not the full amount).
@@ -15123,24 +15112,12 @@ namespace Chummer
 			// Calculate the BP used by Enemies. These are added to the BP since they are tehnically
 			// a Negative Quality.
 			intPointsUsed = 0;
-			foreach (ContactControl objContactControl in panEnemies.Controls)
+			foreach (Contact objEnemy in _objCharacter.Contacts)
 			{
-				if (!objContactControl.Free)
+				if (objEnemy.EntityType == ContactType.Enemy && !objEnemy.Free)
 				{
-					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					{
-						// The Enemy's BP cost = their Connection + Loyalty Rating.
-						intPointsUsed -= (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.BPContact;
-						intEnemyPoints += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.BPContact;
-						intNegativePoints += intPointsUsed;
-					}
-					else
-					{
-						// The Enemy's Karma cost = their (Connection + Loyalty Rating) x Karma multiplier.
-						intPointsUsed -= (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.KarmaContact;
-						intEnemyPoints += (objContactControl.ConnectionRating + objContactControl.GroupRating + objContactControl.LoyaltyRating) * _objOptions.KarmaContact;
-						intNegativePoints += intPointsUsed;
-					}
+					intPointsUsed -= objEnemy.Points * intContactCost;
+					intNegativePoints += intPointsUsed;
 				}
 			}
 			objPoints.Enemies = intPointsUsed;

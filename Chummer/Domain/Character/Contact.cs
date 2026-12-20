@@ -219,6 +219,17 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Points the Contact or Enemy is worth, before the cost per point.
+		/// </summary>
+		public int Points
+		{
+			get
+			{
+				return _intConnection + Group + _intLoyalty;
+			}
+		}
+
+		/// <summary>
 		/// Connection Modifier: Membership.
 		/// </summary>
 		public int Membership
