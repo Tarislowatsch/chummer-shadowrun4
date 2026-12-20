@@ -49,6 +49,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(BP, "6/6/0free 6/5/0free 1/1/0", 0, "connection", 6, "6/6/0free 6/5/0free 6/1/0 = -7 BP")]
 		[InlineData(BP, "6/6/0 6/5/0 6/6/0free", 0, "free", 0, "6/6/0 6/5/0 6/6/0free = -23 BP [25 BP]")]
 		[InlineData(BP, "6/6/0 6/5/0 1/1/0free", 0, "free", 0, "6/6/0 6/5/0 1/1/0 = -25 BP")]
+		[InlineData(BP, "6/6/0 6/5/0 1/1/2free", 0, "free", 0, "6/6/0 6/5/0 1/1/0 = -25 BP [25 BP]")]
 		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "free", 1, "6/6/0 6/6/0 5/5/0free = -24 BP")]
 		[InlineData(BP, "6/6/0 6/6/0 5/5/0", 0, "nothing", 0, "6/6/0 6/6/0 5/5/0 = -34 BP")]
 		[InlineData(BP, "6/6/0 6/6/0 5/5/2", 0, "nothing", 0, "6/6/0 6/6/0 5/5/2 = -36 BP")]
@@ -57,6 +58,16 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.Equal(expected, After(method, enemies, qualities, form => Change(form, change, value),
 				dialog: dialog => ChangeGroup(dialog, change, value)));
+		}
+
+		[Fact]
+		public void EveryChangeIsChecked()
+		{
+			Assert.Equal("6/6/0 6/5/0 1/1/0 = -25 BP [25 BP] [25 BP]", After(BP, "6/6/0 6/5/0 1/1/0", 0, form =>
+			{
+				Change(form, "connection", 4);
+				Change(form, "loyalty", 4);
+			}));
 		}
 
 		// A free enemy cannot make up for the others.
@@ -92,8 +103,9 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(1, new EnemyLimit(character).TotalOver);
 
 			character.Contacts.Add(new Contact(character) { EntityType = ContactType.Contact, Connection = 6 });
+			// Different values: counted by mistake, they must not cancel out.
 			character.Qualities.Add(new Quality(character) { Type = QualityType.Positive, BP = 10 });
-			character.Qualities.Add(new Quality(character) { Type = QualityType.Negative, BP = -10, ContributeToLimit = false });
+			character.Qualities.Add(new Quality(character) { Type = QualityType.Negative, BP = -20, ContributeToLimit = false });
 			Assert.Equal(1, new EnemyLimit(character).TotalOver);
 
 			// Free negative qualities are saved with a negative value.
