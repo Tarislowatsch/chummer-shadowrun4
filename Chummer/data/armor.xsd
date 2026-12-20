@@ -336,6 +336,9 @@
 						</xs:sequence>
 					  </xs:complexType>
 					</xs:element>
+					<xs:element name="formfitting" minOccurs="0" maxOccurs="1">
+					  <xs:complexType />
+					</xs:element>
                     <xs:element name="source" type="xs:string" minOccurs="1" maxOccurs="1" />
                     <xs:element name="page" type="xs:string" minOccurs="1" maxOccurs="1" />
                   </xs:sequence>

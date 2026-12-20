@@ -53,7 +53,16 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			PinReport.AssertEqual("Element names no code literal spells", KnownUnreadNames,
 				FieldReaders.UnreadNames(FieldReaders.AllElementNames, FieldReaders.LiteralIdentifiers)
+					.Where(name => !FieldReaders.ExternalToolFields.Contains(name.Entry))
 					.ToDictionary(name => name.Entry, name => name.Count, StringComparer.Ordinal));
+		}
+
+		[Fact]
+		public void EveryFieldForExternalToolsIsInTheDataAndUnreadByTheCode()
+		{
+			FailureReport.AssertNoneInFull("Remove from ExternalToolFields",
+				FieldReaders.StaleExternalToolFields(FieldReaders.ExternalToolFields, FieldReaders.AllElementNames,
+					FieldReaders.LiteralIdentifiers).ToArray());
 		}
 
 		[Fact]

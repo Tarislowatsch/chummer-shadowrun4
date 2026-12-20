@@ -32,6 +32,18 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		[Fact]
+		public void AnExternalFieldIsStaleOnceReadOrGone()
+		{
+			XmlDocument document = Xml.Parse("<chummer><armors><armor><formfitting /><name>A</name></armor></armors></chummer>");
+
+			Assert.Equal(new[] { "armor.xml name", "armor.xml gone", "gear.xml formfitting" },
+				FieldReaders.StaleExternalToolFields(
+					new[] { "armor.xml formfitting", "armor.xml name", "armor.xml gone", "gear.xml formfitting" },
+					FieldReaders.ElementNamesIn("armor.xml", document),
+					FieldReaders.IdentifiersIn(new[] { "name" })));
+		}
+
+		[Fact]
 		public void RequirementUsesKeepGroupDirectChildAndBareText()
 		{
 			XmlDocument document = Xml.Parse("<chummer><spells><spell><name>S</name><required>"

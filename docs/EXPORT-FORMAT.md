@@ -219,6 +219,34 @@ For example, `spells|spell|Combat|Manabolt`.
   changelog names such entries. Fall back to the English name for an unknown key.
 - **Custom content** builds its keys the same way. It can repeat a key.
 
+## Fields of the data files for external tools
+
+Chummer decides some things by the name of an entry. The data files have a field
+for each of these rules, so that a tool does not have to know the names. The print
+does not repeat them: find the entry with its `sourceid`.
+
+| Field | File | Meaning |
+| --- | --- | --- |
+| `formfitting` | `armor.xml` | form-fitting body armor, see [Armor worn together](#armor-worn-together) |
+
+- **The field says what Chummer does**, which can differ from the book.
+- **An entry the user built** has no `sourceid` and so none of these fields.
+- **Custom content** of the user can lack the fields.
+
+### Armor worn together
+
+`b` and `i` of an armor in the data files can start with a `+`. The print has the
+number without it. Chummer adds up the worn armor like this, for `b` and `i` alone:
+
+1. Take the highest value without a `+`. Leave out `formfitting` armor.
+2. Add up the values with a `+` in the category `Clothing`. If the sum is higher,
+   it replaces the value from step 1.
+3. Add all other values with a `+`.
+
+`armorb` and `armori` in `character` are the results, with the improvements
+`BallisticArmor` and `ImpactArmor` added. For the encumbrance, `formfitting` armor
+counts half, rounded down.
+
 ## Improvements
 
 `improvements` in `character` lists every effect on the character, one
