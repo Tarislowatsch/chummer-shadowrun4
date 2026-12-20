@@ -214,7 +214,7 @@ namespace Chummer.Tests.Consumption.Expressions
 			() => RuleCorpus.Files.SelectMany(file => file.Slice<IReadOnlyList<ExpressionCheck>>()),
 			check => check.Rule.Id);
 
-		// - failsOn names the code that throws, e.g. "CalculatedESS throws on"
+		// - failsOn names the code that throws, e.g. "BaseESS throws on"
 		// - known: failure keys an allowlist accepts, null for none
 		public static void AssertNoFailures(ExpressionCheck check, string failsOn,
 			IReadOnlyCollection<string> known = null)

@@ -36,7 +36,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "WeaponAccessory.OwnCost", "9B313DA93EB23449" },
 				{ "WeaponAccessory.TotalCost", "86FCBC198480E0DF" },
 				{ "WeaponMod.TotalCost", "2ED9CDCE8F3C2C40" },
-				{ "Cyberware.CalculatedESS", "A036BBB612C578D5" },
+				{ "Cyberware.BaseESS", "F1491569E30B0A5E" },
 				{ "frmSelectCyberware.UpdateCyberwareInfo", "EDFA0E780E9A1F41" },
 				{ "Armor.CalculatedCapacity", "8F84C5123096F853" },
 				{ "Armor.CapacityRemaining", "A1888264E000DF7F" },

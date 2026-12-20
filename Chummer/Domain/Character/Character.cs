@@ -3636,6 +3636,19 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Power Points an Adept can spend.
+		/// </summary>
+		public int AdeptPowerPoints
+		{
+			get
+			{
+				// A Mystic Adept only has the MAG assigned to the Adept portion.
+				int intMAG = _blnAdeptEnabled && _blnMagicianEnabled ? _intMAGAdept : _attMAG.TotalValue;
+				return intMAG + _objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptPowerPoints);
+			}
+		}
+
+		/// <summary>
 		/// Character's maximum Essence.
 		/// </summary>
 		public decimal EssenceMaximum
