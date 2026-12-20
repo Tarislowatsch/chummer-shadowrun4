@@ -47,7 +47,7 @@ namespace Chummer.Tests.Rulebook
 		{
 			string[] sorted = Keys.Value.OrderBy(key => key, StringComparer.Ordinal).ToArray();
 
-			Assert.Equal("6850 111EA26666044118", sorted.Length + " " + SourceLines.Fingerprint(sorted));
+			Assert.Equal("6850 7706B09F1E81811E", sorted.Length + " " + SourceLines.Fingerprint(sorted));
 		}
 
 		// The print tests run with the custom files that lie next to the fixtures.

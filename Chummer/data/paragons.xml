@@ -3,7 +3,7 @@
 	<version>-925</version>
 	<categories>
 		<category>Resonance</category>
-		<category>Disonance</category>
+		<category>Dissonance</category>
 	</categories>
 	<mentors>
 		<mentor>
@@ -38,7 +38,7 @@
 		</mentor>
 		<mentor>
 			<name>Abort</name>
-			<category>Disonance</category>
+			<category>Dissonance</category>
 			<advantage>+2 dice to all Crash Tests</advantage>
 			<disadvantage>An Abort technomancer must make a Willpower + Charisma (3) Test to take any other action in cybercombat except for trying to crash his opponent’s software.</disadvantage>
 			<choices>
@@ -214,7 +214,7 @@
 		</mentor>
 		<mentor>
 			<name>Disinformation</name>
-			<category>Disonance</category>
+			<category>Dissonance</category>
 			<advantage>+1 die to all test with skills from the Influence skill group</advantage>
 			<disadvantage>Disinformants must succeed in a Willpower + Charisma (3) Test to pass truthful, complete, or non-doctored information via the Matrix to non-dissonant technomancers.</disadvantage>
 			<choices>
@@ -310,7 +310,7 @@
 		</mentor>
 		<mentor>
 			<name>Jormungand</name>
-			<category>Disonance</category>
+			<category>Dissonance</category>
 			<advantage>+2 dice Corrupt Tests</advantage>
 			<disadvantage>Jormungand technomancers are destructive and will take every opportunity to devastate a node by permanently deleting or corrupting its data. They must succeed in a Willpower + Logic (3) Test to leave a node they have hacked into unscathed.</disadvantage>
 			<choices>
@@ -332,7 +332,7 @@
 		</mentor>
 		<mentor>
 			<name>Nemesis</name>
-			<category>Disonance</category>
+			<category>Dissonance</category>
 			<advantage>+2 dice to Con Tests</advantage>
 			<disadvantage>A Nemesis technomancer must make a Willpower + Charisma (3) Test to restrain himself from punishing those whom he feels deserve it.</disadvantage>
 			<choices>
@@ -354,7 +354,7 @@
 		</mentor>
 		<mentor>
 			<name>Noise</name>
-			<category>Disonance</category>
+			<category>Dissonance</category>
 			<advantage>+2 dice to Threading Tests</advantage>
 			<disadvantage>Noise technomancers rely on the buzz of Matrix more so than others, and suffer double the modifiers applied to Matrix and non-Matrix actions when caught in static or dead zones (see p. 210, SR4).</disadvantage>
 			<choices>
@@ -428,7 +428,7 @@
 		</mentor>
 		<mentor>
 			<name>Snuff</name>
-			<category>Disonance</category>
+			<category>Dissonance</category>
 			<advantage>+2 dice to all Sniffer Tests</advantage>
 			<disadvantage>Snuff technomancer suffer a –2 dice pool modifier to resisting addiction to BTL or Matrix media.</disadvantage>
 			<choices>
@@ -450,7 +450,7 @@
 		</mentor>
 		<mentor>
 			<name>Tiamat</name>
-			<category>Disonance</category>
+			<category>Dissonance</category>
 			<advantage>+2 dice to Cybercombat</advantage>
 			<disadvantage>–1 die to all Hacking Tests</disadvantage>
 			<choices>
