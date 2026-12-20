@@ -15115,11 +15115,9 @@ namespace Chummer
 			foreach (Contact objEnemy in _objCharacter.Contacts)
 			{
 				if (objEnemy.EntityType == ContactType.Enemy && !objEnemy.Free)
-				{
 					intPointsUsed -= objEnemy.Points * intContactCost;
-					intNegativePoints += intPointsUsed;
-				}
 			}
+			intNegativePoints += intPointsUsed;
 			objPoints.Enemies = intPointsUsed;
 
 			// Calculate the BP used by Positive Qualities.
