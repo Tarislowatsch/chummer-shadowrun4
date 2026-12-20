@@ -17,7 +17,7 @@ namespace Chummer.Tests.Presentation
 		private static readonly Regex Name = new Regex(
 			@"(?<![\w.])(?<qualifier>System\.Windows\.Forms\.|Chummer\.)?(?<name>[A-Za-z_]\w*)");
 
-		private static readonly Regex WordBefore = new Regex(@"(?<word>\w+)[>\]?]*\s+$");
+		private static readonly Regex WordBefore = new Regex(@"(?<word>\w+)(?:[>?]|\[[\s,]*\])*\s+$");
 
 		private static readonly Regex FormsUsing = new Regex(@"^\s*using\s+(\w+\s*=\s*)?System\.Windows\.Forms\b");
 
@@ -26,7 +26,7 @@ namespace Chummer.Tests.Presentation
 		{
 			"abstract", "as", "async", "await", "case", "const", "else", "event", "extern", "in", "internal", "is",
 			"new", "out", "override", "params", "private", "protected", "public", "readonly", "ref", "return",
-			"sealed", "static", "this", "throw", "virtual", "volatile",
+			"sealed", "static", "this", "throw", "virtual", "volatile", "when",
 		};
 
 		private static readonly HashSet<string> FormsTypes = new HashSet<string>(
