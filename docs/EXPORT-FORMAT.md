@@ -259,8 +259,8 @@ character may not have it.
 - **`useskill`** is the skill the data files name for this weapon. It is empty for most
   weapons, then the category decides. `skill` already takes it into account.
 - **`Exotic Melee Weapon` and `Exotic Ranged Weapon`** are several skills, told apart by
-  their specialization. It has to be the `name` of the weapon, or `Flamethrowers` or
-  `Laser Weapons` for a weapon of that kind.
+  their specialization. It has to be the `name` or `name_english` of the weapon. For a
+  flamethrower it is `Flamethrowers`, for a laser `Laser Weapons`, or their translation.
 - **A weapon on a vehicle** has the skill for using it by hand, not `Gunnery`.
 
 ## Spells
@@ -723,8 +723,8 @@ loaded with this gear, also unchanged.
   `sourceid`. Use `ispersona` to find it.
 - **`response` of the Living Persona** holds two numbers, such as `5 (6)`.
 - **`dicepool` of an exotic weapon** can be too low if the specialization of the
-  skill was saved in another program language than the one of the print. The
-  weapon then does not find its skill.
+  skill was saved in a program language that is neither English nor the one of the
+  print. The weapon then does not find its skill.
 - **Loaded rounds can be counted twice.** If ammunition lies in a container other
   than a `Spare Clip` and all of it is loaded at once, its `qty` does not go down.
 - **Two feeds separated by `/`**, such as `10(c)/15(c)`: a modification that

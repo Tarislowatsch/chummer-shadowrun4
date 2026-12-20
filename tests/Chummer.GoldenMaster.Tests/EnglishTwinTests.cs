@@ -13,11 +13,10 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		private const string Suffix = "_english";
 
-		// - the placeholder for a missing name is not data
-		// - an exotic weapon does not find the skill whose specialization is saved in English
+		// The placeholder for a missing name is not data.
 		private static readonly string[] Untwinned =
 		{
-			"character/name:", "weapon/dicepool:",
+			"character/name:",
 		};
 
 		// - the fields some fixture prints in German: one that turns English drops out

@@ -81,7 +81,8 @@ namespace Chummer.Tests.Localization
 				{ "Weapon.DicePool", "F1C4BABF2C52D5E5" },
 				{ "Weapon.DicePoolTooltip", "3F644F9DC7411D15" },
 				{ "Weapon.FindSkill", "2751B37DED7913B6" },
-				{ "Weapon.RequiredSkill", "D8EB94C410090E96" },
+				{ "Weapon.RequiredSkill", "49E4EB003C5DD8F4" },
+				{ "Weapon.ShownSpec", "4F9FA6A0AE8D4A94" },
 			};
 
 		[Fact]
