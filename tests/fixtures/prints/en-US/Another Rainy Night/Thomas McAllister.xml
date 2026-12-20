@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3806,6 +3806,20 @@
 			</spell>
 		</spells>
 		<powers />
+		<foci>
+			<focus>
+				<gearguid>ff787c4d-3476-48fc-9ad9-524d394577d4</gearguid>
+				<rating>3</rating>
+			</focus>
+			<focus>
+				<gearguid>8ce7b6fc-da58-4e8a-85e3-07e1c25b9c31</gearguid>
+				<rating>2</rating>
+			</focus>
+			<focus>
+				<gearguid>8f3b56e6-a36c-4160-90d2-9c8f0d47a740</gearguid>
+				<rating>3</rating>
+			</focus>
+		</foci>
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -3994,6 +4008,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

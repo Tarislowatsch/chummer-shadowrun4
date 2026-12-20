@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2825,6 +2825,10 @@
 				<pointsperlevel>0.25</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>0.500</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>176</page>
@@ -2842,6 +2846,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>0</rating>
 				<totalpoints>0.50</totalpoints>
+				<levels>False</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>176</page>
@@ -2859,6 +2867,10 @@
 				<pointsperlevel>0.25</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>0.500</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>195</page>
@@ -2886,6 +2898,10 @@
 				<pointsperlevel>1.5</pointsperlevel>
 				<rating>0</rating>
 				<totalpoints>1.50</totalpoints>
+				<levels>False</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>196</page>
@@ -2910,6 +2926,10 @@
 				<pointsperlevel>0.25</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>0.500</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>177</page>
@@ -2927,6 +2947,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>3</rating>
 				<totalpoints>1.50</totalpoints>
+				<levels>True</levels>
+				<maxlevel>3</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>196</page>
@@ -2951,6 +2975,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>0</rating>
 				<totalpoints>0.50</totalpoints>
+				<levels>False</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>178</page>
@@ -2968,6 +2996,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>0</rating>
 				<totalpoints>0.50</totalpoints>
+				<levels>False</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>178</page>
@@ -2985,6 +3017,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>0</rating>
 				<totalpoints>0.50</totalpoints>
+				<levels>False</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>178</page>
@@ -3002,6 +3038,10 @@
 				<pointsperlevel>0.25</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>0.500</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>174</page>
@@ -3009,6 +3049,7 @@
 				<notes />
 			</power>
 		</powers>
+		<foci />
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -3129,6 +3170,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>4</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3240,6 +3284,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>6</dicepool>
+				<skill>Automatics</skill>
+				<skill_english>Automatics</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3353,6 +3400,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>7</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3420,6 +3470,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>4</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3481,6 +3534,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>3</dicepool>
+				<skill>Blades</skill>
+				<skill_english>Blades</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

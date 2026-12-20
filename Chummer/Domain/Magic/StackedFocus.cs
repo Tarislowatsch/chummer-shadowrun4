@@ -61,6 +61,24 @@ namespace Chummer
 				_lstGear.Add(objGear);
 			}
 		}
+
+		/// <summary>
+		/// Print the object's XML to the XmlWriter.
+		/// </summary>
+		/// <param name="objWriter">XmlTextWriter to write with.</param>
+		public void Print(XmlTextWriter objWriter)
+		{
+			objWriter.WriteStartElement("stackedfocus");
+			objWriter.WriteElementString("guid", InternalId);
+			objWriter.WriteElementString("gearguid", GearId);
+			objWriter.WriteElementString("bonded", _blnBonded.ToString());
+			objWriter.WriteElementString("rating", TotalForce.ToString());
+			objWriter.WriteStartElement("gears");
+			foreach (Gear objGear in _lstGear)
+				objGear.Print(objWriter, InternalId);
+			objWriter.WriteEndElement();
+			objWriter.WriteEndElement();
+		}
 		#endregion
 
 		#region Properties

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2372,6 +2372,7 @@
 		<contacts />
 		<spells />
 		<powers />
+		<foci />
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -2465,6 +2466,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>11</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2526,6 +2530,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>11</dicepool>
+				<skill>Blades</skill>
+				<skill_english>Blades</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2593,6 +2600,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
+				<skill>Exotic Ranged Weapon</skill>
+				<skill_english>Exotic Ranged Weapon</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2683,6 +2693,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>13</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2880,6 +2893,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>15 (17)</dicepool>
+				<skill>Longarms</skill>
+				<skill_english>Longarms</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

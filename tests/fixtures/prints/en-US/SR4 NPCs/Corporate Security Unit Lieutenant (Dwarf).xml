@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2556,6 +2556,12 @@
 			</spell>
 		</spells>
 		<powers />
+		<foci>
+			<focus>
+				<gearguid>40dd845a-a35b-4b39-88a3-d3757b031142</gearguid>
+				<rating>2</rating>
+			</focus>
+		</foci>
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -2699,6 +2705,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>5</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

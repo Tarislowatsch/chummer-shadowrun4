@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -3527,6 +3527,12 @@
 			</spell>
 		</spells>
 		<powers />
+		<foci>
+			<focus>
+				<gearguid>cb3e819e-e684-4f79-9fc0-cf33ecd3350c</gearguid>
+				<rating>3</rating>
+			</focus>
+		</foci>
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -3647,6 +3653,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3863,6 +3872,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
+				<skill>Automatics</skill>
+				<skill_english>Automatics</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3953,6 +3965,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -4014,6 +4029,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
+				<skill>Blades</skill>
+				<skill_english>Blades</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

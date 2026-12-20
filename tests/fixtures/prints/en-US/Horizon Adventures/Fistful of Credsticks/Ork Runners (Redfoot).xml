@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2345,6 +2345,7 @@
 		<contacts />
 		<spells />
 		<powers />
+		<foci />
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -2438,6 +2439,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>6</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2505,6 +2509,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>2</dicepool>
+				<skill>Clubs</skill>
+				<skill_english>Clubs</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2618,6 +2625,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>7</dicepool>
+				<skill>Pistols</skill>
+				<skill_english>Pistols</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2679,6 +2689,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>5</dicepool>
+				<skill>Throwing Weapons</skill>
+				<skill_english>Throwing Weapons</skill_english>
+				<useskill>Throwing Weapons</useskill>
 				<notes />
 			</weapon>
 			<weapon>
@@ -2740,6 +2753,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>2</dicepool>
+				<skill>Blades</skill>
+				<skill_english>Blades</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

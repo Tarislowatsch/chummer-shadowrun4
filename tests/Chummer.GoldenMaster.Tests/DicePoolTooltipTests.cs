@@ -59,6 +59,23 @@ namespace Chummer.GoldenMaster.Tests
 			"jp | useskill Say \"Hi\": Say \"Hi\" (0)",
 		};
 
+		// - by category, by useskill, and an exotic skill by each of them
+		// - "skill, useskill"
+		[Theory]
+		[InlineData("Ares Predator IV", "Pistols, ")]
+		[InlineData("Hardliner Gloves", "Unarmed Combat, Unarmed Combat")]
+		[InlineData("Victorinox SmartStaff: Polearm", "Exotic Melee Weapon, Exotic Melee Weapon")]
+		[InlineData("Aztechnology F3a", "Exotic Ranged Weapon, ")]
+		public void AWeaponPrintsItsSkill(string name, string expected)
+		{
+			XmlNode node = XmlManager.Instance.Load("weapons.xml").SelectSingleNode("/chummer/weapons/weapon[name = \"" + name + "\"]");
+			Weapon weapon = ProbeObjects.NewWeapon(new Character(), node);
+
+			XmlNode print = ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement;
+
+			Assert.Equal(expected, print["skill_english"].InnerText + ", " + print["useskill"].InnerText);
+		}
+
 		[Fact]
 		public void TooltipNamesTheSkillInEveryLanguage()
 		{

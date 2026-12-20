@@ -662,6 +662,9 @@ namespace Chummer
 			PrintAmmoSlot(objWriter, "ammoslot4", _guiAmmoLoaded4, _intAmmoRemaining4);
 
 			objWriter.WriteElementString("dicepool", DicePool);
+			string strSkill = RequiredSkill(out _);
+			objWriter.WriteTranslated("skill", ShownSkill(strSkill), strSkill);
+			objWriter.WriteElementString("useskill", _strUseSkill);
 
 			PrintNotes(objWriter);
 
@@ -2687,6 +2690,128 @@ namespace Chummer
 			return objXmlSpec == null ? strSpec : objXmlSpec.Value;
 		}
 
+		// The name of the Active Skill, and the Specialization if the skill is exotic.
+		private string RequiredSkill(out string strSpec)
+		{
+			string strCategory = _strCategory;
+			string strSkill = "";
+			strSpec = "";
+
+			// If this is a Special Weapon, use the Range to determine the required Active Skill (if present).
+			if (strCategory == "Special Weapons" && _strRange != "")
+				strCategory = _strRange;
+
+			// Exotic Skills require a matching Specialization.
+			switch (strCategory)
+			{
+				case "Bows":
+				case "Crossbows":
+					strSkill = "Archery";
+					break;
+				case "Assault Rifles":
+				case "Machine Pistols":
+				case "Submachine Guns":
+				case "Battle Rifles":
+					strSkill = "Automatics";
+					break;
+				case "Blades":
+				case "Cyberware Blades":
+					strSkill = "Blades";
+					break;
+				case "Clubs":
+					strSkill = "Clubs";
+					break;
+				case "Exotic Melee Weapons":
+				case "Cyberware Exotic Melee Weapons":
+					strSkill = "Exotic Melee Weapon";
+					strSpec = DisplayNameShort;
+					break;
+				case "Exotic Ranged Weapons":
+				case "Cyberware Exotic Ranged Weapons":
+				case "Cyberware Hold-Outs":
+				case "Cyberware Light Pistols":
+				case "Cyberware Machine Pistols":
+				case "Cyberware Heavy Pistols":
+				case "Cyberware Submachine Guns":
+				case "Cyberware Shotguns":
+				case "Cyberware Grenade Launchers":
+				case "Cyberware Tasers":
+					strSkill = "Exotic Ranged Weapon";
+					strSpec = DisplayNameShort;
+					break;
+				case "Flamethrowers":
+					strSkill = "Exotic Ranged Weapon";
+					strSpec = "Flamethrowers";
+					break;
+				case "Laser Weapons":
+					strSkill = "Exotic Ranged Weapon";
+					strSpec = "Laser Weapons";
+					break;
+				case "Assault Cannons":
+				case "Grenade Launchers":
+				case "Missile Launchers":
+				case "Mortar Launchers":
+				case "Light Machine Guns":
+				case "Medium Machine Guns":
+				case "Heavy Machine Guns":
+					strSkill = "Heavy Weapons";
+					break;
+				case "Shotguns":
+				case "Sniper Rifles":
+				case "Sports Rifles":
+					strSkill = "Longarms";
+					break;
+				case "Throwing Weapons":
+				case "Cyberware Throwing Weapons":
+					strSkill = "Throwing Weapons";
+					break;
+				case "Unarmed":
+				case "Cyberware Clubs":
+				case "Cyberware":
+					strSkill = "Unarmed Combat";
+					break;
+				default:
+					strSkill = "Pistols";
+					break;
+			}
+
+			// Use the Skill defined by the Weapon if one is present.
+			if (_strUseSkill != string.Empty)
+			{
+				strSkill = _strUseSkill;
+				strSpec = "";
+
+				if (_strUseSkill.Contains("Exotic"))
+					strSpec = DisplayNameShort;
+			}
+
+			return strSkill;
+		}
+
+		// The skill may be missing: its translated name comes from the key, not from the character.
+		private string ShownSkill(string strSkill)
+		{
+			return new Skill(_objCharacter) { Name = strSkill }.DisplayName;
+		}
+
+		// A Skill without a name and a Rating of 0 if the character does not have it.
+		private Skill FindSkill(string strSkill, string strSpec)
+		{
+			string strShownSpec = null;
+			foreach (Skill objCharacterSkill in _objCharacter.Skills)
+			{
+				if (!objCharacterSkill.KnowledgeSkill && objCharacterSkill.Name == strSkill)
+				{
+					if (strSpec == "" || objCharacterSkill.Specialization == strSpec || objCharacterSkill.Specialization == (strShownSpec ?? (strShownSpec = ShownSpec(strSkill, strSpec))))
+					{
+						return objCharacterSkill;
+					}
+				}
+			}
+
+			return new Skill(_objCharacter);
+		}
+
 		/// <summary>
 		/// The Dice Pool size for the Active Skill required to use the Weapon.
 		/// </summary>
@@ -2694,113 +2819,9 @@ namespace Chummer
 		{
 			get
 			{
-				string strCategory = _strCategory;
-				string strSkill = "";
-				string strSpec = "";
-				string strReturn = "";
-
-				// If this is a Special Weapon, use the Range to determine the required Active Skill (if present).
-				if (strCategory == "Special Weapons" && _strRange != "")
-					strCategory = _strRange;
-
-				// Exotic Skills require a matching Specialization.
-				switch (strCategory)
-				{
-					case "Bows":
-					case "Crossbows":
-						strSkill = "Archery";
-						break;
-					case "Assault Rifles":
-					case "Machine Pistols":
-					case "Submachine Guns":
-					case "Battle Rifles":
-						strSkill = "Automatics";
-						break;
-					case "Blades":
-					case "Cyberware Blades":
-						strSkill = "Blades";
-						break;
-					case "Clubs":
-						strSkill = "Clubs";
-						break;
-					case "Exotic Melee Weapons":
-					case "Cyberware Exotic Melee Weapons":
-						strSkill = "Exotic Melee Weapon";
-						strSpec = DisplayNameShort;
-						break;
-					case "Exotic Ranged Weapons":
-					case "Cyberware Exotic Ranged Weapons":
-					case "Cyberware Hold-Outs":
-					case "Cyberware Light Pistols":
-					case "Cyberware Machine Pistols":
-					case "Cyberware Heavy Pistols":
-					case "Cyberware Submachine Guns":
-					case "Cyberware Shotguns":
-					case "Cyberware Grenade Launchers":
-					case "Cyberware Tasers":
-						strSkill = "Exotic Ranged Weapon";
-						strSpec = DisplayNameShort;
-						break;
-					case "Flamethrowers":
-						strSkill = "Exotic Ranged Weapon";
-						strSpec = "Flamethrowers";
-						break;
-					case "Laser Weapons":
-						strSkill = "Exotic Ranged Weapon";
-						strSpec = "Laser Weapons";
-						break;
-					case "Assault Cannons":
-					case "Grenade Launchers":
-					case "Missile Launchers":
-					case "Mortar Launchers":
-					case "Light Machine Guns":
-					case "Medium Machine Guns":
-					case "Heavy Machine Guns":
-						strSkill = "Heavy Weapons";
-						break;
-					case "Shotguns":
-					case "Sniper Rifles":
-					case "Sports Rifles":
-						strSkill = "Longarms";
-						break;
-					case "Throwing Weapons":
-					case "Cyberware Throwing Weapons":
-						strSkill = "Throwing Weapons";
-						break;
-					case "Unarmed":
-					case "Cyberware Clubs":
-					case "Cyberware":
-						strSkill = "Unarmed Combat";
-						break;
-					default:
-						strSkill = "Pistols";
-						break;
-				}
-
-				// Use the Skill defined by the Weapon if one is present.
-				if (_strUseSkill != string.Empty)
-				{
-					strSkill = _strUseSkill;
-					strSpec = "";
-
-					if (_strUseSkill.Contains("Exotic"))
-						strSpec = DisplayNameShort;
-				}
-
-				// Locate the Active Skill to be used.
-				string strShownSpec = null;
-				Skill objSkill = new Skill(_objCharacter);
-				foreach (Skill objCharacterSkill in _objCharacter.Skills)
-				{
-					if (!objCharacterSkill.KnowledgeSkill && objCharacterSkill.Name == strSkill)
-					{
-						if (strSpec == "" || objCharacterSkill.Specialization == strSpec || objCharacterSkill.Specialization == (strShownSpec ?? (strShownSpec = ShownSpec(strSkill, strSpec))))
-						{
-							objSkill = objCharacterSkill;
-							break;
-						}
-					}
-				}
+				string strSpec;
+				string strSkill = RequiredSkill(out strSpec);
+				Skill objSkill = FindSkill(strSkill, strSpec);
 
 				int intSmartlinkBonus = 0;
 				int intDicePoolModifier = 0;
@@ -2851,7 +2872,7 @@ namespace Chummer
 				}
 
 				int intRating = objSkill.TotalRating + intSmartlinkBonus + intDicePoolModifier;
-				strReturn = intRating.ToString();
+				string strReturn = intRating.ToString();
 
 				// If the character has a Specialization, include it in the Dice Pool string.
 				if (objSkill.Specialization != "" && !objSkill.ExoticSkill)
@@ -2871,116 +2892,11 @@ namespace Chummer
 		{
 			get
 			{
-				string strCategory = _strCategory;
-				string strSkill = "";
-				string strSpec = "";
-				string strReturn = "";
+				string strSpec;
+				string strSkill = RequiredSkill(out strSpec);
+				Skill objSkill = FindSkill(strSkill, strSpec);
 
-				// If this is a Special Weapon, use the Range to determine the required Active Skill (if present).
-				if (strCategory == "Special Weapons" && _strRange != "")
-					strCategory = _strRange;
-
-				// Exotic Skills require a matching Specialization.
-				switch (strCategory)
-				{
-					case "Bows":
-					case "Crossbows":
-						strSkill = "Archery";
-						break;
-					case "Assault Rifles":
-					case "Machine Pistols":
-					case "Submachine Guns":
-					case "Battle Rifles":
-						strSkill = "Automatics";
-						break;
-					case "Blades":
-					case "Cyberware Blades":
-						strSkill = "Blades";
-						break;
-					case "Clubs":
-						strSkill = "Clubs";
-						break;
-					case "Exotic Melee Weapons":
-					case "Cyberware Exotic Melee Weapons":
-						strSkill = "Exotic Melee Weapon";
-						strSpec = DisplayNameShort;
-						break;
-					case "Exotic Ranged Weapons":
-					case "Cyberware Exotic Ranged Weapons":
-					case "Cyberware Hold-Outs":
-					case "Cyberware Light Pistols":
-					case "Cyberware Machine Pistols":
-					case "Cyberware Heavy Pistols":
-					case "Cyberware Submachine Guns":
-					case "Cyberware Shotguns":
-					case "Cyberware Grenade Launchers":
-					case "Cyberware Tasers":
-						strSkill = "Exotic Ranged Weapon";
-						strSpec = DisplayNameShort;
-						break;
-					case "Flamethrowers":
-						strSkill = "Exotic Ranged Weapon";
-						strSpec = "Flamethrowers";
-						break;
-					case "Laser Weapons":
-						strSkill = "Exotic Ranged Weapon";
-						strSpec = "Laser Weapons";
-						break;
-					case "Assault Cannons":
-					case "Grenade Launchers":
-					case "Missile Launchers":
-					case "Mortar Launchers":
-					case "Light Machine Guns":
-					case "Medium Machine Guns":
-					case "Heavy Machine Guns":
-						strSkill = "Heavy Weapons";
-						break;
-					case "Shotguns":
-					case "Sniper Rifles":
-					case "Sports Rifles":
-						strSkill = "Longarms";
-						break;
-					case "Throwing Weapons":
-					case "Cyberware Throwing Weapons":
-						strSkill = "Throwing Weapons";
-						break;
-					case "Unarmed":
-					case "Cyberware Clubs":
-					case "Cyberware":
-						strSkill = "Unarmed Combat";
-						break;
-					default:
-						strSkill = "Pistols";
-						break;
-				}
-
-				// Use the Skill defined by the Weapon if one is present.
-				if (_strUseSkill != string.Empty)
-				{
-					strSkill = _strUseSkill;
-					strSpec = "";
-
-					if (_strUseSkill.Contains("Exotic"))
-						strSpec = DisplayNameShort;
-				}
-
-				// Locate the Active Skill to be used.
-				string strShownSpec = null;
-				Skill objSkill = new Skill(_objCharacter);
-				foreach (Skill objCharacterSkill in _objCharacter.Skills)
-				{
-					if (!objCharacterSkill.KnowledgeSkill && objCharacterSkill.Name == strSkill)
-					{
-						if (strSpec == "" || objCharacterSkill.Specialization == strSpec || objCharacterSkill.Specialization == (strShownSpec ?? (strShownSpec = ShownSpec(strSkill, strSpec))))
-						{
-							objSkill = objCharacterSkill;
-							break;
-						}
-					}
-				}
-
-				// The skill may be missing: its translated name comes from the key, not from objSkill.
-				strReturn = new Skill(_objCharacter) { Name = strSkill }.DisplayName + " (" + objSkill.TotalRating + ")";
+				string strReturn = ShownSkill(strSkill) + " (" + objSkill.TotalRating + ")";
 
 				int intSmartlinkBonus = 0;
 				// Determine if the Weapon has Smartgun.

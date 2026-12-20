@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2609,6 +2609,10 @@
 				<pointsperlevel>0.25</pointsperlevel>
 				<rating>4</rating>
 				<totalpoints>1.000</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SM</source>
 				<source_english>SM</source_english>
 				<page>175</page>
@@ -2632,6 +2636,10 @@
 				<pointsperlevel>1</pointsperlevel>
 				<rating>0</rating>
 				<totalpoints>1.0</totalpoints>
+				<levels>False</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>195</page>
@@ -2649,6 +2657,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>1.00</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>196</page>
@@ -2672,6 +2684,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>1.00</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>197</page>
@@ -2695,6 +2711,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>2</rating>
 				<totalpoints>1.00</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>SR4</source>
 				<source_english>SR4</source_english>
 				<page>197</page>
@@ -2717,6 +2737,10 @@
 				<pointsperlevel>0.5</pointsperlevel>
 				<rating>1</rating>
 				<totalpoints>0.50</totalpoints>
+				<levels>True</levels>
+				<maxlevel>0</maxlevel>
+				<discountadeptway>False</discountadeptway>
+				<discountgeas>False</discountgeas>
 				<source>WA</source>
 				<source_english>WA</source_english>
 				<page>15</page>
@@ -2724,6 +2748,7 @@
 				<notes />
 			</power>
 		</powers>
+		<foci />
 		<spirits />
 		<techprograms />
 		<martialarts />

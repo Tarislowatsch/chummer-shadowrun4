@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -46,15 +46,15 @@ exactly one.
   the same item have different ids. For exceptions, see below.
 - **`parentguid`** is the `guid` of the entry this one is in, such as the weapon
   of an accessory. It is empty for an entry directly on the character.
-- **No `guid`**: `attribute`, `skill`, `contact`, `spirit`, `martialart` and
-  `improvement`.
-  `martialartadvantage` and `expense` have a `guid` but no `parentguid`.
+- **No `guid`**: `attribute`, `skill`, `contact`, `spirit`, `martialart`, `focus`
+  and `improvement`.
+  `martialartadvantage`, `stackedfocus` and `expense` have a `guid` but no `parentguid`.
 - **`sourceid`** is the key of the entry in the data files, see below. It is
   empty for an entry the data files do not have, such as a spell, a lifestyle or
   a natural weapon the user built. That holds even if it has the name of an
   entry in the data files.
-- **No `sourceid`**: `attribute`, `skill`, `contact`, `spirit`, `improvement` and
-  `expense`.
+- **No `sourceid`**: `attribute`, `skill`, `contact`, `spirit`, `focus`,
+  `stackedfocus`, `improvement` and `expense`.
 - **English next to translated.** A translated field gets its English value in
   a second element with the suffix `_english` right after it, such as `name` and
   `name_english`. It holds the text or code of the data files, so it is the same
@@ -169,6 +169,42 @@ is rounded up.
   `total`.
 - **The power points of a free spirit** are not in the print.
 
+These elements of a `power` explain its `totalpoints`:
+
+| Element | Meaning |
+| --- | --- |
+| `levels` | `False` for a power that is bought once. Its `rating` is then `0`, but it counts as 1 |
+| `maxlevel` | highest `rating`, `0` when only the Magic attribute limits it or the power has no levels |
+| `discountadeptway` | `True` if the power costs 25 % less for the way of the adept |
+| `discountgeas` | `True` if the power costs 25 % less for a geas |
+
+`totalpoints = rating * pointsperlevel * (1 - discounts)`
+
+- **Both discounts** together are 50 %.
+- **A power that raises an attribute** can cost more, such as `Improved Physical
+  Attribute`: each level above the natural maximum of the attribute counts twice.
+  `Improved Reflexes` is an exception and never does.
+
+## Foci
+
+`foci` in `character` lists the bonded foci as `focus` and all stacked foci, bonded or
+not, as `stackedfocus`. A focus that is neither is a `gear` only.
+
+| Element | Meaning |
+| --- | --- |
+| `gearguid` | `guid` of its `gear` in the print, which has the name and the cost |
+| `rating` | the Force, for a stack the sum of its foci |
+| `bonded` in `stackedfocus` | whether the stack is bonded |
+| `gears` in `stackedfocus` | the foci in the stack, which are not in the `gears` of the character |
+
+- **Do not use `bonded` of a `gear` in a stack.** It is `True` even if the stack is not
+  bonded, and `name` has the addition `Bonded Foci`. The `gear` of the stack
+  itself always has `False`.
+- **The cost of the stack** includes its foci.
+- **What a focus is for** is in its `gear`: the spell category in `name_english`, such as
+  `Sustaining Focus (Health)`, the weapon of a `Weapon Focus` in `extra_english`. That
+  is a text the user typed, and it can be empty. No focus names a single spell.
+
 ## Ammunition of a weapon
 
 `ammooptions` holds the parts of `ammo_english`, one `ammooption` per way to feed
@@ -214,6 +250,18 @@ The user can switch each of them off.
   counts like any other, but `cost` leaves it out, and so does `ammo` for
   `Additional Clip`.
 - **`installed` of any other weapon** is `True`.
+
+## Skill of a weapon
+
+`skill` in `weapon` is the name of the active skill `dicepool` is made from. The
+character may not have it.
+
+- **`useskill`** is the skill the data files name for this weapon. It is empty for most
+  weapons, then the category decides. `skill` already takes it into account.
+- **`Exotic Melee Weapon` and `Exotic Ranged Weapon`** are several skills, told apart by
+  their specialization. It has to be the `name` of the weapon, or `Flamethrowers` or
+  `Laser Weapons` for a weapon of that kind.
+- **A weapon on a vehicle** has the skill for using it by hand, not `Gunnery`.
 
 ## Spells
 
@@ -533,7 +581,7 @@ Exceptions:
 | `EdgeUse` | `edgeuse`, the Edge spent right now |
 | `MutantCritter` | empty |
 | `Cyberzombie` | `Cyberzombie Attributes` or `Cyberzombie Qualities` |
-| `StackedFocus` | the stack, which is not in the print |
+| `StackedFocus` | a `stackedfocus` |
 | `AttributeLoss` | `Attribute Loss` |
 | `Custom` | the name the user gave the improvement |
 
@@ -698,3 +746,4 @@ loaded with this gear, also unchanged.
 | 8 | `bonus` in `armor`, `armormod`, `cyberware`, `gear`, `power`, `critterpower`, `metamagic` and the `mod` of a vehicle, `installed` in that `mod`, `weaponbonus` in `gear` |
 | 9 | `installed` in `weapon`, `accessory` and `weaponmod` |
 | 10 | `essence` and `powerpoints` in `character`, `esscost` in `cyberware` |
+| 11 | `foci` in `character`, `levels`, `maxlevel`, `discountadeptway` and `discountgeas` in `power`, `skill` and `useskill` in `weapon` |

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2642,6 +2642,7 @@
 		<contacts />
 		<spells />
 		<powers />
+		<foci />
 		<spirits />
 		<techprograms />
 		<martialarts />
@@ -2840,6 +2841,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
+				<skill>Unarmed Combat</skill>
+				<skill_english>Unarmed Combat</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -2901,6 +2905,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
+				<skill>Throwing Weapons</skill>
+				<skill_english>Throwing Weapons</skill_english>
+				<useskill>Throwing Weapons</useskill>
 				<notes />
 			</weapon>
 			<weapon>
@@ -2962,6 +2969,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>8</dicepool>
+				<skill>Throwing Weapons</skill>
+				<skill_english>Throwing Weapons</skill_english>
+				<useskill>Throwing Weapons</useskill>
 				<notes />
 			</weapon>
 			<weapon>
@@ -3115,6 +3125,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>10</dicepool>
+				<skill>Heavy Weapons</skill>
+				<skill_english>Heavy Weapons</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3270,6 +3283,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>12</dicepool>
+				<skill>Longarms</skill>
+				<skill_english>Longarms</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 			<weapon>
@@ -3331,6 +3347,9 @@
 				<ammoslot4_guid />
 				<ammoslot4_remaining>0</ammoslot4_remaining>
 				<dicepool>9</dicepool>
+				<skill>Blades</skill>
+				<skill_english>Blades</skill_english>
+				<useskill />
 				<notes />
 			</weapon>
 		</weapons>

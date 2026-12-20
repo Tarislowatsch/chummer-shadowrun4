@@ -50,6 +50,18 @@ namespace Chummer
 			_intRating = Convert.ToInt32(objNode["rating"].InnerText);
 			_guiGearId = Guid.Parse(objNode["gearid"].InnerText);
 		}
+
+		/// <summary>
+		/// Print the object's XML to the XmlWriter.
+		/// </summary>
+		/// <param name="objWriter">XmlTextWriter to write with.</param>
+		public void Print(XmlTextWriter objWriter)
+		{
+			objWriter.WriteStartElement("focus");
+			objWriter.WriteElementString("gearguid", GearId);
+			objWriter.WriteElementString("rating", _intRating.ToString());
+			objWriter.WriteEndElement();
+		}
 		#endregion
 
 		#region Properties
