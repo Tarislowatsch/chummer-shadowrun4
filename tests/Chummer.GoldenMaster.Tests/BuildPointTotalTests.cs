@@ -126,12 +126,12 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// Known defect: each enemy adds the sum so far, not its own points. Three of 18 BP should lose nothing.
+		// Enemies of 6 BP each against the limit of 35 BP.
 		[Theory]
 		[InlineData(2, 0)]
-		[InlineData(3, 1)]
-		[InlineData(4, 25)]
-		public void SeveralEnemiesReachTheRefundLimitTooEarly(int enemies, int lost)
+		[InlineData(5, 0)]
+		[InlineData(6, 1)]
+		public void EveryEnemyCountsOnceTowardsTheRefundLimit(int enemies, int lost)
 		{
 			Action<Character> probe = character =>
 			{
