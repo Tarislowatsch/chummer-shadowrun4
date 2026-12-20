@@ -44,7 +44,8 @@ namespace Chummer.Tests.Consumption.Fields
 		[Fact]
 		public void AnExternalFieldIsStaleOnceReadOrGone()
 		{
-			XmlDocument document = Xml.Parse("<chummer><armors><armor><formfitting /><name>A</name></armor></armors></chummer>");
+			XmlDocument document = Xml.Parse("<chummer><armors><armor><formfitting />"
+				+ "<name>A</name></armor></armors></chummer>");
 
 			Assert.Equal(new[] { "armor.xml name", "armor.xml gone", "gear.xml formfitting" },
 				FieldReaders.StaleExternalToolFields(

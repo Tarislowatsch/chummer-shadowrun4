@@ -35,15 +35,20 @@ namespace Chummer.Tests.Consumption.Fields
 
 		public static readonly IReadOnlyList<Rule> Rules = new[]
 		{
-			new Rule("armor.xml", "formfitting", @"StartsWith\(""Form-Fitting",
-				entry => Flag("formfitting", entry.Name == "armor" && NameOf(entry).StartsWith("Form-Fitting", StringComparison.Ordinal))),
+			Flag("armor.xml", "formfitting", "Form-Fitting", "armor"),
 			new Rule("gear.xml", "ammofor", @"""Ammunition""\s*&&|\bAmmoCategory\s*[!=]=", AmmoFor),
-			new Rule("gear.xml", "ammocontainer", @"StartsWith\(""Spare Clip",
-				entry => Flag("ammocontainer", entry.Name == "gear" && NameOf(entry).StartsWith("Spare Clip", StringComparison.Ordinal))),
-			new Rule("weapons.xml", "smartlink", @"StartsWith\(""Smartgun System",
-				entry => Flag("smartlink", (entry.Name == "accessory" || entry.Name == "mod")
-					&& NameOf(entry).StartsWith("Smartgun System", StringComparison.Ordinal))),
+			Flag("gear.xml", "ammocontainer", "Spare Clip", "gear"),
+			Flag("weapons.xml", "smartlink", "Smartgun System", "accessory", "mod"),
 		};
+
+		// - an empty field on every entry of these tags whose name starts with the prefix
+		private static Rule Flag(string file, string field, string prefix, params string[] tags)
+		{
+			return new Rule(file, field, @"StartsWith\(""" + Regex.Escape(prefix),
+				entry => tags.Contains(entry.Name) && NameOf(entry).StartsWith(prefix, StringComparison.Ordinal)
+					? "<" + field + " />"
+					: null);
+		}
 
 		// - the getter decides what the categories in ammofor are compared with
 		public static readonly IReadOnlyList<string> PortedGetters = new[] { "Weapon.AmmoCategory" };
@@ -77,11 +82,6 @@ namespace Chummer.Tests.Consumption.Fields
 			}
 		}
 
-		private static string Flag(string field, bool applies)
-		{
-			return applies ? "<" + field + " />" : null;
-		}
-
 		private static string NameOf(XmlElement entry)
 		{
 			return entry["name"]?.InnerText ?? "";
@@ -97,7 +97,8 @@ namespace Chummer.Tests.Consumption.Fields
 		public static IEnumerable<string> MismatchesIn(Rule rule, string label, XmlDocument document)
 		{
 			return EntriesIn(document)
-				.Select(entry => (Entry: entry, Expected: rule.Expected(entry) ?? "nothing", Actual: FieldOf(rule, entry) ?? "nothing"))
+				.Select(entry => (Entry: entry, Expected: rule.Expected(entry) ?? "nothing",
+					Actual: FieldOf(rule, entry) ?? "nothing"))
 				.Where(found => found.Expected != found.Actual)
 				.Select(found => label + " " + found.Entry.Name + " " + NameOf(found.Entry)
 					+ ": expected " + found.Expected + ", found " + found.Actual);
@@ -110,7 +111,8 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		// - "field | Class.Member" -> number and hash of the lines that apply the rule there
-		public static IReadOnlyDictionary<string, string> CodeSites(IEnumerable<Rule> rules, IEnumerable<SourceLines> sources)
+		public static IReadOnlyDictionary<string, string> CodeSites(IEnumerable<Rule> rules,
+			IEnumerable<SourceLines> sources)
 		{
 			SourceLines[] files = sources.ToArray();
 			return rules.SelectMany(rule => files.SelectMany(source => SitesIn(rule, source)))

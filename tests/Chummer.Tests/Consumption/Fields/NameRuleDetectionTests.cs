@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Xml;
 using Chummer.Tests.Kernel;
 using Xunit;
 
@@ -39,10 +40,10 @@ namespace Chummer.Tests.Consumption.Fields
 		public void AFieldMatchesOnlyWhatTheRuleSelects(string field, string tag, string name, string content, bool matches)
 		{
 			NameRules.Rule rule = NameRules.Rules.Single(candidate => candidate.Field == field);
-			string entry = "<" + tag + "><name>" + name + "</name>" + content + "</" + tag + ">";
+			XmlDocument document = Xml.Parse("<chummer><items><" + tag + "><name>" + name + "</name>"
+				+ content + "</" + tag + "></items></chummer>");
 
-			Assert.Equal(matches ? 0 : 1,
-				NameRules.MismatchesIn(rule, "test.xml", Xml.Parse("<chummer><items>" + entry + "</items></chummer>")).Count());
+			Assert.Equal(matches ? 0 : 1, NameRules.MismatchesIn(rule, "test.xml", document).Count());
 		}
 
 		[Fact]
@@ -60,7 +61,8 @@ namespace Chummer.Tests.Consumption.Fields
 
 		private static IReadOnlyDictionary<string, string> SitesOf(params string[] lines)
 		{
-			string[] source = new[] { "public class Person", "{", "public int Rating", "{" }.Concat(lines).Concat(new[] { "}", "}" }).ToArray();
+			string[] source = new[] { "public class Person", "{", "public int Rating", "{" }
+				.Concat(lines).Concat(new[] { "}", "}" }).ToArray();
 			return NameRules.CodeSites(NameRules.Rules, new[] { SourceLines.Of(source) });
 		}
 	}

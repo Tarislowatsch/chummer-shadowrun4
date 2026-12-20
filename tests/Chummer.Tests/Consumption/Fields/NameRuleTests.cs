@@ -50,7 +50,8 @@ namespace Chummer.Tests.Consumption.Fields
 		public void EveryAmmunitionNamesADeclaredWeaponCategory()
 		{
 			string[] declared = Xml.Load(DataPaths.FilesWithPacks("weapons.xml").First())
-				.SelectNodes("/chummer/categories/category").Cast<XmlNode>().Select(category => category.InnerText).ToArray();
+				.SelectNodes("/chummer/categories/category").Cast<XmlNode>()
+				.Select(category => category.InnerText).ToArray();
 
 			FailureReport.AssertNone("These categories are not in weapons.xml",
 				DataPaths.FilesWithPacks("gear.xml")
