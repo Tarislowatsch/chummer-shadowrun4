@@ -98,8 +98,7 @@ namespace Chummer.GoldenMaster.Tests
 			XmlDocument print = new XmlDocument();
 			print.LoadXml(Fixtures.PrintLoaded(character));
 
-			XmlDocument export = new XmlDocument();
-			export.LoadXml(ExportStylesheet.Transform(Path.Combine(Fixtures.RepoRoot, "Chummer", "export", "Squad Manager.xsl"), print));
+			XmlDocument export = PrintContractTests.ToSquadManager(print);
 
 			Assert.Equal(expected, string.Join(" ", new[] { "DV", "AP", "ChangeDamage", "Damage" }.Select(field =>
 				export.SelectSingleNode("//*[local-name() = 'Ammunition']/*[local-name() = '" + field + "']")?.InnerText)));

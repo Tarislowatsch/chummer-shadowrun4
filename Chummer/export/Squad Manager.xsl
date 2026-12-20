@@ -196,18 +196,13 @@
 					</Resonance>
 				</xsl:if>
 				<Essence>
-					<xsl:choose>
-						<xsl:when test="string-length(totaless) &gt; 0 and number(translate(totaless, ',', '.')) = number(translate(totaless, ',', '.'))">
-							<xsl:value-of select="number(translate(totaless, ',', '.'))"/>
-						</xsl:when>
-						<xsl:otherwise>6</xsl:otherwise>
-					</xsl:choose>
+					<xsl:value-of select="number(translate(essence/total, ',', '.'))"/>
 				</Essence>
 				<Edge>
 					<xsl:value-of select="attributes/attribute[name = 'EDG']/total"/>
 				</Edge>
 				<Passes>
-					<xsl:value-of select="1 + sum(improvements/improvement[improvementttype = 'InitiativePass' and unique = 'initiativepass']/val)"/>
+					<xsl:value-of select="ip/total"/>
 				</Passes>
 				<CurrentPhysicalDamage>
 					<xsl:value-of select="physicalcmfilled"/>

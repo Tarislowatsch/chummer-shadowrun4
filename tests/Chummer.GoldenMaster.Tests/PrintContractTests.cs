@@ -212,7 +212,6 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void TheSquadManagerGetsOneNumberAsResponse()
 		{
-			string stylesheet = Path.Combine(Fixtures.RepoRoot, "Chummer", "export", "Squad Manager.xsl");
 			List<string> personas = new List<string>();
 			foreach (string file in Baselines.Files(Fixtures.Baseline))
 			{
@@ -220,14 +219,48 @@ namespace Chummer.GoldenMaster.Tests
 				if (print.SelectSingleNode("//gear[ispersona = 'True']") == null)
 					continue;
 
-				XmlDocument export = new XmlDocument();
-				export.LoadXml(ExportStylesheet.Transform(stylesheet, print));
+				XmlDocument export = ToSquadManager(print);
 				string expected = print.SelectSingleNode("//gear[ispersona = 'True']/response").InnerText.Split(' ')[0];
 				Assert.Equal(expected, export.SelectSingleNode("//*[local-name() = 'Commlink'][@Name = 'Living Persona']/*[local-name() = 'Response']").InnerText);
 				personas.Add(file);
 			}
 
 			Assert.NotEmpty(personas);
+		}
+
+		// - the German prints write the Essence with a comma
+		[Fact]
+		public void TheSquadManagerGetsTheEssenceAndThePasses()
+		{
+			HashSet<string> values = new HashSet<string>();
+			foreach (CultureInfo culture in new[] { Fixtures.Baseline, Fixtures.German })
+			{
+				foreach (string file in Baselines.Files(culture))
+				{
+					XmlDocument print = Read(file, culture);
+					XmlNode character = print.SelectSingleNode("/characters/character");
+					XmlDocument export = ToSquadManager(print);
+
+					decimal essence = decimal.Parse(character["essence"]["total"].InnerText, culture);
+					string expected = essence.ToString("0.####", CultureInfo.InvariantCulture) + " " + character["ip"]["total"].InnerText;
+					Assert.True(expected == Text(export, "Essence") + " " + Text(export, "Passes"), file + ": " + expected);
+					values.Add(expected);
+				}
+			}
+
+			Assert.True(values.Count > 50, "Only " + values.Count + " different pairs");
+		}
+
+		private static string Text(XmlDocument export, string field)
+		{
+			return export.SelectSingleNode("//*[local-name() = '" + field + "']").InnerText;
+		}
+
+		internal static XmlDocument ToSquadManager(XmlDocument print)
+		{
+			XmlDocument export = new XmlDocument();
+			export.LoadXml(ExportStylesheet.Transform(Path.Combine(Fixtures.RepoRoot, "Chummer", "export", "Squad Manager.xsl"), print));
+			return export;
 		}
 
 		[Fact]
@@ -295,8 +328,13 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static XmlDocument Read(string file)
 		{
+			return Read(file, Fixtures.Baseline);
+		}
+
+		private static XmlDocument Read(string file, CultureInfo culture)
+		{
 			XmlDocument document = new XmlDocument();
-			document.Load(Path.Combine(Baselines.Root, Fixtures.Baseline.Name, file));
+			document.Load(Path.Combine(Baselines.Root, culture.Name, file));
 			return document;
 		}
 
