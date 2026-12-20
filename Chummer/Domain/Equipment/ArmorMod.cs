@@ -282,6 +282,7 @@ namespace Chummer
 			objWriter.WriteElementString("included", _blnIncludedInArmor.ToString());
 			objWriter.WriteElementString("equipped", _blnEquipped.ToString());
 			PrintExtra(objWriter, _strExtra);
+			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

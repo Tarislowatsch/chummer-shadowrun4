@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2661,6 +2661,12 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name>REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -2775,9 +2781,20 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<armor>
+								<b>Rating</b>
+								<i>Rating</i>
+							</armor>
+						</bonus>
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<conditionmonitor>
+						<physical>1</physical>
+					</conditionmonitor>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>

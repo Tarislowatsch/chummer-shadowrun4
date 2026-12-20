@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2601,6 +2601,12 @@
 				<source_english>SM</source_english>
 				<page>175</page>
 				<page_english>175</page_english>
+				<bonus>
+					<skillgroup>
+						<name>Animal Husbandry</name>
+						<bonus>Rating</bonus>
+					</skillgroup>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2635,6 +2641,12 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<selectskill skillcategory="Combat Active">
+						<val>Rating</val>
+						<applytorating>yes</applytorating>
+					</selectskill>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2652,6 +2664,12 @@
 				<source_english>SR4</source_english>
 				<page>197</page>
 				<page_english>197</page_english>
+				<bonus>
+					<armor>
+						<b>Rating</b>
+						<i>Rating</i>
+					</armor>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2669,6 +2687,11 @@
 				<source_english>SR4</source_english>
 				<page>197</page>
 				<page_english>197</page_english>
+				<bonus>
+					<conditionmonitor>
+						<thresholdoffset>Rating</thresholdoffset>
+					</conditionmonitor>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -3021,6 +3044,9 @@
 				<source_english>RW</source_english>
 				<page>204</page>
 				<page_english>204</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3069,6 +3095,9 @@
 				<source_english>RW</source_english>
 				<page>212</page>
 				<page_english>212</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3141,6 +3170,9 @@
 				<source_english>RW</source_english>
 				<page>206</page>
 				<page_english>206</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3189,6 +3221,9 @@
 				<source_english>RW</source_english>
 				<page>219</page>
 				<page_english>219</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3213,6 +3248,9 @@
 				<source_english>RW</source_english>
 				<page>219</page>
 				<page_english>219</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3237,6 +3275,9 @@
 				<source_english>RW</source_english>
 				<page>219</page>
 				<page_english>219</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -3285,6 +3326,9 @@
 				<source_english>RC</source_english>
 				<page>83</page>
 				<page_english>83</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 		</critterpowers>

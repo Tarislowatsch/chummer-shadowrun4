@@ -129,6 +129,7 @@ namespace Chummer
 				objWriter.WriteElementString("rating", "0");
 			objWriter.WriteElementString("totalpoints", PowerPoints.ToString());
 			PrintSource(objWriter);
+			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

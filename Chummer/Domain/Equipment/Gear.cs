@@ -1006,6 +1006,8 @@ namespace Chummer
 				objWriter.WriteElementString("weaponbonusdamage_english", WeaponBonusDamage(true));
 				objWriter.WriteElementString("weaponbonusap", WeaponBonusAP);
 			}
+			PrintBlock(objWriter, _nodBonus);
+			PrintBlock(objWriter, _nodWeaponBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

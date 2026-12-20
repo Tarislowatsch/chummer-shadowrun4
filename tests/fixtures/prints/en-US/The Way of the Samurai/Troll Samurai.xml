@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -4042,6 +4042,12 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<armor>
+								<b>Rating</b>
+								<i>Rating</i>
+							</armor>
+						</bonus>
 						<notes />
 					</cyberware>
 					<cyberware>
@@ -4103,6 +4109,12 @@
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<conditionmonitor>
+						<physical>1</physical>
+					</conditionmonitor>
+					<selectside />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -4249,6 +4261,12 @@
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<conditionmonitor>
+						<physical>1</physical>
+					</conditionmonitor>
+					<selectside />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -4451,9 +4469,15 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<selectside />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -4483,6 +4507,13 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<armor>
+						<b>1</b>
+						<i>1</i>
+					</armor>
+					<damageresistance>3</damageresistance>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -4542,6 +4573,12 @@
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<conditionmonitor>
+						<physical>1</physical>
+					</conditionmonitor>
+					<selectside />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -4601,6 +4638,12 @@
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<conditionmonitor>
+						<physical>1</physical>
+					</conditionmonitor>
+					<selectside />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -4630,6 +4673,13 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<initiativepass>Rating</initiativepass>
+					<specificattribute>
+						<name precedence="1">REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -4659,6 +4709,12 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<armor>
+						<b>Rating</b>
+						<i>Rating</i>
+					</armor>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>
@@ -4975,6 +5031,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -5012,6 +5071,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selectrestricted />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -5049,6 +5111,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selectrestricted />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -5086,6 +5151,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selectrestricted />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -5311,6 +5379,10 @@
 				<weaponbonusdamage>+1</weaponbonusdamage>
 				<weaponbonusdamage_english>+1</weaponbonusdamage_english>
 				<weaponbonusap>-1</weaponbonusap>
+				<weaponbonus>
+					<ap>-1</ap>
+					<damage>1</damage>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>

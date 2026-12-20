@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2508,6 +2508,13 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<initiativepass>Rating</initiativepass>
+					<specificattribute>
+						<name>REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -2537,6 +2544,12 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<skillgroup>
+						<name>Athletics</name>
+						<bonus>Rating</bonus>
+					</skillgroup>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>

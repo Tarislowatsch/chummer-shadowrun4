@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2737,6 +2737,9 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<matrixinitiativepass>1</matrixinitiativepass>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -2766,6 +2769,13 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<initiativepass>Rating</initiativepass>
+					<specificattribute>
+						<name precedence="1">REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -2851,9 +2861,22 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<movementpercent>25</movementpercent>
+							<specificskill>
+								<name>Gymnastics</name>
+								<bonus>1</bonus>
+							</specificskill>
+						</bonus>
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<conditionmonitor>
+						<physical>1</physical>
+					</conditionmonitor>
+					<selectside />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -2939,9 +2962,22 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<movementpercent>25</movementpercent>
+							<specificskill>
+								<name>Gymnastics</name>
+								<bonus>1</bonus>
+							</specificskill>
+						</bonus>
 						<notes />
 					</cyberware>
 				</children>
+				<bonus>
+					<conditionmonitor>
+						<physical>1</physical>
+					</conditionmonitor>
+					<selectside />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3182,6 +3218,10 @@
 				<weaponbonusdamage>+1</weaponbonusdamage>
 				<weaponbonusdamage_english>+1</weaponbonusdamage_english>
 				<weaponbonusap>-1</weaponbonusap>
+				<weaponbonus>
+					<ap>-1</ap>
+					<damage>1</damage>
+				</weaponbonus>
 				<notes />
 			</gear>
 		</gears>

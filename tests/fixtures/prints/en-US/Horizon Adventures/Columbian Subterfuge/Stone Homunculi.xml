@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Spirit of Fire</metatype>
 		<metatype_english>Spirit of Fire</metatype_english>
@@ -2569,6 +2569,9 @@
 				<source_english>RW</source_english>
 				<page>210</page>
 				<page_english>210</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -2689,6 +2692,9 @@
 				<source_english>RW</source_english>
 				<page>219</page>
 				<page_english>219</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -2713,6 +2719,11 @@
 				<source_english>RW</source_english>
 				<page>204</page>
 				<page_english>204</page_english>
+				<bonus>
+					<armor>
+						<b>Rating</b>
+					</armor>
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -2737,6 +2748,11 @@
 				<source_english>RW</source_english>
 				<page>204</page>
 				<page_english>204</page_english>
+				<bonus>
+					<armor>
+						<i>Rating</i>
+					</armor>
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>
@@ -2761,6 +2777,9 @@
 				<source_english>RW</source_english>
 				<page>206</page>
 				<page_english>206</page_english>
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</critterpower>
 			<critterpower>

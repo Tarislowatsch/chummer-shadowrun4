@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2915,6 +2915,9 @@
 						<page>333</page>
 						<page_english>333</page_english>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</gear>
 					<gear>
@@ -3772,6 +3775,9 @@
 						<location />
 						<improvementsource>Cyberware</improvementsource>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</cyberware>
 					<cyberware>
@@ -3833,6 +3839,9 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<skillsoftaccess />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3862,6 +3871,9 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<skillwire>Rating</skillwire>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3891,6 +3903,12 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name precedence="1">REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>
@@ -4075,6 +4093,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4187,6 +4208,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4299,6 +4323,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4411,6 +4438,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4523,6 +4553,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4635,6 +4668,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4747,6 +4783,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4859,6 +4898,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -5048,6 +5090,11 @@
 						<page>328</page>
 						<page_english>328</page_english>
 						<children />
+						<bonus>
+							<matrixinitiative>1</matrixinitiative>
+							<matrixinitiativepass>2</matrixinitiativepass>
+							<skillsoftaccess />
+						</bonus>
 						<notes />
 					</gear>
 				</children>

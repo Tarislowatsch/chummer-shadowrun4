@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2358,6 +2358,14 @@
 				<source_english>SR4</source_english>
 				<page>195</page>
 				<page_english>195</page_english>
+				<bonus>
+					<selectattribute>
+						<attribute>AGI</attribute>
+						<attribute>BOD</attribute>
+						<attribute>REA</attribute>
+						<attribute>STR</attribute>
+					</selectattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2409,6 +2417,9 @@
 				<source_english>SR4</source_english>
 				<page>195</page>
 				<page_english>195</page_english>
+				<bonus>
+					<unarmeddv>Rating</unarmeddv>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2426,6 +2437,16 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<selectattribute>
+						<attribute>BOD</attribute>
+						<attribute>AGI</attribute>
+						<attribute>REA</attribute>
+						<attribute>STR</attribute>
+						<val>Rating</val>
+						<affectbase>yes</affectbase>
+					</selectattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2443,6 +2464,13 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<initiativepass>2</initiativepass>
+					<specificattribute>
+						<name precedence="0">REA</name>
+						<val>2</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2460,6 +2488,9 @@
 				<source_english>SR4</source_english>
 				<page>196</page>
 				<page_english>196</page_english>
+				<bonus>
+					<unarmeddvphysical />
+				</bonus>
 				<notes />
 			</power>
 			<power>
@@ -2608,6 +2639,13 @@
 						<equipped>True</equipped>
 						<extra />
 						<extra_english />
+						<bonus>
+							<armorencumbrancepenalty>-Rating</armorencumbrancepenalty>
+							<specificskill>
+								<name>Running</name>
+								<bonus>Rating</bonus>
+							</specificskill>
+						</bonus>
 						<notes />
 					</armormod>
 					<armormod>
@@ -2837,6 +2875,9 @@
 						<page>333</page>
 						<page_english>333</page_english>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</gear>
 					<gear>
@@ -3469,6 +3510,9 @@
 								<page>333</page>
 								<page_english>333</page_english>
 								<children />
+								<bonus>
+									<smartlink />
+								</bonus>
 								<notes />
 							</gear>
 							<gear>
@@ -4206,6 +4250,9 @@
 						<page>333</page>
 						<page_english>333</page_english>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</gear>
 					<gear>
@@ -4693,6 +4740,9 @@
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
 				<weaponbonusap>-4</weaponbonusap>
+				<weaponbonus>
+					<ap>-4</ap>
+				</weaponbonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4733,6 +4783,9 @@
 				<weaponbonusdamage>+0</weaponbonusdamage>
 				<weaponbonusdamage_english>+0</weaponbonusdamage_english>
 				<weaponbonusap>+2</weaponbonusap>
+				<weaponbonus>
+					<ap>2</ap>
+				</weaponbonus>
 				<notes />
 			</gear>
 		</gears>

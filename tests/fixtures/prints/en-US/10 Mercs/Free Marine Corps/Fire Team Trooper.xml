@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2465,6 +2465,13 @@
 						<equipped>True</equipped>
 						<extra />
 						<extra_english />
+						<bonus>
+							<armorencumbrancepenalty>-Rating</armorencumbrancepenalty>
+							<specificskill>
+								<name>Running</name>
+								<bonus>Rating</bonus>
+							</specificskill>
+						</bonus>
 						<notes />
 					</armormod>
 					<armormod>
@@ -2694,6 +2701,9 @@
 						<page>333</page>
 						<page_english>333</page_english>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</gear>
 					<gear>
@@ -3266,6 +3276,9 @@
 								<page>333</page>
 								<page_english>333</page_english>
 								<children />
+								<bonus>
+									<smartlink />
+								</bonus>
 								<notes />
 							</gear>
 							<gear>
@@ -3472,6 +3485,9 @@
 								<page>333</page>
 								<page_english>333</page_english>
 								<children />
+								<bonus>
+									<smartlink />
+								</bonus>
 								<notes />
 							</gear>
 							<gear>
@@ -4552,6 +4568,9 @@
 						<page>333</page>
 						<page_english>333</page_english>
 						<children />
+						<bonus>
+							<smartlink />
+						</bonus>
 						<notes />
 					</gear>
 					<gear>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2742,6 +2742,9 @@
 				<extra />
 				<extra_english />
 				<location />
+				<bonus>
+					<concealability>-2</concealability>
+				</bonus>
 				<notes />
 			</armor>
 		</armors>
@@ -3421,6 +3424,9 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<skillsoftaccess />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3450,6 +3456,11 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<skillarticulation>
+						<bonus>1</bonus>
+					</skillarticulation>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3479,6 +3490,19 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<initiativepass>Rating</initiativepass>
+					<skillwire>FixedValues(2,4,5)</skillwire>
+					<specificattribute>
+						<name precedence="1">REA</name>
+						<val>2 * Rating</val>
+					</specificattribute>
+					<specificskill>
+						<name>Dodge</name>
+						<bonus>Rating</bonus>
+						<applytorating>yes</applytorating>
+					</specificskill>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3508,6 +3532,16 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name>AGI</name>
+						<val>Rating</val>
+					</specificattribute>
+					<specificattribute>
+						<name>STR</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3537,6 +3571,12 @@
 				<location>Blades</location>
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<selectskill excludecategory="Magical Active,Resonance Active,Social Active,Technical Active,Vechicle Active">
+						<val>1</val>
+						<applytorating>yes</applytorating>
+					</selectskill>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3566,6 +3606,9 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<smartlink />
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3624,6 +3667,12 @@
 				<location />
 				<improvementsource>Bioware</improvementsource>
 				<children />
+				<bonus>
+					<skillgroup>
+						<name>Athletics</name>
+						<bonus>Rating</bonus>
+					</skillgroup>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>
@@ -3916,6 +3965,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4028,6 +4080,9 @@
 						<notes />
 					</gear>
 				</children>
+				<bonus>
+					<selectskill />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4102,6 +4157,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selectweapon />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4139,6 +4197,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selectweapon />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4176,6 +4237,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selectweapon />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4852,6 +4916,9 @@
 				<page>332</page>
 				<page_english>332</page_english>
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -4999,6 +5066,9 @@
 								<notes />
 							</gear>
 						</children>
+						<bonus>
+							<selectskill />
+						</bonus>
 						<notes />
 					</gear>
 					<gear>
@@ -5111,6 +5181,9 @@
 								<notes />
 							</gear>
 						</children>
+						<bonus>
+							<selectskill />
+						</bonus>
 						<notes />
 					</gear>
 				</children>

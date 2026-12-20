@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -3341,6 +3341,10 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<matrixinitiative>1</matrixinitiative>
+					<matrixinitiativepass>2</matrixinitiativepass>
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3415,6 +3419,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3452,6 +3459,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3489,6 +3499,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3526,6 +3539,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>

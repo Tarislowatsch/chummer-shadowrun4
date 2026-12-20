@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -3021,6 +3021,12 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name>REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 		</cyberwares>
@@ -3283,6 +3289,10 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<matrixinitiative>1</matrixinitiative>
+					<matrixinitiativepass>2</matrixinitiativepass>
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3505,6 +3515,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3542,6 +3555,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3579,6 +3595,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3616,6 +3635,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3653,6 +3675,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3690,6 +3715,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3727,6 +3755,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3934,6 +3965,7 @@
 						<page />
 						<page_english />
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -3998,6 +4030,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4062,8 +4095,14 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
+						<bonus>
+							<speed>-.5</speed>
+							<accel>-.5</accel>
+							<handling>1</handling>
+						</bonus>
 						<notes />
 					</mod>
 					<mod>
@@ -4086,6 +4125,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons>
 							<weapon>
 								<guid>258d68e5-708e-4d12-a774-1bc010bfb96f</guid>
@@ -4204,6 +4244,7 @@
 						<page />
 						<page_english />
 						<included>False</included>
+						<installed>True</installed>
 						<weapons>
 							<weapon>
 								<guid>be799d9c-27b5-4dec-80b0-d8017fbba018</guid>
@@ -4362,6 +4403,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4386,6 +4428,7 @@
 						<page />
 						<page_english />
 						<included>False</included>
+						<installed>True</installed>
 						<weapons>
 							<weapon>
 								<guid>123bfaf0-61de-441e-b649-0b8d9e156068</guid>
@@ -4579,6 +4622,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4603,6 +4647,7 @@
 						<page />
 						<page_english />
 						<included>False</included>
+						<installed>True</installed>
 						<weapons>
 							<weapon>
 								<guid>81d2bdff-b47f-4829-9027-88e9f0ed5455</guid>
@@ -4796,6 +4841,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4860,6 +4906,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />

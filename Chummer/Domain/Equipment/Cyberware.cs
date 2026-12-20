@@ -615,6 +615,7 @@ namespace Chummer
 				objChild.Print(objWriter, InternalId);
 			}
 			objWriter.WriteEndElement();
+			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}

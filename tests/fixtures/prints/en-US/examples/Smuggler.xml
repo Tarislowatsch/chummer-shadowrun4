@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="7" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="8" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3100,6 +3100,12 @@
 				<location />
 				<improvementsource>Cyberware</improvementsource>
 				<children />
+				<bonus>
+					<specificattribute>
+						<name>REA</name>
+						<val>Rating</val>
+					</specificattribute>
+				</bonus>
 				<notes />
 			</cyberware>
 			<cyberware>
@@ -3394,6 +3400,10 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<matrixinitiative>1</matrixinitiative>
+					<matrixinitiativepass>2</matrixinitiativepass>
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3690,6 +3700,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3727,6 +3740,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3764,6 +3780,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3801,6 +3820,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3838,6 +3860,9 @@
 				<page />
 				<page_english />
 				<children />
+				<bonus>
+					<selecttext />
+				</bonus>
 				<notes />
 			</gear>
 			<gear>
@@ -3934,6 +3959,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -3958,6 +3984,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -3982,6 +4009,7 @@
 						<page />
 						<page_english />
 						<included>True</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4006,6 +4034,7 @@
 						<page>348</page>
 						<page_english>348</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4030,6 +4059,7 @@
 						<page>105</page>
 						<page_english>105</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4054,6 +4084,7 @@
 						<page>232</page>
 						<page_english>232</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4078,6 +4109,7 @@
 						<page>222</page>
 						<page_english>222</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4102,6 +4134,7 @@
 						<page>222</page>
 						<page_english>222</page_english>
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4166,6 +4199,7 @@
 						<page />
 						<page_english />
 						<included>False</included>
+						<installed>True</installed>
 						<weapons />
 						<cyberwares />
 						<notes />
@@ -4190,6 +4224,7 @@
 						<page />
 						<page_english />
 						<included>False</included>
+						<installed>True</installed>
 						<weapons>
 							<weapon>
 								<guid>0c56fd0e-d7a9-4567-a1b9-480d10746faf</guid>

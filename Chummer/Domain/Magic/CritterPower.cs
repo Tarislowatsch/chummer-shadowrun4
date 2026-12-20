@@ -153,6 +153,7 @@ namespace Chummer
 			objWriter.WriteTranslated("range", DisplayRange, _strRange);
 			objWriter.WriteTranslated("duration", DisplayDuration, _strDuration);
 			PrintSource(objWriter);
+			PrintBlock(objWriter, _nodBonus);
 			PrintNotes(objWriter);
 			objWriter.WriteEndElement();
 		}
