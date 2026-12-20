@@ -37,7 +37,40 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			new Rule("armor.xml", "formfitting", @"StartsWith\(""Form-Fitting",
 				entry => Flag("formfitting", entry.Name == "armor" && NameOf(entry).StartsWith("Form-Fitting", StringComparison.Ordinal))),
+			new Rule("gear.xml", "ammofor", @"""Ammunition""\s*&&|\bAmmoCategory\s*[!=]=", AmmoFor),
 		};
+
+		// - the getter decides what the categories in ammofor are compared with
+		public static readonly IReadOnlyList<string> PortedGetters = new[] { "Weapon.AmmoCategory" };
+
+		private static string AmmoFor(XmlElement entry)
+		{
+			if (entry["category"]?.InnerText != "Ammunition")
+				return null;
+
+			// - the user picks the category when buying it
+			if (NameOf(entry).StartsWith("Ammo:", StringComparison.Ordinal))
+				return "<ammofor select=\"weaponcategory\" />";
+
+			string category = LauncherFor(NameOf(entry));
+			return category == null ? null : "<ammofor><category>" + category + "</category></ammofor>";
+		}
+
+		private static string LauncherFor(string name)
+		{
+			switch (name.Split(':')[0])
+			{
+				case "Minigrenade":
+					return "Grenade Launchers";
+				case "Missile":
+				case "Rocket":
+					return "Missile Launchers";
+				case "Mortar Round":
+					return "Mortar Launchers";
+				default:
+					return null;
+			}
+		}
 
 		private static string Flag(string field, bool applies)
 		{

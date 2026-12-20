@@ -71,7 +71,15 @@ namespace Chummer.Tests.Consumption.Fields
 			new HashSet<string>(StringComparer.Ordinal)
 			{
 				"armor.xml formfitting",
+				"gear.xml ammofor",
 			};
+
+		// - a pack file shares the fields of its base file
+		public static bool IsForExternalTools(ElementName name)
+		{
+			string baseFile = DataPaths.DataFilesWithPacks.FirstOrDefault(file => file.Label == name.File)?.BaseFileName;
+			return ExternalToolFields.Contains((baseFile ?? name.File) + " " + name.Name);
+		}
 
 		// - the code reads the field by now, or no data file has it
 		public static IEnumerable<string> StaleExternalToolFields(IEnumerable<string> fields,

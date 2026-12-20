@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml;
 using Chummer.Tests.Kernel;
 using Xunit;
 
@@ -24,6 +25,10 @@ namespace Chummer.Tests.Consumption.Fields
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
 				{ "armor.xml <formfitting />", 6 },
+				{ "gear.xml <ammofor select=\"weaponcategory\" />", 45 },
+				{ "gear.xml <ammofor><category>Grenade Launchers</category></ammofor>", 21 },
+				{ "gear.xml <ammofor><category>Missile Launchers</category></ammofor>", 51 },
+				{ "gear.xml <ammofor><category>Mortar Launchers</category></ammofor>", 17 },
 			};
 
 		[Fact]
@@ -39,10 +44,25 @@ namespace Chummer.Tests.Consumption.Fields
 					.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal));
 		}
 
+		[Fact]
+		public void EveryAmmunitionNamesADeclaredWeaponCategory()
+		{
+			string[] declared = Xml.Load(DataPaths.FilesWithPacks("weapons.xml").First())
+				.SelectNodes("/chummer/categories/category").Cast<XmlNode>().Select(category => category.InnerText).ToArray();
+
+			FailureReport.AssertNone("These categories are not in weapons.xml",
+				DataPaths.FilesWithPacks("gear.xml")
+					.SelectMany(path => Xml.Load(path).SelectNodes("//ammofor/category").Cast<XmlNode>())
+					.Select(category => category.InnerText).Distinct().Except(declared).ToArray());
+		}
+
 		// - a changed line can change the rule: compare it with NameRules, then update the hash
 		private static readonly IReadOnlyDictionary<string, string> PinnedCodeSites =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
+				{ "ammofor | Gear.Create", "1 B5127EBEE636303E" },
+				{ "ammofor | frmCareer.cmdReloadVehicleWeapon_Click", "8 4B739CA4CE1F11D5" },
+				{ "ammofor | frmCareer.cmdReloadWeapon_Click", "12 88AB3DAB0C83DE85" },
 				{ "formfitting | Character.BallisticArmorEncumbrance", "1 AA13263AFE84AF07" },
 				{ "formfitting | Character.ImpactArmorEncumbrance", "1 AA13263AFE84AF07" },
 				{ "formfitting | Character.TotalBallisticArmorRating", "1 BA7A800D36585210" },
@@ -55,5 +75,18 @@ namespace Chummer.Tests.Consumption.Fields
 			PinReport.AssertEqual("Code lines that apply a name rule", PinnedCodeSites,
 				NameRules.CodeSites(NameRules.Rules, SourceCorpus.Files.Select(file => file.Source)));
 		}
+
+		[Fact]
+		public void ThePortedGettersAreUnchanged()
+		{
+			PinReport.AssertEqual("Getters behind a name rule", PinnedGetters,
+				SourceMembers.Fingerprints(NameRules.PortedGetters));
+		}
+
+		private static readonly IReadOnlyDictionary<string, string> PinnedGetters =
+			new Dictionary<string, string>(StringComparer.Ordinal)
+			{
+				{ "Weapon.AmmoCategory", "0963955402B3A4B6" },
+			};
 	}
 }

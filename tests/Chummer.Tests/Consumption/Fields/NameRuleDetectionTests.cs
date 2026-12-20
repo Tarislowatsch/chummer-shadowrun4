@@ -7,6 +7,10 @@ namespace Chummer.Tests.Consumption.Fields
 {
 	public class NameRuleDetectionTests
 	{
+		private const string Ammunition = "<category>Ammunition</category>";
+
+		private const string MissileLaunchers = "<ammofor><category>Missile Launchers</category></ammofor>";
+
 		[Theory]
 		[InlineData("formfitting", "armor", "Form-Fitting Shirt", "<formfitting />", true)]
 		[InlineData("formfitting", "armor", "Form-Fitting Shirt", "", false)]
@@ -16,6 +20,15 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("formfitting", "armor", "Form-Fitting Shirt", "<formfitting /><formfitting />", false)]
 		[InlineData("formfitting", "mod", "Form-Fitting Lining", "", true)]
 		[InlineData("formfitting", "mod", "Form-Fitting Lining", "<formfitting />", false)]
+		[InlineData("ammofor", "gear", "Ammo: Ball", Ammunition + "<ammofor select=\"weaponcategory\" />", true)]
+		[InlineData("ammofor", "gear", "Ammo: Ball", Ammunition + "<ammofor />", false)]
+		[InlineData("ammofor", "gear", "Ammo: Ball", "<category>Arrowheads</category>", true)]
+		[InlineData("ammofor", "gear", "Minigrenade: Gas", Ammunition, false)]
+		[InlineData("ammofor", "gear", "Missile: SAM", Ammunition, false)]
+		[InlineData("ammofor", "gear", "Mortar Round: Gas", Ammunition, false)]
+		[InlineData("ammofor", "gear", "Rocket: Zuni", Ammunition + MissileLaunchers, true)]
+		[InlineData("ammofor", "gear", "Mortar Round: Gas", Ammunition + MissileLaunchers, false)]
+		[InlineData("ammofor", "gear", "Gyrojet Rocket: Dart", Ammunition, true)]
 		public void AFieldMatchesOnlyWhatTheRuleSelects(string field, string tag, string name, string content, bool matches)
 		{
 			NameRules.Rule rule = NameRules.Rules.Single(candidate => candidate.Field == field);
