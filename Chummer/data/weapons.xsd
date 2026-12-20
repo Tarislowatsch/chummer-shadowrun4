@@ -113,6 +113,9 @@
 							</xs:sequence>
 						</xs:complexType>
 					</xs:element>
+					<xs:element name="smartlink" minOccurs="0" maxOccurs="1">
+					  <xs:complexType />
+					</xs:element>
                     <xs:element name="source" type="xs:string" minOccurs="1" maxOccurs="1" />
                     <xs:element name="page" type="xs:string" minOccurs="1" maxOccurs="1" />
                   </xs:sequence>
@@ -147,6 +150,9 @@
 					<xs:element name="fullburst" type="xs:integer" minOccurs="0" maxOccurs="1" />
 					<xs:element name="suppressive" type="xs:integer" minOccurs="0" maxOccurs="1" />
 					<xs:element name="rangebonus" type="xs:integer" minOccurs="0" maxOccurs="1" />
+					<xs:element name="smartlink" minOccurs="0" maxOccurs="1">
+					  <xs:complexType />
+					</xs:element>
 					<xs:element name="source" type="xs:string" minOccurs="1" maxOccurs="1" />
                     <xs:element name="page" type="xs:string" minOccurs="1" maxOccurs="1" />
                   </xs:sequence>

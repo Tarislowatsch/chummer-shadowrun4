@@ -32,6 +32,10 @@ namespace Chummer.Tests.Consumption.Fields
 		[InlineData("ammocontainer", "gear", "Spare Clip (Uzi)", Ammunition + "<ammocontainer />", true)]
 		[InlineData("ammocontainer", "gear", "Spare Clip (Uzi)", Ammunition, false)]
 		[InlineData("ammocontainer", "gear", "Ammo Drum/Box", Ammunition, true)]
+		[InlineData("smartlink", "accessory", "Smartgun System, Internal", "<smartlink />", true)]
+		[InlineData("smartlink", "accessory", "Smartgun System, Internal", "", false)]
+		[InlineData("smartlink", "mod", "Smartgun System", "", false)]
+		[InlineData("smartlink", "weapon", "Smartgun System Pistol", "", true)]
 		public void AFieldMatchesOnlyWhatTheRuleSelects(string field, string tag, string name, string content, bool matches)
 		{
 			NameRules.Rule rule = NameRules.Rules.Single(candidate => candidate.Field == field);

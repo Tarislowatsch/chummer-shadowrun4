@@ -230,10 +230,14 @@ does not repeat them: find the entry with its `sourceid`.
 | `formfitting` | `armor.xml` | form-fitting body armor, see [Armor worn together](#armor-worn-together) |
 | `ammocontainer` | `gear.xml` | a clip for ammunition, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
 | `ammofor` | `gear.xml` | the weapons this ammunition can be loaded into, see [Ammunition and weapons](#ammunition-and-weapons) |
+| `smartlink` | `weapons.xml` | an `accessory` or `mod` that makes the weapon a smartgun |
 
 - **The field says what Chummer does**, which can differ from the book.
 - **An entry the user built** has no `sourceid` and so none of these fields.
 - **Custom content** of the user can lack the fields.
+
+- **`smartlink` is not in the `weapon` itself.** A weapon with a smartgun system built
+  in lists the `accessory` or `mod` in its data entry and in the print.
 
 ### Ammunition and weapons
 

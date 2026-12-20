@@ -16299,6 +16299,7 @@
 				<gearcategory>Peripherals</gearcategory>
 				<gearcategory>Vision Enhancements</gearcategory>
 			</allowgear>
+			<smartlink />
 			<source>SR4</source>
 			<page>322</page>
 		</accessory>
@@ -16311,6 +16312,7 @@
 				<gearcategory>Peripherals</gearcategory>
 				<gearcategory>Vision Enhancements</gearcategory>
 			</allowgear>
+			<smartlink />
 			<source>SR4</source>
 			<page>322</page>
 		</accessory>
@@ -16540,6 +16542,7 @@
 			<allowgear>
 				<gearcategory>Peripherals</gearcategory>
 			</allowgear>
+			<smartlink />
 			<source>2050</source>
 			<page>174</page>
 		</accessory>
@@ -17512,6 +17515,7 @@
 			<slots>1</slots>
 			<avail>6R</avail>
 			<cost>Weapon Cost</cost>
+			<smartlink />
 			<source>AR</source>
 			<page>153</page>
 		</mod>

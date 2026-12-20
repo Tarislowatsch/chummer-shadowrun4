@@ -30,6 +30,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "gear.xml <ammofor><category>Grenade Launchers</category></ammofor>", 21 },
 				{ "gear.xml <ammofor><category>Missile Launchers</category></ammofor>", 51 },
 				{ "gear.xml <ammofor><category>Mortar Launchers</category></ammofor>", 17 },
+				{ "weapons.xml <smartlink />", 4 },
 			};
 
 		[Fact]
@@ -69,6 +70,8 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "formfitting | Character.ImpactArmorEncumbrance", "1 AA13263AFE84AF07" },
 				{ "formfitting | Character.TotalBallisticArmorRating", "1 BA7A800D36585210" },
 				{ "formfitting | Character.TotalImpactArmorRating", "1 4681257714A9B31E" },
+				{ "smartlink | Weapon.DicePool", "2 247430A40D2E9D0F" },
+				{ "smartlink | Weapon.DicePoolTooltip", "2 247430A40D2E9D0F" },
 			};
 
 		[Fact]
