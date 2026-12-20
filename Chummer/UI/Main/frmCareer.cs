@@ -21250,26 +21250,13 @@ namespace Chummer
 				objPowerControl.UpdatePointsPerLevel();
 			}
 
-			int intMAG = 0;
-			if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
-			{
-				// If both Adept and Magician are enabled, this is a Mystic Adept, so use the MAG amount assigned to this portion.
-				intMAG = _objCharacter.MAGAdept;
-			}
-			else
-			{
-				// The character is just an Adept, so use the full value.
-				intMAG = _objCharacter.MAG.TotalValue;
-			}
+			int intPowerPoints = _objCharacter.AdeptPowerPoints;
 
-			// Add any Power Point Improvements to MAG.
-			intMAG += _objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptPowerPoints);
-
-			string strRemain = (intMAG - decPowerPoints).ToString();
+			string strRemain = (intPowerPoints - decPowerPoints).ToString();
 			while (strRemain.EndsWith("0") && strRemain.Length > 4)
 				strRemain = strRemain.Substring(0, strRemain.Length - 1);
 
-			lblPowerPoints.Text = String.Format("{1} ({0} " + LanguageManager.Instance.GetString("String_Remaining") + ")", strRemain, intMAG);
+			lblPowerPoints.Text = String.Format("{1} ({0} " + LanguageManager.Instance.GetString("String_Remaining") + ")", strRemain, intPowerPoints);
 		}
 
 		/// <summary>

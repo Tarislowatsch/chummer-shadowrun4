@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -163,6 +163,14 @@
 				<base>2.60</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>3.40</cyberwareloss>
+			<biowareloss>0</biowareloss>
+			<holeloss>0</holeloss>
+			<total>2.60</total>
+		</essence>
 		<armorb>8</armorb>
 		<armori>8</armori>
 		<physicalcm>12</physicalcm>
@@ -2722,6 +2730,15 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>0.5</ess>
+				<esscost>
+					<base>0.5</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8</avail>
 				<avail_english>8</avail_english>
@@ -2754,6 +2771,15 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>2</ess>
+				<esscost>
+					<base>2</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8R</avail>
 				<avail_english>8R</avail_english>
@@ -2790,6 +2816,15 @@
 				<category>Cyberlimb</category>
 				<category_english>Cyberlimb</category_english>
 				<ess>0.45</ess>
+				<esscost>
+					<base>0.45</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>12</capacity>
 				<avail>5</avail>
 				<avail_english>5</avail_english>
@@ -2817,6 +2852,15 @@
 						<category>Cyberlimb Accessory</category>
 						<category_english>Cyberlimb Accessory</category_english>
 						<ess>0</ess>
+						<esscost>
+							<base>0</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[0]</capacity>
 						<avail>+1</avail>
 						<avail_english>+1</avail_english>
@@ -2846,6 +2890,15 @@
 						<category>Modular Plug-In</category>
 						<category_english>Modular Plug-In</category_english>
 						<ess>0</ess>
+						<esscost>
+							<base>0</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[0]</capacity>
 						<avail>12</avail>
 						<avail_english>12</avail_english>
@@ -2891,6 +2944,15 @@
 				<category>Cyberlimb</category>
 				<category_english>Cyberlimb</category_english>
 				<ess>0.45</ess>
+				<esscost>
+					<base>0.45</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>12</capacity>
 				<avail>5</avail>
 				<avail_english>5</avail_english>
@@ -2918,6 +2980,15 @@
 						<category>Cyberlimb Accessory</category>
 						<category_english>Cyberlimb Accessory</category_english>
 						<ess>0</ess>
+						<esscost>
+							<base>0</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[0]</capacity>
 						<avail>+1</avail>
 						<avail_english>+1</avail_english>
@@ -2947,6 +3018,15 @@
 						<category>Modular Plug-In</category>
 						<category_english>Modular Plug-In</category_english>
 						<ess>0</ess>
+						<esscost>
+							<base>0</base>
+							<grade>1</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[0]</capacity>
 						<avail>12</avail>
 						<avail_english>12</avail_english>
@@ -2992,6 +3072,15 @@
 				<category>Biosculpting</category>
 				<category_english>Biosculpting</category_english>
 				<ess>0</ess>
+				<esscost>
+					<base>0</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>4</avail>
 				<avail_english>4</avail_english>

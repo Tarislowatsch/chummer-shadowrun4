@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="9">
+<printschema version="10">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>
@@ -186,6 +186,14 @@
 	<element kind="character/cyberwares">
 		<field name="cyberware" />
 	</element>
+	<element kind="character/essence">
+		<field name="base" />
+		<field name="biowareloss" />
+		<field name="cyberwareloss" />
+		<field name="holeloss" />
+		<field name="modifier" />
+		<field name="total" />
+	</element>
 	<element kind="character/expenses">
 		<field name="expense" />
 	</element>
@@ -220,6 +228,10 @@
 	</element>
 	<element kind="character/metamagics">
 		<field name="metamagic" />
+	</element>
+	<element kind="character/powerpoints">
+		<field name="total" />
+		<field name="used" />
 	</element>
 	<element kind="character/powers">
 		<field name="power" />
@@ -274,6 +286,7 @@
 		<field name="description" />
 		<field name="drain" optional="True" />
 		<field name="drainattributes" optional="True" />
+		<field name="essence" />
 		<field name="expenses" optional="True" />
 		<field name="eyes" />
 		<field name="gamenotes" />
@@ -320,6 +333,7 @@
 		<field name="physicalcm" />
 		<field name="physicalcmfilled" />
 		<field name="playername" />
+		<field name="powerpoints" optional="True" />
 		<field name="powers" />
 		<field name="publicawareness" />
 		<field name="qualities" />
@@ -355,6 +369,7 @@
 		<field name="children" />
 		<field name="cost" />
 		<field name="ess" />
+		<field name="esscost" />
 		<field name="grade" />
 		<field name="grade_english" />
 		<field name="guid" />
@@ -482,6 +497,15 @@
 	<element kind="cyberware/children">
 		<field name="cyberware" />
 	</element>
+	<element kind="cyberware/esscost">
+		<field name="base" />
+		<field name="basicbioware" />
+		<field name="discount" />
+		<field name="grade" />
+		<field name="quality" />
+		<field name="sensitivesystem" />
+		<field name="suite" />
+	</element>
 	<element kind="cyberware/gears">
 		<field name="gear" />
 	</element>
@@ -495,6 +519,7 @@
 		<field name="children" />
 		<field name="cost" />
 		<field name="ess" />
+		<field name="esscost" />
 		<field name="gears" optional="True" />
 		<field name="grade" />
 		<field name="grade_english" />

@@ -5,7 +5,7 @@ using Chummer.Tests.Kernel;
 
 namespace Chummer.Tests.Consumption.Expressions
 {
-	// - Cyberware.CalculatedESS and the selection dialog read ess without a try
+	// - Cyberware.BaseESS and the selection dialog read ess without a try
 	// - grade, suite and improvement multipliers are runtime state and not replayed
 	public static class EssExpressions
 	{
@@ -18,7 +18,7 @@ namespace Chummer.Tests.Consumption.Expressions
 
 		public static readonly IReadOnlyList<string> Calculators = new[]
 		{
-			"Cyberware.CalculatedESS",
+			"Cyberware.BaseESS",
 			"frmSelectCyberware.UpdateCyberwareInfo",
 		};
 
@@ -53,7 +53,7 @@ namespace Chummer.Tests.Consumption.Expressions
 		}
 
 		// - frmSelectCyberware.UpdateCyberwareInfo, outside any try: all but FixedValues is XPath
-		// - a decimal comma throws here, CalculatedESS instead reads "0,2" as 2
+		// - a decimal comma throws here, BaseESS instead reads "0,2" as 2
 		public static double Select(string ess, int rating)
 		{
 			if (ess.StartsWith("FixedValues"))

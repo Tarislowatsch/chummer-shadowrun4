@@ -11,7 +11,7 @@ namespace Chummer.Tests.Consumption.Expressions
 		[MemberData(nameof(ExpressionChecks.RuleIds), "ess", MemberType = typeof(ExpressionChecks))]
 		public void EveryEssParsesInItsCalculator(string id)
 		{
-			ExpressionChecks.AssertNoFailures(ExpressionChecks.CheckFor(id), "CalculatedESS throws on");
+			ExpressionChecks.AssertNoFailures(ExpressionChecks.CheckFor(id), "BaseESS throws on");
 		}
 
 		[Theory]
@@ -19,7 +19,7 @@ namespace Chummer.Tests.Consumption.Expressions
 		public void EveryPackEssParsesInItsCalculator(RepoFile packFile, string id)
 		{
 			ExpressionChecks.AssertNoFailures(ExpressionChecks.PackCheckFor(packFile.FullPath, id),
-				"CalculatedESS throws on");
+				"BaseESS throws on");
 		}
 	}
 }

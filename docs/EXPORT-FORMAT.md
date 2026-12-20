@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -61,8 +61,8 @@ exactly one.
   in every program language. See [English values](#english-values).
 - **Numbers** follow the Windows number format, not `lang`: a German program on
   an English Windows writes `0.5`. Decimals occur in `ess`, `pointsperlevel`,
-  `totalpoints` and the `base` of the attribute `ESS`. Read them with the two
-  separators on the root.
+  `totalpoints`, the `base` of the attribute `ESS`, and in `essence`, `esscost` and
+  `powerpoints`. Read them with the two separators on the root.
 - **`capacity`** is not a number but an expression from the data files, such as
   `Rating * 0.5` or `[2]`. Its decimals always use a point.
 - **Dates** occur in `expense`. `date` follows the Windows date format, so day
@@ -103,6 +103,71 @@ exactly one.
 - **`drainattributes`** in `character` holds the attributes of the drain or fading
   test, such as `WIL + CHA`, without the value that `drain` adds.
 - **A character without a name** has a text in the program language as `name`.
+
+## Attributes
+
+| Element | Meaning |
+| --- | --- |
+| `base` | the value without modifiers; for `ESS` the Essence left |
+| `total` | the augmented value, with modifiers and cyberlimbs; this is the one the character uses |
+| `min`, `max` | minimum and maximum of the metatype, with modifiers |
+| `aug` | the augmented maximum, the highest `total` possible |
+
+## Essence
+
+`essence` in `character` shows how the Essence of the character comes about.
+
+| Element | Meaning |
+| --- | --- |
+| `base` | the Essence the metatype starts with, `6` for most |
+| `modifier` | what the improvements of type `Essence` come to, see [Adding up](#adding-up) |
+| `cyberwareloss`, `biowareloss` | what the implants of that kind take off |
+| `holeloss` | what an `Essence Hole` takes off |
+| `total` | the Essence left, the same as `base` of the attribute `ESS` |
+
+- **`total`** is `base` plus `modifier` minus the three losses. With an enabled
+  improvement of type `CyborgEssence` it is always `0.1`.
+- **Qualities** change the Essence in two ways. Both are in `improvements` too, where
+  `sourceguid` names the quality:
+  - Directly, such as `Infected: Vampire` with -1 or `True Drake` with 2. That is
+    `modifier`.
+  - Through the cost of the implants, such as `Sensitive System`, `Type O System` or
+    `Ronin (Cyberware)`. That is in `esscost` of each implant, see below.
+- **`cyberwareloss` and `biowareloss`** are the amounts taken off: the lower of the two
+  is already halved.
+- **Only implants directly on the character count.** An implant under `children`,
+  or in a vehicle, has an `ess` too, but it takes nothing off.
+
+`esscost` in `cyberware` holds the parts of its `ess`:
+
+| Element | Meaning |
+| --- | --- |
+| `base` | the cost from the data files at the `rating` of the entry |
+| `grade` | multiplier of the grade, such as `0.8` for Alphaware |
+| `quality` | multiplier from `CyberwareEssCost` or `BiowareEssCost`, `1` without one and for genetech |
+| `basicbioware` | multiplier from `BasicBiowareEssCost`, `1` for anything but basic bioware |
+| `suite` | part taken off: `0.1` in a cyberware suite, otherwise `0` |
+| `discount` | part taken off for the discount the user set, such as `0.25` for 25 percent |
+| `sensitivesystem` | `2` for cyberware if the character has `SensitiveSystem`, doubled again for each further one, otherwise `1` |
+
+The multipliers do not multiply each other, they add up what they take off:
+
+```
+ess = base * (grade + quality + basicbioware - 2 - suite - discount) * sensitivesystem
+```
+
+The result is rounded to 2 decimals, or to 4 if the character's settings say so. A half
+is rounded up.
+
+## Power points
+
+`powerpoints` in `character` has the power points of an adept.
+
+- **`total`** is the Magic attribute, for a mystic adept only the part set aside for
+  the adept, plus the improvements of type `AdeptPowerPoints`.
+- **`used`** is the sum of `totalpoints` of all `power` entries. It can be higher than
+  `total`.
+- **The power points of a free spirit** are not in the print.
 
 ## Ammunition of a weapon
 
@@ -569,6 +634,7 @@ loaded with this gear, also unchanged.
 | `gears` in `accessory` and `cyberware` | it holds gear |
 | `astralinit`, `astralip` in `character` | the character has the Magic attribute |
 | `drain`, `drainattributes` in `character` | the tradition or stream is known to the data files |
+| `powerpoints` in `character` | the character is an adept or a mystic adept |
 | `expenses` in `character` | the option *Print Karma and Nuyen Expenses* is on |
 | `notes` in an item | the option *Print Notes* is on |
 | `signal`, `response`, `system`, `firewall`, `rating` in `attributes` | the character is an A.I., a technocritter or a protosapient; they stand next to the `attribute` elements |
@@ -631,3 +697,4 @@ loaded with this gear, also unchanged.
 | 7 | in `weapon` `ammooptions`, `activeammoslot`, `ammoslot1_guid` to `ammoslot4_guid` and `ammoslot1_remaining` to `ammoslot4_remaining` |
 | 8 | `bonus` in `armor`, `armormod`, `cyberware`, `gear`, `power`, `critterpower`, `metamagic` and the `mod` of a vehicle, `installed` in that `mod`, `weaponbonus` in `gear` |
 | 9 | `installed` in `weapon`, `accessory` and `weaponmod` |
+| 10 | `essence` and `powerpoints` in `character`, `esscost` in `cyberware` |

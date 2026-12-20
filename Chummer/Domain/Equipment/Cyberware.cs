@@ -572,6 +572,15 @@ namespace Chummer
 				PrintHeader(objWriter, DisplayNameShort + " (" + LanguageManager.Instance.GetString("String_AttributeBODShort") + " " + TotalBody.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeAGIShort") + " " + TotalAgility.ToString() + ", " + LanguageManager.Instance.GetString("String_AttributeSTRShort") + " " + TotalStrength.ToString() + ")", strParentGuid);
 			objWriter.WriteTranslated("category", DisplayCategory, _strCategory);
 			objWriter.WriteElementString("ess", CalculatedESS.ToString());
+			objWriter.WriteStartElement("esscost");
+			objWriter.WriteElementString("base", BaseESS.ToString());
+			objWriter.WriteElementString("grade", Grade.Essence.ToString());
+			objWriter.WriteElementString("quality", Convert.ToDecimal(QualityESSMultiplier).ToString());
+			objWriter.WriteElementString("basicbioware", Convert.ToDecimal(BasicBiowareESSMultiplier).ToString());
+			objWriter.WriteElementString("suite", SuiteESSShare.ToString());
+			objWriter.WriteElementString("discount", ESSDiscountShare.ToString());
+			objWriter.WriteElementString("sensitivesystem", SensitiveSystemESSMultiplier.ToString());
+			objWriter.WriteEndElement();
 			objWriter.WriteElementString("capacity", _strCapacity);
 			objWriter.WriteTranslated("avail", TotalAvail, CalculateAvail(true));
 			objWriter.WriteElementString("cost", TotalCost.ToString());
@@ -1270,124 +1279,131 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Essence cost from the data files at this Rating, before any multiplier.
+		/// </summary>
+		public decimal BaseESS
+		{
+			get
+			{
+				if (_strESS.Contains("Rating"))
+				{
+					// If the cost is determined by the Rating, evaluate the expression.
+					XPathNavigator nav = new XmlDocument().CreateNavigator();
+					XPathExpression xprEss = nav.Compile(_strESS.Replace("Rating", _intRating.ToString()));
+					return Convert.ToDecimal(nav.Evaluate(xprEss), GlobalOptions.Instance.CultureInfo);
+				}
+
+				if (_strESS.StartsWith("FixedValues"))
+				{
+					string[] strValues = _strESS.Replace("FixedValues(", string.Empty).Replace(")", string.Empty).Split(',');
+					return Convert.ToDecimal(strValues[_intRating - 1], GlobalOptions.Instance.CultureInfo);
+				}
+
+				// Just a straight cost, so return the value.
+				return Convert.ToDecimal(_strESS, GlobalOptions.Instance.CultureInfo);
+			}
+		}
+
+		/// <summary>
+		/// Part of the Essence cost taken off for a Cyberware Suite.
+		/// </summary>
+		private decimal SuiteESSShare
+		{
+			get
+			{
+				return _blnSuite ? 0.1m : 0m;
+			}
+		}
+
+		/// <summary>
+		/// Part of the Essence cost taken off for the Essence discount.
+		/// </summary>
+		private decimal ESSDiscountShare
+		{
+			get
+			{
+				return _intEssenceDiscount * 0.01m;
+			}
+		}
+
+		/// <summary>
+		/// Essence multiplier from the character's Qualities for all Cyberware or all Bioware. It does not apply to Genetech.
+		/// </summary>
+		private double QualityESSMultiplier
+		{
+			get
+			{
+				if (_strCategory.StartsWith("Genetech") || _strCategory.StartsWith("Genetic Infusions"))
+					return 1;
+				if (_objImprovementSource == Improvement.ImprovementSource.Cyberware)
+					return ImprovedESSMultiplier(Improvement.ImprovementType.CyberwareEssCost);
+				if (_objImprovementSource == Improvement.ImprovementSource.Bioware)
+					return ImprovedESSMultiplier(Improvement.ImprovementType.BiowareEssCost);
+				return 1;
+			}
+		}
+
+		/// <summary>
+		/// Essence multiplier from the character's Qualities for Basic Bioware only.
+		/// </summary>
+		private double BasicBiowareESSMultiplier
+		{
+			get
+			{
+				if (_strCategory == "Basic" && _objImprovementSource == Improvement.ImprovementSource.Bioware)
+					return ImprovedESSMultiplier(Improvement.ImprovementType.BasicBiowareEssCost);
+				return 1;
+			}
+		}
+
+		/// <summary>
+		/// Essence multiplier from Sensitive System.
+		/// </summary>
+		private decimal SensitiveSystemESSMultiplier
+		{
+			get
+			{
+				decimal decReturn = 1;
+				if (_objImprovementSource == Improvement.ImprovementSource.Cyberware)
+				{
+					foreach (Improvement objImprovement in _objCharacter.Improvements)
+					{
+						if (objImprovement.ImproveType == Improvement.ImprovementType.SensitiveSystem && objImprovement.Enabled)
+							decReturn *= 2.0m;
+					}
+				}
+				return decReturn;
+			}
+		}
+
+		private double ImprovedESSMultiplier(Improvement.ImprovementType objType)
+		{
+			double dblReturn = 1;
+			if (new ImprovementManager(_objCharacter).ValueOf(objType) != 0)
+			{
+				foreach (Improvement objImprovement in _objCharacter.Improvements)
+				{
+					if (objImprovement.ImproveType == objType && objImprovement.Enabled)
+						dblReturn -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
+				}
+			}
+			return dblReturn;
+		}
+
+		/// <summary>
 		/// Calculated Essence cost of the Cyberware.
 		/// </summary>
 		public decimal CalculatedESS
 		{
 			get
 			{
-				decimal decReturn = 0;
-				decimal decESSMultiplier = 0;
+				// The multipliers add up their reductions, only Sensitive System multiplies.
+				double dblMultiplier = QualityESSMultiplier;
+				dblMultiplier -= (1 - BasicBiowareESSMultiplier);
+				dblMultiplier -= (1 - Convert.ToDouble(Grade.Essence - SuiteESSShare - ESSDiscountShare, GlobalOptions.Instance.CultureInfo));
 
-				if (_strESS.Contains("Rating"))
-				{
-					// If the cost is determined by the Rating, evaluate the expression.
-					XmlDocument objXmlDocument = new XmlDocument();
-					XPathNavigator nav = objXmlDocument.CreateNavigator();
-
-					string strEss = "";
-					string strEssExpression = _strESS;
-
-					strEss = strEssExpression.Replace("Rating", _intRating.ToString());
-					XPathExpression xprEss = nav.Compile(strEss);
-					decReturn = Convert.ToDecimal(nav.Evaluate(xprEss), GlobalOptions.Instance.CultureInfo);
-				}
-				else
-				{
-					if (_strESS.StartsWith("FixedValues"))
-					{
-						string[] strValues = _strESS.Replace("FixedValues(", string.Empty).Replace(")", string.Empty).Split(',');
-						decReturn = Convert.ToDecimal(strValues[_intRating - 1], GlobalOptions.Instance.CultureInfo);
-					}
-					else
-					{
-						// Just a straight cost, so return the value.
-						decReturn = Convert.ToDecimal(_strESS, GlobalOptions.Instance.CultureInfo);
-					}
-				}
-
-				// Factor in the Essence multiplier of the selected CyberwareGrade.
-				decESSMultiplier = Grade.Essence;
-
-				if (_blnSuite)
-					decESSMultiplier -= 0.1m;
-
-				if (_intEssenceDiscount != 0)
-				{
-					decimal decDiscount = Convert.ToDecimal(_intEssenceDiscount, GlobalOptions.Instance.CultureInfo) * 0.01m;
-					decESSMultiplier -= decDiscount;
-				}
-
-				ImprovementManager objImprovementManager = new ImprovementManager(_objCharacter);
-
-				// Retrieve the Bioware or Cyberware ESS Cost Multiplier. Bioware Modifiers do not apply to Genetech.
-				double dblMultiplier = 1;
-				double dblCharacterESSMultiplier = 1;
-				double dblBasicBiowareESSMultiplier = 1;
-				// Apply the character's Cyberware Essence cost multiplier if applicable.
-				if (objImprovementManager.ValueOf(Improvement.ImprovementType.CyberwareEssCost) != 0 && _objImprovementSource == Improvement.ImprovementSource.Cyberware)
-				{
-					foreach (Improvement objImprovement in _objCharacter.Improvements)
-					{
-						if (objImprovement.ImproveType == Improvement.ImprovementType.CyberwareEssCost && objImprovement.Enabled)
-							dblMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-					}
-					dblCharacterESSMultiplier = dblMultiplier;
-				}
-
-				// Apply the character's Bioware Essence cost multiplier if applicable.
-				if (objImprovementManager.ValueOf(Improvement.ImprovementType.BiowareEssCost) != 0 && _objImprovementSource == Improvement.ImprovementSource.Bioware)
-				{
-					foreach (Improvement objImprovement in _objCharacter.Improvements)
-					{
-						if (objImprovement.ImproveType == Improvement.ImprovementType.BiowareEssCost && objImprovement.Enabled)
-							dblMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-					}
-					dblCharacterESSMultiplier = dblMultiplier;
-				}
-
-				// Apply the character's Basic Bioware Essence cost multiplier if applicable.
-				if (objImprovementManager.ValueOf(Improvement.ImprovementType.BasicBiowareEssCost) != 0 && _objImprovementSource == Improvement.ImprovementSource.Bioware)
-				{
-					double dblBasicMultiplier = 1;
-					foreach (Improvement objImprovement in _objCharacter.Improvements)
-					{
-						if (objImprovement.ImproveType == Improvement.ImprovementType.BasicBiowareEssCost && objImprovement.Enabled)
-							dblBasicMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-					}
-					dblBasicBiowareESSMultiplier = dblBasicMultiplier;
-				}
-
-				if (_strCategory.StartsWith("Genetech") || _strCategory.StartsWith("Genetic Infusions"))
-					dblCharacterESSMultiplier = 1;
-
-				if (_strCategory == "Basic")
-					dblCharacterESSMultiplier -= (1 - dblBasicBiowareESSMultiplier);
-
-				dblCharacterESSMultiplier -= (1 - Convert.ToDouble(decESSMultiplier, GlobalOptions.Instance.CultureInfo));
-
-				decReturn = decReturn * Convert.ToDecimal(dblCharacterESSMultiplier, GlobalOptions.Instance.CultureInfo);
-
-				// Check if the character has Sensitive System.
-				if (_objImprovementSource == Improvement.ImprovementSource.Cyberware)
-				{
-					try
-					{
-						foreach (Improvement objImprovement in _objCharacter.Improvements)
-						{
-							if (objImprovement.ImproveType == Improvement.ImprovementType.SensitiveSystem && objImprovement.Enabled)
-								decReturn *= 2.0m;
-						}
-					}
-					catch
-					{
-						// The try/catch block is here because Cyberware plugins can be added to the Mechanical Arms of Vehicles which does not affect the character itself.
-					}
-				}
-
-				decReturn = Math.Round(decReturn, _objCharacter.Options.EssenceDecimals, MidpointRounding.AwayFromZero);
-
-				return decReturn;
+				decimal decReturn = BaseESS * Convert.ToDecimal(dblMultiplier, GlobalOptions.Instance.CultureInfo) * SensitiveSystemESSMultiplier;
+				return Math.Round(decReturn, _objCharacter.Options.EssenceDecimals, MidpointRounding.AwayFromZero);
 			}
 		}
 

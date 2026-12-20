@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -163,6 +163,14 @@
 				<base>5.3</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>0.7</cyberwareloss>
+			<biowareloss>0</biowareloss>
+			<holeloss>0</holeloss>
+			<total>5.3</total>
+		</essence>
 		<armorb>2</armorb>
 		<armori>1</armori>
 		<physicalcm>10</physicalcm>
@@ -2578,6 +2586,15 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>0.5</ess>
+				<esscost>
+					<base>0.5</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8</avail>
 				<avail_english>8</avail_english>
@@ -2610,6 +2627,15 @@
 				<category>Headware</category>
 				<category_english>Headware</category_english>
 				<ess>0.2</ess>
+				<esscost>
+					<base>0.2</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>4</avail>
 				<avail_english>4</avail_english>
@@ -2639,6 +2665,15 @@
 				<category>Biosculpting</category>
 				<category_english>Biosculpting</category_english>
 				<ess>0</ess>
+				<esscost>
+					<base>0</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>4</avail>
 				<avail_english>4</avail_english>

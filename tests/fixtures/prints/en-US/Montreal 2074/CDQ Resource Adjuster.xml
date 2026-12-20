@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -166,6 +166,14 @@ The CDQ isn't the enemy. A richer nation is a better nation, and contrary to wha
 				<base>5.6</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>0</cyberwareloss>
+			<biowareloss>0.4</biowareloss>
+			<holeloss>0</holeloss>
+			<total>5.6</total>
+		</essence>
 		<armorb>0</armorb>
 		<armori>0</armori>
 		<physicalcm>9</physicalcm>
@@ -2526,6 +2534,15 @@ The CDQ isn't the enemy. A richer nation is a better nation, and contrary to wha
 				<category>Basic</category>
 				<category_english>Basic</category_english>
 				<ess>0.4</ess>
+				<esscost>
+					<base>0.4</base>
+					<grade>1</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8F</avail>
 				<avail_english>8F</avail_english>

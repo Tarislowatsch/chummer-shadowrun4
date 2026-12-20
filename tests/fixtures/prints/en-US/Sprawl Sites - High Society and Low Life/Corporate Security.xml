@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="9" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="10" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -163,6 +163,14 @@
 				<base>1.52</base>
 			</attribute>
 		</attributes>
+		<essence>
+			<base>6</base>
+			<modifier>0</modifier>
+			<cyberwareloss>4.08</cyberwareloss>
+			<biowareloss>0.40</biowareloss>
+			<holeloss>0</holeloss>
+			<total>1.52</total>
+		</essence>
 		<armorb>13</armorb>
 		<armori>13</armori>
 		<physicalcm>10</physicalcm>
@@ -2867,6 +2875,15 @@
 				<category>Eyeware</category>
 				<category_english>Eyeware</category_english>
 				<ess>0.32</ess>
+				<esscost>
+					<base>0.4</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>(Rating * 4)</capacity>
 				<avail>6</avail>
 				<avail_english>6</avail_english>
@@ -2894,6 +2911,15 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.08</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>0.8</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[*]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2923,6 +2949,15 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.08</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>0.8</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[*]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2952,6 +2987,15 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.08</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>0.8</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[1]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2981,6 +3025,15 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.08</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>0.8</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[3]</capacity>
 						<avail>8R</avail>
 						<avail_english>8R</avail_english>
@@ -3013,6 +3066,15 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.08</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>0.8</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[2]</capacity>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -3042,6 +3104,15 @@
 						<category>Eyeware</category>
 						<category_english>Eyeware</category_english>
 						<ess>0.08</ess>
+						<esscost>
+							<base>0.1</base>
+							<grade>0.8</grade>
+							<quality>1</quality>
+							<basicbioware>1</basicbioware>
+							<suite>0</suite>
+							<discount>0.00</discount>
+							<sensitivesystem>1</sensitivesystem>
+						</esscost>
 						<capacity>[Rating]</capacity>
 						<avail>6</avail>
 						<avail_english>6</avail_english>
@@ -3074,6 +3145,15 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>0.40</ess>
+				<esscost>
+					<base>0.5</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>5R</avail>
 				<avail_english>5R</avail_english>
@@ -3109,6 +3189,15 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>0.96</ess>
+				<esscost>
+					<base>1.2</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>12F</avail>
 				<avail_english>12F</avail_english>
@@ -3144,6 +3233,15 @@
 				<category>Basic</category>
 				<category_english>Basic</category_english>
 				<ess>0.32</ess>
+				<esscost>
+					<base>0.4</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>10R</avail>
 				<avail_english>10R</avail_english>
@@ -3179,6 +3277,15 @@
 				<category>Basic</category>
 				<category_english>Basic</category_english>
 				<ess>0.32</ess>
+				<esscost>
+					<base>0.4</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>10R</avail>
 				<avail_english>10R</avail_english>
@@ -3214,6 +3321,15 @@
 				<category>Basic</category>
 				<category_english>Basic</category_english>
 				<ess>0.16</ess>
+				<esscost>
+					<base>0.2</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>8</avail>
 				<avail_english>8</avail_english>
@@ -3249,6 +3365,15 @@
 				<category>Bodyware</category>
 				<category_english>Bodyware</category_english>
 				<ess>2.4</ess>
+				<esscost>
+					<base>3</base>
+					<grade>0.8</grade>
+					<quality>1</quality>
+					<basicbioware>1</basicbioware>
+					<suite>0</suite>
+					<discount>0.00</discount>
+					<sensitivesystem>1</sensitivesystem>
+				</esscost>
 				<capacity>0</capacity>
 				<avail>12R</avail>
 				<avail_english>12R</avail_english>

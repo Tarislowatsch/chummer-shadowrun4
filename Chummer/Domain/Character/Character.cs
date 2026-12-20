@@ -1747,6 +1747,27 @@ namespace Chummer
 			// </attributes>
 			objWriter.WriteEndElement();
 
+			// <essence>
+			objWriter.WriteStartElement("essence");
+			objWriter.WriteElementString("base", _attESS.MetatypeMaximum.ToString());
+			objWriter.WriteElementString("modifier", _objImprovementManager.ValueOf(Improvement.ImprovementType.Essence).ToString());
+			objWriter.WriteElementString("cyberwareloss", CyberwareEssence.ToString());
+			objWriter.WriteElementString("biowareloss", BiowareEssence.ToString());
+			objWriter.WriteElementString("holeloss", EssenceHole.ToString());
+			objWriter.WriteElementString("total", Essence.ToString());
+			// </essence>
+			objWriter.WriteEndElement();
+
+			if (_blnAdeptEnabled)
+			{
+				// <powerpoints>
+				objWriter.WriteStartElement("powerpoints");
+				objWriter.WriteElementString("total", AdeptPowerPoints.ToString());
+				objWriter.WriteElementString("used", _lstPowers.Sum(objPower => objPower.PowerPoints).ToString());
+				// </powerpoints>
+				objWriter.WriteEndElement();
+			}
+
 			// <armorb />
 			objWriter.WriteElementString("armorb", TotalBallisticArmorRating.ToString());
 			// <armori />
@@ -3632,6 +3653,19 @@ namespace Chummer
 				}
 
 				return decHole;
+			}
+		}
+
+		/// <summary>
+		/// Power Points an Adept can spend.
+		/// </summary>
+		public int AdeptPowerPoints
+		{
+			get
+			{
+				// A Mystic Adept only has the MAG assigned to the Adept portion.
+				int intMAG = _blnAdeptEnabled && _blnMagicianEnabled ? _intMAGAdept : _attMAG.TotalValue;
+				return intMAG + _objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptPowerPoints);
 			}
 		}
 
