@@ -148,7 +148,7 @@ exactly one.
 | `basicbioware` | multiplier from `BasicBiowareEssCost`, `1` for anything but basic bioware |
 | `suite` | part taken off: `0.1` in a cyberware suite, otherwise `0` |
 | `discount` | part taken off for the discount the user set, such as `0.25` for 25 percent |
-| `sensitivesystem` | `2` for cyberware if the character has `SensitiveSystem`, otherwise `1` |
+| `sensitivesystem` | `2` for cyberware if the character has `SensitiveSystem`, doubled again for each further one, otherwise `1` |
 
 The multipliers do not multiply each other, they add up what they take off:
 
