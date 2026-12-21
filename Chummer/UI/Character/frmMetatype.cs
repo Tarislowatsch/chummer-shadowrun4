@@ -495,15 +495,17 @@ namespace Chummer
 
 				_objCharacter.Metatype = lstMetatypes.SelectedValue.ToString();
 				_objCharacter.MetatypeCategory = cboCategory.SelectedValue.ToString();
+				XmlNode objXmlMetavariant = null;
 				if (cboMetavariant.SelectedValue.ToString() == "None")
 				{
 					_objCharacter.Metavariant = "";
-					_objCharacter.MetatypeBP = Convert.ToInt32(lblBP.Text);
+					_objCharacter.MetatypeBP = Convert.ToInt32(objXmlMetatype["bp"].InnerText);
 				}
 				else
 				{
+					objXmlMetavariant = objXmlMetatype.SelectSingleNode("metavariants/metavariant[name = \"" + cboMetavariant.SelectedValue + "\"]");
 					_objCharacter.Metavariant = cboMetavariant.SelectedValue.ToString();
-					_objCharacter.MetatypeBP = Convert.ToInt32(lblMetavariantBP.Text);
+					_objCharacter.MetatypeBP = Convert.ToInt32(objXmlMetavariant["bp"].InnerText);
 				}
 
 				if (objXmlMetatype["movement"] != null)
@@ -565,9 +567,8 @@ namespace Chummer
 				}
 
 				// If a Metavariant has been selected, locate it in the file.
-				if (cboMetavariant.SelectedValue.ToString() != "None")
+				if (objXmlMetavariant != null)
 				{
-					XmlNode objXmlMetavariant = objXmlMetatype.SelectSingleNode("metavariants/metavariant[name = \"" + cboMetavariant.SelectedValue + "\"]");
 					// Determine if the Metavariant has any bonuses.
 					if (objXmlMetavariant.InnerXml.Contains("bonus"))
 						objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Metavariant, cboMetavariant.SelectedValue.ToString(), objXmlMetavariant.SelectSingleNode("bonus"), false, 1, cboMetavariant.SelectedValue.ToString());
@@ -656,9 +657,8 @@ namespace Chummer
 				}
 
 				// Add any Critter Powers the Metavariant should have.
-				if (cboMetavariant.SelectedValue.ToString() != "None")
+				if (objXmlMetavariant != null)
 				{
-					XmlNode objXmlMetavariant = objXmlMetatype.SelectSingleNode("metavariants/metavariant[name = \"" + cboMetavariant.SelectedValue + "\"]");
 					foreach (XmlNode objXmlPower in objXmlMetavariant.SelectNodes("powers/power"))
 					{
 						XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
