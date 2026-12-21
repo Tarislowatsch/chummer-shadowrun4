@@ -4224,6 +4224,45 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// BP or Karma per point of a Contact or Enemy.
+		/// </summary>
+		public int ContactCost
+		{
+			get
+			{
+				return _objBuildMethod == CharacterBuildMethod.BP ? _objOptions.BPContact : _objOptions.KarmaContact;
+			}
+		}
+
+		/// <summary>
+		/// Points of the Enemies, without the free ones.
+		/// </summary>
+		public int EnemyPoints
+		{
+			get
+			{
+				int intPoints = 0;
+				foreach (Contact objContact in _lstContacts)
+				{
+					if (objContact.EntityType == ContactType.Enemy && !objContact.Free)
+						intPoints += objContact.Points;
+				}
+				return intPoints;
+			}
+		}
+
+		/// <summary>
+		/// BP or Karma the Enemies give, negative like the BP of a Negative Quality.
+		/// </summary>
+		public int EnemyCost
+		{
+			get
+			{
+				return -EnemyPoints * ContactCost;
+			}
+		}
+
+		/// <summary>
 		/// Spirits and Sprites.
 		/// </summary>
 		public List<Spirit> Spirits

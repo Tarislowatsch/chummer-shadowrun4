@@ -7341,15 +7341,7 @@ namespace Chummer
 					intBP *= _objOptions.KarmaQuality;
 
 				// Include the BP used by Enemies.
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					intBP += int.Parse(lblEnemiesBP.Text.Replace(LanguageManager.Instance.GetString("String_BP"), ""));
-				else
-				{
-					if (lblEnemiesBP.Text.Contains(LanguageManager.Instance.GetString("String_BP")))
-						intBP += int.Parse(lblEnemiesBP.Text.Replace(LanguageManager.Instance.GetString("String_BP"), ""));
-					else
-						intBP += int.Parse(lblEnemiesBP.Text.Replace(" " + LanguageManager.Instance.GetString("String_Karma"), ""));
-				}
+				intBP += _objCharacter.EnemyCost;
 
 				// Include the amount from Free Negative Quality BP cost Improvements.
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
@@ -14821,7 +14813,7 @@ namespace Chummer
 			}
 
 			// Calculate the BP used by Contacts.
-			int intContactCost = _objCharacter.BuildMethod == CharacterBuildMethod.BP ? _objOptions.BPContact : _objOptions.KarmaContact;
+			int intContactCost = _objCharacter.ContactCost;
 			intPointsUsed = 0;
 			foreach (Contact objContact in _objCharacter.Contacts)
 			{
@@ -14865,12 +14857,7 @@ namespace Chummer
 
 			// Calculate the BP used by Enemies. These are added to the BP since they are tehnically
 			// a Negative Quality.
-			intPointsUsed = 0;
-			foreach (Contact objEnemy in _objCharacter.Contacts)
-			{
-				if (objEnemy.EntityType == ContactType.Enemy && !objEnemy.Free)
-					intPointsUsed -= objEnemy.Points * intContactCost;
-			}
+			intPointsUsed = _objCharacter.EnemyCost;
 			intNegativePoints += intPointsUsed;
 			objPoints.Enemies = intPointsUsed;
 
