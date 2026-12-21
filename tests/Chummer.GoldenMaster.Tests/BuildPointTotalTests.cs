@@ -223,12 +223,13 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// The lowest rating in a broken group is paid at the group price.
+		// - the lowest rating in a broken group is paid at the group price
+		// - a skill outside the group keeps its full cost
 		[Theory]
-		[InlineData(CharacterBuildMethod.BP, false, "44 BP", "0 BP")]
-		[InlineData(CharacterBuildMethod.BP, true, "4 BP", "20 BP")]
-		[InlineData(CharacterBuildMethod.Karma, false, "46 Karma", "0 Karma")]
-		[InlineData(CharacterBuildMethod.Karma, true, "6 Karma", "20 Karma")]
+		[InlineData(CharacterBuildMethod.BP, false, "56 BP", "0 BP")]
+		[InlineData(CharacterBuildMethod.BP, true, "16 BP", "20 BP")]
+		[InlineData(CharacterBuildMethod.Karma, false, "60 Karma", "0 Karma")]
+		[InlineData(CharacterBuildMethod.Karma, true, "20 Karma", "20 Karma")]
 		public void ABrokenGroupRefundsItsLowestRating(CharacterBuildMethod method, bool breakGroups, string activeSkills, string skillGroups)
 		{
 			AssertSkillLabels(activeSkills, skillGroups, character =>
@@ -238,6 +239,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.SkillGroups.First(group => group.Name == "Athletics").Broken = true;
 				foreach (string name in new[] { "Climbing", "Flight", "Gymnastics", "Running", "Swimming" })
 					SetSkill(character, name, name == "Running" ? 3 : 2, "");
+				SetSkill(character, "Archery", 3, "");
 			});
 		}
 
