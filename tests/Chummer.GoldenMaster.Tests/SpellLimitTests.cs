@@ -40,14 +40,17 @@ namespace Chummer.GoldenMaster.Tests
 
 		// A knowledge skill may carry the same name.
 		[Theory]
-		[InlineData(0, false, 4, true)]
-		[InlineData(1, false, 4, false)]
-		[InlineData(1, false, 5, true)]
-		[InlineData(0, true, 4, true)]
-		public void ABonusRaisesTheLimit(int bonus, bool knowledgeSkill, int spells, bool reached)
+		[InlineData(0, 0, false, 4, true)]
+		[InlineData(0, 1, false, 4, false)]
+		[InlineData(0, 1, false, 5, true)]
+		[InlineData(0, 0, true, 4, true)]
+		[InlineData(3, 0, false, 5, false)]
+		[InlineData(3, 0, false, 6, true)]
+		public void TheHigherSkillAndABonusSetTheLimit(int ritual, int bonus, bool knowledgeSkill, int spells, bool reached)
 		{
 			Character character = new Character();
 			character.Skills.Single(skill => skill.Name == "Spellcasting").Rating = 2;
+			character.Skills.Single(skill => skill.Name == "Ritual Spellcasting").Rating = ritual;
 			if (knowledgeSkill)
 				character.Skills.Add(new Skill(character) { Name = "Spellcasting", KnowledgeSkill = true, Rating = 6 });
 			character.Improvements.Add(new Improvement
