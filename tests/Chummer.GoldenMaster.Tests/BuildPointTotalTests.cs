@@ -300,7 +300,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AMetavariantSetsTheMetatypeCost(string metatype, string metavariant, int cost)
 		{
 			Character character = new Character();
-			FormHost.Result result = CancelledChoiceTests.ChooseMetatype(character, "metatypes.xml", "Metahuman", metatype, metavariant);
+			FormHost.Result result = MetatypeForm.Choose(character, "metatypes.xml", "Metahuman", metatype, metavariant);
 
 			Assert.Null(result.Error);
 			Assert.Equal(cost, character.MetatypeBP);
