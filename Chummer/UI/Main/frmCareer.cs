@@ -4583,7 +4583,7 @@ namespace Chummer
 
 			// Determine the Karam cost to remove the Enemy.
 			ContactControl objSender = (ContactControl)sender;
-			int intKarmaCost = (objSender.ConnectionRating + objSender.LoyaltyRating + objSender.GroupRating) * _objOptions.KarmaQuality;
+			int intKarmaCost = objSender.ContactObject.Points * _objOptions.KarmaQuality;
 
 			bool blnKarmaExpense = ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseEnemy").Replace("{0}", intKarmaCost.ToString()));
 
