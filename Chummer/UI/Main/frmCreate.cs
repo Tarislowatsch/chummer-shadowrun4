@@ -5248,14 +5248,7 @@ namespace Chummer
 		{
 			// Count the number of Spells the character currently has and make sure they do not try to select more Spells than they are allowed.
 			// The maximum number of Spells a character can start with is 2 x (highest of Spellcasting or Ritual Spellcasting Skill).
-			int intSpellCount = 0;
-			foreach (TreeNode nodCategory in treSpells.Nodes)
-			{
-				foreach (TreeNode nodSpell in nodCategory.Nodes)
-				{
-					intSpellCount++;
-				}
-			}
+			int intSpellCount = _objCharacter.Spells.Count;
 
 			// Run through the list of Active Skills and pick out the two applicable ones.
 			int intSkillValue = 0;
@@ -10770,14 +10763,7 @@ namespace Chummer
 		{
 			// Count the number of Spells the character currently has and make sure they do not try to select more Spells than they are allowed.
 			// The maximum number of Spells a character can start with is 2 x (highest of Spellcasting or Ritual Spellcasting Skill).
-			int intSpellCount = 0;
-			foreach (TreeNode nodCategory in treSpells.Nodes)
-			{
-				foreach (TreeNode nodSpell in nodCategory.Nodes)
-				{
-					intSpellCount++;
-				}
-			}
+			int intSpellCount = _objCharacter.Spells.Count;
 
 			// Run through the list of Active Skills and pick out the two applicable ones.
 			int intSkillValue = 0;
