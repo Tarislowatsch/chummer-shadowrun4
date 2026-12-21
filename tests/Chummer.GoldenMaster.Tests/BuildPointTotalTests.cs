@@ -243,6 +243,32 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
+		// One spell per category of the tree.
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, true, "24 BP")]
+		[InlineData(CharacterBuildMethod.Karma, true, "36 Karma")]
+		[InlineData(CharacterBuildMethod.BP, false, "0 BP")]
+		public void EverySpellCostsTheSame(CharacterBuildMethod method, bool magician, string spells)
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				Assert.Equal(spells, FormHost.ControlField<Label>(form, "lblSpellsBP").Text);
+			}, loaded: character =>
+			{
+				character.BuildMethod = method;
+				character.Options.BPSpell = 4;
+				character.Options.KarmaSpell = 6;
+				character.Spells.Clear();
+				foreach (string[] spell in new[]
+				{
+					new[] { "Manabolt", "Combat" }, new[] { "Detect Life", "Detection" }, new[] { "Heal", "Health" },
+					new[] { "Invisibility", "Illusion" }, new[] { "Levitate", "Manipulation" }, new[] { "Ley Sight", "Geomancy Ritual" },
+				})
+					character.Spells.Add(new Spell(character) { Name = spell[0], Category = spell[1] });
+				character.MagicianEnabled = magician;
+			});
+		}
+
 		private static void AssertSkillLabels(string activeSkills, string skillGroups, Action<Character> loaded)
 		{
 			Action<Character> reset = character =>
