@@ -269,6 +269,28 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
+		[Fact]
+		public void TheNuyenCostFollowsTheInput()
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				FormHost.ControlField<NumericUpDown>(form, "nudNuyen").Value = 7;
+				Assert.Equal("7 BP", FormHost.ControlField<Label>(form, "lblNuyenBP").Text);
+			}, loaded: character => character.NuyenBP = 30);
+		}
+
+		// Removing Born Rich lowers the limit below the chosen amount.
+		[Fact]
+		public void ALowerNuyenLimitLowersTheCost()
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				character.NuyenMaximumBP = 10;
+				((frmCreate)form).UpdateCharacterInfo();
+				Assert.Equal("10 BP", FormHost.ControlField<Label>(form, "lblNuyenBP").Text);
+			}, loaded: character => character.NuyenBP = 30);
+		}
+
 		private static void AssertSkillLabels(string activeSkills, string skillGroups, Action<Character> loaded)
 		{
 			Action<Character> reset = character =>

@@ -15280,7 +15280,7 @@ namespace Chummer
 			objPoints.KnowledgeSkills = intPointsUsed;
 
 			// Calculate the BP used by Resources/Nuyen.
-			objPoints.Nuyen = (int)nudNuyen.Value;
+			objPoints.Nuyen = (int)_objCharacter.NuyenBP;
 
 			// Calculate the BP used by Spells.
 			intPointsUsed = 0;
