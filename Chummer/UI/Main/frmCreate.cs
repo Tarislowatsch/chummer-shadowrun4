@@ -4836,14 +4836,7 @@ namespace Chummer
 			// Handle the ServicesOwedChanged Event for the SpiritControl object.
 			// A Spirit cannot owe more services than the character's Summoning Skill Rating.
 			SpiritControl objSpiritControl = (SpiritControl)sender;
-			int intSkillValue = 0;
-
-			// Retrieve the character's Summoning Skill Rating.
-			foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-			{
-				if (objSkillControl.SkillName == "Summoning")
-					intSkillValue = objSkillControl.SkillRating;
-			}
+			int intSkillValue = SpiritServices.Maximum(_objCharacter, SpiritType.Spirit);
 
 			if (objSpiritControl.ServicesOwed > intSkillValue && !_objCharacter.IgnoreRules)
 			{
@@ -4899,14 +4892,7 @@ namespace Chummer
 			// Handle the ServicesOwedChanged Event for the SpiritControl object.
 			// A Sprite cannot owe more services than the character's Compiling Skill Rating.
 			SpiritControl objSpriteControl = (SpiritControl)sender;
-			int intSkillValue = 0;
-
-			// Retrieve the character's Compiling Skill Rating.
-			foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-			{
-				if (objSkillControl.SkillName == "Compiling")
-					intSkillValue = objSkillControl.SkillRating;
-			}
+			int intSkillValue = SpiritServices.Maximum(_objCharacter, SpiritType.Sprite);
 
 			if (objSpriteControl.ServicesOwed > intSkillValue && !_objCharacter.IgnoreRules)
 			{
@@ -15164,20 +15150,21 @@ namespace Chummer
 			int intPointsInKnowledgeSkills = 0;
 			intPointsUsed = 0;
 			int intSpecCount = 0;
-			foreach (SkillControl objSkillControl in panKnowledgeSkills.Controls)
+			List<Skill> lstKnowledgeSkills = _objCharacter.Skills.Where(objItem => objItem.KnowledgeSkill).ToList();
+			foreach (Skill objKnowledgeSkill in lstKnowledgeSkills)
 			{
 				// Add the current Skill's SkillRating to the counter.
-				intPointsInKnowledgeSkills += objSkillControl.SkillRating;
+				intPointsInKnowledgeSkills += objKnowledgeSkill.Rating;
 				
 				// The cost is double if the character is Uneducated and is an Academic or Professional Skill.
-				if (_objCharacter.Uneducated && (objSkillControl.SkillCategory == "Academic" || objSkillControl.SkillCategory == "Professional"))
-					intPointsInKnowledgeSkills += objSkillControl.SkillRating;
+				if (_objCharacter.Uneducated && (objKnowledgeSkill.SkillCategory == "Academic" || objKnowledgeSkill.SkillCategory == "Professional"))
+					intPointsInKnowledgeSkills += objKnowledgeSkill.Rating;
 
 				// The Linguistics Adept Power gives 1 free point in Languages.
-				if (_objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptLinguistics) > 0 && objSkillControl.SkillCategory == "Language" && objSkillControl.SkillRating > 0)
+				if (_objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptLinguistics) > 0 && objKnowledgeSkill.SkillCategory == "Language" && objKnowledgeSkill.Rating > 0)
 					intPointsInKnowledgeSkills--;
 				
-				if (objSkillControl.SkillSpec.Trim() != string.Empty)
+				if (objKnowledgeSkill.Specialization.Trim() != string.Empty)
 				{
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 						intPointsInKnowledgeSkills++;
@@ -15202,22 +15189,22 @@ namespace Chummer
 				else
 				{
 					// Working with Karma is different. Go through all of the Knowledge Skills and calculate their costs individually.
-					foreach (SkillControl objSkillControl in panKnowledgeSkills.Controls)
+					foreach (Skill objKnowledgeSkill in lstKnowledgeSkills)
 					{
 						// The first point in a Knowledge Skill costs KarmaNewKnowledgeSkill.
 						// Each additional beyond 1 costs i x KarmaImproveKnowledgeSkill.
-						if (objSkillControl.SkillRating > 0)
+						if (objKnowledgeSkill.Rating > 0)
 						{
 							// Adepts with the Linguist Power get the first point of a Language for free.
-							if (!(_objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptLinguistics) > 0 && objSkillControl.SkillCategory == "Language" && objSkillControl.SkillRating > 0))
+							if (!(_objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptLinguistics) > 0 && objKnowledgeSkill.SkillCategory == "Language" && objKnowledgeSkill.Rating > 0))
 							{
 								intPointsUsed += _objOptions.KarmaNewKnowledgeSkill;
 							}
-							for (int i = 2; i <= objSkillControl.SkillRating; i++)
+							for (int i = 2; i <= objKnowledgeSkill.Rating; i++)
 							{
 								intPointsUsed += i * _objOptions.KarmaImproveKnowledgeSkill;
 							}
-							if (objSkillControl.SkillSpec.Trim() != string.Empty)
+							if (objKnowledgeSkill.Specialization.Trim() != string.Empty)
 							{
 								intPointsUsed += _objOptions.KarmaSpecialization;
 							}
@@ -15236,9 +15223,9 @@ namespace Chummer
 						do
 						{
 							intRating++;
-							foreach (SkillControl objSkillControl in panKnowledgeSkills.Controls)
+							foreach (Skill objKnowledgeSkill in lstKnowledgeSkills)
 							{
-								if (intRating <= objSkillControl.SkillRating)
+								if (intRating <= objKnowledgeSkill.Rating)
 								{
 									intKnowledgePointsUsed--;
 									if (intRating == 1)
@@ -15385,34 +15372,36 @@ namespace Chummer
 
 			// Calculate the BP used by Spirits.
 			intPointsUsed = 0;
-			foreach (SpiritControl objSpiritControl in panSpirits.Controls)
+			foreach (Spirit objSpirit in _objCharacter.Spirits
+				.Where(objItem => objItem.EntityType == SpiritType.Spirit))
 			{
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					// BP = the number of services owed.
-					intPointsUsed += objSpiritControl.ServicesOwed * _objOptions.BPSpirit;
+					intPointsUsed += objSpirit.ServicesOwed * _objOptions.BPSpirit;
 				}
 				else
 				{
 					// Each Spirit costs KarmaSpirit x Services Owed.
-					intPointsUsed += objSpiritControl.ServicesOwed * _objOptions.KarmaSpirit;
+					intPointsUsed += objSpirit.ServicesOwed * _objOptions.KarmaSpirit;
 				}
 			}
 			objPoints.Spirits = intPointsUsed;
 
 			// Calculate the BP used by Sprites.
 			intPointsUsed = 0;
-			foreach (SpiritControl objSpriteControl in panSprites.Controls)
+			foreach (Spirit objSprite in _objCharacter.Spirits
+				.Where(objItem => objItem.EntityType == SpiritType.Sprite))
 			{
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					// BP = the number of tasks owed.
-					intPointsUsed += objSpriteControl.ServicesOwed * _objOptions.BPSpirit;
+					intPointsUsed += objSprite.ServicesOwed * _objOptions.BPSpirit;
 				}
 				else
 				{
 					// Each Sprite costs KarmaSpirit x Services Owed.
-					intPointsUsed += objSpriteControl.ServicesOwed * _objOptions.KarmaSpirit;
+					intPointsUsed += objSprite.ServicesOwed * _objOptions.KarmaSpirit;
 				}
 			}
 			objPoints.Sprites = intPointsUsed;
@@ -15582,13 +15571,10 @@ namespace Chummer
 		/// </summary>
 		private void CalculatePowerPoints()
 		{
-			decimal decPowerPoints = 0;
+			decimal decPowerPoints = _objCharacter.Powers.Sum(objPower => objPower.PowerPoints);
 
 			foreach (PowerControl objPowerControl in panPowers.Controls)
-			{
-				decPowerPoints += objPowerControl.PowerPoints;
 				objPowerControl.UpdatePointsPerLevel();
-			}
 
 			int intPowerPoints = _objCharacter.AdeptPowerPoints;
 
