@@ -306,6 +306,109 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(cost, character.MetatypeBP);
 		}
 
+		// - 30 ratings and 2 specializations against 21 free points
+		// - Karma without FreeKarmaKnowledge has no free points
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, false, "", "22 BP | 0 of 21")]
+		[InlineData(CharacterBuildMethod.BP, false, "Uneducated", "44 BP | 0 of 21")]
+		[InlineData(CharacterBuildMethod.BP, false, "Linguistics", "18 BP | 0 of 21")]
+		[InlineData(CharacterBuildMethod.Karma, false, "", "104 Karma | 0 of 0")]
+		[InlineData(CharacterBuildMethod.Karma, false, "Linguistics", "100 Karma | 0 of 0")]
+		[InlineData(CharacterBuildMethod.Karma, true, "", "50 Karma | 0 of 21")]
+		public void KnowledgeSkillsAboveTheFreePointsCost(
+			CharacterBuildMethod method, bool freeKarma, string bonus, string labels)
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				Assert.Equal(labels, FormHost.ControlField<Label>(form, "lblKnowledgeSkillsBP").Text
+					+ " | " + FormHost.ControlField<Label>(form, "lblKnowledgeSkillPoints").Text);
+			}, loaded: character =>
+			{
+				character.BuildMethod = method;
+				character.IgnoreRules = true;
+				character.Options.FreeKarmaKnowledge = freeKarma;
+				character.Uneducated = bonus == "Uneducated";
+				if (bonus == "Linguistics")
+					character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.AdeptLinguistics,
+						"", "", 1, Improvement.ImprovementSource.Power, "", false));
+				character.Skills.RemoveAll(skill => skill.KnowledgeSkill);
+				AddKnowledgeSkill(character, "History", "Academic", 6, "Rome");
+				AddKnowledgeSkill(character, "Law", "Professional", 5, "");
+				AddKnowledgeSkill(character, "Sperethiel", "Language", 4, "");
+				AddKnowledgeSkill(character, "Gangs", "Street", 6, "Seattle");
+				AddKnowledgeSkill(character, "Bars", "Interest", 6, "");
+				AddKnowledgeSkill(character, "Or'zet", "Language", 3, "");
+			});
+		}
+
+		private static void AddKnowledgeSkill(
+			Character character, string name, string category, int rating, string specialization)
+		{
+			character.Skills.Add(new Skill(character)
+			{
+				Name = name, SkillCategory = category, KnowledgeSkill = true, Attribute = "LOG",
+				RatingMaximum = 6, Rating = rating, Specialization = specialization,
+			});
+		}
+
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, "10 BP | 8 BP")]
+		[InlineData(CharacterBuildMethod.Karma, "15 Karma | 12 Karma")]
+		public void SpiritsAndSpritesCostTheirServices(CharacterBuildMethod method, string labels)
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				Assert.Equal(labels, FormHost.ControlField<Label>(form, "lblSpiritsBP").Text
+					+ " | " + FormHost.ControlField<Label>(form, "lblSpritesBP").Text);
+			}, loaded: character =>
+			{
+				character.BuildMethod = method;
+				character.IgnoreRules = true;
+				character.Options.BPSpirit = 2;
+				character.Options.KarmaSpirit = 3;
+				character.Spirits.Clear();
+				character.Spirits.Add(new Spirit(character)
+				{
+					Name = "Air", EntityType = SpiritType.Spirit, Force = 1, ServicesOwed = 2,
+				});
+				character.Spirits.Add(new Spirit(character)
+				{
+					Name = "Fire", EntityType = SpiritType.Spirit, Force = 1, ServicesOwed = 3,
+				});
+				character.Spirits.Add(new Spirit(character)
+				{
+					Name = "Data", EntityType = SpiritType.Sprite, Force = 1, ServicesOwed = 4,
+				});
+			});
+		}
+
+		// - a discount lowers the points per level
+		// - the label drops trailing zeros down to four characters
+		[Fact]
+		public void AdeptPowersSpendPowerPoints()
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				Assert.Equal("5 (2.125 remaining)", FormHost.ControlField<Label>(form, "lblPowerPoints").Text);
+			}, loaded: character =>
+			{
+				character.AdeptEnabled = true;
+				character.Powers.Clear();
+				character.Powers.Add(new Power(character)
+				{
+					Name = "Improved Reflexes", PointsPerLevel = 1.5m, Rating = 1,
+				});
+				character.Powers.Add(new Power(character)
+				{
+					Name = "Killing Hands", PointsPerLevel = 0.5m, Rating = 1, DiscountedAdeptWay = true,
+				});
+				character.Powers.Add(new Power(character)
+				{
+					Name = "Combat Sense", PointsPerLevel = 0.5m, Rating = 2, LevelsEnabled = true, MaxLevels = 6,
+				});
+			});
+		}
+
 		private static void AssertSkillLabels(string activeSkills, string skillGroups, Action<Character> loaded)
 		{
 			Action<Character> reset = character =>

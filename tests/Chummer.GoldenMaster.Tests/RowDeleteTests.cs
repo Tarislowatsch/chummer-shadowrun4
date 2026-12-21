@@ -58,6 +58,31 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
+		// - the group rating counts towards the karma
+		// - the price per point is KarmaQuality, not KarmaContact
+		[Fact]
+		public void DeletingAnEnemyInCareerCostsItsPoints()
+		{
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				FormHost.Click(FormHost.ControlField<Panel>(form, "panEnemies").Controls[0], "cmdDelete_Click");
+
+				Assert.Equal(100 - 7 * 5, character.Karma);
+			}, loaded: character =>
+			{
+				character.Options.ConfirmDelete = false;
+				character.Options.ConfirmKarmaExpense = false;
+				character.Options.KarmaQuality = 5;
+				character.Options.KarmaContact = 3;
+				character.Karma = 100;
+				character.Contacts.Clear();
+				character.Contacts.Add(new Contact(character)
+				{
+					Name = "A", EntityType = ContactType.Enemy, Connection = 3, Loyalty = 2, Membership = 2,
+				});
+			});
+		}
+
 		private static void Add(Character character, string panel, string name)
 		{
 			if (IsSpirit(panel))
