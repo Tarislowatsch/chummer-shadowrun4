@@ -26,7 +26,20 @@ namespace Chummer.GoldenMaster.Tests
 			string file, string category, string metatype, string metavariant, string[] kept)
 		{
 			Character character = new Character();
-			FormHost.Result result = FormHost.Shared.Run(metatype, run =>
+			FormHost.Result result = ChooseMetatype(character, file, category, metatype, metavariant);
+
+			Assert.Null(result.Error);
+			Assert.NotEmpty(result.DialogTexts);
+			string[] names = character.Qualities.Select(quality => quality.Name)
+				.Concat(character.CritterPowers.Select(power => power.Name)).ToArray();
+			Assert.Equal(kept, names.Where(kept.Contains));
+			AssertEveryIdIsItsOwn(character);
+		}
+
+		internal static FormHost.Result ChooseMetatype(
+			Character character, string file, string category, string metatype, string metavariant)
+		{
+			return FormHost.Shared.Run(metatype, run =>
 			{
 				using (frmMetatype form = new frmMetatype(character))
 				{
@@ -39,13 +52,6 @@ namespace Chummer.GoldenMaster.Tests
 				}
 				return null;
 			});
-
-			Assert.Null(result.Error);
-			Assert.NotEmpty(result.DialogTexts);
-			string[] names = character.Qualities.Select(quality => quality.Name)
-				.Concat(character.CritterPowers.Select(power => power.Name)).ToArray();
-			Assert.Equal(kept, names.Where(kept.Contains));
-			AssertEveryIdIsItsOwn(character);
 		}
 
 		[Theory]

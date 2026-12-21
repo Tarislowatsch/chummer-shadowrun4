@@ -291,6 +291,21 @@ namespace Chummer.GoldenMaster.Tests
 			}, loaded: character => character.NuyenBP = 30);
 		}
 
+		// The create baseline covers every metatype, but none with a metavariant.
+		[Theory]
+		[InlineData("Dwarf", "None", 25)]
+		[InlineData("Dwarf", "Haruman", 50)]
+		[InlineData("Elf", "Night One", 35)]
+		[InlineData("Human", "Nartaki", 25)]
+		public void AMetavariantSetsTheMetatypeCost(string metatype, string metavariant, int cost)
+		{
+			Character character = new Character();
+			FormHost.Result result = CancelledChoiceTests.ChooseMetatype(character, "metatypes.xml", "Metahuman", metatype, metavariant);
+
+			Assert.Null(result.Error);
+			Assert.Equal(cost, character.MetatypeBP);
+		}
+
 		private static void AssertSkillLabels(string activeSkills, string skillGroups, Action<Character> loaded)
 		{
 			Action<Character> reset = character =>
