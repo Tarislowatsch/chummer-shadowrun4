@@ -6,7 +6,6 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// A magician may start with twice the higher of Spellcasting and Ritual Spellcasting in spells.
 	[Collection(AppHost.Collection)]
 	public class SpellLimitTests
 	{

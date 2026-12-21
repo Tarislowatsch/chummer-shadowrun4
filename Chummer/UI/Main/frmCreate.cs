@@ -5247,7 +5247,7 @@ namespace Chummer
 		/// <summary>
 		/// Tell the user when no further Spell may be added.
 		/// </summary>
-		private bool ShowSpellLimit()
+		private bool SpellLimitBlocks()
 		{
 			if (!SpellLimit.IsReached(_objCharacter))
 				return false;
@@ -5257,7 +5257,7 @@ namespace Chummer
 
 		private void cmdAddSpell_Click(object sender, EventArgs e)
 		{
-			if (ShowSpellLimit())
+			if (SpellLimitBlocks())
 				return;
 
 			frmSelectSpell frmPickSpell = new frmSelectSpell(_objCharacter);
@@ -10757,7 +10757,7 @@ namespace Chummer
 
 		private void tsCreateSpell_Click(object sender, EventArgs e)
 		{
-			if (ShowSpellLimit())
+			if (SpellLimitBlocks())
 				return;
 
 			// The character is still allowed to add Spells, so show the Create Spell window.
