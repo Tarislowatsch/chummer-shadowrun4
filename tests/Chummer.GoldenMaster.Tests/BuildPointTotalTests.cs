@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using Xunit;
@@ -176,6 +177,107 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				EntityType = type, Connection = connection, Loyalty = loyalty, Membership = membership, Free = free,
 			});
+		}
+
+		// - a grouped skill is paid with its group
+		// - an exotic skill has no specialization to pay for
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, "54 BP", "20 BP")]
+		[InlineData(CharacterBuildMethod.Karma, "96 Karma", "20 Karma")]
+		public void SkillsCostTheirRatingAndSpecialization(CharacterBuildMethod method, string activeSkills, string skillGroups)
+		{
+			AssertSkillLabels(activeSkills, skillGroups, character =>
+			{
+				character.BuildMethod = method;
+				SetSkill(character, "Archery", 3, "Bows");
+				SetSkill(character, "Heavy Weapons", 7, "");
+				SetSkill(character, "Running", 2, "").IsGrouped = true;
+				SetGroup(character, "Athletics", 2);
+				character.Skills.Add(new Skill(character)
+				{
+					Name = "Exotic Ranged Weapon", Attribute = "AGI", SkillCategory = "Combat Active", ExoticSkill = true, Rating = 2, Specialization = "Blowgun",
+				});
+			});
+		}
+
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, "", "96 BP")]
+		[InlineData(CharacterBuildMethod.BP, "Uneducated", "128 BP")]
+		[InlineData(CharacterBuildMethod.BP, "Uncouth", "128 BP")]
+		[InlineData(CharacterBuildMethod.BP, "Infirm", "128 BP")]
+		[InlineData(CharacterBuildMethod.Karma, "", "216 Karma")]
+		[InlineData(CharacterBuildMethod.Karma, "Uneducated", "288 Karma")]
+		[InlineData(CharacterBuildMethod.Karma, "Uncouth", "288 Karma")]
+		[InlineData(CharacterBuildMethod.Karma, "Infirm", "288 Karma")]
+		public void AQualityDoublesTheCostOfItsCategory(CharacterBuildMethod method, string quality, string activeSkills)
+		{
+			AssertSkillLabels(activeSkills, method == CharacterBuildMethod.BP ? "0 BP" : "0 Karma", character =>
+			{
+				character.BuildMethod = method;
+				character.Uneducated = quality == "Uneducated";
+				character.Uncouth = quality == "Uncouth";
+				character.Infirm = quality == "Infirm";
+				SetSkill(character, "Demolitions", 7, "");
+				SetSkill(character, "Intimidation", 7, "");
+				SetSkill(character, "Escape Artist", 7, "");
+			});
+		}
+
+		// - the lowest rating in a broken group is paid at the group price
+		// - a skill outside the group keeps its full cost
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, false, "56 BP", "0 BP")]
+		[InlineData(CharacterBuildMethod.BP, true, "16 BP", "20 BP")]
+		[InlineData(CharacterBuildMethod.Karma, false, "60 Karma", "0 Karma")]
+		[InlineData(CharacterBuildMethod.Karma, true, "20 Karma", "20 Karma")]
+		public void ABrokenGroupRefundsItsLowestRating(CharacterBuildMethod method, bool breakGroups, string activeSkills, string skillGroups)
+		{
+			AssertSkillLabels(activeSkills, skillGroups, character =>
+			{
+				character.BuildMethod = method;
+				character.Options.BreakSkillGroupsInCreateMode = breakGroups;
+				character.SkillGroups.First(group => group.Name == "Athletics").Broken = true;
+				foreach (string name in new[] { "Climbing", "Flight", "Gymnastics", "Running", "Swimming" })
+					SetSkill(character, name, name == "Running" ? 3 : 2, "");
+				SetSkill(character, "Archery", 3, "");
+			});
+		}
+
+		private static void AssertSkillLabels(string activeSkills, string skillGroups, Action<Character> loaded)
+		{
+			Action<Character> reset = character =>
+			{
+				foreach (Skill skill in character.Skills.Where(skill => !skill.KnowledgeSkill))
+				{
+					skill.Rating = 0;
+					skill.Specialization = "";
+					skill.IsGrouped = false;
+				}
+				foreach (SkillGroup group in character.SkillGroups)
+				{
+					group.Rating = 0;
+					group.Broken = false;
+				}
+			};
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				Assert.Equal(activeSkills + " | " + skillGroups, FormHost.ControlField<Label>(form, "lblActiveSkillsBP").Text
+					+ " | " + FormHost.ControlField<Label>(form, "lblSkillGroupsBP").Text);
+			}, loaded: reset + loaded);
+		}
+
+		private static Skill SetSkill(Character character, string name, int rating, string specialization)
+		{
+			Skill skill = character.Skills.First(item => item.Name == name);
+			skill.RatingMaximum = Math.Max(skill.RatingMaximum, rating);
+			skill.Rating = rating;
+			skill.Specialization = specialization;
+			return skill;
+		}
+
+		private static void SetGroup(Character character, string name, int rating)
+		{
+			character.SkillGroups.First(group => group.Name == name).Rating = rating;
 		}
 
 		private static int Remaining(Action<Character> loaded)
