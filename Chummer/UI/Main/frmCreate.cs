@@ -14996,21 +14996,21 @@ namespace Chummer
 
 			// Calculate the BP used by Skill Groups.
 			intPointsUsed = 0;
-			foreach (SkillGroupControl objGroupControl in panSkillGroups.Controls)
+			foreach (SkillGroup objGroup in _objCharacter.SkillGroups)
 			{
-				if (objGroupControl.GroupRating > 0)
+				if (objGroup.Rating > 0)
 				{
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
 						// Each Group Rating costs 10 BP.
-						intPointsUsed += objGroupControl.GroupRating * _objOptions.BPSkillGroup;
+						intPointsUsed += objGroup.Rating * _objOptions.BPSkillGroup;
 					}
 					else
 					{
 						// The first point in a Skill Group costs KaramNewSkillGroup.
 						// Each additional beyond 1 costs i x KarmaImproveSkillGroup.
 						intPointsUsed += _objOptions.KarmaNewSkillGroup;
-						for (int i = 2; i <= objGroupControl.GroupRating; i++)
+						for (int i = 2; i <= objGroup.Rating; i++)
 						{
 							intPointsUsed += i * _objOptions.KarmaImproveSkillGroup;
 						}
@@ -15018,12 +15018,12 @@ namespace Chummer
 				}
 
 				// If the Skill Group has been broken, get the Rating value for the lowest Skill in the Group.
-				if (objGroupControl.Broken && _objOptions.BreakSkillGroupsInCreateMode)
+				if (objGroup.Broken && _objOptions.BreakSkillGroupsInCreateMode)
 				{
 					int intMin = 999;
 					foreach (Skill objSkill in _objCharacter.Skills)
 					{
-						if (objSkill.SkillGroup == objGroupControl.GroupName)
+						if (objSkill.SkillGroup == objGroup.Name)
 						{
 							if (objSkill.Rating < intMin)
 								intMin = objSkill.Rating;
@@ -15048,31 +15048,31 @@ namespace Chummer
 
 			// Calculate the BP used by Active Skills.
 			intPointsUsed = 0;
-			foreach (SkillControl objSkillControl in panActiveSkills.Controls)
+			foreach (Skill objActiveSkill in _objCharacter.Skills.Where(objItem => !objItem.KnowledgeSkill))
 			{
-				if (objSkillControl.SkillRating > 0 && !objSkillControl.IsGrouped)
+				if (objActiveSkill.Rating > 0 && !objActiveSkill.IsGrouped)
 				{
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
-						int intSkillRating = objSkillControl.SkillRating;
+						int intSkillRating = objActiveSkill.Rating;
 
 						// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group). (doubled if Uneducated and Technical Active, Uncouth and Social Active, or Inform and Physical Active)
-						if ((_objCharacter.Uneducated && objSkillControl.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objSkillControl.SkillCategory == "Social Active") || (_objCharacter.Infirm && objSkillControl.SkillCategory == "Physical Active"))
+						if ((_objCharacter.Uneducated && objActiveSkill.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objActiveSkill.SkillCategory == "Social Active") || (_objCharacter.Infirm && objActiveSkill.SkillCategory == "Physical Active"))
 						{
-							intPointsUsed += (objSkillControl.SkillRating * _objOptions.BPActiveSkill) * 2;
+							intPointsUsed += (objActiveSkill.Rating * _objOptions.BPActiveSkill) * 2;
 							// BP cost is doubled when increasing a Skill's Rating above 6.
-							if (objSkillControl.SkillRating > 6)
+							if (objActiveSkill.Rating > 6)
 							{
-								intPointsUsed += (objSkillControl.SkillRating - 6) * (_objOptions.BPActiveSkill * 2);
+								intPointsUsed += (objActiveSkill.Rating - 6) * (_objOptions.BPActiveSkill * 2);
 							}
 						}
 						else
 						{
-							intPointsUsed += objSkillControl.SkillRating * _objOptions.BPActiveSkill;
+							intPointsUsed += objActiveSkill.Rating * _objOptions.BPActiveSkill;
 							// BP cost is doubled when increasing a Skill's Rating above 6.
-							if (objSkillControl.SkillRating > 6)
+							if (objActiveSkill.Rating > 6)
 							{
-								intPointsUsed += (objSkillControl.SkillRating - 6) * _objOptions.BPActiveSkill;
+								intPointsUsed += (objActiveSkill.Rating - 6) * _objOptions.BPActiveSkill;
 							}
 						}
 
@@ -15085,7 +15085,7 @@ namespace Chummer
 							// Find the matching Skill Group.
 							foreach (SkillGroup objGroup in _objCharacter.SkillGroups)
 							{
-								if (objGroup.Broken && objGroup.Name == objSkillControl.SkillGroup)
+								if (objGroup.Broken && objGroup.Name == objActiveSkill.SkillGroup)
 								{
 									// Determine the lowest Rating amongst the Skills in the Groups.
 									foreach (Skill objSkill in _objCharacter.Skills)
@@ -15113,7 +15113,7 @@ namespace Chummer
 					{
 						// The first point in a Skill costs KarmaNewActiveSkill.
 						// Each additional beyond 1 costs i x KarmaImproveActiveSkill.
-						if ((_objCharacter.Uneducated && objSkillControl.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objSkillControl.SkillCategory == "Social Active") || (_objCharacter.Infirm && objSkillControl.SkillCategory == "Physical Active"))
+						if ((_objCharacter.Uneducated && objActiveSkill.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objActiveSkill.SkillCategory == "Social Active") || (_objCharacter.Infirm && objActiveSkill.SkillCategory == "Physical Active"))
 						{
 							intPointsUsed += _objOptions.KarmaNewActiveSkill * 2;
 						}
@@ -15121,9 +15121,9 @@ namespace Chummer
 						{
 							intPointsUsed += _objOptions.KarmaNewActiveSkill;
 						}
-						for (int i = 2; i <= objSkillControl.SkillRating; i++)
+						for (int i = 2; i <= objActiveSkill.Rating; i++)
 						{
-							if ((_objCharacter.Uneducated && objSkillControl.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objSkillControl.SkillCategory == "Social Active") || (_objCharacter.Infirm && objSkillControl.SkillCategory == "Physical Active"))
+							if ((_objCharacter.Uneducated && objActiveSkill.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objActiveSkill.SkillCategory == "Social Active") || (_objCharacter.Infirm && objActiveSkill.SkillCategory == "Physical Active"))
 							{
 								intPointsUsed += (i * _objOptions.KarmaImproveActiveSkill * 2);
 								// Karma cost is doubled when increasing a Skill's Rating above 6.
@@ -15152,7 +15152,7 @@ namespace Chummer
 							// Find the matching Skill Group.
 							foreach (SkillGroup objGroup in _objCharacter.SkillGroups)
 							{
-								if (objGroup.Broken && objGroup.Name == objSkillControl.SkillGroup)
+								if (objGroup.Broken && objGroup.Name == objActiveSkill.SkillGroup)
 								{
 									// Determine the lowest Rating amongst the Skills in the Groups.
 									foreach (Skill objSkill in _objCharacter.Skills)
@@ -15190,7 +15190,7 @@ namespace Chummer
 				}
 
 				// Specialization Cost (Exotic skills do not count since their "Spec" is actually what the Skill is being used for and cannot be Specialized).
-				if (objSkillControl.SkillSpec.Trim() != string.Empty && !objSkillControl.SkillObject.ExoticSkill)
+				if (objActiveSkill.Specialization.Trim() != string.Empty && !objActiveSkill.ExoticSkill)
 				{
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 					{
