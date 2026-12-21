@@ -26,19 +26,7 @@ namespace Chummer.GoldenMaster.Tests
 			string file, string category, string metatype, string metavariant, string[] kept)
 		{
 			Character character = new Character();
-			FormHost.Result result = FormHost.Shared.Run(metatype, run =>
-			{
-				using (frmMetatype form = new frmMetatype(character))
-				{
-					form.XmlFile = file;
-					FormHost.ShowQuietly(form, run);
-					FormHost.ControlField<ComboBox>(form, "cboCategory").SelectedValue = category;
-					FormHost.ControlField<ListBox>(form, "lstMetatypes").SelectedValue = metatype;
-					FormHost.ControlField<ComboBox>(form, "cboMetavariant").SelectedValue = metavariant;
-					FormHost.Click(form, "cmdOK_Click");
-				}
-				return null;
-			});
+			FormHost.Result result = MetatypeForm.Choose(character, file, category, metatype, metavariant);
 
 			Assert.Null(result.Error);
 			Assert.NotEmpty(result.DialogTexts);
@@ -55,7 +43,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			AddCancelled(Creation, cancelled, form => ((frmCreate)form).AddPACKSKit(),
 				dialog => FormHost.Confirm<frmSelectPACKSKit>(dialog,
-					() => KitSpiritTests.SelectKit(dialog, category, kit)));
+					() => KitForm.Select(dialog, category, kit)));
 		}
 
 		// - a user's own kit can hold any item that asks for a choice

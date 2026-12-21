@@ -57,7 +57,41 @@ namespace Chummer.GoldenMaster.Tests
 		public void ChangingAnEnemy(CharacterBuildMethod method, string enemies, int qualities, string change, int value, string expected)
 		{
 			Assert.Equal(expected, After(method, enemies, qualities, form => Change(form, change, value),
-				dialog: dialog => ChangeGroup(dialog, change, value)));
+				answer: dialog => FormHost.Confirm<frmSelectContactConnection>(dialog, () => ChangeGroup(dialog, change, value))));
+		}
+
+		// - Combat Paralysis gives 20 BP, in Karma twice that
+		// - the enemies count with the cost of a contact
+		[Theory]
+		[InlineData(BP, "6/6/0 2/1/0", 1, "6/6/0 2/1/0 = -15 BP added")]
+		[InlineData(BP, "6/6/0 2/2/0", 1, "6/6/0 2/2/0 = -16 BP [35 BP]")]
+		[InlineData(Karma, "6/6/0 2/1/0", 2, "6/6/0 2/1/0 = -30 Karma added")]
+		[InlineData(Karma, "6/6/0 2/2/0", 2, "6/6/0 2/2/0 = -32 Karma [70 Karma]")]
+		[InlineData(BP, "4/3/0", 2, "4/3/0 = -14 BP added")]
+		[InlineData(BP, "4/4/0", 2, "4/4/0 = -16 BP [35 BP]")]
+		[InlineData(Karma, "6/4/0", 3, "6/4/0 = -30 Karma added")]
+		[InlineData(Karma, "6/5/0", 3, "6/5/0 = -33 Karma [70 Karma]")]
+		[InlineData(BP, "6/6/0 2/1/0 1/1/0free", 1, "6/6/0 2/1/0 1/1/0free = -15 BP added")]
+		public void AddingANegativeQuality(CharacterBuildMethod method, string enemies, int contactCost, string expected)
+		{
+			string added = "";
+			string seen = After(method, enemies, 0, form =>
+			{
+				Call(form, "cmdAddQuality_Click", form, EventArgs.Empty);
+				added = FormHost.ControlField<Character>(form, "_objCharacter").Qualities.Any(quality => quality.Name == "Combat Paralysis")
+					? " added" : "";
+			}, character =>
+			{
+				character.Qualities.Clear();
+				character.Options.BPContact = contactCost;
+				character.Options.KarmaContact = contactCost;
+			}, dialog => FormHost.Confirm<frmSelectQuality>(dialog, () =>
+			{
+				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Negative";
+				FormHost.ControlField<ListBox>(dialog, "lstQualities").SelectedValue = "Combat Paralysis";
+			}));
+
+			Assert.Equal(expected, seen + added);
 		}
 
 		[Fact]
@@ -194,7 +228,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		private static string After(CharacterBuildMethod method, string enemies, int qualities, Action<Form> act,
-			Action<Character> options = null, Action<Form> dialog = null)
+			Action<Character> options = null, Func<Form, bool> answer = null)
 		{
 			string seen = "";
 			FormHost.Result result = FormHost.Shared.Open(@"examples\Combat Mage.chum", (form, character) =>
@@ -203,7 +237,7 @@ namespace Chummer.GoldenMaster.Tests
 				seen = string.Join(" ", character.Contacts.Where(contact => contact.EntityType == ContactType.Enemy).Select(Describe))
 					+ " = " + FormHost.ControlField<Label>(form, "lblEnemiesBP").Text;
 				return null;
-			}, answer: shown => dialog != null && FormHost.Confirm<frmSelectContactConnection>(shown, () => dialog(shown)), loaded: character =>
+			}, answer: shown => answer != null && answer(shown), loaded: character =>
 			{
 				With(character, method, enemies, qualities);
 				if (options != null)
@@ -212,7 +246,7 @@ namespace Chummer.GoldenMaster.Tests
 			if (result.Error != null)
 				return (result.Error.InnerException ?? result.Error).GetType().Name;
 			return seen + string.Concat(result.DialogTexts
-				.Where(text => dialog == null || !text.Contains("'Advanced Contact Options'")).Select(text => " [" + Limit(text) + "]"));
+				.Where(text => !text.EndsWith("-> answered")).Select(text => " [" + Limit(text) + "]"));
 		}
 
 		private static Character With(Character character, CharacterBuildMethod method, string enemies, int qualities)

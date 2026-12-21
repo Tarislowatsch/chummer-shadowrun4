@@ -59,7 +59,9 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmCreate kits: vehicles/vehicle/gears/gear/rating (if present)", 1 },
 				{ "frmCreate kits: vehicles/vehicle/mods/mod/rating (if present)", 1 },
 				{ "frmCreate qualities: powers/power/@rating (if present)", 1 },
+				{ "frmMetatype critters: bp", 1 },
 				{ "frmMetatype critters: essmax (digit before D6)", 1 },
+				{ "frmMetatype critters: metavariants/metavariant/bp", 1 },
 				{ "frmMetatype critters: metavariants/metavariant/powers/power/@rating (if present)", 1 },
 				{ "frmMetatype critters: powers/power/@rating (if present)", 1 },
 				{ "frmMetatype critters: skills/knowledge/@rating", 3 },
@@ -84,7 +86,9 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly IReadOnlyDictionary<string, int> PinnedValueCounts =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
+				{ "critters: bp", 570 },
 				{ "critters: essmax (digit before D6)", 11 },
+				{ "critters: metavariants/metavariant/bp", 127 },
 				{ "critters: metavariants/metavariant/powers/power/@rating", 0 },
 				{ "critters: powers/power/@rating", 185 },
 				{ "critters: skills/knowledge/@rating", 2 },

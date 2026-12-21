@@ -20,12 +20,7 @@ namespace Chummer
 				return;
 
 			// A free Enemy gives no points, so it does not use up the limit.
-			int intPoints = intNewPoints;
-			foreach (Contact objContact in objCharacter.Contacts)
-			{
-				if (objContact.EntityType == ContactType.Enemy && !objContact.Free)
-					intPoints += objContact.Points;
-			}
+			int intPoints = intNewPoints + objCharacter.EnemyPoints;
 			EnemiesOver = PointsAbove(intPoints, EnemyMaximum, intCost);
 
 			if (objCharacter.Options.ExceedNegativeQualities)

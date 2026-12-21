@@ -208,16 +208,10 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return FormHost.Confirm<frmSelectPACKSKit>(dialog, () =>
 			{
-				SelectKit(dialog, Category, Kit);
+				KitForm.Select(dialog, Category, Kit);
 				TreeView contents = FormHost.ControlField<TreeView>(dialog, "treContents");
 				preview.AddRange(SpiritLines(contents));
 			});
-		}
-
-		internal static void SelectKit(Form dialog, string category, string kit)
-		{
-			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = category;
-			FormHost.ControlField<ListBox>(dialog, "lstKits").SelectedValue = kit;
 		}
 
 		// The preview line of each kit spirit: its name, then its details in brackets.
