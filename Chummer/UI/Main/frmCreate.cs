@@ -4488,30 +4488,25 @@ namespace Chummer
 				}
 			}
 
-			// If Summoning's Rating has changed, make sure the number of Services Owed by Spirits is brought in line.
-			if (objSkillControl.SkillName == "Summoning")
-			{
-				foreach (SpiritControl objSpiritControl in panSpirits.Controls)
-				{
-					if (objSpiritControl.ServicesOwed > objSkillControl.SkillRating)
-						objSpiritControl.ServicesOwed = objSkillControl.SkillRating;
-				}
-			}
-
-			// If Comiling's Rating has changed, make sure the number of Services Owed by Sprites is brought in line.
-			if (objSkillControl.SkillName == "Compiling")
-			{
-				foreach (SpiritControl objSpriteControl in panSprites.Controls)
-				{
-					if (objSpriteControl.ServicesOwed > objSkillControl.SkillRating)
-						objSpriteControl.ServicesOwed = objSkillControl.SkillRating;
-				}
-			}
+			LowerServices(objSkillControl.SkillName, SpiritType.Spirit, panSpirits);
+			LowerServices(objSkillControl.SkillName, SpiritType.Sprite, panSprites);
 
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
+
+		// - opening keeps saved services above the limit: only a change of the skill lowers them
+		// - the rows show what the domain lowered
+		private void LowerServices(string strSkill, SpiritType eType, Panel panRows)
+		{
+			if (_blnLoading || strSkill != SpiritServices.SkillOf(eType))
+				return;
+
+			SpiritServices.Lower(_objCharacter, eType);
+			foreach (SpiritControl objRow in panRows.Controls)
+				objRow.ServicesOwed = objRow.SpiritObject.ServicesOwed;
 		}
 
 		private void objKnowledgeSkill_RatingChanged(Object sender)
