@@ -5244,25 +5244,21 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
+		/// <summary>
+		/// Tell the user when no further Spell may be added.
+		/// </summary>
+		private bool ShowSpellLimit()
+		{
+			if (!SpellLimit.IsReached(_objCharacter))
+				return false;
+			MessageBox.Show(LanguageManager.Instance.GetString("Message_SpellLimit"), LanguageManager.Instance.GetString("MessageTitle_SpellLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			return true;
+		}
+
 		private void cmdAddSpell_Click(object sender, EventArgs e)
 		{
-			// Count the number of Spells the character currently has and make sure they do not try to select more Spells than they are allowed.
-			// The maximum number of Spells a character can start with is 2 x (highest of Spellcasting or Ritual Spellcasting Skill).
-			int intSpellCount = _objCharacter.Spells.Count;
-
-			// Run through the list of Active Skills and pick out the two applicable ones.
-			int intSkillValue = 0;
-			foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-			{
-				if ((objSkillControl.SkillName == "Spellcasting" || objSkillControl.SkillName == "Ritual Spellcasting") && objSkillControl.SkillRating > intSkillValue)
-					intSkillValue = objSkillControl.SkillRating + objSkillControl.SkillObject.RatingModifiers;
-			}
-
-			if (intSpellCount >= ((2 * intSkillValue) + _objImprovementManager.ValueOf(Improvement.ImprovementType.SpellLimit)) && !_objCharacter.IgnoreRules)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SpellLimit"), LanguageManager.Instance.GetString("MessageTitle_SpellLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (ShowSpellLimit())
 				return;
-			}
 
 			frmSelectSpell frmPickSpell = new frmSelectSpell(_objCharacter);
 			frmPickSpell.ShowDialog(this);
@@ -10761,23 +10757,8 @@ namespace Chummer
 
 		private void tsCreateSpell_Click(object sender, EventArgs e)
 		{
-			// Count the number of Spells the character currently has and make sure they do not try to select more Spells than they are allowed.
-			// The maximum number of Spells a character can start with is 2 x (highest of Spellcasting or Ritual Spellcasting Skill).
-			int intSpellCount = _objCharacter.Spells.Count;
-
-			// Run through the list of Active Skills and pick out the two applicable ones.
-			int intSkillValue = 0;
-			foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-			{
-				if ((objSkillControl.SkillName == "Spellcasting" || objSkillControl.SkillName == "Ritual Spellcasting") && objSkillControl.SkillRating > intSkillValue)
-					intSkillValue = objSkillControl.SkillRating;
-			}
-
-			if (intSpellCount >= ((2 * intSkillValue) + _objImprovementManager.ValueOf(Improvement.ImprovementType.SpellLimit)) && !_objCharacter.IgnoreRules)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SpellLimit"), LanguageManager.Instance.GetString("MessageTitle_SpellLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (ShowSpellLimit())
 				return;
-			}
 
 			// The character is still allowed to add Spells, so show the Create Spell window.
 			frmCreateSpell frmSpell = new frmCreateSpell(_objCharacter);

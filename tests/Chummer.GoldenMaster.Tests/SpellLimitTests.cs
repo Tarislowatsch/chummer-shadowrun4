@@ -37,5 +37,27 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Null(result.Error);
 			Assert.Equal(shown, string.Join(" | ", result.DialogTitles));
 		}
+
+		// A knowledge skill may carry the same name.
+		[Theory]
+		[InlineData(0, false, 4, true)]
+		[InlineData(1, false, 4, false)]
+		[InlineData(1, false, 5, true)]
+		[InlineData(0, true, 4, true)]
+		public void ABonusRaisesTheLimit(int bonus, bool knowledgeSkill, int spells, bool reached)
+		{
+			Character character = new Character();
+			character.Skills.Single(skill => skill.Name == "Spellcasting").Rating = 2;
+			if (knowledgeSkill)
+				character.Skills.Add(new Skill(character) { Name = "Spellcasting", KnowledgeSkill = true, Rating = 6 });
+			character.Improvements.Add(new Improvement
+			{
+				ImproveType = Improvement.ImprovementType.SpellLimit, Value = bonus, Enabled = true,
+			});
+			for (int i = 0; i < spells; i++)
+				character.Spells.Add(new Spell(character) { Name = "Manabolt", Category = "Combat" });
+
+			Assert.Equal(reached, SpellLimit.IsReached(character));
+		}
 	}
 }
