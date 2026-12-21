@@ -43,7 +43,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			AddCancelled(Creation, cancelled, form => ((frmCreate)form).AddPACKSKit(),
 				dialog => FormHost.Confirm<frmSelectPACKSKit>(dialog,
-					() => KitSpiritTests.SelectKit(dialog, category, kit)));
+					() => KitForm.Select(dialog, category, kit)));
 		}
 
 		// - a user's own kit can hold any item that asks for a choice

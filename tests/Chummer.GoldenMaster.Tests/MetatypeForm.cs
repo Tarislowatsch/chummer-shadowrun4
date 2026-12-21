@@ -4,7 +4,7 @@ namespace Chummer.GoldenMaster.Tests
 {
 	internal static class MetatypeForm
 	{
-		// Picks the entries as the user would and confirms with OK.
+		// Confirms the form with OK.
 		internal static FormHost.Result Choose(
 			Character character, string file, string category, string metatype, string metavariant)
 		{
