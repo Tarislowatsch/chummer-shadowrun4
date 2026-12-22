@@ -68,6 +68,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - a free spirit's MAG is the maximum of every other attribute, after the undo too
 		// - a human keeps its own maxima: 6, EDG 7
+		// - the free spirit starts with maxima at MAG 8: the undo shows the state before
 		[Theory]
 		[InlineData(true)]
 		[InlineData(false)]
@@ -78,8 +79,11 @@ namespace Chummer.GoldenMaster.Tests
 			Spend(Magician, Outcome.Accepted, 27, character =>
 			{
 				Prepare(character, Setup.None);
-				if (freeSpirit)
-					character.Metatype = "Free Spirit";
+				if (!freeSpirit)
+					return;
+				character.Metatype = "Free Spirit";
+				character.FollowFreeSpiritMaxima();
+				Assert.Equal(8, character.BOD.MetatypeMaximum);
 			}, form => FormHost.Click(form, "cmdImproveMAG_Click"),
 			character => Assert.All(others, name
 				=> Assert.Equal(maximum(name, 9), character.GetAttribute(name).MetatypeMaximum)),
@@ -142,22 +146,30 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaExpenseType.ImproveSkill, "Computer", "MessageTitle_BreakSkillGroup");
 		}
 
-		// The confirmation comes first: declining the break leaves the karma.
-		[Fact]
-		public void ADeclinedBreakKeepsTheGroup()
+		// - the confirmation comes first: declining the break leaves the karma
+		// - a declined specialization falls back to none
+		[Theory]
+		[InlineData(false)]
+		[InlineData(true)]
+		public void ADeclinedBreakKeepsTheGroup(bool specialize)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(Technomancer, (form, character) =>
 			{
-				FormHost.Click(Active(form, "Computer"), "cmdImproveSkill_Click");
+				if (specialize)
+					Specialize(Active(form, "Computer"), "Astral");
+				else
+					FormHost.Click(Active(form, "Computer"), "cmdImproveSkill_Click");
 
 				Assert.Equal(6 * SkillRate, character.Karma);
 				Assert.Equal(5, Skill(character, "Computer").Rating);
+				Assert.Equal("", Skill(character, "Computer").Specialization);
 				Assert.False(Group(character, "Electronics").Broken);
 				Assert.Equal(5, Group(character, "Electronics").Rating);
 			}, dialog => false, character =>
 			{
 				Prepare(character, Setup.None);
 				character.Options.ConfirmKarmaExpense = false;
+				character.Options.KarmaSpecialization = SpecializationRate;
 				character.Karma = 6 * SkillRate;
 			});
 
@@ -178,24 +190,100 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - with the option, equal ratings restore a broken group
 		// - the undo leaves the rating unequal again
+		// - a rating above 5 or a specialization keeps the group broken
+		public enum Blocker { None, AboveFive, Specialization }
+
 		[Theory]
-		[InlineData(true)]
-		[InlineData(false)]
-		public void ARaiseToEqualRatingsRegroups(bool regroup)
+		[InlineData(true, Blocker.None)]
+		[InlineData(false, Blocker.None)]
+		[InlineData(true, Blocker.AboveFive)]
+		[InlineData(true, Blocker.Specialization)]
+		public void ARaiseToEqualRatingsRegroups(bool regroup, Blocker blocker)
 		{
-			Spend(Magician, Outcome.Accepted, 3 * SkillRate, character =>
+			int rating = blocker == Blocker.AboveFive ? 6 : 3;
+			bool regroups = regroup && blocker == Blocker.None;
+			Spend(Magician, Outcome.Accepted, rating * SkillRate, character =>
 			{
 				Prepare(character, Setup.None);
 				character.Options.AllowSkillRegrouping = regroup;
-				Skill(character, "Summoning").Rating = 3;
+				Skill(character, "Banishing").Rating = rating;
+				Skill(character, "Summoning").Rating = rating;
+				Skill(character, "Binding").Rating = rating - 1;
+				if (blocker == Blocker.Specialization)
+					Skill(character, "Summoning").Specialization = "Air";
 			}, form => FormHost.Click(Active(form, "Binding"), "cmdImproveSkill_Click"),
+			character =>
+			{
+				Assert.Equal(!regroups, Group(character, "Conjuring").Broken);
+				Assert.Equal(regroups ? rating : 0, Group(character, "Conjuring").Rating);
+			},
+			character => Assert.Equal(rating - 1, Skill(character, "Binding").Rating),
+			KarmaExpenseType.ImproveSkill, "Binding");
+		}
+
+		// - a grouped skill asks to break its group first
+		// - the undo leaves the group broken, also with the regrouping option
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AGroupedSpecializationBreaksTheGroup(bool regroup)
+		{
+			string[] mates = { "Data Search", "Hardware", "Software" };
+			Spend(Technomancer, Outcome.Accepted, SpecializationRate, character =>
+			{
+				Prepare(character, Setup.None);
+				character.Options.AllowSkillRegrouping = regroup;
+			}, form => Specialize(Active(form, "Computer"), "Astral"),
+			character =>
+			{
+				Assert.Equal("Astral", Skill(character, "Computer").Specialization);
+				Assert.All(mates.Concat(new[] { "Computer" }),
+					skill => Assert.Equal(5, Skill(character, skill).Rating));
+				Assert.True(Group(character, "Electronics").Broken);
+			},
+			character =>
+			{
+				Assert.Equal("", Skill(character, "Computer").Specialization);
+				Assert.True(Group(character, "Electronics").Broken);
+				Assert.Equal(0, Group(character, "Electronics").Rating);
+			},
+			KarmaExpenseType.SkillSpec, "Computer", "MessageTitle_BreakSkillGroup");
+		}
+
+		// - an ungrouped skill of an intact group breaks it without asking
+		// - the undo leaves the group broken
+		[Fact]
+		public void AnUngroupedSpecializationBreaksItsGroup()
+		{
+			Spend(Magician, Outcome.Accepted, SpecializationRate, character => Prepare(character, Setup.None),
+				form => Specialize(Active(form, "Con"), "Astral"),
+				character => Assert.True(Group(character, "Influence").Broken),
+				character => Assert.True(Group(character, "Influence").Broken),
+				KarmaExpenseType.SkillSpec, "Con");
+		}
+
+		// - a specialization runs the regrouping loop over every broken group
+		// - Arcana has no group: Conjuring regroups at equal ratings
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void ASpecializationRegroupsOtherGroups(bool regroup)
+		{
+			Spend(Magician, Outcome.Accepted, SpecializationRate, character =>
+			{
+				Prepare(character, Setup.None);
+				character.Options.AllowSkillRegrouping = regroup;
+				Skill(character, "Banishing").Rating = 3;
+				Skill(character, "Binding").Rating = 3;
+				Skill(character, "Summoning").Rating = 3;
+			}, form => Specialize(Active(form, "Arcana"), "Astral"),
 			character =>
 			{
 				Assert.Equal(!regroup, Group(character, "Conjuring").Broken);
 				Assert.Equal(regroup ? 3 : 0, Group(character, "Conjuring").Rating);
 			},
-			character => Assert.Equal(2, Skill(character, "Binding").Rating),
-			KarmaExpenseType.ImproveSkill, "Binding");
+			character => Assert.Equal(!regroup, Group(character, "Conjuring").Broken),
+			KarmaExpenseType.SkillSpec, "Arcana");
 		}
 
 		[Theory]
