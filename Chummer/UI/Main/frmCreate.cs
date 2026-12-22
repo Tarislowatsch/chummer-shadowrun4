@@ -26,6 +26,7 @@ namespace Chummer
 		private bool _blnSkipToolStripRevert = false;
 		private bool _blnReapplyImprovements = false;
 		private bool _blnFreestyle = false;
+		private static readonly string[] PrimaryAttributes = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL" };
 		private int _intDragLevel = 0;
 		private MouseButtons _objDragButton = new MouseButtons();
 		private bool _blnDraggingGear = false;
@@ -975,19 +976,9 @@ namespace Chummer
 			// If this is a Sprite, re-label the Mental Attribute Labels.
 			if (_objCharacter.Metatype.EndsWith("Sprite"))
 			{
-				lblBODLabel.Enabled = false;
-				nudBOD.Enabled = false;
-				lblAGILabel.Enabled = false;
-				nudAGI.Enabled = false;
-				lblREALabel.Enabled = false;
-				nudREA.Enabled = false;
-				lblSTRLabel.Enabled = false;
-				nudSTR.Enabled = false;
 				lblCHALabel.Text = LanguageManager.Instance.GetString("String_AttributePilot");
 				lblINTLabel.Text = LanguageManager.Instance.GetString("String_AttributeResponse");
 				lblLOGLabel.Text = LanguageManager.Instance.GetString("String_AttributeFirewall");
-				lblWILLabel.Enabled = false;
-				nudWIL.Enabled = false;
 			}
 			else if (_objCharacter.Metatype.EndsWith("A.I.") || _objCharacter.MetatypeCategory == "Technocritters" || _objCharacter.MetatypeCategory == "Protosapients")
 			{
@@ -1005,17 +996,9 @@ namespace Chummer
 				nudSignal.Visible = true;
 				nudSignal.Enabled = true;
 				nudSignal.Value = _objCharacter.Signal;
-
-				// Disable the Physical Attribute controls.
-				lblBODLabel.Enabled = false;
-				lblAGILabel.Enabled = false;
-				lblREALabel.Enabled = false;
-				lblSTRLabel.Enabled = false;
-				nudBOD.Enabled = false;
-				nudAGI.Enabled = false;
-				nudREA.Enabled = false;
-				nudSTR.Enabled = false;
 			}
+
+			UpdateAttributeLocks();
 
 			mnuSpecialConvertToFreeSprite.Visible = _objCharacter.IsSprite;
 
@@ -3668,9 +3651,10 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.BOD.Value = Convert.ToInt32(nudBOD.Value);
 
 			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("nudBOD") && nudBOD.Value >= nudBOD.Maximum && !_objCharacter.IgnoreRules)
+			if (!CanImproveAttribute("BOD") && nudBOD.Value >= nudBOD.Maximum && !_objCharacter.IgnoreRules)
 			{
 				try
 				{
@@ -3749,9 +3733,10 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.AGI.Value = Convert.ToInt32(nudAGI.Value);
 
 			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("nudAGI") && nudAGI.Value >= nudAGI.Maximum && !_objCharacter.IgnoreRules)
+			if (!CanImproveAttribute("AGI") && nudAGI.Value >= nudAGI.Maximum && !_objCharacter.IgnoreRules)
 			{
 				try
 				{
@@ -3830,9 +3815,10 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.REA.Value = Convert.ToInt32(nudREA.Value);
 
 			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("nudREA") && nudREA.Value >= nudREA.Maximum && !_objCharacter.IgnoreRules)
+			if (!CanImproveAttribute("REA") && nudREA.Value >= nudREA.Maximum && !_objCharacter.IgnoreRules)
 			{
 				try
 				{
@@ -3911,9 +3897,10 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.STR.Value = Convert.ToInt32(nudSTR.Value);
 
 			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("nudSTR") && nudSTR.Value >= nudSTR.Maximum && !_objCharacter.IgnoreRules)
+			if (!CanImproveAttribute("STR") && nudSTR.Value >= nudSTR.Maximum && !_objCharacter.IgnoreRules)
 			{
 				try
 				{
@@ -3992,9 +3979,10 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.CHA.Value = Convert.ToInt32(nudCHA.Value);
 
 			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("nudCHA") && nudCHA.Value >= nudCHA.Maximum && !_objCharacter.IgnoreRules)
+			if (!CanImproveAttribute("CHA") && nudCHA.Value >= nudCHA.Maximum && !_objCharacter.IgnoreRules)
 			{
 				try
 				{
@@ -4073,9 +4061,10 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.INT.Value = Convert.ToInt32(nudINT.Value);
 
 			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("nudINT") && nudINT.Value >= nudINT.Maximum && !_objCharacter.IgnoreRules)
+			if (!CanImproveAttribute("INT") && nudINT.Value >= nudINT.Maximum && !_objCharacter.IgnoreRules)
 			{
 				try
 				{
@@ -4154,9 +4143,10 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.LOG.Value = Convert.ToInt32(nudLOG.Value);
 
 			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("nudLOG") && nudLOG.Value >= nudLOG.Maximum && !_objCharacter.IgnoreRules)
+			if (!CanImproveAttribute("LOG") && nudLOG.Value >= nudLOG.Maximum && !_objCharacter.IgnoreRules)
 			{
 				try
 				{
@@ -4235,9 +4225,10 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.WIL.Value = Convert.ToInt32(nudWIL.Value);
 
 			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("nudWIL") && nudWIL.Value >= nudWIL.Maximum && !_objCharacter.IgnoreRules)
+			if (!CanImproveAttribute("WIL") && nudWIL.Value >= nudWIL.Maximum && !_objCharacter.IgnoreRules)
 			{
 				try
 				{
@@ -4316,6 +4307,7 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.EDG.Value = Convert.ToInt32(nudEDG.Value);
 
 			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
 			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
@@ -4348,6 +4340,7 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.MAG.Value = Convert.ToInt32(nudMAG.Value);
 
 			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
 			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
@@ -4399,6 +4392,7 @@ namespace Chummer
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
+			_objCharacter.RES.Value = Convert.ToInt32(nudRES.Value);
 
 			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
 			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
@@ -14482,26 +14476,32 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Enable only the Attribute controls whose points the Metatype lets the character buy.
+		/// </summary>
+		private void UpdateAttributeLocks()
+		{
+			lblBODLabel.Enabled = nudBOD.Enabled = !_objCharacter.IsAttributeLocked("BOD");
+			lblAGILabel.Enabled = nudAGI.Enabled = !_objCharacter.IsAttributeLocked("AGI");
+			lblREALabel.Enabled = nudREA.Enabled = !_objCharacter.IsAttributeLocked("REA");
+			lblSTRLabel.Enabled = nudSTR.Enabled = !_objCharacter.IsAttributeLocked("STR");
+			lblWILLabel.Enabled = nudWIL.Enabled = !_objCharacter.IsAttributeLocked("WIL");
+		}
+
+		/// <summary>
 		/// Check if any other Attribute is already at its Metatype Maximum.
 		/// </summary>
-		/// <param name="strAttribute">NumericUpDown Control that is calling this function.</param>
+		/// <param name="strAttribute">Attribute that is being improved.</param>
 		private bool CanImproveAttribute(string strAttribute)
 		{
-			bool blnAtMaximum = false;
-			foreach (Control objControl in panAttributes.Controls)
+			foreach (string strOther in PrimaryAttributes)
 			{
-				if (objControl is NumericUpDown && objControl.Enabled)
-				{
-					// Edge, Magic, and Resonance are not part of the 200 BP rule do not roll those into the BP used for Attributes. They do, however, count towards the total for Karma.
-					NumericUpDown nudAttribute = (NumericUpDown)objControl;
-					if (nudAttribute.Name != strAttribute && nudAttribute.Name != "nudEDG" && nudAttribute.Name != "nudMAG" && nudAttribute.Name != "nudRES")
-					{
-						if (nudAttribute.Value == nudAttribute.Maximum && nudAttribute.Maximum != 0)
-							blnAtMaximum = true;
-					}
-				}
+				if (strOther == strAttribute || _objCharacter.IsAttributeLocked(strOther))
+					continue;
+				Attribute objOther = _objCharacter.GetAttribute(strOther);
+				if (objOther.Value == objOther.TotalMaximum && objOther.TotalMaximum != 0)
+					return false;
 			}
-			return !blnAtMaximum;
+			return true;
 		}
 
 		/// <summary>
@@ -14549,102 +14549,15 @@ namespace Chummer
 		private int CalculatePrimaryAttributeBP()
 		{
 			// Primary and Special Attributes are calculated separately since you can only spend a maximum of 1/2 your BP allotment on Primary Attributes.
-			// Special Attributes are not subject to the 1/2 of max BP rule.
 			int intBP = 0;
-			string strTooltip = "";
-			string strBOD = "";
-			string strAGI = "";
-			string strREA = "";
-			string strSTR = "";
-			string strCHA = "";
-			string strINT = "";
-			string strLOG = "";
-			string strWIL = "";
-
-			foreach (NumericUpDown objControl in panAttributes.Controls.OfType<NumericUpDown>())
+			List<string> lstTooltip = new List<string>();
+			foreach (string strAttribute in PrimaryAttributes)
 			{
-				int intThisBP = 0;
-				if (objControl.Name != nudEDG.Name && objControl.Name != nudMAG.Name && objControl.Name != nudRES.Name)
-				{
-					string strAttribute = "";
-					NumericUpDown nudAttribute = objControl;
-					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					{
-						// Each Attribute point costs 10 BP (the first point is free).
-						intBP += ((int)nudAttribute.Value - (int)nudAttribute.Minimum) * _objOptions.BPAttribute;
-						intThisBP += ((int)nudAttribute.Value - (int)nudAttribute.Minimum) * _objOptions.BPAttribute;
-						// Having an Attribute at its racial maximum costs 25 BP instead of 10 (+15 BP total).
-						// Attributes with a maximum of 0 are inactive and should not impact the BP.
-						if (nudAttribute.Value == nudAttribute.Maximum && nudAttribute.Maximum > 0)
-						{
-							bool blnAddPoints = true;
-							// This is skipped if the Metatype's minimum and maximum are the same.
-							if (nudAttribute.Minimum == nudAttribute.Maximum)
-								blnAddPoints = false;
-
-							if (blnAddPoints)
-							{
-								intBP += _objOptions.BPAttributeMax;
-								intThisBP += _objOptions.BPAttributeMax;
-							}
-						}
-					}
-					else
-					{
-						if (_objOptions.AlternateMetatypeAttributeKarma)
-						{
-							// Weird house rule method that treats the Metatype's minimum as being 1 for the purpose of calculating Karma costs.
-							for (int i = 1; i <= (int)nudAttribute.Value - (int)nudAttribute.Minimum; i++)
-							{
-								intBP += (i + 1) * _objOptions.KarmaAttribute;
-								intThisBP += (i + 1) * _objOptions.KarmaAttribute;
-							}
-						}
-						else
-						{
-							// Karma calculation starts from the minimum score + 1 and steps through each up to the current score. At each step, the current number is multplied by the Karma Cost to
-							// give us the cost of at each step.
-							for (int i = (int)nudAttribute.Minimum + 1; i <= (int)nudAttribute.Value; i++)
-							{
-								intBP += i * _objOptions.KarmaAttribute;
-								intThisBP += i * _objOptions.KarmaAttribute;
-							}
-						}
-					}
-					strAttribute = objControl.Name.Replace("nud", string.Empty) + "\t" + intThisBP.ToString();
-
-					switch (objControl.Name)
-					{
-						case "nudBOD":
-							strBOD = strAttribute;
-							break;
-						case "nudAGI":
-							strAGI = strAttribute;
-							break;
-						case "nudREA":
-							strREA = strAttribute;
-							break;
-						case "nudSTR":
-							strSTR = strAttribute;
-							break;
-						case "nudCHA":
-							strCHA = strAttribute;
-							break;
-						case "nudINT":
-							strINT = strAttribute;
-							break;
-						case "nudLOG":
-							strLOG = strAttribute;
-							break;
-						case "nudWIL":
-							strWIL = strAttribute;
-							break;
-					}
-				}
+				int intThisBP = _objCharacter.GetAttribute(strAttribute).CalculatedBP();
+				intBP += intThisBP;
+				lstTooltip.Add(strAttribute + "\t" + intThisBP.ToString());
 			}
-
-			strTooltip = strBOD + "\n" + strAGI + "\n" + strREA + "\n" + strSTR + "\n" + strCHA + "\n" + strINT + "\n" + strLOG + "\n" + strWIL;
-			tipTooltip.SetToolTip(lblAttributesBP, strTooltip);
+			tipTooltip.SetToolTip(lblAttributesBP, string.Join("\n", lstTooltip));
 			return intBP;
 		}
 
@@ -14653,110 +14566,21 @@ namespace Chummer
 		/// </summary>
 		private int CalculateSpecialAttributeBP()
 		{
-			// Primary and Special Attributes are calculated separately since you can only spend a maximum of 1/2 your BP allotment on Primary Attributes.
-			// Special Attributes are not subject to the 1/2 of max BP rule.
 			int intBP = 0;
-			string strTooltip = "";
-			string strEDG = "";
-			string strMAG = "";
-			string strRES = "";
-
-			// Find the character's Essence Loss. This applies unless the house rule to have ESS Loss only affect the Maximum of the Attribute is turned on.
-			int intEssenceLoss = 0;
-			if (!_objOptions.ESSLossReducesMaximumOnly)
-				intEssenceLoss = _objCharacter.EssencePenalty;
-
-			foreach (NumericUpDown objControl in panAttributes.Controls.OfType<NumericUpDown>())
+			List<string> lstTooltip = new List<string>();
+			foreach (string strAttribute in new[] { "EDG", "MAG", "RES" })
 			{
-				int intThisBP = 0;
-				// Don't apply the ESS loss penalty to EDG.
-				int intUseEssenceLoss = intEssenceLoss;
-				if (objControl.Name == nudEDG.Name)
-					intUseEssenceLoss = 0;
-
-				if (objControl.Name == nudEDG.Name || objControl.Name == nudMAG.Name || objControl.Name == nudRES.Name)
+				// A disabled attribute costs nothing and leaves its tooltip line empty.
+				if ((strAttribute == "MAG" && !_objCharacter.MAGEnabled) || (strAttribute == "RES" && !_objCharacter.RESEnabled))
 				{
-					string strAttribute = "";
-					NumericUpDown nudAttribute = objControl;
-					// Disabled Attributes should not be included.
-					if (nudAttribute.Enabled)
-					{
-						if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-						{
-							// If the Essence Loss in use is not 0, reduce it by 1 to correct the BP cost since the first point of Special Attributes is always free.
-							if (intUseEssenceLoss != 0)
-								intUseEssenceLoss -= 1;
-
-							if ((nudAttribute.Minimum == 0 && nudAttribute.Maximum == 0) || nudAttribute.Value == 0)
-							{
-								intBP += 0;
-								intThisBP += 0;
-							}
-							else
-							{
-								// Each Attribute point costs 10 BP (the first point is free).
-								intBP += ((int)nudAttribute.Value + intUseEssenceLoss - (int)nudAttribute.Minimum) * _objOptions.BPAttribute;
-								intThisBP += ((int)nudAttribute.Value + intUseEssenceLoss - (int)nudAttribute.Minimum) * _objOptions.BPAttribute;
-								// Having an Attribute at its racial maximum costs 25 BP instead of 10 (+15 BP total).
-								// Attributes with a maximum of 0 are inactive and should not impact the BP.
-								if (nudAttribute.Value == nudAttribute.Maximum && nudAttribute.Maximum > 0)
-								{
-									bool blnAddPoints = true;
-									// This is skipped if the Metatype's minimum and maximum are the same.
-									if (nudAttribute.Minimum == nudAttribute.Maximum)
-										blnAddPoints = false;
-
-									if (blnAddPoints)
-									{
-										intBP += _objOptions.BPAttributeMax;
-										intThisBP += _objOptions.BPAttributeMax;
-									}
-								}
-							}
-						}
-						else
-						{
-							// If the character has an ESS penalty, the minimum needs to be bumped up by 1 so that the cost calculation is correct.
-							int intMinModifier = 0;
-							if (intUseEssenceLoss > 0)
-								intMinModifier = 1;
-
-							if (nudAttribute.Minimum == 0 && nudAttribute.Maximum == 0)
-							{
-								intBP += 0;
-								intThisBP += 0;
-							}
-							else
-							{
-								// Karma calculation starts from the minimum score + 1 and steps through each up to the current score. At each step, the current number is multplied by the Karma Cost to
-								// give us the cost of at each step.
-								for (int i = (int)nudAttribute.Minimum + 1 + intMinModifier; i <= (int)nudAttribute.Value + intUseEssenceLoss; i++)
-								{
-									intBP += i * _objOptions.KarmaAttribute;
-									intThisBP += i * _objOptions.KarmaAttribute;
-								}
-							}
-						}
-						strAttribute = objControl.Name.Replace("nud", string.Empty) + "\t" + intThisBP.ToString();
-
-						switch (objControl.Name)
-						{
-							case "nudEDG":
-								strEDG = strAttribute;
-								break;
-							case "nudMAG":
-								strMAG = strAttribute;
-								break;
-							case "nudRES":
-								strRES = strAttribute;
-								break;
-						}
-					}
+					lstTooltip.Add("");
+					continue;
 				}
+				int intThisBP = _objCharacter.GetAttribute(strAttribute).CalculatedBP();
+				intBP += intThisBP;
+				lstTooltip.Add(strAttribute + "\t" + intThisBP.ToString());
 			}
-
-			strTooltip = strEDG + "\n" + strMAG + "\n" + strRES;
-			tipTooltip.SetToolTip(lblSpecialAttributesBP, strTooltip);
+			tipTooltip.SetToolTip(lblSpecialAttributesBP, string.Join("\n", lstTooltip));
 			return intBP;
 		}
 
@@ -21189,6 +21013,7 @@ namespace Chummer
 			strToolTip += " (" + _objCharacter.MetatypeBP.ToString() + ")";
 			tipTooltip.SetToolTip(lblMetatypeBP, strToolTip);
 
+			UpdateAttributeLocks();
 			UpdateCharacterInfo();
 		}
 
