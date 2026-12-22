@@ -217,8 +217,51 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(!regroups, Group(character, "Conjuring").Broken);
 				Assert.Equal(regroups ? rating : 0, Group(character, "Conjuring").Rating);
 			},
-			character => Assert.Equal(rating - 1, Skill(character, "Binding").Rating),
+			character =>
+			{
+				Assert.Equal(rating - 1, Skill(character, "Binding").Rating);
+				// Pinned as it is: a group the raise restored stays restored.
+				Assert.Equal(!regroups, Group(character, "Conjuring").Broken);
+			},
 			KarmaExpenseType.ImproveSkill, "Binding");
+		}
+
+		// - Summoning keeps Air, or the ratings end at 6: the raise would not regroup
+		// - pinned as it is: the undo restores Conjuring anyway
+		public enum Undone { Specialization, RaiseBesideASpecialization, RaiseToSix }
+
+		[Theory]
+		[InlineData(Undone.Specialization)]
+		[InlineData(Undone.RaiseBesideASpecialization)]
+		[InlineData(Undone.RaiseToSix)]
+		public void AnUndoKeepsABlockedGroupBroken(Undone undone)
+		{
+			int rating = undone == Undone.RaiseToSix ? 6 : 3;
+			int price = undone == Undone.Specialization ? SpecializationRate
+				: undone == Undone.RaiseToSix ? 7 * SkillRate * 2 : 4 * SkillRate;
+			Spend(Magician, Outcome.Accepted, price, character =>
+			{
+				Prepare(character, undone == Undone.RaiseToSix ? Trait.Aptitude : Trait.None, "Binding");
+				character.Options.AllowSkillRegrouping = true;
+				foreach (string skill in new[] { "Banishing", "Binding", "Summoning" })
+					Skill(character, skill).Rating = rating;
+				if (undone != Undone.RaiseToSix)
+					Skill(character, "Summoning").Specialization = "Air";
+			}, form =>
+			{
+				if (undone == Undone.Specialization)
+					Specialize(Active(form, "Binding"), "Astral");
+				else
+					FormHost.Click(Active(form, "Binding"), "cmdImproveSkill_Click");
+			},
+			character => Assert.True(Group(character, "Conjuring").Broken),
+			character =>
+			{
+				Assert.Equal(rating, Skill(character, "Binding").Rating);
+				Assert.False(Group(character, "Conjuring").Broken);
+			},
+			undone == Undone.Specialization ? KarmaExpenseType.SkillSpec : KarmaExpenseType.ImproveSkill,
+			"Binding");
 		}
 
 		// - a grouped skill asks to break its group first
@@ -255,7 +298,8 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AnUngroupedSpecializationBreaksItsGroup()
 		{
-			Spend(Magician, Outcome.Accepted, SpecializationRate, character => Prepare(character, Setup.None),
+			Spend(Magician, Outcome.Accepted, SpecializationRate,
+				character => Prepare(character, Setup.None),
 				form => Specialize(Active(form, "Con"), "Astral"),
 				character => Assert.True(Group(character, "Influence").Broken),
 				character => Assert.False(Group(character, "Influence").Broken),
