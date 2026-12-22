@@ -190,22 +190,27 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - with the option, equal ratings restore a broken group
 		// - the undo leaves the rating unequal again
-		// - a rating above 5 or a specialization keeps the group broken
-		public enum Blocker { None, AboveFive, Specialization }
+		// - a rating of 6 or 7 or a specialization keeps the group broken
+		// - 7 needs Aptitude on every skill: a raise past 6 costs double
+		public enum Blocker { None, Six, Seven, Specialization }
 
 		[Theory]
 		[InlineData(true, Blocker.None)]
 		[InlineData(false, Blocker.None)]
-		[InlineData(true, Blocker.AboveFive)]
+		[InlineData(true, Blocker.Six)]
+		[InlineData(true, Blocker.Seven)]
 		[InlineData(true, Blocker.Specialization)]
 		public void ARaiseToEqualRatingsRegroups(bool regroup, Blocker blocker)
 		{
-			int rating = blocker == Blocker.AboveFive ? 6 : 3;
+			int rating = blocker == Blocker.Six ? 6 : blocker == Blocker.Seven ? 7 : 3;
 			bool regroups = regroup && blocker == Blocker.None;
-			Spend(Magician, Outcome.Accepted, rating * SkillRate, character =>
+			Spend(Magician, Outcome.Accepted, rating * SkillRate * (rating > 6 ? 2 : 1), character =>
 			{
 				Prepare(character, Setup.None);
 				character.Options.AllowSkillRegrouping = regroup;
+				if (blocker == Blocker.Seven)
+					foreach (string skill in new[] { "Banishing", "Binding", "Summoning" })
+						Aptitude(character, skill);
 				Skill(character, "Banishing").Rating = rating;
 				Skill(character, "Summoning").Rating = rating;
 				Skill(character, "Binding").Rating = rating - 1;
@@ -502,15 +507,19 @@ namespace Chummer.GoldenMaster.Tests
 					"", "", -2, Improvement.ImprovementSource.Quality, "essence", false));
 		}
 
-		// Aptitude lifts the skill maximum to 7.
 		private static void Prepare(Character character, Trait trait, string skill)
 		{
 			Prepare(character, Setup.None);
 			character.Uneducated = trait == Trait.Uneducated;
 			character.Uncouth = trait == Trait.Uncouth;
 			character.Infirm = trait == Trait.Infirm;
-			if (trait != Trait.Aptitude)
-				return;
+			if (trait == Trait.Aptitude)
+				Aptitude(character, skill);
+		}
+
+		// Aptitude lifts the skill maximum to 7.
+		private static void Aptitude(Character character, string skill)
+		{
 			Improvement aptitude = ProbeObjects.NewImprovement(Improvement.ImprovementType.Skill,
 				skill, "", 0, Improvement.ImprovementSource.Quality, "aptitude", false);
 			aptitude.Maximum = 1;
