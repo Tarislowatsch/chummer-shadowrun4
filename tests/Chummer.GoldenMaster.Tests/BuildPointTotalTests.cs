@@ -243,16 +243,18 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// One spell per category of the tree.
+		// - one spell per category of the tree
+		// - the BP tooltip names 3 per spell, whatever BPSpell says
 		[Theory]
-		[InlineData(CharacterBuildMethod.BP, true, "24 BP")]
-		[InlineData(CharacterBuildMethod.Karma, true, "36 Karma")]
-		[InlineData(CharacterBuildMethod.BP, false, "0 BP")]
-		public void EverySpellCostsTheSame(CharacterBuildMethod method, bool magician, string spells)
+		[InlineData(CharacterBuildMethod.BP, true, "24 BP", "6 x 3 BP = 24 BP")]
+		[InlineData(CharacterBuildMethod.Karma, true, "36 Karma", "6 x 6 Karma = 36 Karma")]
+		[InlineData(CharacterBuildMethod.BP, false, "0 BP", "")]
+		public void EverySpellCostsTheSame(CharacterBuildMethod method, bool magician, string spells, string tooltip)
 		{
 			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				Assert.Equal(spells, FormHost.ControlField<Label>(form, "lblSpellsBP").Text);
+				Assert.Equal(tooltip, FormHost.ControlField<ToolTip>(form, "tipTooltip").GetToolTip(FormHost.ControlField<Label>(form, "lblSpellsBP")));
 			}, loaded: character =>
 			{
 				character.BuildMethod = method;
@@ -338,6 +340,21 @@ namespace Chummer.GoldenMaster.Tests
 				AddKnowledgeSkill(character, "Gangs", "Street", 6, "Seattle");
 				AddKnowledgeSkill(character, "Bars", "Interest", 6, "");
 				AddKnowledgeSkill(character, "Or'zet", "Language", 3, "");
+			});
+		}
+
+		// Below the free points the label shows what is left.
+		[Fact]
+		public void FreeKnowledgePointsShowWhatIsLeft()
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				Assert.Equal("0 BP | 18 of 21", FormHost.ControlField<Label>(form, "lblKnowledgeSkillsBP").Text
+					+ " | " + FormHost.ControlField<Label>(form, "lblKnowledgeSkillPoints").Text);
+			}, loaded: character =>
+			{
+				character.Skills.RemoveAll(skill => skill.KnowledgeSkill);
+				AddKnowledgeSkill(character, "History", "Academic", 3, "");
 			});
 		}
 
