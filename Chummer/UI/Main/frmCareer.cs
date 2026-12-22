@@ -4148,10 +4148,7 @@ namespace Chummer
 			_objCharacter.ExpenseEntries.Add(objExpense);
 
 			ExpenseUndo objUndo = new ExpenseUndo();
-			string strSkill = objSkillControl.SkillName;
-			if (objSkillControl.SkillName.Contains("Exotic"))
-				strSkill += " (" + objSkillControl.SkillSpec + ")";
-			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, strSkill);
+			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, UndoName(objSkillControl));
 			objExpense.Undo = objUndo;
 
 			_objCharacter.Karma -= intKarmaCost;
@@ -4194,6 +4191,15 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
+
+		// - exotic skills share a name: the specialization tells them apart
+		// - old saves store this same form: their undo entries still match
+		private static string UndoName(SkillControl objSkillControl)
+		{
+			if (objSkillControl.SkillName.Contains("Exotic"))
+				return objSkillControl.SkillName + " (" + objSkillControl.SkillSpec + ")";
+			return objSkillControl.SkillName;
 		}
 
 		private void objKnowledgeSkill_KarmaClicked(Object sender)
@@ -13329,7 +13335,7 @@ namespace Chummer
 					int intRating = 0;
 					foreach (SkillControl objSkillControl in panActiveSkills.Controls)
 					{
-						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
+						if (UndoName(objSkillControl) == objEntry.Undo.ObjectId)
 						{
 							objSkillControl.SkillRating--;
 							intRating = objSkillControl.SkillRating;
@@ -13383,8 +13389,9 @@ namespace Chummer
 					{
 						if (objMetamagic.InternalId == objEntry.Undo.ObjectId)
 						{
-							// Remove any Improvements created by the Metamagic.
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId);
+							// An echo's improvements come from the Echo source.
+							_objImprovementManager.RemoveImprovements(
+								objMetamagic.SourceType, objMetamagic.InternalId);
 							
 							// Remove the Metamagic from the character.
 							_objCharacter.Metamagics.Remove(objMetamagic);
@@ -13410,12 +13417,11 @@ namespace Chummer
 						{
 							if (_objCharacter.MAGEnabled)
 							{
-								// Remove any Improvements created by the Grade.
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Initiation, objGrade.InternalId);
-
 								// Remove the Grade from the character.
 								_objCharacter.InitiationGrades.Remove(objGrade);
 								_objCharacter.InitiateGrade--;
+								_objImprovementManager.SetGradeBonus(
+									blnMagic: true, intGrade: _objCharacter.InitiateGrade);
 								lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
 
 								// Update any Metamagic Improvements the character might have.
@@ -13434,12 +13440,11 @@ namespace Chummer
 							}
 							else
 							{
-								// Remove any Improvements created by the Grade.
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Submersion, objGrade.InternalId);
-
 								// Remove the Grade from the character.
 								_objCharacter.InitiationGrades.Remove(objGrade);
 								_objCharacter.SubmersionGrade--;
+								_objImprovementManager.SetGradeBonus(
+									blnMagic: false, intGrade: _objCharacter.SubmersionGrade);
 								lblInitiateGrade.Text = _objCharacter.SubmersionGrade.ToString();
 
 								// Update any Echo Improvements the character might have.
@@ -19414,12 +19419,8 @@ namespace Chummer
 				// Set the character's Initiate Grade.
 				_objCharacter.InitiateGrade += 1;
 
-				// Remove any existing Initiation Improvements.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Initiation, "Initiation");
-
-				// Create the replacement Improvement.
-				_objImprovementManager.CreateImprovement("MAG", Improvement.ImprovementSource.Initiation, "Initiation", Improvement.ImprovementType.Attribute, "", 0, 1, 0, _objCharacter.InitiateGrade);
-				_objImprovementManager.Commit();
+				_objImprovementManager.SetGradeBonus(
+					blnMagic: true, intGrade: _objCharacter.InitiateGrade);
 
 				// Update any Metamagic Improvements the character might have.
 				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
@@ -19488,12 +19489,8 @@ namespace Chummer
 				// Set the character's Submersion Grade.
 				_objCharacter.SubmersionGrade += 1;
 
-				// Remove any existing Initiation Improvements.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Submersion, "Submersion");
-
-				// Create the replacement Improvement.
-				_objImprovementManager.CreateImprovement("RES", Improvement.ImprovementSource.Submersion, "Submersion", Improvement.ImprovementType.Attribute, "", 0, 1, 0, _objCharacter.SubmersionGrade);
-				_objImprovementManager.Commit();
+				_objImprovementManager.SetGradeBonus(
+					blnMagic: false, intGrade: _objCharacter.SubmersionGrade);
 
 				// Update any Echo Improvements the character might have.
 				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
