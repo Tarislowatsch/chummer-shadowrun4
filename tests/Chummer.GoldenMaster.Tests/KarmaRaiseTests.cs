@@ -222,7 +222,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - a grouped skill asks to break its group first
-		// - the undo leaves the group broken, also with the regrouping option
+		// - the undo restores the group only with the regrouping option, as for a raise
 		[Theory]
 		[InlineData(true)]
 		[InlineData(false)]
@@ -244,22 +244,43 @@ namespace Chummer.GoldenMaster.Tests
 			character =>
 			{
 				Assert.Equal("", Skill(character, "Computer").Specialization);
-				Assert.True(Group(character, "Electronics").Broken);
-				Assert.Equal(0, Group(character, "Electronics").Rating);
+				Assert.Equal(!regroup, Group(character, "Electronics").Broken);
+				Assert.Equal(regroup ? 5 : 0, Group(character, "Electronics").Rating);
 			},
 			KarmaExpenseType.SkillSpec, "Computer", "MessageTitle_BreakSkillGroup");
 		}
 
 		// - an ungrouped skill of an intact group breaks it without asking
-		// - the undo leaves the group broken
+		// - the undo restores it: every skill of the group is back at 0
 		[Fact]
 		public void AnUngroupedSpecializationBreaksItsGroup()
 		{
 			Spend(Magician, Outcome.Accepted, SpecializationRate, character => Prepare(character, Setup.None),
 				form => Specialize(Active(form, "Con"), "Astral"),
 				character => Assert.True(Group(character, "Influence").Broken),
-				character => Assert.True(Group(character, "Influence").Broken),
+				character => Assert.False(Group(character, "Influence").Broken),
 				KarmaExpenseType.SkillSpec, "Con");
+		}
+
+		// - Medicine keeps an old specialization after the undo: Biotech stays broken
+		// - equal ratings and the regrouping option would restore it otherwise
+		[Fact]
+		public void AnUndoneSpecializationChangeKeepsTheGroupBroken()
+		{
+			Spend(Magician, Outcome.Accepted, SpecializationRate, character =>
+			{
+				Prepare(character, Setup.None);
+				character.Options.AllowSkillRegrouping = true;
+				foreach (string skill in new[] { "Cybertechnology", "First Aid", "Medicine" })
+					Skill(character, skill).Rating = 4;
+			}, form => Specialize(Active(form, "Medicine"), "Astral"),
+			character => Assert.True(Group(character, "Biotech").Broken),
+			character =>
+			{
+				Assert.Equal("Magical Health", Skill(character, "Medicine").Specialization);
+				Assert.True(Group(character, "Biotech").Broken);
+			},
+			KarmaExpenseType.SkillSpec, "Medicine");
 		}
 
 		// - a specialization runs the regrouping loop over every broken group

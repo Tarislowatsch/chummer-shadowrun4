@@ -4179,6 +4179,37 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
+		// Equal ratings restore the group: at 0 always, above 0 only with the regrouping option.
+		private void RestoreSkillGroup(string strSkillGroup, int intRating)
+		{
+			if (strSkillGroup == string.Empty)
+				return;
+			bool blnAllRatingsMatch = true;
+			foreach (SkillControl objSkillControl in panActiveSkills.Controls)
+			{
+				if (objSkillControl.SkillGroup == strSkillGroup)
+				{
+					if (objSkillControl.SkillRating != intRating)
+						blnAllRatingsMatch = false;
+				}
+			}
+
+			if (blnAllRatingsMatch && (intRating == 0 || _objOptions.AllowSkillRegrouping))
+			{
+				foreach (SkillGroupControl objGroupControl in panSkillGroups.Controls)
+				{
+					if (objGroupControl.GroupName == strSkillGroup)
+					{
+						objGroupControl.Broken = false;
+						objGroupControl.Enabled = true;
+						objGroupControl.IsEnabled = true;
+						objGroupControl.GroupRating = intRating;
+						break;
+					}
+				}
+			}
+		}
+
 		// - exotic skills share a name: the specialization tells them apart
 		// - old saves store this same form: their undo entries still match
 		private static string UndoName(SkillControl objSkillControl)
@@ -4325,7 +4356,6 @@ namespace Chummer
 
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateKarma(KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
-			// Saves before this field hold no old specialization: their undo clears it.
 			objUndo.Extra = objSkillControl.OldSpecialization;
 			objExpense.Undo = objUndo;
 
@@ -13297,6 +13327,9 @@ namespace Chummer
 						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
 						{
 							objSkillControl.SkillSpec = objEntry.Undo.Extra;
+							// An old specialization had broken the group already.
+							if (objEntry.Undo.Extra == "")
+								RestoreSkillGroup(objSkillControl.SkillGroup, objSkillControl.SkillRating);
 							break;
 						}
 					}
@@ -13343,36 +13376,7 @@ namespace Chummer
 						}
 					}
 
-					// Look at the Skill Group the Skill is associated with. If the option to allow Skill Groups to be re-created is enabled and all Skills have the same Rating, or if all of the Skills
-					// have Rating 0, then re-enable the Group.
-					if (strSkillGroup != string.Empty)
-					{
-						bool blnAllRatingsMatch = true;
-						foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-						{
-							if (objSkillControl.SkillGroup == strSkillGroup)
-							{
-								if (objSkillControl.SkillRating != intRating)
-									blnAllRatingsMatch = false;
-							}
-						}
-
-						if (blnAllRatingsMatch && (intRating == 0 || _objOptions.AllowSkillRegrouping))
-						{
-							// All of the Ratings match and we're allow to re-create the Skill Group, so re-enable the Skill Group's Improve button.
-							foreach (SkillGroupControl objGroupControl in panSkillGroups.Controls)
-							{
-								if (objGroupControl.GroupName == strSkillGroup)
-								{
-									objGroupControl.Broken = false;
-									objGroupControl.Enabled = true;
-									objGroupControl.IsEnabled = true;
-									objGroupControl.GroupRating = intRating;
-									break;
-								}
-							}
-						}
-					}
+					RestoreSkillGroup(strSkillGroup, intRating);
 					break;
 				case KarmaExpenseType.AddMetamagic:
 					// Locate the Metamagic that was affected.
