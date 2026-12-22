@@ -39,15 +39,11 @@ namespace Chummer.GoldenMaster.Tests
 					&& (specialization == "" || skill.SkillSpec == specialization));
 				FormHost.Click(raised, "cmdImproveSkill_Click");
 				Assert.Equal(3, raised.SkillRating);
-			}, (form, character, before) =>
+			}, (form, character) =>
 			{
-				Assert.Equal(before, Improvements(character));
-				// Pinned as found: an exotic skill keeps its raise.
-				Func<string, int> expected = exotic
-					=> name == Exotic && exotic == specialization ? 3 : 2;
 				Assert.Equal(2, Rating(form, Ungrouped, ""));
-				Assert.Equal(expected("Garrote"), Rating(form, Exotic, "Garrote"));
-				Assert.Equal(expected("Whip"), Rating(form, Exotic, "Whip"));
+				Assert.Equal(2, Rating(form, Exotic, "Garrote"));
+				Assert.Equal(2, Rating(form, Exotic, "Whip"));
 			});
 		}
 
@@ -77,11 +73,10 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdImproveInitiation_Click");
 				Assert.Equal(grade + 1, Grade(character));
 				Assert.Equal(maximum + 1, Maximum(character));
-			}, (form, character, before) =>
+			}, (form, character) =>
 			{
 				Assert.Equal(grade, Grade(character));
-				// Pinned as found: the maximum keeps the undone grade.
-				Assert.Equal(maximum + 1, Maximum(character));
+				Assert.Equal(maximum, Maximum(character));
 			});
 		}
 
@@ -95,19 +90,16 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddMetamagic_Click");
 				Character character = FormHost.ControlField<Character>(form, "_objCharacter");
 				Assert.Contains(metamagic, character.Metamagics.Select(entry => entry.Name));
-			}, (form, character, before) =>
+			}, (form, character) =>
 			{
 				Assert.DoesNotContain(metamagic, character.Metamagics.Select(entry => entry.Name));
-				// Pinned as found: an echo leaves its bonus behind.
-				Assert.Equal(fixture == Technomancer, Improvements(character).Except(before).Any());
-				Assert.Empty(before.Except(Improvements(character)));
 			}, metamagic);
 		}
 
 		// - answers every message box with Yes: the undo asks first
-		// - the check gets the improvements from before the purchase
+		// - the improvements must be as before the purchase
 		private static void Undo(string fixture, Action<Character> prepare, Action<Form> raise,
-			Action<Form, Character, string[]> check, string chosen = null)
+			Action<Form, Character> check, string chosen = null)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
@@ -118,7 +110,8 @@ namespace Chummer.GoldenMaster.Tests
 				UndoLastKarmaExpense(form, character);
 
 				Assert.Equal(Karma, character.Karma);
-				check(form, character, before);
+				Assert.Equal(before, Improvements(character));
+				check(form, character);
 			}, dialog => chosen != null && FormHost.Confirm<frmSelectMetamagic>(dialog,
 				() => FormHost.ControlField<ListBox>(dialog, "lstMetamagic").SelectedValue
 					= chosen),
