@@ -14602,7 +14602,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// One line per attribute, empty for a disabled one.
+		/// A disabled attribute leaves its line empty.
 		/// </summary>
 		private static string AttributeTooltip(BuildPointBreakdown objPoints, string[] lstAttributes)
 		{

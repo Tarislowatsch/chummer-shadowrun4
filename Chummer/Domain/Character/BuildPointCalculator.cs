@@ -23,9 +23,6 @@ namespace Chummer
 			_objImprovementManager = new ImprovementManager(objCharacter);
 		}
 
-		/// <summary>
-		/// BP spent on Primary Attributes, which may take at most half the BP.
-		/// </summary>
 		public int PrimaryAttributeBP()
 		{
 			return AttributeBP(PrimaryAttributes, new Dictionary<string, int>());
@@ -492,7 +489,7 @@ namespace Chummer
 						if (intKnowledgePointsUsed > _objCharacter.KnowledgeSkillPoints)
 							intKnowledgePointsUsed = _objCharacter.KnowledgeSkillPoints;
 
-						// Go back through the controls and start adjusting costs for free points.
+						// Go back through the skills and start adjusting costs for free points.
 						int intRating = 0;
 						do
 						{

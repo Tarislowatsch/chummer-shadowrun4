@@ -3117,7 +3117,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Karma cost per Force of a Focus, by its name without the part in parentheses.
+		/// The part of the name in parentheses does not count.
 		/// </summary>
 		public int KarmaFocus(string strFocusName)
 		{

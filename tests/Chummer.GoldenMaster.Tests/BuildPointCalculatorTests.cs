@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// Each test builds its character in memory: no form, so the mutation job stays fast.
+	// No form here: the mutation job runs this class once per mutant.
 	[Collection(AppHost.Collection)]
 	public class BuildPointCalculatorTests
 	{
@@ -124,7 +124,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(positive, points.PositiveQualities);
 		}
 
-		// - the limit is 35 BP or 70 Karma, enemies count towards it
+		// - enemies count towards the limit
 		// - free negative qualities raise what is gained
 		[Theory]
 		[InlineData(CharacterBuildMethod.BP, false, -36, false, 0, 0)]
@@ -163,8 +163,8 @@ namespace Chummer.GoldenMaster.Tests
 				character.Improvements.Add(ProbeObjects.NewImprovement(type, "", "", value, Improvement.ImprovementSource.Quality, "", false));
 		}
 
-		// - BOD … WIL stand at distinct ratings, so a cost listed under the wrong attribute fails
-		// - a disabled MAG or RES costs nothing and has no entry
+		// - distinct ratings: a cost under the wrong attribute fails
+		// - a disabled MAG or RES has no entry
 		[Theory]
 		[InlineData(CharacterBuildMethod.BP, true, false)]
 		[InlineData(CharacterBuildMethod.Karma, false, true)]
@@ -201,7 +201,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(points.SpecialAttributes, calculator.SpecialAttributeBP());
 		}
 
-		// Without a budget the spent points show at least twice the attributes, less the metatype in Karma.
+		// In Karma the minimum subtracts twice the metatype.
 		[Theory]
 		[InlineData(CharacterBuildMethod.BP, 140)]
 		[InlineData(CharacterBuildMethod.Karma, 130)]
@@ -229,7 +229,7 @@ namespace Chummer.GoldenMaster.Tests
 			attribute.Value = value;
 		}
 
-		// - a grouped skill and a skill at rating 0 are paid elsewhere or not at all
+		// - a grouped skill or one at rating 0 costs nothing here
 		// - above 6 each rating costs double
 		// - an exotic skill or a blank specialization costs nothing extra
 		[Theory]
@@ -254,7 +254,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(activeSkills, points.ActiveSkills);
 		}
 
-		// Each quality doubles one category, also the extra cost above 6.
+		// Each quality doubles one category.
 		[Theory]
 		[InlineData(CharacterBuildMethod.BP, "", 96)]
 		[InlineData(CharacterBuildMethod.BP, "Uneducated", 128)]
