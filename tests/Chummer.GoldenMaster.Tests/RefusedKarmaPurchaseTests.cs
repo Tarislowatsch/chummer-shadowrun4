@@ -1,0 +1,207 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using System.Xml;
+using Xunit;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// A karma purchase in career mode, refused by the karma check or by the user, or accepted.
+	[Collection(AppHost.Collection)]
+	public class RefusedKarmaPurchaseTests
+	{
+		private const string Career = @"Another Rainy Night\Thomas McAllister.chum";
+		private const int Karma = 100;
+		// Its bonus leaves improvements behind.
+		private const string Program = "Empathy Software";
+		private const string OldQuality = "Ambidextrous";
+		// Damage resistance +1: the form shows what the character keeps.
+		private const string NewQuality = "Toughness";
+
+		public enum Outcome { NotEnoughKarma, Declined, Accepted }
+
+		[Theory]
+		[InlineData(Outcome.NotEnoughKarma)]
+		[InlineData(Outcome.Declined)]
+		public void ARefusedComplexFormStaysOut(Outcome outcome)
+		{
+			FormHost.Result result = AddComplexForm(outcome, (form, character) =>
+			{
+				// Pinned as found: the program stays, free of charge.
+				Assert.Equal(new[] { Program }, ProgramNames(character));
+				Assert.Empty(ComplexFormNodes(form));
+				Assert.Equal(0, ProgramImprovements(character));
+			});
+
+			AssertRefused(result, outcome);
+		}
+
+		[Fact]
+		public void AnAcceptedComplexFormIsBought()
+		{
+			FormHost.Result result = AddComplexForm(Outcome.Accepted, (form, character) =>
+			{
+				Assert.Equal(new[] { Program }, ProgramNames(character));
+				Assert.Equal(character.TechPrograms.Select(program => program.InternalId),
+					ComplexFormNodes(form).Select(node => node.Tag.ToString()));
+				Assert.NotEqual(0, ProgramImprovements(character));
+				Assert.True(character.Karma < Karma);
+			});
+
+			Assert.Single(result.DialogTitles, Title("MessageTitle_ConfirmKarmaExpense"));
+		}
+
+		[Theory]
+		[InlineData(Outcome.NotEnoughKarma)]
+		[InlineData(Outcome.Declined)]
+		public void ARefusedSwapKeepsTheOldQuality(Outcome outcome)
+		{
+			FormHost.Result result = SwapQuality(outcome, (form, character, before) =>
+			{
+				Assert.Contains(OldQuality, QualityNames(character));
+				Assert.DoesNotContain(NewQuality, QualityNames(character));
+				// Pinned as found: the new quality's bonus stays.
+				Assert.Equal(before.Improvements + 1, QualityImprovements(character));
+				Assert.Equal(before.DamageResistance + 1, DamageResistance(form));
+			});
+
+			AssertRefused(result, outcome);
+		}
+
+		[Fact]
+		public void AnAcceptedSwapReplacesTheQuality()
+		{
+			FormHost.Result result = SwapQuality(Outcome.Accepted, (form, character, before) =>
+			{
+				Assert.DoesNotContain(OldQuality, QualityNames(character));
+				Assert.Contains(NewQuality, QualityNames(character));
+				Assert.Equal(before.DamageResistance + 1, DamageResistance(form));
+				Assert.True(character.Karma < Karma);
+			});
+
+			Assert.Single(result.DialogTitles, Title("MessageTitle_ConfirmKarmaExpense"));
+		}
+
+		private sealed class Before
+		{
+			public int Improvements;
+			public int DamageResistance;
+		}
+
+		private static FormHost.Result AddComplexForm(
+			Outcome outcome, Action<Form, Character> check)
+		{
+			Action<Character> prepare = character => character.TechPrograms.Clear();
+			return Purchase(outcome, prepare, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddComplexForm_Click");
+				AssertUnpaidUnlessAccepted(character, outcome);
+				check(form, character);
+			}, dialog => FormHost.Confirm<frmSelectProgram>(dialog, () =>
+			{
+				TreeView programs = FormHost.ControlField<TreeView>(dialog, "trePrograms");
+				programs.SelectedNode = programs.Nodes.Cast<TreeNode>()
+					.SelectMany(category => category.Nodes.Cast<TreeNode>())
+					.Single(node => node.Tag.ToString() == Program);
+			}));
+		}
+
+		private static FormHost.Result SwapQuality(
+			Outcome outcome, Action<Form, Character, Before> check)
+		{
+			Quality old = null;
+			return Purchase(outcome, character =>
+			{
+				XmlNode data = XmlManager.Instance.Load("qualities.xml")
+					.SelectSingleNode("/chummer/qualities/quality[name = \"" + OldQuality + "\"]");
+				old = new Quality(character);
+				old.Create(data, character, QualitySource.Selected,
+					new TreeNode(), new List<Weapon>(), new List<TreeNode>());
+				character.Qualities.Add(old);
+			}, (form, character) =>
+			{
+				TreeView qualities = FormHost.ControlField<TreeView>(form, "treQualities");
+				qualities.SelectedNode = qualities.Nodes.Cast<TreeNode>()
+					.SelectMany(type => type.Nodes.Cast<TreeNode>())
+					.Single(node => node.Tag.ToString() == old.InternalId);
+				Before before = new Before
+				{
+					Improvements = QualityImprovements(character),
+					DamageResistance = DamageResistance(form),
+				};
+
+				FormHost.Click(form, "cmdSwapQuality_Click");
+
+				AssertUnpaidUnlessAccepted(character, outcome);
+				check(form, character, before);
+			}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
+				() => FormHost.ControlField<ListBox>(dialog, "lstQualities").SelectedValue
+					= NewQuality));
+		}
+
+		// The default buttons answer No: only Declined gets as far as the confirmation.
+		private static FormHost.Result Purchase(Outcome outcome, Action<Character> prepare,
+			Action<Form, Character> act, Func<Form, bool> choose)
+		{
+			return FormHost.Shared.OpenChecked(Career, act, choose, character =>
+			{
+				character.Options.ConfirmKarmaExpense = true;
+				character.Karma = outcome == Outcome.NotEnoughKarma ? 0 : Karma;
+				prepare(character);
+			}, outcome == Outcome.Accepted ? new[] { FormHost.IDYES } : null);
+		}
+
+		private static void AssertUnpaidUnlessAccepted(Character character, Outcome outcome)
+		{
+			if (outcome != Outcome.Accepted)
+				Assert.Equal(outcome == Outcome.NotEnoughKarma ? 0 : Karma, character.Karma);
+		}
+
+		private static void AssertRefused(FormHost.Result result, Outcome outcome)
+		{
+			string expected = outcome == Outcome.NotEnoughKarma
+				? Title("MessageTitle_NotEnoughKarma")
+				: Title("MessageTitle_ConfirmKarmaExpense");
+			Assert.Single(result.DialogTitles, expected);
+		}
+
+		private static string Title(string key)
+		{
+			return LanguageManager.Instance.GetString(key);
+		}
+
+		private static IEnumerable<TreeNode> ComplexFormNodes(Form form)
+		{
+			return FormHost.ControlField<TreeView>(form, "treComplexForms").Nodes.Cast<TreeNode>()
+				.SelectMany(category => category.Nodes.Cast<TreeNode>());
+		}
+
+		private static string[] ProgramNames(Character character)
+		{
+			return character.TechPrograms.Select(program => program.Name).ToArray();
+		}
+
+		private static int ProgramImprovements(Character character)
+		{
+			return character.Improvements.Count(improvement
+				=> improvement.ImproveSource == Improvement.ImprovementSource.ComplexForm);
+		}
+
+		private static int QualityImprovements(Character character)
+		{
+			return character.Improvements.Count(improvement
+				=> improvement.ImproveSource == Improvement.ImprovementSource.Quality);
+		}
+
+		private static string[] QualityNames(Character character)
+		{
+			return character.Qualities.Select(quality => quality.Name).ToArray();
+		}
+
+		private static int DamageResistance(Form form)
+		{
+			return int.Parse(FormHost.ControlField<Label>(form, "lblCMDamageResistancePool").Text);
+		}
+	}
+}
