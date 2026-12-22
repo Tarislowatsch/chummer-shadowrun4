@@ -187,6 +187,8 @@ namespace Chummer.GoldenMaster.Tests
 			BuildPointCalculator calculator = new BuildPointCalculator(character);
 			BuildPointBreakdown points = calculator.Calculate();
 
+			Assert.Equal(new[] { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL" }, BuildPointCalculator.PrimaryAttributes);
+			Assert.Equal(new[] { "EDG", "MAG", "RES" }, BuildPointCalculator.SpecialAttributes);
 			int[] primary = BuildPointCalculator.PrimaryAttributes.Select(attribute => points.AttributeCosts[attribute]).ToArray();
 			Assert.Equal(method == CharacterBuildMethod.BP
 				? new[] { 0, 10, 20, 30, 40, 50, 60, 70 }
@@ -253,10 +255,11 @@ namespace Chummer.GoldenMaster.Tests
 				SetSkillCosts(character, false);
 				SetSkill(character, "Archery", rating).Specialization = "Bows";
 				SetSkill(character, "Running", 4).IsGrouped = true;
-				character.Skills.Add(new Skill(character)
-				{
-					Name = "Exotic Ranged Weapon", Attribute = "AGI", SkillCategory = "Combat Active", ExoticSkill = true, Specialization = "Blowgun",
-				});
+				foreach (string exotic in new[] { "Exotic Ranged Weapon", "Exotic Melee Weapon" })
+					character.Skills.Add(new Skill(character)
+					{
+						Name = exotic, Attribute = "AGI", SkillCategory = "Combat Active", ExoticSkill = true, Specialization = "Probe",
+					});
 				SetSkill(character, "Clubs", 0).Specialization = "  ";
 			});
 
@@ -365,9 +368,10 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(CharacterBuildMethod.BP, false, "", "22 | 0")]
 		[InlineData(CharacterBuildMethod.BP, false, "Uneducated", "44 | 0")]
 		[InlineData(CharacterBuildMethod.BP, false, "Linguistics", "18 | 0")]
-		[InlineData(CharacterBuildMethod.Karma, false, "", "106 | 0")]
-		[InlineData(CharacterBuildMethod.Karma, false, "Linguistics", "102 | 0")]
-		[InlineData(CharacterBuildMethod.Karma, true, "", "52 | 0")]
+		[InlineData(CharacterBuildMethod.BP, true, "", "22 | 0")]
+		[InlineData(CharacterBuildMethod.Karma, false, "", "194 | 0")]
+		[InlineData(CharacterBuildMethod.Karma, false, "Linguistics", "190 | 0")]
+		[InlineData(CharacterBuildMethod.Karma, true, "", "98 | 0")]
 		public void KnowledgeSkillsAboveTheFreePointsCost(CharacterBuildMethod method, bool freeKarma, string bonus, string expected)
 		{
 			BuildPointBreakdown points = Calculate(method, character =>
@@ -403,13 +407,29 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(expected, points.KnowledgeSkills + " | " + points.FreeKnowledgeSkillPointsLeft);
 		}
 
+		// A specialization costs Karma even when the ratings use up exactly the free points.
+		[Fact]
+		public void AtExactlyTheFreePointsNothingCosts()
+		{
+			BuildPointBreakdown points = Calculate(CharacterBuildMethod.Karma, character =>
+			{
+				SetKnowledgeCosts(character, true);
+				AddKnowledgeSkill(character, "History", "Academic", 6, "Rome");
+				AddKnowledgeSkill(character, "Law", "Professional", 6, "");
+				AddKnowledgeSkill(character, "Gangs", "Street", 6, "");
+				AddKnowledgeSkill(character, "Bars", "Interest", 3, "");
+			});
+
+			Assert.Equal("0 | 0", points.KnowledgeSkills + " | " + points.FreeKnowledgeSkillPointsLeft);
+		}
+
 		private static void SetKnowledgeCosts(Character character, bool freeKarma)
 		{
 			character.KnowledgeSkillPoints = 21;
 			character.Options.FreeKarmaKnowledge = freeKarma;
 			character.Options.BPKnowledgeSkill = 2;
 			character.Options.KarmaNewKnowledgeSkill = 2;
-			character.Options.KarmaImproveKnowledgeSkill = 1;
+			character.Options.KarmaImproveKnowledgeSkill = 2;
 			character.Options.KarmaSpecialization = 3;
 		}
 
@@ -527,10 +547,10 @@ namespace Chummer.GoldenMaster.Tests
 		// - with AlternateComplexFormCost a form costs as much as a spell
 		// - in Karma a skillsoft and its options have their own rate
 		[Theory]
-		[InlineData(CharacterBuildMethod.BP, false, 30)]
+		[InlineData(CharacterBuildMethod.BP, false, 28)]
 		[InlineData(CharacterBuildMethod.BP, true, 26)]
-		[InlineData(CharacterBuildMethod.Karma, false, 52)]
-		[InlineData(CharacterBuildMethod.Karma, true, 38)]
+		[InlineData(CharacterBuildMethod.Karma, false, 41)]
+		[InlineData(CharacterBuildMethod.Karma, true, 32)]
 		public void ComplexFormsCostTheirRatingAndOptions(CharacterBuildMethod method, bool alternate, int complexForms)
 		{
 			BuildPointBreakdown points = Calculate(method, character =>
@@ -540,22 +560,22 @@ namespace Chummer.GoldenMaster.Tests
 				character.Options.BPComplexFormOption = 3;
 				character.Options.BPSpell = 4;
 				character.Options.KarmaNewComplexForm = 5;
-				character.Options.KarmaImproveComplexForm = 1;
-				character.Options.KarmaComplexFormSkillsoft = 6;
+				character.Options.KarmaImproveComplexForm = 2;
+				character.Options.KarmaComplexFormSkillsoft = 4;
 				character.Options.KarmaComplexFormOption = 2;
 				character.Options.KarmaSpell = 7;
-				character.TechPrograms.Add(NewComplexForm(character, "Attack"));
-				character.TechPrograms.Add(NewComplexForm(character, "Skillsofts"));
+				character.TechPrograms.Add(NewComplexForm(character, "Attack", 3, 0, 2));
+				character.TechPrograms.Add(NewComplexForm(character, "Skillsofts", 2, 3));
 			});
 
 			Assert.Equal(complexForms, points.ComplexForms);
 		}
 
-		private static TechProgram NewComplexForm(Character character, string category)
+		private static TechProgram NewComplexForm(Character character, string category, int rating, params int[] options)
 		{
-			TechProgram program = new TechProgram(character) { Category = category, Rating = 3 };
-			program.Options.Add(new TechProgramOption(character) { Rating = 0 });
-			program.Options.Add(new TechProgramOption(character) { Rating = 2 });
+			TechProgram program = new TechProgram(character) { Category = category, Rating = rating };
+			foreach (int option in options)
+				program.Options.Add(new TechProgramOption(character) { Rating = option });
 			return program;
 		}
 
@@ -591,6 +611,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.InitiationGrades.Add(new InitiationGrade(character) { Grade = 1, Group = true });
 				character.InitiationGrades.Add(new InitiationGrade(character) { Grade = 2, Ordeal = true });
 				character.Metamagics.Add(new Metamagic(character) { PaidWithKarma = true });
+				character.Metamagics.Add(new Metamagic(character) { PaidWithKarma = false });
 				character.Metamagics.Add(new Metamagic(character) { PaidWithKarma = false });
 				character.GroupMember = true;
 				character.MAGEnabled = magic;
