@@ -146,69 +146,7 @@ namespace Chummer
 			{
 				int intCost = 0;
 				foreach (Gear objFocus in _lstGear)
-				{
-					// Each Focus costs an amount of Karma equal to their Force x speicific Karma cost.
-					string strFocusName = objFocus.Name;
-					int intPosition = strFocusName.IndexOf("(");
-					if (intPosition > -1)
-						strFocusName = strFocusName.Substring(0, intPosition - 1);
-					int intKarmaMultiplier = 0;
-					switch (strFocusName)
-					{
-						case "Symbolic Link Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaSymbolicLinkFocus;
-							break;
-						case "Sustaining Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaSustainingFocus;
-							break;
-						case "Counterspelling Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaCounterspellingFocus;
-							break;
-						case "Banishing Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaBanishingFocus;
-							break;
-						case "Binding Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaBindingFocus;
-							break;
-						case "Weapon Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaWeaponFocus;
-							break;
-						case "Spellcasting Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaSpellcastingFocus;
-							break;
-						case "Summoning Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaSummoningFocus;
-							break;
-						case "Anchoring Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaAnchoringFocus;
-							break;
-						case "Centering Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaCenteringFocus;
-							break;
-						case "Masking Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaMaskingFocus;
-							break;
-						case "Shielding Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaShieldingFocus;
-							break;
-						case "Power Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaPowerFocus;
-							break;
-						case "Divining Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaDiviningFocus;
-							break;
-						case "Dowsing Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaDowsingFocus;
-							break;
-						case "Infusion Focus":
-							intKarmaMultiplier = _objCharacter.Options.KarmaInfusionFocus;
-							break;
-						default:
-							intKarmaMultiplier = 1;
-							break;
-					}
-					intCost += (objFocus.Rating * intKarmaMultiplier);
-				}
+					intCost += objFocus.Rating * _objCharacter.Options.KarmaFocus(objFocus.Name);
 				return intCost;
 			}
 		}

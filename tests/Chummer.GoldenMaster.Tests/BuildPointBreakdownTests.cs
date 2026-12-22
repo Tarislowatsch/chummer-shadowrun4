@@ -7,7 +7,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class BuildPointBreakdownTests
 	{
-		private static readonly string[] NotSpent = { "Budget", "Metatype", "NotRefunded" };
+		private static readonly string[] NotSpent = { "Budget", "Metatype", "NotRefunded", "FreestyleMinimum", "FreeKnowledgeSkillPointsLeft" };
 
 		internal static PropertyInfo[] Items()
 		{

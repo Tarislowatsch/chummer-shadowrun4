@@ -1,4 +1,6 @@
-﻿namespace Chummer
+﻿using System.Collections.Generic;
+
+namespace Chummer
 {
 	/// <summary>
 	/// What a character in creation spends its Build Points or Karma on, one value per item.
@@ -34,6 +36,18 @@
 		/// Points from Enemies and Negative Qualities above the limit. They are gained, but not given back.
 		/// </summary>
 		public int NotRefunded { get; set; }
+
+		/// <summary>
+		/// Cost of each enabled Primary and Special Attribute.
+		/// </summary>
+		public Dictionary<string, int> AttributeCosts { get; } = new Dictionary<string, int>();
+
+		/// <summary>
+		/// Without a budget the spent points show at least this much.
+		/// </summary>
+		public int FreestyleMinimum { get; set; }
+
+		public int FreeKnowledgeSkillPointsLeft { get; set; }
 
 		public int Spent
 		{
