@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using Xunit;
 
@@ -206,8 +206,8 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void TheAttributeListsCannotBeChanged()
 		{
-			Assert.Throws<NotSupportedException>(() => ((IList<string>)BuildPointCalculator.PrimaryAttributes)[0] = "X");
-			Assert.Throws<NotSupportedException>(() => ((IList<string>)BuildPointCalculator.SpecialAttributes)[0] = "X");
+			Assert.IsType<ReadOnlyCollection<string>>(BuildPointCalculator.PrimaryAttributes);
+			Assert.IsType<ReadOnlyCollection<string>>(BuildPointCalculator.SpecialAttributes);
 		}
 
 		// In Karma the minimum subtracts twice the metatype.
