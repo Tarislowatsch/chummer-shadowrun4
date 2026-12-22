@@ -244,7 +244,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - one spell per category of the tree
-		// - the BP tooltip names 3 per spell, whatever BPSpell says
+		// - the BP tooltip always names 3 per spell
 		[Theory]
 		[InlineData(CharacterBuildMethod.BP, true, "24 BP", "6 x 3 BP = 24 BP")]
 		[InlineData(CharacterBuildMethod.Karma, true, "36 Karma", "6 x 6 Karma = 36 Karma")]
@@ -444,7 +444,7 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// - in Karma each kind of focus has its own rate, a name in parentheses does not count
+		// - in Karma each kind of focus has its own rate
 		// - an unknown focus costs 1 per force
 		[Theory]
 		[InlineData("Symbolic Link Focus", "KarmaSymbolicLinkFocus")]
@@ -477,7 +477,7 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// - in BP every focus costs its force, in Karma a stacked focus costs its binding
+		// - in Karma a stacked focus costs its binding
 		// - an unbonded stacked focus costs nothing
 		[Theory]
 		[InlineData(CharacterBuildMethod.BP, "12 BP")]
@@ -540,7 +540,7 @@ namespace Chummer.GoldenMaster.Tests
 			return program;
 		}
 
-		// - grades with group or ordeal, one of two metamagics paid with Karma
+		// - group and ordeal lower the cost of a grade
 		// - joining a group costs only with MAG enabled
 		[Theory]
 		[InlineData(true, "44 BP")]
@@ -549,6 +549,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			AssertLabel("lblInitiationBP", initiation, character =>
 			{
+				character.BuildMethod = CharacterBuildMethod.BP;
 				character.Options.KarmaInitiation = 3;
 				character.Options.KarmaMetamagic = 15;
 				character.Options.KarmaJoinGroup = 5;
