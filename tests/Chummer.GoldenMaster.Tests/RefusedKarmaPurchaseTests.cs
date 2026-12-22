@@ -28,8 +28,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			FormHost.Result result = AddComplexForm(outcome, (form, character) =>
 			{
-				// Pinned as found: the program stays, free of charge.
-				Assert.Equal(new[] { Program }, ProgramNames(character));
+				Assert.Empty(ProgramNames(character));
 				Assert.Empty(ComplexFormNodes(form));
 				Assert.Equal(0, ProgramImprovements(character));
 			});
@@ -61,9 +60,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Assert.Contains(OldQuality, QualityNames(character));
 				Assert.DoesNotContain(NewQuality, QualityNames(character));
-				// Pinned as found: the new quality's bonus stays.
-				Assert.Equal(before.Improvements + 1, QualityImprovements(character));
-				Assert.Equal(before.DamageResistance + 1, DamageResistance(form));
+				Assert.Equal(before.Improvements, QualityImprovements(character));
+				Assert.Equal(before.DamageResistance, DamageResistance(form));
 			});
 
 			AssertRefused(result, outcome);

@@ -5410,8 +5410,6 @@ namespace Chummer
 			if (objProgram.InternalId == Guid.Empty.ToString())
 				return;
 
-			_objCharacter.TechPrograms.Add(objProgram);
-
 			// Skillsofts only cost KarmaComplexFormSkillsoft Karma.
 			if (objProgram.Category == "Skillsofts")
 				intKarmaCost = _objOptions.KarmaComplexFormSkillsoft;
@@ -5435,6 +5433,8 @@ namespace Chummer
 				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
 				return;
 			}
+
+			_objCharacter.TechPrograms.Add(objProgram);
 
 			if (Convert.ToInt32(objProgram.CalculatedCapacity) > 0)
 				objNode.ContextMenuStrip = cmsComplexForm;
@@ -8770,6 +8770,12 @@ namespace Chummer
 
 				// Add the new Quality to the character.
 				_objCharacter.Qualities.Add(objNewQuality);
+			}
+			else
+			{
+				// Create already applied the new quality's bonus.
+				_objImprovementManager.RemoveImprovements(
+					Improvement.ImprovementSource.Quality, objNewQuality.InternalId);
 			}
 
 			UpdateMentorSpirits();
