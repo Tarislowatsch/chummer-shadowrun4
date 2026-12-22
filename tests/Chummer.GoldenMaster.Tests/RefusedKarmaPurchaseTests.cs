@@ -18,8 +18,10 @@ namespace Chummer.GoldenMaster.Tests
 		private const string OldQuality = "Ambidextrous";
 		// Damage resistance +1: the form shows what the character keeps.
 		private const string NewQuality = "Toughness";
+		// Its bonus asks for a skill.
+		private const string QualityWithChoice = "Aptitude";
 
-		public enum Outcome { NotEnoughKarma, Declined, Accepted }
+		public enum Outcome { NotEnoughKarma, Declined, ChoiceCancelled, Accepted }
 
 		[Theory]
 		[InlineData(Outcome.NotEnoughKarma)]
@@ -62,9 +64,28 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.DoesNotContain(NewQuality, QualityNames(character));
 				Assert.Equal(before.Improvements, QualityImprovements(character));
 				Assert.Equal(before.DamageResistance, DamageResistance(form));
+				Assert.Equal(before.Nodes, QualityNodes(form));
 			});
 
 			AssertRefused(result, outcome);
+		}
+
+		[Fact]
+		public void ASwapWithACancelledChoice()
+		{
+			FormHost.Result result = SwapQuality(Outcome.ChoiceCancelled,
+				(form, character, before) =>
+			{
+				// Pinned as found: the swap goes through with a quality that has no id.
+				Assert.DoesNotContain(OldQuality, QualityNames(character));
+				Quality added = character.Qualities
+					.Single(quality => quality.Name == QualityWithChoice);
+				Assert.Equal(Guid.Empty.ToString(), added.InternalId);
+				Assert.Contains("", QualityNodes(form));
+				Assert.True(character.Karma < Karma);
+			});
+
+			Assert.Single(result.DialogTitles, Title("Title_SelectSkill"));
 		}
 
 		[Fact]
@@ -85,6 +106,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			public int Improvements;
 			public int DamageResistance;
+			public string[] Nodes;
 		}
 
 		private static FormHost.Result AddComplexForm(
@@ -127,6 +149,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Improvements = QualityImprovements(character),
 					DamageResistance = DamageResistance(form),
+					Nodes = QualityNodes(form),
 				};
 
 				FormHost.Click(form, "cmdSwapQuality_Click");
@@ -135,10 +158,11 @@ namespace Chummer.GoldenMaster.Tests
 				check(form, character, before);
 			}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
 				() => FormHost.ControlField<ListBox>(dialog, "lstQualities").SelectedValue
-					= NewQuality));
+					= outcome == Outcome.ChoiceCancelled ? QualityWithChoice : NewQuality));
 		}
 
-		// The default buttons answer No: only Declined gets as far as the confirmation.
+		// - the default buttons answer No: only Declined gets as far as the confirmation
+		// - a cancelled choice answers Yes: nothing else may stop that swap
 		private static FormHost.Result Purchase(Outcome outcome, Action<Character> prepare,
 			Action<Form, Character> act, Func<Form, bool> choose)
 		{
@@ -147,12 +171,17 @@ namespace Chummer.GoldenMaster.Tests
 				character.Options.ConfirmKarmaExpense = true;
 				character.Karma = outcome == Outcome.NotEnoughKarma ? 0 : Karma;
 				prepare(character);
-			}, outcome == Outcome.Accepted ? new[] { FormHost.IDYES } : null);
+			}, AnswersYes(outcome) ? new[] { FormHost.IDYES } : null);
+		}
+
+		private static bool AnswersYes(Outcome outcome)
+		{
+			return outcome == Outcome.ChoiceCancelled || outcome == Outcome.Accepted;
 		}
 
 		private static void AssertUnpaidUnlessAccepted(Character character, Outcome outcome)
 		{
-			if (outcome != Outcome.Accepted)
+			if (!AnswersYes(outcome))
 				Assert.Equal(outcome == Outcome.NotEnoughKarma ? 0 : Karma, character.Karma);
 		}
 
@@ -178,6 +207,14 @@ namespace Chummer.GoldenMaster.Tests
 		private static string[] ProgramNames(Character character)
 		{
 			return character.TechPrograms.Select(program => program.Name).ToArray();
+		}
+
+		// The tag is the quality's id.
+		private static string[] QualityNodes(Form form)
+		{
+			return FormHost.ControlField<TreeView>(form, "treQualities").Nodes.Cast<TreeNode>()
+				.SelectMany(type => type.Nodes.Cast<TreeNode>())
+				.Select(node => Convert.ToString(node.Tag)).ToArray();
 		}
 
 		private static int ProgramImprovements(Character character)
