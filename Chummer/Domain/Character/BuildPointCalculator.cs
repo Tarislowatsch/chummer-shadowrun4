@@ -517,12 +517,8 @@ namespace Chummer
 						}while (intKnowledgePointsUsed > 0);
 					}
 				}
-				objPoints.FreeKnowledgeSkillPoints = 0;
 			}
-			else
-			{
-				objPoints.FreeKnowledgeSkillPoints = _objCharacter.KnowledgeSkillPoints - intPointsInKnowledgeSkills;
-			}
+			objPoints.FreeKnowledgeSkillPoints = Math.Max(0, _objCharacter.KnowledgeSkillPoints - intPointsInKnowledgeSkills);
 			objPoints.KnowledgeSkills = intPointsUsed;
 
 			// Calculate the BP used by Resources/Nuyen.
