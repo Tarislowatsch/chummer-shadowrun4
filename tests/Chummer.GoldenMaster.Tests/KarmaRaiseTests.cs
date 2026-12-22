@@ -234,19 +234,20 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaExpenseType.ImproveSkill, name);
 		}
 
-		// - Arcana has no specialization, Perception has Visual
-		// - the undo clears the specialization: Perception loses Visual
+		// - Arcana and Gaming have no specialization, Perception has Visual, Sports Football
+		// - the undo restores the old specialization
 		[Theory]
-		[InlineData("Arcana", "")]
-		[InlineData("Perception", "Visual")]
-		public void ASpecialization(string name, string old)
+		[InlineData("Arcana", "", false)]
+		[InlineData("Perception", "Visual", false)]
+		[InlineData("Gaming", "", true)]
+		[InlineData("Sports", "Football", true)]
+		public void ASpecialization(string name, string old, bool knowledge)
 		{
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 				Spend(Magician, outcome, SpecializationRate, character => Prepare(character, Setup.None),
-					form => Specialize(Active(form, name), "Astral"),
+					form => Specialize(knowledge ? Knowledge(form, name) : Active(form, name), "Astral"),
 					character => Assert.Equal("Astral", Skill(character, name).Specialization),
-					character => Assert.Equal(outcome == Outcome.Accepted ? "" : old,
-						Skill(character, name).Specialization),
+					character => Assert.Equal(old, Skill(character, name).Specialization),
 					KarmaExpenseType.SkillSpec, name);
 		}
 

@@ -4325,6 +4325,8 @@ namespace Chummer
 
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateKarma(KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
+			// Saves before this field hold no old specialization: their undo clears it.
+			objUndo.Extra = objSkillControl.OldSpecialization;
 			objExpense.Undo = objUndo;
 
 			_objCharacter.Karma -= intKarmaCost;
@@ -13294,7 +13296,7 @@ namespace Chummer
 					{
 						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
 						{
-							objSkillControl.SkillSpec = "";
+							objSkillControl.SkillSpec = objEntry.Undo.Extra;
 							break;
 						}
 					}
@@ -13302,7 +13304,7 @@ namespace Chummer
 					{
 						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
 						{
-							objSkillControl.SkillSpec = "";
+							objSkillControl.SkillSpec = objEntry.Undo.Extra;
 							break;
 						}
 					}
