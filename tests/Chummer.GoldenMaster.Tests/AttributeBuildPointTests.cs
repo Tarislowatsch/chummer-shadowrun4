@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using Xunit;
 
@@ -29,38 +30,51 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// BOD 3 → 4 costs 10 BP: 190 BP fit into half of 380, not of 370.
+		public static IEnumerable<object[]> PrimaryCases()
+		{
+			foreach (string attribute in new[] { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL" })
+			{
+				yield return new object[] { attribute, 380, 1, "" };
+				yield return new object[] { attribute, 370, 0, "Attribute Rule" };
+			}
+		}
+
+		// Each attribute stands below its maximum: one more point costs 10 BP, 190 fit into half of 380, not of 370.
 		[Theory]
-		[InlineData(380, 4, "")]
-		[InlineData(370, 3, "Attribute Rule")]
-		public void PrimaryAttributesTakeAtMostHalfTheBuildPoints(int buildPoints, int body, string dialog)
+		[MemberData(nameof(PrimaryCases))]
+		public void PrimaryAttributesTakeAtMostHalfTheBuildPoints(string attribute, int buildPoints, int raised, string dialog)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
-				FormHost.ControlField<NumericUpDown>(form, "nudBOD").Value = 4;
+				int before = character.GetAttribute(attribute).Value;
+				NumericUpDown control = FormHost.ControlField<NumericUpDown>(form, "nud" + attribute);
+				control.Value = before + 1;
 
-				Assert.Equal(body, character.BOD.Value);
-				Assert.Equal(body, FormHost.ControlField<NumericUpDown>(form, "nudBOD").Value);
+				Assert.Equal(before + raised, character.GetAttribute(attribute).Value);
+				Assert.Equal(before + raised, control.Value);
 			}, answer: shown => false, loaded: character => character.BuildPoints = buildPoints);
 
 			Assert.Equal(dialog, string.Join(" | ", result.DialogTitles));
 		}
 
 		// - the Karma limit is half the Karma plus twice the metatype BP
-		// - MAG counts towards it unless SpecialAttributeKarmaLimit leaves special attributes out
+		// - MAG and EDG count towards it unless SpecialAttributeKarmaLimit leaves them out
 		[Theory]
-		[InlineData(false, 5, "Attribute Rule")]
-		[InlineData(true, 6, "")]
-		public void InKarmaSpecialAttributesCountTowardsTheLimit(bool specialLimit, int magic, string dialog)
+		[InlineData("MAG", false, 0, "Attribute Rule")]
+		[InlineData("MAG", true, 1, "")]
+		[InlineData("EDG", false, 0, "Attribute Rule")]
+		[InlineData("EDG", true, 1, "")]
+		public void InKarmaSpecialAttributesCountTowardsTheLimit(string attribute, bool specialLimit, int raised, string dialog)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				int spent = Points(form, "lblAttributesBP") + Points(form, "lblSpecialAttributesBP");
 				character.BuildKarma = 2 * (spent - character.MetatypeBP * 2);
 
-				FormHost.ControlField<NumericUpDown>(form, "nudMAG").Value = 6;
+				int before = character.GetAttribute(attribute).Value;
+				FormHost.ControlField<NumericUpDown>(form, "nud" + attribute).Value = before + 1;
 
-				Assert.Equal(magic, character.MAG.Value);
+				Assert.Equal(before + raised, character.GetAttribute(attribute).Value);
 			}, answer: shown => false, loaded: character =>
 			{
 				character.BuildMethod = CharacterBuildMethod.Karma;
@@ -85,6 +99,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.ControlField<NumericUpDown>(form, "nudINT").Value = 6;
 
 				Assert.Equal(intuition, character.INT.Value);
+				Assert.Equal(category == "", FormHost.ControlField<NumericUpDown>(form, "nudBOD").Enabled);
 			}, answer: shown => false, loaded: character =>
 			{
 				character.Options.AllowExceedAttributeBP = true;
