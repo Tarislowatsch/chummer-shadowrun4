@@ -13,8 +13,15 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		private const string Career = @"Another Rainy Night\Thomas McAllister.chum";
 		private const int Karma = 100;
-		// Its bonus leaves improvements behind.
+		// - KarmaQuality and KarmaNewComplexForm both default to 2
+		// - distinct rates show a price read from the wrong option
+		private const int QualityRate = 3;
+		private const int ComplexFormRate = 4;
+		private const int SkillsoftRate = 6;
+		private const int SpellRate = 7;
+		// Its bonus guards the improvement removal the handler had before.
 		private const string Program = "Empathy Software";
+		// 5 BP, the new quality 10 BP.
 		private const string OldQuality = "Ambidextrous";
 		// Damage resistance +1: the form shows what the character keeps.
 		private const string NewQuality = "Toughness";
@@ -47,7 +54,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(character.TechPrograms.Select(program => program.InternalId),
 					ComplexFormNodes(form).Select(node => node.Tag.ToString()));
 				Assert.NotEqual(0, ProgramImprovements(character));
-				Assert.True(character.Karma < Karma);
+				Assert.Equal(Karma - ComplexFormRate, character.Karma);
 			});
 
 			Assert.Single(result.DialogTitles, Title("MessageTitle_ConfirmKarmaExpense"));
@@ -80,7 +87,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.DoesNotContain(OldQuality, QualityNames(character));
 				Assert.Contains(NewQuality, QualityNames(character));
 				Assert.Equal(before.DamageResistance + 1, DamageResistance(form));
-				Assert.True(character.Karma < Karma);
+				Assert.Equal(Karma - (10 - 5) * QualityRate, character.Karma);
 			});
 
 			Assert.Single(result.DialogTitles, Title("MessageTitle_ConfirmKarmaExpense"));
@@ -153,6 +160,11 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Shared.OpenChecked(Career, act, choose, character =>
 			{
 				character.Options.ConfirmKarmaExpense = true;
+				character.Options.KarmaQuality = QualityRate;
+				character.Options.KarmaNewComplexForm = ComplexFormRate;
+				character.Options.KarmaComplexFormSkillsoft = SkillsoftRate;
+				character.Options.KarmaSpell = SpellRate;
+				character.Options.AlternateComplexFormCost = false;
 				character.Karma = outcome == Outcome.NotEnoughKarma ? 0 : Karma;
 				prepare(character);
 			}, AnswersYes(outcome) ? new[] { FormHost.IDYES } : null);
