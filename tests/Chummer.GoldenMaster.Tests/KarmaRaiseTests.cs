@@ -190,8 +190,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - with the option, equal ratings restore a broken group
 		// - the undo leaves the rating unequal again
-		// - a rating of 6 or 7 or a specialization keeps the group broken
-		// - 7 needs Aptitude on every skill: a raise past 6 costs double
+		// - a group regroups up to its maximum of 6
+		// - 7 or a specialization keeps it broken: 7 needs Aptitude on every skill
 		public enum Blocker { None, Six, Seven, Specialization }
 
 		[Theory]
@@ -203,7 +203,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void ARaiseToEqualRatingsRegroups(bool regroup, Blocker blocker)
 		{
 			int rating = blocker == Blocker.Six ? 6 : blocker == Blocker.Seven ? 7 : 3;
-			bool regroups = regroup && blocker == Blocker.None;
+			bool regroups = regroup && (blocker == Blocker.None || blocker == Blocker.Six);
 			Spend(Magician, Outcome.Accepted, rating * SkillRate * (rating > 6 ? 2 : 1), character =>
 			{
 				Prepare(character, Setup.None);
@@ -233,15 +233,16 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaExpenseType.ImproveSkill, "Binding");
 		}
 
-		// - Summoning keeps Air, or the ratings end at 6: the raise would not regroup
-		// - the undo keeps Conjuring broken as well
+		// - the undo restores a group only where the raise would regroup it
+		// - Summoning keeps Air: Conjuring stays broken
+		// - back at 6, the group maximum: Conjuring returns
 		public enum Undone { Specialization, RaiseBesideASpecialization, RaiseToSix }
 
 		[Theory]
 		[InlineData(Undone.Specialization)]
 		[InlineData(Undone.RaiseBesideASpecialization)]
 		[InlineData(Undone.RaiseToSix)]
-		public void AnUndoKeepsABlockedGroupBroken(Undone undone)
+		public void AnUndoRestoresOnlyAFittingGroup(Undone undone)
 		{
 			int rating = undone == Undone.RaiseToSix ? 6 : 3;
 			int price = undone == Undone.Specialization ? SpecializationRate
@@ -265,7 +266,7 @@ namespace Chummer.GoldenMaster.Tests
 			character =>
 			{
 				Assert.Equal(rating, Skill(character, "Binding").Rating);
-				Assert.True(Group(character, "Conjuring").Broken);
+				Assert.Equal(undone != Undone.RaiseToSix, Group(character, "Conjuring").Broken);
 			},
 			undone == Undone.Specialization ? KarmaExpenseType.SkillSpec : KarmaExpenseType.ImproveSkill,
 			"Binding");

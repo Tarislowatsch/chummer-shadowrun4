@@ -4150,14 +4150,13 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
-		// - a group fits at one rating up to 5 without a specialization: raise and undo share this
-		// - null: the group does not fit
-		private int? FittingGroupRating(string strSkillGroup)
+		// A group fits at one rating up to its maximum, without a specialization.
+		private int? FittingGroupRating(SkillGroupControl objGroupControl)
 		{
 			SkillControl[] objMembers = panActiveSkills.Controls.OfType<SkillControl>()
-				.Where(objControl => objControl.SkillGroup == strSkillGroup).ToArray();
+				.Where(objControl => objControl.SkillGroup == objGroupControl.GroupName).ToArray();
 			int[] intRatings = objMembers.Select(objControl => objControl.SkillRating).Distinct().ToArray();
-			if (intRatings.Length != 1 || intRatings[0] > 5
+			if (intRatings.Length != 1 || intRatings[0] > objGroupControl.GroupRatingMaximum
 				|| objMembers.Any(objControl => objControl.SkillSpec != string.Empty))
 				return null;
 			return intRatings[0];
@@ -4167,7 +4166,7 @@ namespace Chummer
 		{
 			foreach (SkillGroupControl objSkillGroupControl in panSkillGroups.Controls)
 			{
-				int? intRating = FittingGroupRating(objSkillGroupControl.GroupName);
+				int? intRating = FittingGroupRating(objSkillGroupControl);
 				if (objSkillGroupControl.Broken && intRating.HasValue)
 				{
 					objSkillGroupControl.Broken = false;
@@ -4184,7 +4183,7 @@ namespace Chummer
 				.FirstOrDefault(objControl => objControl.GroupName == strSkillGroup);
 			if (objGroupControl == null)
 				return;
-			int? intRating = FittingGroupRating(strSkillGroup);
+			int? intRating = FittingGroupRating(objGroupControl);
 			if (!intRating.HasValue)
 			{
 				objGroupControl.Broken = true;
