@@ -4150,27 +4150,28 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
-		// A group fits at equal ratings up to 5 without a specialization: raise and undo share this.
-		private bool SkillsFitGroup(string strSkillGroup, out int intRating)
+		// - a group fits at one rating up to 5 without a specialization: raise and undo share this
+		// - null: the group does not fit
+		private int? FittingGroupRating(string strSkillGroup)
 		{
 			SkillControl[] objMembers = panActiveSkills.Controls.OfType<SkillControl>()
 				.Where(objControl => objControl.SkillGroup == strSkillGroup).ToArray();
-			int intFirst = objMembers.Select(objControl => objControl.SkillRating).FirstOrDefault();
-			intRating = intFirst;
-			return objMembers.All(objControl => objControl.SkillRating == intFirst
-				&& objControl.SkillRating <= 5 && objControl.SkillSpec == string.Empty);
+			int[] intRatings = objMembers.Select(objControl => objControl.SkillRating).Distinct().ToArray();
+			if (intRatings.Length != 1 || intRatings[0] > 5
+				|| objMembers.Any(objControl => objControl.SkillSpec != string.Empty))
+				return null;
+			return intRatings[0];
 		}
 
 		private void RegroupSkillGroups()
 		{
 			foreach (SkillGroupControl objSkillGroupControl in panSkillGroups.Controls)
 			{
-				int intRating;
-				if (objSkillGroupControl.Broken
-					&& SkillsFitGroup(objSkillGroupControl.GroupName, out intRating))
+				int? intRating = FittingGroupRating(objSkillGroupControl.GroupName);
+				if (objSkillGroupControl.Broken && intRating.HasValue)
 				{
 					objSkillGroupControl.Broken = false;
-					objSkillGroupControl.GroupRating = intRating;
+					objSkillGroupControl.GroupRating = intRating.Value;
 				}
 			}
 		}
@@ -4183,8 +4184,8 @@ namespace Chummer
 				.FirstOrDefault(objControl => objControl.GroupName == strSkillGroup);
 			if (objGroupControl == null)
 				return;
-			int intRating;
-			if (!SkillsFitGroup(strSkillGroup, out intRating))
+			int? intRating = FittingGroupRating(strSkillGroup);
+			if (!intRating.HasValue)
 			{
 				objGroupControl.Broken = true;
 				foreach (SkillControl objControl in panActiveSkills.Controls)
@@ -4196,7 +4197,7 @@ namespace Chummer
 			else if (intRating == 0 || _objOptions.AllowSkillRegrouping)
 			{
 				objGroupControl.Broken = false;
-				objGroupControl.GroupRating = intRating;
+				objGroupControl.GroupRating = intRating.Value;
 			}
 		}
 
