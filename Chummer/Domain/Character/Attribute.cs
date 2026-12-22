@@ -537,7 +537,7 @@ namespace Chummer
 		/// <summary>
 		/// Amount of BP/Karma spent on this Attribute.
 		/// </summary>
-		private int CalculatedBP()
+		internal int CalculatedBP()
 		{
 			int intBP = 0;
 

@@ -5444,6 +5444,19 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether the metatype leaves no points to buy in this attribute: the physical ones of Sprites and A.I.s, and WIL of Sprites.
+		/// </summary>
+		public bool IsAttributeLocked(string strAttribute)
+		{
+			bool blnPhysical = strAttribute == "BOD" || strAttribute == "AGI" || strAttribute == "REA" || strAttribute == "STR";
+			if (_strMetatype.EndsWith("Sprite"))
+				return blnPhysical || strAttribute == "WIL";
+			if (_strMetatype.EndsWith("A.I.") || _strMetatypeCategory == "Technocritters" || _strMetatypeCategory == "Protosapients")
+				return blnPhysical;
+			return false;
+		}
+
+		/// <summary>
 		/// Whether or not the character is a Free Sprite.
 		/// </summary>
 		public bool IsFreeSprite

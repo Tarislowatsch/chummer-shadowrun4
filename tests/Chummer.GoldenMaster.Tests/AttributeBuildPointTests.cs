@@ -97,6 +97,20 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(dialog, string.Join(" | ", result.DialogTitles));
 		}
 
+		[Theory]
+		[InlineData("Data Sprite", "Sprites", "BOD,AGI,REA,STR,WIL")]
+		[InlineData("Metasapient A.I.", "A.I.s", "BOD,AGI,REA,STR")]
+		[InlineData("Flipper", "Technocritters", "BOD,AGI,REA,STR")]
+		[InlineData("Daemon", "Protosapients", "BOD,AGI,REA,STR")]
+		[InlineData("Elf", "Metahuman", "")]
+		public void SpritesAndAIsBuyNoPhysicalAttributes(string metatype, string category, string locked)
+		{
+			Character character = new Character { Metatype = metatype, MetatypeCategory = category };
+			string[] all = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "EDG", "MAG", "RES" };
+
+			Assert.Equal(locked, string.Join(",", Array.FindAll(all, character.IsAttributeLocked)));
+		}
+
 		private static int Points(Form form, string label)
 		{
 			return int.Parse(FormHost.ControlField<Label>(form, label).Text.Split(' ')[0]);
