@@ -1856,12 +1856,13 @@ namespace Chummer
 		/// <summary>
 		/// Replace the MAG or RES maximum that an initiation or submersion grade grants.
 		/// </summary>
-		/// <param name="objSource">Initiation or Submersion, also the source name.</param>
+		/// <param name="blnMagic">Initiation and MAG, otherwise submersion and RES.</param>
 		/// <param name="intGrade">The new grade, 0 for none.</param>
-		public void SetGradeBonus(Improvement.ImprovementSource objSource, int intGrade)
+		public void SetGradeBonus(bool blnMagic, int intGrade)
 		{
-			string strAttribute =
-				objSource == Improvement.ImprovementSource.Initiation ? "MAG" : "RES";
+			Improvement.ImprovementSource objSource = blnMagic
+				? Improvement.ImprovementSource.Initiation : Improvement.ImprovementSource.Submersion;
+			string strAttribute = blnMagic ? "MAG" : "RES";
 			RemoveImprovements(objSource, objSource.ToString());
 			// A grade of 0 grants nothing: a zero bonus would still be an entry of its own.
 			if (intGrade > 0)

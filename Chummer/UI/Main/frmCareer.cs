@@ -13421,8 +13421,7 @@ namespace Chummer
 								_objCharacter.InitiationGrades.Remove(objGrade);
 								_objCharacter.InitiateGrade--;
 								_objImprovementManager.SetGradeBonus(
-									Improvement.ImprovementSource.Initiation,
-									_objCharacter.InitiateGrade);
+									blnMagic: true, intGrade: _objCharacter.InitiateGrade);
 								lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
 
 								// Update any Metamagic Improvements the character might have.
@@ -13445,8 +13444,7 @@ namespace Chummer
 								_objCharacter.InitiationGrades.Remove(objGrade);
 								_objCharacter.SubmersionGrade--;
 								_objImprovementManager.SetGradeBonus(
-									Improvement.ImprovementSource.Submersion,
-									_objCharacter.SubmersionGrade);
+									blnMagic: false, intGrade: _objCharacter.SubmersionGrade);
 								lblInitiateGrade.Text = _objCharacter.SubmersionGrade.ToString();
 
 								// Update any Echo Improvements the character might have.
@@ -19422,7 +19420,7 @@ namespace Chummer
 				_objCharacter.InitiateGrade += 1;
 
 				_objImprovementManager.SetGradeBonus(
-					Improvement.ImprovementSource.Initiation, _objCharacter.InitiateGrade);
+					blnMagic: true, intGrade: _objCharacter.InitiateGrade);
 
 				// Update any Metamagic Improvements the character might have.
 				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
@@ -19492,7 +19490,7 @@ namespace Chummer
 				_objCharacter.SubmersionGrade += 1;
 
 				_objImprovementManager.SetGradeBonus(
-					Improvement.ImprovementSource.Submersion, _objCharacter.SubmersionGrade);
+					blnMagic: false, intGrade: _objCharacter.SubmersionGrade);
 
 				// Update any Echo Improvements the character might have.
 				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)

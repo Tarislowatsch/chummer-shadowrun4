@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Windows.Forms;
+using System.Xml;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -94,6 +95,30 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Assert.DoesNotContain(metamagic, character.Metamagics.Select(entry => entry.Name));
 			}, metamagic);
+		}
+
+		// - a cancelled choice rolls back what its manager has not committed
+		// - not reachable via the form: UpdateCharacterInfo commits after every handler
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AGradeBonusOutlastsALaterCancelledChoice(bool magic)
+		{
+			FormHost.Result result = FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				ImprovementManager manager = new ImprovementManager(character);
+				manager.SetGradeBonus(magic, 1);
+				string[] before = Improvements(character);
+				XmlNode choice = XmlManager.Instance.Load("powers.xml").SelectSingleNode(
+					"/chummer/powers/power[name = \"Improved Ability (Combat)\"]/bonus");
+
+				Assert.False(manager.CreateImprovements(
+					Improvement.ImprovementSource.Power, "cancelled", choice));
+
+				Assert.Equal(before, Improvements(character));
+			}, dialog => false);
+
+			Assert.Single(result.DialogTitles, "Choose a Skill");
 		}
 
 		// - answers every message box with Yes: the undo asks first

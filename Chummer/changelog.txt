@@ -6,7 +6,7 @@ Unreleased
 - a complex form refused in career mode for lack of Karma or at the confirmation is no longer added for free
 - a quality swap in career mode refused for lack of Karma or at the confirmation no longer keeps the new quality's bonus
 - a quality swap in career mode no longer goes through if the choice the new quality asks for, such as Aptitude's skill, is cancelled
-- undoing the raise of an exotic skill in career mode now lowers it again; only the Karma came back
+- undoing the raise of an exotic skill in career mode no longer refunds the Karma while keeping the rating
 - undoing an initiation or submersion grade in career mode now also lowers the Magic or Resonance maximum
 - undoing an echo in career mode now also removes its bonus
 
