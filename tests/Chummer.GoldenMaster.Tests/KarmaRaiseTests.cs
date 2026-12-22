@@ -220,14 +220,16 @@ namespace Chummer.GoldenMaster.Tests
 			character =>
 			{
 				Assert.Equal(rating - 1, Skill(character, "Binding").Rating);
-				// Pinned as it is: a group the raise restored stays restored.
-				Assert.Equal(!regroups, Group(character, "Conjuring").Broken);
+				// A group the raise restored breaks again.
+				Assert.True(Group(character, "Conjuring").Broken);
+				Assert.All(new[] { "Banishing", "Binding", "Summoning" },
+					skill => Assert.False(Skill(character, skill).IsGrouped));
 			},
 			KarmaExpenseType.ImproveSkill, "Binding");
 		}
 
 		// - Summoning keeps Air, or the ratings end at 6: the raise would not regroup
-		// - pinned as it is: the undo restores Conjuring anyway
+		// - the undo keeps Conjuring broken as well
 		public enum Undone { Specialization, RaiseBesideASpecialization, RaiseToSix }
 
 		[Theory]
@@ -258,7 +260,7 @@ namespace Chummer.GoldenMaster.Tests
 			character =>
 			{
 				Assert.Equal(rating, Skill(character, "Binding").Rating);
-				Assert.False(Group(character, "Conjuring").Broken);
+				Assert.True(Group(character, "Conjuring").Broken);
 			},
 			undone == Undone.Specialization ? KarmaExpenseType.SkillSpec : KarmaExpenseType.ImproveSkill,
 			"Binding");
