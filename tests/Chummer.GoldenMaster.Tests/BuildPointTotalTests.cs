@@ -243,16 +243,18 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// One spell per category of the tree.
+		// - one spell per category of the tree
+		// - the BP tooltip always names 3 per spell
 		[Theory]
-		[InlineData(CharacterBuildMethod.BP, true, "24 BP")]
-		[InlineData(CharacterBuildMethod.Karma, true, "36 Karma")]
-		[InlineData(CharacterBuildMethod.BP, false, "0 BP")]
-		public void EverySpellCostsTheSame(CharacterBuildMethod method, bool magician, string spells)
+		[InlineData(CharacterBuildMethod.BP, true, "24 BP", "6 x 3 BP = 24 BP")]
+		[InlineData(CharacterBuildMethod.Karma, true, "36 Karma", "6 x 6 Karma = 36 Karma")]
+		[InlineData(CharacterBuildMethod.BP, false, "0 BP", "")]
+		public void EverySpellCostsTheSame(CharacterBuildMethod method, bool magician, string spells, string tooltip)
 		{
 			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				Assert.Equal(spells, FormHost.ControlField<Label>(form, "lblSpellsBP").Text);
+				Assert.Equal(tooltip, FormHost.ControlField<ToolTip>(form, "tipTooltip").GetToolTip(FormHost.ControlField<Label>(form, "lblSpellsBP")));
 			}, loaded: character =>
 			{
 				character.BuildMethod = method;
@@ -341,6 +343,21 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
+		// Below the free points the label shows what is left.
+		[Fact]
+		public void FreeKnowledgePointsShowWhatIsLeft()
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				Assert.Equal("0 BP | 18 of 21", FormHost.ControlField<Label>(form, "lblKnowledgeSkillsBP").Text
+					+ " | " + FormHost.ControlField<Label>(form, "lblKnowledgeSkillPoints").Text);
+			}, loaded: character =>
+			{
+				character.Skills.RemoveAll(skill => skill.KnowledgeSkill);
+				AddKnowledgeSkill(character, "History", "Academic", 3, "");
+			});
+		}
+
 		private static void AddKnowledgeSkill(
 			Character character, string name, string category, int rating, string specialization)
 		{
@@ -407,6 +424,152 @@ namespace Chummer.GoldenMaster.Tests
 					Name = "Combat Sense", PointsPerLevel = 0.5m, Rating = 2, LevelsEnabled = true, MaxLevels = 6,
 				});
 			});
+		}
+
+		// Martial arts are paid with the positive qualities.
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, "12 BP")]
+		[InlineData(CharacterBuildMethod.Karma, "45 Karma")]
+		public void MartialArtsCostPerRating(CharacterBuildMethod method, string positiveQualities)
+		{
+			AssertLabel("lblPositiveQualitiesBP", positiveQualities, character =>
+			{
+				character.BuildMethod = method;
+				character.Options.BPMartialArt = 4;
+				character.Options.KarmaQuality = 3;
+				character.Qualities.Clear();
+				character.MartialArts.Clear();
+				character.MartialArts.Add(new MartialArt(character) { Rating = 1 });
+				character.MartialArts.Add(new MartialArt(character) { Rating = 2 });
+			});
+		}
+
+		// - in Karma each kind of focus has its own rate
+		// - an unknown focus costs 1 per force
+		[Theory]
+		[InlineData("Symbolic Link Focus", "KarmaSymbolicLinkFocus")]
+		[InlineData("Sustaining Focus", "KarmaSustainingFocus")]
+		[InlineData("Counterspelling Focus", "KarmaCounterspellingFocus")]
+		[InlineData("Banishing Focus", "KarmaBanishingFocus")]
+		[InlineData("Binding Focus", "KarmaBindingFocus")]
+		[InlineData("Weapon Focus", "KarmaWeaponFocus")]
+		[InlineData("Spellcasting Focus", "KarmaSpellcastingFocus")]
+		[InlineData("Summoning Focus", "KarmaSummoningFocus")]
+		[InlineData("Anchoring Focus", "KarmaAnchoringFocus")]
+		[InlineData("Centering Focus", "KarmaCenteringFocus")]
+		[InlineData("Masking Focus", "KarmaMaskingFocus")]
+		[InlineData("Shielding Focus", "KarmaShieldingFocus")]
+		[InlineData("Power Focus", "KarmaPowerFocus")]
+		[InlineData("Divining Focus", "KarmaDiviningFocus")]
+		[InlineData("Dowsing Focus", "KarmaDowsingFocus")]
+		[InlineData("Infusion Focus", "KarmaInfusionFocus")]
+		[InlineData("Probe", "")]
+		public void AFocusCostsItsForceTimesItsRate(string focus, string rate)
+		{
+			AssertLabel("lblFociBP", rate == "" ? "3 Karma" : "21 Karma", character =>
+			{
+				character.BuildMethod = CharacterBuildMethod.Karma;
+				if (rate != "")
+					typeof(CharacterOptions).GetProperty(rate).SetValue(character.Options, 7);
+				character.Foci.Clear();
+				character.StackedFoci.Clear();
+				character.Foci.Add(new Focus { Name = rate == "" ? focus : focus + " (Probe)", Rating = 3 });
+			});
+		}
+
+		// - in Karma a stacked focus costs its binding
+		// - an unbonded stacked focus costs nothing
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, "12 BP")]
+		[InlineData(CharacterBuildMethod.Karma, "48 Karma")]
+		public void BondedStackedFociCountLikeFoci(CharacterBuildMethod method, string foci)
+		{
+			AssertLabel("lblFociBP", foci, character =>
+			{
+				character.BuildMethod = method;
+				character.Options.BPFocus = 2;
+				character.Options.KarmaPowerFocus = 8;
+				character.Foci.Clear();
+				character.StackedFoci.Clear();
+				character.Foci.Add(new Focus { Name = "Power Focus", Rating = 3 });
+				character.StackedFoci.Add(NewStackedFocus(character, true, 2, 1));
+				character.StackedFoci.Add(NewStackedFocus(character, false, 5));
+			});
+		}
+
+		private static StackedFocus NewStackedFocus(Character character, bool bonded, params int[] ratings)
+		{
+			StackedFocus stacked = new StackedFocus(character) { Bonded = bonded };
+			foreach (int rating in ratings)
+				stacked.Gear.Add(new Gear(character) { Name = "Power Focus", MaxRating = 6, Rating = rating });
+			return stacked;
+		}
+
+		// - with AlternateComplexFormCost a form costs as much as a spell
+		// - in Karma a skillsoft and its options have their own rate
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, false, "30 BP")]
+		[InlineData(CharacterBuildMethod.BP, true, "26 BP")]
+		[InlineData(CharacterBuildMethod.Karma, false, "52 Karma")]
+		[InlineData(CharacterBuildMethod.Karma, true, "38 Karma")]
+		public void ComplexFormsCostTheirRatingAndOptions(CharacterBuildMethod method, bool alternate, string complexForms)
+		{
+			AssertLabel("lblComplexFormsBP", complexForms, character =>
+			{
+				character.BuildMethod = method;
+				character.Options.AlternateComplexFormCost = alternate;
+				character.Options.BPComplexForm = 2;
+				character.Options.BPComplexFormOption = 3;
+				character.Options.BPSpell = 4;
+				character.Options.KarmaNewComplexForm = 5;
+				character.Options.KarmaImproveComplexForm = 1;
+				character.Options.KarmaComplexFormSkillsoft = 6;
+				character.Options.KarmaComplexFormOption = 2;
+				character.Options.KarmaSpell = 7;
+				character.TechPrograms.Clear();
+				character.TechPrograms.Add(NewComplexForm(character, "Attack"));
+				character.TechPrograms.Add(NewComplexForm(character, "Skillsofts"));
+			});
+		}
+
+		private static TechProgram NewComplexForm(Character character, string category)
+		{
+			TechProgram program = new TechProgram(character) { Category = category, Capacity = "0", Rating = 3 };
+			program.Options.Add(new TechProgramOption(character) { Rating = 0 });
+			program.Options.Add(new TechProgramOption(character) { Rating = 2 });
+			return program;
+		}
+
+		// - group and ordeal lower the cost of a grade
+		// - joining a group costs only with MAG enabled
+		[Theory]
+		[InlineData(true, "44 BP")]
+		[InlineData(false, "39 BP")]
+		public void InitiationCountsGradesMetamagicsAndTheGroup(bool magic, string initiation)
+		{
+			AssertLabel("lblInitiationBP", initiation, character =>
+			{
+				character.BuildMethod = CharacterBuildMethod.BP;
+				character.Options.KarmaInitiation = 3;
+				character.Options.KarmaMetamagic = 15;
+				character.Options.KarmaJoinGroup = 5;
+				character.InitiationGrades.Clear();
+				character.InitiationGrades.Add(new InitiationGrade(character) { Grade = 1, Group = true });
+				character.InitiationGrades.Add(new InitiationGrade(character) { Grade = 2, Ordeal = true });
+				character.Metamagics.Clear();
+				character.Metamagics.Add(new Metamagic(character) { PaidWithKarma = true });
+				character.Metamagics.Add(new Metamagic(character) { PaidWithKarma = false });
+				character.GroupMember = true;
+				character.MAGEnabled = magic;
+			});
+		}
+
+		private static void AssertLabel(string label, string expected, Action<Character> loaded)
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				Assert.Equal(expected, FormHost.ControlField<Label>(form, label).Text);
+			}, loaded: loaded);
 		}
 
 		private static void AssertSkillLabels(string activeSkills, string skillGroups, Action<Character> loaded)
