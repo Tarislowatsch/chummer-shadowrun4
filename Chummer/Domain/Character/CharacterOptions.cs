@@ -3117,6 +3117,53 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Karma cost per Force of a Focus, by its name without the part in parentheses.
+		/// </summary>
+		public int KarmaFocus(string strFocusName)
+		{
+			int intPosition = strFocusName.IndexOf("(");
+			if (intPosition > -1)
+				strFocusName = strFocusName.Substring(0, intPosition - 1);
+			switch (strFocusName)
+			{
+				case "Symbolic Link Focus":
+					return KarmaSymbolicLinkFocus;
+				case "Sustaining Focus":
+					return KarmaSustainingFocus;
+				case "Counterspelling Focus":
+					return KarmaCounterspellingFocus;
+				case "Banishing Focus":
+					return KarmaBanishingFocus;
+				case "Binding Focus":
+					return KarmaBindingFocus;
+				case "Weapon Focus":
+					return KarmaWeaponFocus;
+				case "Spellcasting Focus":
+					return KarmaSpellcastingFocus;
+				case "Summoning Focus":
+					return KarmaSummoningFocus;
+				case "Anchoring Focus":
+					return KarmaAnchoringFocus;
+				case "Centering Focus":
+					return KarmaCenteringFocus;
+				case "Masking Focus":
+					return KarmaMaskingFocus;
+				case "Shielding Focus":
+					return KarmaShieldingFocus;
+				case "Power Focus":
+					return KarmaPowerFocus;
+				case "Divining Focus":
+					return KarmaDiviningFocus;
+				case "Dowsing Focus":
+					return KarmaDowsingFocus;
+				case "Infusion Focus":
+					return KarmaInfusionFocus;
+				default:
+					return 1;
+			}
+		}
+
+		/// <summary>
 		/// Karma cost for Masking Foci.
 		/// </summary>
 		public int KarmaMaskingFocus
