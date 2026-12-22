@@ -4155,7 +4155,7 @@ namespace Chummer
 		{
 			SkillControl[] objMembers = panActiveSkills.Controls.OfType<SkillControl>()
 				.Where(objControl => objControl.SkillGroup == strSkillGroup).ToArray();
-			int intFirst = objMembers.Select(objControl => objControl.SkillRating).DefaultIfEmpty(-1).First();
+			int intFirst = objMembers.Select(objControl => objControl.SkillRating).FirstOrDefault();
 			intRating = intFirst;
 			return objMembers.All(objControl => objControl.SkillRating == intFirst
 				&& objControl.SkillRating <= 5 && objControl.SkillSpec == string.Empty);
@@ -4179,26 +4179,24 @@ namespace Chummer
 		// - a group that no longer fits breaks again: the undone raise may have regrouped it
 		private void UpdateSkillGroupAfterUndo(string strSkillGroup)
 		{
+			SkillGroupControl objGroupControl = panSkillGroups.Controls.OfType<SkillGroupControl>()
+				.FirstOrDefault(objControl => objControl.GroupName == strSkillGroup);
+			if (objGroupControl == null)
+				return;
 			int intRating;
-			bool blnFits = SkillsFitGroup(strSkillGroup, out intRating);
-			foreach (SkillGroupControl objGroupControl in panSkillGroups.Controls)
+			if (!SkillsFitGroup(strSkillGroup, out intRating))
 			{
-				if (objGroupControl.GroupName != strSkillGroup)
-					continue;
-				if (!blnFits)
+				objGroupControl.Broken = true;
+				foreach (SkillControl objControl in panActiveSkills.Controls)
 				{
-					objGroupControl.Broken = true;
-					foreach (SkillControl objControl in panActiveSkills.Controls)
-					{
-						if (objControl.SkillGroup == strSkillGroup)
-							objControl.IsGrouped = false;
-					}
+					if (objControl.SkillGroup == strSkillGroup)
+						objControl.IsGrouped = false;
 				}
-				else if (intRating == 0 || _objOptions.AllowSkillRegrouping)
-				{
-					objGroupControl.Broken = false;
-					objGroupControl.GroupRating = intRating;
-				}
+			}
+			else if (intRating == 0 || _objOptions.AllowSkillRegrouping)
+			{
+				objGroupControl.Broken = false;
+				objGroupControl.GroupRating = intRating;
 			}
 		}
 
