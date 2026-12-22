@@ -126,6 +126,40 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(locked, string.Join(",", Array.FindAll(all, character.IsAttributeLocked)));
 		}
 
+		// - the controls follow the lock after a metatype change, not only at load
+		// - an A.I. turned Human must get its physical attributes back: the rule counts them again
+		[Fact]
+		public void AMetatypeChangeUpdatesTheLockedControls()
+		{
+			FormHost.Result result = FormHost.Shared.OpenChecked(Mundane, (form, character) =>
+			{
+				NumericUpDown body = FormHost.ControlField<NumericUpDown>(form, "nudBOD");
+				Assert.False(body.Enabled);
+
+				((frmCreate)form).ChangeMetatype();
+
+				Assert.Equal("Human", character.Metatype);
+				Assert.True(body.Enabled);
+			}, answer: dialog => FormHost.Confirm<frmMetatype>(dialog, () =>
+			{
+				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Metahuman";
+				FormHost.ControlField<ListBox>(dialog, "lstMetatypes").SelectedValue = "Human";
+				FormHost.ControlField<ComboBox>(dialog, "cboMetavariant").SelectedValue = "None";
+			}), loaded: character =>
+			{
+				// As saved by an A.I.: no physical attributes.
+				character.Metatype = "A.I.";
+				character.MetatypeCategory = "Special";
+				foreach (string physical in new[] { "BOD", "AGI", "REA", "STR" })
+				{
+					character.GetAttribute(physical).MetatypeMinimum = 0;
+					character.GetAttribute(physical).MetatypeMaximum = 0;
+				}
+			});
+
+			Assert.Equal("Select a Metatype", string.Join(" | ", result.DialogTitles));
+		}
+
 		private static int Points(Form form, string label)
 		{
 			return int.Parse(FormHost.ControlField<Label>(form, label).Text.Split(' ')[0]);

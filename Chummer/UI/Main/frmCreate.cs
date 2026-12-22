@@ -998,11 +998,7 @@ namespace Chummer
 				nudSignal.Value = _objCharacter.Signal;
 			}
 
-			lblBODLabel.Enabled = nudBOD.Enabled = !_objCharacter.IsAttributeLocked("BOD");
-			lblAGILabel.Enabled = nudAGI.Enabled = !_objCharacter.IsAttributeLocked("AGI");
-			lblREALabel.Enabled = nudREA.Enabled = !_objCharacter.IsAttributeLocked("REA");
-			lblSTRLabel.Enabled = nudSTR.Enabled = !_objCharacter.IsAttributeLocked("STR");
-			lblWILLabel.Enabled = nudWIL.Enabled = !_objCharacter.IsAttributeLocked("WIL");
+			UpdateAttributeLocks();
 
 			mnuSpecialConvertToFreeSprite.Visible = _objCharacter.IsSprite;
 
@@ -14480,6 +14476,18 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Enable only the Attribute controls whose points the Metatype lets the character buy.
+		/// </summary>
+		private void UpdateAttributeLocks()
+		{
+			lblBODLabel.Enabled = nudBOD.Enabled = !_objCharacter.IsAttributeLocked("BOD");
+			lblAGILabel.Enabled = nudAGI.Enabled = !_objCharacter.IsAttributeLocked("AGI");
+			lblREALabel.Enabled = nudREA.Enabled = !_objCharacter.IsAttributeLocked("REA");
+			lblSTRLabel.Enabled = nudSTR.Enabled = !_objCharacter.IsAttributeLocked("STR");
+			lblWILLabel.Enabled = nudWIL.Enabled = !_objCharacter.IsAttributeLocked("WIL");
+		}
+
+		/// <summary>
 		/// Check if any other Attribute is already at its Metatype Maximum.
 		/// </summary>
 		/// <param name="strAttribute">Attribute that is being improved.</param>
@@ -21005,6 +21013,7 @@ namespace Chummer
 			strToolTip += " (" + _objCharacter.MetatypeBP.ToString() + ")";
 			tipTooltip.SetToolTip(lblMetatypeBP, strToolTip);
 
+			UpdateAttributeLocks();
 			UpdateCharacterInfo();
 		}
 
