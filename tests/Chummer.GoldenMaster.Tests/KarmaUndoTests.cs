@@ -151,7 +151,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Single(result.DialogTitles, undo);
 		}
 
-		private static void UndoLastKarmaExpense(Form form, Character character)
+		internal static void UndoLastKarmaExpense(Form form, Character character)
 		{
 			((frmCareer)form).PopulateExpenseList();
 			string id = character.ExpenseEntries.Last().InternalId;
@@ -188,7 +188,7 @@ namespace Chummer.GoldenMaster.Tests
 			return character.MAGEnabled ? character.MAG.TotalMaximum : character.RES.TotalMaximum;
 		}
 
-		private static string[] Improvements(Character character)
+		internal static string[] Improvements(Character character)
 		{
 			return character.Improvements.Select(improvement => string.Join("|",
 					improvement.ImproveSource, improvement.SourceName, improvement.ImproveType,
