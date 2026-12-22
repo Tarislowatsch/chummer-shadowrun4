@@ -56,36 +56,20 @@ namespace Chummer.GoldenMaster.Tests
 		[Theory]
 		[InlineData(Outcome.NotEnoughKarma)]
 		[InlineData(Outcome.Declined)]
+		[InlineData(Outcome.ChoiceCancelled)]
 		public void ARefusedSwapKeepsTheOldQuality(Outcome outcome)
 		{
 			FormHost.Result result = SwapQuality(outcome, (form, character, before) =>
 			{
 				Assert.Contains(OldQuality, QualityNames(character));
 				Assert.DoesNotContain(NewQuality, QualityNames(character));
+				Assert.DoesNotContain(QualityWithChoice, QualityNames(character));
 				Assert.Equal(before.Improvements, QualityImprovements(character));
 				Assert.Equal(before.DamageResistance, DamageResistance(form));
 				Assert.Equal(before.Nodes, QualityNodes(form));
 			});
 
 			AssertRefused(result, outcome);
-		}
-
-		[Fact]
-		public void ASwapWithACancelledChoice()
-		{
-			FormHost.Result result = SwapQuality(Outcome.ChoiceCancelled,
-				(form, character, before) =>
-			{
-				// Pinned as found: the swap goes through with a quality that has no id.
-				Assert.DoesNotContain(OldQuality, QualityNames(character));
-				Quality added = character.Qualities
-					.Single(quality => quality.Name == QualityWithChoice);
-				Assert.Equal(Guid.Empty.ToString(), added.InternalId);
-				Assert.Contains("", QualityNodes(form));
-				Assert.True(character.Karma < Karma);
-			});
-
-			Assert.Single(result.DialogTitles, Title("Title_SelectSkill"));
 		}
 
 		[Fact]
@@ -181,16 +165,16 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static void AssertUnpaidUnlessAccepted(Character character, Outcome outcome)
 		{
-			if (!AnswersYes(outcome))
+			if (outcome != Outcome.Accepted)
 				Assert.Equal(outcome == Outcome.NotEnoughKarma ? 0 : Karma, character.Karma);
 		}
 
 		private static void AssertRefused(FormHost.Result result, Outcome outcome)
 		{
-			string expected = outcome == Outcome.NotEnoughKarma
-				? Title("MessageTitle_NotEnoughKarma")
-				: Title("MessageTitle_ConfirmKarmaExpense");
-			Assert.Single(result.DialogTitles, expected);
+			string key = outcome == Outcome.NotEnoughKarma ? "MessageTitle_NotEnoughKarma"
+				: outcome == Outcome.ChoiceCancelled ? "Title_SelectSkill"
+				: "MessageTitle_ConfirmKarmaExpense";
+			Assert.Single(result.DialogTitles, Title(key));
 		}
 
 		private static string Title(string key)

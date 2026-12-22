@@ -8593,7 +8593,7 @@ namespace Chummer
 
 			objNewQuality.Create(objXmlQuality, _objCharacter, QualitySource.Selected, objNode, objWeapons, objWeaponNodes);
 			objNode.ContextMenuStrip = cmsQuality;
-			if (objQuality.InternalId == Guid.Empty.ToString())
+			if (objNewQuality.InternalId == Guid.Empty.ToString())
 				return;
 
 			bool blnAddItem = true;
