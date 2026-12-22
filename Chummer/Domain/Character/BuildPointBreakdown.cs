@@ -47,7 +47,7 @@ namespace Chummer
 		/// </summary>
 		public int FreestyleMinimum { get; set; }
 
-		public int FreeKnowledgeSkillPoints { get; set; }
+		public int FreeKnowledgeSkillPointsLeft { get; set; }
 
 		public int Spent
 		{

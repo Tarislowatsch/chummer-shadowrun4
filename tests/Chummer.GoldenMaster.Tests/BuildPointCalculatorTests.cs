@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Xunit;
 
@@ -175,7 +176,7 @@ namespace Chummer.GoldenMaster.Tests
 			character.Options.BPAttributeMax = 15;
 			character.Options.KarmaAttribute = 5;
 			character.MetatypeBP = 30;
-			for (int i = 0; i < BuildPointCalculator.PrimaryAttributes.Length; i++)
+			for (int i = 0; i < BuildPointCalculator.PrimaryAttributes.Count; i++)
 				SetAttribute(character, BuildPointCalculator.PrimaryAttributes[i], i + 1);
 			SetAttribute(character, "EDG", 3);
 			SetAttribute(character, "MAG", 4);
@@ -199,6 +200,14 @@ namespace Chummer.GoldenMaster.Tests
 				.Sum(attribute => points.AttributeCosts[attribute]), points.SpecialAttributes);
 			Assert.NotEqual(0, points.SpecialAttributes);
 			Assert.Equal(points.SpecialAttributes, calculator.SpecialAttributeBP());
+		}
+
+		// A changed list would bend every calculation and CanImproveAttribute.
+		[Fact]
+		public void TheAttributeListsCannotBeChanged()
+		{
+			Assert.Throws<NotSupportedException>(() => ((IList<string>)BuildPointCalculator.PrimaryAttributes)[0] = "X");
+			Assert.Throws<NotSupportedException>(() => ((IList<string>)BuildPointCalculator.SpecialAttributes)[0] = "X");
 		}
 
 		// In Karma the minimum subtracts twice the metatype.
@@ -376,7 +385,7 @@ namespace Chummer.GoldenMaster.Tests
 				AddKnowledgeSkill(character, "Japanese", "Language", 0, "");
 			});
 
-			Assert.Equal(expected, points.KnowledgeSkills + " | " + points.FreeKnowledgeSkillPoints);
+			Assert.Equal(expected, points.KnowledgeSkills + " | " + points.FreeKnowledgeSkillPointsLeft);
 		}
 
 		// Below the free points nothing costs: the rest stays free.
@@ -391,7 +400,7 @@ namespace Chummer.GoldenMaster.Tests
 				AddKnowledgeSkill(character, "History", "Academic", 3, "Rome");
 			});
 
-			Assert.Equal(expected, points.KnowledgeSkills + " | " + points.FreeKnowledgeSkillPoints);
+			Assert.Equal(expected, points.KnowledgeSkills + " | " + points.FreeKnowledgeSkillPointsLeft);
 		}
 
 		private static void SetKnowledgeCosts(Character character, bool freeKarma)

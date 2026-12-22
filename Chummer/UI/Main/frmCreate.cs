@@ -1286,6 +1286,7 @@ namespace Chummer
 				_objOptions = null;
 				_objCharacter = null;
 				_objImprovementManager = null;
+				_objBuildPoints = null;
 				this.Dispose(true);
 			}
 		}
@@ -14575,7 +14576,7 @@ namespace Chummer
 			ShowBuildPoints(objPoints, strPoints);
 			tipTooltip.SetToolTip(lblAttributesBP, AttributeTooltip(objPoints, BuildPointCalculator.PrimaryAttributes));
 			tipTooltip.SetToolTip(lblSpecialAttributesBP, AttributeTooltip(objPoints, BuildPointCalculator.SpecialAttributes));
-			lblKnowledgeSkillPoints.Text = String.Format("{0} " + LanguageManager.Instance.GetString("String_Of") + " {1}", objPoints.FreeKnowledgeSkillPoints.ToString(), _objCharacter.KnowledgeSkillPoints.ToString());
+			lblKnowledgeSkillPoints.Text = String.Format("{0} " + LanguageManager.Instance.GetString("String_Of") + " {1}", objPoints.FreeKnowledgeSkillPointsLeft.ToString(), _objCharacter.KnowledgeSkillPoints.ToString());
 			if (_objCharacter.MagicianEnabled)
 			{
 				string strSpellCount = _objCharacter.Spells.Count.ToString();
@@ -14604,7 +14605,7 @@ namespace Chummer
 		/// <summary>
 		/// A disabled attribute leaves its line empty.
 		/// </summary>
-		private static string AttributeTooltip(BuildPointBreakdown objPoints, string[] lstAttributes)
+		private static string AttributeTooltip(BuildPointBreakdown objPoints, IEnumerable<string> lstAttributes)
 		{
 			List<string> lstLines = new List<string>();
 			foreach (string strAttribute in lstAttributes)

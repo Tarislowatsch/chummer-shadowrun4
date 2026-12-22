@@ -9,8 +9,8 @@ namespace Chummer
 	/// </summary>
 	public sealed class BuildPointCalculator
 	{
-		public static readonly string[] PrimaryAttributes = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL" };
-		public static readonly string[] SpecialAttributes = { "EDG", "MAG", "RES" };
+		public static readonly IReadOnlyList<string> PrimaryAttributes = Array.AsReadOnly(new[] { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL" });
+		public static readonly IReadOnlyList<string> SpecialAttributes = Array.AsReadOnly(new[] { "EDG", "MAG", "RES" });
 
 		private readonly Character _objCharacter;
 		private readonly CharacterOptions _objOptions;
@@ -25,6 +25,7 @@ namespace Chummer
 
 		public int PrimaryAttributeBP()
 		{
+			// Primary and Special Attributes are calculated separately since you can only spend a maximum of 1/2 your BP allotment on Primary Attributes.
 			return AttributeBP(PrimaryAttributes, new Dictionary<string, int>());
 		}
 
@@ -33,7 +34,7 @@ namespace Chummer
 			return AttributeBP(SpecialAttributes, new Dictionary<string, int>());
 		}
 
-		private int AttributeBP(string[] lstAttributes, IDictionary<string, int> dicCosts)
+		private int AttributeBP(IEnumerable<string> lstAttributes, IDictionary<string, int> dicCosts)
 		{
 			int intBP = 0;
 			foreach (string strAttribute in lstAttributes)
@@ -515,7 +516,7 @@ namespace Chummer
 					}
 				}
 			}
-			objPoints.FreeKnowledgeSkillPoints = Math.Max(0, _objCharacter.KnowledgeSkillPoints - intPointsInKnowledgeSkills);
+			objPoints.FreeKnowledgeSkillPointsLeft = Math.Max(0, _objCharacter.KnowledgeSkillPoints - intPointsInKnowledgeSkills);
 			objPoints.KnowledgeSkills = intPointsUsed;
 
 			// Calculate the BP used by Resources/Nuyen.
