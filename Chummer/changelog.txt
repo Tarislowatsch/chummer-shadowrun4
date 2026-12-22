@@ -9,6 +9,7 @@ Unreleased
 - undoing the raise of an exotic skill in career mode no longer refunds the Karma while keeping the rating
 - undoing an initiation or submersion grade in career mode now also lowers the Magic or Resonance maximum
 - undoing an echo in career mode now also removes its bonus
+- undoing a Magic raise of a free spirit in career mode now also lowers the maxima of its other attributes
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

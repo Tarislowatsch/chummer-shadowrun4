@@ -3938,21 +3938,7 @@ namespace Chummer
 
 			_objCharacter.MAG.Value += 1;
 			nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-
-			if (_objCharacter.Metatype == "Free Spirit")
-			{
-				// MAG determines the Metatype Maximum for Free Spirit, so change the Metatype Maximum for all other Attributes.
-				_objCharacter.BOD.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.AGI.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.REA.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.STR.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.CHA.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.INT.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.LOG.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.WIL.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.EDG.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.ESS.MetatypeMaximum = _objCharacter.MAG.Value;
-			}
+			_objCharacter.FollowFreeSpiritMaxima();
 
 			UpdateCharacterInfo();
 
@@ -13214,7 +13200,10 @@ namespace Chummer
 				case KarmaExpenseType.ImproveAttribute:
 					_objCharacter.GetAttribute(objEntry.Undo.ObjectId).Value -= 1;
 					if (_objCharacter.GetAttribute(objEntry.Undo.ObjectId).Abbrev == "MAG")
+					{
 						nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
+						_objCharacter.FollowFreeSpiritMaxima();
+					}
 					break;
 				case KarmaExpenseType.AddQuality:
 					// Locate the Quality that was added.

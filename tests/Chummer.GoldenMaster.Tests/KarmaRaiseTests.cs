@@ -66,21 +66,25 @@ namespace Chummer.GoldenMaster.Tests
 			}
 		}
 
-		// - a free spirit's MAG is the maximum of every other attribute
-		// - the undo leaves the raised maxima behind
-		[Fact]
-		public void AFreeSpiritRaisesItsMaxima()
+		// - a free spirit's MAG is the maximum of every other attribute, after the undo too
+		// - a human keeps its own maxima: 6, EDG 7
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AFreeSpiritsMaximaFollowItsMag(bool freeSpirit)
 		{
 			string[] others = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "EDG", "ESS" };
+			Func<string, int, int> maximum = (name, mag) => freeSpirit ? mag : name == "EDG" ? 7 : 6;
 			Spend(Magician, Outcome.Accepted, 27, character =>
 			{
 				Prepare(character, Setup.None);
-				character.Metatype = "Free Spirit";
+				if (freeSpirit)
+					character.Metatype = "Free Spirit";
 			}, form => FormHost.Click(form, "cmdImproveMAG_Click"),
 			character => Assert.All(others, name
-				=> Assert.Equal(9, character.GetAttribute(name).MetatypeMaximum)),
+				=> Assert.Equal(maximum(name, 9), character.GetAttribute(name).MetatypeMaximum)),
 			character => Assert.All(others, name
-				=> Assert.Equal(9, character.GetAttribute(name).MetatypeMaximum)),
+				=> Assert.Equal(maximum(name, 8), character.GetAttribute(name).MetatypeMaximum)),
 			KarmaExpenseType.ImproveAttribute, "MAG");
 		}
 
