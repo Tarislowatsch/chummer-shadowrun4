@@ -30,9 +30,11 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
+		private static readonly string[] Primary = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL" };
+
 		public static IEnumerable<object[]> PrimaryCases()
 		{
-			foreach (string attribute in new[] { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL" })
+			foreach (string attribute in Primary)
 			{
 				yield return new object[] { attribute, 380, 1, "" };
 				yield return new object[] { attribute, 370, 0, "Attribute Rule" };
@@ -88,17 +90,17 @@ namespace Chummer.GoldenMaster.Tests
 		// - only one primary attribute may stand at its maximum
 		// - a disabled attribute does not count: Technocritters have no physical attributes to buy
 		[Theory]
-		[InlineData("LOG", "", 5, "Attribute Rule")]
-		[InlineData("BOD", "", 5, "Attribute Rule")]
-		[InlineData("BOD", "Technocritters", 6, "")]
-		[InlineData("EDG", "", 6, "")]
-		public void OnlyOneAttributeStandsAtItsMaximum(string atMaximum, string category, int intuition, string dialog)
+		[MemberData(nameof(MaximumCases))]
+		[InlineData("INT", "BOD", "Technocritters", "")]
+		public void OnlyOneAttributeStandsAtItsMaximum(string raised, string atMaximum, string category, string dialog)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
-				FormHost.ControlField<NumericUpDown>(form, "nudINT").Value = 6;
+				NumericUpDown control = FormHost.ControlField<NumericUpDown>(form, "nud" + raised);
+				int maximum = (int)control.Maximum;
+				control.Value = maximum;
 
-				Assert.Equal(intuition, character.INT.Value);
+				Assert.Equal(dialog == "" ? maximum : maximum - 1, character.GetAttribute(raised).Value);
 				Assert.Equal(category == "", FormHost.ControlField<NumericUpDown>(form, "nudBOD").Enabled);
 			}, answer: shown => false, loaded: character =>
 			{
@@ -110,6 +112,15 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			Assert.Equal(dialog, string.Join(" | ", result.DialogTitles));
+		}
+
+		public static IEnumerable<object[]> MaximumCases()
+		{
+			foreach (string attribute in Primary)
+			{
+				yield return new object[] { attribute, attribute == "LOG" ? "BOD" : "LOG", "", "Attribute Rule" };
+				yield return new object[] { attribute, "EDG", "", "" };
+			}
 		}
 
 		[Theory]
@@ -127,19 +138,18 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - the controls follow the lock after a metatype change, not only at load
-		// - an A.I. turned Human must get its physical attributes back: the rule counts them again
+		// - a Sprite turned Human must get its attributes back: the rule counts them again
 		[Fact]
 		public void AMetatypeChangeUpdatesTheLockedControls()
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(Mundane, (form, character) =>
 			{
-				NumericUpDown body = FormHost.ControlField<NumericUpDown>(form, "nudBOD");
-				Assert.False(body.Enabled);
+				Assert.Equal("BOD,AGI,REA,STR,WIL", Disabled(form));
 
 				((frmCreate)form).ChangeMetatype();
 
 				Assert.Equal("Human", character.Metatype);
-				Assert.True(body.Enabled);
+				Assert.Equal("", Disabled(form));
 			}, answer: dialog => FormHost.Confirm<frmMetatype>(dialog, () =>
 			{
 				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Metahuman";
@@ -147,9 +157,9 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.ControlField<ComboBox>(dialog, "cboMetavariant").SelectedValue = "None";
 			}), loaded: character =>
 			{
-				// As saved by an A.I.: no physical attributes.
-				character.Metatype = "A.I.";
-				character.MetatypeCategory = "Special";
+				// As saved by a Sprite: no physical attributes.
+				character.Metatype = "Data Sprite";
+				character.MetatypeCategory = "Sprites";
 				foreach (string physical in new[] { "BOD", "AGI", "REA", "STR" })
 				{
 					character.GetAttribute(physical).MetatypeMinimum = 0;
@@ -158,6 +168,11 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			Assert.Equal("Select a Metatype", string.Join(" | ", result.DialogTitles));
+		}
+
+		private static string Disabled(Form form)
+		{
+			return string.Join(",", Array.FindAll(Primary, attribute => !FormHost.ControlField<NumericUpDown>(form, "nud" + attribute).Enabled));
 		}
 
 		private static int Points(Form form, string label)
