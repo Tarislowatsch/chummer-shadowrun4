@@ -61,12 +61,14 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(AttributeRaises))]
 		public void AnAttributeRaise(string fixture, string name, Setup setup, int next, int price)
 		{
-			string reason = Title("String_ExpenseAttribute") + " " + Title("String_Attribute" + name + "Short")
-				+ " " + (next - 1) + " -> " + next;
+			string shortName = Title("String_Attribute" + name + "Short");
+			string reason = Title("String_ExpenseAttribute") + " " + shortName + " " + (next - 1) + " -> " + next;
+			string question = Title("Message_ConfirmKarmaExpense").Replace("{0}", shortName)
+				.Replace("{1}", next.ToString()).Replace("{2}", price.ToString());
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 			{
 				int before = 0;
-				Spend(fixture, outcome, price, character =>
+				FormHost.Result result = Spend(fixture, outcome, price, character =>
 				{
 					Prepare(character, setup);
 					before = character.GetAttribute(name).Value;
@@ -78,6 +80,8 @@ namespace Chummer.GoldenMaster.Tests
 				},
 				character => Assert.Equal(before, character.GetAttribute(name).Value),
 				KarmaExpenseType.ImproveAttribute, name);
+				if (outcome != Outcome.NotEnoughKarma)
+					Assert.Contains(question, string.Join(" || ", result.DialogTexts));
 			}
 		}
 
@@ -145,6 +149,7 @@ namespace Chummer.GoldenMaster.Tests
 			// Rating 0 costs the flat rate.
 			{ Magician, "Dodge", Trait.None, 0, NewSkillRate },
 			{ Magician, "Perception", Trait.None, 4, 5 * SkillRate },
+			{ Magician, "Assensing", Trait.None, 5, 6 * SkillRate },
 			// A raise past 6 costs double.
 			{ Magician, "Medicine", Trait.Aptitude, 6, 7 * SkillRate * 2 },
 			{ Magician, "Chemistry", Trait.Uneducated, 4, 5 * SkillRate * 2 },
@@ -536,7 +541,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - Accepted: the purchase is booked, then undone from the karma list
 		// - refused: nothing changes, not even the expense list
-		private static void Spend(string fixture, Outcome outcome, int price, Action<Character> prepare,
+		private static FormHost.Result Spend(string fixture, Outcome outcome, int price, Action<Character> prepare,
 			Action<Form> raise, Action<Character> raised, Action<Character> unchanged,
 			KarmaExpenseType type, string objectId, params string[] alsoAsked)
 		{
@@ -579,6 +584,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, outcome == Outcome.Accepted ? new[] { FormHost.IDYES } : null);
 
 			Assert.Equal(Asked(outcome, price, alsoAsked), result.DialogTitles);
+			return result;
 		}
 
 		internal static void SetRates(CharacterOptions options)
