@@ -560,12 +560,8 @@ namespace Chummer.GoldenMaster.Tests
 					return;
 				}
 				Assert.Equal(0, character.Karma);
-				Assert.Equal(entries + 1, character.ExpenseEntries.Count);
-				ExpenseLogEntry entry = character.ExpenseEntries.Last();
-				Assert.Equal(-price, entry.Amount);
-				Assert.Equal(ExpenseType.Karma, entry.Type);
+				ExpenseLogEntry entry = Expenses.Booked(character, entries, ExpenseType.Karma, -price, objectId);
 				Assert.Equal(type, entry.Undo.KarmaType);
-				Assert.Equal(objectId, entry.Undo.ObjectId);
 				raised(character);
 
 				KarmaUndoTests.UndoLastKarmaExpense(form, character);

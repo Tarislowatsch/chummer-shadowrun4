@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
@@ -304,6 +305,12 @@ namespace Chummer.GoldenMaster.Tests
 			FieldInfo field = Declared(control, "field " + name,
 				(type, flags) => type.GetField(name, flags));
 			return (T)field.GetValue(control);
+		}
+
+		// Every node of a tree, at any depth.
+		internal static IEnumerable<TreeNode> Nodes(TreeNodeCollection nodes)
+		{
+			return nodes.Cast<TreeNode>().SelectMany(node => new[] { node }.Concat(Nodes(node.Nodes)));
 		}
 
 		// A private event handler, called as its control would call it.
