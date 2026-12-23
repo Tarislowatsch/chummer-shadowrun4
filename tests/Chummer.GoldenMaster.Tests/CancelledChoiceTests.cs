@@ -254,8 +254,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static IEnumerable<string> Tags(TreeNodeCollection nodes)
 		{
-			return nodes.Cast<TreeNode>().SelectMany(node =>
-				Tags(node.Nodes).Concat(new[] { (node.Tag ?? "").ToString() }));
+			return FormHost.Nodes(nodes).Select(node => (node.Tag ?? "").ToString());
 		}
 	}
 }

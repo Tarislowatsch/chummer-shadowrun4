@@ -15,7 +15,8 @@ namespace Chummer.GoldenMaster.Tests
 			SetMarkupAndFree(dialog, markup, free);
 		}
 
-		// The cyberware dialog has no markup, and its box has another name.
+		// - the cyberware dialog has no markup
+		// - its free box has another name
 		internal static void SetMarkupAndFree(Form dialog, int markup, bool free)
 		{
 			if (dialog is frmSelectCyberware)

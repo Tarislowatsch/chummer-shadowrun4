@@ -17,7 +17,10 @@ namespace Chummer.GoldenMaster.Tests
 			if (objectId == null)
 				Assert.Null(entry.Undo);
 			else
+			{
+				Assert.NotNull(entry.Undo);
 				Assert.Equal(objectId, entry.Undo.ObjectId);
+			}
 			return entry;
 		}
 	}

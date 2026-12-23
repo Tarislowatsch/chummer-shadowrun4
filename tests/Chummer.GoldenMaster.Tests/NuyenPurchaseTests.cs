@@ -18,10 +18,15 @@ namespace Chummer.GoldenMaster.Tests
 		private const int Markup = 10;
 		private const int RetrofitPercent = 30;
 		private const int LifestyleCost = 1000;
+		private const string Suite = "Saeder-Krupp Signifier Prime Basic";
 
 		// - NotEnoughNuyen holds one nuyen less than the price
 		// - Accepted and Free hold the exact price
 		public enum Outcome { NotEnoughNuyen, Accepted, Free }
+
+		private static readonly Outcome[] AllOutcomes =
+			{ Outcome.NotEnoughNuyen, Outcome.Accepted, Outcome.Free };
+		private static readonly Outcome[] NoFreeBox = { Outcome.NotEnoughNuyen, Outcome.Accepted };
 
 		// Answers only its own kind of dialog.
 		private delegate bool Picker(Form dialog, int markup, bool free);
@@ -37,51 +42,78 @@ namespace Chummer.GoldenMaster.Tests
 
 		private sealed class Purchase
 		{
-			// Purchases here are free: each leaves the node selected that the next step needs.
+			// - each step leaves the node selected that the next one needs
+			// - purchases here are free
 			internal Step[] Setup;
 			internal Step Step;
-			internal bool CanBeFree = true;
+			internal Outcome[] Outcomes = AllOutcomes;
 			internal Action<Character> Prepare = character => { };
 			// Null: the entry has no undo.
 			internal NuyenExpenseType? Type;
-			internal string Reason;
 			internal int Price;
 			// What the purchase adds, one string each.
 			internal Func<Character, IEnumerable<string>> Keys;
 			// The undo's object id, found among the added keys.
 			internal Func<Character, string[], string> Booked = (character, added) => Assert.Single(added);
+			// The entry's text, given the undo's object id.
+			internal Func<Character, string, string> Reason;
 		}
 
 		private static readonly Picker ArmorJacket = Pick<frmSelectArmor>("lstArmor", "Armor",
 			"Armor Jacket");
+		private static readonly Picker ArcticSuit = Pick<frmSelectArmor>("lstArmor",
+			"Environmental Armor", "Ares Arctic Forces Suit");
+		private static readonly Picker MilitaryArmor = Pick<frmSelectArmor>("lstArmor",
+			"Military Grade Armor", "Light Military Armor");
 		private static readonly Picker Predator = Pick<frmSelectWeapon>("lstWeapon", "Heavy Pistols",
 			"Ares Predator IV");
+		private static readonly Picker VibroSword = Pick<frmSelectWeapon>("lstWeapon",
+			"Blades", "Vibro Sword");
 		private static readonly Picker Ford = Pick<frmSelectVehicle>("lstVehicle", "Drones: Medium",
 			"Ford LEBD-1 (Medium)");
+		private static readonly Picker Heimdall = Pick<frmSelectVehicle>("lstVehicle", "Drones: Mini",
+			"Ares Heimdall (Minidrone)");
 		private static readonly Picker Watcher = Pick<frmSelectVehicle>("lstVehicle", "Drones: Small",
 			"Yamatetsu Watcher 4890 (Small)");
+		private static readonly Picker AmmoSkip = Pick<frmSelectVehicleMod>("lstMod",
+			null, "Ammo Skip System");
 		private static readonly Picker SelfDestruct = Pick<frmSelectVehicleMod>("lstMod", null,
 			"Advanced Safety, Self-Destruct");
 		private static readonly Picker Smartgun = Pick<frmSelectWeaponAccessory>("lstAccessory", null,
 			"Smartgun System, External");
+		private static readonly Picker Silencer = Pick<frmSelectWeaponAccessory>("lstAccessory",
+			null, "Silencer");
 		private static readonly Picker GelPacks = Pick<frmSelectArmorMod>("lstMod", null, "Gel Packs");
+		private static readonly Picker Gyromount = Pick<frmSelectArmorMod>("lstMod", null, "Gyromount");
 		private static readonly Picker AmmoBins = Pick<frmSelectVehicleMod>("lstMod", null, "Ammo Bins");
+		private static readonly Picker GridLink = Pick<frmSelectVehicleMod>("lstMod",
+			null, "GridLink Override");
 		private static readonly Picker Smartlink = Pick<frmSelectGear>("lstGear", "Vision Enhancements",
 			"Smartlink");
+		private static readonly Picker Mark74 = Pick<frmSelectGear>("lstGear", "Vision Enhancements",
+			"Mark 74 Smartlink");
 		// The vehicle's dialog lists no gear with a capacity in brackets.
 		private static readonly Picker VoiceMask = Pick<frmSelectGear>("lstGear", "Miscellaneous Electronics",
 			"Voice Mask");
+		private static readonly Picker EmpGrenade = Pick<frmSelectGear>("lstGear",
+			"Miscellaneous Electronics", "EMP Grenade");
 		private static readonly Picker MetaLink = Pick<frmSelectGear>("lstGear", "Commlink", "Meta Link");
+		private static readonly Picker BattleBuddyBasic = Pick<frmSelectGear>("lstGear", "Commlink",
+			"Singularity Battle Buddy Basic");
+		private static readonly Picker BattleBuddy = Pick<frmSelectGear>("lstGear", "Commlink",
+			"Singularity Battle Buddy");
 		private static readonly Picker HeadCommlink = Pick<frmSelectCyberware>("lstCyberware", "Headware",
 			"Commlink");
 		private static readonly Picker Holster = Pick<frmSelectCyberware>("lstCyberware",
 			"Cyberlimb Accessory", "Cyber Holster");
+		private static readonly Picker CyberarmGyromount = Pick<frmSelectCyberware>("lstCyberware",
+			"Cyberlimb Accessory", "Cyberarm Gyromount");
 		private static readonly Picker Nexus = (dialog, markup, free) => FormHost.Confirm<frmSelectNexus>(
 			dialog, () => EquipmentForm.SetMarkupAndFree(dialog, markup, free));
 		// No limb in it: a side to choose would ask after the purchase.
 		private static readonly Picker Signifier = (dialog, markup, free) =>
-			FormHost.Confirm<frmSelectCyberwareSuite>(dialog, () => FormHost.ControlField<ListBox>(
-				dialog, "lstCyberware").SelectedItem = "Saeder-Krupp Signifier Prime Basic");
+			FormHost.Confirm<frmSelectCyberwareSuite>(dialog,
+				() => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem = Suite);
 		private static readonly Picker Percent = (dialog, markup, free) => FormHost.Confirm<frmSelectNumber>(
 			dialog, () => FormHost.ControlField<NumericUpDown>(dialog, "nudNumber").Value = RetrofitPercent);
 
@@ -121,8 +153,8 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Dictionary<string, Purchase> Purchases = new Dictionary<string, Purchase>
 		{
 			// The whole item: cost, markup, factor.
-			{ "Armor", Buys(None, "cmdAddArmor_Click", ArmorJacket, NuyenExpenseType.AddArmor,
-				"PurchaseArmor", 990, c => c.Armor) },
+			{ "Armor", Buys(None, "cmdAddArmor_Click", ArcticSuit, NuyenExpenseType.AddArmor,
+				"PurchaseArmor", 33000, c => c.Armor) },
 			{ "Weapon", Buys(None, "cmdAddWeapon_Click", Predator, NuyenExpenseType.AddWeapon,
 				"PurchaseWeapon", 1155, c => c.Weapons) },
 			{ "WeaponUnderbarrel", Buys(Weapon, "tsWeaponAddUnderbarrel_Click", Predator,
@@ -136,8 +168,8 @@ namespace Chummer.GoldenMaster.Tests
 				NuyenExpenseType.AddVehicleWeapon, "PurchaseVehicleWeapon", 1155,
 				c => VehicleWeapons(c).SelectMany(w => w.UnderbarrelWeapons)) },
 			// The rise of the parent's cost, markup, factor of the new part.
-			{ "WeaponMod", Buys(Weapon, "tsWeaponAddModification_Click", SelfDestruct,
-				NuyenExpenseType.AddWeaponMod, "PurchaseWeaponMod", 1650,
+			{ "WeaponMod", Buys(Weapon, "tsWeaponAddModification_Click", AmmoSkip,
+				NuyenExpenseType.AddWeaponMod, "PurchaseWeaponMod", 825,
 				c => c.Weapons.SelectMany(w => w.WeaponMods)) },
 			{ "WeaponAccessory", Buys(Weapon, "tsWeaponAddAccessory_Click", Smartgun,
 				NuyenExpenseType.AddWeaponAccessory, "PurchaseWeaponAccessory", 1320,
@@ -146,21 +178,21 @@ namespace Chummer.GoldenMaster.Tests
 				"PurchaseArmorMod", 4950, c => c.Armor.SelectMany(a => a.ArmorMods)) },
 			{ "VehicleMod", Buys(Drone, "tsVehicleAddMod_Click", AmmoBins, NuyenExpenseType.AddVehicleMod,
 				"PurchaseVehicleMod", 660, c => c.Vehicles.SelectMany(v => v.Mods)) },
-			{ "VehicleWeaponMod", Buys(DroneWeapon, "tsVehicleAddWeaponModification_Click", SelfDestruct,
-				NuyenExpenseType.AddVehicleWeaponMod, "PurchaseVehicleWeaponMod", 1650,
+			{ "VehicleWeaponMod", Buys(DroneWeapon, "tsVehicleAddWeaponModification_Click", AmmoSkip,
+				NuyenExpenseType.AddVehicleWeaponMod, "PurchaseVehicleWeaponMod", 825,
 				c => VehicleWeapons(c).SelectMany(w => w.WeaponMods)) },
 			{ "VehicleWeaponAccessory", Buys(DroneWeapon, "tsVehicleAddWeaponAccessory_Click", Smartgun,
 				NuyenExpenseType.AddVehicleWeaponAccessory, "PurchaseVehicleWeaponAccessory", 1320,
 				c => VehicleWeapons(c).SelectMany(w => w.WeaponAccessories)) },
 			// - gear inside another item: cost and factor
-			// - the dialog shows the price with the markup, these handlers book it without
+			// - these handlers book without the markup the dialog shows
 			{ "VehicleGear", Buys(Drone, "tsVehicleAddGear_Click", VoiceMask, NuyenExpenseType.AddVehicleGear,
 				"PurchaseVehicleGear", 1500, c => c.Vehicles.SelectMany(v => v.Gear)) },
 			{ "VehicleSensorPlugin", Buys(DroneSensor, "tsVehicleSensorAddAsPlugin_Click", Smartlink,
 				NuyenExpenseType.AddVehicleGear, "PurchaseVehicleGear", 1500,
 				c => c.Vehicles.SelectMany(v => v.Gear).SelectMany(g => g.Children)) },
-			{ "CyberwareGear", Buys(Cyberware, "tsCyberwareAddGear_Click", MetaLink,
-				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 100,
+			{ "CyberwareGear", Buys(Cyberware, "tsCyberwareAddGear_Click", BattleBuddyBasic,
+				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 30000,
 				c => c.Cyberware.SelectMany(w => w.Gear)) },
 			{ "CyberwareGearPlugin", Buys(CyberwareGear, "tsCyberwareGearMenuAddAsPlugin_Click", Smartlink,
 				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 1500,
@@ -180,7 +212,7 @@ namespace Chummer.GoldenMaster.Tests
 				"tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click", Smartlink,
 				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
 				c => AccessoryGear(VehicleWeapons(c)).SelectMany(g => g.Children)) },
-			// A nexus: the price of the dialog's default choices, factor.
+			// A nexus: the price of the dialog's default choices, neither restricted nor forbidden.
 			{ "GearNexus", Buys(None, "tsGearAddNexus_Click", Nexus, NuyenExpenseType.AddGear,
 				"PurchaseGear", 975, c => c.Gear) },
 			{ "VehicleNexus", Buys(Drone, "tsVehicleAddNexus_Click", Nexus, NuyenExpenseType.AddVehicleGear,
@@ -200,31 +232,62 @@ namespace Chummer.GoldenMaster.Tests
 			// - the suite and the retrofit book no undo
 			{ "CyberwareSuite", new Purchase {
 				Setup = None, Step = Buy("mnuSpecialAddCyberwareSuite_Click", Signifier),
-				CanBeFree = false, Reason = "String_ExpensePurchaseCyberwareSuite", Price = 67500,
-				Keys = c => Ids(c.Cyberware),
-				Booked = (c, added) => { Assert.NotEmpty(added); return null; } } },
+				Outcomes = NoFreeBox, Price = 67500, Keys = c => Ids(c.Cyberware),
+				Booked = (c, added) => { Assert.NotEmpty(added); return null; },
+				Reason = (c, id) => Title("String_ExpensePurchaseCyberwareSuite") + " " + Suite } },
 			{ "VehicleRetrofit", new Purchase {
 				Setup = new[] { Buy("cmdAddVehicle_Click", Watcher), Select("treVehicles",
 					c => c.Vehicles.Last().Mods.Single(mod => mod.Name == "Obsolescent").InternalId) },
-				Step = Buy("cmdDeleteVehicle_Click", Percent), CanBeFree = false,
-				Reason = "String_ExpenseVehicleRetrofit", Price = 405,
-				Keys = c => Ids(c.Vehicles.SelectMany(v => v.Mods)), Booked = (c, added) => null } },
+				Step = Buy("cmdDeleteVehicle_Click", Percent), Outcomes = NoFreeBox, Price = 405,
+				Keys = c => Ids(c.Vehicles.SelectMany(v => v.Mods)), Booked = Retrofitted,
+				Reason = (c, id) => Title("String_ExpenseVehicleRetrofit")
+					.Replace("{0}", c.Vehicles.Last().DisplayName) } },
 			// The fixture's only lifestyle costs nothing.
 			{ "LifestyleMonth", new Purchase {
 				Setup = new[] { Select("treLifestyles", c => c.Lifestyles.First().InternalId) },
-				Step = new Step { Handler = "cmdIncreaseLifestyleMonths_Click" }, CanBeFree = false,
+				Step = new Step { Handler = "cmdIncreaseLifestyleMonths_Click" }, Outcomes = NoFreeBox,
 				Prepare = c => c.Lifestyles.First().Cost = LifestyleCost,
-				Type = NuyenExpenseType.IncreaseLifestyle, Reason = "String_ExpenseLifestyle",
-				Price = LifestyleCost,
+				Type = NuyenExpenseType.IncreaseLifestyle, Price = LifestyleCost,
 				Keys = c => c.Lifestyles.Select(l => l.Name + " " + l.Months),
-				Booked = (c, added) => c.Lifestyles.First().Name } },
+				Booked = (c, added) => { Assert.Single(added); return c.Lifestyles.First().Name; },
+				Reason = (c, id) => Title("String_ExpenseLifestyle") + " "
+					+ c.Lifestyles.First().DisplayNameShort } },
 		};
+
+		// - an item is restricted or forbidden: each factor needs a row of its own
+		// - the factor changes the price only: refusal and free box run once above
+		static NuyenPurchaseTests()
+		{
+			Forbidden("Armor", MilitaryArmor, 66000);
+			Forbidden("Weapon", VibroSword, 11000);
+			Forbidden("WeaponUnderbarrel", VibroSword, 11000);
+			Forbidden("Vehicle", Heimdall, 8250);
+			Forbidden("VehicleWeapon", VibroSword, 11000);
+			Forbidden("VehicleUnderbarrel", VibroSword, 11000);
+			Forbidden("WeaponMod", SelfDestruct, 1650);
+			Forbidden("WeaponAccessory", Silencer, 1100);
+			Forbidden("ArmorMod", Gyromount, 22000, new[] { Buy("cmdAddArmor_Click", MilitaryArmor) });
+			Forbidden("VehicleMod", GridLink, 11000);
+			Forbidden("VehicleWeaponMod", SelfDestruct, 1650);
+			Forbidden("VehicleWeaponAccessory", Silencer, 1100);
+			Forbidden("VehicleGear", EmpGrenade, 2500);
+			Forbidden("VehicleSensorPlugin", Mark74, 6000);
+			Forbidden("CyberwareGear", BattleBuddy, 85000);
+			Forbidden("CyberwareGearPlugin", Mark74, 6000);
+			Forbidden("WeaponAccessoryGear", Mark74, 6000);
+			Forbidden("WeaponAccessoryGearPlugin", Mark74, 6000);
+			Forbidden("VehicleWeaponAccessoryGear", Mark74, 6000);
+			Forbidden("VehicleWeaponAccessoryGearPlugin", Mark74, 6000);
+			Forbidden("Cyberware", CyberarmGyromount, 30000);
+			Forbidden("VehicleCyberware", CyberarmGyromount, 30000);
+			Forbidden("Gear", Mark74, 6600);
+			Forbidden("ArmorGear", Mark74, 6600);
+		}
 
 		public static IEnumerable<object[]> Cases()
 		{
 			return from string name in Purchases.Keys
-				from Outcome outcome in Enum.GetValues(typeof(Outcome))
-				where outcome != Outcome.Free || Purchases[name].CanBeFree
+				from Outcome outcome in Purchases[name].Outcomes
 				select new object[] { name, outcome };
 		}
 
@@ -245,19 +308,21 @@ namespace Chummer.GoldenMaster.Tests
 					Run(form, character, step);
 				int entries = character.ExpenseEntries.Count;
 				string[] before = purchase.Keys(character).ToArray();
+				string[] improvements = KarmaUndoTests.Improvements(character);
 
 				Run(form, character, purchase.Step);
 
 				Assert.Equal(answers.Count, answered);
-				string[] added = purchase.Keys(character).Except(before).ToArray();
+				string[] after = purchase.Keys(character).ToArray();
 				if (outcome == Outcome.NotEnoughNuyen)
 				{
-					Assert.Empty(added);
+					Assert.Equal(before, after);
+					Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
 					Assert.Equal(nuyen, character.Nuyen);
 					Assert.Equal(entries, character.ExpenseEntries.Count);
 					return;
 				}
-				string id = purchase.Booked(character, added);
+				string id = purchase.Booked(character, after.Except(before).ToArray());
 				if (outcome == Outcome.Free)
 				{
 					Assert.Equal(nuyen, character.Nuyen);
@@ -269,7 +334,7 @@ namespace Chummer.GoldenMaster.Tests
 				ExpenseLogEntry entry = Expenses.Booked(character, entries, ExpenseType.Nuyen, amount, id);
 				NuyenExpenseType? type = entry.Undo == null ? (NuyenExpenseType?)null : entry.Undo.NuyenType;
 				Assert.Equal(purchase.Type, type);
-				Assert.StartsWith(KarmaRaiseTests.Title(purchase.Reason).Replace("{0}", ""), entry.Reason);
+				Assert.Equal(purchase.Reason(character, id), entry.Reason);
 			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0, character =>
 			{
 				character.Nuyen = nuyen;
@@ -283,9 +348,19 @@ namespace Chummer.GoldenMaster.Tests
 			});
 			string[] unanswered = result.DialogTexts.Where(text => !text.EndsWith("-> answered")).ToArray();
 			if (outcome == Outcome.NotEnoughNuyen)
-				Assert.Contains(KarmaRaiseTests.Title("Message_NotEnoughNuyen"), Assert.Single(unanswered));
+				Assert.Contains(Title("Message_NotEnoughNuyen"), Assert.Single(unanswered));
 			else
 				Assert.Empty(unanswered);
+		}
+
+		// The retrofit replaces the obsolescence.
+		private static string Retrofitted(Character character, string[] added)
+		{
+			string id = Assert.Single(added);
+			List<VehicleMod> mods = character.Vehicles.Last().Mods;
+			Assert.Equal("Retrofit", mods.Single(mod => mod.InternalId == id).Name);
+			Assert.DoesNotContain(mods, mod => mod.Name == "Obsolescent");
+			return null;
 		}
 
 		private static void Run(Form form, Character character, Step step)
@@ -297,12 +372,7 @@ namespace Chummer.GoldenMaster.Tests
 			}
 			TreeView tree = FormHost.ControlField<TreeView>(form, step.Tree);
 			string id = step.Select(character);
-			tree.SelectedNode = Nodes(tree.Nodes).Single(node => id.Equals(node.Tag));
-		}
-
-		private static IEnumerable<TreeNode> Nodes(TreeNodeCollection nodes)
-		{
-			return nodes.Cast<TreeNode>().SelectMany(node => new[] { node }.Concat(Nodes(node.Nodes)));
+			tree.SelectedNode = FormHost.Nodes(tree.Nodes).Single(node => id.Equals(node.Tag));
 		}
 
 		private static IEnumerable<Weapon> VehicleWeapons(Character character)
@@ -320,14 +390,39 @@ namespace Chummer.GoldenMaster.Tests
 			return items.Select(item => item.InternalId);
 		}
 
+		private static string Title(string key)
+		{
+			return KarmaRaiseTests.Title(key);
+		}
+
+		// Every equipment class has its own DisplayNameShort, the base class none.
+		private static string ShortName(CatalogEntity item)
+		{
+			return (string)item.GetType().GetProperty("DisplayNameShort").GetValue(item);
+		}
+
 		private static Purchase Buys(Step[] setup, string handler, Picker pick, NuyenExpenseType type,
 			string reason, int price, Func<Character, IEnumerable<CatalogEntity>> items)
 		{
 			return new Purchase
 			{
-				Setup = setup, Step = Buy(handler, pick), Type = type, Reason = "String_Expense" + reason,
-				Price = price, Keys = c => Ids(items(c)),
+				Setup = setup, Step = Buy(handler, pick), Type = type, Price = price,
+				Keys = c => Ids(items(c)),
+				Reason = (c, id) => Title("String_Expense" + reason) + " "
+					+ ShortName(items(c).Single(item => item.InternalId == id)),
 			};
+		}
+
+		// A forbidden part may need another parent.
+		private static void Forbidden(string name, Picker pick, int price, Step[] setup = null)
+		{
+			Purchase restricted = Purchases[name];
+			Purchases.Add(name + "Forbidden", new Purchase
+			{
+				Setup = setup ?? restricted.Setup, Step = Buy(restricted.Step.Handler, pick),
+				Outcomes = new[] { Outcome.Accepted }, Type = restricted.Type, Price = price,
+				Keys = restricted.Keys, Reason = restricted.Reason,
+			});
 		}
 
 		private static Step[] Then(Step[] before, params Step[] steps)
