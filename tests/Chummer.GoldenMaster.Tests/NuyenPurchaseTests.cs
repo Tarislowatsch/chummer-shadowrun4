@@ -15,6 +15,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Creation = @"examples\Combat Mage.chum";
 		private const int UpgradeCost = 750;
 		private const int ProgramCost = 100;
+		private const int SmartlinkCost = 500;
 		// - neither factor is the default 1, and they differ
 		// - a price with the wrong factor or without the markup shows
 		private const int RestrictedFactor = 3;
@@ -357,6 +358,28 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0,
 				character => character.Nuyen = UpgradeCost);
 			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
+		}
+
+		// - the dialog hides the hacked box for gear that is no program
+		// - pinned: hidden, the box still hacks
+		[Fact]
+		public void AHiddenHackedBox()
+		{
+			Gear gear = null;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddGear_Click");
+				gear = character.Gear.Last();
+			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
+			{
+				EquipmentForm.Pick(dialog, "lstGear", "ARE Programs", "Virtual Pet", 0, false);
+				FormHost.ControlField<CheckBox>(dialog, "chkHacked").Checked = true;
+				EquipmentForm.Pick(dialog, "lstGear", "Vision Enhancements", "Smartlink", 0, false);
+			}), character => character.Nuyen = 10 * SmartlinkCost);
+			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
+			Assert.Equal("Smartlink", gear.Name);
+			Assert.Equal(SmartlinkCost / 10, gear.TotalCost);
+			Assert.Equal(Title("Label_SelectGear_Hacked"), gear.Extra);
 		}
 
 		public static IEnumerable<object[]> Cases()
