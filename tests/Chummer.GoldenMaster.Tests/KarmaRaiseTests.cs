@@ -338,19 +338,24 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - the break question names the group, for a raise and a specialization alike
 		// - a group without a control is named as saved
+		// - the group mates keep their ratings, also without a group control
 		[Theory]
 		[InlineData(false, false)]
 		[InlineData(true, false)]
 		[InlineData(false, true)]
-		public void TheBreakQuestionNamesTheGroup(bool specialize, bool groupMissing)
+		[InlineData(true, true)]
+		public void BreakingAGroupNamesItAndKeepsTheRatings(bool specialize, bool groupMissing)
 		{
+			string expected = "", ratings = "";
 			FormHost.Result result = FormHost.Shared.OpenChecked(Technomancer, (form, character) =>
 			{
 				SkillControl computer = Active(form, "Computer");
+				expected = Ratings(character, "Electronics", specialize ? "" : "Computer");
 				if (specialize)
 					Specialize(computer, "Astral");
 				else
 					FormHost.Click(computer, "cmdImproveSkill_Click");
+				ratings = Ratings(character, "Electronics", "");
 			}, dialog => false, character =>
 			{
 				character.Options.ConfirmKarmaExpense = true;
@@ -363,6 +368,13 @@ namespace Chummer.GoldenMaster.Tests
 
 			string question = Title("Message_BreakSkillGroup").Replace("{0}", "Electronics").Split('\n')[0];
 			Assert.Contains(question, string.Join(" || ", result.DialogTexts));
+			Assert.Equal(expected, ratings);
+		}
+
+		private static string Ratings(Character character, string group, string raised)
+		{
+			return string.Join(" ", character.Skills.Where(skill => !skill.KnowledgeSkill && skill.SkillGroup == group)
+				.Select(skill => skill.Name + "=" + (skill.Rating + (skill.Name == raised ? 1 : 0))));
 		}
 
 		// - an ungrouped skill of an intact group breaks it without asking
