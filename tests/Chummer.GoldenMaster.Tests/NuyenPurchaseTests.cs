@@ -6,11 +6,15 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// Buying equipment for nuyen in career mode: price, check and booking.
+	// - buying equipment for nuyen in career mode: price, check and booking
+	// - the gear discounts in both modes
 	[Collection(AppHost.Collection)]
 	public class NuyenPurchaseTests
 	{
 		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
+		private const string Creation = @"examples\Combat Mage.chum";
+		private const int UpgradeCost = 750;
+		private const int ProgramCost = 100;
 		// - neither factor is the default 1, and they differ
 		// - a price with the wrong factor or without the markup shows
 		private const int RestrictedFactor = 3;
@@ -55,6 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 			internal int Price;
 			// What the purchase adds, one string each.
 			internal Func<Character, IEnumerable<string>> Keys;
+			internal Func<Character, IEnumerable<CatalogEntity>> Items;
 			// The undo's object id, found among the added keys.
 			internal Func<Character, string[], string> Booked = (character, added) => Assert.Single(added);
 			// The entry's text, given the undo's object id.
@@ -150,6 +155,8 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Step[] CyberwareGear = Then(Cyberware,
 			Buy("tsCyberwareAddGear_Click", MetaLink),
 			Select("treCyberware", c => c.Cyberware.Last().Gear.Last().InternalId));
+		private static readonly Step[] ArmorGear = Then(Armor, Buy("tsAddArmorGear_Click", Smartlink),
+			Select("treArmor", c => c.Armor.Last().Gear.Last().InternalId));
 
 		// One row per handler that buys for nuyen, grouped by how its price is computed.
 		private static readonly Dictionary<string, Purchase> Purchases = new Dictionary<string, Purchase>
@@ -288,6 +295,68 @@ namespace Chummer.GoldenMaster.Tests
 			Forbidden("VehicleCyberware", CyberarmGyromount, 30000);
 			Forbidden("Gear", Mark74, 6600);
 			Forbidden("ArmorGear", Mark74, 6600);
+			foreach (string name in new[] { "VehicleGear", "VehicleSensorPlugin", "CyberwareGearPlugin",
+				"WeaponAccessoryGearPlugin", "VehicleWeaponAccessoryGearPlugin", "Gear" })
+				Discounted.Add(name, Purchases[name]);
+			Discounted.Add(ArmorPlugin, new Purchase { Setup = ArmorGear,
+				Step = Buy("tsArmorGearAddAsPlugin_Click", null),
+				Items = c => c.Armor.SelectMany(a => a.Gear).SelectMany(g => g.Children) });
+		}
+
+		public enum Discount { DoItYourself, Hacked }
+
+		// - no data lets gear under cyberware or an accessory offer a box: those handlers are missing
+		// - the armor plugin ignores the hacked box
+		private static readonly Dictionary<string, Purchase> Discounted = new Dictionary<string, Purchase>();
+		private const string ArmorPlugin = "ArmorGearPlugin";
+
+		public static IEnumerable<object[]> DiscountCases()
+		{
+			return from string mode in new[] { "Career", "Creation" }
+				from string name in Discounted.Keys
+				from Discount discount in new[] { Discount.DoItYourself, Discount.Hacked }
+				select new object[] { mode, name, discount };
+		}
+
+		[Theory]
+		[MemberData(nameof(DiscountCases))]
+		public void ADiscount(string mode, string name, Discount discount)
+		{
+			Purchase purchase = Discounted[name];
+			bool hacked = discount == Discount.Hacked;
+			bool pinned = hacked && name == ArmorPlugin;
+			int cost = hacked ? (pinned ? ProgramCost : ProgramCost / 10) : UpgradeCost / 2;
+			string category = hacked ? "ARE Programs" : "Commlink Upgrade";
+			string item = hacked ? "Virtual Pet" : "Response 2";
+			string box = hacked ? "chkHacked" : "chkDoItYourself";
+			bool shown = false;
+			List<Func<Form, bool>> answers = Answers(purchase.Setup);
+			answers.Add(dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
+			{
+				EquipmentForm.Pick(dialog, "lstGear", category, item, 0, false);
+				CheckBox checkBox = FormHost.ControlField<CheckBox>(dialog, box);
+				shown = checkBox.Visible;
+				checkBox.Checked = true;
+			}));
+			int answered = 0;
+			FormHost.Result result = FormHost.Shared.OpenChecked(mode == "Career" ? Career : Creation,
+				(form, character) =>
+			{
+				foreach (Step step in purchase.Setup)
+					Run(form, character, step);
+				string[] before = Ids(purchase.Items(character)).ToArray();
+
+				Run(form, character, Buy(purchase.Step.Handler, null));
+
+				Assert.Equal(answers.Count, answered);
+				Gear gear = (Gear)Assert.Single(purchase.Items(character),
+					entity => !before.Contains(entity.InternalId));
+				Assert.True(shown);
+				Assert.Equal(cost, gear.TotalCost);
+				Assert.Equal(hacked && !pinned ? Title("Label_SelectGear_Hacked") : "", gear.Extra);
+			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0,
+				character => character.Nuyen = UpgradeCost);
+			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
 		}
 
 		public static IEnumerable<object[]> Cases()
@@ -303,8 +372,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Purchase purchase = Purchases[name];
 			int nuyen = outcome == Outcome.NotEnoughNuyen ? purchase.Price - 1 : purchase.Price;
-			List<Func<Form, bool>> answers = purchase.Setup.Where(step => step.Pick != null)
-				.Select(step => (Func<Form, bool>)(dialog => step.Pick(dialog, 0, true))).ToList();
+			List<Func<Form, bool>> answers = Answers(purchase.Setup);
 			if (purchase.Step.Pick != null)
 				answers.Add(dialog => purchase.Step.Pick(dialog, Markup, outcome == Outcome.Free));
 			int answered = 0;
@@ -415,7 +483,7 @@ namespace Chummer.GoldenMaster.Tests
 			return new Purchase
 			{
 				Setup = setup, Step = Buy(handler, pick), Type = type, Price = price,
-				Keys = c => Ids(items(c)),
+				Keys = c => Ids(items(c)), Items = items,
 				Reason = (c, id) => Title("String_Expense" + reason) + " "
 					+ ShortName(items(c).Single(item => item.InternalId == id)),
 			};
@@ -431,6 +499,12 @@ namespace Chummer.GoldenMaster.Tests
 				Outcomes = new[] { Outcome.Accepted }, Type = restricted.Type, Price = price,
 				Keys = restricted.Keys, Reason = restricted.Reason,
 			});
+		}
+
+		private static List<Func<Form, bool>> Answers(Step[] setup)
+		{
+			return setup.Where(step => step.Pick != null)
+				.Select(step => (Func<Form, bool>)(dialog => step.Pick(dialog, 0, true))).ToList();
 		}
 
 		private static Step[] Then(Step[] before, params Step[] steps)
