@@ -6,7 +6,7 @@ using Xunit;
 namespace Chummer.GoldenMaster.Tests
 {
 	// - no form here: the mutation job runs this class once per mutant
-	// - the prices are those of KarmaRaiseTests, which books them through the form
+	// - the prices are those of KarmaRaiseTests
 	[Collection(AppHost.Collection)]
 	public class KarmaCostTests
 	{
