@@ -1,11 +1,10 @@
 ﻿using System;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// - the improve buttons in career mode name the price the raise books
+	// - the improve buttons in career mode name the next value and the price the raise books
 	// - the cases are those of KarmaRaiseTests: a second price table could drift from the first
 	[Collection(AppHost.Collection)]
 	public class KarmaTooltipTests
@@ -14,38 +13,46 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(KarmaRaiseTests.AttributeRaises), MemberType = typeof(KarmaRaiseTests))]
 		public void AnAttributeTooltip(string fixture, string name, KarmaRaiseTests.Setup setup, int price)
 		{
-			int[] shown = Prices(fixture, price, character => KarmaRaiseTests.Prepare(character, setup),
+			Check(fixture, price, character => KarmaRaiseTests.Prepare(character, setup),
+				character => new KarmaCost(character).AttributeValue(name) + 1,
 				form => form, "cmdImprove" + name, form => FormHost.Click(form, "cmdImprove" + name + "_Click"));
-			Assert.Equal(new[] { price, price }, shown);
 		}
 
 		[Theory]
 		[MemberData(nameof(KarmaRaiseTests.ActiveSkillRaises), MemberType = typeof(KarmaRaiseTests))]
 		public void AnActiveSkillTooltip(string fixture, string name, KarmaRaiseTests.Trait trait, int rating, int price)
 		{
-			int[] shown = Prices(fixture, price, character => KarmaRaiseTests.Prepare(character, trait, name),
+			Check(fixture, price, character => KarmaRaiseTests.Prepare(character, trait, name), character => rating + 1,
 				form => KarmaRaiseTests.Active(form, name), "cmdImproveSkill", RaiseSkill(form => KarmaRaiseTests.Active(form, name)));
-			Assert.Equal(new[] { price, price }, shown);
 		}
 
 		[Theory]
 		[MemberData(nameof(KarmaRaiseTests.KnowledgeSkillRaises), MemberType = typeof(KarmaRaiseTests))]
 		public void AKnowledgeSkillTooltip(string name, KarmaRaiseTests.Trait trait, int rating, int price)
 		{
-			int[] shown = Prices(KarmaRaiseTests.Magician, price, character => KarmaRaiseTests.Prepare(character, trait, name),
-				form => KarmaRaiseTests.Knowledge(form, name), "cmdImproveSkill",
+			Check(KarmaRaiseTests.Magician, price, character => KarmaRaiseTests.Prepare(character, trait, name),
+				character => rating + 1, form => KarmaRaiseTests.Knowledge(form, name), "cmdImproveSkill",
 				RaiseSkill(form => KarmaRaiseTests.Knowledge(form, name)));
-			Assert.Equal(new[] { price, price }, shown);
 		}
 
 		[Theory]
 		[MemberData(nameof(KarmaRaiseTests.LinguisticsRaises), MemberType = typeof(KarmaRaiseTests))]
 		public void ALinguisticsTooltip(string name, int rating, int price)
 		{
-			int[] shown = Prices(KarmaRaiseTests.Magician, price, character => KarmaRaiseTests.PrepareLinguistics(character, name),
-				form => KarmaRaiseTests.Knowledge(form, name), "cmdImproveSkill",
+			Check(KarmaRaiseTests.Magician, price, character => KarmaRaiseTests.PrepareLinguistics(character, name),
+				character => rating + 1, form => KarmaRaiseTests.Knowledge(form, name), "cmdImproveSkill",
 				RaiseSkill(form => KarmaRaiseTests.Knowledge(form, name)));
-			Assert.Equal(new[] { price, price }, shown);
+		}
+
+		// A skill at its maximum offers no raise: its button names no price.
+		[Fact]
+		public void ASkillAtItsMaximumHasNoTooltip()
+		{
+			string tooltip = null;
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician,
+				(form, character) => tooltip = Tooltip(KarmaRaiseTests.Active(form, "Perception"), "cmdImproveSkill"),
+				loaded: character => KarmaRaiseTests.Skill(character, "Perception").Rating = 6);
+			Assert.Equal("", tooltip);
 		}
 
 		[Theory]
@@ -56,18 +63,17 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) => tooltip = Tooltip(
 				knowledge ? KarmaRaiseTests.Knowledge(form, name) : KarmaRaiseTests.Active(form, name), "cmdChangeSpec"),
 				loaded: character => KarmaRaiseTests.SetRates(character.Options));
-			Assert.Equal(KarmaRaiseTests.SpecializationRate,
-				Karma(tooltip, KarmaRaiseTests.Title("Tip_Skill_ChangeSpecialization")));
+			Assert.Equal(KarmaRaiseTests.Title("Tip_Skill_ChangeSpecialization")
+				.Replace("{0}", KarmaRaiseTests.SpecializationRate.ToString()), tooltip);
 		}
 
 		[Theory]
 		[MemberData(nameof(KarmaRaiseTests.SkillGroupRaises), MemberType = typeof(KarmaRaiseTests))]
 		public void ASkillGroupTooltip(string fixture, string name, int rating, int price)
 		{
-			int[] shown = Prices(fixture, price, character => KarmaRaiseTests.Prepare(character, KarmaRaiseTests.Setup.None),
-				form => KarmaRaiseTests.GroupControl(form, name), "cmdImproveSkill",
+			Check(fixture, price, character => KarmaRaiseTests.Prepare(character, KarmaRaiseTests.Setup.None),
+				character => rating + 1, form => KarmaRaiseTests.GroupControl(form, name), "cmdImproveSkill",
 				RaiseSkill(form => KarmaRaiseTests.GroupControl(form, name)));
-			Assert.Equal(new[] { price, price }, shown);
 		}
 
 		private static Action<Form> RaiseSkill(Func<Form, Control> control)
@@ -77,17 +83,19 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - read once the tab is open, then after a raise and its undo
 		// - the undo sets the rating anew: a second path to the tooltip
-		private static int[] Prices(string fixture, int price, Action<Character> prepare, Func<Form, Control> owner,
-			string button, Action<Form> raise)
+		private static void Check(string fixture, int price, Action<Character> prepare, Func<Character, int> next,
+			Func<Form, Control> owner, string button, Action<Form> raise)
 		{
-			string template = KarmaRaiseTests.Title("Tip_ImproveItem");
-			int[] shown = new int[2];
+			string expected = null;
+			string[] shown = new string[2];
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
-				shown[0] = Karma(Tooltip(owner(form), button), template);
+				expected = KarmaRaiseTests.Title("Tip_ImproveItem").Replace("{0}", next(character).ToString())
+					.Replace("{1}", price.ToString());
+				shown[0] = Tooltip(owner(form), button);
 				raise(form);
 				KarmaUndoTests.UndoLastKarmaExpense(form, character);
-				shown[1] = Karma(Tooltip(owner(form), button), template);
+				shown[1] = Tooltip(owner(form), button);
 			}, dialog => false, character =>
 			{
 				character.Options.ConfirmKarmaExpense = true;
@@ -95,18 +103,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.Karma = price;
 				prepare(character);
 			}, new[] { FormHost.IDYES });
-			return shown;
-		}
-
-		// The karma is the last placeholder of each template.
-		private static int Karma(string tooltip, string template)
-		{
-			string karma = template.Contains("{1}") ? "{1}" : "{0}";
-			string pattern = "^" + Regex.Escape(template).Replace(Regex.Escape(karma), "(\\d+)")
-				.Replace(Regex.Escape("{0}"), ".*") + "$";
-			Match match = Regex.Match(tooltip, pattern);
-			Assert.True(match.Success, tooltip);
-			return int.Parse(match.Groups[1].Value);
+			Assert.Equal(new[] { expected, expected }, shown);
 		}
 
 		// A skill control's Load runs only once the user opens its tab.
