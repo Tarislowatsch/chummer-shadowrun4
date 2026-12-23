@@ -244,8 +244,6 @@ namespace Chummer
                 nudSkill.Value = value;
 				lblSkillRating.Text = value.ToString();
 				_objSkill.Rating = value;
-
-				cmdImproveSkill.Enabled = value < _objSkill.RatingMaximum;
             }
         }
 
