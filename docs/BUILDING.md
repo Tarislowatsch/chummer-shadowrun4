@@ -431,7 +431,7 @@ Remove-Item Env:CHUMMER_PROBE
   driver out.
 - **`Platform` is passed explicitly**, so the build does not depend on how a
   given MSBuild version resolves a default.
-- **The golden master runs in six processes** within each build job, see
+- **The golden master runs in parts** within each build job, see
   "Golden master in parts". It then takes as long as its slowest part, not as
   long as all parts in a row.
 - **The form net runs in its own job**, `form net`, split into three shards that
