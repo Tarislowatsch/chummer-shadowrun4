@@ -94,6 +94,24 @@ namespace Chummer.GoldenMaster.Tests
 			character => { }, KarmaExpenseType.ImproveAttribute, "MAG");
 		}
 
+		// A lost source of a higher maximum leaves the value above it: the raise would book past it.
+		[Theory]
+		[InlineData(0)]
+		[InlineData(1)]
+		public void AnAttributeAtOrAboveItsMaximumOffersNoRaise(int above)
+		{
+			string[] names = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "EDG" };
+			bool[] enabled = null;
+			FormHost.Shared.OpenChecked(Magician, (form, character) => enabled = names
+				.Select(name => FormHost.ControlField<Button>(form, "cmdImprove" + name).Enabled).ToArray(),
+				loaded: character =>
+				{
+					foreach (string name in names)
+						character.GetAttribute(name).Value = character.GetAttribute(name).TotalMaximum + above;
+				});
+			Assert.Equal(new bool[names.Length], enabled);
+		}
+
 		// - a free spirit's MAG is the maximum of every other attribute, after the undo too
 		// - a human keeps its own maxima: 6, EDG 7
 		// - the free spirit starts with maxima at MAG 8: the undo shows the state before

@@ -20954,15 +20954,15 @@ namespace Chummer
 				SetImproveTooltip(cmdImproveRES, "RES", objCost);
 
 				// Disable any Attribute Karma buttons that have reached their Total Metatype Maximum.
-				cmdImproveBOD.Enabled = !(_objCharacter.BOD.Value == _objCharacter.BOD.TotalMaximum);
-				cmdImproveAGI.Enabled = !(_objCharacter.AGI.Value == _objCharacter.AGI.TotalMaximum);
-				cmdImproveREA.Enabled = !(_objCharacter.REA.Value == _objCharacter.REA.TotalMaximum);
-				cmdImproveSTR.Enabled = !(_objCharacter.STR.Value == _objCharacter.STR.TotalMaximum);
-				cmdImproveCHA.Enabled = !(_objCharacter.CHA.Value == _objCharacter.CHA.TotalMaximum);
-				cmdImproveINT.Enabled = !(_objCharacter.INT.Value == _objCharacter.INT.TotalMaximum);
-				cmdImproveLOG.Enabled = !(_objCharacter.LOG.Value == _objCharacter.LOG.TotalMaximum);
-				cmdImproveWIL.Enabled = !(_objCharacter.WIL.Value == _objCharacter.WIL.TotalMaximum);
-				cmdImproveEDG.Enabled = !(_objCharacter.EDG.Value == _objCharacter.EDG.TotalMaximum);
+				cmdImproveBOD.Enabled = _objCharacter.BOD.Value < _objCharacter.BOD.TotalMaximum;
+				cmdImproveAGI.Enabled = _objCharacter.AGI.Value < _objCharacter.AGI.TotalMaximum;
+				cmdImproveREA.Enabled = _objCharacter.REA.Value < _objCharacter.REA.TotalMaximum;
+				cmdImproveSTR.Enabled = _objCharacter.STR.Value < _objCharacter.STR.TotalMaximum;
+				cmdImproveCHA.Enabled = _objCharacter.CHA.Value < _objCharacter.CHA.TotalMaximum;
+				cmdImproveINT.Enabled = _objCharacter.INT.Value < _objCharacter.INT.TotalMaximum;
+				cmdImproveLOG.Enabled = _objCharacter.LOG.Value < _objCharacter.LOG.TotalMaximum;
+				cmdImproveWIL.Enabled = _objCharacter.WIL.Value < _objCharacter.WIL.TotalMaximum;
+				cmdImproveEDG.Enabled = _objCharacter.EDG.Value < _objCharacter.EDG.TotalMaximum;
 
 				// Disable the Magic or Resonance Karma buttons if they have reached their current limits.
 				if (_objCharacter.MAGEnabled)
