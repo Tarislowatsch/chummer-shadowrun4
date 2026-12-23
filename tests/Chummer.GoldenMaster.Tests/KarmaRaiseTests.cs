@@ -9,7 +9,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class KarmaRaiseTests
 	{
-		private const string Magician = @"Another Rainy Night\Thomas McAllister.chum";
+		internal const string Magician = @"Another Rainy Night\Thomas McAllister.chum";
 		private const string Technomancer =
 			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
 		// - every rate differs from the others and from its default
@@ -19,7 +19,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int SkillRate = 7;
 		private const int NewKnowledgeRate = 11;
 		private const int KnowledgeRate = 13;
-		private const int SpecializationRate = 17;
+		internal const int SpecializationRate = 17;
 		private const int NewGroupRate = 19;
 		private const int GroupRate = 23;
 
@@ -27,29 +27,37 @@ namespace Chummer.GoldenMaster.Tests
 		// - Accepted holds the exact price, then undoes the purchase
 		public enum Outcome { NotEnoughKarma, Declined, Accepted }
 
-		public enum Setup { None, BaseBonus, MetatypeMinimum, ShownValue, EssenceLoss }
+		public enum Setup { None, BaseBonus, MetatypeMinimum, ShownValue, ShownValueWithoutLoss, EssenceLoss }
+
+		public static readonly TheoryData<string, string, Setup, int> AttributeRaises = new TheoryData<string, string, Setup, int>
+		{
+			{ Magician, "BOD", Setup.None, 12 },
+			{ Magician, "AGI", Setup.None, 15 },
+			{ Magician, "REA", Setup.None, 15 },
+			{ Magician, "STR", Setup.None, 12 },
+			{ Magician, "CHA", Setup.None, 15 },
+			{ Magician, "INT", Setup.None, 18 },
+			{ Magician, "LOG", Setup.None, 18 },
+			{ Magician, "WIL", Setup.None, 18 },
+			{ Magician, "EDG", Setup.None, 15 },
+			{ Magician, "MAG", Setup.None, 27 },
+			{ Technomancer, "RES", Setup.None, 24 },
+			// A base bonus counts as part of the value.
+			{ Magician, "BOD", Setup.BaseBonus, 15 },
+			// The human EDG minimum is 2, the BOD minimum 1.
+			{ Magician, "EDG", Setup.MetatypeMinimum, 12 },
+			{ Magician, "BOD", Setup.MetatypeMinimum, 12 },
+			// The metatype option leaves MAG alone.
+			{ Magician, "MAG", Setup.MetatypeMinimum, 27 },
+			// - an essence loss of 2 lowers the shown value only with the option
+			{ Magician, "MAG", Setup.EssenceLoss, 27 },
+			{ Magician, "MAG", Setup.ShownValue, 21 },
+			{ Technomancer, "RES", Setup.ShownValue, 18 },
+			{ Magician, "MAG", Setup.ShownValueWithoutLoss, 27 },
+		};
 
 		[Theory]
-		[InlineData(Magician, "BOD", Setup.None, 12)]
-		[InlineData(Magician, "AGI", Setup.None, 15)]
-		[InlineData(Magician, "REA", Setup.None, 15)]
-		[InlineData(Magician, "STR", Setup.None, 12)]
-		[InlineData(Magician, "CHA", Setup.None, 15)]
-		[InlineData(Magician, "INT", Setup.None, 18)]
-		[InlineData(Magician, "LOG", Setup.None, 18)]
-		[InlineData(Magician, "WIL", Setup.None, 18)]
-		[InlineData(Magician, "EDG", Setup.None, 15)]
-		[InlineData(Magician, "MAG", Setup.None, 27)]
-		[InlineData(Technomancer, "RES", Setup.None, 24)]
-		// A base bonus counts as part of the value.
-		[InlineData(Magician, "BOD", Setup.BaseBonus, 15)]
-		// The human EDG minimum is 2, the BOD minimum 1.
-		[InlineData(Magician, "EDG", Setup.MetatypeMinimum, 12)]
-		[InlineData(Magician, "BOD", Setup.MetatypeMinimum, 12)]
-		// - an essence loss of 2 lowers the shown value only with the option
-		[InlineData(Magician, "MAG", Setup.EssenceLoss, 27)]
-		[InlineData(Magician, "MAG", Setup.ShownValue, 21)]
-		[InlineData(Technomancer, "RES", Setup.ShownValue, 18)]
+		[MemberData(nameof(AttributeRaises))]
 		public void AnAttributeRaise(string fixture, string name, Setup setup, int price)
 		{
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
@@ -94,19 +102,24 @@ namespace Chummer.GoldenMaster.Tests
 
 		public enum Trait { None, Uneducated, Uncouth, Infirm, Aptitude }
 
+		public static readonly TheoryData<string, string, Trait, int, int> ActiveSkillRaises = new TheoryData<string, string, Trait, int, int>
+		{
+			// Rating 0 costs the flat rate.
+			{ Magician, "Dodge", Trait.None, 0, NewSkillRate },
+			{ Magician, "Perception", Trait.None, 4, 5 * SkillRate },
+			// A raise past 6 costs double.
+			{ Magician, "Medicine", Trait.Aptitude, 6, 7 * SkillRate * 2 },
+			{ Magician, "Chemistry", Trait.Uneducated, 4, 5 * SkillRate * 2 },
+			{ Magician, "Instruction", Trait.Uncouth, 4, 5 * SkillRate * 2 },
+			{ Magician, "Perception", Trait.Infirm, 4, 5 * SkillRate * 2 },
+			// Each trait doubles only its own category.
+			{ Magician, "Perception", Trait.Uneducated, 4, 5 * SkillRate },
+			{ Magician, "Chemistry", Trait.Uncouth, 4, 5 * SkillRate },
+			{ Magician, "Instruction", Trait.Infirm, 4, 5 * SkillRate },
+		};
+
 		[Theory]
-		// Rating 0 costs the flat rate.
-		[InlineData(Magician, "Dodge", Trait.None, 0, NewSkillRate)]
-		[InlineData(Magician, "Perception", Trait.None, 4, 5 * SkillRate)]
-		// A raise past 6 costs double.
-		[InlineData(Magician, "Medicine", Trait.Aptitude, 6, 7 * SkillRate * 2)]
-		[InlineData(Magician, "Chemistry", Trait.Uneducated, 4, 5 * SkillRate * 2)]
-		[InlineData(Magician, "Instruction", Trait.Uncouth, 4, 5 * SkillRate * 2)]
-		[InlineData(Magician, "Perception", Trait.Infirm, 4, 5 * SkillRate * 2)]
-		// Each trait doubles only its own category.
-		[InlineData(Magician, "Perception", Trait.Uneducated, 4, 5 * SkillRate)]
-		[InlineData(Magician, "Chemistry", Trait.Uncouth, 4, 5 * SkillRate)]
-		[InlineData(Magician, "Instruction", Trait.Infirm, 4, 5 * SkillRate)]
+		[MemberData(nameof(ActiveSkillRaises))]
 		public void AnActiveSkillRaise(string fixture, string name, Trait trait, int rating, int price)
 		{
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
@@ -359,13 +372,18 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaExpenseType.SkillSpec, "Arcana");
 		}
 
+		public static readonly TheoryData<string, Trait, int, int> KnowledgeSkillRaises = new TheoryData<string, Trait, int, int>
+		{
+			{ "English", Trait.None, 0, NewKnowledgeRate },
+			{ "Gaming", Trait.None, 2, 3 * KnowledgeRate },
+			// Uneducated doubles academic and professional skills only.
+			{ "Anatomy", Trait.Uneducated, 5, 6 * KnowledgeRate * 2 },
+			{ "Vampire Lore", Trait.Uneducated, 4, 5 * KnowledgeRate * 2 },
+			{ "Gaming", Trait.Uneducated, 2, 3 * KnowledgeRate },
+		};
+
 		[Theory]
-		[InlineData("English", Trait.None, 0, NewKnowledgeRate)]
-		[InlineData("Gaming", Trait.None, 2, 3 * KnowledgeRate)]
-		// Uneducated doubles academic and professional skills only.
-		[InlineData("Anatomy", Trait.Uneducated, 5, 6 * KnowledgeRate * 2)]
-		[InlineData("Vampire Lore", Trait.Uneducated, 4, 5 * KnowledgeRate * 2)]
-		[InlineData("Gaming", Trait.Uneducated, 2, 3 * KnowledgeRate)]
+		[MemberData(nameof(KnowledgeSkillRaises))]
 		public void AKnowledgeSkillRaise(string name, Trait trait, int rating, int price)
 		{
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
@@ -378,18 +396,18 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - Adept Linguistics makes a new language free, without a confirmation
 		// - a language the character already speaks still costs
+		public static readonly TheoryData<string, int, int> LinguisticsRaises = new TheoryData<string, int, int>
+		{
+			{ "English", 0, 0 },
+			{ "Japanese", 3, 4 * KnowledgeRate },
+		};
+
 		[Theory]
-		[InlineData("English", 0, 0)]
-		[InlineData("Japanese", 3, 4 * KnowledgeRate)]
+		[MemberData(nameof(LinguisticsRaises))]
 		public void AdeptLinguistics(string name, int rating, int price)
 		{
-			Spend(Magician, Outcome.Accepted, price, character =>
-			{
-				Prepare(character, Trait.None, name);
-				character.Improvements.Add(ProbeObjects.NewImprovement(
-					Improvement.ImprovementType.AdeptLinguistics, "", "", 1,
-					Improvement.ImprovementSource.Power, "linguistics", false));
-			}, form => FormHost.Click(Knowledge(form, name), "cmdImproveSkill_Click"),
+			Spend(Magician, Outcome.Accepted, price, character => PrepareLinguistics(character, name),
+			form => FormHost.Click(Knowledge(form, name), "cmdImproveSkill_Click"),
 			character => Assert.Equal(rating + 1, Skill(character, name).Rating),
 			character => Assert.Equal(rating, Skill(character, name).Rating),
 			KarmaExpenseType.ImproveSkill, name);
@@ -397,11 +415,16 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - Arcana and Gaming have no specialization, Perception has Visual, Sports Football
 		// - the undo restores the old specialization
+		public static readonly TheoryData<string, string, bool> Specializations = new TheoryData<string, string, bool>
+		{
+			{ "Arcana", "", false },
+			{ "Perception", "Visual", false },
+			{ "Gaming", "", true },
+			{ "Sports", "Football", true },
+		};
+
 		[Theory]
-		[InlineData("Arcana", "", false)]
-		[InlineData("Perception", "Visual", false)]
-		[InlineData("Gaming", "", true)]
-		[InlineData("Sports", "Football", true)]
+		[MemberData(nameof(Specializations))]
 		public void ASpecialization(string name, string old, bool knowledge)
 		{
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
@@ -412,9 +435,14 @@ namespace Chummer.GoldenMaster.Tests
 					KarmaExpenseType.SkillSpec, name);
 		}
 
+		public static readonly TheoryData<string, string, int, int> SkillGroupRaises = new TheoryData<string, string, int, int>
+		{
+			{ Magician, "Animal Husbandry", 0, NewGroupRate },
+			{ Technomancer, "Electronics", 5, 6 * GroupRate },
+		};
+
 		[Theory]
-		[InlineData(Magician, "Animal Husbandry", 0, NewGroupRate)]
-		[InlineData(Technomancer, "Electronics", 5, 6 * GroupRate)]
+		[MemberData(nameof(SkillGroupRaises))]
 		public void ASkillGroupRaise(string fixture, string name, int rating, int price)
 		{
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
@@ -464,19 +492,24 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				character.Options.ConfirmKarmaExpense = true;
 				character.Options.AllowSkillRegrouping = false;
-				character.Options.KarmaAttribute = AttributeRate;
-				character.Options.KarmaNewActiveSkill = NewSkillRate;
-				character.Options.KarmaImproveActiveSkill = SkillRate;
-				character.Options.KarmaNewKnowledgeSkill = NewKnowledgeRate;
-				character.Options.KarmaImproveKnowledgeSkill = KnowledgeRate;
-				character.Options.KarmaSpecialization = SpecializationRate;
-				character.Options.KarmaNewSkillGroup = NewGroupRate;
-				character.Options.KarmaImproveSkillGroup = GroupRate;
+				SetRates(character.Options);
 				character.Karma = karma;
 				prepare(character);
 			}, outcome == Outcome.Accepted ? new[] { FormHost.IDYES } : null);
 
 			Assert.Equal(Asked(outcome, price, alsoAsked), result.DialogTitles);
+		}
+
+		internal static void SetRates(CharacterOptions options)
+		{
+			options.KarmaAttribute = AttributeRate;
+			options.KarmaNewActiveSkill = NewSkillRate;
+			options.KarmaImproveActiveSkill = SkillRate;
+			options.KarmaNewKnowledgeSkill = NewKnowledgeRate;
+			options.KarmaImproveKnowledgeSkill = KnowledgeRate;
+			options.KarmaSpecialization = SpecializationRate;
+			options.KarmaNewSkillGroup = NewGroupRate;
+			options.KarmaImproveSkillGroup = GroupRate;
 		}
 
 		private static string[] Asked(Outcome outcome, int price, string[] alsoAsked)
@@ -494,12 +527,13 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - MAG and RES sit at their maximum in both fixtures: one below leaves room
 		// - Essence -2 gives an essence loss of 2
-		private static void Prepare(Character character, Setup setup)
+		internal static void Prepare(Character character, Setup setup)
 		{
 			character.MAG.Value = Math.Min(character.MAG.Value, 8);
 			character.RES.Value = Math.Min(character.RES.Value, 7);
 			character.Options.AlternateMetatypeAttributeKarma = setup == Setup.MetatypeMinimum;
-			character.Options.SpecialKarmaCostBasedOnShownValue = setup == Setup.ShownValue;
+			character.Options.SpecialKarmaCostBasedOnShownValue =
+				setup == Setup.ShownValue || setup == Setup.ShownValueWithoutLoss;
 			if (setup == Setup.BaseBonus)
 				character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.Attribute,
 					"BODBase", "", 1, Improvement.ImprovementSource.Quality, "base", false));
@@ -508,7 +542,7 @@ namespace Chummer.GoldenMaster.Tests
 					"", "", -2, Improvement.ImprovementSource.Quality, "essence", false));
 		}
 
-		private static void Prepare(Character character, Trait trait, string skill)
+		internal static void Prepare(Character character, Trait trait, string skill)
 		{
 			Prepare(character, Setup.None);
 			character.Uneducated = trait == Trait.Uneducated;
@@ -516,6 +550,14 @@ namespace Chummer.GoldenMaster.Tests
 			character.Infirm = trait == Trait.Infirm;
 			if (trait == Trait.Aptitude)
 				Aptitude(character, skill);
+		}
+
+		internal static void PrepareLinguistics(Character character, string skill)
+		{
+			Prepare(character, Trait.None, skill);
+			character.Improvements.Add(ProbeObjects.NewImprovement(
+				Improvement.ImprovementType.AdeptLinguistics, "", "", 1,
+				Improvement.ImprovementSource.Power, "linguistics", false));
 		}
 
 		// Aptitude lifts the skill maximum to 7.
@@ -535,7 +577,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Click(skill, "cboSpec_Leave");
 		}
 
-		private static string Title(string key)
+		internal static string Title(string key)
 		{
 			return LanguageManager.Instance.GetString(key);
 		}
@@ -550,18 +592,18 @@ namespace Chummer.GoldenMaster.Tests
 			return character.SkillGroups.Single(group => group.Name == name);
 		}
 
-		private static SkillControl Active(Form form, string name)
+		internal static SkillControl Active(Form form, string name)
 		{
 			return Controls<SkillControl>(form, "panActiveSkills").Single(skill => skill.SkillName == name);
 		}
 
-		private static SkillControl Knowledge(Form form, string name)
+		internal static SkillControl Knowledge(Form form, string name)
 		{
 			return Controls<SkillControl>(form, "panKnowledgeSkills")
 				.Single(skill => skill.SkillName == name);
 		}
 
-		private static SkillGroupControl GroupControl(Form form, string name)
+		internal static SkillGroupControl GroupControl(Form form, string name)
 		{
 			return Controls<SkillGroupControl>(form, "panSkillGroups")
 				.Single(group => group.GroupName == name);
