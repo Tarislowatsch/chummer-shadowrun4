@@ -268,8 +268,8 @@ namespace Chummer
 					{
 						int intSkillRating = objActiveSkill.Rating;
 
-						// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group). (doubled if Uneducated and Technical Active, Uncouth and Social Active, or Inform and Physical Active)
-						if ((_objCharacter.Uneducated && objActiveSkill.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objActiveSkill.SkillCategory == "Social Active") || (_objCharacter.Infirm && objActiveSkill.SkillCategory == "Physical Active"))
+						// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group).
+						if (objActiveSkill.CostsDoubleByTrait)
 						{
 							intPointsUsed += (objActiveSkill.Rating * _objOptions.BPActiveSkill) * 2;
 							// BP cost is doubled when increasing a Skill's Rating above 6.
@@ -325,7 +325,7 @@ namespace Chummer
 					{
 						// The first point in a Skill costs KarmaNewActiveSkill.
 						// Each additional beyond 1 costs i x KarmaImproveActiveSkill.
-						if ((_objCharacter.Uneducated && objActiveSkill.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objActiveSkill.SkillCategory == "Social Active") || (_objCharacter.Infirm && objActiveSkill.SkillCategory == "Physical Active"))
+						if (objActiveSkill.CostsDoubleByTrait)
 						{
 							intPointsUsed += _objOptions.KarmaNewActiveSkill * 2;
 						}
@@ -335,7 +335,7 @@ namespace Chummer
 						}
 						for (int i = 2; i <= objActiveSkill.Rating; i++)
 						{
-							if ((_objCharacter.Uneducated && objActiveSkill.SkillCategory == "Technical Active") || (_objCharacter.Uncouth && objActiveSkill.SkillCategory == "Social Active") || (_objCharacter.Infirm && objActiveSkill.SkillCategory == "Physical Active"))
+							if (objActiveSkill.CostsDoubleByTrait)
 							{
 								intPointsUsed += (i * _objOptions.KarmaImproveActiveSkill * 2);
 								// Karma cost is doubled when increasing a Skill's Rating above 6.
@@ -428,8 +428,7 @@ namespace Chummer
 				// Add the current Skill's SkillRating to the counter.
 				intPointsInKnowledgeSkills += objKnowledgeSkill.Rating;
 				
-				// The cost is double if the character is Uneducated and is an Academic or Professional Skill.
-				if (_objCharacter.Uneducated && (objKnowledgeSkill.SkillCategory == "Academic" || objKnowledgeSkill.SkillCategory == "Professional"))
+				if (objKnowledgeSkill.CostsDoubleByTrait)
 					intPointsInKnowledgeSkills += objKnowledgeSkill.Rating;
 
 				// The Linguistics Adept Power gives 1 free point in Languages.

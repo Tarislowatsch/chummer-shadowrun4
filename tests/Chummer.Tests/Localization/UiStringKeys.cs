@@ -209,13 +209,14 @@ namespace Chummer.Tests.Localization
 			// Skill.DisplayAttribute
 			Form("\"String_Attribute\" + Attribute + \"Short\"", "String_Attribute", "Short",
 				"skills.xml //skill/attribute", () => DataValues("skills.xml", "//skill/attribute")),
-			// - Skill.Print passes the skill's attribute
-			// - frmSelectAttribute.LimitToList gets bonus lists from CreateImprovements
+			// - Skill.Print and frmSelectAttribute.LimitToList: skill and bonus attributes
 			// - frmCreateImprovement only adds and removes fixed attributes in code
+			// - frmCareer.ImproveAttribute: the eleven attributes with a raise button
 			Form("\"String_Attribute\" + strAttribute + \"Short\"", "String_Attribute", "Short",
-				"skills.xml //skill/attribute and every data and pack file's selectattribute/swapskillattribute",
+				"skills.xml //skill/attribute, every data and pack file's selectattribute/swapskillattribute, the raise buttons",
 				() => DataValues("skills.xml", "//skill/attribute").Concat(AllDataValues(
-					"//bonus/selectattribute/attribute | //bonus/swapskillattribute/attribute"))),
+					"//bonus/selectattribute/attribute | //bonus/swapskillattribute/attribute"))
+					.Concat(new[] { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "EDG", "MAG", "RES" })),
 			// frmSelectPACKSKit.lstKits_SelectedIndexChanged, element names upper-cased
 			Form("\"String_Attribute\" + objXmlAttribute.Name.ToUpper() + \"Short\"", "String_Attribute", "Short",
 				"packs.xml //attributes/* element names",

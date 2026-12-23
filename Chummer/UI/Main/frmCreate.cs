@@ -4365,20 +4365,7 @@ namespace Chummer
 			}
 			_objCharacter.MAG.Value = Convert.ToInt32(nudMAG.Value);
 
-			if (_objCharacter.Metatype == "Free Spirit")
-			{
-				// MAG determines the Metatype Maximum for Free Spirit, so change the Metatype Maximum for all other Attributes.
-				_objCharacter.BOD.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.AGI.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.REA.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.STR.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.CHA.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.INT.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.LOG.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.WIL.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.EDG.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.ESS.MetatypeMaximum = _objCharacter.MAG.Value;
-			}
+			_objCharacter.FollowFreeSpiritMaxima();
 
 			// Update the maximum value for the Mystic Adept MAG field.
 			nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;

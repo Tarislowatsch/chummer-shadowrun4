@@ -170,6 +170,30 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal("Select a Metatype", string.Join(" | ", result.DialogTitles));
 		}
 
+		// - a free spirit's MAG is the maximum of every other attribute
+		// - an elf keeps its own maxima, all above the lowered MAG
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AFreeSpiritsMaximaFollowItsMag(bool freeSpirit)
+		{
+			string[] others = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "EDG", "ESS" };
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				int[] before = Array.ConvertAll(others, name => character.GetAttribute(name).MetatypeMaximum);
+				int magic = character.MAG.Value - 1;
+				FormHost.ControlField<NumericUpDown>(form, "nudMAG").Value = magic;
+
+				Assert.Equal(magic, character.MAG.Value);
+				Assert.Equal(freeSpirit ? Array.ConvertAll(others, name => magic) : before,
+					Array.ConvertAll(others, name => character.GetAttribute(name).MetatypeMaximum));
+			}, loaded: character =>
+			{
+				if (freeSpirit)
+					character.Metatype = "Free Spirit";
+			});
+		}
+
 		private static string Disabled(Form form)
 		{
 			return string.Join(",", Array.FindAll(Primary, attribute => !FormHost.ControlField<NumericUpDown>(form, "nud" + attribute).Enabled));

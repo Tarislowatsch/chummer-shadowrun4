@@ -137,12 +137,7 @@ namespace Chummer
 
 				if (value < _objSkillGroup.RatingMaximum)
 				{
-					string strTooltip = "";
-					if (value == 0)
-						strTooltip += LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (value + 1).ToString()).Replace("{1}", _objOptions.KarmaNewSkillGroup.ToString());
-					else
-						strTooltip += LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (value + 1).ToString()).Replace("{1}", ((value + 1) * _objOptions.KarmaImproveSkillGroup).ToString());
-					tipTooltip.SetToolTip(cmdImproveSkill, strTooltip);
+					tipTooltip.SetToolTip(cmdImproveSkill, LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (value + 1).ToString()).Replace("{1}", KarmaCost.SkillGroup(_objOptions, value).ToString()));
 					if (_blnIsEnabled)
 						cmdImproveSkill.Enabled = true;
 				}

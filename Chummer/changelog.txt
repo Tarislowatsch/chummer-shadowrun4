@@ -14,6 +14,13 @@ Unreleased
 - undoing a specialization in career mode now restores the skill group it broke, as undoing a skill raise does
 - undoing a skill raise or specialization in career mode now restores a group only where regrouping would, and breaks a group the raise had regrouped
 - skill regrouping, a house rule, now also restores a skill group at rating 6, the maximum of a group
+- in career mode, the tooltip of the Magic and Resonance raise now names the Karma it costs when the price follows the value shown after essence loss
+- in career mode, the tooltip of a skill raise now doubles the price for Uncouth and Infirm, as the raise itself does
+- in career mode, the tooltip of a language raise now stays free with Adept Linguistics after an undo back to rating 0
+- in career mode, the question before breaking a skill group for a specialization now names the group instead of the skill
+- in career mode, the tooltip of a skill raise now follows a trait or power gained in play, such as Uncouth or Adept Linguistics
+- in career mode, raising a grouped skill whose group is missing from the saved file no longer sets the other skills of the group to 0
+- in career mode, an attribute above its maximum, for example after losing the quality that raised it, can no longer be raised further
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases
