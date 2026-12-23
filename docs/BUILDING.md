@@ -340,7 +340,7 @@ CI uses it to split the net across parallel jobs.
 
 Everything outside the form net takes two to three minutes in one process,
 because the tests of one collection run one after another.
-[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs it in five
+[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs it in six
 processes at once, and CI uses it in both build jobs:
 
 ```
@@ -348,13 +348,16 @@ processes at once, and CI uses it in both build jobs:
 ```
 
 - **The parts:** `PrintTests`, `SaveRoundTripTests`, the three slowest
-  language tests, `CreateBaselineTests`, and the rest. The round trip loads
-  every fixture twice and takes about as long as the prints, which would add up
-  in the rest, already the slowest part. `CreateBaselineTests` builds every
-  record of the data files. Locally that took two minutes, 85 % of it for the
-  critters, which open `frmMetatype` once per record. The rest is defined as
-  everything else, so a new test class lands there without a change to the
-  script.
+  language tests, `CreateBaselineTests`, the three slowest form nets
+  (`KarmaRaiseTests`, `NuyenPurchaseTests`, `KarmaTooltipTests`), and the rest.
+  The round trip loads every fixture twice and takes about as long as the
+  prints, which would add up in the rest, already the slowest part.
+  `CreateBaselineTests` builds every record of the data files. Locally that
+  took two minutes, 85 % of it for the critters, which open `frmMetatype` once
+  per record. The rest is defined as everything else, so a new test class lands
+  there without a change to the script.
+- **The form nets** open a form per case. In the rest they summed to 300 of
+  676 seconds (23.12.2026) and pushed the step past its 15 minutes in CI.
 - **One output folder per part.** Some tests write `custom_*.xml` or
   `override_*.xml` into `data/` for a moment. `XmlManager.Load` merges both
   into its cache, so a shared folder would let another process pick them up.
@@ -428,7 +431,7 @@ Remove-Item Env:CHUMMER_PROBE
   driver out.
 - **`Platform` is passed explicitly**, so the build does not depend on how a
   given MSBuild version resolves a default.
-- **The golden master runs in five processes** within each build job, see
+- **The golden master runs in six processes** within each build job, see
   "Golden master in parts". It then takes as long as its slowest part, not as
   long as all parts in a row.
 - **The form net runs in its own job**, `form net`, split into three shards that

@@ -1,4 +1,4 @@
-# Runs the golden master without the form net in five test processes at once.
+# Runs the golden master without the form net in six test processes at once.
 # - runs under Windows PowerShell 5.1 and PowerShell 7
 # - docs/BUILDING.md, "Golden master in parts"
 
@@ -20,15 +20,19 @@ try {
     # Together about as slow as all prints, so they get a part of their own.
     $languageTests = 'FireModeTests.', 'DicePoolTooltipTests.', 'VehicleWeaponLookupTests.'
 
+    # The slowest form nets: left in the rest, they made it the last part by far.
+    $netTests = 'KarmaRaiseTests.', 'NuyenPurchaseTests.', 'KarmaTooltipTests.'
+
     # The rest is the complement: a test outside the other parts still runs there.
     $parts = [ordered]@{
         print     = $in + 'PrintTests.'
         roundtrip = $in + 'SaveRoundTripTests.'
         languages = ($languageTests | ForEach-Object { $in + $_ }) -join '|'
         create    = $in + 'CreateBaselineTests.'
+        nets      = ($netTests | ForEach-Object { $in + $_ }) -join '|'
         rest      = (@('Category!=FormPrint', ($notIn + 'PrintTests.'),
                        ($notIn + 'SaveRoundTripTests.'), ($notIn + 'CreateBaselineTests.')) +
-                     ($languageTests | ForEach-Object { $notIn + $_ })) -join '&'
+                     (($languageTests + $netTests) | ForEach-Object { $notIn + $_ })) -join '&'
     }
 
     # - tests write custom and override files into data/: another process loading then would read them
