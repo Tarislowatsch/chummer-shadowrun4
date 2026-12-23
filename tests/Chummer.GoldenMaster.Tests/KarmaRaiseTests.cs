@@ -314,6 +314,33 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaExpenseType.SkillSpec, "Computer", "MessageTitle_BreakSkillGroup");
 		}
 
+		// The break question names the group, for a raise and a specialization alike.
+		[Theory]
+		[InlineData(false)]
+		[InlineData(true)]
+		public void TheBreakQuestionNamesTheGroup(bool specialize)
+		{
+			FormHost.Result result = FormHost.Shared.OpenChecked(Technomancer, (form, character) =>
+			{
+				SkillControl computer = Active(form, "Computer");
+				if (specialize)
+					Specialize(computer, "Astral");
+				else
+					FormHost.Click(computer, "cmdImproveSkill_Click");
+			}, dialog => false, character =>
+			{
+				character.Options.ConfirmKarmaExpense = true;
+				SetRates(character.Options);
+				character.Karma = 1000;
+				Prepare(character, Setup.None);
+			}, new[] { FormHost.IDYES });
+
+			// Pin: the specialization names the skill today.
+			string group = specialize ? "Computer" : "Electronics";
+			string question = Title("Message_BreakSkillGroup").Replace("{0}", group).Split('\n')[0];
+			Assert.Contains(question, string.Join(" || ", result.DialogTexts));
+		}
+
 		// - an ungrouped skill of an intact group breaks it without asking
 		// - the undo restores it: every skill of the group is back at 0
 		[Fact]

@@ -44,6 +44,47 @@ namespace Chummer.GoldenMaster.Tests
 				RaiseSkill(form => KarmaRaiseTests.Knowledge(form, name)));
 		}
 
+		public enum Change { Uneducated, Uncouth, Infirm, Linguistics }
+
+		// A trait or power gained in play changes the price before the next raise.
+		[Theory]
+		[InlineData("Chemistry", Change.Uneducated, false, 4, 5 * 7)]
+		[InlineData("Instruction", Change.Uncouth, false, 4, 5 * 7)]
+		[InlineData("Perception", Change.Infirm, false, 4, 5 * 7)]
+		[InlineData("English", Change.Linguistics, true, 0, 11)]
+		public void AChangedTraitUpdatesTheTooltip(string name, Change change, bool knowledge, int rating, int before)
+		{
+			string[] shown = new string[2];
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				Func<Control> skill = () => knowledge ? KarmaRaiseTests.Knowledge(form, name) : KarmaRaiseTests.Active(form, name);
+				shown[0] = Tooltip(skill(), "cmdImproveSkill");
+				Apply(character, change);
+				((frmCareer)form).UpdateCharacterInfo();
+				shown[1] = Tooltip(skill(), "cmdImproveSkill");
+			}, loaded: character => KarmaRaiseTests.SetRates(character.Options));
+			// Pin: the tooltip keeps the old price today.
+			Assert.Equal(new[] { Improve(rating + 1, before), Improve(rating + 1, before) }, shown);
+		}
+
+		private static void Apply(Character character, Change change)
+		{
+			if (change == Change.Uneducated)
+				character.Uneducated = true;
+			if (change == Change.Uncouth)
+				character.Uncouth = true;
+			if (change == Change.Infirm)
+				character.Infirm = true;
+			if (change == Change.Linguistics)
+				character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.AdeptLinguistics,
+					"", "", 1, Improvement.ImprovementSource.Power, "linguistics", false));
+		}
+
+		private static string Improve(int next, int price)
+		{
+			return KarmaRaiseTests.Title("Tip_ImproveItem").Replace("{0}", next.ToString()).Replace("{1}", price.ToString());
+		}
+
 		// A skill at its maximum offers no raise: its button names no price.
 		[Fact]
 		public void ASkillAtItsMaximumHasNoTooltip()
