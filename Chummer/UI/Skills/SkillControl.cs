@@ -74,7 +74,7 @@ namespace Chummer
 					cboSpec.Enabled = false;
 				}
 
-				string strTip = LanguageManager.Instance.GetString("Tip_Skill_ChangeSpecialization").Replace("{0}", new KarmaCost(_objSkill.CharacterObject).Specialization().ToString());
+				string strTip = LanguageManager.Instance.GetString("Tip_Skill_ChangeSpecialization").Replace("{0}", KarmaCost.Specialization(_objSkill.CharacterObject.Options).ToString());
 				tipTooltip.SetToolTip(cmdChangeSpec, strTip);
 			}
 			if (KnowledgeSkill)

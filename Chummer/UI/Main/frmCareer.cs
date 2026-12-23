@@ -3923,7 +3923,7 @@ namespace Chummer
 			_blnSkipRefresh = true;
 			SkillControl objSkillControl = (SkillControl)sender;
 
-			int intKarmaCost = new KarmaCost(_objCharacter).Specialization();
+			int intKarmaCost = KarmaCost.Specialization(_objOptions);
 
 			if (intKarmaCost > _objCharacter.Karma)
 			{

@@ -47,9 +47,9 @@
 			return intCost;
 		}
 
-		public int Specialization()
+		public static int Specialization(CharacterOptions objOptions)
 		{
-			return _objOptions.KarmaSpecialization;
+			return objOptions.KarmaSpecialization;
 		}
 
 		// A group's price depends on the options alone: its control knows no character.

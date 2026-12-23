@@ -52,7 +52,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void ASpecialization()
 		{
 			Character character = Load(KarmaRaiseTests.Magician, c => { });
-			Assert.Equal(KarmaRaiseTests.SpecializationRate, new KarmaCost(character).Specialization());
+			Assert.Equal(KarmaRaiseTests.SpecializationRate, KarmaCost.Specialization(character.Options));
 		}
 
 		[Theory]
