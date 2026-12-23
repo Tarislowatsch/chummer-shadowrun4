@@ -16635,6 +16635,7 @@ namespace Chummer
 				objNewGear.Parent = objSelectedGear;
 
 			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
+			objNode.Text = objNewGear.DisplayName;
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{

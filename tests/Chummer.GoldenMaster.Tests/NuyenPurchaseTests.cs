@@ -351,6 +351,9 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.True(shown);
 				Assert.Equal(cost, gear.TotalCost);
 				Assert.Equal(hacked ? Title("Label_SelectGear_Hacked") : "", gear.Extra);
+				TreeNode node = Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
+					.Single(candidate => gear.InternalId.Equals(candidate.Tag));
+				Assert.Equal(gear.DisplayName, node.Text);
 			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0,
 				character => character.Nuyen = UpgradeCost);
 			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
@@ -446,6 +449,19 @@ namespace Chummer.GoldenMaster.Tests
 			TreeView tree = FormHost.ControlField<TreeView>(form, step.Tree);
 			string id = step.Select(character);
 			tree.SelectedNode = FormHost.Nodes(tree.Nodes).Single(node => id.Equals(node.Tag));
+		}
+
+		// Every tree of the form, at any depth of its controls.
+		private static IEnumerable<TreeView> Trees(Control parent)
+		{
+			foreach (Control control in parent.Controls)
+			{
+				TreeView tree = control as TreeView;
+				if (tree != null)
+					yield return tree;
+				foreach (TreeView inner in Trees(control))
+					yield return inner;
+			}
 		}
 
 		private static IEnumerable<Weapon> VehicleWeapons(Character character)

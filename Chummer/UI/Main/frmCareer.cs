@@ -23117,6 +23117,7 @@ namespace Chummer
 				objNewGear.Parent = objSelectedGear;
 
 			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
+			objNode.Text = objNewGear.DisplayName;
 
 			// Apply a markup if applicable.
 			int intCost = objNewGear.TotalCost;
