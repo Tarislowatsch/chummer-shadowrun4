@@ -17,6 +17,8 @@ Unreleased
 - in career mode, the tooltip of the Magic and Resonance raise now names the Karma it costs when the price follows the value shown after essence loss
 - in career mode, the tooltip of a skill raise now doubles the price for Uncouth and Infirm, as the raise itself does
 - in career mode, the tooltip of a language raise now stays free with Adept Linguistics after an undo back to rating 0
+- in career mode, the question before breaking a skill group for a specialization now names the group instead of the skill
+- in career mode, the tooltip of a skill raise now follows a trait or power gained in play, such as Uncouth or Adept Linguistics
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

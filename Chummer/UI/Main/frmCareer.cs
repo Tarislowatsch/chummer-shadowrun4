@@ -3767,18 +3767,7 @@ namespace Chummer
 			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 				return;
 
-			SkillGroup objSkillGroup = new SkillGroup();
-			foreach (SkillGroupControl objSkillGroupControl in panSkillGroups.Controls)
-			{
-				if (objSkillGroupControl.GroupName == objSkillControl.SkillGroup)
-				{
-					objSkillGroup = objSkillGroupControl.SkillGroupObject;
-					break;
-				}
-			}
-
-			// If the Skill is Grouped, verify that the user wants to break the Group.
-			if (objSkillControl.IsGrouped && MessageBox.Show(LanguageManager.Instance.GetString("Message_BreakSkillGroup").Replace("{0}", objSkillGroup.DisplayName), LanguageManager.Instance.GetString("MessageTitle_BreakSkillGroup"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+			if (!ConfirmBreakSkillGroup(objSkillControl))
 				return;
 			BreakSkillGroup(objSkillControl);
 
@@ -3804,8 +3793,18 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
+		// Only a grouped skill asks: its group has a control.
+		private bool ConfirmBreakSkillGroup(SkillControl objSkillControl)
+		{
+			if (!objSkillControl.IsGrouped)
+				return true;
+			SkillGroup objSkillGroup = panSkillGroups.Controls.OfType<SkillGroupControl>()
+				.First(objControl => objControl.GroupName == objSkillControl.SkillGroup).SkillGroupObject;
+			return MessageBox.Show(LanguageManager.Instance.GetString("Message_BreakSkillGroup").Replace("{0}", objSkillGroup.DisplayName), LanguageManager.Instance.GetString("MessageTitle_BreakSkillGroup"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.No;
+		}
+
 		// - a skill raised on its own breaks its group, grouped or not
-		// - its group mates keep their ratings: opening the character already gave them the group rating
+		// - group mates keep their ratings: objGroup_RatingChanged holds them at the group rating
 		private void BreakSkillGroup(SkillControl objSkillControl)
 		{
 			string strSkillGroup = objSkillControl.SkillGroup;
@@ -3941,8 +3940,7 @@ namespace Chummer
 				return;
 			}
 
-			// If the Skill is Grouped, verify that the user wants to break the Group.
-			if (objSkillControl.IsGrouped && MessageBox.Show(LanguageManager.Instance.GetString("Message_BreakSkillGroup").Replace("{0}", objSkillControl.SkillObject.DisplayName), LanguageManager.Instance.GetString("MessageTitle_BreakSkillGroup"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+			if (!ConfirmBreakSkillGroup(objSkillControl))
 			{
 				objSkillControl.SkillSpec = objSkillControl.OldSpecialization;
 				_blnSkipRefresh = false;

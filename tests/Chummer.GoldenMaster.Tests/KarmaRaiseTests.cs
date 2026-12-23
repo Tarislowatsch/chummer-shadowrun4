@@ -335,9 +335,7 @@ namespace Chummer.GoldenMaster.Tests
 				Prepare(character, Setup.None);
 			}, new[] { FormHost.IDYES });
 
-			// Pin: the specialization names the skill today.
-			string group = specialize ? "Computer" : "Electronics";
-			string question = Title("Message_BreakSkillGroup").Replace("{0}", group).Split('\n')[0];
+			string question = Title("Message_BreakSkillGroup").Replace("{0}", "Electronics").Split('\n')[0];
 			Assert.Contains(question, string.Join(" || ", result.DialogTexts));
 		}
 

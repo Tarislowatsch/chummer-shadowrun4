@@ -48,11 +48,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		// A trait or power gained in play changes the price before the next raise.
 		[Theory]
-		[InlineData("Chemistry", Change.Uneducated, false, 4, 5 * 7)]
-		[InlineData("Instruction", Change.Uncouth, false, 4, 5 * 7)]
-		[InlineData("Perception", Change.Infirm, false, 4, 5 * 7)]
-		[InlineData("English", Change.Linguistics, true, 0, 11)]
-		public void AChangedTraitUpdatesTheTooltip(string name, Change change, bool knowledge, int rating, int before)
+		[InlineData("Chemistry", Change.Uneducated, false, 4, 5 * 7, 5 * 7 * 2)]
+		[InlineData("Instruction", Change.Uncouth, false, 4, 5 * 7, 5 * 7 * 2)]
+		[InlineData("Perception", Change.Infirm, false, 4, 5 * 7, 5 * 7 * 2)]
+		[InlineData("English", Change.Linguistics, true, 0, 11, 0)]
+		public void AChangedTraitUpdatesTheTooltip(string name, Change change, bool knowledge, int rating, int before, int after)
 		{
 			string[] shown = new string[2];
 			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
@@ -63,8 +63,7 @@ namespace Chummer.GoldenMaster.Tests
 				((frmCareer)form).UpdateCharacterInfo();
 				shown[1] = Tooltip(skill(), "cmdImproveSkill");
 			}, loaded: character => KarmaRaiseTests.SetRates(character.Options));
-			// Pin: the tooltip keeps the old price today.
-			Assert.Equal(new[] { Improve(rating + 1, before), Improve(rating + 1, before) }, shown);
+			Assert.Equal(new[] { Improve(rating + 1, before), Improve(rating + 1, after) }, shown);
 		}
 
 		private static void Apply(Character character, Change change)

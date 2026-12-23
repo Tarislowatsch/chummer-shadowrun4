@@ -506,6 +506,7 @@ namespace Chummer
 		/// </summary>
 		public void RefreshControl()
 		{
+			UpdateImproveTooltip();
 			bool blnSkillsoft = false;
 			ImprovementManager objImprovementManager = new ImprovementManager(_objSkill.CharacterObject);
 
