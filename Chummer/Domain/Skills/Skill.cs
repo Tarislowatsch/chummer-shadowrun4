@@ -810,9 +810,7 @@ namespace Chummer
 				return strReturn;
 			}
 		}
-		#endregion
 
-		#region Methods
 		/// <summary>
 		/// Whether Uneducated, Uncouth or Infirm double what the skill costs.
 		/// </summary>
@@ -825,7 +823,9 @@ namespace Chummer
 					|| (_objCharacter.Infirm && _strSkillCategory == "Physical Active");
 			}
 		}
+		#endregion
 
+		#region Methods
 		/// <summary>
 		/// Calculate the amount of BP/Karma spent on the Skill.
 		/// </summary>
@@ -839,7 +839,7 @@ namespace Chummer
 			{
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
-					// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group). (doubled if Uneducated and Technical Active, Uncouth and Social Active, or Inform and Physical Active)
+					// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group).
 					if (blnDoubled)
 					{
 						intBP += (_intRating * _objCharacter.Options.BPActiveSkill) * 2;

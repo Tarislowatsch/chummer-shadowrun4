@@ -66,8 +66,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(price, KarmaCost.SkillGroup(character.Options, rating));
 		}
 
-		// - Uneducated doubles a technical active skill's printed bp
-		// - a knowledge skill keeps its printed bp: the print prices it like an active one
+		// Uneducated doubles a technical active skill's printed bp.
 		[Theory]
 		[InlineData("Chemistry", true)]
 		[InlineData("Anatomy", false)]

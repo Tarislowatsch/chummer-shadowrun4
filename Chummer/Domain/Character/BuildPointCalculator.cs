@@ -268,7 +268,7 @@ namespace Chummer
 					{
 						int intSkillRating = objActiveSkill.Rating;
 
-						// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group). (doubled if Uneducated and Technical Active, Uncouth and Social Active, or Inform and Physical Active)
+						// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group).
 						if (objActiveSkill.CostsDoubleByTrait)
 						{
 							intPointsUsed += (objActiveSkill.Rating * _objOptions.BPActiveSkill) * 2;
