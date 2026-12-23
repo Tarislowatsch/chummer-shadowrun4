@@ -50,8 +50,6 @@ namespace Chummer
 
 			if (_objSkill.CharacterObject.Created)
 			{
-				UpdateImproveTooltip();
-
 				nudSkill.Visible = false;
 				lblSkillRating.Visible = true;
 				cmdImproveSkill.Visible = true;
@@ -247,13 +245,7 @@ namespace Chummer
 				lblSkillRating.Text = value.ToString();
 				_objSkill.Rating = value;
 
-				if (value < _objSkill.RatingMaximum)
-				{
-					UpdateImproveTooltip();
-					cmdImproveSkill.Enabled = true;
-				}
-				else
-					cmdImproveSkill.Enabled = false;
+				cmdImproveSkill.Enabled = value < _objSkill.RatingMaximum;
             }
         }
 
@@ -484,9 +476,10 @@ namespace Chummer
 		#endregion
 
 		#region Methods
+		// A full skill's button is disabled: a disabled button shows no tooltip.
 		private void UpdateImproveTooltip()
 		{
-			if (_objSkill.Rating >= _objSkill.RatingMaximum)
+			if (!_objSkill.CharacterObject.Created || _objSkill.Rating >= _objSkill.RatingMaximum)
 				return;
 			int intKarmaCost = new KarmaCost(_objSkill.CharacterObject).Skill(_objSkill);
 			tipTooltip.SetToolTip(cmdImproveSkill, LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (_objSkill.Rating + 1).ToString()).Replace("{1}", intKarmaCost.ToString()));
