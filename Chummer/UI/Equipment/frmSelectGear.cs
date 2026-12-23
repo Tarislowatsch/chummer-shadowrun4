@@ -820,7 +820,10 @@ namespace Chummer
 				if (objXmlGear["category"].InnerText.EndsWith("Software") || objXmlGear["category"].InnerText.EndsWith("Programs") || objXmlGear["category"].InnerText == "Program Options" || objXmlGear["category"].InnerText.StartsWith("Autosofts") || objXmlGear["category"].InnerText.StartsWith("Skillsoft") || objXmlGear["category"].InnerText == "Program Packages" || objXmlGear["category"].InnerText == "Software Suites")
 					chkHacked.Visible = true;
 				else
+				{
 					chkHacked.Visible = false;
+					chkHacked.Checked = false;
+				}
 
 				string strBook = _objCharacter.Options.LanguageBookShort(objXmlGear["source"].InnerText);
 				string strPage = objXmlGear["page"].InnerText;

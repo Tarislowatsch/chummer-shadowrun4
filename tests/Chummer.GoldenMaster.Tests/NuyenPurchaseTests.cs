@@ -360,8 +360,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
 		}
 
-		// - the dialog hides the hacked box for gear that is no program
-		// - pinned: hidden, the box still hacks
+		// The dialog hides the hacked box for gear that is no program, and clears it.
 		[Fact]
 		public void AHiddenHackedBox()
 		{
@@ -378,8 +377,8 @@ namespace Chummer.GoldenMaster.Tests
 			}), character => character.Nuyen = 10 * SmartlinkCost);
 			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
 			Assert.Equal("Smartlink", gear.Name);
-			Assert.Equal(SmartlinkCost / 10, gear.TotalCost);
-			Assert.Equal(Title("Label_SelectGear_Hacked"), gear.Extra);
+			Assert.Equal(SmartlinkCost, gear.TotalCost);
+			Assert.Equal("", gear.Extra);
 		}
 
 		public static IEnumerable<object[]> Cases()
