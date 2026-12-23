@@ -298,17 +298,15 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (string name in new[] { "VehicleGear", "VehicleSensorPlugin", "CyberwareGearPlugin",
 				"WeaponAccessoryGearPlugin", "VehicleWeaponAccessoryGearPlugin", "Gear" })
 				Discounted.Add(name, Purchases[name]);
-			Discounted.Add(ArmorPlugin, new Purchase { Setup = ArmorGear,
+			Discounted.Add("ArmorGearPlugin", new Purchase { Setup = ArmorGear,
 				Step = Buy("tsArmorGearAddAsPlugin_Click", null),
 				Items = c => c.Armor.SelectMany(a => a.Gear).SelectMany(g => g.Children) });
 		}
 
 		public enum Discount { DoItYourself, Hacked }
 
-		// - no data lets gear under cyberware or an accessory offer a box: those handlers are missing
-		// - the armor plugin ignores the hacked box
+		// No data lets gear under cyberware or an accessory offer a box: those handlers are missing.
 		private static readonly Dictionary<string, Purchase> Discounted = new Dictionary<string, Purchase>();
-		private const string ArmorPlugin = "ArmorGearPlugin";
 
 		public static IEnumerable<object[]> DiscountCases()
 		{
@@ -324,8 +322,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Purchase purchase = Discounted[name];
 			bool hacked = discount == Discount.Hacked;
-			bool pinned = hacked && name == ArmorPlugin;
-			int cost = hacked ? (pinned ? ProgramCost : ProgramCost / 10) : UpgradeCost / 2;
+			int cost = hacked ? ProgramCost / 10 : UpgradeCost / 2;
 			string category = hacked ? "ARE Programs" : "Commlink Upgrade";
 			string item = hacked ? "Virtual Pet" : "Response 2";
 			string box = hacked ? "chkHacked" : "chkDoItYourself";
@@ -353,7 +350,7 @@ namespace Chummer.GoldenMaster.Tests
 					entity => !before.Contains(entity.InternalId));
 				Assert.True(shown);
 				Assert.Equal(cost, gear.TotalCost);
-				Assert.Equal(hacked && !pinned ? Title("Label_SelectGear_Hacked") : "", gear.Extra);
+				Assert.Equal(hacked ? Title("Label_SelectGear_Hacked") : "", gear.Extra);
 			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0,
 				character => character.Nuyen = UpgradeCost);
 			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));

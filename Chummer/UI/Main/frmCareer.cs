@@ -23103,7 +23103,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", false, false, true, true, frmPickGear.Aerodynamic);
+					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, false, true, true, frmPickGear.Aerodynamic);
 					objGear.Quantity = frmPickGear.SelectedQty;
 
 					objNewGear = objGear;
@@ -23116,7 +23116,7 @@ namespace Chummer
 			if (!blnNullParent)
 				objNewGear.Parent = objSelectedGear;
 
-			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, false);
+			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 
 			// Apply a markup if applicable.
 			int intCost = objNewGear.TotalCost;
