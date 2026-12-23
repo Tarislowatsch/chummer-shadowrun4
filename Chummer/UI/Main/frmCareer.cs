@@ -10265,25 +10265,7 @@ namespace Chummer
 			if (objGear.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objGear.Cost = (Convert.ToDouble(objGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objGear.Cost != "")
-					objGear.Cost = "(" + objGear.Cost + ") * 0.1";
-				if (objGear.Cost3 != "")
-					objGear.Cost3 = "(" + objGear.Cost3 + ") * 0.1";
-				if (objGear.Cost6 != "")
-					objGear.Cost6 = "(" + objGear.Cost6 + ") * 0.1";
-				if (objGear.Cost10 != "")
-					objGear.Cost10 = "(" + objGear.Cost10 + ") * 0.1";
-				if (objGear.Extra == "")
-					objGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{
@@ -10489,25 +10471,7 @@ namespace Chummer
 			if (objGear.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objGear.Cost = (Convert.ToDouble(objGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objGear.Cost != "")
-					objGear.Cost = "(" + objGear.Cost + ") * 0.1";
-				if (objGear.Cost3 != "")
-					objGear.Cost3 = "(" + objGear.Cost3 + ") * 0.1";
-				if (objGear.Cost6 != "")
-					objGear.Cost6 = "(" + objGear.Cost6 + ") * 0.1";
-				if (objGear.Cost10 != "")
-					objGear.Cost10 = "(" + objGear.Cost10 + ") * 0.1";
-				if (objGear.Extra == "")
-					objGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{
@@ -15765,25 +15729,7 @@ namespace Chummer
 			if (objNewGear.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objNewGear.Cost = (Convert.ToDouble(objNewGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objNewGear.Cost != "")
-					objNewGear.Cost = "(" + objNewGear.Cost + ") * 0.1";
-				if (objNewGear.Cost3 != "")
-					objNewGear.Cost3 = "(" + objNewGear.Cost3 + ") * 0.1";
-				if (objNewGear.Cost6 != "")
-					objNewGear.Cost6 = "(" + objNewGear.Cost6 + ") * 0.1";
-				if (objNewGear.Cost10 != "")
-					objNewGear.Cost10 = "(" + objNewGear.Cost10 + ") * 0.1";
-				if (objNewGear.Extra == "")
-					objNewGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objNewGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{
@@ -15954,25 +15900,7 @@ namespace Chummer
 			if (objGear.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objGear.Cost = (Convert.ToDouble(objGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objGear.Cost != "")
-					objGear.Cost = "(" + objGear.Cost + ") * 0.1";
-				if (objGear.Cost3 != "")
-					objGear.Cost3 = "(" + objGear.Cost3 + ") * 0.1";
-				if (objGear.Cost6 != "")
-					objGear.Cost6 = "(" + objGear.Cost6 + ") * 0.1";
-				if (objGear.Cost10 != "")
-					objGear.Cost10 = "(" + objGear.Cost10 + ") * 0.1";
-				if (objGear.Extra == "")
-					objGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{
@@ -16098,25 +16026,7 @@ namespace Chummer
 			if (objNewGear.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objNewGear.Cost = (Convert.ToDouble(objNewGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objNewGear.Cost != "")
-					objNewGear.Cost = "(" + objNewGear.Cost + ") * 0.1";
-				if (objNewGear.Cost3 != "")
-					objNewGear.Cost3 = "(" + objNewGear.Cost3 + ") * 0.1";
-				if (objNewGear.Cost6 != "")
-					objNewGear.Cost6 = "(" + objNewGear.Cost6 + ") * 0.1";
-				if (objNewGear.Cost10 != "")
-					objNewGear.Cost10 = "(" + objNewGear.Cost10 + ") * 0.1";
-				if (objNewGear.Extra == "")
-					objNewGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objNewGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{
@@ -16269,25 +16179,7 @@ namespace Chummer
 			if (objGear.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objGear.Cost = (Convert.ToDouble(objGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objGear.Cost != "")
-					objGear.Cost = "(" + objGear.Cost + ") * 0.1";
-				if (objGear.Cost3 != "")
-					objGear.Cost3 = "(" + objGear.Cost3 + ") * 0.1";
-				if (objGear.Cost6 != "")
-					objGear.Cost6 = "(" + objGear.Cost6 + ") * 0.1";
-				if (objGear.Cost10 != "")
-					objGear.Cost10 = "(" + objGear.Cost10 + ") * 0.1";
-				if (objGear.Extra == "")
-					objGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{
@@ -16549,25 +16441,7 @@ namespace Chummer
 			if (objGear.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objGear.Cost = (Convert.ToDouble(objGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objGear.Cost != "")
-					objGear.Cost = "(" + objGear.Cost + ") * 0.1";
-				if (objGear.Cost3 != "")
-					objGear.Cost3 = "(" + objGear.Cost3 + ") * 0.1";
-				if (objGear.Cost6 != "")
-					objGear.Cost6 = "(" + objGear.Cost6 + ") * 0.1";
-				if (objGear.Cost10 != "")
-					objGear.Cost10 = "(" + objGear.Cost10 + ") * 0.1";
-				if (objGear.Extra == "")
-					objGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{
@@ -16692,25 +16566,7 @@ namespace Chummer
 			if (objNewGear.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objNewGear.Cost = (Convert.ToDouble(objNewGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objNewGear.Cost != "")
-					objNewGear.Cost = "(" + objNewGear.Cost + ") * 0.1";
-				if (objNewGear.Cost3 != "")
-					objNewGear.Cost3 = "(" + objNewGear.Cost3 + ") * 0.1";
-				if (objNewGear.Cost6 != "")
-					objNewGear.Cost6 = "(" + objNewGear.Cost6 + ") * 0.1";
-				if (objNewGear.Cost10 != "")
-					objNewGear.Cost10 = "(" + objNewGear.Cost10 + ") * 0.1";
-				if (objNewGear.Extra == "")
-					objNewGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objNewGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
 			{
@@ -22935,26 +22791,7 @@ namespace Chummer
 			if (objNewGear.InternalId == Guid.Empty.ToString())
 				return false;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objNewGear.Cost = (Convert.ToDouble(objNewGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
-
-			// Reduce the cost to 10% for Hacked programs.
-			if (frmPickGear.Hacked)
-			{
-				if (objNewGear.Cost != "")
-					objNewGear.Cost = "(" + objNewGear.Cost + ") * 0.1";
-				if (objNewGear.Cost3 != "")
-					objNewGear.Cost3 = "(" + objNewGear.Cost3 + ") * 0.1";
-				if (objNewGear.Cost6 != "")
-					objNewGear.Cost6 = "(" + objNewGear.Cost6 + ") * 0.1";
-				if (objNewGear.Cost10 != "")
-					objNewGear.Cost10 = "(" + objNewGear.Cost10 + ") * 0.1";
-				if (objNewGear.Extra == "")
-					objNewGear.Extra = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-				else
-					objNewGear.Extra += ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
-			}
+			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 
 			int intCost = 0;
 			if (objNewGear.Cost.Contains("Gear Cost"))
@@ -23279,9 +23116,7 @@ namespace Chummer
 			if (!blnNullParent)
 				objNewGear.Parent = objSelectedGear;
 
-			// Reduce the cost for Do It Yourself components.
-			if (frmPickGear.DoItYourself)
-				objNewGear.Cost = (Convert.ToDouble(objNewGear.Cost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
+			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, false);
 
 			// Apply a markup if applicable.
 			int intCost = objNewGear.TotalCost;
