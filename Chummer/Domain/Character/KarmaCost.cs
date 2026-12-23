@@ -39,7 +39,7 @@
 		public int Skill(Skill objSkill)
 		{
 			int intCost = objSkill.KnowledgeSkill ? KnowledgeSkill(objSkill) : ActiveSkill(objSkill);
-			if (DoubledByTrait(objSkill.SkillCategory))
+			if (objSkill.CostsDoubleByTrait)
 				intCost *= 2;
 			if (objSkill.KnowledgeSkill && objSkill.Rating == 0 && objSkill.SkillCategory == "Language"
 				&& _objImprovementManager.ValueOf(Improvement.ImprovementType.AdeptLinguistics) > 0)
@@ -82,13 +82,6 @@
 			if (objSkill.Rating == 0)
 				return _objOptions.KarmaNewKnowledgeSkill;
 			return (objSkill.Rating + 1) * _objOptions.KarmaImproveKnowledgeSkill;
-		}
-
-		private bool DoubledByTrait(string strCategory)
-		{
-			return (_objCharacter.Uneducated && (strCategory == "Technical Active" || strCategory == "Academic" || strCategory == "Professional"))
-				|| (_objCharacter.Uncouth && strCategory == "Social Active")
-				|| (_objCharacter.Infirm && strCategory == "Physical Active");
 		}
 	}
 }

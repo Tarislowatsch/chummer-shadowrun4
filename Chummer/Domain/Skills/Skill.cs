@@ -814,18 +814,33 @@ namespace Chummer
 
 		#region Methods
 		/// <summary>
+		/// Whether Uneducated, Uncouth or Infirm double what the skill costs.
+		/// </summary>
+		public bool CostsDoubleByTrait
+		{
+			get
+			{
+				return (_objCharacter.Uneducated && (_strSkillCategory == "Technical Active" || _strSkillCategory == "Academic" || _strSkillCategory == "Professional"))
+					|| (_objCharacter.Uncouth && _strSkillCategory == "Social Active")
+					|| (_objCharacter.Infirm && _strSkillCategory == "Physical Active");
+			}
+		}
+
+		/// <summary>
 		/// Calculate the amount of BP/Karma spent on the Skill.
 		/// </summary>
 		private int CalculatedBP()
 		{
 			int intBP = 0;
+			// The print prices a knowledge skill like an active one, without its trait rule.
+			bool blnDoubled = !_blnKnowledgeSkill && CostsDoubleByTrait;
 
 			if (_intRating > 0 && !_blnIsGrouped)
 			{
 				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				{
 					// Each Skill Rating costs 4 BP (only look at Skills that are not part of a Skill Group). (doubled if Uneducated and Technical Active, Uncouth and Social Active, or Inform and Physical Active)
-					if ((_objCharacter.Uneducated && _strSkillCategory == "Technical Active") || (_objCharacter.Uncouth && _strSkillCategory == "Social Active") || (_objCharacter.Infirm && _strSkillCategory == "Physical Active"))
+					if (blnDoubled)
 					{
 						intBP += (_intRating * _objCharacter.Options.BPActiveSkill) * 2;
 						// BP cost is doubled when increasing a Skill's Rating above 6.
@@ -844,13 +859,13 @@ namespace Chummer
 				{
 					// The first point in a Skill costs KarmaNewActiveSkill.
 					// Each additional beyond 1 costs i x KarmaImproveActiveSkill.
-					if ((_objCharacter.Uneducated && _strSkillCategory == "Technical Active") || (_objCharacter.Uncouth && _strSkillCategory == "Social Active") || (_objCharacter.Infirm && _strSkillCategory == "Physical Active"))
+					if (blnDoubled)
 						intBP += _objCharacter.Options.KarmaNewActiveSkill * 2;
 					else
 						intBP += _objCharacter.Options.KarmaNewActiveSkill;
 					for (int i = 2; i <= _intRating; i++)
 					{
-						if ((_objCharacter.Uneducated && _strSkillCategory == "Technical Active") || (_objCharacter.Uncouth && _strSkillCategory == "Social Active") || (_objCharacter.Infirm && _strSkillCategory == "Physical Active"))
+						if (blnDoubled)
 						{
 							intBP += (i * _objCharacter.Options.KarmaImproveActiveSkill * 2);
 							// Karma cost is doubled when increasing a Skill's Rating above 6.
