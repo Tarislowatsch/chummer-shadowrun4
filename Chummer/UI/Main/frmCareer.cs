@@ -3766,7 +3766,7 @@ namespace Chummer
 
 			if (!ConfirmBreakSkillGroup(objSkillControl))
 				return;
-			BreakSkillGroup(objSkillControl);
+			BreakSkillGroup(objSkillControl.SkillGroup);
 
 			// Create the Karma Expense.
 			ExpenseLogEntry objExpense = new ExpenseLogEntry();
@@ -3801,27 +3801,29 @@ namespace Chummer
 		{
 			if (!objSkillControl.IsGrouped)
 				return true;
-			SkillGroupControl objGroupControl = panSkillGroups.Controls.OfType<SkillGroupControl>()
-				.FirstOrDefault(objControl => objControl.GroupName == objSkillControl.SkillGroup);
+			SkillGroupControl objGroupControl = GroupControl(objSkillControl.SkillGroup);
 			string strGroup = objGroupControl == null ? objSkillControl.SkillGroup : objGroupControl.SkillGroupObject.DisplayName;
 			return MessageBox.Show(LanguageManager.Instance.GetString("Message_BreakSkillGroup").Replace("{0}", strGroup), LanguageManager.Instance.GetString("MessageTitle_BreakSkillGroup"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.No;
 		}
 
 		// - a skill raised on its own breaks its group, grouped or not
 		// - group mates keep their ratings: objGroup_RatingChanged holds them at the group rating
-		private void BreakSkillGroup(SkillControl objSkillControl)
+		private void BreakSkillGroup(string strSkillGroup)
 		{
-			string strSkillGroup = objSkillControl.SkillGroup;
-			foreach (SkillGroupControl objGroupControl in panSkillGroups.Controls)
-			{
-				if (objGroupControl.GroupName == strSkillGroup)
-					objGroupControl.Broken = true;
-			}
+			SkillGroupControl objGroupControl = GroupControl(strSkillGroup);
+			if (objGroupControl != null)
+				objGroupControl.Broken = true;
 			foreach (SkillControl objControl in panActiveSkills.Controls)
 			{
 				if (objControl.IsGrouped && objControl.SkillGroup == strSkillGroup)
 					objControl.IsGrouped = false;
 			}
+		}
+
+		private SkillGroupControl GroupControl(string strSkillGroup)
+		{
+			return panSkillGroups.Controls.OfType<SkillGroupControl>()
+				.FirstOrDefault(objControl => objControl.GroupName == strSkillGroup);
 		}
 
 		// A group fits at one rating up to its maximum, without a specialization.
@@ -3853,20 +3855,12 @@ namespace Chummer
 		// - a group that no longer fits breaks again: the undone raise may have regrouped it
 		private void UpdateSkillGroupAfterUndo(string strSkillGroup)
 		{
-			SkillGroupControl objGroupControl = panSkillGroups.Controls.OfType<SkillGroupControl>()
-				.FirstOrDefault(objControl => objControl.GroupName == strSkillGroup);
+			SkillGroupControl objGroupControl = GroupControl(strSkillGroup);
 			if (objGroupControl == null)
 				return;
 			int? intRating = FittingGroupRating(objGroupControl);
 			if (!intRating.HasValue)
-			{
-				objGroupControl.Broken = true;
-				foreach (SkillControl objControl in panActiveSkills.Controls)
-				{
-					if (objControl.SkillGroup == strSkillGroup)
-						objControl.IsGrouped = false;
-				}
-			}
+				BreakSkillGroup(strSkillGroup);
 			else if (intRating == 0 || _objOptions.AllowSkillRegrouping)
 			{
 				objGroupControl.Broken = false;
@@ -3950,7 +3944,7 @@ namespace Chummer
 				_blnSkipRefresh = false;
 				return;
 			}
-			BreakSkillGroup(objSkillControl);
+			BreakSkillGroup(objSkillControl.SkillGroup);
 
 			// Create the Karma Expense.
 			ExpenseLogEntry objExpense = new ExpenseLogEntry();
