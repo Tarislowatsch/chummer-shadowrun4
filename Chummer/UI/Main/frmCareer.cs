@@ -3793,14 +3793,15 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
-		// Only a grouped skill asks: its group has a control.
+		// A saved grouped skill can lack its group: the question names the group as saved then.
 		private bool ConfirmBreakSkillGroup(SkillControl objSkillControl)
 		{
 			if (!objSkillControl.IsGrouped)
 				return true;
-			SkillGroup objSkillGroup = panSkillGroups.Controls.OfType<SkillGroupControl>()
-				.First(objControl => objControl.GroupName == objSkillControl.SkillGroup).SkillGroupObject;
-			return MessageBox.Show(LanguageManager.Instance.GetString("Message_BreakSkillGroup").Replace("{0}", objSkillGroup.DisplayName), LanguageManager.Instance.GetString("MessageTitle_BreakSkillGroup"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.No;
+			SkillGroupControl objGroupControl = panSkillGroups.Controls.OfType<SkillGroupControl>()
+				.FirstOrDefault(objControl => objControl.GroupName == objSkillControl.SkillGroup);
+			string strGroup = objGroupControl == null ? objSkillControl.SkillGroup : objGroupControl.SkillGroupObject.DisplayName;
+			return MessageBox.Show(LanguageManager.Instance.GetString("Message_BreakSkillGroup").Replace("{0}", strGroup), LanguageManager.Instance.GetString("MessageTitle_BreakSkillGroup"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.No;
 		}
 
 		// - a skill raised on its own breaks its group, grouped or not

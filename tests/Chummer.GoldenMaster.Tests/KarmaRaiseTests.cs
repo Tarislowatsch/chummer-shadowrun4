@@ -336,11 +336,13 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaExpenseType.SkillSpec, "Computer", "MessageTitle_BreakSkillGroup");
 		}
 
-		// The break question names the group, for a raise and a specialization alike.
+		// - the break question names the group, for a raise and a specialization alike
+		// - a group without a control is named as saved
 		[Theory]
-		[InlineData(false)]
-		[InlineData(true)]
-		public void TheBreakQuestionNamesTheGroup(bool specialize)
+		[InlineData(false, false)]
+		[InlineData(true, false)]
+		[InlineData(false, true)]
+		public void TheBreakQuestionNamesTheGroup(bool specialize, bool groupMissing)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(Technomancer, (form, character) =>
 			{
@@ -355,6 +357,8 @@ namespace Chummer.GoldenMaster.Tests
 				SetRates(character.Options);
 				character.Karma = 1000;
 				Prepare(character, Setup.None);
+				if (groupMissing)
+					character.SkillGroups.RemoveAll(group => group.Name == "Electronics");
 			}, new[] { FormHost.IDYES });
 
 			string question = Title("Message_BreakSkillGroup").Replace("{0}", "Electronics").Split('\n')[0];
