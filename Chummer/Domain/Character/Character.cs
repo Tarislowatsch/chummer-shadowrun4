@@ -3116,6 +3116,16 @@ namespace Chummer
 		#endregion
 
 		#region Attributes
+		// A free spirit's MAG is the metatype maximum of its other attributes.
+		public void FollowFreeSpiritMaxima()
+		{
+			if (Metatype != "Free Spirit")
+				return;
+			foreach (Attribute objAttribute in new[] { _attBOD, _attAGI, _attREA, _attSTR, _attCHA,
+				_attINT, _attLOG, _attWIL, _attEDG, _attESS })
+				objAttribute.MetatypeMaximum = _attMAG.Value;
+		}
+
 		/// <summary>
 		/// Get an Attribute by its name.
 		/// </summary>

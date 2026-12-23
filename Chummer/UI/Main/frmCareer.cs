@@ -3938,21 +3938,7 @@ namespace Chummer
 
 			_objCharacter.MAG.Value += 1;
 			nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-
-			if (_objCharacter.Metatype == "Free Spirit")
-			{
-				// MAG determines the Metatype Maximum for Free Spirit, so change the Metatype Maximum for all other Attributes.
-				_objCharacter.BOD.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.AGI.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.REA.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.STR.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.CHA.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.INT.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.LOG.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.WIL.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.EDG.MetatypeMaximum = _objCharacter.MAG.Value;
-				_objCharacter.ESS.MetatypeMaximum = _objCharacter.MAG.Value;
-			}
+			_objCharacter.FollowFreeSpiritMaxima();
 
 			UpdateCharacterInfo();
 
@@ -4155,42 +4141,63 @@ namespace Chummer
 
 			objSkillControl.SkillRating += 1;
 
-			// If the option to re-group Skill Groups is enabled, run through the Skill Groups and see if they can be re-enabled.
 			if (_objOptions.AllowSkillRegrouping)
-			{
-				foreach (SkillGroupControl objSkillGroupControl in panSkillGroups.Controls)
-				{
-					bool blnBroken = false;
-					int intRating = -1;
-					if (objSkillGroupControl.Broken)
-					{
-						foreach (SkillControl objControl in panActiveSkills.Controls)
-						{
-							if (objControl.SkillGroup == objSkillGroupControl.GroupName)
-							{
-								if (objControl.SkillRating > 5)
-									blnBroken = true;
-								if (intRating == -1)
-									intRating = objControl.SkillRating;
-								if (objControl.SkillRating != intRating)
-									blnBroken = true;
-								if (objControl.SkillSpec != string.Empty)
-									blnBroken = true;
-							}
-						}
-						if (!blnBroken)
-						{
-							objSkillGroupControl.Broken = false;
-							objSkillGroupControl.GroupRating = intRating;
-						}
-					}
-				}
-			}
+				RegroupSkillGroups();
 
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
+
+		// A group fits at one rating up to its maximum, without a specialization.
+		private int? FittingGroupRating(SkillGroupControl objGroupControl)
+		{
+			SkillControl[] objMembers = panActiveSkills.Controls.OfType<SkillControl>()
+				.Where(objControl => objControl.SkillGroup == objGroupControl.GroupName).ToArray();
+			int[] intRatings = objMembers.Select(objControl => objControl.SkillRating).Distinct().ToArray();
+			if (intRatings.Length != 1 || intRatings[0] > objGroupControl.GroupRatingMaximum
+				|| objMembers.Any(objControl => objControl.SkillSpec != string.Empty))
+				return null;
+			return intRatings[0];
+		}
+
+		private void RegroupSkillGroups()
+		{
+			foreach (SkillGroupControl objSkillGroupControl in panSkillGroups.Controls)
+			{
+				int? intRating = FittingGroupRating(objSkillGroupControl);
+				if (objSkillGroupControl.Broken && intRating.HasValue)
+				{
+					objSkillGroupControl.Broken = false;
+					objSkillGroupControl.GroupRating = intRating.Value;
+				}
+			}
+		}
+
+		// - a fitting group returns: at rating 0 always, above only with the regrouping option
+		// - a group that no longer fits breaks again: the undone raise may have regrouped it
+		private void UpdateSkillGroupAfterUndo(string strSkillGroup)
+		{
+			SkillGroupControl objGroupControl = panSkillGroups.Controls.OfType<SkillGroupControl>()
+				.FirstOrDefault(objControl => objControl.GroupName == strSkillGroup);
+			if (objGroupControl == null)
+				return;
+			int? intRating = FittingGroupRating(objGroupControl);
+			if (!intRating.HasValue)
+			{
+				objGroupControl.Broken = true;
+				foreach (SkillControl objControl in panActiveSkills.Controls)
+				{
+					if (objControl.SkillGroup == strSkillGroup)
+						objControl.IsGrouped = false;
+				}
+			}
+			else if (intRating == 0 || _objOptions.AllowSkillRegrouping)
+			{
+				objGroupControl.Broken = false;
+				objGroupControl.GroupRating = intRating.Value;
+			}
 		}
 
 		// - exotic skills share a name: the specialization tells them apart
@@ -4339,41 +4346,13 @@ namespace Chummer
 
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateKarma(KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
+			objUndo.Extra = objSkillControl.OldSpecialization;
 			objExpense.Undo = objUndo;
 
 			_objCharacter.Karma -= intKarmaCost;
 
-			// If the option to re-group Skill Groups is enabled, run through the Skill Groups and see if they can be re-enabled.
 			if (_objOptions.AllowSkillRegrouping)
-			{
-				foreach (SkillGroupControl objSkillGroupControl in panSkillGroups.Controls)
-				{
-					bool blnBroken = false;
-					int intRating = -1;
-					if (objSkillGroupControl.Broken)
-					{
-						foreach (SkillControl objControl in panActiveSkills.Controls)
-						{
-							if (objControl.SkillGroup == objSkillGroupControl.GroupName)
-							{
-								if (objControl.SkillRating > 5)
-									blnBroken = true;
-								if (intRating == -1)
-									intRating = objControl.SkillRating;
-								if (objControl.SkillRating != intRating)
-									blnBroken = true;
-								if (objControl.SkillSpec != string.Empty)
-									blnBroken = true;
-							}
-						}
-						if (!blnBroken)
-						{
-							objSkillGroupControl.Broken = false;
-							objSkillGroupControl.GroupRating = intRating;
-						}
-					}
-				}
-			}
+				RegroupSkillGroups();
 
 			_blnSkipRefresh = false;
 
@@ -13214,7 +13193,10 @@ namespace Chummer
 				case KarmaExpenseType.ImproveAttribute:
 					_objCharacter.GetAttribute(objEntry.Undo.ObjectId).Value -= 1;
 					if (_objCharacter.GetAttribute(objEntry.Undo.ObjectId).Abbrev == "MAG")
+					{
 						nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
+						_objCharacter.FollowFreeSpiritMaxima();
+					}
 					break;
 				case KarmaExpenseType.AddQuality:
 					// Locate the Quality that was added.
@@ -13305,7 +13287,8 @@ namespace Chummer
 					{
 						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
 						{
-							objSkillControl.SkillSpec = "";
+							objSkillControl.SkillSpec = objEntry.Undo.Extra;
+							UpdateSkillGroupAfterUndo(objSkillControl.SkillGroup);
 							break;
 						}
 					}
@@ -13313,7 +13296,7 @@ namespace Chummer
 					{
 						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
 						{
-							objSkillControl.SkillSpec = "";
+							objSkillControl.SkillSpec = objEntry.Undo.Extra;
 							break;
 						}
 					}
@@ -13332,13 +13315,11 @@ namespace Chummer
 				case KarmaExpenseType.ImproveSkill:
 					// Locate the Skill that was affected.
 					string strSkillGroup = "";
-					int intRating = 0;
 					foreach (SkillControl objSkillControl in panActiveSkills.Controls)
 					{
 						if (UndoName(objSkillControl) == objEntry.Undo.ObjectId)
 						{
 							objSkillControl.SkillRating--;
-							intRating = objSkillControl.SkillRating;
 							strSkillGroup = objSkillControl.SkillGroup;
 							break;
 						}
@@ -13352,36 +13333,7 @@ namespace Chummer
 						}
 					}
 
-					// Look at the Skill Group the Skill is associated with. If the option to allow Skill Groups to be re-created is enabled and all Skills have the same Rating, or if all of the Skills
-					// have Rating 0, then re-enable the Group.
-					if (strSkillGroup != string.Empty)
-					{
-						bool blnAllRatingsMatch = true;
-						foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-						{
-							if (objSkillControl.SkillGroup == strSkillGroup)
-							{
-								if (objSkillControl.SkillRating != intRating)
-									blnAllRatingsMatch = false;
-							}
-						}
-
-						if (blnAllRatingsMatch && (intRating == 0 || _objOptions.AllowSkillRegrouping))
-						{
-							// All of the Ratings match and we're allow to re-create the Skill Group, so re-enable the Skill Group's Improve button.
-							foreach (SkillGroupControl objGroupControl in panSkillGroups.Controls)
-							{
-								if (objGroupControl.GroupName == strSkillGroup)
-								{
-									objGroupControl.Broken = false;
-									objGroupControl.Enabled = true;
-									objGroupControl.IsEnabled = true;
-									objGroupControl.GroupRating = intRating;
-									break;
-								}
-							}
-						}
-					}
+					UpdateSkillGroupAfterUndo(strSkillGroup);
 					break;
 				case KarmaExpenseType.AddMetamagic:
 					// Locate the Metamagic that was affected.
