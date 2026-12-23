@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Xunit;
@@ -11,25 +10,13 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class KarmaTooltipTests
 	{
-		// - today's tooltip where it names another price than the raise books: on opening, after an undo
-		// - each entry is a measured defect
-		private static readonly Dictionary<string, int[]> Defects = new Dictionary<string, int[]>
-		{
-			{ "MAG ShownValue", new[] { 27, 27 } },
-			{ "RES ShownValue", new[] { 24, 24 } },
-			{ "MAG ShownValueWithoutLoss", new[] { 21, 21 } },
-			{ "Instruction Uncouth", new[] { 35, 35 } },
-			{ "Perception Infirm", new[] { 35, 35 } },
-			{ "English Linguistics", new[] { 0, 11 } },
-		};
-
 		[Theory]
 		[MemberData(nameof(KarmaRaiseTests.AttributeRaises), MemberType = typeof(KarmaRaiseTests))]
 		public void AnAttributeTooltip(string fixture, string name, KarmaRaiseTests.Setup setup, int price)
 		{
 			int[] shown = Prices(fixture, price, character => KarmaRaiseTests.Prepare(character, setup),
 				form => form, "cmdImprove" + name, form => FormHost.Click(form, "cmdImprove" + name + "_Click"));
-			Assert.Equal(Expected(name + " " + setup, price), shown);
+			Assert.Equal(new[] { price, price }, shown);
 		}
 
 		[Theory]
@@ -38,7 +25,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			int[] shown = Prices(fixture, price, character => KarmaRaiseTests.Prepare(character, trait, name),
 				form => KarmaRaiseTests.Active(form, name), "cmdImproveSkill", RaiseSkill(form => KarmaRaiseTests.Active(form, name)));
-			Assert.Equal(Expected(name + " " + trait, price), shown);
+			Assert.Equal(new[] { price, price }, shown);
 		}
 
 		[Theory]
@@ -48,7 +35,7 @@ namespace Chummer.GoldenMaster.Tests
 			int[] shown = Prices(KarmaRaiseTests.Magician, price, character => KarmaRaiseTests.Prepare(character, trait, name),
 				form => KarmaRaiseTests.Knowledge(form, name), "cmdImproveSkill",
 				RaiseSkill(form => KarmaRaiseTests.Knowledge(form, name)));
-			Assert.Equal(Expected(name + " " + trait, price), shown);
+			Assert.Equal(new[] { price, price }, shown);
 		}
 
 		[Theory]
@@ -58,7 +45,7 @@ namespace Chummer.GoldenMaster.Tests
 			int[] shown = Prices(KarmaRaiseTests.Magician, price, character => KarmaRaiseTests.PrepareLinguistics(character, name),
 				form => KarmaRaiseTests.Knowledge(form, name), "cmdImproveSkill",
 				RaiseSkill(form => KarmaRaiseTests.Knowledge(form, name)));
-			Assert.Equal(Expected(name + " Linguistics", price), shown);
+			Assert.Equal(new[] { price, price }, shown);
 		}
 
 		[Theory]
@@ -81,12 +68,6 @@ namespace Chummer.GoldenMaster.Tests
 				form => KarmaRaiseTests.GroupControl(form, name), "cmdImproveSkill",
 				RaiseSkill(form => KarmaRaiseTests.GroupControl(form, name)));
 			Assert.Equal(new[] { price, price }, shown);
-		}
-
-		private static int[] Expected(string key, int price)
-		{
-			int[] shown;
-			return Defects.TryGetValue(key, out shown) ? shown : new[] { price, price };
 		}
 
 		private static Action<Form> RaiseSkill(Func<Form, Control> control)
