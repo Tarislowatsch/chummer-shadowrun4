@@ -16,8 +16,8 @@ namespace Chummer.GoldenMaster.Tests
 		// - a price read from the wrong option shows
 		private const int AttributeRate = 3;
 		private const int NewSkillRate = 5;
-		private const int SkillRate = 7;
-		private const int NewKnowledgeRate = 11;
+		internal const int SkillRate = 7;
+		internal const int NewKnowledgeRate = 11;
 		private const int KnowledgeRate = 13;
 		internal const int SpecializationRate = 17;
 		private const int NewGroupRate = 19;
@@ -50,7 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ Magician, "BOD", Setup.MetatypeMinimum, 4, 12 },
 			// The metatype option leaves MAG alone.
 			{ Magician, "MAG", Setup.MetatypeMinimum, 9, 27 },
-			// - an essence loss of 2 lowers the shown value only with the option
+			// An essence loss of 2 lowers the shown value only with the option.
 			{ Magician, "MAG", Setup.EssenceLoss, 9, 27 },
 			{ Magician, "MAG", Setup.ShownValue, 7, 21 },
 			{ Technomancer, "RES", Setup.ShownValue, 6, 18 },

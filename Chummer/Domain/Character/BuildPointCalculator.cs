@@ -428,7 +428,6 @@ namespace Chummer
 				// Add the current Skill's SkillRating to the counter.
 				intPointsInKnowledgeSkills += objKnowledgeSkill.Rating;
 				
-				// The cost is double if the character is Uneducated and is an Academic or Professional Skill.
 				if (objKnowledgeSkill.CostsDoubleByTrait)
 					intPointsInKnowledgeSkills += objKnowledgeSkill.Rating;
 

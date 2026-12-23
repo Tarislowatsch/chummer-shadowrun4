@@ -47,10 +47,10 @@ namespace Chummer.GoldenMaster.Tests
 
 		// A trait or power gained in play changes the price before the next raise.
 		[Theory]
-		[InlineData("Chemistry", Change.Uneducated, false, 4, 5 * 7, 5 * 7 * 2)]
-		[InlineData("Instruction", Change.Uncouth, false, 4, 5 * 7, 5 * 7 * 2)]
-		[InlineData("Perception", Change.Infirm, false, 4, 5 * 7, 5 * 7 * 2)]
-		[InlineData("English", Change.Linguistics, true, 0, 11, 0)]
+		[InlineData("Chemistry", Change.Uneducated, false, 4, 5 * KarmaRaiseTests.SkillRate, 5 * KarmaRaiseTests.SkillRate * 2)]
+		[InlineData("Instruction", Change.Uncouth, false, 4, 5 * KarmaRaiseTests.SkillRate, 5 * KarmaRaiseTests.SkillRate * 2)]
+		[InlineData("Perception", Change.Infirm, false, 4, 5 * KarmaRaiseTests.SkillRate, 5 * KarmaRaiseTests.SkillRate * 2)]
+		[InlineData("English", Change.Linguistics, true, 0, KarmaRaiseTests.NewKnowledgeRate, 0)]
 		public void AChangedTraitUpdatesTheTooltip(string name, Change change, bool knowledge, int rating, int before, int after)
 		{
 			string[] shown = new string[2];
