@@ -3692,10 +3692,7 @@ namespace Chummer
 
 			_objCharacter.GetAttribute(strAttribute).Value += 1;
 			if (strAttribute == "MAG")
-			{
-				nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-				_objCharacter.FollowFreeSpiritMaxima();
-			}
+				FollowMagChange();
 
 			UpdateCharacterInfo();
 
@@ -3791,6 +3788,12 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
+
+		private void FollowMagChange()
+		{
+			nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
+			_objCharacter.FollowFreeSpiritMaxima();
 		}
 
 		// A saved grouped skill can lack its group: the question names the group as saved then.
@@ -12798,10 +12801,7 @@ namespace Chummer
 				case KarmaExpenseType.ImproveAttribute:
 					_objCharacter.GetAttribute(objEntry.Undo.ObjectId).Value -= 1;
 					if (_objCharacter.GetAttribute(objEntry.Undo.ObjectId).Abbrev == "MAG")
-					{
-						nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-						_objCharacter.FollowFreeSpiritMaxima();
-					}
+						FollowMagChange();
 					break;
 				case KarmaExpenseType.AddQuality:
 					// Locate the Quality that was added.
