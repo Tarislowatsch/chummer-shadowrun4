@@ -10,7 +10,7 @@ namespace Chummer.GoldenMaster.Tests
 	public class KarmaRaiseTests
 	{
 		internal const string Magician = @"Another Rainy Night\Thomas McAllister.chum";
-		private const string Technomancer =
+		internal const string Technomancer =
 			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
 		// - every rate differs from the others and from its default
 		// - a price read from the wrong option shows
@@ -582,12 +582,12 @@ namespace Chummer.GoldenMaster.Tests
 			return LanguageManager.Instance.GetString(key);
 		}
 
-		private static Skill Skill(Character character, string name)
+		internal static Skill Skill(Character character, string name)
 		{
 			return character.Skills.Single(skill => skill.Name == name);
 		}
 
-		private static SkillGroup Group(Character character, string name)
+		internal static SkillGroup Group(Character character, string name)
 		{
 			return character.SkillGroups.Single(group => group.Name == name);
 		}
