@@ -29,37 +29,40 @@ namespace Chummer.GoldenMaster.Tests
 
 		public enum Setup { None, BaseBonus, MetatypeMinimum, ShownValue, ShownValueWithoutLoss, EssenceLoss }
 
-		public static readonly TheoryData<string, string, Setup, int> AttributeRaises = new TheoryData<string, string, Setup, int>
+		// The columns after the setup: the value the raise shows next, then its price.
+		public static readonly TheoryData<string, string, Setup, int, int> AttributeRaises = new TheoryData<string, string, Setup, int, int>
 		{
-			{ Magician, "BOD", Setup.None, 12 },
-			{ Magician, "AGI", Setup.None, 15 },
-			{ Magician, "REA", Setup.None, 15 },
-			{ Magician, "STR", Setup.None, 12 },
-			{ Magician, "CHA", Setup.None, 15 },
-			{ Magician, "INT", Setup.None, 18 },
-			{ Magician, "LOG", Setup.None, 18 },
-			{ Magician, "WIL", Setup.None, 18 },
-			{ Magician, "EDG", Setup.None, 15 },
-			{ Magician, "MAG", Setup.None, 27 },
-			{ Technomancer, "RES", Setup.None, 24 },
+			{ Magician, "BOD", Setup.None, 4, 12 },
+			{ Magician, "AGI", Setup.None, 5, 15 },
+			{ Magician, "REA", Setup.None, 5, 15 },
+			{ Magician, "STR", Setup.None, 4, 12 },
+			{ Magician, "CHA", Setup.None, 5, 15 },
+			{ Magician, "INT", Setup.None, 6, 18 },
+			{ Magician, "LOG", Setup.None, 6, 18 },
+			{ Magician, "WIL", Setup.None, 6, 18 },
+			{ Magician, "EDG", Setup.None, 5, 15 },
+			{ Magician, "MAG", Setup.None, 9, 27 },
+			{ Technomancer, "RES", Setup.None, 8, 24 },
 			// A base bonus counts as part of the value.
-			{ Magician, "BOD", Setup.BaseBonus, 15 },
+			{ Magician, "BOD", Setup.BaseBonus, 5, 15 },
 			// The human EDG minimum is 2, the BOD minimum 1.
-			{ Magician, "EDG", Setup.MetatypeMinimum, 12 },
-			{ Magician, "BOD", Setup.MetatypeMinimum, 12 },
+			{ Magician, "EDG", Setup.MetatypeMinimum, 5, 12 },
+			{ Magician, "BOD", Setup.MetatypeMinimum, 4, 12 },
 			// The metatype option leaves MAG alone.
-			{ Magician, "MAG", Setup.MetatypeMinimum, 27 },
+			{ Magician, "MAG", Setup.MetatypeMinimum, 9, 27 },
 			// - an essence loss of 2 lowers the shown value only with the option
-			{ Magician, "MAG", Setup.EssenceLoss, 27 },
-			{ Magician, "MAG", Setup.ShownValue, 21 },
-			{ Technomancer, "RES", Setup.ShownValue, 18 },
-			{ Magician, "MAG", Setup.ShownValueWithoutLoss, 27 },
+			{ Magician, "MAG", Setup.EssenceLoss, 9, 27 },
+			{ Magician, "MAG", Setup.ShownValue, 7, 21 },
+			{ Technomancer, "RES", Setup.ShownValue, 6, 18 },
+			{ Magician, "MAG", Setup.ShownValueWithoutLoss, 9, 27 },
 		};
 
 		[Theory]
 		[MemberData(nameof(AttributeRaises))]
-		public void AnAttributeRaise(string fixture, string name, Setup setup, int price)
+		public void AnAttributeRaise(string fixture, string name, Setup setup, int next, int price)
 		{
+			string reason = Title("String_ExpenseAttribute") + " " + Title("String_Attribute" + name + "Short")
+				+ " " + (next - 1) + " -> " + next;
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 			{
 				int before = 0;
@@ -68,10 +71,27 @@ namespace Chummer.GoldenMaster.Tests
 					Prepare(character, setup);
 					before = character.GetAttribute(name).Value;
 				}, form => FormHost.Click(form, "cmdImprove" + name + "_Click"),
-				character => Assert.Equal(before + 1, character.GetAttribute(name).Value),
+				character =>
+				{
+					Assert.Equal(before + 1, character.GetAttribute(name).Value);
+					Assert.Equal(reason, character.ExpenseEntries.Last().Reason);
+				},
 				character => Assert.Equal(before, character.GetAttribute(name).Value),
 				KarmaExpenseType.ImproveAttribute, name);
 			}
+		}
+
+		// The magician's share of a mystic adept's MAG may grow with it.
+		[Fact]
+		public void AMagRaiseLiftsTheMysticAdeptShare()
+		{
+			decimal share = 0;
+			Spend(Magician, Outcome.Accepted, 27, character => Prepare(character, Setup.None), form =>
+			{
+				FormHost.Click(form, "cmdImproveMAG_Click");
+				share = FormHost.ControlField<NumericUpDown>(form, "nudMysticAdeptMAGMagician").Maximum;
+			}, character => Assert.Equal(character.MAG.TotalValue, share),
+			character => { }, KarmaExpenseType.ImproveAttribute, "MAG");
 		}
 
 		// - a free spirit's MAG is the maximum of every other attribute, after the undo too
@@ -148,6 +168,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Assert.Equal(6, Skill(character, "Computer").Rating);
 				Assert.All(mates, mate => Assert.Equal(5, Skill(character, mate).Rating));
+				Assert.All(mates, mate => Assert.False(Skill(character, mate).IsGrouped));
 				Assert.True(Group(character, "Electronics").Broken);
 			},
 			character =>
@@ -303,6 +324,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal("Astral", Skill(character, "Computer").Specialization);
 				Assert.All(mates.Concat(new[] { "Computer" }),
 					skill => Assert.Equal(5, Skill(character, skill).Rating));
+				Assert.All(mates, mate => Assert.False(Skill(character, mate).IsGrouped));
 				Assert.True(Group(character, "Electronics").Broken);
 			},
 			character =>

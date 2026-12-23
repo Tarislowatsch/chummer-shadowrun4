@@ -10,24 +10,12 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		[Theory]
 		[MemberData(nameof(KarmaRaiseTests.AttributeRaises), MemberType = typeof(KarmaRaiseTests))]
-		public void AnAttribute(string fixture, string name, KarmaRaiseTests.Setup setup, int price)
+		public void AnAttribute(string fixture, string name, KarmaRaiseTests.Setup setup, int next, int price)
 		{
 			Character character = Load(fixture, c => KarmaRaiseTests.Prepare(c, setup));
-			Assert.Equal(price, new KarmaCost(character).Attribute(name));
-		}
-
-		// - a base bonus counts towards the value
-		// - with the option, MAG stands at its shown value: 8 less an essence loss of 2
-		[Theory]
-		[InlineData("BOD", KarmaRaiseTests.Setup.None, 3)]
-		[InlineData("BOD", KarmaRaiseTests.Setup.BaseBonus, 4)]
-		[InlineData("MAG", KarmaRaiseTests.Setup.EssenceLoss, 8)]
-		[InlineData("MAG", KarmaRaiseTests.Setup.ShownValue, 6)]
-		[InlineData("MAG", KarmaRaiseTests.Setup.ShownValueWithoutLoss, 8)]
-		public void AnAttributeValue(string name, KarmaRaiseTests.Setup setup, int value)
-		{
-			Character character = Load(KarmaRaiseTests.Magician, c => KarmaRaiseTests.Prepare(c, setup));
-			Assert.Equal(value, new KarmaCost(character).AttributeValue(name));
+			KarmaCost cost = new KarmaCost(character);
+			Assert.Equal(next - 1, cost.AttributeValue(name));
+			Assert.Equal(price, cost.Attribute(name));
 		}
 
 		[Theory]

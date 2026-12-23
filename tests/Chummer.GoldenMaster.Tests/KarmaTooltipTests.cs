@@ -11,10 +11,9 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		[Theory]
 		[MemberData(nameof(KarmaRaiseTests.AttributeRaises), MemberType = typeof(KarmaRaiseTests))]
-		public void AnAttributeTooltip(string fixture, string name, KarmaRaiseTests.Setup setup, int price)
+		public void AnAttributeTooltip(string fixture, string name, KarmaRaiseTests.Setup setup, int next, int price)
 		{
-			Check(fixture, price, character => KarmaRaiseTests.Prepare(character, setup),
-				character => new KarmaCost(character).AttributeValue(name) + 1,
+			Check(fixture, price, character => KarmaRaiseTests.Prepare(character, setup), character => next,
 				form => form, "cmdImprove" + name, form => FormHost.Click(form, "cmdImprove" + name + "_Click"));
 		}
 
