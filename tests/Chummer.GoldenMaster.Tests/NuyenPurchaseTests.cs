@@ -17,7 +17,9 @@ namespace Chummer.GoldenMaster.Tests
 		private const int ForbiddenFactor = 5;
 		private const int Markup = 10;
 		private const int RetrofitPercent = 30;
+		private const int RetrofitPrice = 405;
 		private const int LifestyleCost = 1000;
+		private const int LifestyleMonths = 1;
 		private const string Suite = "Saeder-Krupp Signifier Prime Basic";
 
 		// - NotEnoughNuyen holds one nuyen less than the price
@@ -238,7 +240,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "VehicleRetrofit", new Purchase {
 				Setup = new[] { Buy("cmdAddVehicle_Click", Watcher), Select("treVehicles",
 					c => c.Vehicles.Last().Mods.Single(mod => mod.Name == "Obsolescent").InternalId) },
-				Step = Buy("cmdDeleteVehicle_Click", Percent), Outcomes = NoFreeBox, Price = 405,
+				Step = Buy("cmdDeleteVehicle_Click", Percent), Outcomes = NoFreeBox, Price = RetrofitPrice,
 				Keys = c => Ids(c.Vehicles.SelectMany(v => v.Mods)), Booked = Retrofitted,
 				Reason = (c, id) => Title("String_ExpenseVehicleRetrofit")
 					.Replace("{0}", c.Vehicles.Last().DisplayName) } },
@@ -246,10 +248,14 @@ namespace Chummer.GoldenMaster.Tests
 			{ "LifestyleMonth", new Purchase {
 				Setup = new[] { Select("treLifestyles", c => c.Lifestyles.First().InternalId) },
 				Step = new Step { Handler = "cmdIncreaseLifestyleMonths_Click" }, Outcomes = NoFreeBox,
-				Prepare = c => c.Lifestyles.First().Cost = LifestyleCost,
+				Prepare = c => { c.Lifestyles.First().Cost = LifestyleCost;
+					c.Lifestyles.First().Months = LifestyleMonths; },
 				Type = NuyenExpenseType.IncreaseLifestyle, Price = LifestyleCost,
 				Keys = c => c.Lifestyles.Select(l => l.Name + " " + l.Months),
-				Booked = (c, added) => { Assert.Single(added); return c.Lifestyles.First().Name; },
+				Booked = (c, added) => {
+					string key = c.Lifestyles.First().Name + " " + (LifestyleMonths + 1);
+					Assert.Equal(key, Assert.Single(added));
+					return c.Lifestyles.First().Name; },
 				Reason = (c, id) => Title("String_ExpenseLifestyle") + " "
 					+ c.Lifestyles.First().DisplayNameShort } },
 		};
@@ -358,7 +364,9 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			string id = Assert.Single(added);
 			List<VehicleMod> mods = character.Vehicles.Last().Mods;
-			Assert.Equal("Retrofit", mods.Single(mod => mod.InternalId == id).Name);
+			VehicleMod retrofit = mods.Single(mod => mod.InternalId == id);
+			Assert.Equal("Retrofit", retrofit.Name);
+			Assert.Equal(RetrofitPrice.ToString(), retrofit.Cost);
 			Assert.DoesNotContain(mods, mod => mod.Name == "Obsolescent");
 			return null;
 		}
