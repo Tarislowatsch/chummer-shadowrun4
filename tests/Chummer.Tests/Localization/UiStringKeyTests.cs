@@ -19,11 +19,11 @@ namespace Chummer.Tests.Localization
 			Assert.True(literal >= 2500, "Only " + literal + " literal GetString calls found.");
 		}
 
-		// - 28 calls in the 8 forms of UiStringKeys.ComposedForms
+		// - 29 calls in the 8 forms of UiStringKeys.ComposedForms
 		[Fact]
 		public void UiStringCallsFindsEveryComposedCall()
 		{
-			Assert.Equal(28, UiStringKeys.AllCalls.Count(call => UiStringKeys.LiteralKey(call.Argument) == null
+			Assert.Equal(29, UiStringKeys.AllCalls.Count(call => UiStringKeys.LiteralKey(call.Argument) == null
 				&& !UiStringKeys.IsTagLookup(call.Argument)));
 		}
 
