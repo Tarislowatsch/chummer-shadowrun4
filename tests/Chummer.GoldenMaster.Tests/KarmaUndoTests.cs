@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -17,6 +18,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int Karma = 200;
 		private const string Ungrouped = "Perception";
 		private const string Exotic = "Exotic Melee Weapon";
+		private const string Stacked = @"constructed\Thomas McAllister (stacked focus).chum";
 
 		// Two exotic skills of one name: only the specialization tells them apart.
 		[Theory]
@@ -94,7 +96,206 @@ namespace Chummer.GoldenMaster.Tests
 			}, (form, character) =>
 			{
 				Assert.DoesNotContain(metamagic, character.Metamagics.Select(entry => entry.Name));
-			}, metamagic);
+			}, dialog => FormHost.Confirm<frmSelectMetamagic>(dialog,
+				() => Choose(dialog, "lstMetamagic", metamagic)));
+		}
+
+		// Biowire grants its grade: the undone submersion lowers the bonus with it.
+		[Fact]
+		public void AnUndoneGradeLowersAnEchoThatFollowsIt()
+		{
+			Undo(Technomancer, character =>
+			{
+				XmlNode echo = Data("echoes.xml", "/chummer/echoes/echo", "Biowire");
+				Metamagic biowire = new Metamagic(character);
+				biowire.Create(echo, character, new TreeNode(), Improvement.ImprovementSource.Echo);
+				character.Metamagics.Add(biowire);
+				Follow(character, biowire);
+			}, form => FormHost.Click(form, "cmdImproveInitiation_Click"),
+			(form, character) => { });
+		}
+
+		// Its natural weapon goes with it.
+		[Fact]
+		public void AnUndoneQualityTakesItsWeaponAlong()
+		{
+			string[] weapons = null;
+			Undo(Magician, character => weapons = character.Weapons.Select(weapon => weapon.Name).ToArray(),
+				form =>
+				{
+					FormHost.Click(form, "cmdAddQuality_Click");
+					Assert.Contains("Goring Horns", Of(form).Weapons.Select(weapon => weapon.Name));
+				}, (form, character) =>
+				{
+					Assert.DoesNotContain("Goring Horns", character.Qualities.Select(quality => quality.Name));
+					Assert.Equal(weapons, character.Weapons.Select(weapon => weapon.Name));
+				}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
+					() => Choose(dialog, "lstQualities", "Goring Horns")));
+		}
+
+		// Rituals hang on the last node of the tree.
+		[Theory]
+		[InlineData("Manabolt")]
+		public void AnUndoneSpellIsForgotten(string name)
+		{
+			Undo(Magician, character => character.Spells.Clear(), form =>
+			{
+				FormHost.Click(form, "cmdAddSpell_Click");
+				Assert.Equal(name, Of(form).Spells.Single().Name);
+			}, (form, character) => Assert.Empty(character.Spells),
+			dialog => FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name)));
+		}
+
+		// - a translated tree shows another text than the name the undo entry holds
+		// - an advantage picked since the purchase goes with its art
+		[Theory]
+		[InlineData(false, false)]
+		public void AnUndoneMartialArtIsForgotten(bool translated, bool advantage)
+		{
+			Undo(Magician, character => character.MartialArts.Clear(), form =>
+			{
+				FormHost.Click(form, "cmdAddMartialArt_Click");
+				MartialArt art = Of(form).MartialArts.Single();
+				if (translated)
+					Node(form, "treMartialArts", art.Name).Text = "Translated";
+				if (advantage)
+					AddAdvantage(Of(form), art);
+			}, (form, character) => Assert.Empty(character.MartialArts),
+			dialog => FormHost.Confirm<frmSelectMartialArt>(dialog,
+				() => Choose(dialog, "lstMartialArts", "Arnis De Mano")));
+		}
+
+		[Fact]
+		public void AnUndoneMartialArtRaiseDropsBack()
+		{
+			Undo(Magician, character => AddMartialArt(character, 1), form =>
+			{
+				Pick(form, "treMartialArts", "Arnis De Mano");
+				FormHost.Click(form, "cmdImproveMartialArtsRating_Click");
+				Assert.Equal(2, Of(form).MartialArts.Single().Rating);
+			}, (form, character) =>
+			{
+				Assert.Equal(1, character.MartialArts.Single().Rating);
+				Assert.Equal("1", FormHost.ControlField<Label>(form, "lblMartialArtsRating").Text);
+			});
+		}
+
+		[Fact]
+		public void AnUndoneManeuverIsForgotten()
+		{
+			Undo(Magician, character =>
+			{
+				AddMartialArt(character, 1);
+				character.MartialArtManeuvers.Clear();
+			}, form =>
+			{
+				FormHost.Click(form, "cmdAddManeuver_Click");
+				Assert.Equal("Clinch", Of(form).MartialArtManeuvers.Single().Name);
+			}, (form, character) => Assert.Empty(character.MartialArtManeuvers),
+			dialog => FormHost.Confirm<frmSelectMartialArtManeuver>(dialog,
+				() => Choose(dialog, "lstManeuvers", "Clinch")));
+		}
+
+		// Its bonus goes with it.
+		[Fact]
+		public void AnUndoneComplexFormIsForgotten()
+		{
+			Undo(Technomancer, character => character.TechPrograms.Clear(), form =>
+			{
+				FormHost.Click(form, "cmdAddComplexForm_Click");
+				Assert.Equal("Empathy Software", Of(form).TechPrograms.Single().Name);
+			}, (form, character) => Assert.Empty(character.TechPrograms),
+			dialog => FormHost.Confirm<frmSelectProgram>(dialog,
+				() => Pick(dialog, "trePrograms", "Empathy Software")));
+		}
+
+		[Fact]
+		public void AnUndoneComplexFormOptionIsForgotten()
+		{
+			Undo(Technomancer, character => AddComplexForm(character, false), form =>
+			{
+				Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
+				FormHost.Click(form, "tsAddComplexFormOption_Click");
+				Assert.Equal("Armor Piercing", Of(form).TechPrograms.Single().Options.Single().Name);
+			}, (form, character) => Assert.Empty(character.TechPrograms.Single().Options),
+			dialog => FormHost.Confirm<frmSelectProgramOption>(dialog,
+				() => Choose(dialog, "lstOptions", "Armor Piercing")));
+		}
+
+		// Unbinding takes the bonus: the undo leaves the gear itself.
+		[Fact]
+		public void AnUndoneBindingFreesTheFocus()
+		{
+			Gear focus = null;
+			int foci = 0;
+			Undo(Magician, character =>
+			{
+				focus = new Gear(character);
+				focus.Create(Data("gear.xml", "/chummer/gears/gear", "Power Focus"), character,
+					new TreeNode(), 1, new List<Weapon>(), new List<TreeNode>(), "", false, false, false);
+				character.Gear.Add(focus);
+				foci = character.Foci.Count;
+			}, form =>
+			{
+				Node(form, "treFoci", focus.InternalId).Checked = true;
+				Assert.True(focus.Bonded);
+				Assert.Equal(foci + 1, Of(form).Foci.Count);
+				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == focus.InternalId);
+			}, (form, character) =>
+			{
+				Assert.False(focus.Bonded);
+				Assert.Equal(foci, character.Foci.Count);
+				Assert.Contains(focus, character.Gear);
+			});
+		}
+
+		[Fact]
+		public void AnUndoneBindingFreesTheStackedFocus()
+		{
+			StackedFocus stack = null;
+			Undo(Stacked, character =>
+			{
+				stack = character.StackedFoci.Single();
+				stack.Gear[0].Bonus = Data("gear.xml", "/chummer/gears/gear", "Power Focus")["bonus"];
+			}, form =>
+			{
+				Node(form, "treFoci", stack.InternalId).Checked = true;
+				Assert.True(stack.Bonded);
+				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == stack.InternalId);
+			}, (form, character) =>
+			{
+				Assert.False(stack.Bonded);
+				Assert.Contains(stack, character.StackedFoci);
+			});
+		}
+
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AnUndoneGroupChangeRestoresTheMembership(bool join)
+		{
+			Undo(Magician, character => character.GroupMember = !join, form =>
+			{
+				FormHost.ControlField<CheckBox>(form, "chkJoinGroup").Checked = join;
+				Assert.Equal(join, Of(form).GroupMember);
+			}, (form, character) =>
+			{
+				Assert.Equal(!join, character.GroupMember);
+				Assert.Equal(!join, FormHost.ControlField<CheckBox>(form, "chkJoinGroup").Checked);
+			});
+		}
+
+		// The refund does not depend on what became of the purchase.
+		[Fact]
+		public void APurchaseDeletedSinceIsStillRefunded()
+		{
+			Undo(Magician, character => character.Spells.Clear(), form =>
+			{
+				FormHost.Click(form, "cmdAddSpell_Click");
+				Node(form, "treSpells", Of(form).Spells.Single().InternalId).Remove();
+				Of(form).Spells.Clear();
+			}, (form, character) => Assert.Empty(character.Spells),
+			dialog => FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", "Manabolt")));
 		}
 
 		// - a cancelled choice rolls back what its manager has not committed
@@ -122,13 +323,14 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - answers every message box with Yes: the undo asks first
-		// - the improvements must be as before the purchase
+		// - the improvements and every tree must be as before the purchase
 		private static void Undo(string fixture, Action<Character> prepare, Action<Form> raise,
-			Action<Form, Character> check, string chosen = null)
+			Action<Form, Character> check, Func<Form, bool> answer = null)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				string[] before = Improvements(character);
+				string[] trees = Trees(form);
 				raise(form);
 				Assert.True(character.Karma < Karma);
 
@@ -136,10 +338,9 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal(Karma, character.Karma);
 				Assert.Equal(before, Improvements(character));
+				Assert.Equal(trees, Trees(form));
 				check(form, character);
-			}, dialog => chosen != null && FormHost.Confirm<frmSelectMetamagic>(dialog,
-				() => FormHost.ControlField<ListBox>(dialog, "lstMetamagic").SelectedValue
-					= chosen),
+			}, answer ?? (dialog => false),
 			character =>
 			{
 				character.Options.ConfirmKarmaExpense = false;
@@ -149,6 +350,85 @@ namespace Chummer.GoldenMaster.Tests
 
 			string undo = LanguageManager.Instance.GetString("MessageTitle_UndoExpense");
 			Assert.Single(result.DialogTitles, undo);
+		}
+
+		private static Character Of(Form form)
+		{
+			return FormHost.ControlField<Character>(form, "_objCharacter");
+		}
+
+		private static XmlNode Data(string file, string path, string name)
+		{
+			return XmlManager.Instance.Load(file).SelectSingleNode(path + "[name = \"" + name + "\"]");
+		}
+
+		private static void Follow(Character character, Metamagic echo)
+		{
+			ImprovementManager manager = new ImprovementManager(character);
+			manager.RemoveImprovements(echo.SourceType, echo.InternalId);
+			manager.CreateImprovements(echo.SourceType, echo.InternalId, echo.Bonus, false,
+				character.SubmersionGrade, echo.DisplayNameShort);
+			manager.Commit();
+		}
+
+		private static void AddMartialArt(Character character, int rating)
+		{
+			MartialArt art = new MartialArt(character);
+			art.Create(Data("martialarts.xml", "/chummer/martialarts/martialart", "Arnis De Mano"),
+				new TreeNode(), character);
+			art.Rating = rating;
+			character.MartialArts.Clear();
+			character.MartialArts.Add(art);
+		}
+
+		private static void AddAdvantage(Character character, MartialArt art)
+		{
+			MartialArtAdvantage advantage = new MartialArtAdvantage(character);
+			advantage.Create(Data("martialarts.xml", "/chummer/martialarts/martialart/advantages/advantage",
+				"+1 DV on Club attacks"), character, new TreeNode());
+			art.Advantages.Add(advantage);
+			Assert.Contains(character.Improvements, entry => entry.SourceName == advantage.InternalId);
+		}
+
+		private static void AddComplexForm(Character character, bool withOption)
+		{
+			TechProgram program = new TechProgram(character);
+			program.Create(Data("programs.xml", "/chummer/programs/program", "Attack"), character, new TreeNode());
+			program.Rating = 4;
+			character.TechPrograms.Clear();
+			character.TechPrograms.Add(program);
+			if (!withOption)
+				return;
+			TechProgramOption option = new TechProgramOption(character);
+			option.Create(Data("programs.xml", "/chummer/options/option", "Armor Piercing"), character, new TreeNode());
+			option.Rating = 1;
+			program.Options.Add(option);
+		}
+
+		private static void Choose(Form dialog, string list, string name)
+		{
+			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = name;
+		}
+
+		private static void Pick(Form dialog, string tree, string tag)
+		{
+			FormHost.ControlField<TreeView>(dialog, tree).SelectedNode = Node(dialog, tree, tag);
+		}
+
+		private static TreeNode Node(Form form, string tree, string tag)
+		{
+			return FormHost.Nodes(FormHost.ControlField<TreeView>(form, tree).Nodes)
+				.Single(node => Convert.ToString(node.Tag) == tag);
+		}
+
+		// Sorted: a purchase sorts its tree.
+		private static string[] Trees(Control control)
+		{
+			TreeView tree = control as TreeView;
+			IEnumerable<string> own = tree == null ? new string[0] : FormHost.Nodes(tree.Nodes)
+				.Select(node => string.Join("|", tree.Name, node.Level, node.Tag, node.Text, node.Checked));
+			return own.Concat(control.Controls.Cast<Control>().SelectMany(Trees))
+				.OrderBy(line => line, StringComparer.Ordinal).ToArray();
 		}
 
 		internal static void UndoLastExpense(Form form, Character character)
