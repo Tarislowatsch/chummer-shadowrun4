@@ -48,7 +48,7 @@ namespace Chummer
 		/// <summary>
 		/// The Skill Group whose later raise keeps this purchase of one of its skills from being undone. Otherwise null.
 		/// </summary>
-		// - undone first, the purchase would leave skills that no longer fit: the group raise could never be undone
+		// - undone first, it would leave skills that no longer fit: the raise would be stuck
 		// - a raise that is stuck already refuses nothing: neither of the two could be undone
 		public static SkillGroup RaisedSince(Character objCharacter, ExpenseLogEntry objEntry)
 		{

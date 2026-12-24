@@ -395,7 +395,7 @@ namespace Chummer.GoldenMaster.Tests
 		internal const int IDOK = 1;
 		private const int IDCANCEL = 2;
 		internal const int IDYES = 6;
-		private const int IDNO = 7;
+		internal const int IDNO = 7;
 		private const uint SWP_NOSIZE = 0x1;
 		private const uint SWP_NOZORDER = 0x4;
 		private const uint SWP_NOACTIVATE = 0x10;

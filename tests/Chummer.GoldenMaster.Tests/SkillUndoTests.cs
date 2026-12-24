@@ -42,8 +42,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(before, Members(character));
 				Assert.True(KarmaRaiseTests.Group(character, Group).Broken);
 			});
-			Assert.Contains(Group, result.DialogTexts.Last());
-			Assert.DoesNotContain(KarmaRaiseTests.Title("Message_UndoExpense"), result.DialogTexts.Last());
+			Assert.Contains(KarmaRaiseTests.Title("Message_UndoBrokenSkillGroup").Replace("{0}", Group), result.DialogTexts.Last());
 		}
 
 		// Without the regrouping option the group is still marked as broken then.
@@ -172,6 +171,40 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(Karma, character.Karma);
 			});
 			Assert.Equal(3, result.DialogTitles.Count(title => title == KarmaRaiseTests.Title("MessageTitle_UndoExpense")));
+			Assert.Single(result.DialogTexts, text => text.Contains(
+				KarmaRaiseTests.Title("Message_UndoRaisedSkillGroup").Replace("{0}", "Conjuring")));
+		}
+
+		// The first raise binds the skills to their group: they are shown as grouped then.
+		[Fact]
+		public void TheFirstGroupRaiseGraysItsSkills()
+		{
+			Run(KarmaRaiseTests.Technomancer, character =>
+				SkillGroupRules.Restore(character, KarmaRaiseTests.Group(character, Group), 0), (form, character) =>
+			{
+				Label shown = FormHost.ControlField<Label>(KarmaRaiseTests.Active(form, Member), "lblSkillRating");
+				Assert.True(shown.Enabled);
+
+				FormHost.Click(KarmaRaiseTests.GroupControl(form, Group), "cmdImproveSkill_Click");
+
+				Assert.False(shown.Enabled);
+			});
+		}
+
+		[Fact]
+		public void ADeclinedUndoChangesNothing()
+		{
+			Run(KarmaRaiseTests.Technomancer, character => { }, (form, character) =>
+			{
+				ExpenseLogEntry raise = RaiseGroup(form, character);
+				int karma = character.Karma;
+
+				KarmaUndoTests.UndoExpense(form, raise);
+
+				Assert.Equal(karma, character.Karma);
+				Assert.Contains(raise, character.ExpenseEntries);
+				Assert.Equal(4, KarmaRaiseTests.Group(character, Group).Rating);
+			}, FormHost.IDNO);
 		}
 
 		// Losing the trait frees its groups, but not a broken one.
@@ -230,6 +263,44 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(Math.Max(rating - 1, 0), skill.Rating);
 				Assert.Equal(rating > 0, skill.IsGrouped);
 			});
+		}
+
+		// - the skills fit: only a purchase in the log can refuse
+		// - dates are saved to the second: a purchase of the same one counts as later
+		[Theory]
+		[InlineData(KarmaExpenseType.ImproveSkill, Member, null, 0, true)]
+		[InlineData(KarmaExpenseType.SkillSpec, Member, false, 1, true)]
+		[InlineData(KarmaExpenseType.ImproveSkill, Member, true, 1, false)]
+		[InlineData(KarmaExpenseType.ImproveSkill, "Perception", null, 1, false)]
+		[InlineData(KarmaExpenseType.ImproveAttribute, Member, null, 1, false)]
+		public void OnlyAPurchaseInTheGroupBreaksIt(KarmaExpenseType type, string id, bool? knowledge, int minutes, bool refused)
+		{
+			Character character = Fixtures.Load(KarmaRaiseTests.Technomancer, new RecordingMugshotStore());
+			SkillGroup group = KarmaRaiseTests.Group(character, Group);
+			SkillGroupRules.Restore(character, group, 4);
+			SkillGroupRules.Break(character, Group);
+			ExpenseLogEntry raise = Book(character, KarmaExpenseType.ImproveSkillGroup, Group, 0);
+			Book(character, type, id, minutes).Undo.Knowledge = knowledge;
+			Book(character, KarmaExpenseType.ManualAdd, "", 1).Undo = null;
+
+			Assert.Equal(refused ? group : null, KarmaUndo.BrokenSince(character, raise));
+		}
+
+		// A whole group goes down by its own rating, even with a skill that would not regroup.
+		[Fact]
+		public void AWholeGroupNeedsNoFittingSkills()
+		{
+			Character character = Fixtures.Load(KarmaRaiseTests.Technomancer, new RecordingMugshotStore());
+			SkillGroup group = KarmaRaiseTests.Group(character, Group);
+			SkillGroupRules.Restore(character, group, 4);
+			KarmaRaiseTests.Skill(character, Member).Specialization = "Old";
+			ExpenseLogEntry raise = Book(character, KarmaExpenseType.ImproveSkillGroup, Group, 0);
+
+			Assert.Null(KarmaUndo.BrokenSince(character, raise));
+			KarmaUndo.TakeBack(character, new ImprovementManager(character), raise);
+
+			Assert.Equal(3, group.Rating);
+			Assert.Equal(3, KarmaRaiseTests.Skill(character, Member).Rating);
 		}
 
 		// - an old entry does not say which skill of the name it means
@@ -392,7 +463,8 @@ namespace Chummer.GoldenMaster.Tests
 			}
 		}
 
-		private static FormHost.Result Run(string fixture, Action<Character> prepare, Action<Form, Character> act)
+		private static FormHost.Result Run(string fixture, Action<Character> prepare, Action<Form, Character> act,
+			int answer = FormHost.IDYES)
 		{
 			return FormHost.Shared.OpenChecked(fixture, act, dialog => false, character =>
 			{
@@ -403,13 +475,14 @@ namespace Chummer.GoldenMaster.Tests
 				foreach (SkillGroup group in character.SkillGroups.Where(group => group.Name == Group && group.Rating > 0))
 					SkillGroupRules.Restore(character, group, 3);
 				prepare(character);
-			}, new[] { FormHost.IDYES, FormHost.IDOK });
+			}, new[] { answer, FormHost.IDOK });
 		}
 
 		private static ExpenseLogEntry RaiseGroup(Form form, Character character)
 		{
 			FormHost.Click(KarmaRaiseTests.GroupControl(form, Group), "cmdImproveSkill_Click");
 			Assert.Equal(4, KarmaRaiseTests.Group(character, Group).Rating);
+			Assert.Equal("4", Text(KarmaRaiseTests.Active(form, Member), "lblSkillRating"));
 			return character.ExpenseEntries.Last();
 		}
 
@@ -423,6 +496,8 @@ namespace Chummer.GoldenMaster.Tests
 			}
 			else
 				KarmaRaiseTests.Specialize(member, "Astral");
+			Assert.Equal("0", Text(KarmaRaiseTests.GroupControl(form, Group), "lblGroupRating"));
+			Assert.False(KarmaRaiseTests.GroupControl(form, Group).IsEnabled);
 		}
 
 		private static string Members(Character character)
