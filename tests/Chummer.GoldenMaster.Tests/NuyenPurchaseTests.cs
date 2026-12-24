@@ -328,14 +328,67 @@ namespace Chummer.GoldenMaster.Tests
 			string item = hacked ? "Virtual Pet" : "Response 2";
 			string box = hacked ? "chkHacked" : "chkDoItYourself";
 			bool shown = false;
-			List<Func<Form, bool>> answers = Answers(purchase.Setup);
-			answers.Add(dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
+			BuyGear(mode, purchase, character => character.Nuyen = UpgradeCost, (form, character, gear) =>
+			{
+				Assert.True(shown);
+				Assert.Equal(cost, gear.TotalCost);
+				Assert.Equal(hacked ? Title("Label_SelectGear_Hacked") : "", gear.Extra);
+				TreeNode node = Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
+					.Single(candidate => gear.InternalId.Equals(candidate.Tag));
+				Assert.Equal(gear.DisplayName, node.Text);
+			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
 			{
 				EquipmentForm.Pick(dialog, "lstGear", category, item, 0, false);
 				CheckBox checkBox = FormHost.ControlField<CheckBox>(dialog, box);
 				shown = checkBox.Visible;
 				checkBox.Checked = true;
 			}));
+		}
+
+		// - Unwired gives a program its copy protection, unless it is hacked
+		// - a knowsoft also asks for a text and keeps it as an improvement
+		[Theory]
+		[InlineData("Career", false)]
+		[InlineData("Career", true)]
+		[InlineData("Creation", false)]
+		[InlineData("Creation", true)]
+		public void AnArmorPluginProgram(string mode, bool hacked)
+		{
+			const string Topic = "Street Gangs";
+			string suggested = null;
+			BuyGear(mode, Discounted["ArmorGearPlugin"], character =>
+			{
+				if (!character.Options.Books.Contains("UN"))
+					character.Options.Books.Add("UN");
+				character.Options.AutomaticCopyProtection = true;
+				character.Options.AutomaticRegistration = true;
+			}, (form, character, gear) =>
+			{
+				Assert.Equal("", suggested);
+				Assert.Equal(hacked ? Topic + ", " + Title("Label_SelectGear_Hacked") : Topic, gear.Extra);
+				Assert.Equal(hacked ? new string[0] : new[] { "Copy Protection", "Registration" },
+					gear.Children.Select(child => child.Name));
+				Improvement improvement = Assert.Single(character.Improvements,
+					candidate => candidate.SourceName == gear.InternalId);
+				Assert.Equal(Improvement.ImprovementType.Text, improvement.ImproveType);
+				Assert.Equal(Topic, improvement.ImprovedName);
+			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
+			{
+				EquipmentForm.Pick(dialog, "lstGear", "Skillsofts", "Knowsoft", 0, true);
+				FormHost.ControlField<CheckBox>(dialog, "chkHacked").Checked = hacked;
+			}), dialog => FormHost.Confirm<frmSelectText>(dialog, () =>
+			{
+				TextBox text = FormHost.ControlField<TextBox>(dialog, "txtValue");
+				suggested = text.Text;
+				text.Text = Topic;
+			}));
+		}
+
+		// Buys one gear with the purchase's handler: picks answer the dialogs after the setup.
+		private static void BuyGear(string mode, Purchase purchase, Action<Character> prepare,
+			Action<Form, Character, Gear> check, params Func<Form, bool>[] picks)
+		{
+			List<Func<Form, bool>> answers = Answers(purchase.Setup).Concat(picks).ToList();
 			int answered = 0;
 			FormHost.Result result = FormHost.Shared.OpenChecked(mode == "Career" ? Career : Creation,
 				(form, character) =>
@@ -347,16 +400,9 @@ namespace Chummer.GoldenMaster.Tests
 				Run(form, character, Buy(purchase.Step.Handler, null));
 
 				Assert.Equal(answers.Count, answered);
-				Gear gear = (Gear)Assert.Single(purchase.Items(character),
-					entity => !before.Contains(entity.InternalId));
-				Assert.True(shown);
-				Assert.Equal(cost, gear.TotalCost);
-				Assert.Equal(hacked ? Title("Label_SelectGear_Hacked") : "", gear.Extra);
-				TreeNode node = Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
-					.Single(candidate => gear.InternalId.Equals(candidate.Tag));
-				Assert.Equal(gear.DisplayName, node.Text);
-			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0,
-				character => character.Nuyen = UpgradeCost);
+				check(form, character, (Gear)Assert.Single(purchase.Items(character),
+					entity => !before.Contains(entity.InternalId)));
+			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0, prepare);
 			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
 		}
 
