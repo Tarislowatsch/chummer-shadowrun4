@@ -13793,15 +13793,16 @@ namespace Chummer
 					objFoundNode.Remove();
 					break;
 				case NuyenExpenseType.AddWeaponGear:
-					// Locate the Gear that was added.
-					WeaponAccessory objFoundAccessory = new WeaponAccessory(_objCharacter);
-					Gear objFoundAccGear = _objFunctions.FindWeaponGear(objEntry.Undo.ObjectId, _objCharacter.Weapons, out objFoundAccessory);
+					// Locate the Gear that was added, also in the Weapons of Vehicles.
+					IEnumerable<Weapon> lstVehicleWeapons = _objCharacter.Vehicles.SelectMany(objVehicle => objVehicle.Weapons.Concat(objVehicle.Mods.SelectMany(objMod => objMod.Weapons)));
+					WeaponAccessory objFoundAccessory;
+					Gear objFoundAccGear = _objFunctions.FindWeaponGear(objEntry.Undo.ObjectId, _objCharacter.Weapons.Concat(lstVehicleWeapons).ToList(), out objFoundAccessory);
 					_objFunctions.DeleteGear(objFoundAccGear, treWeapons, _objImprovementManager);
 					if (objFoundAccGear.Parent == null)
 						objFoundAccessory.Gear.Remove(objFoundAccGear);
 					else
 						objFoundAccGear.Parent.Children.Remove(objFoundAccGear);
-					TreeNode objFoundAccNode = _objFunctions.FindNode(objFoundAccGear.InternalId, treWeapons);
+					TreeNode objFoundAccNode = _objFunctions.FindNode(objFoundAccGear.InternalId, treWeapons) ?? _objFunctions.FindNode(objFoundAccGear.InternalId, treVehicles);
 					objFoundAccNode.Remove();
 					break;
 				case NuyenExpenseType.ManualAdd:

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Windows.Forms;
 using Xunit;
 
@@ -516,21 +515,20 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Empty(unanswered);
 		}
 
-		// - three of a kind: how many of them the entry notes, how many are left after the undo
-		// - gear put straight into cyberware or an accessory notes one, the undo takes all of it
-		// - null, a known defect: the undo throws, it knows no weapons of vehicles
+		// - three of a kind: how many of them the entry notes, the undo takes back all
+		// - gear put straight into cyberware or an accessory notes one
 		[Theory]
-		[InlineData("Gear", 3, 0)]
-		[InlineData("ArmorGear", 3, 0)]
-		[InlineData("VehicleGear", 3, 0)]
-		[InlineData("VehicleSensorPlugin", 3, 0)]
-		[InlineData("CyberwareGear", 1, 0)]
-		[InlineData("CyberwareGearPlugin", 3, 0)]
-		[InlineData("WeaponAccessoryGear", 1, 0)]
-		[InlineData("WeaponAccessoryGearPlugin", 3, 0)]
-		[InlineData("VehicleWeaponAccessoryGear", 1, null)]
-		[InlineData("VehicleWeaponAccessoryGearPlugin", 3, null)]
-		public void AQuantity(string name, int noted, int? left)
+		[InlineData("Gear", 3)]
+		[InlineData("ArmorGear", 3)]
+		[InlineData("VehicleGear", 3)]
+		[InlineData("VehicleSensorPlugin", 3)]
+		[InlineData("CyberwareGear", 1)]
+		[InlineData("CyberwareGearPlugin", 3)]
+		[InlineData("WeaponAccessoryGear", 1)]
+		[InlineData("WeaponAccessoryGearPlugin", 3)]
+		[InlineData("VehicleWeaponAccessoryGear", 1)]
+		[InlineData("VehicleWeaponAccessoryGearPlugin", 3)]
+		public void AQuantity(string name, int noted)
 		{
 			Purchase purchase = Purchases[name];
 			BuyGear("Career", purchase, character => character.Nuyen = 1000000, (form, character, gear) =>
@@ -539,21 +537,13 @@ namespace Chummer.GoldenMaster.Tests
 				ExpenseUndo undo = character.ExpenseEntries.Last().Undo;
 				Assert.Equal(gear.InternalId, undo.ObjectId);
 				Assert.Equal(noted, undo.Qty);
-				if (left == null)
-				{
-					TargetInvocationException error = Assert.Throws<TargetInvocationException>(
-						() => KarmaUndoTests.UndoLastExpense(form, character));
-					Assert.IsType<NullReferenceException>(error.InnerException);
-					return;
-				}
 
 				KarmaUndoTests.UndoLastExpense(form, character);
 
 				Assert.Equal(1000000, character.Nuyen);
-				Assert.Equal(left, purchase.Items(character).OfType<Gear>()
-					.Where(candidate => candidate.InternalId == gear.InternalId).Sum(candidate => candidate.Quantity));
-				Assert.Equal(left > 0, Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
-					.Any(node => gear.InternalId.Equals(node.Tag)));
+				Assert.DoesNotContain(gear, purchase.Items(character));
+				Assert.DoesNotContain(Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes)),
+					node => gear.InternalId.Equals(node.Tag));
 			}, dialog => purchase.Step.Pick(dialog, new Choice { Quantity = 3 }));
 		}
 

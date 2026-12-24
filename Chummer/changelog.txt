@@ -1,4 +1,5 @@
 Unreleased
+- in career mode, undoing the purchase of gear for an accessory of a vehicle's weapon no longer crashes
 - in career mode, undoing the purchase of several of the same gear, or of more ammunition, for a vehicle now takes all of it back; it refunded the full price and took one or nothing
 - in career mode, ammunition bought for gear in armor no longer crashes when the character already has the same; its undo now takes it back from that stack
 - buying a spell formula such as Combat Formulae no longer crashes when the option to extend any Detection spell is off
