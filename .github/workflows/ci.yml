@@ -273,7 +273,7 @@ jobs:
   mutation:
     name: mutation tests
     needs: mutants
-    if: '!cancelled() && github.event_name == 'pull_request' && !inputs.version'
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && !inputs.version }}
     runs-on: ubuntu-latest
 
     steps:
