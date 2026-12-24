@@ -587,6 +587,36 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Picker Ammo = Pick<frmSelectGear>("lstGear", "Ammunition",
 			"Ammo: Regular Ammo");
 
+		// More of the selected ammunition joins that stack, not the first of its kind.
+		[Fact]
+		public void MoreOfTheSelectedStack()
+		{
+			int answered = 0;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddGear_Click");
+				Gear first = character.Gear.Last();
+				FormHost.Click(form, "cmdAddGear_Click");
+				Gear selected = character.Gear.Last();
+				Assert.NotSame(first, selected);
+
+				FormHost.Click(form, "cmdGearIncreaseQty_Click");
+
+				Assert.Equal(3, answered);
+				Assert.Equal(Rounds, first.Quantity);
+				Assert.Equal(2 * Rounds, selected.Quantity);
+				Assert.Equal(selected.InternalId, character.ExpenseEntries.Last().Undo.ObjectId);
+			}, dialog =>
+			{
+				if (FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { }))
+					return true;
+				if (answered == 3 || !Ammo(dialog, new Choice { Quantity = Rounds }))
+					return false;
+				FormHost.ControlField<CheckBox>(dialog, "chkStack").Checked = ++answered == 3;
+				return true;
+			}, character => character.Nuyen = 10000);
+		}
+
 		// - ammunition for a vehicle joins the vehicle's stack, for armor the character's own
 		// - undone: how many of the second box the undo takes back
 		[Theory]
