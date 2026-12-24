@@ -588,7 +588,7 @@ namespace Chummer.GoldenMaster.Tests
 			"Ammo: Regular Ammo");
 
 		// - ammunition for a vehicle joins the vehicle's stack, for armor the character's own
-		// - rounds: how many of the second box the undo takes back
+		// - undone: how many of the second box the undo takes back
 		[Theory]
 		[InlineData("Career", "Vehicle", Rounds)]
 		[InlineData("Career", "Armor", Rounds)]
