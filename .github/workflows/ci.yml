@@ -288,6 +288,10 @@ jobs:
           pattern: mutation-report-*
           path: mutation-reports
 
+      - name: Check the report reader
+        shell: pwsh
+        run: ./tools/ci/Test-Mutation.ps1
+
       # No part delivered: the download leaves no folder.
       - name: Report mutation tests
         shell: pwsh

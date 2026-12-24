@@ -578,7 +578,8 @@ MSBuild itself.
 To read a CI run's reports without running Stryker, download its artifacts and
 use the same setup as the job: it runs on the pull request's merge commit
 with `-Base HEAD^1`. A branch checkout with `-Base main` shifts the lines once
-`main` has moved. The script stops if a file differs from the report's source.
+`main` has moved. The script stops if a file with mutants in
+the report differs from its source there.
 
 ```
 gh run download <run id> -p "mutation-report-*" -D <folder>
