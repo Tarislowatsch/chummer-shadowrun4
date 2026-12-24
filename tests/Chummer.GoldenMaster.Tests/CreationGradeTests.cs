@@ -55,5 +55,30 @@ namespace Chummer.GoldenMaster.Tests
 				KarmaUndoTests.Follow(character, follower);
 			});
 		}
+
+		// Attunement asks for a text: only a bonus that follows the grade may be granted anew.
+		[Fact]
+		public void AChosenBonusIsNotAskedForAgain()
+		{
+			FormHost.Result result = FormHost.Shared.OpenChecked(DeleteButtonTests.MagicianInCreation, (form, character) =>
+			{
+				FormHost.Click(form, "cmdImproveInitiation_Click");
+				Assert.Contains(character.Improvements, entry => entry.ImprovedName == "Wolf");
+			}, loaded: character =>
+			{
+				character.InitiationEnabled = true;
+				Metamagic attunement = new Metamagic(character)
+				{
+					Bonus = KarmaUndoTests.Data("metamagic.xml", "/chummer/metamagics/metamagic", "Attunement (Animal)")["bonus"],
+				};
+				character.Metamagics.Add(attunement);
+				character.Improvements.Add(new Improvement
+				{
+					ImproveSource = Improvement.ImprovementSource.Metamagic, SourceName = attunement.InternalId,
+					ImproveType = Improvement.ImprovementType.Text, ImprovedName = "Wolf",
+				});
+			});
+			Assert.Empty(result.DialogTitles);
+		}
 	}
 }

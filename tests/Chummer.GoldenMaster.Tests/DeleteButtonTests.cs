@@ -64,6 +64,11 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Empty(character.TechPrograms);
 				Assert.DoesNotContain(character.Improvements, entry => IsOf(entry, ids));
+				// The setter swallows what its event throws: half a cleanup would go unnoticed.
+				Assert.All(FormHost.ControlField<TreeView>(form, "treComplexForms").Nodes.Cast<TreeNode>(),
+					node => Assert.Empty(node.Nodes));
+				Assert.DoesNotContain(FormHost.ControlField<TabPage>(form, "tabTechnomancer"),
+					FormHost.ControlField<TabControl>(form, "tabCharacterTabs").TabPages.Cast<TabPage>());
 			}, dialog => false, character => ids = Add(character, "ComplexForm"), new[] { FormHost.IDYES });
 		}
 
