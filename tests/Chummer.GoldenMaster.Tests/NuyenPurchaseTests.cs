@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Windows.Forms;
 using Xunit;
 
@@ -574,6 +575,40 @@ namespace Chummer.GoldenMaster.Tests
 			});
 			Assert.Equal(choices.Length, answered);
 			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
+		}
+
+		// - ammunition bought for armor joins the character's own stack, and so does the undo's id
+		// - known defect: selecting the stack in the armor tree throws after the booking
+		[Fact]
+		public void AmmunitionForArmor()
+		{
+			const int Rounds = 10;
+			Picker ammo = Pick<frmSelectGear>("lstGear", "Ammunition", "Ammo: Regular Ammo");
+			List<Func<Form, bool>> answers = Answers(ArmorGear);
+			answers.Insert(0, dialog => ammo(dialog, new Choice { Quantity = Rounds }));
+			answers.Add(answers[0]);
+			int answered = 0;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddGear_Click");
+				Gear stack = character.Gear.Last();
+				foreach (Step step in ArmorGear)
+					Run(form, character, step);
+
+				TargetInvocationException error = Assert.Throws<TargetInvocationException>(
+					() => FormHost.Click(form, "tsArmorGearAddAsPlugin_Click"));
+
+				Assert.IsType<NullReferenceException>(error.InnerException);
+				Assert.Equal(answers.Count, answered);
+				Assert.Empty(character.Armor.Last().Gear.Last().Children);
+				Assert.Equal(2 * Rounds, stack.Quantity);
+				ExpenseUndo undo = character.ExpenseEntries.Last().Undo;
+				Assert.Equal(NuyenExpenseType.AddArmorGear, undo.NuyenType);
+				Assert.Equal(stack.InternalId, undo.ObjectId);
+				Assert.Equal(Rounds, undo.Qty);
+			}, dialog => FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { })
+				|| answered < answers.Count && answers[answered](dialog) && ++answered > 0,
+			character => character.Nuyen = 10000);
 		}
 
 		// These reopen another handler's dialog after a refusal.
