@@ -47,15 +47,75 @@ namespace Chummer
 			return TryShow(frmPickItem, false, () => frmPickItem.SelectedItem, out strItem);
 		}
 
+		public bool TryPickSkill(Character objCharacter, string strDescription, SkillFilter objFilter, string strForced, out string strSkill)
+		{
+			frmSelectSkill frmPickSkill = new frmSelectSkill(objCharacter);
+			frmPickSkill.Description = strDescription;
+			frmPickSkill.OnlySkillGroup = objFilter.SkillGroup;
+			frmPickSkill.OnlyCategory = objFilter.Category;
+			frmPickSkill.ExcludeCategory = objFilter.ExcludedCategories;
+			frmPickSkill.LimitToSkill = objFilter.Skills;
+			frmPickSkill.OnlySkill = strForced;
+			return TryShow(frmPickSkill, strForced != "", () => frmPickSkill.SelectedSkill, out strSkill);
+		}
+
+		public bool TryPickSkillGroup(string strDescription, string strExcludedCategories, string strForced, out string strSkillGroup)
+		{
+			frmSelectSkillGroup frmPickSkillGroup = new frmSelectSkillGroup();
+			frmPickSkillGroup.Description = strDescription;
+			frmPickSkillGroup.ExcludeCategory = strExcludedCategories;
+			frmPickSkillGroup.OnlyGroup = strForced;
+			return TryShow(frmPickSkillGroup, strForced != "", () => frmPickSkillGroup.SelectedSkillGroup, out strSkillGroup);
+		}
+
+		public bool TryPickSpell(Character objCharacter, string strCategory, string strForced, out string strSpell)
+		{
+			frmSelectSpell frmPickSpell = new frmSelectSpell(objCharacter);
+			frmPickSpell.LimitCategory = strCategory;
+			frmPickSpell.ForceSpellName = strForced;
+			return TryShow(frmPickSpell, strForced != "", () => frmPickSpell.SelectedSpell, out strSpell);
+		}
+
+		public bool TryPickSide(string strDescription, string strForced, out string strSide)
+		{
+			frmSelectSide frmPickSide = new frmSelectSide();
+			frmPickSide.Description = strDescription;
+			if (strForced == "")
+				return TryShow(frmPickSide, false, () => frmPickSide.SelectedSide, out strSide);
+
+			// This window takes a forced value without being shown.
+			using (frmPickSide)
+			{
+				frmPickSide.ForceValue(strForced);
+				strSide = frmPickSide.SelectedSide;
+				return true;
+			}
+		}
+
+		public bool TryPickMentor(Character objCharacter, string strXmlFile, out MentorChoice objMentor)
+		{
+			frmSelectMentorSpirit frmPickMentorSpirit = new frmSelectMentorSpirit(objCharacter);
+			frmPickMentorSpirit.XmlFile = strXmlFile;
+			return TryShow(frmPickMentorSpirit, false, () => new MentorChoice
+			{
+				Name = frmPickMentorSpirit.SelectedMentor,
+				Bonus = frmPickMentorSpirit.BonusNode,
+				Choice1 = frmPickMentorSpirit.Choice1,
+				Choice1Bonus = frmPickMentorSpirit.Choice1BonusNode,
+				Choice2 = frmPickMentorSpirit.Choice2,
+				Choice2Bonus = frmPickMentorSpirit.Choice2BonusNode,
+			}, out objMentor);
+		}
+
 		// A window with a forced value accepts itself: hidden, it does not flash up.
-		private static bool TryShow(Form frmPrompt, bool blnHidden, Func<string> funAnswer, out string strAnswer)
+		private static bool TryShow<T>(Form frmPrompt, bool blnHidden, Func<T> funAnswer, out T objAnswer)
 		{
 			using (frmPrompt)
 			{
 				if (blnHidden)
 					frmPrompt.Opacity = 0;
 				bool blnAccepted = frmPrompt.ShowDialog() != DialogResult.Cancel;
-				strAnswer = blnAccepted ? funAnswer() : "";
+				objAnswer = blnAccepted ? funAnswer() : default(T);
 				return blnAccepted;
 			}
 		}

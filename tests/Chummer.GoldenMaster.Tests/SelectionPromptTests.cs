@@ -223,8 +223,11 @@ namespace Chummer.GoldenMaster.Tests
 			PinnedLines.AssertEqual("Prompts differ from the pin", Pinned, actual);
 		}
 
+		// Answers a text and a mentor, and cancels every item.
 		private sealed class OwnPrompt : ISelectionPrompt
 		{
+			internal MentorChoice Mentor { get; set; }
+
 			public bool TryPickText(string description, string forced, out string text)
 			{
 				text = "own answer";
@@ -237,6 +240,33 @@ namespace Chummer.GoldenMaster.Tests
 			}
 
 			public bool TryPickItem(string description, List<ListItem> items, string forced, out string item)
+			{
+				item = null;
+				return false;
+			}
+
+			public bool TryPickMentor(Character character, string file, out MentorChoice mentor)
+			{
+				mentor = Mentor;
+				return true;
+			}
+
+			public bool TryPickSkill(Character character, string description, SkillFilter filter, string forced, out string skill)
+			{
+				throw new NotSupportedException();
+			}
+
+			public bool TryPickSkillGroup(string description, string excluded, string forced, out string group)
+			{
+				throw new NotSupportedException();
+			}
+
+			public bool TryPickSpell(Character character, string category, string forced, out string spell)
+			{
+				throw new NotSupportedException();
+			}
+
+			public bool TryPickSide(string description, string forced, out string side)
 			{
 				throw new NotSupportedException();
 			}
@@ -254,6 +284,28 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.True(Create(manager, "<selecttext />"));
 			Assert.Equal("own answer", manager.SelectedValue);
+		}
+
+		// No shipped mentor has a choice that can be cancelled: its questions get the choice as forced value.
+		[Theory]
+		[InlineData(1)]
+		[InlineData(2)]
+		public void ACancelledQuestionOfAChoiceTakesTheMentorBack(int choice)
+		{
+			XmlNode question = Node("<bonus><selectsprite /></bonus>");
+			MentorChoice mentor = new MentorChoice
+			{
+				Name = "Own",
+				Choice1 = "first",
+				Choice1Bonus = choice == 1 ? question : null,
+				Choice2 = "second",
+				Choice2Bonus = choice == 2 ? question : null,
+			};
+			Character character = new Character();
+
+			Assert.False(Create(new ImprovementManager(character, new OwnPrompt { Mentor = mentor }), Tab + "<selectmentorspirit />"));
+			Assert.Empty(character.Improvements);
+			Assert.False(character.InitiationEnabled);
 		}
 
 		[Fact]

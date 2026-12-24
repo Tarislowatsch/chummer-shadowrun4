@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -213,7 +212,6 @@ namespace Chummer
 			if (nodBonus.Attributes["unique"] != null)
 				strUnique = nodBonus.Attributes["unique"].InnerText;
 
-			bool blnSuccess = true;
 			_strSelectedValue = "";
 
 			// If no friendly name was provided, use the one from SourceName.
@@ -301,30 +299,18 @@ namespace Chummer
 				// Select a Skill.
 				if (NodeExists(nodBonus, "selectskill"))
 				{
-					// Display the Select Skill window and record which Skill was selected.
-					frmSelectSkill frmPickSkill = new frmSelectSkill(_objCharacter);
-					if (strFriendlyName != "")
-						frmPickSkill.Description = LanguageManager.Instance.GetString("String_Improvement_SelectSkillNamed").Replace("{0}", strFriendlyName);
-					else
-						frmPickSkill.Description = LanguageManager.Instance.GetString("String_Improvement_SelectSkill");
-
+					SkillFilter objFilter = new SkillFilter();
 					if (nodBonus.SelectSingleNode("selectskill").OuterXml.Contains("skillgroup"))
-						frmPickSkill.OnlySkillGroup = nodBonus.SelectSingleNode("selectskill").Attributes["skillgroup"].InnerText;
+						objFilter.SkillGroup = nodBonus.SelectSingleNode("selectskill").Attributes["skillgroup"].InnerText;
 					else if (nodBonus.SelectSingleNode("selectskill").OuterXml.Contains("skillcategory"))
-						frmPickSkill.OnlyCategory = nodBonus.SelectSingleNode("selectskill").Attributes["skillcategory"].InnerText;
+						objFilter.Category = nodBonus.SelectSingleNode("selectskill").Attributes["skillcategory"].InnerText;
 					else if (nodBonus.SelectSingleNode("selectskill").OuterXml.Contains("excludecategory"))
-						frmPickSkill.ExcludeCategory = nodBonus.SelectSingleNode("selectskill").Attributes["excludecategory"].InnerText;
+						objFilter.ExcludedCategories = nodBonus.SelectSingleNode("selectskill").Attributes["excludecategory"].InnerText;
 					else if (nodBonus.SelectSingleNode("selectskill").OuterXml.Contains("limittoskill"))
-						frmPickSkill.LimitToSkill = nodBonus.SelectSingleNode("selectskill").Attributes["limittoskill"].InnerText;
-					if (_strForcedValue != "")
-					{
-						frmPickSkill.OnlySkill = _strForcedValue;
-						frmPickSkill.Opacity = 0;
-					}
-					frmPickSkill.ShowDialog();
+						objFilter.Skills = nodBonus.SelectSingleNode("selectskill").Attributes["limittoskill"].InnerText;
 
-					// Make sure the dialogue window was not canceled.
-					if (frmPickSkill.DialogResult == DialogResult.Cancel)
+					string strDescription = Description(strFriendlyName, LanguageManager.Instance.GetString("String_Improvement_SelectSkillNamed"), LanguageManager.Instance.GetString("String_Improvement_SelectSkill"));
+					if (!Prompt.TryPickSkill(_objCharacter, strDescription, objFilter, _strForcedValue, out string strSkill))
 						return Cancel();
 
 					bool blnAddToRating = false;
@@ -334,14 +320,14 @@ namespace Chummer
 							blnAddToRating = true;
 					}
 
-					strSourceName = Select(frmPickSkill.SelectedSkill, strSourceName, blnConcatSelectedValue);
+					strSourceName = Select(strSkill, strSourceName, blnConcatSelectedValue);
 
 					// Find the selected Skill.
 					foreach (Skill objSkill in _objCharacter.Skills)
 					{
-						if (frmPickSkill.SelectedSkill.Contains("Exotic Melee Weapon") || frmPickSkill.SelectedSkill.Contains("Exotic Ranged Weapon") || frmPickSkill.SelectedSkill.Contains("Pilot Exotic Vehicle"))
+						if (strSkill.Contains("Exotic Melee Weapon") || strSkill.Contains("Exotic Ranged Weapon") || strSkill.Contains("Pilot Exotic Vehicle"))
 						{
-							if (objSkill.Name + " (" + objSkill.Specialization + ")" == frmPickSkill.SelectedSkill)
+							if (objSkill.Name + " (" + objSkill.Specialization + ")" == strSkill)
 							{
 								// We've found the selected Skill.
 								if (nodBonus.SelectSingleNode("selectskill").InnerXml.Contains("val"))
@@ -353,7 +339,7 @@ namespace Chummer
 						}
 						else
 						{
-							if (objSkill.Name == frmPickSkill.SelectedSkill)
+							if (objSkill.Name == strSkill)
 							{
 								// We've found the selected Skill.
 								if (nodBonus.SelectSingleNode("selectskill").InnerXml.Contains("val"))
@@ -373,25 +359,8 @@ namespace Chummer
 					if (nodBonus["selectskillgroup"].Attributes["excludecategory"] != null)
 						strExclude = nodBonus["selectskillgroup"].Attributes["excludecategory"].InnerText;
 
-					frmSelectSkillGroup frmPickSkillGroup = new frmSelectSkillGroup();
-					if (strFriendlyName != "")
-						frmPickSkillGroup.Description = LanguageManager.Instance.GetString("String_Improvement_SelectSkillGroupName").Replace("{0}", strFriendlyName);
-					else
-						frmPickSkillGroup.Description = LanguageManager.Instance.GetString("String_Improvement_SelectSkillGroup");
-
-					if (_strForcedValue != "")
-					{
-						frmPickSkillGroup.OnlyGroup = _strForcedValue;
-						frmPickSkillGroup.Opacity = 0;
-					}
-
-					if (strExclude != string.Empty)
-						frmPickSkillGroup.ExcludeCategory = strExclude;
-
-					frmPickSkillGroup.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickSkillGroup.DialogResult == DialogResult.Cancel)
+					string strDescription = Description(strFriendlyName, LanguageManager.Instance.GetString("String_Improvement_SelectSkillGroupName"), LanguageManager.Instance.GetString("String_Improvement_SelectSkillGroup"));
+					if (!Prompt.TryPickSkillGroup(strDescription, strExclude, _strForcedValue, out string strSkillGroup))
 						return Cancel();
 
 					bool blnAddToRating = false;
@@ -401,7 +370,7 @@ namespace Chummer
 							blnAddToRating = true;
 					}
 
-					_strSelectedValue = frmPickSkillGroup.SelectedSkillGroup;
+					_strSelectedValue = strSkillGroup;
 
 					CreateImprovement(_strSelectedValue, objImprovementSource, strSourceName, Improvement.ImprovementType.SkillGroup, strUnique, ValueToInt(nodBonus["selectskillgroup"]["bonus"].InnerText, intRating), 1, 0, 0, 0, 0, strExclude, blnAddToRating);
 				}
@@ -464,26 +433,15 @@ namespace Chummer
 				// Select a Spell.
 				if (NodeExists(nodBonus, "selectspell"))
 				{
-					// Display the Select Spell window.
-					frmSelectSpell frmPickSpell = new frmSelectSpell(_objCharacter);
-
+					string strCategory = "";
 					if (nodBonus["selectspell"].Attributes["category"] != null)
-						frmPickSpell.LimitCategory = nodBonus["selectspell"].Attributes["category"].InnerText;
-					if (_strForcedValue != "")
-					{
-						frmPickSpell.ForceSpellName = _strForcedValue;
-						frmPickSpell.Opacity = 0;
-					}
+						strCategory = nodBonus["selectspell"].Attributes["category"].InnerText;
 
-					frmPickSpell.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickSpell.DialogResult == DialogResult.Cancel)
+					if (!Prompt.TryPickSpell(_objCharacter, strCategory, _strForcedValue, out string strSpell))
 						return Cancel();
+					strSourceName = Select(strSpell, strSourceName, blnConcatSelectedValue);
 
-					strSourceName = Select(frmPickSpell.SelectedSpell, strSourceName, blnConcatSelectedValue);
-
-					CreateImprovement(frmPickSpell.SelectedSpell, objImprovementSource, strSourceName, Improvement.ImprovementType.Text, strUnique);
+					CreateImprovement(strSpell, objImprovementSource, strSourceName, Improvement.ImprovementType.Text, strUnique);
 				}
 
 				// Affect a Specific Attribute.
@@ -863,96 +821,15 @@ namespace Chummer
 				// Check for Mentor Spirit bonuses.
 				if (NodeExists(nodBonus, "selectmentorspirit"))
 				{
-					frmSelectMentorSpirit frmPickMentorSpirit = new frmSelectMentorSpirit(_objCharacter);
-					frmPickMentorSpirit.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickMentorSpirit.DialogResult == DialogResult.Cancel)
+					if (!CreateMentor("mentors.xml", objImprovementSource, ref strSourceName, blnConcatSelectedValue, intRating, strFriendlyName))
 						return Cancel();
-
-					_strSelectedValue = frmPickMentorSpirit.SelectedMentor;
-					string strHoldValue = _strSelectedValue;
-					if (blnConcatSelectedValue)
-						strSourceName += " (" + _strSelectedValue + ")";
-
-					if (frmPickMentorSpirit.BonusNode != null)
-					{
-						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
-						if (!blnSuccess)
-							return Cancel();
-					}
-
-					if (frmPickMentorSpirit.Choice1BonusNode != null)
-					{
-						string strForce = _strForcedValue;
-						_strForcedValue = frmPickMentorSpirit.Choice1;
-						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.Choice1BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
-						if (!blnSuccess)
-							return Cancel();
-						_strForcedValue = strForce;
-						_objCharacter.Improvements.Last().Notes = frmPickMentorSpirit.Choice1;
-					}
-
-					if (frmPickMentorSpirit.Choice2BonusNode != null)
-					{
-						string strForce = _strForcedValue;
-						_strForcedValue = frmPickMentorSpirit.Choice2;
-						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.Choice2BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
-						if (!blnSuccess)
-							return Cancel();
-						_strForcedValue = strForce;
-						_objCharacter.Improvements.Last().Notes = frmPickMentorSpirit.Choice2;
-					}
-
-					_strSelectedValue = strHoldValue;
 				}
 
 				// Check for Paragon bonuses.
 				if (NodeExists(nodBonus, "selectparagon"))
 				{
-					frmSelectMentorSpirit frmPickMentorSpirit = new frmSelectMentorSpirit(_objCharacter);
-					frmPickMentorSpirit.XmlFile = "paragons.xml";
-					frmPickMentorSpirit.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickMentorSpirit.DialogResult == DialogResult.Cancel)
+					if (!CreateMentor("paragons.xml", objImprovementSource, ref strSourceName, blnConcatSelectedValue, intRating, strFriendlyName))
 						return Cancel();
-
-					_strSelectedValue = frmPickMentorSpirit.SelectedMentor;
-					string strHoldValue = _strSelectedValue;
-					if (blnConcatSelectedValue)
-						strSourceName += " (" + _strSelectedValue + ")";
-
-					if (frmPickMentorSpirit.BonusNode != null)
-					{
-						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
-						if (!blnSuccess)
-							return Cancel();
-					}
-
-					if (frmPickMentorSpirit.Choice1BonusNode != null)
-					{
-						string strForce = _strForcedValue;
-						_strForcedValue = frmPickMentorSpirit.Choice1;
-						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.Choice1BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
-						if (!blnSuccess)
-							return Cancel();
-						_strForcedValue = strForce;
-						_objCharacter.Improvements.Last().Notes = frmPickMentorSpirit.Choice1;
-					}
-
-					if (frmPickMentorSpirit.Choice2BonusNode != null)
-					{
-						string strForce = _strForcedValue;
-						_strForcedValue = frmPickMentorSpirit.Choice2;
-						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.Choice2BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
-						if (!blnSuccess)
-							return Cancel();
-						_strForcedValue = strForce;
-						_objCharacter.Improvements.Last().Notes = frmPickMentorSpirit.Choice2;
-					}
-
-					_strSelectedValue = strHoldValue;
 				}
 
 				// Check for Smartlink bonus.
@@ -1018,18 +895,9 @@ namespace Chummer
 				// Check for Select Side.
 				if (NodeExists(nodBonus, "selectside"))
 				{
-					frmSelectSide frmPickSide = new frmSelectSide();
-					frmPickSide.Description = LanguageManager.Instance.GetString("Label_SelectSide").Replace("{0}", strFriendlyName);
-					if (_strForcedValue != "")
-						frmPickSide.ForceValue(_strForcedValue);
-					else
-						frmPickSide.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickSide.DialogResult == DialogResult.Cancel)
+					if (!Prompt.TryPickSide(LanguageManager.Instance.GetString("Label_SelectSide").Replace("{0}", strFriendlyName), _strForcedValue, out string strSide))
 						return Cancel();
-
-					_strSelectedValue = frmPickSide.SelectedSide;
+					_strSelectedValue = strSide;
 				}
 
 				// Check for Free Spirit Power Points.
@@ -1263,7 +1131,7 @@ namespace Chummer
 			// Clear the Forced Value and Limit Selection strings once we're done to prevent these from forcing their values on other Improvements.
 			_strForcedValue = "";
 			_strLimitSelection = "";
-			return blnSuccess;
+			return true;
 		}
 
 		/// <summary>
@@ -1299,10 +1167,48 @@ namespace Chummer
 		/// </summary>
 		private bool TryPickAttribute(List<string> lstAttributes, string strFriendlyName, out string strAttribute)
 		{
-			string strDescription = strFriendlyName != ""
-				? LanguageManager.Instance.GetString("String_Improvement_SelectAttributeNamed").Replace("{0}", strFriendlyName)
-				: LanguageManager.Instance.GetString("String_Improvement_SelectAttribute");
+			string strDescription = Description(strFriendlyName, LanguageManager.Instance.GetString("String_Improvement_SelectAttributeNamed"), LanguageManager.Instance.GetString("String_Improvement_SelectAttribute"));
 			return Prompt.TryPickAttribute(strDescription, lstAttributes, ForcedOrLimit(), out strAttribute);
+		}
+
+		private static string Description(string strFriendlyName, string strNamed, string strUnnamed)
+		{
+			return strFriendlyName != "" ? strNamed.Replace("{0}", strFriendlyName) : strUnnamed;
+		}
+
+		/// <summary>
+		/// Ask for a mentor and create the bonuses it grants. False if the user cancels it or one of its questions.
+		/// </summary>
+		private bool CreateMentor(string strXmlFile, Improvement.ImprovementSource objImprovementSource, ref string strSourceName, bool blnConcatSelectedValue, int intRating, string strFriendlyName)
+		{
+			if (!Prompt.TryPickMentor(_objCharacter, strXmlFile, out MentorChoice objMentor))
+				return false;
+			strSourceName = Select(objMentor.Name, strSourceName, blnConcatSelectedValue);
+
+			if (objMentor.Bonus != null && !CreateImprovements(objImprovementSource, strSourceName, objMentor.Bonus, blnConcatSelectedValue, intRating, strFriendlyName))
+				return false;
+
+			if (!CreateMentorChoice(objMentor.Choice1, objMentor.Choice1Bonus, objImprovementSource, strSourceName, blnConcatSelectedValue, intRating, strFriendlyName)
+				|| !CreateMentorChoice(objMentor.Choice2, objMentor.Choice2Bonus, objImprovementSource, strSourceName, blnConcatSelectedValue, intRating, strFriendlyName))
+				return false;
+
+			// The bonuses have left their own selection there.
+			_strSelectedValue = objMentor.Name;
+			return true;
+		}
+
+		private bool CreateMentorChoice(string strChoice, XmlNode nodBonus, Improvement.ImprovementSource objImprovementSource, string strSourceName, bool blnConcatSelectedValue, int intRating, string strFriendlyName)
+		{
+			if (nodBonus == null)
+				return true;
+
+			string strForce = _strForcedValue;
+			_strForcedValue = strChoice;
+			if (!CreateImprovements(objImprovementSource, strSourceName, nodBonus, blnConcatSelectedValue, intRating, strFriendlyName))
+				return false;
+			_strForcedValue = strForce;
+			_objCharacter.Improvements.Last().Notes = strChoice;
+			return true;
 		}
 
 		private static List<string> InnerTexts(XmlNodeList objNodes)
