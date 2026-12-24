@@ -74,4 +74,51 @@ function Format-Ranges([int[]]$Numbers) {
     @($ranges) -join ', '
 }
 
-Export-ModuleMember -Function Get-ChangedLines, Get-Runs, Format-Ranges
+# Why lines go unmutated: docs/BUILDING.md, "Lines without a mutant".
+$NothingToMutate = '^\s*(' + (@(
+    '',
+    '(//|#).*',
+    '/\*([^*]|\*(?!/))*(\*/)?',
+    '(\[([^\]"]|"[^"]*")*\]\s*)+',
+    '[{}();,\s]+',
+    '\}?\s*(else|try|finally|do|catch(\s*\([^)]*\))?)\s*\{?'
+) -join '|') + ')\s*$'
+
+function Test-Mutable([string]$Line) { $Line -cnotmatch $NothingToMutate }
+
+# The changed lines of Get-ChangedLines dealt out to $Count parts, each of the same shape.
+# - Stryker drops a mutant that crosses a span: a run is cut only after a member's closing brace
+# - ties go by diff order: every platform must find the same parts
+function Split-ChangedLines($Changed, [int]$Count) {
+    $units = @(foreach ($file in $Changed.Keys) {
+        $text = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
+        foreach ($run in @(Get-Runs $Changed[$file])) {
+            if ($run[1] -gt $text.Count) {
+                throw "$file has $($text.Count) lines, the diff names line $($run[1]): commit first."
+            }
+            $first = $run[0]
+            for ($n = $first; $n -le $run[1]; $n++) {
+                if ($n -ne $run[1] -and $text[$n - 1] -cnotmatch '^(\t\t| {8})\}\s*$') { continue }
+                $weight = @($text[($first - 1)..($n - 1)] | Where-Object { Test-Mutable $_ }).Count
+                [pscustomobject]@{ File = $file; First = $first; Last = $n; Weight = $weight }
+                $first = $n + 1
+            }
+        }
+    })
+    $parts = @(for ($i = 0; $i -lt $Count; $i++) { [pscustomobject]@{ Weight = 0; Lines = [ordered]@{} } })
+    $order = @(for ($i = 0; $i -lt $units.Count; $i++) { $i }) |
+        Sort-Object @{ Expression = { $units[$_].Weight }; Descending = $true }, @{ Expression = { $_ } }
+    foreach ($i in $order) {
+        $unit = $units[$i]
+        $part = $parts[0]
+        foreach ($candidate in $parts) { if ($candidate.Weight -lt $part.Weight) { $part = $candidate } }
+        $part.Weight += $unit.Weight
+        if (-not $part.Lines.Contains($unit.File)) {
+            $part.Lines[$unit.File] = New-Object System.Collections.Generic.HashSet[int]
+        }
+        foreach ($n in $unit.First..$unit.Last) { [void]$part.Lines[$unit.File].Add($n) }
+    }
+    $parts
+}
+
+Export-ModuleMember -Function Get-ChangedLines, Get-Runs, Format-Ranges, Test-Mutable, Split-ChangedLines

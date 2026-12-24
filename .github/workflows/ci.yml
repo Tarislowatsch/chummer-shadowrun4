@@ -230,12 +230,17 @@ jobs:
           ./tools/ci/DiffCoverage.ps1 -Report $reports -Base HEAD^1 -Summary $env:GITHUB_STEP_SUMMARY
 
   # Report only: docs/BUILDING.md, "Mutation tests"
-  mutation:
-    name: mutation tests
+  mutants:
+    name: mutants (${{ matrix.shard }})
     if: github.event_name == 'pull_request' && !inputs.version
     runs-on: windows-latest
     # Backstop: a large change can place hundreds of mutants.
     timeout-minutes: 90
+
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
 
     steps:
       # The merge commit's first parent is the base branch: the diff needs it.
@@ -253,12 +258,38 @@ jobs:
 
       - name: Run mutation tests
         shell: pwsh
-        run: ./tools/ci/Mutation.ps1 -Base HEAD^1 -Summary $env:GITHUB_STEP_SUMMARY
+        run: ./tools/ci/Mutation.ps1 -Base HEAD^1 -Shard ${{ strategy.job-index }}/${{ strategy.job-total }}
 
+      # Mutation.ps1 -FromReport reads the part from this name.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mutation-report
+          name: mutation-report-${{ strategy.job-index }}-of-${{ strategy.job-total }}
           path: mutation/reports/
           if-no-files-found: ignore
           retention-days: 14
+
+  # Runs without all parts too: the summary then names the untested lines.
+  mutation:
+    name: mutation tests
+    needs: mutants
+    if: '!cancelled() && github.event_name == 'pull_request' && !inputs.version'
+    runs-on: ubuntu-latest
+
+    steps:
+      # The merge commit's first parent is the base branch: the diff needs it.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mutation-report-*
+          path: mutation-reports
+
+      # No part delivered: the download leaves no folder.
+      - name: Report mutation tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force mutation-reports | Out-Null
+          ./tools/ci/Mutation.ps1 -Base HEAD^1 -FromReport mutation-reports -Summary $env:GITHUB_STEP_SUMMARY
