@@ -41,7 +41,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				{ "text", new Prompt("<selecttext />", "txtValue", "Pollen", "Dust") },
 				{ "attribute", new Prompt("<selectattribute><excludeattribute>EDG</excludeattribute>"
-					+ "<excludeattribute>RES</excludeattribute><min>1</min><val>Rating</val><max>3</max><aug>4</aug>"
+					+ "<excludeattribute>BOD</excludeattribute><min>1</min><val>Rating</val><max>3</max><aug>4</aug>"
 					+ "</selectattribute>", "cboAttribute", "MAG", "LOG") },
 				{ "attribute, limited", new Prompt("<selectattribute><attribute>STR</attribute><attribute>WIL</attribute>"
 					+ "<val>1</val><affectbase /></selectattribute>", "cboAttribute", "WIL", "STR") },
@@ -58,12 +58,13 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly IReadOnlyDictionary<string, string> Pinned =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				{ "attribute | answered", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [BOD, AGI, REA, STR, CHA, INT, LOG, WIL, MAG] -> 'MAG'; tab from 'pin' 0/0/0/0/0/0; Attribute 'MAG' once from 'pin (MAG)' 0/1/1/3/2/4" },
-				{ "attribute | answered, not in the name", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [BOD, AGI, REA, STR, CHA, INT, LOG, WIL, MAG] -> 'MAG'; tab from 'pin' 0/0/0/0/0/0; Attribute 'MAG' once from 'pin' 0/1/1/3/2/4" },
-				{ "attribute | cancelled", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [BOD, AGI, REA, STR, CHA, INT, LOG, WIL, MAG] -> (cancelled), no tab" },
+				{ "attribute | answered", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [AGI, REA, STR, CHA, INT, LOG, WIL, MAG, RES] -> 'MAG'; tab from 'pin' 0/0/0/0/0/0; Attribute 'MAG' once from 'pin (MAG)' 0/1/1/3/2/4" },
+				{ "attribute | answered, not in the name", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [AGI, REA, STR, CHA, INT, LOG, WIL, MAG, RES] -> 'MAG'; tab from 'pin' 0/0/0/0/0/0; Attribute 'MAG' once from 'pin' 0/1/1/3/2/4" },
+				{ "attribute | cancelled", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [AGI, REA, STR, CHA, INT, LOG, WIL, MAG, RES] -> (cancelled), no tab" },
 				{ "attribute | forced", "hidden frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [LOG] -> 'LOG'; tab from 'pin' 0/0/0/0/0/0; Attribute 'LOG' once from 'pin (LOG)' 0/1/1/3/2/4" },
 				{ "attribute | in a vehicle", "nothing asked -> ''" },
 				{ "attribute | limited", "hidden frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [LOG] -> 'LOG'; tab from 'pin' 0/0/0/0/0/0; Attribute 'LOG' once from 'pin (LOG)' 0/1/1/3/2/4" },
+				{ "attribute | without a name", "frmSelectAttribute 'Choose an Attribute to affect.' [AGI, REA, STR, CHA, INT, LOG, WIL, MAG, RES] -> (cancelled), no tab" },
 				{ "attribute, limited | answered", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [STR, WIL] -> 'WIL'; tab from 'pin' 0/0/0/0/0/0; Attribute 'WILBase' once from 'pin (WIL)' 0/1/0/0/1/0" },
 				{ "attribute, limited | answered, not in the name", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [STR, WIL] -> 'WIL'; tab from 'pin' 0/0/0/0/0/0; Attribute 'WILBase' once from 'pin' 0/1/0/0/1/0" },
 				{ "attribute, limited | cancelled", "frmSelectAttribute 'Choose an Attribute for Friendly to affect.' [STR, WIL] -> (cancelled), no tab" },
@@ -135,6 +136,8 @@ namespace Chummer.GoldenMaster.Tests
 				actual.Add(prompt.Key + " | in a vehicle", Outcome(asked, asked.Answer, vehicle: true));
 			}
 
+			actual.Add("attribute | without a name", Outcome(Prompts["attribute"], null, name: "", friendlyName: ""));
+
 			PinnedLines.AssertEqual("Prompts differ from the pin", Pinned, actual);
 		}
 
@@ -167,7 +170,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			ImprovementManager manager = new ImprovementManager(new Character(), new OwnPrompt());
 
-			Assert.True(manager.CreateImprovements(Improvement.ImprovementSource.Quality, "pin", Node("<bonus><selecttext /></bonus>")));
+			Assert.True(Create(manager, "<selecttext />"));
 			Assert.Equal("own answer", manager.SelectedValue);
 		}
 
@@ -178,8 +181,8 @@ namespace Chummer.GoldenMaster.Tests
 			ImprovementManager.DefaultPrompt = null;
 			try
 			{
-				InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => new ImprovementManager(new Character())
-					.CreateImprovements(Improvement.ImprovementSource.Quality, "pin", Node("<bonus><selecttext /></bonus>")));
+				InvalidOperationException error = Assert.Throws<InvalidOperationException>(
+					() => Create(new ImprovementManager(new Character()), "<selecttext />"));
 				Assert.Contains("DefaultPrompt", error.Message);
 			}
 			finally
@@ -189,46 +192,108 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		private static string Outcome(Prompt prompt, string answer, bool concat = true, string forced = "", string limit = "",
-			bool vehicle = false)
+			bool vehicle = false, string name = "pin", string friendlyName = "Friendly")
 		{
 			string offered = "nothing asked";
-			FormHost.Result result = FormHost.Shared.Run(prompt.Bonus, run =>
+			string output = Run(prompt.Bonus, dialog =>
 			{
-				run.Answer = dialog =>
-				{
-					Control choice = FormHost.ControlField<Control>(dialog, prompt.Control);
-					offered = (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name + " '" + FormHost.ControlField<Label>(dialog, "lblDescription").Text
-						+ "' [" + Offered(choice) + "]";
-					if (answer != null)
-						return FormHost.Confirm<Form>(dialog, () => Choose(choice, answer));
-					CancelIfLeftOpen(dialog);
-					return true;
-				};
-
+				Control choice = FormHost.ControlField<Control>(dialog, prompt.Control);
+				offered = (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name + " '" + FormHost.ControlField<Label>(dialog, "lblDescription").Text
+					+ "' [" + Offered(choice) + "]";
+				return answer != null ? FormHost.Confirm<Form>(dialog, () => Choose(choice, answer)) : CancelIfLeftOpen(dialog);
+			}, () =>
+			{
 				// Gear in a vehicle belongs to no character.
 				Character character = vehicle ? null : NewCharacter();
 				ImprovementManager manager = new ImprovementManager(character) { ForcedValue = forced, LimitSelection = limit };
-				bool created = manager.CreateImprovements(Improvement.ImprovementSource.Quality, "pin",
-					Node("<bonus unique=\"once\">" + Tab + prompt.Bonus + "</bonus>"), concat, 2, "Friendly");
+				bool created = manager.CreateImprovements(Improvement.ImprovementSource.Quality, name,
+					Node("<bonus unique=\"once\">" + Tab + prompt.Bonus + "</bonus>"), concat, 2, friendlyName);
 				return (created ? "'" + manager.SelectedValue + "'" : Cancelled)
 					+ (manager.LimitSelection == "" ? "" : ", still limited")
 					+ (character == null || character.InitiationEnabled ? "" : ", no tab")
 					+ string.Concat(character?.Improvements.Select(Describe) ?? new string[0]);
 			});
+			return offered + " -> " + output;
+		}
+
+		private static string Run(string label, Func<Form, bool> answer, Func<string> body)
+		{
+			FormHost.Result result = FormHost.Shared.Run(label, run =>
+			{
+				run.Answer = answer;
+				return body();
+			});
 			if (result.Error != null)
 				ExceptionDispatchInfo.Capture(result.Error).Throw();
-			return offered + " -> " + result.Output;
+			return result.Output;
+		}
+
+		private static bool Create(ImprovementManager manager, string bonus)
+		{
+			return manager.CreateImprovements(Improvement.ImprovementSource.Quality, "pin", Node("<bonus>" + bonus + "</bonus>"));
+		}
+
+		// The sprite prompt can be cancelled despite a forced value.
+		[Fact]
+		public void ACancelledPromptDropsTheForcedValue()
+		{
+			Run("forced", CancelIfLeftOpen, () =>
+			{
+				ImprovementManager manager = new ImprovementManager(new Character()) { ForcedValue = "Dust" };
+				Assert.False(Create(manager, "<selectsprite />"));
+				Assert.False(Create(manager, "<selecttext />"));
+				return null;
+			});
+		}
+
+		// The user may want to enter another item.
+		[Fact]
+		public void ASingleRestrictedItemIsNotTakenUnasked()
+		{
+			Run("single", CancelIfLeftOpen, () =>
+			{
+				Character character = NewCharacter();
+				character.Weapons.Clear();
+				character.Gear.RemoveAll(gear => gear.Name != "Voice Mask");
+				Assert.False(Create(new ImprovementManager(character), "<selectrestricted />"));
+				return null;
+			});
+		}
+
+		// Dragonslayer is the one mentor whose own bonus asks for something, a skill.
+		[Fact]
+		public void ACancelledQuestionOfAMentorTakesTheMentorBack()
+		{
+			List<string> asked = new List<string>();
+			Run("mentor", dialog =>
+			{
+				asked.Add(dialog.GetType().Name);
+				return FormHost.Confirm<frmSelectMentorSpirit>(dialog, () =>
+				{
+					FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Other";
+					FormHost.ControlField<ListBox>(dialog, "lstMentor").SelectedValue = "Dragonslayer";
+				}) || CancelIfLeftOpen(dialog);
+			}, () =>
+			{
+				Character character = new Character();
+				Assert.False(Create(new ImprovementManager(character), Tab + "<selectmentorspirit />"));
+				Assert.Empty(character.Improvements);
+				Assert.False(character.InitiationEnabled);
+				return null;
+			});
+			Assert.Equal(new[] { "frmSelectMentorSpirit", "frmSelectSkill" }, asked);
 		}
 
 		// - a dialog with a given value accepts itself at the latest in Shown
 		// - posted twice: Shown is posted too
-		private static void CancelIfLeftOpen(Form dialog)
+		private static bool CancelIfLeftOpen(Form dialog)
 		{
 			dialog.BeginInvoke((Action)(() => dialog.BeginInvoke((Action)(() =>
 			{
 				if (dialog.DialogResult == DialogResult.None)
 					dialog.DialogResult = DialogResult.Cancel;
 			}))));
+			return true;
 		}
 
 		private static Character NewCharacter()
@@ -272,7 +337,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static string Describe(Improvement improvement)
 		{
 			string name = improvement.UniqueName == "enabletab" ? "tab"
-				: improvement.ImproveType + " '" + improvement.ImprovedName + "'" + (improvement.UniqueName == "once" ? " once" : "");
+				: improvement.ImproveType + " '" + improvement.ImprovedName + "'" + (improvement.UniqueName == "" ? "" : " " + improvement.UniqueName);
 			string values = string.Join("/", improvement.Value, improvement.Rating, improvement.Minimum,
 				improvement.Maximum, improvement.Augmented, improvement.AugmentedMaximum);
 			return "; " + name + " from '" + improvement.SourceName + "' " + values;
