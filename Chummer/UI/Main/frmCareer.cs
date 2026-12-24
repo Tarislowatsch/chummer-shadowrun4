@@ -9962,9 +9962,14 @@ namespace Chummer
 
 			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
+			// If this is Ammunition, see if the Vehicle already has it.
+			Gear objStackWith = null;
+			if (objGear.Category == "Ammunition")
+				objStackWith = objGear.FindStack(objSelectedVehicle.Gear);
+
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddVehicleGear, objGear.InternalId, 1))
+				NuyenExpenseType.AddVehicleGear, (objStackWith ?? objGear).InternalId, objGear.Quantity))
 			{
 				if (frmPickGear.AddAgain)
 					tsVehicleAddGear_Click(sender, e);
@@ -9973,33 +9978,21 @@ namespace Chummer
 
 			objNode.ContextMenuStrip = cmsVehicleGear;
 
-			bool blnMatchFound = false;
-			// If this is Ammunition, see if the character already has it on them.
-			if (objGear.Category == "Ammunition")
+			if (objStackWith != null)
 			{
-				foreach (Gear objVehicleGear in objSelectedVehicle.Gear)
+				// A match was found, so increase the quantity instead.
+				objStackWith.Quantity += objGear.Quantity;
+
+				foreach (TreeNode objGearNode in treVehicles.SelectedNode.Nodes)
 				{
-					if (objVehicleGear.Name == objGear.Name && objVehicleGear.Category == objGear.Category && objVehicleGear.Rating == objGear.Rating && objVehicleGear.Extra == objGear.Extra)
+					if (objStackWith.InternalId == objGearNode.Tag.ToString())
 					{
-						// A match was found, so increase the quantity instead.
-						objVehicleGear.Quantity += objGear.Quantity;
-						blnMatchFound = true;
-
-						foreach (TreeNode objGearNode in treVehicles.SelectedNode.Nodes)
-						{
-							if (objVehicleGear.InternalId == objGearNode.Tag.ToString())
-							{
-								objGearNode.Text = objVehicleGear.DisplayName;
-								break;
-							}
-						}
-
+						objGearNode.Text = objStackWith.DisplayName;
 						break;
 					}
 				}
 			}
-
-			if (!blnMatchFound)
+			else
 			{
 				treVehicles.SelectedNode.Nodes.Add(objNode);
 				treVehicles.SelectedNode.Expand();

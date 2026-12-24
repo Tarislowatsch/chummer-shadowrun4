@@ -518,12 +518,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - three of a kind: how many of them the entry notes, how many are left after the undo
 		// - gear put straight into cyberware or an accessory notes one, the undo takes all of it
-		// - known defect: the undo takes one of a vehicle's gear and refunds all three
 		// - null, a known defect: the undo throws, it knows no weapons of vehicles
 		[Theory]
 		[InlineData("Gear", 3, 0)]
 		[InlineData("ArmorGear", 3, 0)]
-		[InlineData("VehicleGear", 1, 2)]
+		[InlineData("VehicleGear", 3, 0)]
 		[InlineData("VehicleSensorPlugin", 3, 0)]
 		[InlineData("CyberwareGear", 1, 0)]
 		[InlineData("CyberwareGearPlugin", 3, 0)]
@@ -600,9 +599,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - ammunition for a vehicle joins the vehicle's stack, for armor the character's own
 		// - rounds: how many of the second box the undo takes back
-		// - known defect: the undo looks for the second box, which is in no vehicle
 		[Theory]
-		[InlineData("Career", "Vehicle", 0)]
+		[InlineData("Career", "Vehicle", Rounds)]
 		[InlineData("Career", "Armor", Rounds)]
 		[InlineData("Creation", "Vehicle", 0)]
 		[InlineData("Creation", "Armor", 0)]
