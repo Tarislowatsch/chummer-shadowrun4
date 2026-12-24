@@ -9,25 +9,22 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class DeleteButtonTests
 	{
-		private const string MagicianInCreation = @"examples\Combat Mage.chum";
-		private const string TechnomancerInCreation = @"examples\Technomancer.chum";
-		private const string MagicianInCareer = @"Another Rainy Night\Thomas McAllister.chum";
-		private const string TechnomancerInCareer =
-			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
+		internal const string MagicianInCreation = @"examples\Combat Mage.chum";
+		internal const string TechnomancerInCreation = @"examples\Technomancer.chum";
 
 		// - no spell in the data has a bonus: every item gets a marker instead
 		// - a complex form takes its option along
 		[Theory]
 		[InlineData(MagicianInCreation, "Spell")]
-		[InlineData(MagicianInCareer, "Spell")]
+		[InlineData(KarmaRaiseTests.Magician, "Spell")]
 		[InlineData(MagicianInCreation, "MartialArt")]
-		[InlineData(MagicianInCareer, "MartialArt")]
+		[InlineData(KarmaRaiseTests.Magician, "MartialArt")]
 		[InlineData(MagicianInCreation, "Metamagic")]
-		[InlineData(MagicianInCareer, "Metamagic")]
+		[InlineData(KarmaRaiseTests.Magician, "Metamagic")]
 		[InlineData(TechnomancerInCreation, "ComplexForm")]
-		[InlineData(TechnomancerInCareer, "ComplexForm")]
+		[InlineData(KarmaRaiseTests.Technomancer, "ComplexForm")]
 		[InlineData(TechnomancerInCreation, "ComplexFormOption")]
-		[InlineData(TechnomancerInCareer, "ComplexFormOption")]
+		[InlineData(KarmaRaiseTests.Technomancer, "ComplexFormOption")]
 		public void ADeletedItemTakesItsBonusAlong(string fixture, string kind)
 		{
 			string id = null;
@@ -55,7 +52,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		[Theory]
 		[InlineData(TechnomancerInCreation)]
-		[InlineData(TechnomancerInCareer)]
+		[InlineData(KarmaRaiseTests.Technomancer)]
 		public void LosingResonanceTakesTheOptionBonusesAlong(string fixture)
 		{
 			string[] ids = null;
