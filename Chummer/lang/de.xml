@@ -1568,6 +1568,10 @@
 			<text>Möchten Sie diese Ausgabe wirklich rückgängig machen?</text>
 		</string>
 		<string>
+			<key>Message_UndoBrokenSkillGroup</key>
+			<text>Die Fertigkeitsgruppe {0} wurde nach dieser Steigerung aufgelöst. Machen Sie zuerst die späteren Steigerungen und Spezialisierungen ihrer Fertigkeiten rückgängig.</text>
+		</string>
+		<string>
 			<key>MessageTitle_UndoExpense</key>
 			<text>Ausgabe rückgängig machen</text>
 		</string>

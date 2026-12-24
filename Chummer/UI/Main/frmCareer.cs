@@ -3766,7 +3766,7 @@ namespace Chummer
 
 			if (!ConfirmBreakSkillGroup(objSkillControl))
 				return;
-			BreakSkillGroup(objSkillControl.SkillGroup);
+			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
 
 			// Create the Karma Expense.
 			ExpenseLogEntry objExpense = new ExpenseLogEntry();
@@ -3774,15 +3774,15 @@ namespace Chummer
 			_objCharacter.ExpenseEntries.Add(objExpense);
 
 			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, UndoName(objSkillControl));
+			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, KarmaUndo.SkillId(objSkillControl.SkillObject));
 			objExpense.Undo = objUndo;
 
 			_objCharacter.Karma -= intKarmaCost;
 
 			objSkillControl.SkillRating += 1;
 
-			if (_objOptions.AllowSkillRegrouping)
-				RegroupSkillGroups();
+			SkillGroupRules.Regroup(_objCharacter);
+			ShowSkillGroups();
 
 			UpdateCharacterInfo();
 
@@ -3800,75 +3800,18 @@ namespace Chummer
 			return MessageBox.Show(LanguageManager.Instance.GetString("Message_BreakSkillGroup").Replace("{0}", strGroup), LanguageManager.Instance.GetString("MessageTitle_BreakSkillGroup"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.No;
 		}
 
-		// - a skill raised on its own breaks its group, grouped or not
-		// - group mates keep their ratings: objGroup_RatingChanged holds them at the group rating
-		private void BreakSkillGroup(string strSkillGroup)
-		{
-			SkillGroupControl objGroupControl = GroupControl(strSkillGroup);
-			if (objGroupControl != null)
-				objGroupControl.Broken = true;
-			foreach (SkillControl objControl in panActiveSkills.Controls)
-			{
-				if (objControl.IsGrouped && objControl.SkillGroup == strSkillGroup)
-					objControl.IsGrouped = false;
-			}
-		}
-
 		private SkillGroupControl GroupControl(string strSkillGroup)
 		{
 			return panSkillGroups.Controls.OfType<SkillGroupControl>()
 				.FirstOrDefault(objControl => objControl.GroupName == strSkillGroup);
 		}
 
-		// A group fits at one rating up to its maximum, without a specialization.
-		private int? FittingGroupRating(SkillGroupControl objGroupControl)
+		// Groups first: their event brings the skills along.
+		private void ShowSkillGroups()
 		{
-			SkillControl[] objMembers = panActiveSkills.Controls.OfType<SkillControl>()
-				.Where(objControl => objControl.SkillGroup == objGroupControl.GroupName).ToArray();
-			int[] intRatings = objMembers.Select(objControl => objControl.SkillRating).Distinct().ToArray();
-			if (intRatings.Length != 1 || intRatings[0] > objGroupControl.GroupRatingMaximum
-				|| objMembers.Any(objControl => objControl.SkillSpec != string.Empty))
-				return null;
-			return intRatings[0];
-		}
-
-		private void RegroupSkillGroups()
-		{
-			foreach (SkillGroupControl objSkillGroupControl in panSkillGroups.Controls)
-			{
-				int? intRating = FittingGroupRating(objSkillGroupControl);
-				if (objSkillGroupControl.Broken && intRating.HasValue)
-				{
-					objSkillGroupControl.Broken = false;
-					objSkillGroupControl.GroupRating = intRating.Value;
-				}
-			}
-		}
-
-		// - a fitting group returns: at rating 0 always, above only with the regrouping option
-		// - a group that no longer fits breaks again: the undone raise may have regrouped it
-		private void UpdateSkillGroupAfterUndo(string strSkillGroup)
-		{
-			SkillGroupControl objGroupControl = GroupControl(strSkillGroup);
-			if (objGroupControl == null)
-				return;
-			int? intRating = FittingGroupRating(objGroupControl);
-			if (!intRating.HasValue)
-				BreakSkillGroup(strSkillGroup);
-			else if (intRating == 0 || _objOptions.AllowSkillRegrouping)
-			{
-				objGroupControl.Broken = false;
-				objGroupControl.GroupRating = intRating.Value;
-			}
-		}
-
-		// - exotic skills share a name: the specialization tells them apart
-		// - old saves store this same form: their undo entries still match
-		private static string UndoName(SkillControl objSkillControl)
-		{
-			if (objSkillControl.SkillName.Contains("Exotic"))
-				return objSkillControl.SkillName + " (" + objSkillControl.SkillSpec + ")";
-			return objSkillControl.SkillName;
+			foreach (SkillGroupControl objGroupControl in panSkillGroups.Controls)
+				objGroupControl.ShowGroup();
+			SkillControl.ShowAll(panActiveSkills);
 		}
 
 		private void objKnowledgeSkill_KarmaClicked(Object sender)
@@ -3895,6 +3838,7 @@ namespace Chummer
 
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, objSkillControl.SkillName);
+			objUndo.Knowledge = true;
 			objExpense.Undo = objUndo;
 
 			_objCharacter.Karma -= intKarmaCost;
@@ -3938,7 +3882,7 @@ namespace Chummer
 				_blnSkipRefresh = false;
 				return;
 			}
-			BreakSkillGroup(objSkillControl.SkillGroup);
+			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
 
 			// Create the Karma Expense.
 			ExpenseLogEntry objExpense = new ExpenseLogEntry();
@@ -3948,12 +3892,13 @@ namespace Chummer
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateKarma(KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
 			objUndo.Extra = objSkillControl.OldSpecialization;
+			objUndo.Knowledge = objSkillControl.KnowledgeSkill;
 			objExpense.Undo = objUndo;
 
 			_objCharacter.Karma -= intKarmaCost;
 
-			if (_objOptions.AllowSkillRegrouping)
-				RegroupSkillGroups();
+			SkillGroupRules.Regroup(_objCharacter);
+			ShowSkillGroups();
 
 			_blnSkipRefresh = false;
 
@@ -4030,38 +3975,12 @@ namespace Chummer
 		{
 			// Handle the GroupRatingChanged event for the SkillGroupControl object.
 			SkillGroupControl objGroupControl = (SkillGroupControl)sender;
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("skills.xml");
 
 			if (objGroupControl.Broken)
 				return;
 
-			// Retrieve the list of Skills that are associated with the Skill Group.
-			XmlNodeList objXmlSkillList = objXmlDocument.SelectNodes("/chummer/skills/skill[skillgroup = \"" + objGroupControl.GroupName + "\"]");
-
-			foreach (XmlNode objXmlSkill in objXmlSkillList)
-			{
-				// Run through all of the Skills in the Active Skill Panel and update the ones that match the Skills in the Skill Group.
-				foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-				{
-					if (objSkillControl.SkillName == objXmlSkill["name"].InnerText)
-					{
-						if (objGroupControl.GroupRating > 0)
-						{
-							// Setting a Group's Rating above 0 should place the Skill in the Group and disable the SkillControl.
-							if (objGroupControl.GroupRating > objSkillControl.SkillRatingMaximum)
-								objSkillControl.SkillRatingMaximum = objGroupControl.GroupRating;
-							objSkillControl.SkillRating = objGroupControl.GroupRating;
-							objSkillControl.IsGrouped = true;
-						}
-						else
-						{
-							// Returning a Group's Rating back to 0 should release the Skill from the Group and re-enable the SkillControl.
-							objSkillControl.SkillRating = 0;
-							objSkillControl.IsGrouped = false;
-						}
-					}
-				}
-			}
+			SkillGroupRules.Follow(_objCharacter, objGroupControl.SkillGroupObject);
+			SkillControl.ShowAll(panActiveSkills);
 
 			if (!_blnLoading)
 			{
@@ -12282,68 +12201,19 @@ namespace Chummer
 				MessageBox.Show(LanguageManager.Instance.GetString("Message_UndoNoHistory"), LanguageManager.Instance.GetString("MessageTitle_NoUndoHistory"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				return;
 			}
-			else
+
+			SkillGroup objBroken = KarmaUndo.BrokenSince(_objCharacter, objEntry);
+			if (objBroken != null)
 			{
-				if (MessageBox.Show(LanguageManager.Instance.GetString("Message_UndoExpense"), LanguageManager.Instance.GetString("MessageTitle_UndoExpense"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
-					return;
+				MessageBox.Show(LanguageManager.Instance.GetString("Message_UndoBrokenSkillGroup").Replace("{0}", objBroken.DisplayName), LanguageManager.Instance.GetString("MessageTitle_UndoExpense"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				return;
 			}
+
+			if (MessageBox.Show(LanguageManager.Instance.GetString("Message_UndoExpense"), LanguageManager.Instance.GetString("MessageTitle_UndoExpense"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+				return;
 
 			switch (objEntry.Undo.KarmaType)
 			{
-				case KarmaExpenseType.SkillSpec:
-					// Locate the Skill that was affected.
-					foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-					{
-						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
-						{
-							objSkillControl.SkillSpec = objEntry.Undo.Extra;
-							UpdateSkillGroupAfterUndo(objSkillControl.SkillGroup);
-							break;
-						}
-					}
-					foreach (SkillControl objSkillControl in panKnowledgeSkills.Controls)
-					{
-						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
-						{
-							objSkillControl.SkillSpec = objEntry.Undo.Extra;
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.ImproveSkillGroup:
-					// Locate the Skill Group that was affected.
-					foreach (SkillGroupControl objSkillGroupControl in panSkillGroups.Controls)
-					{
-						if (objSkillGroupControl.GroupName == objEntry.Undo.ObjectId)
-						{
-							objSkillGroupControl.GroupRating--;
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.ImproveSkill:
-					// Locate the Skill that was affected.
-					string strSkillGroup = "";
-					foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-					{
-						if (UndoName(objSkillControl) == objEntry.Undo.ObjectId)
-						{
-							objSkillControl.SkillRating--;
-							strSkillGroup = objSkillControl.SkillGroup;
-							break;
-						}
-					}
-					foreach (SkillControl objSkillControl in panKnowledgeSkills.Controls)
-					{
-						if (objSkillControl.SkillName == objEntry.Undo.ObjectId)
-						{
-							objSkillControl.SkillRating--;
-							break;
-						}
-					}
-
-					UpdateSkillGroupAfterUndo(strSkillGroup);
-					break;
 				case KarmaExpenseType.RemoveQuality:
 					// Add the Quality back to the character.
 					TreeNode objQualityNode = new TreeNode();
@@ -12406,6 +12276,12 @@ namespace Chummer
 
 			switch (objUndo.KarmaType)
 			{
+				case KarmaExpenseType.ImproveSkill:
+				case KarmaExpenseType.SkillSpec:
+				case KarmaExpenseType.ImproveSkillGroup:
+					ShowSkillGroups();
+					SkillControl.ShowAll(panKnowledgeSkills);
+					break;
 				case KarmaExpenseType.ImproveInitiateGrade:
 					UpdateInitiationGradeList();
 					break;

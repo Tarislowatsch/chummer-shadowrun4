@@ -4597,35 +4597,8 @@ namespace Chummer
 		{
 			// Handle the GroupRatingChanged event for the SkillGroupControl object.
 			SkillGroupControl objGroupControl = (SkillGroupControl)sender;
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("skills.xml");
-
-			// Retrieve the list of Skills that are associated with the Skill Group.
-			XmlNodeList objXmlSkillList = objXmlDocument.SelectNodes("/chummer/skills/skill[skillgroup = \"" + objGroupControl.GroupName + "\"]");
-
-			foreach (XmlNode objXmlSkill in objXmlSkillList)
-			{
-				// Run through all of the Skills in the Active Skill Panel and update the ones that match the Skills in the Skill Group.
-				foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-				{
-					if (objSkillControl.SkillName == objXmlSkill["name"].InnerText)
-					{
-						if (objGroupControl.GroupRating > 0)
-						{
-							// Setting a Group's Rating above 0 should place the Skill in the Group and disable the SkillControl.
-							if (objGroupControl.GroupRating > objSkillControl.SkillRatingMaximum)
-								objSkillControl.SkillRatingMaximum = objGroupControl.GroupRating;
-							objSkillControl.SkillRating = objGroupControl.GroupRating;
-							objSkillControl.IsGrouped = true;
-						}
-						else
-						{
-							// Returning a Group's Rating back to 0 should release the Skill from the Group and re-enable the SkillControl.
-							objSkillControl.SkillRating = 0;
-							objSkillControl.IsGrouped = false;
-						}
-					}
-				}
-			}
+			SkillGroupRules.Follow(_objCharacter, objGroupControl.SkillGroupObject);
+			SkillControl.ShowAll(panActiveSkills);
 
 			UpdateCharacterInfo();
 

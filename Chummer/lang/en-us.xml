@@ -1778,6 +1778,10 @@
 			<text>Are you sure you want to undo this Expense Entry?</text>
 		</string>
 		<string>
+			<key>Message_UndoBrokenSkillGroup</key>
+			<text>The {0} Skill Group has been broken since this raise. Undo the later raises and Specializations of its Skills first.</text>
+		</string>
+		<string>
 			<key>MessageTitle_UndoExpense</key>
 			<text>Undo Expense</text>
 		</string>

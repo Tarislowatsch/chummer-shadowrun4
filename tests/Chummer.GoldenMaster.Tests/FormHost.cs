@@ -392,7 +392,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int HCBT_DESTROYWND = 4;
 		private const int WM_CLOSE = 0x10;
 		private const int WM_COMMAND = 0x111;
-		private const int IDOK = 1;
+		internal const int IDOK = 1;
 		private const int IDCANCEL = 2;
 		internal const int IDYES = 6;
 		private const int IDNO = 7;

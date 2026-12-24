@@ -492,6 +492,19 @@ namespace Chummer
             cboSpec.Items.Add(strSpec);
         }
 
+		public static void ShowAll(Control pnlSkills)
+		{
+			foreach (SkillControl objControl in pnlSkills.Controls)
+				objControl.ShowSkill();
+		}
+
+		private void ShowSkill()
+		{
+			SkillRating = _objSkill.Rating;
+			SkillSpec = _objSkill.Specialization;
+			IsGrouped = _objSkill.IsGrouped;
+		}
+
 		/// <summary>
 		/// Update the Modified Rating shown.
 		/// </summary>

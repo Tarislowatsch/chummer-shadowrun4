@@ -1774,6 +1774,10 @@
 			<text>Êtes-vous sûr de vouloir retirer cette entrée ?</text>
 		</string>
 		<string>
+			<key>Message_UndoBrokenSkillGroup</key>
+			<text>Le Groupe de Compétences {0} a été divisé depuis cette amélioration. Retirez d'abord les améliorations et Spécialisations ultérieures de ses Compétences.</text>
+		</string>
+		<string>
 			<key>MessageTitle_UndoExpense</key>
 			<text>Retirer l'entrée</text>
 		</string>

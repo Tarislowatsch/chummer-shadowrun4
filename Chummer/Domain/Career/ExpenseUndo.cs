@@ -13,6 +13,7 @@ namespace Chummer
 		private string _strObjectId;
 		private int _intQty = 0;
 		private string _strExtra = "";
+		private bool _blnKnowledge = false;
 
 		#region Helper Methods
 		/// <summary>
@@ -163,6 +164,8 @@ namespace Chummer
 			objWriter.WriteElementString("objectid", _strObjectId);
 			objWriter.WriteElementString("qty", _intQty.ToString());
 			objWriter.WriteElementString("extra", _strExtra);
+			if (_blnKnowledge)
+				objWriter.WriteElementString("knowledge", _blnKnowledge.ToString());
 			objWriter.WriteEndElement();
 		}
 
@@ -177,11 +180,27 @@ namespace Chummer
 			_strObjectId = objNode["objectid"].InnerText;
 			_intQty = Convert.ToInt32(objNode["qty"].InnerText);
 			_strExtra = objNode["extra"].InnerText;
+			_blnKnowledge = objNode["knowledge"] != null;
 		}
 		
 		#endregion
 
 		#region Properties
+		/// <summary>
+		/// Whether the purchase was a Knowledge Skill: an Active Skill can have the same name.
+		/// </summary>
+		public bool Knowledge
+		{
+			get
+			{
+				return _blnKnowledge;
+			}
+			set
+			{
+				_blnKnowledge = value;
+			}
+		}
+
 		/// <summary>
 		/// Karma Expense Type.
 		/// </summary>
