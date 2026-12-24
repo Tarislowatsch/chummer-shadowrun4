@@ -1,4 +1,4 @@
-# Checks Get-ChangedLines against a scratch repository, on the platform it runs on.
+# Checks the changed-lines functions against a scratch repository, on the platform it runs on.
 # - CI runs it on Linux, the platform the note in ChangedLines.psm1 is about
 # - runs under Windows PowerShell 5.1 and PowerShell 7
 
@@ -53,6 +53,19 @@ try {
     $found = (@($changed.Keys | ForEach-Object { "$_ $(($changed[$_] | Sort-Object) -join ',')" }) | Sort-Object) -join '; '
     if ($found -cne $expected) { throw "Get-ChangedLines: expected '$expected', found '$found'." }
     Write-Host "Get-ChangedLines: $found"
+
+    # - Two.cs: one run over two members, cut between them
+    # - Body.cs: the brace of an inner block is no cut
+    Set-Content -LiteralPath 'Two.cs' -Value "`t`tvoid A()", "`t`t{", "`t`t`ta();", "`t`t`tb();", "`t`t}", '', "`t`tvoid B()", "`t`t{", "`t`t`tc();", "`t`t}"
+    Set-Content -LiteralPath 'Body.cs' -Value "`t`t`tif (x)", "`t`t`t{", "`t`t`t`td();", "`t`t`t}", "`t`t`te();", "`t`t`tf();"
+    $changed = [ordered]@{ 'Two.cs' = 1..10; 'Body.cs' = 1..6 }
+    $expected = 'Body.cs 1-6 | Two.cs 1-5 | Two.cs 6-10 | '
+    $found = @(Split-ChangedLines $changed 4 | ForEach-Object {
+        $lines = $_.Lines
+        @($lines.Keys | ForEach-Object { "$_ $(Format-Ranges $lines[$_])" }) -join '; '
+    }) -join ' | '
+    if ($found -cne $expected) { throw "Split-ChangedLines: expected '$expected', found '$found'." }
+    Write-Host "Split-ChangedLines: $found"
 }
 finally {
     Pop-Location

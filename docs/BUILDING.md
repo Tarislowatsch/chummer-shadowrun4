@@ -523,6 +523,16 @@ job is not a required check.
   changes a line pins it with a test of their own, so a survivor is not run
   against the full suite a second time. A change to `Chummer/*.cs` without a
   changed test class is reported as having no tests.
+- **Parts.** Every mutant runs all the changed test classes, so a change next
+  to a large class took longer than the job's 90 minutes. Four `mutants` jobs
+  share the changed lines, and `mutation tests` turns their reports into one
+  summary. The matrix in `ci.yml` is the only source of the count. A run of
+  changed lines is cut only after the closing brace of a member: a mutant that
+  crosses a span would be lost. The cut goes by indentation, so in
+  `SplitButton.cs`, which has no namespace, it can fall inside a member. One
+  long member stays in one part. A part that hits the time limit has no report.
+  The summary then lists its lines as not tested, next to the results of the
+  others.
 - **One mutant at a time.** Tests write `custom_*.xml` and `override_*.xml`
   into the output's `data` folder. Two test runs in parallel kill each other's
   mutants.
@@ -533,14 +543,15 @@ job is not a required check.
   field in the test's AppDomain. `LanguageWorker.Enter` copies it into the
   worker domains of `TranslatedLoad.InLanguage`, see `ActiveMutant.cs`.
   Without that, every mutant would be switched off in those tests.
-- **Fixed cost.** About 1.5 minutes per run before the first mutant: Stryker
-  builds the solution and generates every mutant of `Chummer.exe`, then
-  filters them. Methods whose mutants do not compile (`CS0165`) are taken out
-  whole by Stryker's safe mode.
+- **Fixed cost.** Two to five minutes per part before the first mutant: Stryker
+  builds the solution, runs the selected tests once and generates every mutant
+  of `Chummer.exe`, then filters them. Methods whose mutants do not compile
+  (`CS0165`) are taken out whole by Stryker's safe mode.
 - **Reading survivors.** A survivor is not always a missing test: `break` in a
   search loop that finds at most one match changes nothing. Check each one by
   hand. The report lists them with line, mutator and replacement, and the
-  run's `mutation-report` artifact holds Stryker's HTML report.
+  run's `mutation-report-<part>-of-<total>` artifacts hold Stryker's HTML
+  reports.
 - **Lines without a mutant.** Stryker 4.16 does not mutate a plain assignment
   or a `return` of a value, so "all killed" says nothing about such a line.
   The report lists every changed line on which no killed, surviving or timed
@@ -564,16 +575,16 @@ MSBuild itself.
 .\tools\ci\Mutation.ps1 -Base main -MSBuildPath <path to MSBuild.exe>
 ```
 
-To read a CI run's report without running Stryker, download its artifact and
+To read a CI run's reports without running Stryker, download its artifacts and
 use the same setup as the job: it runs on the pull request's merge commit
 with `-Base HEAD^1`. A branch checkout with `-Base main` shifts the lines once
 `main` has moved. The script stops if a file differs from the report's source.
 
 ```
-gh run download <run id> -n mutation-report -D <folder>
+gh run download <run id> -p "mutation-report-*" -D <folder>
 git fetch origin pull/<number>/merge
 git checkout FETCH_HEAD
-.\tools\ci\Mutation.ps1 -Base HEAD^1 -FromReport <folder>\mutation-report.json
+.\tools\ci\Mutation.ps1 -Base HEAD^1 -FromReport <folder>
 ```
 
 After the merge the merge ref may no longer exist. The squash commit holds the

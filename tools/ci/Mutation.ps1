@@ -10,7 +10,10 @@ param(
     [string]$Output = 'mutation',
     # Markdown summary, e.g. $env:GITHUB_STEP_SUMMARY.
     [string]$Summary,
-    # A finished mutation-report.json, e.g. from a run's artifact: read instead of running Stryker.
+    # One part of the changed lines, index/total: run without a report of its own.
+    [string]$Shard = '0/1',
+    # - read instead of running Stryker: a mutation-report.json or a folder of them
+    # - a parent folder named *-<index>-of-<total>, as CI names its artifacts, tells the part
     [string]$FromReport
 )
 
@@ -64,17 +67,36 @@ if (-not $changed.Count) {
 $classes = @(foreach ($file in (Get-ChangedLines $Base "$TestProject/*Tests.cs").Keys) {
     [IO.Path]::GetFileNameWithoutExtension($file)
 })
-if (-not $classes -and -not $FromReport) {
+if (-not $classes) {
     Write-Report '## Mutation tests', '',
         "The change modifies ``Chummer/*.cs`` but no test class in ``$TestProject``: no tests run."
     Write-Host '::warning title=Mutation tests::No changed test class for the changed lines.'
     return
 }
 
+# Report file per part.
+$reports = @{}
 if ($FromReport) {
-    $reportFile = $FromReport
+    $count = 1
+    foreach ($file in @(Get-ChildItem -Path $FromReport -Recurse -File -Filter 'mutation-report.json')) {
+        $index = 0
+        if ($file.Directory.Name -match '-(\d+)-of-(\d+)$') {
+            $index = [int]$Matches[1]
+            $count = [int]$Matches[2]
+        }
+        $reports[$index] = $file.FullName
+    }
+    $parts = @(Split-ChangedLines $changed $count)
 }
 else {
+    $index, $count = $Shard -split '/' | ForEach-Object { [int]$_ }
+    $parts = @(Split-ChangedLines $changed $count)
+    $mine = $parts[$index].Lines
+    if (-not $mine.Count) {
+        Write-Host "Nothing left for part $Shard."
+        return
+    }
+
     if (-not $MSBuildPath) { throw 'No MSBuild found: pass -MSBuildPath.' }
 
     $root = (& git rev-parse --show-toplevel).Trim()
@@ -89,8 +111,8 @@ else {
                 Join-Path $root "$TestProject/Chummer.GoldenMaster.Tests.csproj")
             'configuration'     = 'Debug'
             'target-framework'  = 'net48'
-            'mutate'            = @(foreach ($file in $changed.Keys) {
-                '**/' + $file + (Get-Spans $file @($changed[$file]))
+            'mutate'            = @(foreach ($file in $mine.Keys) {
+                '**/' + $file + (Get-Spans $file @($mine[$file]))
             })
             # The dots keep SpiritControlTests from matching SpiritControlTestsOld.
             'test-case-filter'  = ($classes |
@@ -113,88 +135,112 @@ else {
         --output $outputDir --skip-version-check
     if ($LASTEXITCODE) { throw "Stryker failed with exit code $LASTEXITCODE." }
 
-    $reportFile = Join-Path $outputDir 'reports/mutation-report.json'
+    # The parts are reported together, see -FromReport.
+    if ($count -gt 1) { return }
+    $reports[0] = Join-Path $outputDir 'reports/mutation-report.json'
 }
-$report = Get-Content -LiteralPath $reportFile -Raw -Encoding UTF8 | ConvertFrom-Json
-$rows = @()
+
+$counts = @{}
 $survivors = @()
 $tested = @{}
 $inReport = @{}
-foreach ($entry in $report.files.PSObject.Properties) {
-    $path = $entry.Name.Replace('\', '/')
-    $file = $changed.Keys |
-        Where-Object { $path.EndsWith('/' + $_, [StringComparison]::OrdinalIgnoreCase) } |
-        Select-Object -First 1
-    if (-not $file) { continue }
-    # Line numbers from another commit would point at other code.
-    if ($FromReport) {
-        $source = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
-        if (($source -replace "`r`n", "`n") -cne ($entry.Value.source -replace "`r`n", "`n")) {
-            throw "$file differs from the report's source: " +
-                'check out the commit the report was made on.'
-        }
-    }
-    $inReport[$file] = $true
-    # - Stryker places a mutant only if it lies wholly inside a span
-    # - safe mode marks whole methods as compile errors, changed or not
-    $mutants = @($entry.Value.mutants | Where-Object {
-        $_.status -ne 'Ignored' -and $changed[$file].Contains([int]$_.location.start.line)
-    })
-    if (-not $mutants) { continue }
-    $counts = @{}
-    foreach ($mutant in $mutants) {
-        $counts[$mutant.status] = 1 + (Get-Count $counts $mutant.status)
-        # - only a mutant a test ran against counts
-        # - only its first line: a block mutant spans a whole body
-        if ($mutant.status -in 'Killed', 'Survived', 'Timeout') {
-            if (-not $tested.ContainsKey($file)) {
-                $tested[$file] = New-Object 'System.Collections.Generic.HashSet[int]'
-            }
-            [void]$tested[$file].Add([int]$mutant.location.start.line)
-        }
-        if ($mutant.status -ne 'Survived') { continue }
-        $replacement = ''
-        if ($mutant.PSObject.Properties['replacement']) {
-            $replacement = ($mutant.replacement -replace '\s+', ' ').Trim() -replace '\|', '\|'
-        }
-        $line = $mutant.location.start.line
-        $survivors += "| ``$file`` | $line | $($mutant.mutatorName) | ``$replacement`` |"
-    }
-    $cells = foreach ($status in $Statuses) { Get-Count $counts $status }
-    $other = $mutants.Count - ($cells | Measure-Object -Sum).Sum
-    $rows += "| ``$file`` | $($mutants.Count) | $($cells -join ' | ') | $other |"
-}
-
-# Why lines go unmutated: docs/BUILDING.md, "Lines without a mutant".
-$nothingToMutate = '^\s*(' + (@(
-    '',
-    '(//|#).*',
-    '/\*([^*]|\*(?!/))*(\*/)?',
-    '(\[([^\]"]|"[^"]*")*\]\s*)+',
-    '[{}();,\s]+',
-    '\}?\s*(else|try|finally|do|catch(\s*\([^)]*\))?)\s*\{?'
-) -join '|') + ')\s*$'
-$unmutated = @(foreach ($file in @($changed.Keys | Sort-Object)) {
-    # A file outside the report cannot be matched to the report's lines.
-    if ($FromReport -and -not $inReport.ContainsKey($file)) {
-        "| ``$file`` | not in the report, check every changed line |"
+$untested = @()
+for ($index = 0; $index -lt $count; $index++) {
+    $lines = $parts[$index].Lines
+    if (-not $reports.ContainsKey($index)) {
+        $untested += @(foreach ($file in $lines.Keys) { "| ``$file`` | $(Format-Ranges $lines[$file]) |" })
         continue
     }
+    $report = Get-Content -LiteralPath $reports[$index] -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($entry in $report.files.PSObject.Properties) {
+        $path = $entry.Name.Replace('\', '/')
+        $file = $lines.Keys |
+            Where-Object { $path.EndsWith('/' + $_, [StringComparison]::OrdinalIgnoreCase) } |
+            Select-Object -First 1
+        if (-not $file) { continue }
+        # Line numbers from another commit would point at other code.
+        if ($FromReport) {
+            $source = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
+            if (($source -replace "`r`n", "`n") -cne ($entry.Value.source -replace "`r`n", "`n")) {
+                throw "$file differs from the report's source: " +
+                    'check out the commit the report was made on.'
+            }
+        }
+        $inReport["$index $file"] = $true
+        # - Stryker places a mutant only if it lies wholly inside a span
+        # - safe mode marks whole methods as compile errors, in every part
+        $mutants = @($entry.Value.mutants | Where-Object {
+            $_.status -ne 'Ignored' -and $lines[$file].Contains([int]$_.location.start.line)
+        })
+        foreach ($mutant in $mutants) {
+            if (-not $counts.ContainsKey($file)) { $counts[$file] = @{} }
+            $counts[$file][$mutant.status] = 1 + (Get-Count $counts[$file] $mutant.status)
+            # - only a mutant a test ran against counts
+            # - only its first line: a block mutant spans a whole body
+            if ($mutant.status -in 'Killed', 'Survived', 'Timeout') {
+                if (-not $tested.ContainsKey($file)) {
+                    $tested[$file] = New-Object 'System.Collections.Generic.HashSet[int]'
+                }
+                [void]$tested[$file].Add([int]$mutant.location.start.line)
+            }
+            if ($mutant.status -ne 'Survived') { continue }
+            $replacement = ''
+            if ($mutant.PSObject.Properties['replacement']) {
+                $replacement = ($mutant.replacement -replace '\s+', ' ').Trim() -replace '\|', '\|'
+            }
+            $line = [int]$mutant.location.start.line
+            $survivors += [pscustomobject]@{
+                File = $file
+                Line = $line
+                Row  = "| ``$file`` | $line | $($mutant.mutatorName) | ``$replacement`` |"
+            }
+        }
+    }
+}
+$survivors = @($survivors | Sort-Object File, Line | ForEach-Object Row)
+
+$rows = @(foreach ($file in $changed.Keys) {
+    if (-not $counts.ContainsKey($file)) { continue }
+    $total = ($counts[$file].Values | Measure-Object -Sum).Sum
+    $cells = foreach ($status in $Statuses) { Get-Count $counts[$file] $status }
+    $other = $total - ($cells | Measure-Object -Sum).Sum
+    "| ``$file`` | $total | $($cells -join ' | ') | $other |"
+})
+
+$unmutated = @(foreach ($file in @($changed.Keys | Sort-Object)) {
     $text = [IO.File]::ReadAllLines((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
-    $lines = @($changed[$file] | Where-Object {
-        $text[$_ - 1] -cnotmatch $nothingToMutate -and
-            -not ($tested.ContainsKey($file) -and $tested[$file].Contains([int]$_))
-    })
-    if ($lines) { "| ``$file`` | $(Format-Ranges $lines) |" }
+    $unhit = @()
+    $missing = $false
+    foreach ($index in $reports.Keys) {
+        $lines = $parts[$index].Lines
+        if (-not $lines.Contains($file)) { continue }
+        # A file outside the report cannot be matched to the report's lines.
+        if ($FromReport -and -not $inReport.ContainsKey("$index $file")) {
+            $missing = $true
+            continue
+        }
+        $unhit += @($lines[$file] | Where-Object {
+            (Test-Mutable $text[$_ - 1]) -and
+                -not ($tested.ContainsKey($file) -and $tested[$file].Contains([int]$_))
+        })
+    }
+    if ($missing) { "| ``$file`` | not in the report, check every changed line |" }
+    elseif ($unhit) { "| ``$file`` | $(Format-Ranges $unhit) |" }
 })
 
 $names = ($classes | ForEach-Object { '`' + $_ + '`' }) -join ', '
-$against = if ($names) { " against $names" } else { ', no changed test class' }
-$md = @('## Mutation tests', '', "Changed lines in ``Chummer/*.cs``$against.", '')
-if (-not $rows) {
+$md = @('## Mutation tests', '', "Changed lines in ``Chummer/*.cs`` against $names.", '')
+if ($untested) {
+    $md += 'Not tested, their part ended without a report:', ''
+    $md += '| File | Lines |'
+    $md += '|---|---|'
+    $md += $untested
+    $md += ''
+}
+if (-not $rows -and -not $untested) {
     $md += 'Stryker placed no mutant on the changed lines.'
 }
-else {
+elseif ($rows) {
     $columns = @('File', 'Mutants') + $Statuses + 'Other'
     $md += '| ' + ($columns -join ' | ') + ' |'
     $md += '|' + ('---|' * $columns.Count)
@@ -213,6 +259,9 @@ if ($unmutated) {
     $md += $unmutated
 }
 Write-Report $md
+if ($untested) {
+    Write-Host '::warning title=Mutation tests::A part ended without a report.'
+}
 # Report only: a survivor warns, it does not fail the run.
 if ($survivors) {
     Write-Host "::warning title=Mutation tests::$($survivors.Count) mutants survived."
