@@ -312,16 +312,58 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// The refund does not depend on what became of the purchase.
-		[Fact]
-		public void APurchaseDeletedSinceIsStillRefunded()
+		[Theory]
+		[InlineData(Magician, "Spell", "treSpells", "Manabolt")]
+		[InlineData(Magician, "MartialArt", "treMartialArts", "Arnis De Mano")]
+		[InlineData(Technomancer, "ComplexForm", "treComplexForms", "Empathy Software")]
+		[InlineData(Technomancer, "Metamagic", "treMetamagic", "System Upgrade")]
+		public void APurchaseDeletedSinceIsStillRefunded(string fixture, string kind, string tree, string name)
 		{
-			Undo(Magician, character => character.Spells.Clear(), form =>
+			Undo(fixture, character => character.MartialArts.Clear(), form =>
 			{
-				FormHost.Click(form, "cmdAddSpell_Click");
-				Node(form, "treSpells", Of(form).Spells.Single().InternalId).Remove();
-				Of(form).Spells.Clear();
-			}, (form, character) => Assert.Empty(character.Spells),
-			dialog => FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", "Manabolt")));
+				string[] before = Improvements(Of(form));
+				string[] trees = Trees(form);
+				FormHost.Click(form, "cmdAdd" + kind + "_Click");
+				Pick(form, tree, Of(form).ExpenseEntries.Last().Undo.ObjectId);
+				if (kind == "MartialArt")
+					AddAdvantage(Of(form), Of(form).MartialArts.Single());
+
+				FormHost.Click(form, "cmdDelete" + kind + "_Click");
+
+				Assert.Equal(before, Improvements(Of(form)));
+				Assert.Equal(trees, Trees(form));
+			}, (form, character) => { }, dialog =>
+				FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name))
+				|| FormHost.Confirm<frmSelectMartialArt>(dialog, () => Choose(dialog, "lstMartialArts", name))
+				|| FormHost.Confirm<frmSelectProgram>(dialog, () => Pick(dialog, "trePrograms", name))
+				|| FormHost.Confirm<frmSelectMetamagic>(dialog, () => Choose(dialog, "lstMetamagic", name)));
+		}
+
+		// - an id nobody has: the purchase is gone since
+		// - an attribute cannot be gone, a group change has no id
+		[Fact]
+		public void AnUnknownPurchaseIsOnlyRefunded()
+		{
+			Character character = Fixtures.Load(Technomancer, new RecordingMugshotStore());
+			AddComplexForm(character, true);
+			string before = Fixtures.PrintLoaded(character);
+			string[] improvements = Improvements(character);
+			int saved = character.Karma, karma = saved;
+			foreach (KarmaExpenseType type in Enum.GetValues(typeof(KarmaExpenseType)).Cast<KarmaExpenseType>()
+				.Except(new[] { KarmaExpenseType.ImproveAttribute, KarmaExpenseType.JoinGroup, KarmaExpenseType.LeaveGroup }))
+			{
+				ExpenseLogEntry entry = new ExpenseLogEntry { Type = ExpenseType.Karma, Amount = -7, Undo = new ExpenseUndo() };
+				entry.Undo.CreateKarma(type, Guid.NewGuid().ToString());
+				character.ExpenseEntries.Add(entry);
+
+				Assert.Empty(KarmaUndo.TakeBack(character, new ImprovementManager(character), entry));
+
+				Assert.Equal(karma += 7, character.Karma);
+				Assert.DoesNotContain(entry, character.ExpenseEntries);
+			}
+			character.Karma = saved;
+			Assert.Equal(improvements, Improvements(character));
+			Assert.Equal(before, Fixtures.PrintLoaded(character));
 		}
 
 		// - a cancelled choice rolls back what its manager has not committed
