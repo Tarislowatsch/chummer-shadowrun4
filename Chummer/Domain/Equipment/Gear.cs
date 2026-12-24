@@ -468,6 +468,14 @@ namespace Chummer
 			_strExtra = _strExtra == "" ? strHacked : _strExtra + ", " + strHacked;
 		}
 
+		/// <summary>
+		/// The Gear in a list that this one can join as more of the same, null if there is none.
+		/// </summary>
+		public Gear FindStack(IEnumerable<Gear> lstGear)
+		{
+			return lstGear.FirstOrDefault(objGear => objGear.Name == Name && objGear.Category == Category && objGear.Rating == Rating && objGear.Extra == Extra);
+		}
+
 		private static string Tenth(string strCost)
 		{
 			return strCost == "" ? "" : "(" + strCost + ") * 0.1";

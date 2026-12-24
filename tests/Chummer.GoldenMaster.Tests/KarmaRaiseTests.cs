@@ -564,7 +564,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(type, entry.Undo.KarmaType);
 				raised(character);
 
-				KarmaUndoTests.UndoLastKarmaExpense(form, character);
+				KarmaUndoTests.UndoLastExpense(form, character);
 
 				Assert.Equal(price, character.Karma);
 				Assert.Equal(entries, character.ExpenseEntries.Count);

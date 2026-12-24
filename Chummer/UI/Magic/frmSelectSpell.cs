@@ -69,18 +69,13 @@ namespace Chummer
 			chkExtended.Visible = _objCharacter.Options.ExtendAnyDetectionSpell;
 			string strAdditionalFilter = "";
 			if (_objCharacter.Options.ExtendAnyDetectionSpell)
-				strAdditionalFilter = "not(contains(name, \", Extended\"))";
+				strAdditionalFilter = " and not(contains(name, \", Extended\"))";
 
             // Populate the Spell list.
 			if (_strLimitCategory != "")
-				objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/spells/spell[category = \"" + _strLimitCategory + "\" and " + strAdditionalFilter + " and (" + _objCharacter.Options.BookXPath() + ")]");
+				objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/spells/spell[category = \"" + _strLimitCategory + "\" and (" + _objCharacter.Options.BookXPath() + ")" + strAdditionalFilter + "]");
 			else
-			{
-				if (strAdditionalFilter == string.Empty)
-					objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/spells/spell[" + _objCharacter.Options.BookXPath() + "]");
-				else
-					objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/spells/spell[" + strAdditionalFilter + " and (" + _objCharacter.Options.BookXPath() + ")]");
-			}
+				objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/spells/spell[(" + _objCharacter.Options.BookXPath() + ")" + strAdditionalFilter + "]");
 
 			treSpells.TreeViewNodeSorter = new SortByName();
             foreach (XmlNode objXmlSpell in objXmlNodeList)

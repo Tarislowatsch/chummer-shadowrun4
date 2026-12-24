@@ -8960,33 +8960,26 @@ namespace Chummer
 
 			objNode.ContextMenuStrip = cmsVehicleGear;
 
-			bool blnMatchFound = false;
-			// If this is Ammunition, see if the character already has it on them.
+			// If this is Ammunition, see if the Vehicle already has it.
+			Gear objStackWith = null;
 			if (objGear.Category == "Ammunition")
+				objStackWith = objGear.FindStack(objSelectedVehicle.Gear);
+
+			if (objStackWith != null)
 			{
-				foreach (Gear objVehicleGear in objSelectedVehicle.Gear)
+				// A match was found, so increase the quantity instead.
+				objStackWith.Quantity += objGear.Quantity;
+
+				foreach (TreeNode objGearNode in treVehicles.SelectedNode.Nodes)
 				{
-					if (objVehicleGear.Name == objGear.Name && objVehicleGear.Category == objGear.Category && objVehicleGear.Rating == objGear.Rating && objVehicleGear.Extra == objGear.Extra)
+					if (objStackWith.InternalId == objGearNode.Tag.ToString())
 					{
-						// A match was found, so increase the quantity instead.
-						objVehicleGear.Quantity += objGear.Quantity;
-						blnMatchFound = true;
-
-						foreach (TreeNode objGearNode in treVehicles.SelectedNode.Nodes)
-						{
-							if (objVehicleGear.InternalId == objGearNode.Tag.ToString())
-							{
-								objGearNode.Text = objVehicleGear.DisplayName;
-								break;
-							}
-						}
-
+						objGearNode.Text = objStackWith.DisplayName;
 						break;
 					}
 				}
 			}
-
-			if (!blnMatchFound)
+			else
 			{
 				treVehicles.SelectedNode.Nodes.Add(objNode);
 				treVehicles.SelectedNode.Expand();
@@ -16662,36 +16655,29 @@ namespace Chummer
 				treWeapons.Nodes[0].Expand();
 			}
 
-			bool blnMatchFound = false;
 			// If this is Ammunition, see if the character already has it on them.
+			Gear objStackWith = null;
 			if (objNewGear.Category == "Ammunition")
+				objStackWith = objNewGear.FindStack(_objCharacter.Gear);
+
+			if (objStackWith != null)
 			{
-				foreach (Gear objCharacterGear in _objCharacter.Gear)
+				// A match was found, so increase the quantity instead.
+				objStackWith.Quantity += objNewGear.Quantity;
+
+				foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
 				{
-					if (objCharacterGear.Name == objNewGear.Name && objCharacterGear.Category == objNewGear.Category && objCharacterGear.Rating == objNewGear.Rating && objCharacterGear.Extra == objNewGear.Extra)
+					if (objStackWith.InternalId == objGearNode.Tag.ToString())
 					{
-						// A match was found, so increase the quantity instead.
-						objCharacterGear.Quantity += objNewGear.Quantity;
-						blnMatchFound = true;
-
-						foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
-						{
-							if (objCharacterGear.InternalId == objGearNode.Tag.ToString())
-							{
-								objGearNode.Text = objCharacterGear.DisplayName;
-								treGear.SelectedNode = objGearNode;
-								break;
-							}
-						}
-
+						objGearNode.Text = objStackWith.DisplayName;
+						treGear.SelectedNode = objGearNode;
 						break;
 					}
 				}
 			}
-
-			// Add the Gear.
-			if (!blnMatchFound)
+			else
 			{
+				// Add the Gear.
 				if (objSelectedGear.Name == string.Empty)
 				{
 					objNode.ContextMenuStrip = cmsArmorGear;

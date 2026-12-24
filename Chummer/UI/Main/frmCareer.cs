@@ -9962,9 +9962,14 @@ namespace Chummer
 
 			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
+			// If this is Ammunition, see if the Vehicle already has it.
+			Gear objStackWith = null;
+			if (objGear.Category == "Ammunition")
+				objStackWith = objGear.FindStack(objSelectedVehicle.Gear);
+
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddVehicleGear, objGear.InternalId, 1))
+				NuyenExpenseType.AddVehicleGear, (objStackWith ?? objGear).InternalId, objGear.Quantity))
 			{
 				if (frmPickGear.AddAgain)
 					tsVehicleAddGear_Click(sender, e);
@@ -9973,33 +9978,21 @@ namespace Chummer
 
 			objNode.ContextMenuStrip = cmsVehicleGear;
 
-			bool blnMatchFound = false;
-			// If this is Ammunition, see if the character already has it on them.
-			if (objGear.Category == "Ammunition")
+			if (objStackWith != null)
 			{
-				foreach (Gear objVehicleGear in objSelectedVehicle.Gear)
+				// A match was found, so increase the quantity instead.
+				objStackWith.Quantity += objGear.Quantity;
+
+				foreach (TreeNode objGearNode in treVehicles.SelectedNode.Nodes)
 				{
-					if (objVehicleGear.Name == objGear.Name && objVehicleGear.Category == objGear.Category && objVehicleGear.Rating == objGear.Rating && objVehicleGear.Extra == objGear.Extra)
+					if (objStackWith.InternalId == objGearNode.Tag.ToString())
 					{
-						// A match was found, so increase the quantity instead.
-						objVehicleGear.Quantity += objGear.Quantity;
-						blnMatchFound = true;
-
-						foreach (TreeNode objGearNode in treVehicles.SelectedNode.Nodes)
-						{
-							if (objVehicleGear.InternalId == objGearNode.Tag.ToString())
-							{
-								objGearNode.Text = objVehicleGear.DisplayName;
-								break;
-							}
-						}
-
+						objGearNode.Text = objStackWith.DisplayName;
 						break;
 					}
 				}
 			}
-
-			if (!blnMatchFound)
+			else
 			{
 				treVehicles.SelectedNode.Nodes.Add(objNode);
 				treVehicles.SelectedNode.Expand();
@@ -13800,15 +13793,16 @@ namespace Chummer
 					objFoundNode.Remove();
 					break;
 				case NuyenExpenseType.AddWeaponGear:
-					// Locate the Gear that was added.
-					WeaponAccessory objFoundAccessory = new WeaponAccessory(_objCharacter);
-					Gear objFoundAccGear = _objFunctions.FindWeaponGear(objEntry.Undo.ObjectId, _objCharacter.Weapons, out objFoundAccessory);
+					// Locate the Gear that was added, also in the Weapons of Vehicles.
+					IEnumerable<Weapon> lstVehicleWeapons = _objCharacter.Vehicles.SelectMany(objVehicle => objVehicle.Weapons.Concat(objVehicle.Mods.SelectMany(objMod => objMod.Weapons)));
+					WeaponAccessory objFoundAccessory;
+					Gear objFoundAccGear = _objFunctions.FindWeaponGear(objEntry.Undo.ObjectId, _objCharacter.Weapons.Concat(lstVehicleWeapons).ToList(), out objFoundAccessory);
 					_objFunctions.DeleteGear(objFoundAccGear, treWeapons, _objImprovementManager);
 					if (objFoundAccGear.Parent == null)
 						objFoundAccessory.Gear.Remove(objFoundAccGear);
 					else
 						objFoundAccGear.Parent.Children.Remove(objFoundAccGear);
-					TreeNode objFoundAccNode = _objFunctions.FindNode(objFoundAccGear.InternalId, treWeapons);
+					TreeNode objFoundAccNode = _objFunctions.FindNode(objFoundAccGear.InternalId, treWeapons) ?? _objFunctions.FindNode(objFoundAccGear.InternalId, treVehicles);
 					objFoundAccNode.Remove();
 					break;
 				case NuyenExpenseType.ManualAdd:
@@ -22190,32 +22184,12 @@ namespace Chummer
 				intCost = Convert.ToInt32(objNewGear.TotalCost);
 			}
 
-			bool blnMatchFound = false;
-			Gear objStackWith = new Gear(_objCharacter);
 			// See if the character already has the item on them if they chose to stack.
+			Gear objStackWith = null;
 			if (frmPickGear.Stack)
-			{
-				if (objStackGear != null)
-				{
-					blnMatchFound = true;
-					objStackWith = objStackGear;
-				}
-				else
-				{
-					foreach (Gear objCharacterGear in _objCharacter.Gear)
-					{
-						if (objCharacterGear.Name == objNewGear.Name && objCharacterGear.Category == objNewGear.Category && objCharacterGear.Rating == objNewGear.Rating && objCharacterGear.Extra == objNewGear.Extra)
-						{
-							blnMatchFound = true;
-							objStackWith = objCharacterGear;
+				objStackWith = objStackGear ?? objNewGear.FindStack(_objCharacter.Gear);
 
-							break;
-						}
-					}
-				}
-			}
-			
-			if (blnMatchFound)
+			if (objStackWith != null)
 			{
 				// If a match was found, we need to use the cost of a single item in the stack which can include plugins.
 				foreach (Gear objPlugin in objStackWith.Children)
@@ -22230,7 +22204,7 @@ namespace Chummer
 			// This is wrapped in a try statement since the character may not have a piece of Gear selected and has clicked the Buy Additional Ammo button for a Weapon.
 			try
 			{
-				if (!blnMatchFound && treGear.SelectedNode.Level > 0)
+				if (objStackWith == null && treGear.SelectedNode.Level > 0)
 				{
 					if (_objOptions.EnforceCapacity && objSelectedGear.CapacityRemaining - objNewGear.PluginCapacity < 0)
 					{
@@ -22245,7 +22219,7 @@ namespace Chummer
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseGear") + " " + objNewGear.DisplayNameShort,
-				NuyenExpenseType.AddGear, blnMatchFound ? objStackWith.InternalId : objNewGear.InternalId, objNewGear.Quantity))
+				NuyenExpenseType.AddGear, (objStackWith ?? objNewGear).InternalId, objNewGear.Quantity))
 			{
 				// Remove any Improvements created by the Gear.
 				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objNewGear.InternalId);
@@ -22255,11 +22229,10 @@ namespace Chummer
 			if (objNewGear.InternalId == Guid.Empty.ToString())
 				return false;
 
-			if (blnMatchFound)
+			if (objStackWith != null)
 			{
 				// A match was found, so increase the quantity instead.
 				objStackWith.Quantity += objNewGear.Quantity;
-				blnMatchFound = true;
 
 				foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
 				{
@@ -22271,9 +22244,7 @@ namespace Chummer
 					}
 				}
 			}
-
-			// Add the Gear.
-			if (!blnMatchFound)
+			else
 			{
 				// Create any Weapons that came with this Gear.
 				foreach (Weapon objWeapon in objWeapons)
@@ -22504,11 +22475,15 @@ namespace Chummer
 			// If this is Ammunition, see if the character already has it on them.
 			Gear objStackWith = null;
 			if (objNewGear.Category == "Ammunition")
-				objStackWith = _objCharacter.Gear.FirstOrDefault(objCharacterGear => objCharacterGear.Name == objNewGear.Name && objCharacterGear.Category == objNewGear.Category && objCharacterGear.Rating == objNewGear.Rating && objCharacterGear.Extra == objNewGear.Extra);
+				objStackWith = objNewGear.FindStack(_objCharacter.Gear);
+
+			// - a stack is the character's own Gear
+			// - an undo of Armor Gear looks only in Armor
+			NuyenExpenseType objType = objStackWith == null ? NuyenExpenseType.AddArmorGear : NuyenExpenseType.AddGear;
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorGear") + " " + objNewGear.DisplayNameShort,
-				NuyenExpenseType.AddArmorGear, (objStackWith ?? objNewGear).InternalId, objNewGear.Quantity))
+				objType, (objStackWith ?? objNewGear).InternalId, objNewGear.Quantity))
 			{
 				// Remove any Improvements created by the Gear.
 				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objNewGear.InternalId);
@@ -22539,7 +22514,7 @@ namespace Chummer
 					if (objStackWith.InternalId == objGearNode.Tag.ToString())
 					{
 						objGearNode.Text = objStackWith.DisplayName;
-						treArmor.SelectedNode = objGearNode;
+						treGear.SelectedNode = objGearNode;
 						break;
 					}
 				}
