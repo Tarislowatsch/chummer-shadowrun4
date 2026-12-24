@@ -324,7 +324,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - an Answer for one kind of dialog: choose, then OK, as a user would
 		// - posted: OK closes the dialog only from its own modal loop
 		// - a failure cancels the dialog: left open, it would hang until the host's timeout
-		internal static bool Confirm<T>(Form dialog, Action choose) where T : Form
+		internal static bool Confirm<T>(Form dialog, Action choose, string ok = "cmdOK_Click") where T : Form
 		{
 			if (!(dialog is T))
 				return false;
@@ -333,7 +333,7 @@ namespace Chummer.GoldenMaster.Tests
 				try
 				{
 					choose();
-					Click(dialog, "cmdOK_Click");
+					Click(dialog, ok);
 				}
 				catch
 				{

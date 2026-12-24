@@ -8788,6 +8788,9 @@ namespace Chummer
 			//treWeapons.SelectedNode = objNode;
 
 			UpdateCharacterInfo();
+
+			if (frmPickWeapon.AddAgain)
+				tsVehicleAddUnderbarrelWeapon_Click(sender, e);
 		}
 
 		private void tsVehicleAddWeaponAccessoryAlt_Click(object sender, EventArgs e)
@@ -9401,6 +9404,9 @@ namespace Chummer
 
 			UpdateCharacterInfo();
 			RefreshSelectedWeapon();
+
+			if (frmPickWeapon.AddAgain)
+				tsWeaponAddUnderbarrel_Click(sender, e);
 		}
 
 		private void tsAddComplexFormOption_Click(object sender, EventArgs e)

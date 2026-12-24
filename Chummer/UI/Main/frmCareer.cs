@@ -5106,46 +5106,17 @@ namespace Chummer
 			if (objArmor.InternalId == Guid.Empty.ToString())
 				return;
 
-			int intCost = objArmor.TotalCost;
-			// Apply a markup if applicable.
-			if (frmPickArmor.Markup != 0)
-			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickArmor.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objArmor.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objArmor.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objArmor.TotalCost, objArmor.TotalAvail, frmPickArmor.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickArmor.FreeCost)
+			if (!frmPickArmor.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseArmor") + " " + objArmor.DisplayNameShort,
+				NuyenExpenseType.AddArmor, objArmor.InternalId))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					// Remove the Improvements created by the Armor.
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
-					if (frmPickArmor.AddAgain)
-						cmdAddArmor_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseArmor") + " " + objArmor.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddArmor, objArmor.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				// Remove the Improvements created by the Armor.
+				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
+				if (frmPickArmor.AddAgain)
+					cmdAddArmor_Click(sender, e);
+				return;
 			}
 
 			_objCharacter.Armor.Add(objArmor);
@@ -5357,44 +5328,15 @@ namespace Chummer
 			Weapon objWeapon = new Weapon(_objCharacter);
 			objWeapon.Create(objXmlWeapon, _objCharacter, objNode, cmsWeapon, cmsWeaponAccessory, cmsWeaponMod);
 
-			int intCost = objWeapon.TotalCost;
-			// Apply a markup if applicable.
-			if (frmPickWeapon.Markup != 0)
-			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickWeapon.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objWeapon.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objWeapon.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickWeapon.FreeCost)
+			if (!frmPickWeapon.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeapon") + " " + objWeapon.DisplayNameShort,
+				NuyenExpenseType.AddWeapon, objWeapon.InternalId))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickWeapon.AddAgain)
-						cmdAddWeapon_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseWeapon") + " " + objWeapon.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddWeapon, objWeapon.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				if (frmPickWeapon.AddAgain)
+					cmdAddWeapon_Click(sender, e);
+				return;
 			}
 
 			_objCharacter.Weapons.Add(objWeapon);
@@ -5748,44 +5690,15 @@ namespace Chummer
 				objVehicle.Cost = frmPickVehicle.UsedCost.ToString();
 			}
 
-			int intCost = objVehicle.TotalCost;
-			// Apply a markup if applicable.
-			if (frmPickVehicle.Markup != 0)
-			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickVehicle.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objVehicle.CalculatedAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objVehicle.CalculatedAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objVehicle.TotalCost, objVehicle.CalculatedAvail, frmPickVehicle.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickVehicle.FreeCost)
+			if (!frmPickVehicle.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicle") + " " + objVehicle.DisplayNameShort,
+				NuyenExpenseType.AddVehicle, objVehicle.InternalId))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickVehicle.AddAgain)
-						cmdAddVehicle_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicle") + " " + objVehicle.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicle, objVehicle.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				if (frmPickVehicle.AddAgain)
+					cmdAddVehicle_Click(sender, e);
+				return;
 			}
 
 			_objCharacter.Vehicles.Add(objVehicle);
@@ -6810,20 +6723,9 @@ namespace Chummer
 
 			// Create the Expense Log Entry.
 			int intAmount = objLifestyle.TotalMonthlyCost;
-			if (intAmount > _objCharacter.Nuyen)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!PayNuyen(intAmount, LanguageManager.Instance.GetString("String_ExpenseLifestyle") + " " + objLifestyle.DisplayNameShort,
+				NuyenExpenseType.IncreaseLifestyle, objLifestyle.Name))
 				return;
-			}
-
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intAmount * -1, LanguageManager.Instance.GetString("String_ExpenseLifestyle") + " " + objLifestyle.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Nuyen -= intAmount;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateNuyen(NuyenExpenseType.IncreaseLifestyle, objLifestyle.Name);
-			objExpense.Undo = objUndo;
 
 			objLifestyle.Months += 1;
 			lblLifestyleMonths.Text = objLifestyle.Months.ToString();
@@ -9213,44 +9115,15 @@ namespace Chummer
 			int intOriginalCost = objWeapon.TotalCost;
 			objWeapon.WeaponAccessories.Add(objAccessory);
 
-			int intCost = objWeapon.TotalCost - intOriginalCost;
-			// Apply a markup if applicable.
-			if (frmPickWeaponAccessory.Markup != 0)
+			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost - intOriginalCost, objAccessory.TotalAvail, frmPickWeaponAccessory.Markup);
+
+			if (!frmPickWeaponAccessory.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponAccessory") + " " + objAccessory.DisplayNameShort,
+				NuyenExpenseType.AddWeaponAccessory, objAccessory.InternalId))
 			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickWeaponAccessory.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objAccessory.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objAccessory.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
-
-			if (!frmPickWeaponAccessory.FreeCost)
-			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					objWeapon.WeaponAccessories.Remove(objAccessory);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickWeaponAccessory.AddAgain)
-						tsWeaponAddAccessory_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponAccessory") + " " + objAccessory.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddWeaponAccessory, objAccessory.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				objWeapon.WeaponAccessories.Remove(objAccessory);
+				if (frmPickWeaponAccessory.AddAgain)
+					tsWeaponAddAccessory_Click(sender, e);
+				return;
 			}
 
 			objNode.ContextMenuStrip = cmsWeaponAccessory;
@@ -9343,44 +9216,15 @@ namespace Chummer
 			int intOriginalCost = objWeapon.TotalCost;
 			objWeapon.WeaponMods.Add(objMod);
 
-			int intCost = objWeapon.TotalCost - intOriginalCost;
-			// Apply a markup if applicable.
-			if (frmPickVehicleMod.Markup != 0)
+			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost - intOriginalCost, objMod.TotalAvail, frmPickVehicleMod.Markup);
+
+			if (!frmPickVehicleMod.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponMod") + " " + objMod.DisplayNameShort,
+				NuyenExpenseType.AddWeaponMod, objMod.InternalId))
 			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickVehicleMod.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objMod.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objMod.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
-
-			if (!frmPickVehicleMod.FreeCost)
-			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					objWeapon.WeaponMods.Remove(objMod);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickVehicleMod.AddAgain)
-						tsWeaponAddModification_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponMod") + " " + objMod.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddWeaponMod, objMod.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				objWeapon.WeaponMods.Remove(objMod);
+				if (frmPickVehicleMod.AddAgain)
+					tsWeaponAddModification_Click(sender, e);
+				return;
 			}
 			
 			objNode.Text = objMod.DisplayName;
@@ -9470,46 +9314,17 @@ namespace Chummer
 				return;
 			}
 
-			int intCost = objArmor.TotalCost - intOriginalCost;
-			// Apply a markup if applicable.
-			if (frmPickArmorMod.Markup != 0)
+			int intCost = NuyenPurchase.Price(_objOptions, objArmor.TotalCost - intOriginalCost, objMod.TotalAvail, frmPickArmorMod.Markup);
+
+			if (!frmPickArmorMod.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorMod") + " " + objMod.DisplayNameShort,
+				NuyenExpenseType.AddArmorMod, objMod.InternalId))
 			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickArmorMod.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objMod.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objMod.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
-
-			if (!frmPickArmorMod.FreeCost)
-			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					objArmor.ArmorMods.Remove(objMod);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					// Remove the Improvements created by the Armor Mod.
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-					if (frmPickArmorMod.AddAgain)
-						tsAddArmorMod_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorMod") + " " + objMod.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddArmorMod, objMod.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				objArmor.ArmorMods.Remove(objMod);
+				// Remove the Improvements created by the Armor Mod.
+				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
+				if (frmPickArmorMod.AddAgain)
+					tsAddArmorMod_Click(sender, e);
+				return;
 			}
 
 			treArmor.SelectedNode.Nodes.Add(objNode);
@@ -9630,44 +9445,15 @@ namespace Chummer
 				return;
 			}
 
-			int intCost = objSelectedVehicle.TotalCost - intOriginalCost;
-			// Apply a markup if applicable.
-			if (frmPickVehicleMod.Markup != 0)
+			int intCost = NuyenPurchase.Price(_objOptions, objSelectedVehicle.TotalCost - intOriginalCost, objMod.TotalAvail, frmPickVehicleMod.Markup);
+
+			if (!frmPickVehicleMod.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleMod") + " " + objMod.DisplayNameShort,
+				NuyenExpenseType.AddVehicleMod, objMod.InternalId))
 			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickVehicleMod.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objMod.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objMod.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
-
-			if (!frmPickVehicleMod.FreeCost)
-			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					objSelectedVehicle.Mods.Remove(objMod);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickVehicleMod.AddAgain)
-						tsVehicleAddMod_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleMod") + " " + objMod.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleMod, objMod.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				objSelectedVehicle.Mods.Remove(objMod);
+				if (frmPickVehicleMod.AddAgain)
+					tsVehicleAddMod_Click(sender, e);
+				return;
 			}
 
 			objNode.ContextMenuStrip = cmsVehicle;
@@ -9738,44 +9524,15 @@ namespace Chummer
 			objWeapon.Create(objXmlWeapon, _objCharacter, objNode, cmsVehicleWeapon, cmsVehicleWeaponAccessory, cmsVehicleWeaponMod);
 			objWeapon.VehicleMounted = true;
 
-			int intCost = objWeapon.TotalCost;
-			// Apply a markup if applicable.
-			if (frmPickWeapon.Markup != 0)
+			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
+
+			// Check the item's Cost and make sure the character can afford it.
+			if (!frmPickWeapon.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeapon") + " " + objWeapon.DisplayNameShort,
+				NuyenExpenseType.AddVehicleWeapon, objWeapon.InternalId))
 			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickWeapon.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objWeapon.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objWeapon.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
-
-			if (!frmPickWeapon.FreeCost)
-			{
-				// Check the item's Cost and make sure the character can afford it.
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickWeapon.AddAgain)
-						tsVehicleAddWeaponWeapon_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeapon") + " " + objWeapon.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleWeapon, objWeapon.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				if (frmPickWeapon.AddAgain)
+					tsVehicleAddWeaponWeapon_Click(sender, e);
+				return;
 			}
 
 			objMod.Weapons.Add(objWeapon);
@@ -9865,44 +9622,15 @@ namespace Chummer
 			int intOriginalCost = objWeapon.TotalCost;
 			objWeapon.WeaponAccessories.Add(objAccessory);
 
-			int intCost = objWeapon.TotalCost - intOriginalCost;
-			// Apply a markup if applicable.
-			if (frmPickWeaponAccessory.Markup != 0)
+			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost - intOriginalCost, objAccessory.TotalAvail, frmPickWeaponAccessory.Markup);
+
+			if (!frmPickWeaponAccessory.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponAccessory") + " " + objAccessory.DisplayNameShort,
+				NuyenExpenseType.AddVehicleWeaponAccessory, objAccessory.InternalId))
 			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickWeaponAccessory.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objAccessory.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objAccessory.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
-
-			if (!frmPickWeaponAccessory.FreeCost)
-			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					objWeapon.WeaponAccessories.Remove(objAccessory);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickWeaponAccessory.AddAgain)
-						tsVehicleAddWeaponAccessory_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponAccessory") + " " + objAccessory.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleWeaponAccessory, objAccessory.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				objWeapon.WeaponAccessories.Remove(objAccessory);
+				if (frmPickWeaponAccessory.AddAgain)
+					tsVehicleAddWeaponAccessory_Click(sender, e);
+				return;
 			}
 
 			objNode.ContextMenuStrip = cmsVehicleWeaponAccessory;
@@ -9989,44 +9717,15 @@ namespace Chummer
 			int intOriginalCost = objWeapon.TotalCost;
 			objWeapon.WeaponMods.Add(objMod);
 
-			int intCost = objWeapon.TotalCost - intOriginalCost;
-			// Apply a markup if applicable.
-			if (frmPickVehicleMod.Markup != 0)
+			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost - intOriginalCost, objMod.TotalAvail, frmPickVehicleMod.Markup);
+
+			if (!frmPickVehicleMod.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponMod") + " " + objMod.DisplayNameShort,
+				NuyenExpenseType.AddVehicleWeaponMod, objMod.InternalId))
 			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickVehicleMod.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objMod.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objMod.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
-
-			if (!frmPickVehicleMod.FreeCost)
-			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					objWeapon.WeaponMods.Remove(objMod);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickVehicleMod.AddAgain)
-						tsVehicleAddWeaponModification_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponMod") + " " + objMod.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleWeaponMod, objMod.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				objWeapon.WeaponMods.Remove(objMod);
+				if (frmPickVehicleMod.AddAgain)
+					tsVehicleAddWeaponModification_Click(sender, e);
+				return;
 			}
 
 			objNode.Text = objMod.DisplayName;
@@ -10076,44 +9775,15 @@ namespace Chummer
 			objWeapon.VehicleMounted = true;
 			objWeapon.IsUnderbarrelWeapon = true;
 
-			int intCost = objWeapon.TotalCost;
-			// Apply a markup if applicable.
-			if (frmPickWeapon.Markup != 0)
-			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickWeapon.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objWeapon.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objWeapon.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickWeapon.FreeCost)
+			if (!frmPickWeapon.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeapon") + " " + objWeapon.DisplayNameShort,
+				NuyenExpenseType.AddVehicleWeapon, objWeapon.InternalId))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickWeapon.AddAgain)
-						cmdAddWeapon_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeapon") + " " + objWeapon.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleWeapon, objWeapon.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				if (frmPickWeapon.AddAgain)
+					tsVehicleAddUnderbarrelWeapon_Click(sender, e);
+				return;
 			}
 
 			objSelectedWeapon.UnderbarrelWeapons.Add(objWeapon);
@@ -10126,6 +9796,9 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+
+			if (frmPickWeapon.AddAgain)
+				tsVehicleAddUnderbarrelWeapon_Click(sender, e);
 		}
 
 		private void tsVehicleAddWeaponAccessoryAlt_Click(object sender, EventArgs e)
@@ -10287,37 +9960,15 @@ namespace Chummer
 				objGear.Cost10 = "0";
 			}
 
-			int intCost = objGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
+				NuyenExpenseType.AddVehicleGear, objGear.InternalId, 1))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickGear.AddAgain)
-						tsVehicleAddGear_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleGear, objGear.InternalId, 1);
-					objExpense.Undo = objUndo;
-				}
+				if (frmPickGear.AddAgain)
+					tsVehicleAddGear_Click(sender, e);
+				return;
 			}
 
 			objNode.ContextMenuStrip = cmsVehicleGear;
@@ -10483,37 +10134,15 @@ namespace Chummer
 
 			objNode.Text = objGear.DisplayName;
 
-			int intCost = objGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
+				NuyenExpenseType.AddVehicleGear, objGear.InternalId, frmPickGear.SelectedQty))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickGear.AddAgain)
-						tsVehicleSensorAddAsPlugin_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleGear, objGear.InternalId, frmPickGear.SelectedQty);
-					objExpense.Undo = objUndo;
-				}
+				if (frmPickGear.AddAgain)
+					tsVehicleSensorAddAsPlugin_Click(sender, e);
+				return;
 			}
 
 			objGear.Parent = objSensor;
@@ -12409,44 +12038,15 @@ namespace Chummer
 			objWeapon.Create(objXmlWeapon, _objCharacter, objNode, cmsWeapon, cmsWeaponAccessory, cmsWeapon);
 			objWeapon.IsUnderbarrelWeapon = true;
 
-			int intCost = objWeapon.TotalCost;
-			// Apply a markup if applicable.
-			if (frmPickWeapon.Markup != 0)
-			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickWeapon.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objWeapon.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objWeapon.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickWeapon.FreeCost)
+			if (!frmPickWeapon.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeapon") + " " + objWeapon.DisplayNameShort,
+				NuyenExpenseType.AddWeapon, objWeapon.InternalId))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickWeapon.AddAgain)
-						cmdAddWeapon_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseWeapon") + " " + objWeapon.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddWeapon, objWeapon.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				if (frmPickWeapon.AddAgain)
+					tsWeaponAddUnderbarrel_Click(sender, e);
+				return;
 			}
 
 			objSelectedWeapon.UnderbarrelWeapons.Add(objWeapon);
@@ -12461,6 +12061,9 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+
+			if (frmPickWeapon.AddAgain)
+				tsWeaponAddUnderbarrel_Click(sender, e);
 		}
 
 		private void tsAddComplexFormOption_Click(object sender, EventArgs e)
@@ -12567,34 +12170,13 @@ namespace Chummer
 			Gear objGear = new Gear(_objCharacter);
 			objGear = frmPickNexus.SelectedNexus;
 
-			int intCost = objGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickNexus.FreeCost)
+			if (!frmPickNexus.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseGear") + " " + objGear.DisplayNameShort,
+				NuyenExpenseType.AddGear, objGear.InternalId, 1))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseGear") + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddGear, objGear.InternalId, 1);
-					objExpense.Undo = objUndo;
-				}
+				return;
 			}
 
 			TreeNode nodNexus = new TreeNode();
@@ -12660,34 +12242,13 @@ namespace Chummer
 			Gear objGear = new Gear(_objCharacter);
 			objGear = frmPickNexus.SelectedNexus;
 
-			int intCost = objGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickNexus.FreeCost)
+			if (!frmPickNexus.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
+				NuyenExpenseType.AddVehicleGear, objGear.InternalId, 1))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleGear, objGear.InternalId, 1);
-					objExpense.Undo = objUndo;
-				}
+				return;
 			}
 
 			TreeNode nodNexus = new TreeNode();
@@ -15209,36 +14770,15 @@ namespace Chummer
 			if (frmPickCyberware.FreeCost)
 				objCyberware.Cost = "0";
 
-			int intCost = objCyberware.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objCyberware.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objCyberware.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objCyberware.TotalCost, objCyberware.TotalAvail);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickCyberware.FreeCost)
+			if (!frmPickCyberware.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleCyberware") + " " + objCyberware.DisplayNameShort,
+				NuyenExpenseType.AddVehicleModCyberware, objCyberware.InternalId))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					string strEntry = "";
-					strEntry = LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleCyberware");
-					objExpense.Create(intCost * -1, strEntry + " " + objCyberware.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddVehicleModCyberware, objCyberware.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				if (frmPickCyberware.AddAgain)
+					tsVehicleAddCyberware_Click(sender, e);
+				return;
 			}
 
 			treVehicles.SelectedNode.Nodes.Add(objNode);
@@ -15739,38 +15279,16 @@ namespace Chummer
 				objNewGear.Cost10 = "0";
 			}
 
-			int intCost = objNewGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear") + " " + objNewGear.DisplayNameShort,
+				NuyenExpenseType.AddCyberwareGear, objNewGear.InternalId, 1))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickGear.AddAgain)
-						tsCyberwareAddGear_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear") + " " + objNewGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddCyberwareGear, objNewGear.InternalId, 1);
-					objExpense.Undo = objUndo;
-				}
+				_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
+				if (frmPickGear.AddAgain)
+					tsCyberwareAddGear_Click(sender, e);
+				return;
 			}
 
 			// Create any Weapons that came with this Gear.
@@ -15912,38 +15430,16 @@ namespace Chummer
 
 			objNode.Text = objGear.DisplayName;
 
-			int intCost = objGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear") + " " + objGear.DisplayNameShort,
+				NuyenExpenseType.AddCyberwareGear, objGear.InternalId, frmPickGear.SelectedQty))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickGear.AddAgain)
-						tsVehicleSensorAddAsPlugin_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear") + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddCyberwareGear, objGear.InternalId, frmPickGear.SelectedQty);
-					objExpense.Undo = objUndo;
-				}
+				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
+				if (frmPickGear.AddAgain)
+					tsCyberwareGearMenuAddAsPlugin_Click(sender, e);
+				return;
 			}
 
 			if (treCyberware.SelectedNode.Level < 3)
@@ -16036,38 +15532,16 @@ namespace Chummer
 				objNewGear.Cost10 = "0";
 			}
 
-			int intCost = objNewGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objNewGear.DisplayNameShort,
+				NuyenExpenseType.AddWeaponGear, objNewGear.InternalId, 1))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickGear.AddAgain)
-						tsWeaponAccessoryAddGear_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objNewGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddWeaponGear, objNewGear.InternalId, 1);
-					objExpense.Undo = objUndo;
-				}
+				_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
+				if (frmPickGear.AddAgain)
+					tsWeaponAccessoryAddGear_Click(sender, e);
+				return;
 			}
 
 			// Create any Weapons that came with this Gear.
@@ -16191,38 +15665,16 @@ namespace Chummer
 
 			objNode.Text = objGear.DisplayName;
 
-			int intCost = objGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objGear.DisplayNameShort,
+				NuyenExpenseType.AddWeaponGear, objGear.InternalId, frmPickGear.SelectedQty))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickGear.AddAgain)
-						tsVehicleSensorAddAsPlugin_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddWeaponGear, objGear.InternalId, frmPickGear.SelectedQty);
-					objExpense.Undo = objUndo;
-				}
+				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
+				if (frmPickGear.AddAgain)
+					tsWeaponAccessoryGearMenuAddAsPlugin_Click(sender, e);
+				return;
 			}
 
 			objNode.ContextMenuStrip = cmsCyberwareGear;
@@ -16453,38 +15905,16 @@ namespace Chummer
 
 			objNode.Text = objGear.DisplayName;
 
-			int intCost = objGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objGear.DisplayNameShort,
+				NuyenExpenseType.AddWeaponGear, objGear.InternalId, frmPickGear.SelectedQty))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickGear.AddAgain)
-						tsVehicleSensorAddAsPlugin_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddWeaponGear, objGear.InternalId, frmPickGear.SelectedQty);
-					objExpense.Undo = objUndo;
-				}
+				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
+				if (frmPickGear.AddAgain)
+					tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click(sender, e);
+				return;
 			}
 
 			objNode.ContextMenuStrip = cmsCyberwareGear;
@@ -16576,38 +16006,16 @@ namespace Chummer
 				objNewGear.Cost10 = "0";
 			}
 
-			int intCost = objNewGear.TotalCost;
-
-			// Multiply the cost if applicable.
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objNewGear.DisplayNameShort,
+				NuyenExpenseType.AddWeaponGear, objNewGear.InternalId, 1))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					if (frmPickGear.AddAgain)
-						tsVehicleWeaponAccessoryAddGear_Click(sender, e);
-
-					return;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objNewGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddWeaponGear, objNewGear.InternalId, 1);
-					objExpense.Undo = objUndo;
-				}
+				_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
+				if (frmPickGear.AddAgain)
+					tsVehicleWeaponAccessoryAddGear_Click(sender, e);
+				return;
 			}
 
 			objAccessory.Gear.Add(objNewGear);
@@ -22545,41 +21953,19 @@ namespace Chummer
 			if (_objOptions.AllowCyberwareESSDiscounts)
 				objCyberware.ESSDiscount = frmPickCyberware.SelectedESSDiscount;
 
-			int intCost = objCyberware.TotalCost;
+			int intCost = NuyenPurchase.Price(_objOptions, objCyberware.TotalCost, objCyberware.TotalAvail);
 
-			// Multiply the cost if applicable.
-			if (objCyberware.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objCyberware.TotalAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			string strEntry = LanguageManager.Instance.GetString("String_ExpensePurchaseBioware");
+			if (objCyberware.SourceType == Improvement.ImprovementSource.Cyberware)
+				strEntry = LanguageManager.Instance.GetString("String_ExpensePurchaseCyberware");
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickCyberware.FreeCost)
+			if (!frmPickCyberware.FreeCost && !PayNuyen(intCost, strEntry + " " + objCyberware.DisplayNameShort,
+				NuyenExpenseType.AddCyberware, objCyberware.InternalId))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					// Remove any Improvements created by the Cyberware.
-					_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objCyberware.InternalId);
-					return frmPickCyberware.AddAgain;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					string strEntry = "";
-					if (objCyberware.SourceType == Improvement.ImprovementSource.Cyberware)
-						strEntry = LanguageManager.Instance.GetString("String_ExpensePurchaseCyberware");
-					else
-						strEntry = LanguageManager.Instance.GetString("String_ExpensePurchaseBioware");
-					objExpense.Create(intCost * -1, strEntry + " " + objCyberware.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateNuyen(NuyenExpenseType.AddCyberware, objCyberware.InternalId);
-					objExpense.Undo = objUndo;
-				}
+				// Remove any Improvements created by the Cyberware.
+				_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objCyberware.InternalId);
+				return frmPickCyberware.AddAgain;
 			}
 
 			try
@@ -22654,8 +22040,6 @@ namespace Chummer
 				objSelectedGear = new Gear(_objCharacter);
 				blnNullParent = true;
 			}
-
-			ExpenseUndo objUndo = new ExpenseUndo();
 
 			// Open the Gear XML file and locate the selected Gear.
 			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
@@ -22840,19 +22224,7 @@ namespace Chummer
 			if (!blnNullParent && !blnAmmoOnly)
 				intCost *= objSelectedGear.Quantity;
 
-			// Apply a markup if applicable.
-			if (frmPickGear.Markup != 0)
-			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickGear.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			intCost = NuyenPurchase.Price(_objOptions, intCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Do not allow the user to add a new piece of Cyberware if its Capacity has been reached.
 			// This is wrapped in a try statement since the character may not have a piece of Gear selected and has clicked the Buy Additional Ammo button for a Weapon.
@@ -22872,26 +22244,12 @@ namespace Chummer
 			}
 
 			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseGear") + " " + objNewGear.DisplayNameShort,
+				NuyenExpenseType.AddGear, blnMatchFound ? objStackWith.InternalId : objNewGear.InternalId, objNewGear.Quantity))
 			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					// Remove any Improvements created by the Gear.
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objNewGear.InternalId);
-					return frmPickGear.AddAgain;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseGear") + " " + objNewGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
-
-					objUndo.CreateNuyen(NuyenExpenseType.AddGear, objNewGear.InternalId, objNewGear.Quantity);
-					objExpense.Undo = objUndo;
-				}
+				// Remove any Improvements created by the Gear.
+				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objNewGear.InternalId);
+				return frmPickGear.AddAgain;
 			}
 
 			if (objNewGear.InternalId == Guid.Empty.ToString())
@@ -22902,9 +22260,6 @@ namespace Chummer
 				// A match was found, so increase the quantity instead.
 				objStackWith.Quantity += objNewGear.Quantity;
 				blnMatchFound = true;
-
-				if (objUndo.ObjectId != "")
-					objUndo.ObjectId = objStackWith.InternalId;
 
 				foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
 				{
@@ -22974,6 +22329,18 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Pay a purchase, or tell the user that the character cannot afford it.
+		/// </summary>
+		private bool PayNuyen(int intCost, string strReason, NuyenExpenseType objType, string strObjectId, int intQty = 0)
+		{
+			if (NuyenPurchase.TryBook(_objCharacter, intCost, strReason, objType, strObjectId, intQty))
+				return true;
+
+			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			return false;
+		}
+
+		/// <summary>
 		/// Select a piece of Gear and add it to a piece of Armor.
 		/// </summary>
 		/// <param name="blnShowArmorCapacityOnly">Whether or not only items that consume capacity should be shown.</param>
@@ -22982,7 +22349,6 @@ namespace Chummer
 			bool blnNullParent = true;
 			Gear objSelectedGear = new Gear(_objCharacter);
 			Armor objSelectedArmor = new Armor(_objCharacter);
-			ExpenseUndo objUndo = new ExpenseUndo();
 
 			foreach (Armor objArmor in _objCharacter.Armor)
 			{
@@ -23119,20 +22485,7 @@ namespace Chummer
 			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			objNode.Text = objNewGear.DisplayName;
 
-			// Apply a markup if applicable.
-			int intCost = objNewGear.TotalCost;
-			if (frmPickGear.Markup != 0)
-			{
-				double dblCost = Convert.ToDouble(intCost, GlobalOptions.Instance.CultureInfo);
-				dblCost *= 1 + (Convert.ToDouble(frmPickGear.Markup, GlobalOptions.Instance.CultureInfo) / 100.0);
-				intCost = Convert.ToInt32(dblCost);
-			}
-
-			// Multiply the cost if applicable.
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")) && _objOptions.MultiplyRestrictedCost)
-				intCost *= _objOptions.RestrictedCostMultiplier;
-			if (objNewGear.TotalAvail().EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")) && _objOptions.MultiplyForbiddenCost)
-				intCost *= _objOptions.ForbiddenCostMultiplier;
+			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Do not allow the user to add new Gear if the Armor's Capacity has been reached.
 			if (_objOptions.EnforceCapacity)
@@ -23148,27 +22501,18 @@ namespace Chummer
 					objSelectedArmor.Gear.Remove(objSelectedGear);
 			}
 
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost)
-			{
-				if (intCost > _objCharacter.Nuyen)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					// Remove any Improvements created by the Gear.
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objNewGear.InternalId);
-					return frmPickGear.AddAgain;
-				}
-				else
-				{
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorGear") + " " + objNewGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen -= intCost;
+			// If this is Ammunition, see if the character already has it on them.
+			Gear objStackWith = null;
+			if (objNewGear.Category == "Ammunition")
+				objStackWith = _objCharacter.Gear.FirstOrDefault(objCharacterGear => objCharacterGear.Name == objNewGear.Name && objCharacterGear.Category == objNewGear.Category && objCharacterGear.Rating == objNewGear.Rating && objCharacterGear.Extra == objNewGear.Extra);
 
-					objUndo.CreateNuyen(NuyenExpenseType.AddArmorGear, objNewGear.InternalId, objNewGear.Quantity);
-					objExpense.Undo = objUndo;
-				}
+			// Check the item's Cost and make sure the character can afford it.
+			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorGear") + " " + objNewGear.DisplayNameShort,
+				NuyenExpenseType.AddArmorGear, (objStackWith ?? objNewGear).InternalId, objNewGear.Quantity))
+			{
+				// Remove any Improvements created by the Gear.
+				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objNewGear.InternalId);
+				return frmPickGear.AddAgain;
 			}
 
 			if (objNewGear.InternalId == Guid.Empty.ToString())
@@ -23185,39 +22529,24 @@ namespace Chummer
 				treWeapons.Nodes[0].Expand();
 			}
 
-			bool blnMatchFound = false;
-			// If this is Ammunition, see if the character already has it on them.
-			if (objNewGear.Category == "Ammunition")
+			if (objStackWith != null)
 			{
-				foreach (Gear objCharacterGear in _objCharacter.Gear)
+				// A match was found, so increase the quantity instead.
+				objStackWith.Quantity += objNewGear.Quantity;
+
+				foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
 				{
-					if (objCharacterGear.Name == objNewGear.Name && objCharacterGear.Category == objNewGear.Category && objCharacterGear.Rating == objNewGear.Rating && objCharacterGear.Extra == objNewGear.Extra)
+					if (objStackWith.InternalId == objGearNode.Tag.ToString())
 					{
-						// A match was found, so increase the quantity instead.
-						objCharacterGear.Quantity += objNewGear.Quantity;
-						blnMatchFound = true;
-
-						if (objUndo.ObjectId != "")
-							objUndo.ObjectId = objCharacterGear.InternalId;
-
-						foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
-						{
-							if (objCharacterGear.InternalId == objGearNode.Tag.ToString())
-							{
-								objGearNode.Text = objCharacterGear.DisplayName;
-								treArmor.SelectedNode = objGearNode;
-								break;
-							}
-						}
-
+						objGearNode.Text = objStackWith.DisplayName;
+						treArmor.SelectedNode = objGearNode;
 						break;
 					}
 				}
 			}
-
-			// Add the Gear.
-			if (!blnMatchFound)
+			else
 			{
+				// Add the Gear.
 				if (objSelectedGear.Name == string.Empty)
 				{
 					objNode.ContextMenuStrip = cmsArmorGear;

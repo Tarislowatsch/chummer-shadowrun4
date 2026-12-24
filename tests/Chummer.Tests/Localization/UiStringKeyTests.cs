@@ -10,13 +10,13 @@ namespace Chummer.Tests.Localization
 	public class UiStringKeyTests
 	{
 		// - a broken extraction finds no calls: an empty set has no missing keys
-		// - a floor, not exact: this counts code, which every later phase edits (2496 today)
+		// - a floor, not exact: this counts code, which every later phase edits (2394 today)
 		[Fact]
 		public void UiStringCallsFindsTheLiteralCalls()
 		{
 			int literal = UiStringKeys.AllCalls.Count(call => UiStringKeys.LiteralKey(call.Argument) != null);
 
-			Assert.True(literal >= 2400, "Only " + literal + " literal GetString calls found.");
+			Assert.True(literal >= 2300, "Only " + literal + " literal GetString calls found.");
 		}
 
 		// - 29 calls in the 8 forms of UiStringKeys.ComposedForms

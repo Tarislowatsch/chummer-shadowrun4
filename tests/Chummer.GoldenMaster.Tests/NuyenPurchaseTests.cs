@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Windows.Forms;
 using Xunit;
 
@@ -35,8 +36,17 @@ namespace Chummer.GoldenMaster.Tests
 			{ Outcome.NotEnoughNuyen, Outcome.Accepted, Outcome.Free };
 		private static readonly Outcome[] NoFreeBox = { Outcome.NotEnoughNuyen, Outcome.Accepted };
 
+		private sealed class Choice
+		{
+			internal int Markup;
+			internal bool Free;
+			internal int Quantity = 1;
+			// Confirms with the button that asks for the next item.
+			internal bool AddAgain;
+		}
+
 		// Answers only its own kind of dialog.
-		private delegate bool Picker(Form dialog, int markup, bool free);
+		private delegate bool Picker(Form dialog, Choice choice);
 
 		// Either a handler with its dialog, or a tree node to select.
 		private sealed class Step
@@ -57,6 +67,8 @@ namespace Chummer.GoldenMaster.Tests
 			internal Action<Character> Prepare = character => { };
 			// Null: the entry has no undo.
 			internal NuyenExpenseType? Type;
+			// Only gear counts what an undo takes back.
+			internal int UndoQuantity;
 			internal int Price;
 			// What the purchase adds, one string each.
 			internal Func<Character, IEnumerable<string>> Keys;
@@ -116,13 +128,17 @@ namespace Chummer.GoldenMaster.Tests
 			"Cyberlimb Accessory", "Cyber Holster");
 		private static readonly Picker CyberarmGyromount = Pick<frmSelectCyberware>("lstCyberware",
 			"Cyberlimb Accessory", "Cyberarm Gyromount");
-		private static readonly Picker Nexus = (dialog, markup, free) => FormHost.Confirm<frmSelectNexus>(
-			dialog, () => EquipmentForm.SetMarkupAndFree(dialog, markup, free));
+		private static readonly Picker Orthoskin = Pick<frmSelectCyberware>("lstCyberware", "Basic",
+			"Orthoskin");
+		private static readonly Picker Glasses = Pick<frmSelectGear>("lstGear", "Vision Enhancers",
+			"Glasses");
+		private static readonly Picker Nexus = (dialog, choice) => FormHost.Confirm<frmSelectNexus>(
+			dialog, () => EquipmentForm.SetMarkupAndFree(dialog, choice.Markup, choice.Free));
 		// No limb in it: a side to choose would ask after the purchase.
-		private static readonly Picker Signifier = (dialog, markup, free) =>
+		private static readonly Picker Signifier = (dialog, choice) =>
 			FormHost.Confirm<frmSelectCyberwareSuite>(dialog,
 				() => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem = Suite);
-		private static readonly Picker Percent = (dialog, markup, free) => FormHost.Confirm<frmSelectNumber>(
+		private static readonly Picker Percent = (dialog, choice) => FormHost.Confirm<frmSelectNumber>(
 			dialog, () => FormHost.ControlField<NumericUpDown>(dialog, "nudNumber").Value = RetrofitPercent);
 
 		private static readonly Step[] None = { };
@@ -194,33 +210,32 @@ namespace Chummer.GoldenMaster.Tests
 			{ "VehicleWeaponAccessory", Buys(DroneWeapon, "tsVehicleAddWeaponAccessory_Click", Smartgun,
 				NuyenExpenseType.AddVehicleWeaponAccessory, "PurchaseVehicleWeaponAccessory", 1320,
 				c => VehicleWeapons(c).SelectMany(w => w.WeaponAccessories)) },
-			// - gear inside another item: cost and factor
-			// - these handlers book without the markup the dialog shows
+			// Gear inside another item: cost, markup, factor.
 			{ "VehicleGear", Buys(Drone, "tsVehicleAddGear_Click", VoiceMask, NuyenExpenseType.AddVehicleGear,
-				"PurchaseVehicleGear", 1500, c => c.Vehicles.SelectMany(v => v.Gear)) },
+				"PurchaseVehicleGear", 1650, c => c.Vehicles.SelectMany(v => v.Gear)) },
 			{ "VehicleSensorPlugin", Buys(DroneSensor, "tsVehicleSensorAddAsPlugin_Click", Smartlink,
-				NuyenExpenseType.AddVehicleGear, "PurchaseVehicleGear", 1500,
+				NuyenExpenseType.AddVehicleGear, "PurchaseVehicleGear", 1650,
 				c => c.Vehicles.SelectMany(v => v.Gear).SelectMany(g => g.Children)) },
 			{ "CyberwareGear", Buys(Cyberware, "tsCyberwareAddGear_Click", BattleBuddyBasic,
-				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 30000,
+				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 33000,
 				c => c.Cyberware.SelectMany(w => w.Gear)) },
 			{ "CyberwareGearPlugin", Buys(CyberwareGear, "tsCyberwareGearMenuAddAsPlugin_Click", Smartlink,
-				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 1500,
+				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 1650,
 				c => c.Cyberware.SelectMany(w => w.Gear).SelectMany(g => g.Children)) },
 			{ "WeaponAccessoryGear", Buys(WeaponAccessory, "tsWeaponAccessoryAddGear_Click", Smartlink,
-				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
+				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1650,
 				c => AccessoryGear(c.Weapons)) },
 			{ "WeaponAccessoryGearPlugin", Buys(WeaponAccessoryGear,
 				"tsWeaponAccessoryGearMenuAddAsPlugin_Click", Smartlink,
-				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
+				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1650,
 				c => AccessoryGear(c.Weapons).SelectMany(g => g.Children)) },
 			{ "VehicleWeaponAccessoryGear", Buys(DroneWeaponAccessory,
 				"tsVehicleWeaponAccessoryAddGear_Click", Smartlink,
-				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
+				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1650,
 				c => AccessoryGear(VehicleWeapons(c))) },
 			{ "VehicleWeaponAccessoryGearPlugin", Buys(DroneWeaponAccessoryGear,
 				"tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click", Smartlink,
-				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
+				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1650,
 				c => AccessoryGear(VehicleWeapons(c)).SelectMany(g => g.Children)) },
 			// A nexus: the price of the dialog's default choices, neither restricted nor forbidden.
 			{ "GearNexus", Buys(None, "tsGearAddNexus_Click", Nexus, NuyenExpenseType.AddGear,
@@ -230,6 +245,8 @@ namespace Chummer.GoldenMaster.Tests
 			// Cyberware: cost with grade, factor.
 			{ "Cyberware", Buys(None, "cmdAddCyberware_Click", Holster, NuyenExpenseType.AddCyberware,
 				"PurchaseCyberware", 6000, c => c.Cyberware) },
+			{ "Bioware", Buys(None, "cmdAddBioware_Click", Orthoskin, NuyenExpenseType.AddCyberware,
+				"PurchaseBioware", 90000, c => c.Cyberware) },
 			{ "VehicleCyberware", Buys(DroneArm, "tsVehicleAddCyberware_Click", Holster,
 				NuyenExpenseType.AddVehicleModCyberware, "PurchaseVehicleCyberware", 6000,
 				c => c.Vehicles.SelectMany(v => v.Mods).SelectMany(m => m.Cyberware)) },
@@ -284,14 +301,14 @@ namespace Chummer.GoldenMaster.Tests
 			Forbidden("VehicleMod", GridLink, 11000);
 			Forbidden("VehicleWeaponMod", SelfDestruct, 1650);
 			Forbidden("VehicleWeaponAccessory", Silencer, 1100);
-			Forbidden("VehicleGear", EmpGrenade, 2500);
-			Forbidden("VehicleSensorPlugin", Mark74, 6000);
-			Forbidden("CyberwareGear", BattleBuddy, 85000);
-			Forbidden("CyberwareGearPlugin", Mark74, 6000);
-			Forbidden("WeaponAccessoryGear", Mark74, 6000);
-			Forbidden("WeaponAccessoryGearPlugin", Mark74, 6000);
-			Forbidden("VehicleWeaponAccessoryGear", Mark74, 6000);
-			Forbidden("VehicleWeaponAccessoryGearPlugin", Mark74, 6000);
+			Forbidden("VehicleGear", EmpGrenade, 2750);
+			Forbidden("VehicleSensorPlugin", Mark74, 6600);
+			Forbidden("CyberwareGear", BattleBuddy, 93500);
+			Forbidden("CyberwareGearPlugin", Mark74, 6600);
+			Forbidden("WeaponAccessoryGear", Mark74, 6600);
+			Forbidden("WeaponAccessoryGearPlugin", Mark74, 6600);
+			Forbidden("VehicleWeaponAccessoryGear", Mark74, 6600);
+			Forbidden("VehicleWeaponAccessoryGearPlugin", Mark74, 6600);
 			Forbidden("Cyberware", CyberarmGyromount, 30000);
 			Forbidden("VehicleCyberware", CyberarmGyromount, 30000);
 			Forbidden("Gear", Mark74, 6600);
@@ -442,7 +459,8 @@ namespace Chummer.GoldenMaster.Tests
 			int nuyen = outcome == Outcome.NotEnoughNuyen ? purchase.Price - 1 : purchase.Price;
 			List<Func<Form, bool>> answers = Answers(purchase.Setup);
 			if (purchase.Step.Pick != null)
-				answers.Add(dialog => purchase.Step.Pick(dialog, Markup, outcome == Outcome.Free));
+				answers.Add(dialog => purchase.Step.Pick(dialog,
+					new Choice { Markup = Markup, Free = outcome == Outcome.Free }));
 			int answered = 0;
 			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
@@ -476,6 +494,8 @@ namespace Chummer.GoldenMaster.Tests
 				ExpenseLogEntry entry = Expenses.Booked(character, entries, ExpenseType.Nuyen, amount, id);
 				NuyenExpenseType? type = entry.Undo == null ? (NuyenExpenseType?)null : entry.Undo.NuyenType;
 				Assert.Equal(purchase.Type, type);
+				if (type != null)
+					Assert.Equal(purchase.UndoQuantity, entry.Undo.Qty);
 				Assert.Equal(purchase.Reason(character, id), entry.Reason);
 			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0, character =>
 			{
@@ -493,6 +513,160 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Contains(Title("Message_NotEnoughNuyen"), Assert.Single(unanswered));
 			else
 				Assert.Empty(unanswered);
+		}
+
+		// - three of a kind: how many of them an undo takes back
+		// - gear put straight into a vehicle, cyberware or accessory notes one
+		[Theory]
+		[InlineData("Gear", 3)]
+		[InlineData("ArmorGear", 3)]
+		[InlineData("VehicleGear", 1)]
+		[InlineData("VehicleSensorPlugin", 3)]
+		[InlineData("CyberwareGear", 1)]
+		[InlineData("CyberwareGearPlugin", 3)]
+		[InlineData("WeaponAccessoryGear", 1)]
+		[InlineData("WeaponAccessoryGearPlugin", 3)]
+		[InlineData("VehicleWeaponAccessoryGear", 1)]
+		[InlineData("VehicleWeaponAccessoryGearPlugin", 3)]
+		public void AQuantity(string name, int undone)
+		{
+			Purchase purchase = Purchases[name];
+			BuyGear("Career", purchase, character => character.Nuyen = 1000000, (form, character, gear) =>
+			{
+				Assert.Equal(3, gear.Quantity);
+				ExpenseUndo undo = character.ExpenseEntries.Last().Undo;
+				Assert.Equal(gear.InternalId, undo.ObjectId);
+				Assert.Equal(undone, undo.Qty);
+			}, dialog => purchase.Step.Pick(dialog, new Choice { Quantity = 3 }));
+		}
+
+		// - joining a stack pays for the stack's plugins once per new item
+		// - a plugin for a stack is paid once per item in it
+		[Fact]
+		public void AStack()
+		{
+			Choice[] choices = { new Choice(), new Choice(), new Choice { Markup = Markup, Quantity = 2 },
+				new Choice { Markup = Markup } };
+			int answered = 0;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				int entries = character.ExpenseEntries.Count;
+				FormHost.Click(form, "cmdAddGear_Click");
+				Gear stack = character.Gear.Last();
+				FormHost.Click(form, "tsGearAddAsPlugin_Click");
+				FormHost.Click(form, "cmdAddGear_Click");
+				ExpenseUndo undo = character.ExpenseEntries.Last().Undo;
+				Assert.Same(stack, character.Gear.Last());
+				Assert.Equal(3, stack.Quantity);
+				Assert.Equal(stack.InternalId, undo.ObjectId);
+				Assert.Equal(2, undo.Qty);
+				FormHost.Click(form, "tsGearAddAsPlugin_Click");
+				Assert.Equal(2, stack.Children.Count);
+				Assert.Equal(new[] { -25, -500, -1155, -1650 },
+					character.ExpenseEntries.Skip(entries).Select(entry => entry.Amount));
+			}, dialog => answered < choices.Length
+				&& (answered % 2 == 0 ? Glasses : Smartlink)(dialog, choices[answered]) && ++answered > 0,
+			character =>
+			{
+				character.Nuyen = 10000;
+				character.Options.EnforceCapacity = false;
+				character.Options.MultiplyRestrictedCost = false;
+			});
+			Assert.Equal(choices.Length, answered);
+			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
+		}
+
+		// - ammunition bought for armor joins the character's own stack, and so does the undo's id
+		// - known defect: selecting the stack in the armor tree throws after the booking
+		[Fact]
+		public void AmmunitionForArmor()
+		{
+			const int Rounds = 10;
+			Picker ammo = Pick<frmSelectGear>("lstGear", "Ammunition", "Ammo: Regular Ammo");
+			List<Func<Form, bool>> answers = Answers(ArmorGear);
+			answers.Insert(0, dialog => ammo(dialog, new Choice { Quantity = Rounds }));
+			answers.Add(answers[0]);
+			int answered = 0;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddGear_Click");
+				Gear stack = character.Gear.Last();
+				foreach (Step step in ArmorGear)
+					Run(form, character, step);
+
+				TargetInvocationException error = Assert.Throws<TargetInvocationException>(
+					() => FormHost.Click(form, "tsArmorGearAddAsPlugin_Click"));
+
+				Assert.IsType<NullReferenceException>(error.InnerException);
+				Assert.Equal(answers.Count, answered);
+				Assert.Empty(character.Armor.Last().Gear.Last().Children);
+				Assert.Equal(2 * Rounds, stack.Quantity);
+				ExpenseUndo undo = character.ExpenseEntries.Last().Undo;
+				Assert.Equal(NuyenExpenseType.AddArmorGear, undo.NuyenType);
+				Assert.Equal(stack.InternalId, undo.ObjectId);
+				Assert.Equal(Rounds, undo.Qty);
+			}, dialog => FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { })
+				|| answered < answers.Count && answers[answered](dialog) && ++answered > 0,
+			character => character.Nuyen = 10000);
+		}
+
+		// The nexus dialogs have no button for another item.
+		public static IEnumerable<object[]> AddAgainCases()
+		{
+			return Purchases.Where(row => row.Value.Items != null && !row.Key.EndsWith("Nexus"))
+				.Select(row => new object[] { row.Key });
+		}
+
+		// Refused for lack of nuyen, the dialog comes back: the second pick is free.
+		[Theory]
+		[MemberData(nameof(AddAgainCases))]
+		public void AnotherAfterARefusal(string name)
+		{
+			Purchase purchase = Purchases[name];
+			List<Func<Form, bool>> answers = Answers(purchase.Setup);
+			answers.Add(dialog => purchase.Step.Pick(dialog, new Choice { AddAgain = true }));
+			answers.Add(dialog => purchase.Step.Pick(dialog, new Choice { Free = true }));
+			int answered = 0;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				foreach (Step step in purchase.Setup)
+					Run(form, character, step);
+				int before = purchase.Items(character).Count();
+
+				Run(form, character, purchase.Step);
+
+				Assert.Equal(answers.Count, answered);
+				Assert.Equal(before + 1, purchase.Items(character).Count());
+			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0,
+			character => character.Nuyen = 0);
+			Assert.Contains(Title("Message_NotEnoughNuyen"),
+				Assert.Single(result.DialogTexts, text => !text.EndsWith("-> answered")));
+		}
+
+		// Both weapons go under the one chosen first, not under each other.
+		[Theory]
+		[InlineData("Career", "WeaponUnderbarrel")]
+		[InlineData("Career", "VehicleUnderbarrel")]
+		[InlineData("Creation", "WeaponUnderbarrel")]
+		[InlineData("Creation", "VehicleUnderbarrel")]
+		public void AnotherUnderbarrelWeapon(string mode, string name)
+		{
+			Purchase purchase = Purchases[name];
+			List<Func<Form, bool>> answers = Answers(purchase.Setup);
+			answers.Add(dialog => purchase.Step.Pick(dialog, new Choice { Free = true, AddAgain = true }));
+			answers.Add(dialog => purchase.Step.Pick(dialog, new Choice { Free = true }));
+			int answered = 0;
+			FormHost.Shared.OpenChecked(mode == "Career" ? Career : Creation, (form, character) =>
+			{
+				foreach (Step step in purchase.Setup)
+					Run(form, character, step);
+				int before = purchase.Items(character).Count();
+
+				Run(form, character, purchase.Step);
+
+				Assert.Equal(answers.Count, answered);
+				Assert.Equal(before + 2, purchase.Items(character).Count());
+			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0);
 		}
 
 		// The retrofit replaces the obsolescence.
@@ -564,6 +738,7 @@ namespace Chummer.GoldenMaster.Tests
 			return new Purchase
 			{
 				Setup = setup, Step = Buy(handler, pick), Type = type, Price = price,
+				UndoQuantity = type.ToString().EndsWith("Gear") ? 1 : 0,
 				Keys = c => Ids(items(c)), Items = items,
 				Reason = (c, id) => Title("String_Expense" + reason) + " "
 					+ ShortName(items(c).Single(item => item.InternalId == id)),
@@ -578,14 +753,15 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Setup = setup ?? restricted.Setup, Step = Buy(restricted.Step.Handler, pick),
 				Outcomes = new[] { Outcome.Accepted }, Type = restricted.Type, Price = price,
+				UndoQuantity = restricted.UndoQuantity,
 				Keys = restricted.Keys, Reason = restricted.Reason,
 			});
 		}
 
 		private static List<Func<Form, bool>> Answers(Step[] setup)
 		{
-			return setup.Where(step => step.Pick != null)
-				.Select(step => (Func<Form, bool>)(dialog => step.Pick(dialog, 0, true))).ToList();
+			return setup.Where(step => step.Pick != null).Select(step =>
+				(Func<Form, bool>)(dialog => step.Pick(dialog, new Choice { Free = true }))).ToList();
 		}
 
 		private static Step[] Then(Step[] before, params Step[] steps)
@@ -605,8 +781,12 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Picker Pick<T>(string list, string category, string item) where T : Form
 		{
-			return (dialog, markup, free) => FormHost.Confirm<T>(dialog,
-				() => EquipmentForm.Pick(dialog, list, category, item, markup, free));
+			return (dialog, choice) => FormHost.Confirm<T>(dialog, () =>
+			{
+				EquipmentForm.Pick(dialog, list, category, item, choice.Markup, choice.Free);
+				if (choice.Quantity != 1)
+					FormHost.ControlField<NumericUpDown>(dialog, "nudGearQty").Value = choice.Quantity;
+			}, choice.AddAgain ? "cmdOKAdd_Click" : "cmdOK_Click");
 		}
 	}
 }
