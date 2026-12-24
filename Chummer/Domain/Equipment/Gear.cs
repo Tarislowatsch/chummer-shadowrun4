@@ -449,6 +449,30 @@ namespace Chummer
 			objNode.Text = DisplayName;
 		}
 
+		/// <summary>
+		/// Halve the cost of a Do It Yourself component, cut a hacked program to a tenth.
+		/// </summary>
+		/// <param name="blnDoItYourself">Whether the component is built by hand.</param>
+		/// <param name="blnHacked">Whether the program is hacked.</param>
+		public void ApplyPurchaseDiscounts(bool blnDoItYourself, bool blnHacked)
+		{
+			if (blnDoItYourself)
+				_strCost = (Convert.ToDouble(_strCost, GlobalOptions.Instance.CultureInfo) * 0.5).ToString();
+			if (!blnHacked)
+				return;
+			_strCost = Tenth(_strCost);
+			_strCost3 = Tenth(_strCost3);
+			_strCost6 = Tenth(_strCost6);
+			_strCost10 = Tenth(_strCost10);
+			string strHacked = LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
+			_strExtra = _strExtra == "" ? strHacked : _strExtra + ", " + strHacked;
+		}
+
+		private static string Tenth(string strCost)
+		{
+			return strCost == "" ? "" : "(" + strCost + ") * 0.1";
+		}
+
 		protected void CreateChildren(XmlDocument objXmlGearDocument, XmlNode objXmlGear, Gear objParent, TreeNode objNode, Character objCharacter, bool blnHacked)
 		{
 			// Create Gear by looking up the name of the item we're provided with.

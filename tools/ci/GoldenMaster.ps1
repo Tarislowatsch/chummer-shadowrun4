@@ -1,4 +1,4 @@
-# Runs the golden master without the form net in five test processes at once.
+# Runs the golden master without the form net in parts, one test process each.
 # - runs under Windows PowerShell 5.1 and PowerShell 7
 # - docs/BUILDING.md, "Golden master in parts"
 
@@ -14,22 +14,25 @@ $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path (Split-Path $PSScriptRoot))
 try {
     $output = "tests/Chummer.GoldenMaster.Tests/bin/$Configuration/net48"
-    $in = 'FullyQualifiedName~Chummer.GoldenMaster.Tests.'
-    $notIn = 'FullyQualifiedName!~Chummer.GoldenMaster.Tests.'
-
-    # Together about as slow as all prints, so they get a part of their own.
-    $languageTests = 'FireModeTests.', 'DicePoolTooltipTests.', 'VehicleWeaponLookupTests.'
+    $tests = 'Chummer.GoldenMaster.Tests.'
+    $classes = [ordered]@{
+        print     = @('PrintTests.')
+        roundtrip = @('SaveRoundTripTests.')
+        # Together about as slow as all prints.
+        languages = @('FireModeTests.', 'DicePoolTooltipTests.', 'VehicleWeaponLookupTests.')
+        create    = @('CreateBaselineTests.')
+        # The slowest form nets: left in the rest, they made it the last part by far.
+        nets      = @('KarmaRaiseTests.', 'NuyenPurchaseTests.', 'KarmaTooltipTests.')
+    }
 
     # The rest is the complement: a test outside the other parts still runs there.
-    $parts = [ordered]@{
-        print     = $in + 'PrintTests.'
-        roundtrip = $in + 'SaveRoundTripTests.'
-        languages = ($languageTests | ForEach-Object { $in + $_ }) -join '|'
-        create    = $in + 'CreateBaselineTests.'
-        rest      = (@('Category!=FormPrint', ($notIn + 'PrintTests.'),
-                       ($notIn + 'SaveRoundTripTests.'), ($notIn + 'CreateBaselineTests.')) +
-                     ($languageTests | ForEach-Object { $notIn + $_ })) -join '&'
+    $parts = [ordered]@{}
+    $notIn = @('Category!=FormPrint')
+    foreach ($name in $classes.Keys) {
+        $parts[$name] = @($classes[$name] | ForEach-Object { "FullyQualifiedName~$tests$_" }) -join '|'
+        $notIn += @($classes[$name] | ForEach-Object { "FullyQualifiedName!~$tests$_" })
     }
+    $parts['rest'] = $notIn -join '&'
 
     # - tests write custom and override files into data/: another process loading then would read them
     # - each part runs from its own copy below the repo, where Fixtures finds the repo root

@@ -72,7 +72,7 @@ jobs:
         run: dotnet test tests/Chummer.Tests/Chummer.Tests.csproj --configuration ${{ matrix.configuration }} --no-build --no-restore
 
       # - loads and prints every fixture character through the application
-      # - four test processes at once: docs/BUILDING.md, "Golden master in parts"
+      # - in parts at once: docs/BUILDING.md, "Golden master in parts"
       # - the form net runs in the form-net job below
       - name: Run golden master tests
         shell: pwsh

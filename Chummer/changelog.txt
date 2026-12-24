@@ -1,4 +1,6 @@
 Unreleased
+- a hacked program added as a plugin to gear in armor costs a tenth, like everywhere else; it cost the full price
+- gear that is no program is no longer bought hacked when the hacked box was ticked for a program picked before
 - data: the paragon category Disonance is now spelled Dissonance, which changes the sourceid keys of Abort, Disinformation, Jormungand, Nemesis, Noise, Snuff and Tiamat
 - an exotic weapon finds its skill in every program language if the specialization was saved in English; its dice pool was 0
 - the Squad Manager export now has the real Essence and Initiative Passes; it wrote 6 and 1 for every character

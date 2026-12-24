@@ -6,11 +6,16 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// Buying equipment for nuyen in career mode: price, check and booking.
+	// - buying equipment for nuyen in career mode: price, check and booking
+	// - the gear discounts in both modes
 	[Collection(AppHost.Collection)]
 	public class NuyenPurchaseTests
 	{
 		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
+		private const string Creation = @"examples\Combat Mage.chum";
+		private const int UpgradeCost = 750;
+		private const int ProgramCost = 100;
+		private const int SmartlinkCost = 500;
 		// - neither factor is the default 1, and they differ
 		// - a price with the wrong factor or without the markup shows
 		private const int RestrictedFactor = 3;
@@ -55,6 +60,7 @@ namespace Chummer.GoldenMaster.Tests
 			internal int Price;
 			// What the purchase adds, one string each.
 			internal Func<Character, IEnumerable<string>> Keys;
+			internal Func<Character, IEnumerable<CatalogEntity>> Items;
 			// The undo's object id, found among the added keys.
 			internal Func<Character, string[], string> Booked = (character, added) => Assert.Single(added);
 			// The entry's text, given the undo's object id.
@@ -150,6 +156,8 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Step[] CyberwareGear = Then(Cyberware,
 			Buy("tsCyberwareAddGear_Click", MetaLink),
 			Select("treCyberware", c => c.Cyberware.Last().Gear.Last().InternalId));
+		private static readonly Step[] ArmorGear = Then(Armor, Buy("tsAddArmorGear_Click", Smartlink),
+			Select("treArmor", c => c.Armor.Last().Gear.Last().InternalId));
 
 		// One row per handler that buys for nuyen, grouped by how its price is computed.
 		private static readonly Dictionary<string, Purchase> Purchases = new Dictionary<string, Purchase>
@@ -288,6 +296,135 @@ namespace Chummer.GoldenMaster.Tests
 			Forbidden("VehicleCyberware", CyberarmGyromount, 30000);
 			Forbidden("Gear", Mark74, 6600);
 			Forbidden("ArmorGear", Mark74, 6600);
+			foreach (string name in new[] { "VehicleGear", "VehicleSensorPlugin", "CyberwareGearPlugin",
+				"WeaponAccessoryGearPlugin", "VehicleWeaponAccessoryGearPlugin", "Gear" })
+				Discounted.Add(name, Purchases[name]);
+			Discounted.Add("ArmorGearPlugin", new Purchase { Setup = ArmorGear,
+				Step = Buy("tsArmorGearAddAsPlugin_Click", null),
+				Items = c => c.Armor.SelectMany(a => a.Gear).SelectMany(g => g.Children) });
+		}
+
+		public enum Discount { DoItYourself, Hacked }
+
+		// No data lets gear under cyberware or an accessory offer a box: those handlers are missing.
+		private static readonly Dictionary<string, Purchase> Discounted = new Dictionary<string, Purchase>();
+
+		public static IEnumerable<object[]> DiscountCases()
+		{
+			return from string mode in new[] { "Career", "Creation" }
+				from string name in Discounted.Keys
+				from Discount discount in new[] { Discount.DoItYourself, Discount.Hacked }
+				select new object[] { mode, name, discount };
+		}
+
+		[Theory]
+		[MemberData(nameof(DiscountCases))]
+		public void ADiscount(string mode, string name, Discount discount)
+		{
+			Purchase purchase = Discounted[name];
+			bool hacked = discount == Discount.Hacked;
+			int cost = hacked ? ProgramCost / 10 : UpgradeCost / 2;
+			string category = hacked ? "ARE Programs" : "Commlink Upgrade";
+			string item = hacked ? "Virtual Pet" : "Response 2";
+			string box = hacked ? "chkHacked" : "chkDoItYourself";
+			bool shown = false;
+			BuyGear(mode, purchase, character => character.Nuyen = UpgradeCost, (form, character, gear) =>
+			{
+				Assert.True(shown);
+				Assert.Equal(cost, gear.TotalCost);
+				Assert.Equal(hacked ? Title("Label_SelectGear_Hacked") : "", gear.Extra);
+				TreeNode node = Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
+					.Single(candidate => gear.InternalId.Equals(candidate.Tag));
+				Assert.Equal(gear.DisplayName, node.Text);
+			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
+			{
+				EquipmentForm.Pick(dialog, "lstGear", category, item, 0, false);
+				CheckBox checkBox = FormHost.ControlField<CheckBox>(dialog, box);
+				shown = checkBox.Visible;
+				checkBox.Checked = true;
+			}));
+		}
+
+		// - Unwired gives a program its copy protection, unless it is hacked
+		// - a knowsoft also asks for a text and keeps it as an improvement
+		[Theory]
+		[InlineData("Career", false)]
+		[InlineData("Career", true)]
+		[InlineData("Creation", false)]
+		[InlineData("Creation", true)]
+		public void AnArmorPluginProgram(string mode, bool hacked)
+		{
+			const string Topic = "Street Gangs";
+			string suggested = null;
+			BuyGear(mode, Discounted["ArmorGearPlugin"], character =>
+			{
+				if (!character.Options.Books.Contains("UN"))
+					character.Options.Books.Add("UN");
+				character.Options.AutomaticCopyProtection = true;
+				character.Options.AutomaticRegistration = true;
+			}, (form, character, gear) =>
+			{
+				Assert.Equal("", suggested);
+				Assert.Equal(hacked ? Topic + ", " + Title("Label_SelectGear_Hacked") : Topic, gear.Extra);
+				Assert.Equal(hacked ? new string[0] : new[] { "Copy Protection", "Registration" },
+					gear.Children.Select(child => child.Name));
+				Improvement improvement = Assert.Single(character.Improvements,
+					candidate => candidate.SourceName == gear.InternalId);
+				Assert.Equal(Improvement.ImprovementType.Text, improvement.ImproveType);
+				Assert.Equal(Topic, improvement.ImprovedName);
+			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
+			{
+				EquipmentForm.Pick(dialog, "lstGear", "Skillsofts", "Knowsoft", 0, true);
+				FormHost.ControlField<CheckBox>(dialog, "chkHacked").Checked = hacked;
+			}), dialog => FormHost.Confirm<frmSelectText>(dialog, () =>
+			{
+				TextBox text = FormHost.ControlField<TextBox>(dialog, "txtValue");
+				suggested = text.Text;
+				text.Text = Topic;
+			}));
+		}
+
+		// Buys one gear with the purchase's handler: picks answer the dialogs after the setup.
+		private static void BuyGear(string mode, Purchase purchase, Action<Character> prepare,
+			Action<Form, Character, Gear> check, params Func<Form, bool>[] picks)
+		{
+			List<Func<Form, bool>> answers = Answers(purchase.Setup).Concat(picks).ToList();
+			int answered = 0;
+			FormHost.Result result = FormHost.Shared.OpenChecked(mode == "Career" ? Career : Creation,
+				(form, character) =>
+			{
+				foreach (Step step in purchase.Setup)
+					Run(form, character, step);
+				string[] before = Ids(purchase.Items(character)).ToArray();
+
+				Run(form, character, Buy(purchase.Step.Handler, null));
+
+				Assert.Equal(answers.Count, answered);
+				check(form, character, (Gear)Assert.Single(purchase.Items(character),
+					entity => !before.Contains(entity.InternalId)));
+			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0, prepare);
+			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
+		}
+
+		// The dialog hides the hacked box for gear that is no program, and clears it.
+		[Fact]
+		public void AHiddenHackedBox()
+		{
+			Gear gear = null;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddGear_Click");
+				gear = character.Gear.Last();
+			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
+			{
+				EquipmentForm.Pick(dialog, "lstGear", "ARE Programs", "Virtual Pet", 0, false);
+				FormHost.ControlField<CheckBox>(dialog, "chkHacked").Checked = true;
+				EquipmentForm.Pick(dialog, "lstGear", "Vision Enhancements", "Smartlink", 0, false);
+			}), character => character.Nuyen = 10 * SmartlinkCost);
+			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
+			Assert.Equal("Smartlink", gear.Name);
+			Assert.Equal(SmartlinkCost, gear.TotalCost);
+			Assert.Equal("", gear.Extra);
 		}
 
 		public static IEnumerable<object[]> Cases()
@@ -303,8 +440,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Purchase purchase = Purchases[name];
 			int nuyen = outcome == Outcome.NotEnoughNuyen ? purchase.Price - 1 : purchase.Price;
-			List<Func<Form, bool>> answers = purchase.Setup.Where(step => step.Pick != null)
-				.Select(step => (Func<Form, bool>)(dialog => step.Pick(dialog, 0, true))).ToList();
+			List<Func<Form, bool>> answers = Answers(purchase.Setup);
 			if (purchase.Step.Pick != null)
 				answers.Add(dialog => purchase.Step.Pick(dialog, Markup, outcome == Outcome.Free));
 			int answered = 0;
@@ -383,6 +519,19 @@ namespace Chummer.GoldenMaster.Tests
 			tree.SelectedNode = FormHost.Nodes(tree.Nodes).Single(node => id.Equals(node.Tag));
 		}
 
+		// Every tree of the form, at any depth of its controls.
+		private static IEnumerable<TreeView> Trees(Control parent)
+		{
+			foreach (Control control in parent.Controls)
+			{
+				TreeView tree = control as TreeView;
+				if (tree != null)
+					yield return tree;
+				foreach (TreeView inner in Trees(control))
+					yield return inner;
+			}
+		}
+
 		private static IEnumerable<Weapon> VehicleWeapons(Character character)
 		{
 			return character.Vehicles.SelectMany(v => v.Weapons.Concat(v.Mods.SelectMany(m => m.Weapons)));
@@ -415,7 +564,7 @@ namespace Chummer.GoldenMaster.Tests
 			return new Purchase
 			{
 				Setup = setup, Step = Buy(handler, pick), Type = type, Price = price,
-				Keys = c => Ids(items(c)),
+				Keys = c => Ids(items(c)), Items = items,
 				Reason = (c, id) => Title("String_Expense" + reason) + " "
 					+ ShortName(items(c).Single(item => item.InternalId == id)),
 			};
@@ -431,6 +580,12 @@ namespace Chummer.GoldenMaster.Tests
 				Outcomes = new[] { Outcome.Accepted }, Type = restricted.Type, Price = price,
 				Keys = restricted.Keys, Reason = restricted.Reason,
 			});
+		}
+
+		private static List<Func<Form, bool>> Answers(Step[] setup)
+		{
+			return setup.Where(step => step.Pick != null)
+				.Select(step => (Func<Form, bool>)(dialog => step.Pick(dialog, 0, true))).ToList();
 		}
 
 		private static Step[] Then(Step[] before, params Step[] steps)
