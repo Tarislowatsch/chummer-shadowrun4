@@ -158,8 +158,9 @@ for ($index = 0; $index -lt $count; $index++) {
             Where-Object { $path.EndsWith('/' + $_, [StringComparison]::OrdinalIgnoreCase) } |
             Select-Object -First 1
         if (-not $file) { continue }
-        # Line numbers from another commit would point at other code.
-        if ($FromReport) {
+        # - line numbers from another commit would point at other code
+        # - without a mutant there are none, and Stryker may leave the source out
+        if ($FromReport -and @($entry.Value.mutants).Count) {
             $source = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file), [Text.Encoding]::UTF8)
             if (($source -replace "`r`n", "`n") -cne ($entry.Value.source -replace "`r`n", "`n")) {
                 throw "$file differs from the report's source: " +
