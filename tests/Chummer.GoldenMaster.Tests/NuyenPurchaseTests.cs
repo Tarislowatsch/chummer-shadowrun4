@@ -210,33 +210,32 @@ namespace Chummer.GoldenMaster.Tests
 			{ "VehicleWeaponAccessory", Buys(DroneWeapon, "tsVehicleAddWeaponAccessory_Click", Smartgun,
 				NuyenExpenseType.AddVehicleWeaponAccessory, "PurchaseVehicleWeaponAccessory", 1320,
 				c => VehicleWeapons(c).SelectMany(w => w.WeaponAccessories)) },
-			// - gear inside another item: cost and factor
-			// - these handlers book without the markup the dialog shows
+			// Gear inside another item: cost, markup, factor.
 			{ "VehicleGear", Buys(Drone, "tsVehicleAddGear_Click", VoiceMask, NuyenExpenseType.AddVehicleGear,
-				"PurchaseVehicleGear", 1500, c => c.Vehicles.SelectMany(v => v.Gear)) },
+				"PurchaseVehicleGear", 1650, c => c.Vehicles.SelectMany(v => v.Gear)) },
 			{ "VehicleSensorPlugin", Buys(DroneSensor, "tsVehicleSensorAddAsPlugin_Click", Smartlink,
-				NuyenExpenseType.AddVehicleGear, "PurchaseVehicleGear", 1500,
+				NuyenExpenseType.AddVehicleGear, "PurchaseVehicleGear", 1650,
 				c => c.Vehicles.SelectMany(v => v.Gear).SelectMany(g => g.Children)) },
 			{ "CyberwareGear", Buys(Cyberware, "tsCyberwareAddGear_Click", BattleBuddyBasic,
-				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 30000,
+				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 33000,
 				c => c.Cyberware.SelectMany(w => w.Gear)) },
 			{ "CyberwareGearPlugin", Buys(CyberwareGear, "tsCyberwareGearMenuAddAsPlugin_Click", Smartlink,
-				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 1500,
+				NuyenExpenseType.AddCyberwareGear, "PurchaseCyberwearGear", 1650,
 				c => c.Cyberware.SelectMany(w => w.Gear).SelectMany(g => g.Children)) },
 			{ "WeaponAccessoryGear", Buys(WeaponAccessory, "tsWeaponAccessoryAddGear_Click", Smartlink,
-				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
+				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1650,
 				c => AccessoryGear(c.Weapons)) },
 			{ "WeaponAccessoryGearPlugin", Buys(WeaponAccessoryGear,
 				"tsWeaponAccessoryGearMenuAddAsPlugin_Click", Smartlink,
-				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
+				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1650,
 				c => AccessoryGear(c.Weapons).SelectMany(g => g.Children)) },
 			{ "VehicleWeaponAccessoryGear", Buys(DroneWeaponAccessory,
 				"tsVehicleWeaponAccessoryAddGear_Click", Smartlink,
-				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
+				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1650,
 				c => AccessoryGear(VehicleWeapons(c))) },
 			{ "VehicleWeaponAccessoryGearPlugin", Buys(DroneWeaponAccessoryGear,
 				"tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click", Smartlink,
-				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1500,
+				NuyenExpenseType.AddWeaponGear, "PurchaseWeaponGear", 1650,
 				c => AccessoryGear(VehicleWeapons(c)).SelectMany(g => g.Children)) },
 			// A nexus: the price of the dialog's default choices, neither restricted nor forbidden.
 			{ "GearNexus", Buys(None, "tsGearAddNexus_Click", Nexus, NuyenExpenseType.AddGear,
@@ -302,14 +301,14 @@ namespace Chummer.GoldenMaster.Tests
 			Forbidden("VehicleMod", GridLink, 11000);
 			Forbidden("VehicleWeaponMod", SelfDestruct, 1650);
 			Forbidden("VehicleWeaponAccessory", Silencer, 1100);
-			Forbidden("VehicleGear", EmpGrenade, 2500);
-			Forbidden("VehicleSensorPlugin", Mark74, 6000);
-			Forbidden("CyberwareGear", BattleBuddy, 85000);
-			Forbidden("CyberwareGearPlugin", Mark74, 6000);
-			Forbidden("WeaponAccessoryGear", Mark74, 6000);
-			Forbidden("WeaponAccessoryGearPlugin", Mark74, 6000);
-			Forbidden("VehicleWeaponAccessoryGear", Mark74, 6000);
-			Forbidden("VehicleWeaponAccessoryGearPlugin", Mark74, 6000);
+			Forbidden("VehicleGear", EmpGrenade, 2750);
+			Forbidden("VehicleSensorPlugin", Mark74, 6600);
+			Forbidden("CyberwareGear", BattleBuddy, 93500);
+			Forbidden("CyberwareGearPlugin", Mark74, 6600);
+			Forbidden("WeaponAccessoryGear", Mark74, 6600);
+			Forbidden("WeaponAccessoryGearPlugin", Mark74, 6600);
+			Forbidden("VehicleWeaponAccessoryGear", Mark74, 6600);
+			Forbidden("VehicleWeaponAccessoryGearPlugin", Mark74, 6600);
 			Forbidden("Cyberware", CyberarmGyromount, 30000);
 			Forbidden("VehicleCyberware", CyberarmGyromount, 30000);
 			Forbidden("Gear", Mark74, 6600);

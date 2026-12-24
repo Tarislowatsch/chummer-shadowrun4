@@ -9957,7 +9957,7 @@ namespace Chummer
 				objGear.Cost10 = "0";
 			}
 
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
@@ -10131,7 +10131,7 @@ namespace Chummer
 
 			objNode.Text = objGear.DisplayName;
 
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
@@ -15271,7 +15271,7 @@ namespace Chummer
 				objNewGear.Cost10 = "0";
 			}
 
-			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail());
+			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear") + " " + objNewGear.DisplayNameShort,
@@ -15422,7 +15422,7 @@ namespace Chummer
 
 			objNode.Text = objGear.DisplayName;
 
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear") + " " + objGear.DisplayNameShort,
@@ -15524,7 +15524,7 @@ namespace Chummer
 				objNewGear.Cost10 = "0";
 			}
 
-			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail());
+			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objNewGear.DisplayNameShort,
@@ -15657,7 +15657,7 @@ namespace Chummer
 
 			objNode.Text = objGear.DisplayName;
 
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objGear.DisplayNameShort,
@@ -15897,7 +15897,7 @@ namespace Chummer
 
 			objNode.Text = objGear.DisplayName;
 
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
+			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objGear.DisplayNameShort,
@@ -15998,7 +15998,7 @@ namespace Chummer
 				objNewGear.Cost10 = "0";
 			}
 
-			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail());
+			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
 			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objNewGear.DisplayNameShort,
