@@ -11,10 +11,9 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class KarmaUndoTests
 	{
-		private const string Magician = @"Another Rainy Night\Thomas McAllister.chum";
+		private const string Magician = KarmaRaiseTests.Magician;
 		// Two echoes at grade 2: the next one costs karma.
-		private const string Technomancer =
-			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
+		private const string Technomancer = KarmaRaiseTests.Technomancer;
 		private const int Karma = 200;
 		private const string Ungrouped = "Perception";
 		private const string Exotic = "Exotic Melee Weapon";
@@ -435,12 +434,12 @@ namespace Chummer.GoldenMaster.Tests
 			return XmlManager.Instance.Load(file).SelectSingleNode(path + "[name = \"" + name + "\"]");
 		}
 
-		private static void Follow(Character character, Metamagic echo)
+		internal static void Follow(Character character, Metamagic echo)
 		{
 			ImprovementManager manager = new ImprovementManager(character);
 			manager.RemoveImprovements(echo.SourceType, echo.InternalId);
 			manager.CreateImprovements(echo.SourceType, echo.InternalId, echo.Bonus, false,
-				character.SubmersionGrade, echo.DisplayNameShort);
+				Grade(character), echo.DisplayNameShort);
 			manager.Commit();
 		}
 
@@ -525,18 +524,18 @@ namespace Chummer.GoldenMaster.Tests
 				&& (specialization == "" || skill.SkillSpec == specialization)).SkillRating;
 		}
 
-		private static bool IsGradeBonus(Improvement improvement)
+		internal static bool IsGradeBonus(Improvement improvement)
 		{
 			return improvement.ImproveSource == Improvement.ImprovementSource.Initiation
 				|| improvement.ImproveSource == Improvement.ImprovementSource.Submersion;
 		}
 
-		private static int Grade(Character character)
+		internal static int Grade(Character character)
 		{
 			return character.MAGEnabled ? character.InitiateGrade : character.SubmersionGrade;
 		}
 
-		private static int Maximum(Character character)
+		internal static int Maximum(Character character)
 		{
 			return character.MAGEnabled ? character.MAG.TotalMaximum : character.RES.TotalMaximum;
 		}
