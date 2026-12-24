@@ -23,5 +23,23 @@ namespace Chummer
 		/// </summary>
 		/// <param name="strForced">Answers the question without the user, unless it is empty.</param>
 		bool TryPickRestrictedItem(Character objCharacter, string strForced, out string strItem);
+
+		/// <param name="objCharacter">Offers the character's Exotic Skills too.</param>
+		/// <param name="strForced">Answers the question without the user, unless it is empty.</param>
+		bool TryPickSkill(Character objCharacter, string strDescription, SkillFilter objFilter, string strForced, out string strSkill);
+
+		/// <param name="strExcludedCategories">Only groups with a Skill outside these comma-separated categories.</param>
+		/// <param name="strForced">Answers the question without the user, unless it is empty.</param>
+		bool TryPickSkillGroup(string strDescription, string strExcludedCategories, string strForced, out string strSkillGroup);
+
+		/// <param name="strCategory">Only Spells of this category, unless it is empty.</param>
+		/// <param name="strForced">Answers the question without the user, unless it is empty.</param>
+		bool TryPickSpell(Character objCharacter, string strCategory, string strForced, out string strSpell);
+
+		/// <param name="strForced">Answers the question without the user, unless it is empty.</param>
+		bool TryPickSide(string strDescription, string strForced, out string strSide);
+
+		/// <param name="strXmlFile">Data file of the mentors: mentors.xml or paragons.xml.</param>
+		bool TryPickMentor(Character objCharacter, string strXmlFile, out MentorChoice objMentor);
 	}
 }
