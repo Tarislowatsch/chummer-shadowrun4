@@ -132,7 +132,7 @@ namespace Chummer.GoldenMaster.Tests
 				raise(form);
 				Assert.True(character.Karma < Karma);
 
-				UndoLastKarmaExpense(form, character);
+				UndoLastExpense(form, character);
 
 				Assert.Equal(Karma, character.Karma);
 				Assert.Equal(before, Improvements(character));
@@ -151,13 +151,13 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Single(result.DialogTitles, undo);
 		}
 
-		internal static void UndoLastKarmaExpense(Form form, Character character)
+		internal static void UndoLastExpense(Form form, Character character)
 		{
 			((frmCareer)form).PopulateExpenseList();
-			string id = character.ExpenseEntries.Last().InternalId;
-			ExpenseListTests.VisibleList(form, "lstKarma").Items.Cast<ListViewItem>()
-				.Single(item => item.SubItems[3].Text == id).Selected = true;
-			FormHost.Click(form, "tsUndoKarmaExpense_Click");
+			ExpenseLogEntry entry = character.ExpenseEntries.Last();
+			ExpenseListTests.VisibleList(form, "lst" + entry.Type).Items.Cast<ListViewItem>()
+				.Single(item => item.SubItems[3].Text == entry.InternalId).Selected = true;
+			FormHost.Click(form, "tsUndo" + entry.Type + "Expense_Click");
 		}
 
 		private static SkillControl[] Skills(Form form)

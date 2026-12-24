@@ -133,7 +133,7 @@ namespace Chummer.GoldenMaster.Tests
 					.Replace("{1}", price.ToString());
 				shown[0] = Tooltip(owner(form), button);
 				raise(form);
-				KarmaUndoTests.UndoLastKarmaExpense(form, character);
+				KarmaUndoTests.UndoLastExpense(form, character);
 				shown[1] = Tooltip(owner(form), button);
 			}, dialog => false, character =>
 			{

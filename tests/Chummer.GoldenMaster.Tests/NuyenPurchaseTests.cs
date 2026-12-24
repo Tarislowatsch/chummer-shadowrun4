@@ -350,9 +350,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.True(shown);
 				Assert.Equal(cost, gear.TotalCost);
 				Assert.Equal(hacked ? Title("Label_SelectGear_Hacked") : "", gear.Extra);
-				TreeNode node = Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
-					.Single(candidate => gear.InternalId.Equals(candidate.Tag));
-				Assert.Equal(gear.DisplayName, node.Text);
+				Assert.Equal(gear.DisplayName, NodeText(form, gear));
 			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
 			{
 				EquipmentForm.Pick(dialog, "lstGear", category, item, 0, false);
@@ -419,8 +417,11 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(answers.Count, answered);
 				check(form, character, (Gear)Assert.Single(purchase.Items(character),
 					entity => !before.Contains(entity.InternalId)));
-			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0, prepare);
-			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
+			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0, prepare,
+				new[] { FormHost.IDYES });
+			// An undo asks first.
+			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")
+				&& !text.Contains(Title("Message_UndoExpense"))));
 		}
 
 		// The dialog hides the hacked box for gear that is no program, and clears it.
@@ -515,20 +516,22 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Empty(unanswered);
 		}
 
-		// - three of a kind: how many of them an undo takes back
-		// - gear put straight into a vehicle, cyberware or accessory notes one
+		// - three of a kind: how many of them the entry notes, how many are left after the undo
+		// - gear put straight into cyberware or an accessory notes one, the undo takes all of it
+		// - known defect: the undo takes one of a vehicle's gear and refunds all three
+		// - null, a known defect: the undo throws, it knows no weapons of vehicles
 		[Theory]
-		[InlineData("Gear", 3)]
-		[InlineData("ArmorGear", 3)]
-		[InlineData("VehicleGear", 1)]
-		[InlineData("VehicleSensorPlugin", 3)]
-		[InlineData("CyberwareGear", 1)]
-		[InlineData("CyberwareGearPlugin", 3)]
-		[InlineData("WeaponAccessoryGear", 1)]
-		[InlineData("WeaponAccessoryGearPlugin", 3)]
-		[InlineData("VehicleWeaponAccessoryGear", 1)]
-		[InlineData("VehicleWeaponAccessoryGearPlugin", 3)]
-		public void AQuantity(string name, int undone)
+		[InlineData("Gear", 3, 0)]
+		[InlineData("ArmorGear", 3, 0)]
+		[InlineData("VehicleGear", 1, 2)]
+		[InlineData("VehicleSensorPlugin", 3, 0)]
+		[InlineData("CyberwareGear", 1, 0)]
+		[InlineData("CyberwareGearPlugin", 3, 0)]
+		[InlineData("WeaponAccessoryGear", 1, 0)]
+		[InlineData("WeaponAccessoryGearPlugin", 3, 0)]
+		[InlineData("VehicleWeaponAccessoryGear", 1, null)]
+		[InlineData("VehicleWeaponAccessoryGearPlugin", 3, null)]
+		public void AQuantity(string name, int noted, int? left)
 		{
 			Purchase purchase = Purchases[name];
 			BuyGear("Career", purchase, character => character.Nuyen = 1000000, (form, character, gear) =>
@@ -536,7 +539,22 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(3, gear.Quantity);
 				ExpenseUndo undo = character.ExpenseEntries.Last().Undo;
 				Assert.Equal(gear.InternalId, undo.ObjectId);
-				Assert.Equal(undone, undo.Qty);
+				Assert.Equal(noted, undo.Qty);
+				if (left == null)
+				{
+					TargetInvocationException error = Assert.Throws<TargetInvocationException>(
+						() => KarmaUndoTests.UndoLastExpense(form, character));
+					Assert.IsType<NullReferenceException>(error.InnerException);
+					return;
+				}
+
+				KarmaUndoTests.UndoLastExpense(form, character);
+
+				Assert.Equal(1000000, character.Nuyen);
+				Assert.Equal(left, purchase.Items(character).OfType<Gear>()
+					.Where(candidate => candidate.InternalId == gear.InternalId).Sum(candidate => candidate.Quantity));
+				Assert.Equal(left > 0, Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
+					.Any(node => gear.InternalId.Equals(node.Tag)));
 			}, dialog => purchase.Step.Pick(dialog, new Choice { Quantity = 3 }));
 		}
 
@@ -576,15 +594,75 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Empty(result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
 		}
 
+		private const int Rounds = 10;
+		private static readonly Picker Ammo = Pick<frmSelectGear>("lstGear", "Ammunition",
+			"Ammo: Regular Ammo");
+
+		// - ammunition for a vehicle joins the vehicle's stack, for armor the character's own
+		// - rounds: how many of the second box the undo takes back
+		// - known defect: the undo looks for the second box, which is in no vehicle
+		[Theory]
+		[InlineData("Career", "Vehicle", 0)]
+		[InlineData("Creation", "Vehicle", 0)]
+		[InlineData("Creation", "Armor", 0)]
+		public void AmmunitionJoinsAStack(string mode, string place, int undone)
+		{
+			bool vehicle = place == "Vehicle";
+			Step[] setup = vehicle ? Drone : ArmorGear;
+			string first = vehicle ? "tsVehicleAddGear_Click" : "cmdAddGear_Click";
+			string second = vehicle ? first : "tsArmorGearAddAsPlugin_Click";
+			List<Func<Form, bool>> answers = Answers(setup);
+			answers.Add(dialog => Ammo(dialog, new Choice { Quantity = Rounds }));
+			answers.Add(answers.Last());
+			int answered = 0;
+			FormHost.Shared.OpenChecked(mode == "Career" ? Career : Creation, (form, character) =>
+			{
+				foreach (Step step in setup)
+					Run(form, character, step);
+				FormHost.Click(form, first);
+				Func<List<Gear>> list = () => vehicle ? character.Vehicles.Last().Gear : character.Gear;
+				Gear stack = list().Last();
+				TreeView tree = FormHost.ControlField<TreeView>(form, vehicle ? "treVehicles" : "treArmor");
+				object selected = tree.SelectedNode.Tag;
+				int items = list().Count;
+				int nuyen = character.Nuyen;
+
+				FormHost.Click(form, second);
+
+				Assert.Equal(answers.Count, answered);
+				Assert.Equal(items, list().Count);
+				Assert.Equal(2 * Rounds, stack.Quantity);
+				Assert.Equal(selected, tree.SelectedNode.Tag);
+				Assert.Equal(stack.DisplayName, NodeText(form, stack));
+				if (!vehicle)
+					Assert.Empty(character.Armor.Last().Gear.Last().Children);
+				if (mode == "Creation")
+					return;
+
+				Assert.True(character.Nuyen < nuyen);
+				KarmaUndoTests.UndoLastExpense(form, character);
+
+				Assert.Equal(nuyen, character.Nuyen);
+				Assert.Equal(2 * Rounds - undone, stack.Quantity);
+				Assert.Equal(stack.DisplayName, NodeText(form, stack));
+			}, dialog => FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { })
+				|| answered < answers.Count && answers[answered](dialog) && ++answered > 0,
+			character => character.Nuyen = 10000, new[] { FormHost.IDYES });
+		}
+
+		private static string NodeText(Form form, Gear gear)
+		{
+			return Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
+				.Single(node => gear.InternalId.Equals(node.Tag)).Text;
+		}
+
 		// - ammunition bought for armor joins the character's own stack, and so does the undo's id
 		// - known defect: selecting the stack in the armor tree throws after the booking
 		[Fact]
 		public void AmmunitionForArmor()
 		{
-			const int Rounds = 10;
-			Picker ammo = Pick<frmSelectGear>("lstGear", "Ammunition", "Ammo: Regular Ammo");
 			List<Func<Form, bool>> answers = Answers(ArmorGear);
-			answers.Insert(0, dialog => ammo(dialog, new Choice { Quantity = Rounds }));
+			answers.Insert(0, dialog => Ammo(dialog, new Choice { Quantity = Rounds }));
 			answers.Add(answers[0]);
 			int answered = 0;
 			FormHost.Shared.OpenChecked(Career, (form, character) =>
