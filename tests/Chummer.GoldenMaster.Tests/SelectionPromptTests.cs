@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using System.Xml;
+using System.Xml.XPath;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -53,6 +54,24 @@ namespace Chummer.GoldenMaster.Tests
 				{ "sprite", new Prompt("<selectsprite />", "cboAmmo", "Data Sprite", "Fault Sprite") },
 				{ "weapon", new Prompt("<selectweapon />", "cboAmmo", "Ares Predator IV", "Knife") },
 				{ "weapon, unknown", new Prompt("<selectweapon />", "cboAmmo", "Knife", "Bazooka") },
+				{ "skill", new Prompt("<selectskill><val>Rating</val><max>1</max><applytorating>yes</applytorating></selectskill>",
+					"cboSkill", "Pistols", "Con") },
+				{ "skill, exotic", new Prompt("<selectskill skillcategory=\"Combat Active\"><val>1</val><max>3</max></selectskill>",
+					"cboSkill", "Exotic Melee Weapon (Whip)", "Exotic Melee Weapon (Whip)") },
+				{ "skill of a group", new Prompt("<selectskill skillgroup=\"Influence\"><val>1</val></selectskill>",
+					"cboSkill", "Leadership", "Con") },
+				{ "skill outside categories", new Prompt("<selectskill excludecategory=\"Combat Active,Magical Active,Resonance Active,"
+					+ "Physical Active,Technical Active,Vehicle Active\"><max>1</max><applytorating>no</applytorating></selectskill>",
+					"cboSkill", "Leadership", "Con") },
+				{ "skill of a list", new Prompt("<selectskill limittoskill=\"Con, Pistols\"><val>1</val></selectskill>",
+					"cboSkill", "Pistols", "Con") },
+				{ "skill group", new Prompt("<selectskillgroup><bonus>Rating</bonus></selectskillgroup>",
+					"cboSkillGroup", "Influence", "Stealth") },
+				{ "skill group outside categories", new Prompt("<selectskillgroup excludecategory=\"Combat Active,Social Active\">"
+					+ "<bonus>1</bonus><applytorating>yes</applytorating></selectskillgroup>", "cboSkillGroup", "Stealth", "Influence") },
+				{ "spell", new Prompt("<selectspell />", "treSpells", "Heal", "Fireball") },
+				{ "spell of a category", new Prompt("<selectspell category=\"Health\" />", "treSpells", "Heal", "Fireball") },
+				{ "side", new Prompt("<selectside />", "cboSide", "Right", "Right") },
 			};
 
 		private static readonly IReadOnlyDictionary<string, string> Pinned =
@@ -83,6 +102,68 @@ namespace Chummer.GoldenMaster.Tests
 				{ "restricted, typed | forced", "frmSelectItem 'Select an Item' [Bazooka] -> 'Bazooka'; tab from 'pin' 0/0/0/0/0/0; Restricted 'Bazooka' once from 'pin (Bazooka)' 0/1/0/0/0/0" },
 				{ "restricted, typed | in a vehicle", "nothing asked -> ''" },
 				{ "restricted, typed | limited", "frmSelectItem 'Select an Item' [Ares Predator IV, Voice Mask, Mine Detector] -> (cancelled), no tab" },
+				{ "side | answered", "frmSelectSide 'Select a side to install Friendly on.' [Left, Right] -> 'Right'; tab from 'pin' 0/0/0/0/0/0" },
+				{ "side | answered, not in the name", "frmSelectSide 'Select a side to install Friendly on.' [Left, Right] -> 'Right'; tab from 'pin' 0/0/0/0/0/0" },
+				{ "side | cancelled", "frmSelectSide 'Select a side to install Friendly on.' [Left, Right] -> (cancelled), no tab" },
+				{ "side | forced", "nothing asked -> 'Right'; tab from 'pin' 0/0/0/0/0/0" },
+				{ "side | in a vehicle", "nothing asked -> ''" },
+				{ "side | limited", "frmSelectSide 'Select a side to install Friendly on.' [Left, Right] -> (cancelled), no tab" },
+				{ "skill group outside categories | answered", "frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [11 from Animal Husbandry] -> 'Stealth'; tab from 'pin' 0/0/0/0/0/0; SkillGroup 'Stealth' once from 'pin' 1/1/0/0/0/0 outside 2 to rating" },
+				{ "skill group outside categories | answered, not in the name", "frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [11 from Animal Husbandry] -> 'Stealth'; tab from 'pin' 0/0/0/0/0/0; SkillGroup 'Stealth' once from 'pin' 1/1/0/0/0/0 outside 2 to rating" },
+				{ "skill group outside categories | cancelled", "frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [11 from Animal Husbandry] -> (cancelled), no tab" },
+				{ "skill group outside categories | forced", "hidden frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [Influence] -> 'Influence'; tab from 'pin' 0/0/0/0/0/0; SkillGroup 'Influence' once from 'pin' 1/1/0/0/0/0 outside 2 to rating" },
+				{ "skill group outside categories | in a vehicle", "nothing asked -> ''" },
+				{ "skill group outside categories | limited", "frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [11 from Animal Husbandry] -> (cancelled), no tab" },
+				{ "skill group | answered", "frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [14 from Animal Husbandry] -> 'Influence'; tab from 'pin' 0/0/0/0/0/0; SkillGroup 'Influence' once from 'pin' 2/1/0/0/0/0" },
+				{ "skill group | answered, not in the name", "frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [14 from Animal Husbandry] -> 'Influence'; tab from 'pin' 0/0/0/0/0/0; SkillGroup 'Influence' once from 'pin' 2/1/0/0/0/0" },
+				{ "skill group | cancelled", "frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [14 from Animal Husbandry] -> (cancelled), no tab" },
+				{ "skill group | forced", "hidden frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [Stealth] -> 'Stealth'; tab from 'pin' 0/0/0/0/0/0; SkillGroup 'Stealth' once from 'pin' 2/1/0/0/0/0" },
+				{ "skill group | in a vehicle", "nothing asked -> ''" },
+				{ "skill group | limited", "frmSelectSkillGroup 'Choose a Skill Group for Friendly to affect.' [14 from Animal Husbandry] -> (cancelled), no tab" },
+				{ "skill group | without a name", "frmSelectSkillGroup 'Choose a Skill Group to affect.' [14 from Animal Husbandry] -> (cancelled), no tab" },
+				{ "skill of a group | answered", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Etiquette, Leadership, Negotiation] -> 'Leadership'; tab from 'pin' 0/0/0/0/0/0; Skill 'Leadership' once from 'pin (Leadership)' 1/1/0/0/0/0" },
+				{ "skill of a group | answered, not in the name", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Etiquette, Leadership, Negotiation] -> 'Leadership'; tab from 'pin' 0/0/0/0/0/0; Skill 'Leadership' once from 'pin' 1/1/0/0/0/0" },
+				{ "skill of a group | cancelled", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Etiquette, Leadership, Negotiation] -> (cancelled), no tab" },
+				{ "skill of a group | forced", "hidden frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con] -> 'Con'; tab from 'pin' 0/0/0/0/0/0; Skill 'Con' once from 'pin (Con)' 1/1/0/0/0/0" },
+				{ "skill of a group | in a vehicle", "nothing asked -> ''" },
+				{ "skill of a group | limited", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Etiquette, Leadership, Negotiation] -> (cancelled), no tab" },
+				{ "skill of a list | answered", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Pistols] -> 'Pistols'; tab from 'pin' 0/0/0/0/0/0; Skill 'Pistols' once from 'pin (Pistols)' 1/1/0/0/0/0" },
+				{ "skill of a list | answered, not in the name", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Pistols] -> 'Pistols'; tab from 'pin' 0/0/0/0/0/0; Skill 'Pistols' once from 'pin' 1/1/0/0/0/0" },
+				{ "skill of a list | cancelled", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Pistols] -> (cancelled), no tab" },
+				{ "skill of a list | forced", "hidden frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con] -> 'Con'; tab from 'pin' 0/0/0/0/0/0; Skill 'Con' once from 'pin (Con)' 1/1/0/0/0/0" },
+				{ "skill of a list | in a vehicle", "nothing asked -> ''" },
+				{ "skill of a list | limited", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Pistols] -> (cancelled), no tab" },
+				{ "skill outside categories | answered", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Etiquette, Instruction, Intimidation, Leadership, Negotiation] -> 'Leadership'; tab from 'pin' 0/0/0/0/0/0; Skill 'Leadership' once from 'pin (Leadership)' 0/1/0/1/0/0" },
+				{ "skill outside categories | answered, not in the name", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Etiquette, Instruction, Intimidation, Leadership, Negotiation] -> 'Leadership'; tab from 'pin' 0/0/0/0/0/0; Skill 'Leadership' once from 'pin' 0/1/0/1/0/0" },
+				{ "skill outside categories | cancelled", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Etiquette, Instruction, Intimidation, Leadership, Negotiation] -> (cancelled), no tab" },
+				{ "skill outside categories | forced", "hidden frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con] -> 'Con'; tab from 'pin' 0/0/0/0/0/0; Skill 'Con' once from 'pin (Con)' 0/1/0/1/0/0" },
+				{ "skill outside categories | in a vehicle", "nothing asked -> ''" },
+				{ "skill outside categories | limited", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con, Etiquette, Instruction, Intimidation, Leadership, Negotiation] -> (cancelled), no tab" },
+				{ "skill | answered", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [76 from Aeronautics Mechanic] -> 'Pistols'; tab from 'pin' 0/0/0/0/0/0; Skill 'Pistols' once from 'pin (Pistols)' 2/1/0/0/0/0 to rating; Skill 'Pistols' once from 'pin (Pistols)' 0/1/0/1/0/0 to rating" },
+				{ "skill | answered, not in the name", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [76 from Aeronautics Mechanic] -> 'Pistols'; tab from 'pin' 0/0/0/0/0/0; Skill 'Pistols' once from 'pin' 2/1/0/0/0/0 to rating; Skill 'Pistols' once from 'pin' 0/1/0/1/0/0 to rating" },
+				{ "skill | cancelled", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [76 from Aeronautics Mechanic] -> (cancelled), no tab" },
+				{ "skill | forced", "hidden frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Con] -> 'Con'; tab from 'pin' 0/0/0/0/0/0; Skill 'Con' once from 'pin (Con)' 2/1/0/0/0/0 to rating; Skill 'Con' once from 'pin (Con)' 0/1/0/1/0/0 to rating" },
+				{ "skill | in a vehicle", "nothing asked -> ''" },
+				{ "skill | limited", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [76 from Aeronautics Mechanic] -> (cancelled), no tab" },
+				{ "skill | without a name", "frmSelectSkill 'Choose an Active Skill to affect.' [76 from Aeronautics Mechanic] -> (cancelled), no tab" },
+				{ "skill, exotic | answered", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [11 from Archery] -> 'Exotic Melee Weapon (Whip)'; tab from 'pin' 0/0/0/0/0/0; Skill 'Exotic Melee Weapon (Whip)' once from 'pin (Exotic Melee Weapon (Whip))' 1/1/0/0/0/0; Skill 'Exotic Melee Weapon (Whip)' once from 'pin (Exotic Melee Weapon (Whip))' 0/1/0/3/0/0" },
+				{ "skill, exotic | answered, not in the name", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [11 from Archery] -> 'Exotic Melee Weapon (Whip)'; tab from 'pin' 0/0/0/0/0/0; Skill 'Exotic Melee Weapon (Whip)' once from 'pin' 1/1/0/0/0/0; Skill 'Exotic Melee Weapon (Whip)' once from 'pin' 0/1/0/3/0/0" },
+				{ "skill, exotic | cancelled", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [11 from Archery] -> (cancelled), no tab" },
+				{ "skill, exotic | forced", "hidden frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [Exotic Melee Weapon (Whip)] -> 'Exotic Melee Weapon (Whip)'; tab from 'pin' 0/0/0/0/0/0; Skill 'Exotic Melee Weapon (Whip)' once from 'pin (Exotic Melee Weapon (Whip))' 1/1/0/0/0/0; Skill 'Exotic Melee Weapon (Whip)' once from 'pin (Exotic Melee Weapon (Whip))' 0/1/0/3/0/0" },
+				{ "skill, exotic | in a vehicle", "nothing asked -> ''" },
+				{ "skill, exotic | limited", "frmSelectSkill 'Choose an Active Skill for Friendly to affect.' [11 from Archery] -> (cancelled), no tab" },
+				{ "spell of a category | answered", "frmSelectSpell [Health 33] -> 'Heal'; tab from 'pin' 0/0/0/0/0/0; Text 'Heal' once from 'pin (Heal)' 0/1/0/0/0/0" },
+				{ "spell of a category | answered, not in the name", "frmSelectSpell [Health 33] -> 'Heal'; tab from 'pin' 0/0/0/0/0/0; Text 'Heal' once from 'pin' 0/1/0/0/0/0" },
+				{ "spell of a category | cancelled", "frmSelectSpell [Health 33] -> (cancelled), no tab" },
+				{ "spell of a category | forced", "hidden frmSelectSpell [Health 33] -> 'Fireball'; tab from 'pin' 0/0/0/0/0/0; Text 'Fireball' once from 'pin (Fireball)' 0/1/0/0/0/0" },
+				{ "spell of a category | in a vehicle", "nothing asked -> ''" },
+				{ "spell of a category | limited", "frmSelectSpell [Health 33] -> (cancelled), no tab" },
+				{ "spell | answered", "frmSelectSpell [Combat 49, Detection 39, Geomancy Ritual 4, Health 33, Illusion 43, Manipulation 78] -> 'Heal'; tab from 'pin' 0/0/0/0/0/0; Text 'Heal' once from 'pin (Heal)' 0/1/0/0/0/0" },
+				{ "spell | answered, not in the name", "frmSelectSpell [Combat 49, Detection 39, Geomancy Ritual 4, Health 33, Illusion 43, Manipulation 78] -> 'Heal'; tab from 'pin' 0/0/0/0/0/0; Text 'Heal' once from 'pin' 0/1/0/0/0/0" },
+				{ "spell | cancelled", "frmSelectSpell [Combat 49, Detection 39, Geomancy Ritual 4, Health 33, Illusion 43, Manipulation 78] -> (cancelled), no tab" },
+				{ "spell | forced", "hidden frmSelectSpell [Combat 49, Detection 39, Geomancy Ritual 4, Health 33, Illusion 43, Manipulation 78] -> 'Fireball'; tab from 'pin' 0/0/0/0/0/0; Text 'Fireball' once from 'pin (Fireball)' 0/1/0/0/0/0" },
+				{ "spell | in a vehicle", "nothing asked -> ''" },
+				{ "spell | limited", "frmSelectSpell [Combat 49, Detection 39, Geomancy Ritual 4, Health 33, Illusion 43, Manipulation 78] -> (cancelled), no tab" },
 				{ "sprite | answered", "frmSelectItem 'Select an Item' [15 from Blight Sprite] -> 'Data Sprite'; tab from 'pin' 0/0/0/0/0/0; AddSprite 'Data Sprite' from 'pin' 0/1/0/0/0/0" },
 				{ "sprite | answered, not in the name", "frmSelectItem 'Select an Item' [15 from Blight Sprite] -> 'Data Sprite'; tab from 'pin' 0/0/0/0/0/0; AddSprite 'Data Sprite' from 'pin' 0/1/0/0/0/0" },
 				{ "sprite | cancelled", "frmSelectItem 'Select an Item' [15 from Blight Sprite] -> (cancelled), no tab" },
@@ -136,7 +217,8 @@ namespace Chummer.GoldenMaster.Tests
 				actual.Add(prompt.Key + " | in a vehicle", Outcome(asked, asked.Answer, vehicle: true));
 			}
 
-			actual.Add("attribute | without a name", Outcome(Prompts["attribute"], null, name: "", friendlyName: ""));
+			foreach (string prompt in new[] { "attribute", "skill", "skill group" })
+				actual.Add(prompt + " | without a name", Outcome(Prompts[prompt], null, name: "", friendlyName: ""));
 
 			PinnedLines.AssertEqual("Prompts differ from the pin", Pinned, actual);
 		}
@@ -198,8 +280,9 @@ namespace Chummer.GoldenMaster.Tests
 			string output = Run(prompt.Bonus, dialog =>
 			{
 				Control choice = FormHost.ControlField<Control>(dialog, prompt.Control);
-				offered = (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name + " '" + FormHost.ControlField<Label>(dialog, "lblDescription").Text
-					+ "' [" + Offered(choice) + "]";
+				Control description = dialog.Controls.Find("lblDescription", true).SingleOrDefault();
+				offered = (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name
+					+ (description == null ? "" : " '" + description.Text + "'") + " [" + Offered(choice) + "]";
 				return answer != null ? FormHost.Confirm<Form>(dialog, () => Choose(choice, answer)) : CancelIfLeftOpen(dialog);
 			}, () =>
 			{
@@ -246,6 +329,20 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
+		// - pinned as it is: the category and the book filter are joined by two "and"
+		// - the shipped settings turn the option on, which puts a filter between them
+		[Fact]
+		public void ASpellOfACategoryThrowsWithoutExtendedDetection()
+		{
+			Assert.Throws<XPathException>(() => Run("spell", CancelIfLeftOpen, () =>
+			{
+				Character character = NewCharacter();
+				character.Options.ExtendAnyDetectionSpell = false;
+				Create(new ImprovementManager(character), "<selectspell category=\"Combat\" />");
+				return null;
+			}));
+		}
+
 		// The user may want to enter another item.
 		[Fact]
 		public void ASingleRestrictedItemIsNotTakenUnasked()
@@ -260,28 +357,96 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// Dragonslayer is the one mentor whose own bonus asks for something, a skill.
+		// - tag, mentor, second choices instead of the first, answer to the mentor's own question
+		// - Dragonslayer is the one mentor whose own bonus asks for something, a skill
+		private static readonly IReadOnlyDictionary<string, Tuple<string, string, bool, string>> Mentors =
+			new Dictionary<string, Tuple<string, string, bool, string>>(StringComparer.Ordinal)
+			{
+				{ "both first choices", Tuple.Create("selectmentorspirit", "Sun", false, "") },
+				{ "both second choices", Tuple.Create("selectmentorspirit", "Sun", true, "") },
+				{ "own bonus", Tuple.Create("selectmentorspirit", "Dragonslayer", false, "Con") },
+				{ "own bonus cancelled", Tuple.Create("selectmentorspirit", "Dragonslayer", false, "") },
+				{ "cancelled", Tuple.Create("selectmentorspirit", "", false, "") },
+				{ "paragon", Tuple.Create("selectparagon", "Babel", true, "") },
+				{ "paragon without a bonus", Tuple.Create("selectparagon", "01", false, "") },
+				{ "paragon cancelled", Tuple.Create("selectparagon", "", false, "") },
+			};
+
+		private static readonly IReadOnlyDictionary<string, string> PinnedMentors =
+			new Dictionary<string, string>(StringComparer.Ordinal)
+			{
+				{ "both first choices", "frmSelectMentorSpirit 'Select a Mentor Spirit', hidden frmSelectText 'Select a Value' -> 'Sun'; tab from 'pin' 0/0/0/0/0/0; Text '+2 dice for fire spirits' from 'pin (Sun) (+2 dice for fire spirits)' 0/1/0/0/0/0 note '+2 dice for fire spirits'; SpellCategory 'Combat' from 'pin (Sun)' 2/1/0/0/0/0 note '+2 dice for Combat Spells'; Smartlink '' smartlink from 'pin (Sun)' 0/1/0/0/0/0" },
+				{ "both first choices, not in the name", "frmSelectMentorSpirit 'Select a Mentor Spirit', hidden frmSelectText 'Select a Value' -> 'Sun'; tab from 'pin' 0/0/0/0/0/0; Text '+2 dice for fire spirits' from 'pin' 0/1/0/0/0/0 note '+2 dice for fire spirits'; SpellCategory 'Combat' from 'pin' 2/1/0/0/0/0 note '+2 dice for Combat Spells'; Smartlink '' smartlink from 'pin' 0/1/0/0/0/0" },
+				{ "both second choices", "frmSelectMentorSpirit 'Select a Mentor Spirit', hidden frmSelectText 'Select a Value', hidden frmSelectText 'Select a Value' -> 'Sun'; tab from 'pin' 0/0/0/0/0/0; Text '+2 dice for guardian spirits' from 'pin (Sun) (+2 dice for guardian spirits)' 0/1/0/0/0/0 note '+2 dice for guardian spirits'; Text '+2 dice for Healing Spells' from 'pin (Sun) (+2 dice for Healing Spells)' 0/1/0/0/0/0 note '+2 dice for Healing Spells'; Smartlink '' smartlink from 'pin (Sun)' 0/1/0/0/0/0" },
+				{ "both second choices, not in the name", "frmSelectMentorSpirit 'Select a Mentor Spirit', hidden frmSelectText 'Select a Value', hidden frmSelectText 'Select a Value' -> 'Sun'; tab from 'pin' 0/0/0/0/0/0; Text '+2 dice for guardian spirits' from 'pin' 0/1/0/0/0/0 note '+2 dice for guardian spirits'; Text '+2 dice for Healing Spells' from 'pin' 0/1/0/0/0/0 note '+2 dice for Healing Spells'; Smartlink '' smartlink from 'pin' 0/1/0/0/0/0" },
+				{ "cancelled", "frmSelectMentorSpirit 'Select a Mentor Spirit' -> (cancelled), no tab" },
+				{ "cancelled, not in the name", "frmSelectMentorSpirit 'Select a Mentor Spirit' -> (cancelled), no tab" },
+				{ "own bonus", "frmSelectMentorSpirit 'Select a Mentor Spirit', frmSelectSkill 'Choose a Skill' -> 'Dragonslayer'; tab from 'pin' 0/0/0/0/0/0; Skill 'Con' from 'pin (Dragonslayer) (Con)' 2/1/0/0/0/0; SpellCategory 'Combat' from 'pin (Dragonslayer) (Con)' 2/1/0/0/0/0; Smartlink '' smartlink from 'pin (Dragonslayer)' 0/1/0/0/0/0" },
+				{ "own bonus cancelled", "frmSelectMentorSpirit 'Select a Mentor Spirit', frmSelectSkill 'Choose a Skill' -> (cancelled), no tab" },
+				{ "own bonus cancelled, not in the name", "frmSelectMentorSpirit 'Select a Mentor Spirit', frmSelectSkill 'Choose a Skill' -> (cancelled), no tab" },
+				{ "own bonus, not in the name", "frmSelectMentorSpirit 'Select a Mentor Spirit', frmSelectSkill 'Choose a Skill' -> 'Dragonslayer'; tab from 'pin' 0/0/0/0/0/0; Skill 'Con' from 'pin' 2/1/0/0/0/0; SpellCategory 'Combat' from 'pin' 2/1/0/0/0/0; Smartlink '' smartlink from 'pin' 0/1/0/0/0/0" },
+				{ "paragon", "frmSelectMentorSpirit 'Select a Paragon', hidden frmSelectText 'Select a Value' -> 'Babel'; tab from 'pin' 0/0/0/0/0/0; Text '+1 die for Tutor sprites' from 'pin (Babel) (+1 die for Tutor sprites)' 0/1/0/0/0/0 note '+1 die for Tutor sprites'; Smartlink '' smartlink from 'pin (Babel)' 0/1/0/0/0/0" },
+				{ "paragon cancelled", "frmSelectMentorSpirit 'Select a Paragon' -> (cancelled), no tab" },
+				{ "paragon cancelled, not in the name", "frmSelectMentorSpirit 'Select a Paragon' -> (cancelled), no tab" },
+				{ "paragon without a bonus", "frmSelectMentorSpirit 'Select a Paragon' -> '01'; tab from 'pin' 0/0/0/0/0/0; Smartlink '' smartlink from 'pin (01)' 0/1/0/0/0/0" },
+				{ "paragon without a bonus, not in the name", "frmSelectMentorSpirit 'Select a Paragon' -> '01'; tab from 'pin' 0/0/0/0/0/0; Smartlink '' smartlink from 'pin' 0/1/0/0/0/0" },
+				{ "paragon, not in the name", "frmSelectMentorSpirit 'Select a Paragon', hidden frmSelectText 'Select a Value' -> 'Babel'; tab from 'pin' 0/0/0/0/0/0; Text '+1 die for Tutor sprites' from 'pin' 0/1/0/0/0/0 note '+1 die for Tutor sprites'; Smartlink '' smartlink from 'pin' 0/1/0/0/0/0" },
+			};
+
 		[Fact]
-		public void ACancelledQuestionOfAMentorTakesTheMentorBack()
+		public void MentorsArePinned()
+		{
+			Dictionary<string, string> actual = new Dictionary<string, string>(StringComparer.Ordinal);
+			foreach (KeyValuePair<string, Tuple<string, string, bool, string>> mentor in Mentors)
+			{
+				actual.Add(mentor.Key, MentorOutcome(mentor.Value, true));
+				actual.Add(mentor.Key + ", not in the name", MentorOutcome(mentor.Value, false));
+			}
+
+			PinnedLines.AssertEqual("Mentors differ from the pin", PinnedMentors, actual);
+		}
+
+		private static string MentorOutcome(Tuple<string, string, bool, string> mentor, bool concat)
 		{
 			List<string> asked = new List<string>();
-			Run("mentor", dialog =>
+			string output = Run(mentor.Item2, dialog =>
 			{
-				asked.Add(dialog.GetType().Name);
-				return FormHost.Confirm<frmSelectMentorSpirit>(dialog, () =>
-				{
-					FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Other";
-					FormHost.ControlField<ListBox>(dialog, "lstMentor").SelectedValue = "Dragonslayer";
-				}) || CancelIfLeftOpen(dialog);
+				asked.Add((dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name + " '" + dialog.Text + "'");
+				if (dialog is frmSelectMentorSpirit && mentor.Item2 != "")
+					return FormHost.Confirm<Form>(dialog, () => ChooseMentor(dialog, mentor.Item2, mentor.Item3));
+				if (dialog is frmSelectSkill && mentor.Item4 != "")
+					return FormHost.Confirm<Form>(dialog, () => Choose(FormHost.ControlField<ComboBox>(dialog, "cboSkill"), mentor.Item4));
+				return CancelIfLeftOpen(dialog);
 			}, () =>
 			{
-				Character character = new Character();
-				Assert.False(Create(new ImprovementManager(character), Tab + "<selectmentorspirit />"));
-				Assert.Empty(character.Improvements);
-				Assert.False(character.InitiationEnabled);
-				return null;
+				Character character = NewCharacter();
+				character.Options.Books.Add("SM");
+				character.Options.Books.Add("UN");
+				ImprovementManager manager = new ImprovementManager(character);
+				bool created = manager.CreateImprovements(Improvement.ImprovementSource.Quality, "pin",
+					Node("<bonus>" + Tab + "<" + mentor.Item1 + " /><smartlink /></bonus>"), concat, 1, "Friendly");
+				return (created ? "'" + manager.SelectedValue + "'" : Cancelled) + (character.InitiationEnabled ? "" : ", no tab")
+					+ string.Concat(character.Improvements.Select(Describe));
 			});
-			Assert.Equal(new[] { "frmSelectMentorSpirit", "frmSelectSkill" }, asked);
+			return string.Join(", ", asked) + " -> " + output;
+		}
+
+		private static void ChooseMentor(Form dialog, string name, bool secondChoices)
+		{
+			ComboBox category = FormHost.ControlField<ComboBox>(dialog, "cboCategory");
+			ListBox mentors = FormHost.ControlField<ListBox>(dialog, "lstMentor");
+			for (int i = 0; i < category.Items.Count && !Equals(mentors.SelectedValue, name); i++)
+			{
+				category.SelectedIndex = i;
+				mentors.SelectedValue = name;
+			}
+			Assert.Equal(name, mentors.SelectedValue);
+			foreach (string choice in new[] { "cboChoice1", "cboChoice2" })
+			{
+				ComboBox list = FormHost.ControlField<ComboBox>(dialog, choice);
+				if (secondChoices && list.Items.Count > 1)
+					list.SelectedIndex = 1;
+			}
 		}
 
 		// - a dialog with a given value accepts itself at the latest in Shown
@@ -305,6 +470,8 @@ namespace Chummer.GoldenMaster.Tests
 			XmlDocument weapons = XmlManager.Instance.Load("weapons.xml");
 			foreach (string name in new[] { "Knife", "Ares Predator IV" })
 				character.Weapons.Add(ProbeObjects.NewWeapon(character, weapons.SelectSingleNode("/chummer/weapons/weapon[name = \"" + name + "\"]")));
+			character.Skills.Add(ProbeObjects.NewSkill(character, "Exotic Melee Weapon", "AGI", true, 1, "Whip"));
+			character.Skills.Last().SkillCategory = "Combat Active";
 			return character;
 		}
 
@@ -318,15 +485,25 @@ namespace Chummer.GoldenMaster.Tests
 		private static string Offered(Control choice)
 		{
 			ComboBox list = choice as ComboBox;
-			if (list == null)
+			TreeView tree = choice as TreeView;
+			if (list == null && tree == null)
 				return choice.Text;
-			string[] values = list.Items.Cast<ListItem>().Select(item => item.Value).ToArray();
+			string[] values = tree != null
+				? tree.Nodes.Cast<TreeNode>().Select(node => node.Tag + " " + node.Nodes.Count).ToArray()
+				: list.Items.Cast<ListItem>().Select(item => item.Value).ToArray();
 			return values.Length < 10 ? string.Join(", ", values) : values.Length + " from " + values[0];
 		}
 
 		private static void Choose(Control choice, string answer)
 		{
 			ComboBox list = choice as ComboBox;
+			TreeView tree = choice as TreeView;
+			if (tree != null)
+			{
+				tree.SelectedNode = FormHost.Nodes(tree.Nodes).Single(node => node.Level > 0 && (string)node.Tag == answer);
+				return;
+			}
+
 			// An answer that is not in the list clears the selection, as typing does.
 			if (list != null)
 				list.SelectedValue = answer;
@@ -340,7 +517,9 @@ namespace Chummer.GoldenMaster.Tests
 				: improvement.ImproveType + " '" + improvement.ImprovedName + "'" + (improvement.UniqueName == "" ? "" : " " + improvement.UniqueName);
 			string values = string.Join("/", improvement.Value, improvement.Rating, improvement.Minimum,
 				improvement.Maximum, improvement.Augmented, improvement.AugmentedMaximum);
-			return "; " + name + " from '" + improvement.SourceName + "' " + values;
+			return "; " + name + " from '" + improvement.SourceName + "' " + values
+				+ (improvement.Exclude == "" ? "" : " outside " + improvement.Exclude.Split(',').Length)
+				+ (improvement.AddToRating ? " to rating" : "") + (improvement.Notes == "" ? "" : " note '" + improvement.Notes + "'");
 		}
 	}
 }
