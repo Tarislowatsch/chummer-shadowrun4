@@ -1782,6 +1782,10 @@
 			<text>The {0} Skill Group has been broken since this raise. Undo the later raises and Specializations of its Skills first.</text>
 		</string>
 		<string>
+			<key>Message_UndoRaisedSkillGroup</key>
+			<text>The {0} Skill Group has been raised since this purchase. Undo that raise first.</text>
+		</string>
+		<string>
 			<key>MessageTitle_UndoExpense</key>
 			<text>Undo Expense</text>
 		</string>

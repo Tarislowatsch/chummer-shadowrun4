@@ -35,6 +35,8 @@ Unreleased
 - in career mode, undoing the raise of a complex form or its option now also lowers the rating shown in the list
 - deleting a complex form or its option, undoing it in career mode, or losing Resonance now also removes the bonus of the option Limitation
 - in career mode, undoing the raise of a skill group no longer crashes if the group was broken since; the later raises and specializations of its skills have to be undone first
+- in career mode, undoing a skill raise or specialization now asks for a later raise of its skill group to be undone first; undoing it broke the group for good
+- in career mode, a broken skill group can no longer be raised after losing a trait such as Uneducated; it cost Karma and raised no skill
 - in career mode, undoing the raise or specialization of a skill no longer changes a skill of the same name in the other list, such as Chemistry; it could crash
 
 Version 1.0.0

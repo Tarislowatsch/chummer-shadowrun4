@@ -1572,6 +1572,10 @@
 			<text>Die Fertigkeitsgruppe {0} wurde nach dieser Steigerung aufgelöst. Machen Sie zuerst die späteren Steigerungen und Spezialisierungen ihrer Fertigkeiten rückgängig.</text>
 		</string>
 		<string>
+			<key>Message_UndoRaisedSkillGroup</key>
+			<text>Die Fertigkeitsgruppe {0} wurde nach diesem Kauf gesteigert. Machen Sie zuerst diese Steigerung rückgängig.</text>
+		</string>
+		<string>
 			<key>MessageTitle_UndoExpense</key>
 			<text>Ausgabe rückgängig machen</text>
 		</string>

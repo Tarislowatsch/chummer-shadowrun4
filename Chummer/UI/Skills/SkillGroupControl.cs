@@ -280,7 +280,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Whether or not the Skill Group is enabled.
+		/// Whether or not the Skill Group is enabled. A broken one never is.
 		/// </summary>
 		public bool IsEnabled
 		{
@@ -290,7 +290,7 @@ namespace Chummer
 			}
 			set
 			{
-				_blnIsEnabled = value;
+				_blnIsEnabled = value && !_objSkillGroup.Broken;
 
 				if (_blnIsEnabled)
 				{

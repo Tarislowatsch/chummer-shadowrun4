@@ -3775,6 +3775,7 @@ namespace Chummer
 
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, KarmaUndo.SkillId(objSkillControl.SkillObject));
+			objUndo.Knowledge = false;
 			objExpense.Undo = objUndo;
 
 			_objCharacter.Karma -= intKarmaCost;
@@ -12203,9 +12204,11 @@ namespace Chummer
 			}
 
 			SkillGroup objBroken = KarmaUndo.BrokenSince(_objCharacter, objEntry);
-			if (objBroken != null)
+			SkillGroup objRaised = KarmaUndo.RaisedSince(_objCharacter, objEntry);
+			if (objBroken != null || objRaised != null)
 			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_UndoBrokenSkillGroup").Replace("{0}", objBroken.DisplayName), LanguageManager.Instance.GetString("MessageTitle_UndoExpense"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				string strRefusal = objBroken != null ? LanguageManager.Instance.GetString("Message_UndoBrokenSkillGroup") : LanguageManager.Instance.GetString("Message_UndoRaisedSkillGroup");
+				MessageBox.Show(strRefusal.Replace("{0}", (objBroken ?? objRaised).DisplayName), LanguageManager.Instance.GetString("MessageTitle_UndoExpense"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				return;
 			}
 

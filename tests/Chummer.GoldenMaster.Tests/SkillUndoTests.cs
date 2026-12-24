@@ -88,11 +88,7 @@ namespace Chummer.GoldenMaster.Tests
 				Skill skill = KarmaRaiseTests.Skill(character, "Chemistry");
 				skill.Rating = active;
 				skill.Specialization = "Old";
-				character.Skills.Add(new Skill(character)
-				{
-					Name = "Chemistry", KnowledgeSkill = true, SkillCategory = "Academic", Attribute = "LOG",
-					Rating = 2, Specialization = "Older",
-				});
+				AddNamesake(character, "Older");
 			}, (form, character) =>
 			{
 				string before = Chemistry(character);
@@ -110,6 +106,94 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(Karma, character.Karma);
 				Assert.Equal(raised.SkillRating.ToString(), Text(raised, "lblSkillRating"));
 				Assert.Equal(raised.SkillSpec, FormHost.ControlField<ComboBox>(raised, "cboSpec").Text);
+			});
+		}
+
+		// - an emptied specialization is a purchase too: its undo brings the old one back
+		// - the specialized namesake is not taken for it
+		[Theory]
+		[InlineData(false)]
+		[InlineData(true)]
+		public void AnEmptiedSpecializationComesBack(bool namesake)
+		{
+			Run(KarmaRaiseTests.Magician, character =>
+			{
+				KarmaRaiseTests.Skill(character, "Chemistry").Specialization = "Old";
+				if (namesake)
+					AddNamesake(character, "Older");
+			}, (form, character) =>
+			{
+				string before = Chemistry(character);
+				KarmaRaiseTests.Specialize(KarmaRaiseTests.Active(form, "Chemistry"), "");
+				Assert.True(character.Karma < Karma);
+				Assert.NotEqual(before, Chemistry(character));
+
+				KarmaUndoTests.UndoLastExpense(form, character);
+
+				Assert.Equal(before, Chemistry(character));
+				Assert.Equal(Karma, character.Karma);
+			});
+		}
+
+		// - the member's raise made the group whole, then the group was raised
+		// - undone first, it would break the group for good: no purchase would be left to explain the break
+		[Fact]
+		public void AMemberRaiseStaysWhileALaterGroupRaiseDoes()
+		{
+			string[] members = { "Banishing", "Binding", "Summoning" };
+			FormHost.Result result = Run(KarmaRaiseTests.Magician, character =>
+			{
+				character.Options.AllowSkillRegrouping = true;
+				foreach (string member in members)
+					KarmaRaiseTests.Skill(character, member).Rating = member == "Binding" ? 3 : 4;
+			}, (form, character) =>
+			{
+				Func<string> ratings = () => string.Join(" ", members.Select(member => KarmaRaiseTests.Skill(character, member).Rating))
+					+ " " + KarmaRaiseTests.Group(character, "Conjuring").Rating + KarmaRaiseTests.Group(character, "Conjuring").Broken;
+				string before = ratings();
+				FormHost.Click(KarmaRaiseTests.Active(form, "Binding"), "cmdImproveSkill_Click");
+				ExpenseLogEntry first = character.ExpenseEntries.Last();
+				first.Date = first.Date.AddMinutes(-1);
+				Assert.Equal("4 4 4 4False", ratings());
+				FormHost.Click(KarmaRaiseTests.GroupControl(form, "Conjuring"), "cmdImproveSkill_Click");
+				ExpenseLogEntry second = character.ExpenseEntries.Last();
+				int karma = character.Karma;
+
+				KarmaUndoTests.UndoExpense(form, first);
+
+				Assert.Equal("5 5 5 5False", ratings());
+				Assert.Equal(karma, character.Karma);
+				Assert.Contains(first, character.ExpenseEntries);
+
+				KarmaUndoTests.UndoExpense(form, second);
+				KarmaUndoTests.UndoExpense(form, first);
+
+				Assert.Equal(before, ratings());
+				Assert.Equal(Karma, character.Karma);
+			});
+			Assert.Equal(3, result.DialogTitles.Count(title => title == KarmaRaiseTests.Title("MessageTitle_UndoExpense")));
+		}
+
+		// Losing the trait frees its groups, but not a broken one.
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void ABrokenGroupStaysDisabledWithoutTheTrait(bool broken)
+		{
+			Run(KarmaRaiseTests.Technomancer, character =>
+			{
+				if (broken)
+					SkillGroupRules.Break(character, Group);
+			}, (form, character) =>
+			{
+				character.Uneducated = true;
+				Assert.False(KarmaRaiseTests.GroupControl(form, Group).IsEnabled);
+
+				character.Uneducated = false;
+
+				SkillGroupControl group = KarmaRaiseTests.GroupControl(form, Group);
+				Assert.Equal(!broken, group.IsEnabled);
+				Assert.Equal(!broken, FormHost.ControlField<Control>(group, "cmdImproveSkill").Enabled);
 			});
 		}
 
@@ -151,21 +235,25 @@ namespace Chummer.GoldenMaster.Tests
 		// - an old entry does not say which skill of the name it means
 		// - the active one goes first, unless it has nothing to take back
 		[Theory]
-		[InlineData(KarmaExpenseType.ImproveSkill, false, 3, "", "False|2| True|2|Old")]
-		[InlineData(KarmaExpenseType.ImproveSkill, false, 0, "", "False|0| True|1|Old")]
-		[InlineData(KarmaExpenseType.ImproveSkill, true, 3, "", "False|3| True|1|Old")]
-		[InlineData(KarmaExpenseType.SkillSpec, false, 3, "New", "False|3|Before True|2|Old")]
-		[InlineData(KarmaExpenseType.SkillSpec, false, 3, "", "False|3| True|2|Before")]
-		[InlineData(KarmaExpenseType.SkillSpec, true, 3, "New", "False|3|New True|2|Before")]
-		public void AnEntryFindsItsSkill(KarmaExpenseType type, bool knowledge, int active, string specialization, string expected)
+		[InlineData(KarmaExpenseType.ImproveSkill, null, 3, "", "Old", "False|2| True|2|Old")]
+		[InlineData(KarmaExpenseType.ImproveSkill, null, 0, "", "Old", "False|0| True|1|Old")]
+		[InlineData(KarmaExpenseType.ImproveSkill, true, 3, "", "Old", "False|3| True|1|Old")]
+		[InlineData(KarmaExpenseType.ImproveSkill, false, 0, "", "Old", "False|0| True|2|Old")]
+		[InlineData(KarmaExpenseType.SkillSpec, null, 3, "New", "Old", "False|3|Before True|2|Old")]
+		[InlineData(KarmaExpenseType.SkillSpec, null, 3, "", "Old", "False|3| True|2|Before")]
+		[InlineData(KarmaExpenseType.SkillSpec, null, 3, "", "", "False|3|Before True|2|")]
+		[InlineData(KarmaExpenseType.SkillSpec, false, 3, "", "Old", "False|3|Before True|2|Old")]
+		[InlineData(KarmaExpenseType.SkillSpec, true, 3, "New", "Old", "False|3|New True|2|Before")]
+		[InlineData(KarmaExpenseType.SkillSpec, true, 3, "New", "", "False|3|New True|2|Before")]
+		public void AnEntryFindsItsSkill(KarmaExpenseType type, bool? knowledge, int active, string specialization, string namesake, string expected)
 		{
 			Character character = Fixtures.Load(KarmaRaiseTests.Magician, new RecordingMugshotStore());
 			Skill skill = KarmaRaiseTests.Skill(character, "Chemistry");
 			skill.Rating = active;
 			skill.Specialization = specialization;
 			// The knowledge skill comes first: the order of the list must not decide.
-			character.Skills.Insert(0, new Skill(character)
-				{ Name = "Chemistry", KnowledgeSkill = true, Attribute = "LOG", Rating = 2, Specialization = "Old" });
+			AddNamesake(character, namesake);
+			character.Skills.Reverse();
 			ExpenseLogEntry entry = Book(character, type, "Chemistry", 0);
 			entry.Undo.Extra = "Before";
 			entry.Undo.Knowledge = knowledge;
@@ -175,14 +263,45 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(expected, string.Join(" ", Chemistry(character).Split(' ').OrderBy(line => line)));
 		}
 
+		// - the first purchase is one of a member, the raise of its group is booked at the given minute
+		// - on a broken group the raise is stuck if its skills do not fit and no later purchase explains it
+		[Theory]
+		[InlineData(KarmaExpenseType.ImproveSkill, Member, 1, false, false, true)]
+		[InlineData(KarmaExpenseType.SkillSpec, Member, 1, false, false, true)]
+		[InlineData(KarmaExpenseType.ImproveSkill, Member, 0, false, false, false)]
+		[InlineData(KarmaExpenseType.ImproveSkill, Member, -1, false, false, false)]
+		[InlineData(KarmaExpenseType.ImproveSkill, "Perception", 1, false, false, false)]
+		[InlineData(KarmaExpenseType.ImproveAttribute, Member, 1, false, false, false)]
+		[InlineData(KarmaExpenseType.ImproveSkill, Member, 1, true, false, false)]
+		[InlineData(KarmaExpenseType.ImproveSkill, Member, 1, true, true, true)]
+		public void OnlyALaterGroupRaiseRefuses(KarmaExpenseType type, string id, int minutes, bool broken, bool purchaseAfter, bool refused)
+		{
+			Character character = Fixtures.Load(KarmaRaiseTests.Technomancer, new RecordingMugshotStore());
+			SkillGroup group = KarmaRaiseTests.Group(character, Group);
+			SkillGroupRules.Restore(character, group, 4);
+			if (broken)
+			{
+				SkillGroupRules.Break(character, Group);
+				KarmaRaiseTests.Skill(character, Member).Rating = 5;
+			}
+			ExpenseLogEntry purchase = Book(character, type, id, 0);
+			Book(character, KarmaExpenseType.ImproveSkillGroup, Group, minutes);
+			Book(character, KarmaExpenseType.ImproveSkillGroup, "Athletics", 1);
+			if (purchaseAfter)
+				Book(character, KarmaExpenseType.ImproveSkill, Member, 2);
+
+			Assert.Equal(refused ? group : null, KarmaUndo.RaisedSince(character, purchase));
+		}
+
 		// Saved only where it says something: other entries stay as they were.
 		[Theory]
-		[InlineData(true)]
-		[InlineData(false)]
-		public void TheKnowledgeMarkIsSavedWhereItIsSet(bool knowledge)
+		[InlineData(true, "True")]
+		[InlineData(false, "False")]
+		[InlineData(null, null)]
+		public void TheKnowledgeMarkIsSavedWhereItIsSet(bool? knowledge, string expected)
 		{
-			ExpenseUndo undo = new ExpenseUndo { Knowledge = knowledge };
-			Assert.Equal(knowledge, Saved(undo)["knowledge"] != null);
+			XmlElement saved = Saved(new ExpenseUndo { Knowledge = knowledge });
+			Assert.Equal(expected, saved["knowledge"] == null ? null : saved["knowledge"].InnerText);
 		}
 
 		// - a knowledge skill is free to be called anything, also Exotic
@@ -229,6 +348,15 @@ namespace Chummer.GoldenMaster.Tests
 						Assert.Equal(rating == 0, FormHost.ControlField<NumericUpDown>(shown, "nudSkill").Enabled);
 					});
 				}
+			});
+		}
+
+		private static void AddNamesake(Character character, string specialization)
+		{
+			character.Skills.Add(new Skill(character)
+			{
+				Name = "Chemistry", KnowledgeSkill = true, SkillCategory = "Academic", Attribute = "LOG",
+				Rating = 2, Specialization = specialization,
 			});
 		}
 

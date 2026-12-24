@@ -35,14 +35,36 @@ namespace Chummer
 			SkillGroup objGroup = SkillGroupRules.Find(objCharacter, objEntry.Undo.ObjectId);
 			if (objGroup == null || !objGroup.Broken)
 				return null;
-			bool blnStands = objCharacter.ExpenseEntries.Any(objLater => objLater.Date >= objEntry.Date
+			return IsBrokenByPurchase(objCharacter, objGroup, objEntry) || !SkillGroupRules.FittingRating(objCharacter, objGroup).HasValue
+				? objGroup : null;
+		}
+
+		private static bool IsBrokenByPurchase(Character objCharacter, SkillGroup objGroup, ExpenseLogEntry objRaise)
+		{
+			return objGroup.Broken && objCharacter.ExpenseEntries.Any(objLater => objLater.Date >= objRaise.Date
 				&& IsPurchaseIn(objCharacter, objGroup, objLater.Undo));
-			return blnStands || !SkillGroupRules.FittingRating(objCharacter, objGroup).HasValue ? objGroup : null;
+		}
+
+		/// <summary>
+		/// The Skill Group whose later raise keeps this purchase of one of its skills from being undone. Otherwise null.
+		/// </summary>
+		// - undone first, the purchase would leave skills that no longer fit: the group raise could never be undone
+		// - a raise that is stuck already refuses nothing: neither of the two could be undone
+		public static SkillGroup RaisedSince(Character objCharacter, ExpenseLogEntry objEntry)
+		{
+			return objCharacter.SkillGroups.FirstOrDefault(objGroup => IsPurchaseIn(objCharacter, objGroup, objEntry.Undo)
+				&& objCharacter.ExpenseEntries.Any(objLater => objLater.Date > objEntry.Date && IsRaiseOf(objGroup, objLater.Undo)
+					&& (BrokenSince(objCharacter, objLater) == null || IsBrokenByPurchase(objCharacter, objGroup, objLater))));
+		}
+
+		private static bool IsRaiseOf(SkillGroup objGroup, ExpenseUndo objUndo)
+		{
+			return objUndo != null && objUndo.KarmaType == KarmaExpenseType.ImproveSkillGroup && objUndo.ObjectId == objGroup.Name;
 		}
 
 		private static bool IsPurchaseIn(Character objCharacter, SkillGroup objGroup, ExpenseUndo objUndo)
 		{
-			return objUndo != null && !objUndo.Knowledge
+			return objUndo != null && objUndo.Knowledge != true
 				&& (objUndo.KarmaType == KarmaExpenseType.ImproveSkill || objUndo.KarmaType == KarmaExpenseType.SkillSpec)
 				&& SkillGroupRules.Members(objCharacter, objGroup.Name).Any(objSkill => objSkill.Name == objUndo.ObjectId);
 		}
@@ -60,13 +82,13 @@ namespace Chummer
 		}
 
 		// - entries from before the mark can mean either skill of a name
-		// - then the active one goes first, if there is anything to take back
+		// - then one with something to take back goes first, the active one before the knowledge skill
+		// - none is left out for having nothing: an emptied specialization was a purchase too
 		private static Skill FindSkill(Character objCharacter, ExpenseUndo objUndo, Func<Skill, string> objId, Func<Skill, bool> objBought)
 		{
 			return objCharacter.Skills
-				.Where(objSkill => objId(objSkill) == objUndo.ObjectId && objBought(objSkill)
-					&& (objSkill.KnowledgeSkill || !objUndo.Knowledge))
-				.OrderBy(objSkill => objSkill.KnowledgeSkill).FirstOrDefault();
+				.Where(objSkill => objId(objSkill) == objUndo.ObjectId && objSkill.KnowledgeSkill == (objUndo.Knowledge ?? objSkill.KnowledgeSkill))
+				.OrderByDescending(objBought).ThenBy(objSkill => objSkill.KnowledgeSkill).FirstOrDefault();
 		}
 
 		private static List<string> Reverse(Character objCharacter, ImprovementManager objImprovementManager, ExpenseUndo objUndo)
@@ -85,7 +107,7 @@ namespace Chummer
 					break;
 				case KarmaExpenseType.ImproveSkill:
 					Skill objRaised = FindSkill(objCharacter, objUndo, SkillId, objSkill => objSkill.Rating > 0);
-					if (objRaised == null)
+					if (objRaised == null || objRaised.Rating == 0)
 						break;
 					objRaised.Rating--;
 					SkillGroupRules.FollowUndo(objCharacter, objRaised.SkillGroup);

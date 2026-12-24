@@ -13,7 +13,7 @@ namespace Chummer
 		private string _strObjectId;
 		private int _intQty = 0;
 		private string _strExtra = "";
-		private bool _blnKnowledge = false;
+		private bool? _blnKnowledge;
 
 		#region Helper Methods
 		/// <summary>
@@ -164,8 +164,8 @@ namespace Chummer
 			objWriter.WriteElementString("objectid", _strObjectId);
 			objWriter.WriteElementString("qty", _intQty.ToString());
 			objWriter.WriteElementString("extra", _strExtra);
-			if (_blnKnowledge)
-				objWriter.WriteElementString("knowledge", _blnKnowledge.ToString());
+			if (_blnKnowledge.HasValue)
+				objWriter.WriteElementString("knowledge", _blnKnowledge.Value.ToString());
 			objWriter.WriteEndElement();
 		}
 
@@ -180,16 +180,16 @@ namespace Chummer
 			_strObjectId = objNode["objectid"].InnerText;
 			_intQty = Convert.ToInt32(objNode["qty"].InnerText);
 			_strExtra = objNode["extra"].InnerText;
-			_blnKnowledge = objNode["knowledge"] != null;
+			_blnKnowledge = objNode["knowledge"] == null ? (bool?)null : Convert.ToBoolean(objNode["knowledge"].InnerText);
 		}
 		
 		#endregion
 
 		#region Properties
 		/// <summary>
-		/// Whether the purchase was a Knowledge Skill: an Active Skill can have the same name.
+		/// Whether the purchase was a Knowledge Skill or an Active Skill of the same name. Null where an old save does not say.
 		/// </summary>
-		public bool Knowledge
+		public bool? Knowledge
 		{
 			get
 			{

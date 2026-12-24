@@ -1784,6 +1784,10 @@
 			<text>技能グループ {0} はこの成長の後に分割されています. 先に, このグループの技能に対する後の成長と専門化を取り消してください.</text>
 		</string>
 		<string>
+			<key>Message_UndoRaisedSkillGroup</key>
+			<text>技能グループ {0} はこの購入の後に成長しています. 先に, その成長を取り消してください.</text>
+		</string>
+		<string>
 			<key>MessageTitle_UndoExpense</key>
 			<text>支出を取り消す</text>
 		</string>

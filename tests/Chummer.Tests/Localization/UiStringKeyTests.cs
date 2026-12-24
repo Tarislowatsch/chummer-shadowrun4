@@ -36,7 +36,7 @@ namespace Chummer.Tests.Localization
 		[Fact]
 		public void EnglishKeysFindsEveryKey()
 		{
-			Assert.Equal(1493, UiStringKeys.EnglishKeys.Count);
+			Assert.Equal(1494, UiStringKeys.EnglishKeys.Count);
 		}
 
 		// - LanguageManager.RefreshStrings adds every key to a Dictionary
