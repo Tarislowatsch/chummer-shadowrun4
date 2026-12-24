@@ -5297,9 +5297,7 @@ namespace Chummer
 					// Locate the Spell that is selected in the tree.
 					Spell objSpell = _objFunctions.FindSpell(treSpells.SelectedNode.Tag.ToString(), _objCharacter.Spells);
 
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId);
-
-					_objCharacter.Spells.Remove(objSpell);
+					_objFunctions.DeleteSpell(objSpell, _objImprovementManager);
 					treSpells.SelectedNode.Remove();
 				}
 				UpdateCharacterInfo();
@@ -6776,13 +6774,7 @@ namespace Chummer
 						// Delete the selected Martial Art.
 						MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
-						// Remove the Improvements for any Advantages for the Martial Art that is being removed.
-						foreach (MartialArtAdvantage objAdvantage in objMartialArt.Advantages)
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objAdvantage.InternalId);
-						}
-
-						_objCharacter.MartialArts.Remove(objMartialArt);
+						_objFunctions.DeleteMartialArt(objMartialArt, _objImprovementManager);
 						treMartialArts.SelectedNode.Remove();
 					}
 					else
@@ -7041,11 +7033,7 @@ namespace Chummer
 					// Locate the selected Metamagic.
 					Metamagic objMetamagic = _objFunctions.FindMetamagic(treMetamagic.SelectedNode.Tag.ToString(), _objCharacter.Metamagics);
 
-					// Remove the Improvements created by the Metamagic.
-					_objImprovementManager.RemoveImprovements(objMetamagic.SourceType, objMetamagic.InternalId);
-
-					// Remove the Metamagic from the character.
-					_objCharacter.Metamagics.Remove(objMetamagic);
+					_objFunctions.DeleteMetamagic(objMetamagic, _objImprovementManager);
 
 					treMetamagic.SelectedNode.Remove();
 
@@ -7219,9 +7207,7 @@ namespace Chummer
 					// Locate the Program that is selected in the tree.
 					TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
-
-					_objCharacter.TechPrograms.Remove(objProgram);
+					_objFunctions.DeleteComplexForm(objProgram, _objImprovementManager);
 					treComplexForms.SelectedNode.Remove();
 				}
 				if (treComplexForms.SelectedNode.Level == 2)
@@ -7233,7 +7219,7 @@ namespace Chummer
 					TechProgram objProgram = new TechProgram(_objCharacter);
 					TechProgramOption objOption = _objFunctions.FindTechProgramOption(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms, out objProgram);
 
-					objProgram.Options.Remove(objOption);
+					_objFunctions.DeleteComplexFormOption(objProgram, objOption, _objImprovementManager);
 					treComplexForms.SelectedNode.Remove();
 				}
 				UpdateCharacterInfo();
@@ -7660,26 +7646,7 @@ namespace Chummer
 				// Set the character's Initiate Grade.
 				_objCharacter.InitiateGrade += 1;
 
-				// Remove any existing Initiation Improvements.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Initiation, "Initiation");
-
-				// Create the replacement Improvement.
-				_objImprovementManager.CreateImprovement("MAG", Improvement.ImprovementSource.Initiation, "Initiation", Improvement.ImprovementType.Attribute, "", 0, 1, 0, _objCharacter.InitiateGrade);
-				_objImprovementManager.Commit();
-
-				// Update any Metamagic Improvements the character might have.
-				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-				{
-					if (objMetamagic.Bonus != null)
-					{
-						// If the Bonus contains "Rating", remove the existing Improvement and create new ones.
-						if (objMetamagic.Bonus.InnerXml.Contains("Rating"))
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId);
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId, objMetamagic.Bonus, false, _objCharacter.InitiateGrade, objMetamagic.DisplayNameShort);
-						}
-					}
-				}
+				_objImprovementManager.FollowGrade(blnMagic: true);
 
 				lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
 			}
@@ -7700,26 +7667,7 @@ namespace Chummer
 				// Set the character's Submersion Grade.
 				_objCharacter.SubmersionGrade += 1;
 
-				// Remove any existing Initiation Improvements.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Submersion, "Submersion");
-
-				// Create the replacement Improvement.
-				_objImprovementManager.CreateImprovement("RES", Improvement.ImprovementSource.Submersion, "Submersion", Improvement.ImprovementType.Attribute, "", 0, 1, 0, _objCharacter.SubmersionGrade);
-				_objImprovementManager.Commit();
-
-				// Update any Echo Improvements the character might have.
-				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-				{
-					if (objMetamagic.Bonus != null)
-					{
-						// If the Bonus contains "Rating", remove the existing Improvement and create new ones.
-						if (objMetamagic.Bonus.InnerXml.Contains("Rating"))
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId);
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId, objMetamagic.Bonus, false, _objCharacter.SubmersionGrade, objMetamagic.DisplayNameShort);
-						}
-					}
-				}
+				_objImprovementManager.FollowGrade(blnMagic: false);
 
 				lblInitiateGrade.Text = _objCharacter.SubmersionGrade.ToString();
 			}
@@ -7741,26 +7689,7 @@ namespace Chummer
 
 				_objCharacter.InitiateGrade -= 1;
 
-				// Remove any existing Initiation Improvements.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Initiation, "Initiation");
-
-				// Create the replacement Improvement.
-				_objImprovementManager.CreateImprovement("MAG", Improvement.ImprovementSource.Initiation, "Initiation", Improvement.ImprovementType.Attribute, "", 0, 1, 0, _objCharacter.InitiateGrade);
-				_objImprovementManager.Commit();
-
-				// Update any Metamagic Improvements the character might have.
-				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-				{
-					if (objMetamagic.Bonus != null)
-					{
-						// If the Bonus contains "Rating", remove the existing Improvement and create new ones.
-						if (objMetamagic.Bonus.InnerXml.Contains("Rating"))
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId);
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId, objMetamagic.Bonus, false, _objCharacter.InitiateGrade, objMetamagic.DisplayNameShort);
-						}
-					}
-				}
+				_objImprovementManager.FollowGrade(blnMagic: true);
 
 				lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
 
@@ -7781,26 +7710,7 @@ namespace Chummer
 
 				_objCharacter.SubmersionGrade -= 1;
 
-				// Remove any existing Initiation Improvements.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Submersion, "Submersion");
-
-				// Create the replacement Improvement.
-				_objImprovementManager.CreateImprovement("RES", Improvement.ImprovementSource.Submersion, "Submersion", Improvement.ImprovementType.Attribute, "", 0, 1, 0, _objCharacter.SubmersionGrade);
-				_objImprovementManager.Commit();
-
-				// Update any Echo Improvements the character might have.
-				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-				{
-					if (objMetamagic.Bonus != null)
-					{
-						// If the Bonus contains "Rating", remove the existing Improvement and create new ones.
-						if (objMetamagic.Bonus.InnerXml.Contains("Rating"))
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId);
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId, objMetamagic.Bonus, false, _objCharacter.SubmersionGrade, objMetamagic.DisplayNameShort);
-						}
-					}
-				}
+				_objImprovementManager.FollowGrade(blnMagic: false);
 
 				lblInitiateGrade.Text = _objCharacter.SubmersionGrade.ToString();
 

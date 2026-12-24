@@ -30,6 +30,10 @@ Unreleased
 - in career mode, the tooltip of a skill raise now follows a trait or power gained in play, such as Uncouth or Adept Linguistics
 - in career mode, raising a grouped skill whose group is missing from the saved file no longer sets the other skills of the group to 0
 - in career mode, an attribute above its maximum, for example after losing the quality that raised it, can no longer be raised further
+- in career mode, undoing a martial art now also removes the bonus of an advantage picked for it
+- in career mode, undoing a geomancy ritual, or a martial art in a translated program, now also removes it from its list
+- in career mode, undoing the raise of a complex form or its option now also lowers the rating shown in the list
+- deleting a complex form or its option, undoing it in career mode, or losing Resonance now also removes the bonus of the option Limitation
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

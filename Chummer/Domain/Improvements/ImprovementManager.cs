@@ -1572,6 +1572,25 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Bring the MAG or RES maximum and every Metamagic or Echo that grants its Rating to the character's grade.
+		/// </summary>
+		/// <param name="blnMagic">Initiation, otherwise submersion.</param>
+		public void FollowGrade(bool blnMagic)
+		{
+			int intGrade = blnMagic ? _objCharacter.InitiateGrade : _objCharacter.SubmersionGrade;
+			Improvement.ImprovementSource objSource = blnMagic
+				? Improvement.ImprovementSource.Metamagic : Improvement.ImprovementSource.Echo;
+			SetGradeBonus(blnMagic, intGrade);
+			foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
+			{
+				if (objMetamagic.Bonus == null || !objMetamagic.Bonus.InnerXml.Contains("Rating"))
+					continue;
+				RemoveImprovements(objSource, objMetamagic.InternalId);
+				CreateImprovements(objSource, objMetamagic.InternalId, objMetamagic.Bonus, false, intGrade, objMetamagic.DisplayNameShort);
+			}
+		}
+
+		/// <summary>
 		/// Clear all of the Improvements from the Transaction List.
 		/// </summary>
 		public void Commit()

@@ -3692,7 +3692,7 @@ namespace Chummer
 
 			_objCharacter.GetAttribute(strAttribute).Value += 1;
 			if (strAttribute == "MAG")
-				FollowMagChange();
+				_objCharacter.FollowFreeSpiritMaxima();
 
 			UpdateCharacterInfo();
 
@@ -3788,12 +3788,6 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
-		}
-
-		private void FollowMagChange()
-		{
-			nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-			_objCharacter.FollowFreeSpiritMaxima();
 		}
 
 		// A saved grouped skill can lack its group: the question names the group as saved then.
@@ -4685,9 +4679,7 @@ namespace Chummer
 					// Locate the Spell that is selected in the tree.
 					Spell objSpell = _objFunctions.FindSpell(treSpells.SelectedNode.Tag.ToString(), _objCharacter.Spells);
 
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId);
-
-					_objCharacter.Spells.Remove(objSpell);
+					_objFunctions.DeleteSpell(objSpell, _objImprovementManager);
 					treSpells.SelectedNode.Remove();
 				}
 				UpdateCharacterInfo();
@@ -6211,13 +6203,7 @@ namespace Chummer
 						// Delete the selected Martial Art.
 						MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
-						// Remove the Improvements for any Advantages for the Martial Art that is being removed.
-						foreach (MartialArtAdvantage objAdvantage in objMartialArt.Advantages)
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objAdvantage.InternalId);
-						}
-
-						_objCharacter.MartialArts.Remove(objMartialArt);
+						_objFunctions.DeleteMartialArt(objMartialArt, _objImprovementManager);
 						treMartialArts.SelectedNode.Remove();
 					}
 					else
@@ -6528,11 +6514,7 @@ namespace Chummer
 					// Locate the selected Metamagic.
 					Metamagic objMetamagic = _objFunctions.FindMetamagic(treMetamagic.SelectedNode.Tag.ToString(), _objCharacter.Metamagics);
 
-					// Remove the Improvements created by the Metamagic.
-					_objImprovementManager.RemoveImprovements(objMetamagic.SourceType, objMetamagic.InternalId);
-
-					// Remove the Metamagic from the character.
-					_objCharacter.Metamagics.Remove(objMetamagic);
+					_objFunctions.DeleteMetamagic(objMetamagic, _objImprovementManager);
 
 					treMetamagic.SelectedNode.Remove();
 
@@ -6919,9 +6901,7 @@ namespace Chummer
 					// Locate the Program that is selected in the tree.
 					TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
-
-					_objCharacter.TechPrograms.Remove(objProgram);
+					_objFunctions.DeleteComplexForm(objProgram, _objImprovementManager);
 					treComplexForms.SelectedNode.Remove();
 				}
 				if (treComplexForms.SelectedNode.Level == 2)
@@ -6933,7 +6913,7 @@ namespace Chummer
 					TechProgram objProgram = new TechProgram(_objCharacter);
 					TechProgramOption objOption = _objFunctions.FindTechProgramOption(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms, out objProgram);
 
-					objProgram.Options.Remove(objOption);
+					_objFunctions.DeleteComplexFormOption(objProgram, objOption, _objImprovementManager);
 					treComplexForms.SelectedNode.Remove();
 				}
 				UpdateCharacterInfo();
@@ -12310,94 +12290,6 @@ namespace Chummer
 
 			switch (objEntry.Undo.KarmaType)
 			{
-				case KarmaExpenseType.ImproveAttribute:
-					_objCharacter.GetAttribute(objEntry.Undo.ObjectId).Value -= 1;
-					if (_objCharacter.GetAttribute(objEntry.Undo.ObjectId).Abbrev == "MAG")
-						FollowMagChange();
-					break;
-				case KarmaExpenseType.AddQuality:
-					// Locate the Quality that was added.
-					foreach (Quality objQuality in _objCharacter.Qualities)
-					{
-						if (objQuality.InternalId == objEntry.Undo.ObjectId)
-						{
-							// Remove any Improvements that it created.
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Quality, objQuality.InternalId);
-							
-							// Remove the Quality from thc character.
-							_objCharacter.Qualities.Remove(objQuality);
-
-							// Remove any Weapons created by the Quality if applicable.
-							if (objQuality.WeaponID != Guid.Empty.ToString())
-							{
-								// Remove the Weapon from the TreeView.
-								TreeNode objRemoveNode = new TreeNode();
-								foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-								{
-									if (objWeaponNode.Tag.ToString() == objQuality.WeaponID)
-										objRemoveNode = objWeaponNode;
-								}
-								treWeapons.Nodes.Remove(objRemoveNode);
-
-								// Remove the Weapon from the Character.
-								Weapon objRemoveWeapon = new Weapon(_objCharacter);
-								foreach (Weapon objWeapon in _objCharacter.Weapons)
-								{
-									if (objWeapon.InternalId == objQuality.WeaponID)
-										objRemoveWeapon = objWeapon;
-								}
-								_objCharacter.Weapons.Remove(objRemoveWeapon);
-							}
-
-							// Remove the Quality from the Tree.
-							foreach (TreeNode objNode in treQualities.Nodes[0].Nodes)
-							{
-								if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-								{
-									objNode.Remove();
-									break;
-								}
-							}
-							foreach (TreeNode objNode in treQualities.Nodes[1].Nodes)
-							{
-								if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-								{
-									objNode.Remove();
-									break;
-								}
-							}
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.AddSpell:
-					// Locate the Spell that was added.
-					foreach (Spell objSpell in _objCharacter.Spells)
-					{
-						if (objSpell.InternalId == objEntry.Undo.ObjectId)
-						{
-							// Remove any Improvements that it created.
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId);
-
-							// Remove the Spell from the character.
-							_objCharacter.Spells.Remove(objSpell);
-
-							// Remove the Spell from the Tree.
-							for (int i = 0; i <= 4; i++)
-							{
-								foreach (TreeNode objNode in treSpells.Nodes[i].Nodes)
-								{
-									if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-									{
-										objNode.Remove();
-										break;
-									}
-								}
-							}
-							break;
-						}
-					}
-					break;
 				case KarmaExpenseType.SkillSpec:
 					// Locate the Skill that was affected.
 					foreach (SkillControl objSkillControl in panActiveSkills.Controls)
@@ -12452,311 +12344,6 @@ namespace Chummer
 
 					UpdateSkillGroupAfterUndo(strSkillGroup);
 					break;
-				case KarmaExpenseType.AddMetamagic:
-					// Locate the Metamagic that was affected.
-					foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-					{
-						if (objMetamagic.InternalId == objEntry.Undo.ObjectId)
-						{
-							// An echo's improvements come from the Echo source.
-							_objImprovementManager.RemoveImprovements(
-								objMetamagic.SourceType, objMetamagic.InternalId);
-							
-							// Remove the Metamagic from the character.
-							_objCharacter.Metamagics.Remove(objMetamagic);
-
-							// Remove the Metamagic from the Tree.
-							foreach (TreeNode objNode in treMetamagic.Nodes)
-							{
-								if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-								{
-									objNode.Remove();
-									break;
-								}
-							}
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.ImproveInitiateGrade:
-					// Locate the Initiate Grade that was affected.
-					foreach (InitiationGrade objGrade in _objCharacter.InitiationGrades)
-					{
-						if (objGrade.InternalId == objEntry.Undo.ObjectId)
-						{
-							if (_objCharacter.MAGEnabled)
-							{
-								// Remove the Grade from the character.
-								_objCharacter.InitiationGrades.Remove(objGrade);
-								_objCharacter.InitiateGrade--;
-								_objImprovementManager.SetGradeBonus(
-									blnMagic: true, intGrade: _objCharacter.InitiateGrade);
-								lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
-
-								// Update any Metamagic Improvements the character might have.
-								foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-								{
-									if (objMetamagic.Bonus != null)
-									{
-										// If the Bonus contains "Rating", remove the existing Improvement and create new ones.
-										if (objMetamagic.Bonus.InnerXml.Contains("Rating"))
-										{
-											_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId);
-											_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId, objMetamagic.Bonus, false, _objCharacter.InitiateGrade, objMetamagic.DisplayNameShort);
-										}
-									}
-								}
-							}
-							else
-							{
-								// Remove the Grade from the character.
-								_objCharacter.InitiationGrades.Remove(objGrade);
-								_objCharacter.SubmersionGrade--;
-								_objImprovementManager.SetGradeBonus(
-									blnMagic: false, intGrade: _objCharacter.SubmersionGrade);
-								lblInitiateGrade.Text = _objCharacter.SubmersionGrade.ToString();
-
-								// Update any Echo Improvements the character might have.
-								foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-								{
-									if (objMetamagic.Bonus != null)
-									{
-										// If the Bonus contains "Rating", remove the existing Improvement and create new ones.
-										if (objMetamagic.Bonus.InnerXml.Contains("Rating"))
-										{
-											_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId);
-											_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId, objMetamagic.Bonus, false, _objCharacter.SubmersionGrade, objMetamagic.DisplayNameShort);
-										}
-									}
-								}
-							}
-
-							// Refresh the Initiation Grade List.
-							UpdateInitiationGradeList();
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.AddMartialArt:
-					// Locate the Martial Art that was affected.
-					foreach (MartialArt objMartialArt in _objCharacter.MartialArts)
-					{
-						if (objMartialArt.Name == objEntry.Undo.ObjectId)
-						{
-							// Remove the Martial Art from the character.
-							_objCharacter.MartialArts.Remove(objMartialArt);
-
-							// Remove the Martial Art from the Tree.
-							foreach (TreeNode objNode in treMartialArts.Nodes[0].Nodes)
-							{
-								if (objNode.Text == objEntry.Undo.ObjectId)
-								{
-									objNode.Remove();
-									break;
-								}
-							}
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.ImproveMartialArt:
-					// Locate the Martial Art that was affected.
-					foreach (MartialArt objMartialArt in _objCharacter.MartialArts)
-					{
-						if (objMartialArt.Name == objEntry.Undo.ObjectId)
-						{
-							objMartialArt.Rating--;
-							try
-							{
-								if (treMartialArts.SelectedNode.Tag.ToString() == objMartialArt.Name)
-								{
-									lblMartialArtsRating.Text = objMartialArt.Rating.ToString();
-								}
-							}
-							catch
-							{
-							}
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.AddMartialArtManeuver:
-					// Locate the Martial Art Maneuver that was affected.
-					foreach (MartialArtManeuver objManeuver in _objCharacter.MartialArtManeuvers)
-					{
-						if (objManeuver.InternalId == objEntry.Undo.ObjectId)
-						{
-							// Remove the Maneuver from the character.
-							_objCharacter.MartialArtManeuvers.Remove(objManeuver);
-
-							// Remove the Maneuver from the Tree.
-							foreach (TreeNode objNode in treMartialArts.Nodes[1].Nodes)
-							{
-								if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-								{
-									objNode.Remove();
-									break;
-								}
-							}
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.AddComplexForm:
-					// Locate the Complex Form that was affected.
-					foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-					{
-						if (objProgram.InternalId == objEntry.Undo.ObjectId)
-						{
-							// Remove any Improvements created by the Complex Form.
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
-
-							// Remove the Complex Form from the character.
-							_objCharacter.TechPrograms.Remove(objProgram);
-
-							// Remove the Complex Form from the Tree.
-							foreach (TreeNode objParent in treComplexForms.Nodes)
-							{
-								foreach (TreeNode objNode in objParent.Nodes)
-								{
-									if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-									{
-										objNode.Remove();
-										break;
-									}
-								}
-							}
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.ImproveComplexForm:
-					// Locate the Complex Form that was affected.
-					foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-					{
-						if (objProgram.InternalId == objEntry.Undo.ObjectId)
-						{
-							objProgram.Rating--;
-							try
-							{
-								if (treComplexForms.SelectedNode.Tag.ToString() == objProgram.InternalId)
-									lblComplexFormRating.Text = objProgram.Rating.ToString();
-							}
-							catch
-							{
-							}
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.AddComplexFormOption:
-					// Locate the Complex Form Option that was affected.
-					foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-					{
-						foreach (TechProgramOption objOption in objProgram.Options)
-						{
-							if (objOption.InternalId == objEntry.Undo.ObjectId)
-							{
-								// Remove the Option from the Complex Form.
-								objProgram.Options.Remove(objOption);
-
-								// Remove the Option from the Tree.
-								foreach (TreeNode objParent in treComplexForms.Nodes)
-								{
-									foreach (TreeNode objNode in objParent.Nodes)
-									{
-										foreach (TreeNode objChild in objNode.Nodes)
-										{
-											if (objChild.Tag.ToString() == objEntry.Undo.ObjectId)
-											{
-												objChild.Remove();
-												break;
-											}
-										}
-									}
-								}
-								break;
-							}
-						}
-					}
-					break;
-				case KarmaExpenseType.ImproveComplexFormOption:
-					// Locate the Complex Form Option that was affected.
-					foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-					{
-						foreach (TechProgramOption objOption in objProgram.Options)
-						{
-							if (objOption.InternalId == objEntry.Undo.ObjectId)
-							{
-								objOption.Rating--;
-								try
-								{
-									if (treComplexForms.SelectedNode.Tag.ToString() == objOption.InternalId)
-										lblComplexFormRating.Text = objOption.Rating.ToString();
-								}
-								catch
-								{
-								}
-								break;
-							}
-						}
-					}
-					break;
-				case KarmaExpenseType.BindFocus:
-					// Locate the Focus that was bound.
-					foreach (Focus objFocus in _objCharacter.Foci)
-					{
-						if (objFocus.GearId == objEntry.Undo.ObjectId)
-						{
-							foreach (TreeNode objNode in treFoci.Nodes)
-							{
-								if (objFocus.GearId == objNode.Tag.ToString())
-								{
-									_blnSkipRefresh = true;
-									objNode.Checked = false;
-									_blnSkipRefresh = false;
-									break;
-								}
-							}
-							_objCharacter.Foci.Remove(objFocus);
-							break;
-						}
-					}
-
-					// Locate the Stacked Focus that was bound.
-					foreach (StackedFocus objStack in _objCharacter.StackedFoci)
-					{
-						if (objStack.InternalId == objEntry.Undo.ObjectId)
-						{
-							foreach (TreeNode objNode in treFoci.Nodes)
-							{
-								if (objStack.InternalId == objNode.Tag.ToString())
-								{
-									_blnSkipRefresh = true;
-									objNode.Checked = false;
-									objStack.Bonded = false;
-									_blnSkipRefresh = false;
-									break;
-								}
-							}
-							break;
-						}
-					}
-					break;
-				case KarmaExpenseType.JoinGroup:
-					// Remove the character from their Group.
-					_blnSkipRefresh = true;
-					chkJoinGroup.Checked = false;
-					_objCharacter.GroupMember = false;
-					_blnSkipRefresh = false;
-					break;
-				case KarmaExpenseType.LeaveGroup:
-					// Put the character back in their Group.
-					_blnSkipRefresh = true;
-					chkJoinGroup.Checked = true;
-					_objCharacter.GroupMember = true;
-					_blnSkipRefresh = false;
-					break;
 				case KarmaExpenseType.RemoveQuality:
 					// Add the Quality back to the character.
 					TreeNode objQualityNode = new TreeNode();
@@ -12798,19 +12385,72 @@ namespace Chummer
 
 					_objFunctions.SortTree(treQualities);
 					break;
-				case KarmaExpenseType.ManualAdd:
-				case KarmaExpenseType.ManualSubtract:
-				case KarmaExpenseType.QuickeningMetamagic:
-					break;
 			}
-			// Refund the Karma amount and remove the Expense Entry.
-			_objCharacter.Karma -= objEntry.Amount;
-			_objCharacter.ExpenseEntries.Remove(objEntry);
+
+			ShowKarmaUndo(objEntry.Undo, KarmaUndo.TakeBack(_objCharacter, _objImprovementManager, objEntry));
 
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
+
+		// Bring the lists and labels to what the undo left of the character.
+		private void ShowKarmaUndo(ExpenseUndo objUndo, List<string> lstRemoved)
+		{
+			foreach (TreeView treTree in new[] { treQualities, treWeapons, treSpells, treMetamagic, treMartialArts, treComplexForms })
+			{
+				foreach (string strId in lstRemoved)
+					_objFunctions.FindNode(strId, treTree)?.Remove();
+			}
+
+			switch (objUndo.KarmaType)
+			{
+				case KarmaExpenseType.ImproveInitiateGrade:
+					UpdateInitiationGradeList();
+					break;
+				case KarmaExpenseType.ImproveMartialArt:
+					MartialArt objMartialArt = _objFunctions.FindMartialArt(objUndo.ObjectId, _objCharacter.MartialArts);
+					if (objMartialArt != null && IsSelected(treMartialArts, objUndo.ObjectId))
+						lblMartialArtsRating.Text = objMartialArt.Rating.ToString();
+					break;
+				case KarmaExpenseType.ImproveComplexForm:
+					TechProgram objProgram = _objFunctions.FindTechProgram(objUndo.ObjectId, _objCharacter.TechPrograms);
+					if (objProgram != null)
+						ShowComplexFormRating(objUndo.ObjectId, objProgram.DisplayName, objProgram.Rating);
+					break;
+				case KarmaExpenseType.ImproveComplexFormOption:
+					TechProgramOption objOption = _objFunctions.FindTechProgramOption(objUndo.ObjectId, _objCharacter.TechPrograms, out objProgram);
+					if (objOption != null)
+						ShowComplexFormRating(objUndo.ObjectId, objOption.DisplayName, objOption.Rating);
+					break;
+				case KarmaExpenseType.BindFocus:
+					TreeNode objFocusNode = _objFunctions.FindNode(objUndo.ObjectId, treFoci);
+					// Unchecking would ask whether to unbind.
+					_blnSkipRefresh = true;
+					if (objFocusNode != null)
+						objFocusNode.Checked = false;
+					_blnSkipRefresh = false;
+					break;
+				case KarmaExpenseType.JoinGroup:
+				case KarmaExpenseType.LeaveGroup:
+					_blnSkipRefresh = true;
+					chkJoinGroup.Checked = _objCharacter.GroupMember;
+					_blnSkipRefresh = false;
+					break;
+			}
+		}
+
+		private void ShowComplexFormRating(string strId, string strName, int intRating)
+		{
+			_objFunctions.FindNode(strId, treComplexForms).Text = strName;
+			if (IsSelected(treComplexForms, strId))
+				lblComplexFormRating.Text = intRating.ToString();
+		}
+
+		private static bool IsSelected(TreeView treTree, string strId)
+		{
+			return treTree.SelectedNode != null && treTree.SelectedNode.Tag.ToString() == strId;
 		}
 
 		private void tsUndoNuyenExpense_Click(object sender, EventArgs e)
@@ -17911,45 +17551,7 @@ namespace Chummer
 			}
 			else
 			{
-				Focus objFocus = new Focus();
-				foreach (Focus objCharacterFocus in _objCharacter.Foci)
-				{
-					if (objCharacterFocus.GearId == e.Node.Tag.ToString())
-					{
-						objFocus = objCharacterFocus;
-						break;
-					}
-				}
-
-				// Mark the Gear as not Bonded and remove any Improvements.
-				Gear objGear = new Gear(_objCharacter);
-				objGear = _objFunctions.FindGear(objFocus.GearId, _objCharacter.Gear);
-
-				if (objGear != null)
-				{
-					objGear.Bonded = false;
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-					_objCharacter.Foci.Remove(objFocus);
-				}
-				else
-				{
-					// This is a Stacked Focus.
-					StackedFocus objStack = new StackedFocus(_objCharacter);
-					foreach (StackedFocus objCharacterFocus in _objCharacter.StackedFoci)
-					{
-						if (e.Node.Tag.ToString() == objCharacterFocus.InternalId)
-						{
-							objStack = objCharacterFocus;
-							break;
-						}
-					}
-
-					objStack.Bonded = false;
-					foreach (Gear objFocusGear in objStack.Gear)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId);
-					}
-				}
+				_objFunctions.UnbindFocus(e.Node.Tag.ToString(), _objImprovementManager);
 			}
 
 			UpdateCharacterInfo();
@@ -18228,22 +17830,7 @@ namespace Chummer
 				// Set the character's Initiate Grade.
 				_objCharacter.InitiateGrade += 1;
 
-				_objImprovementManager.SetGradeBonus(
-					blnMagic: true, intGrade: _objCharacter.InitiateGrade);
-
-				// Update any Metamagic Improvements the character might have.
-				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-				{
-					if (objMetamagic.Bonus != null)
-					{
-						// If the Bonus contains "Rating", remove the existing Improvement and create new ones.
-						if (objMetamagic.Bonus.InnerXml.Contains("Rating"))
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId);
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId, objMetamagic.Bonus, false, _objCharacter.InitiateGrade, objMetamagic.DisplayNameShort);
-						}
-					}
-				}
+				_objImprovementManager.FollowGrade(blnMagic: true);
 
 				lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
 
@@ -18298,22 +17885,7 @@ namespace Chummer
 				// Set the character's Submersion Grade.
 				_objCharacter.SubmersionGrade += 1;
 
-				_objImprovementManager.SetGradeBonus(
-					blnMagic: false, intGrade: _objCharacter.SubmersionGrade);
-
-				// Update any Echo Improvements the character might have.
-				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-				{
-					if (objMetamagic.Bonus != null)
-					{
-						// If the Bonus contains "Rating", remove the existing Improvement and create new ones.
-						if (objMetamagic.Bonus.InnerXml.Contains("Rating"))
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId);
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId, objMetamagic.Bonus, false, _objCharacter.SubmersionGrade, objMetamagic.DisplayNameShort);
-						}
-					}
-				}
+				_objImprovementManager.FollowGrade(blnMagic: false);
 
 				lblInitiateGrade.Text = _objCharacter.SubmersionGrade.ToString();
 

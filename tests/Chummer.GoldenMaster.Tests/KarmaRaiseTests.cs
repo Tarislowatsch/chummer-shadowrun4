@@ -89,13 +89,17 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AMagRaiseLiftsTheMysticAdeptShare()
 		{
-			decimal share = 0;
-			Spend(Magician, Outcome.Accepted, 27, character => Prepare(character, Setup.None), form =>
+			NumericUpDown share = null;
+			Spend(Magician, Outcome.Accepted, 27, character =>
+			{
+				Prepare(character, Setup.None);
+				character.AdeptEnabled = true;
+			}, form =>
 			{
 				FormHost.Click(form, "cmdImproveMAG_Click");
-				share = FormHost.ControlField<NumericUpDown>(form, "nudMysticAdeptMAGMagician").Maximum;
-			}, character => Assert.Equal(character.MAG.TotalValue, share),
-			character => { }, KarmaExpenseType.ImproveAttribute, "MAG");
+				share = FormHost.ControlField<NumericUpDown>(form, "nudMysticAdeptMAGMagician");
+			}, character => Assert.Equal(character.MAG.TotalValue, share.Maximum),
+			character => Assert.Equal(character.MAG.TotalValue, share.Maximum), KarmaExpenseType.ImproveAttribute, "MAG");
 		}
 
 		// A lost source of a higher maximum leaves the value above it: the raise would book past it.

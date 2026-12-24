@@ -774,6 +774,76 @@ namespace Chummer
 
 		#region Delete Functions
 		/// <summary>
+		/// Remove a Spell and its Improvements from the character.
+		/// </summary>
+		public void DeleteSpell(Spell objSpell, ImprovementManager objImprovementManager)
+		{
+			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId);
+			_objCharacter.Spells.Remove(objSpell);
+		}
+
+		/// <summary>
+		/// Remove a Complex Form, its Options and their Improvements from the character.
+		/// </summary>
+		public void DeleteComplexForm(TechProgram objProgram, ImprovementManager objImprovementManager)
+		{
+			while (objProgram.Options.Count > 0)
+				DeleteComplexFormOption(objProgram, objProgram.Options[0], objImprovementManager);
+			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
+			_objCharacter.TechPrograms.Remove(objProgram);
+		}
+
+		/// <summary>
+		/// Remove an Option and its Improvements from a Complex Form.
+		/// </summary>
+		public void DeleteComplexFormOption(TechProgram objProgram, TechProgramOption objOption, ImprovementManager objImprovementManager)
+		{
+			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objOption.InternalId);
+			objProgram.Options.Remove(objOption);
+		}
+
+		/// <summary>
+		/// Remove a Metamagic or Echo and its Improvements from the character.
+		/// </summary>
+		public void DeleteMetamagic(Metamagic objMetamagic, ImprovementManager objImprovementManager)
+		{
+			objImprovementManager.RemoveImprovements(objMetamagic.SourceType, objMetamagic.InternalId);
+			_objCharacter.Metamagics.Remove(objMetamagic);
+		}
+
+		/// <summary>
+		/// Remove a Martial Art and the Improvements of its Advantages from the character.
+		/// </summary>
+		public void DeleteMartialArt(MartialArt objMartialArt, ImprovementManager objImprovementManager)
+		{
+			foreach (MartialArtAdvantage objAdvantage in objMartialArt.Advantages)
+				objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objAdvantage.InternalId);
+			_objCharacter.MartialArts.Remove(objMartialArt);
+		}
+
+		/// <summary>
+		/// Unbind a Focus or Stacked Focus and remove its Improvements. Nothing happens if it is not bound.
+		/// </summary>
+		/// <param name="strId">InternalId of the Focus's Gear or of the Stacked Focus.</param>
+		public void UnbindFocus(string strId, ImprovementManager objImprovementManager)
+		{
+			if (_objCharacter.Foci.RemoveAll(objFocus => objFocus.GearId == strId) > 0)
+			{
+				Gear objGear = FindGear(strId, _objCharacter.Gear);
+				if (objGear != null)
+					objGear.Bonded = false;
+				objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, strId);
+			}
+
+			StackedFocus objStack = _objCharacter.StackedFoci.Find(objCharacterStack => objCharacterStack.InternalId == strId);
+			if (objStack != null)
+			{
+				objStack.Bonded = false;
+				objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.StackedFocus, strId);
+			}
+		}
+
+		/// <summary>
 		/// Recursive method to delete a piece of Gear and its Improvements from the character.
 		/// </summary>
 		/// <param name="objGear">Gear to delete.</param>
