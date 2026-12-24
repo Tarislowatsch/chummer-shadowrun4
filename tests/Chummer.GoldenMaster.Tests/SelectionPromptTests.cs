@@ -138,6 +138,56 @@ namespace Chummer.GoldenMaster.Tests
 			PinnedLines.AssertEqual("Prompts differ from the pin", Pinned, actual);
 		}
 
+		private sealed class OwnPrompt : ISelectionPrompt
+		{
+			public bool TryPickText(string description, string forced, out string text)
+			{
+				text = "own answer";
+				return true;
+			}
+
+			public bool TryPickAttribute(string description, List<string> attributes, string forced, out string attribute)
+			{
+				throw new NotSupportedException();
+			}
+
+			public bool TryPickItem(string description, List<ListItem> items, string forced, out string item)
+			{
+				throw new NotSupportedException();
+			}
+
+			public bool TryPickRestrictedItem(Character character, string forced, out string item)
+			{
+				throw new NotSupportedException();
+			}
+		}
+
+		[Fact]
+		public void APromptOfItsOwnAnswersInsteadOfTheDefault()
+		{
+			ImprovementManager manager = new ImprovementManager(new Character(), new OwnPrompt());
+
+			Assert.True(manager.CreateImprovements(Improvement.ImprovementSource.Quality, "pin", Node("<bonus><selecttext /></bonus>")));
+			Assert.Equal("own answer", manager.SelectedValue);
+		}
+
+		[Fact]
+		public void AMissingDefaultIsNamed()
+		{
+			ISelectionPrompt installed = ImprovementManager.DefaultPrompt;
+			ImprovementManager.DefaultPrompt = null;
+			try
+			{
+				InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => new ImprovementManager(new Character())
+					.CreateImprovements(Improvement.ImprovementSource.Quality, "pin", Node("<bonus><selecttext /></bonus>")));
+				Assert.Contains("DefaultPrompt", error.Message);
+			}
+			finally
+			{
+				ImprovementManager.DefaultPrompt = installed;
+			}
+		}
+
 		private static string Outcome(Prompt prompt, string answer, bool concat = true, string forced = "", string limit = "",
 			bool vehicle = false)
 		{

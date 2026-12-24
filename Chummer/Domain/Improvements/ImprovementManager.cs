@@ -10,7 +10,8 @@ namespace Chummer
 	public class ImprovementManager
 	{
 		private readonly Character _objCharacter;
-		
+		private readonly ISelectionPrompt _objPrompt;
+
 		// String that will be used to limit the selection in Pick forms.
 		private string _strLimitSelection = "";
 
@@ -18,13 +19,29 @@ namespace Chummer
 		private string _strForcedValue = "";
 		private readonly List<Improvement> _lstTransaction = new List<Improvement>();
 
-		public ImprovementManager(Character objCharacter)
+		/// <param name="objPrompt">Who answers what a bonus asks. Default: DefaultPrompt.</param>
+		public ImprovementManager(Character objCharacter, ISelectionPrompt objPrompt = null)
 		{
 			LanguageManager.Instance.Load(GlobalOptions.Instance.Language, null);
 			_objCharacter = objCharacter;
+			_objPrompt = objPrompt;
 		}
 
 		#region Properties
+		/// <summary>
+		/// Answers for every manager without a prompt of its own. The user interface sets it when it starts.
+		/// </summary>
+		public static ISelectionPrompt DefaultPrompt { get; set; }
+
+		private ISelectionPrompt Prompt
+		{
+			get
+			{
+				return _objPrompt ?? DefaultPrompt
+					?? throw new InvalidOperationException("A bonus asks for a selection, but ImprovementManager.DefaultPrompt is not set.");
+			}
+		}
+
 		/// <summary>
 		/// Limit what can be selected in Pick forms to a single value. This is typically used when selecting the Qualities for a Metavariant that has a specifiec
 		/// Attribute selection for Qualities like Metagenetic Improvement.
@@ -208,37 +225,12 @@ namespace Chummer
 				// Select Text (custom entry for things like Allergy).
 				if (NodeExists(nodBonus, "selecttext"))
 				{
-					if (_strForcedValue != "")
-						_strLimitSelection = _strForcedValue;
-
-					// Display the Select Text window and record the value that was entered.
-					frmSelectText frmPickText = new frmSelectText();
-					frmPickText.Description = LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", strFriendlyName);
-
-					if (_strLimitSelection != "")
-					{
-						frmPickText.SelectedValue = _strLimitSelection;
-						frmPickText.Opacity = 0;
-					}
-
-					frmPickText.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickText.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return false;
-					}
-
-					_strSelectedValue = frmPickText.SelectedValue;
-					if (blnConcatSelectedValue)
-						strSourceName += " (" + _strSelectedValue + ")";
+					if (!Prompt.TryPickText(LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", strFriendlyName), ForcedOrLimit(), out string strText))
+						return Cancel();
+					strSourceName = Select(strText, strSourceName, blnConcatSelectedValue);
 
 					// Create the Improvement.
-					CreateImprovement(frmPickText.SelectedValue, objImprovementSource, strSourceName, Improvement.ImprovementType.Text, strUnique);
+					CreateImprovement(strText, objImprovementSource, strSourceName, Improvement.ImprovementType.Text, strUnique);
 				}
 			}
 
@@ -298,29 +290,12 @@ namespace Chummer
 				// Select Restricted (select Restricted items for Fake Licenses).
 				if (NodeExists(nodBonus, "selectrestricted"))
 				{
-					frmSelectItem frmPickItem = new frmSelectItem();
-					frmPickItem.Character = _objCharacter;
-					if (_strForcedValue != string.Empty)
-						frmPickItem.ForceItem = _strForcedValue;
-					frmPickItem.AllowAutoSelect = false;
-					frmPickItem.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickItem.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return false;
-					}
-
-					_strSelectedValue = frmPickItem.SelectedItem;
-					if (blnConcatSelectedValue)
-						strSourceName += " (" + _strSelectedValue + ")";
+					if (!Prompt.TryPickRestrictedItem(_objCharacter, _strForcedValue, out string strItem))
+						return Cancel();
+					strSourceName = Select(strItem, strSourceName, blnConcatSelectedValue);
 
 					// Create the Improvement.
-					CreateImprovement(frmPickItem.SelectedItem, objImprovementSource, strSourceName, Improvement.ImprovementType.Restricted, strUnique);
+					CreateImprovement(strItem, objImprovementSource, strSourceName, Improvement.ImprovementType.Restricted, strUnique);
 				}
 
 				// Select a Skill.
@@ -350,13 +325,7 @@ namespace Chummer
 
 					// Make sure the dialogue window was not canceled.
 					if (frmPickSkill.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return false;
-					}
+						return Cancel();
 
 					bool blnAddToRating = false;
 					if (nodBonus["selectskill"]["applytorating"] != null)
@@ -365,9 +334,7 @@ namespace Chummer
 							blnAddToRating = true;
 					}
 
-					_strSelectedValue = frmPickSkill.SelectedSkill;
-					if (blnConcatSelectedValue)
-						strSourceName += " (" + _strSelectedValue + ")";
+					strSourceName = Select(frmPickSkill.SelectedSkill, strSourceName, blnConcatSelectedValue);
 
 					// Find the selected Skill.
 					foreach (Skill objSkill in _objCharacter.Skills)
@@ -425,13 +392,7 @@ namespace Chummer
 
 					// Make sure the dialogue window was not canceled.
 					if (frmPickSkillGroup.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return false;
-					}
+						return Cancel();
 
 					bool blnAddToRating = false;
 					if (nodBonus["selectskillgroup"]["applytorating"] != null)
@@ -448,60 +409,21 @@ namespace Chummer
 				// Select an Attribute.
 				if (NodeExists(nodBonus, "selectattribute"))
 				{
-					// Display the Select Attribute window and record which Skill was selected.
-					frmSelectAttribute frmPickAttribute = new frmSelectAttribute();
-					if (strFriendlyName != "")
-						frmPickAttribute.Description = LanguageManager.Instance.GetString("String_Improvement_SelectAttributeNamed").Replace("{0}", strFriendlyName);
-					else
-						frmPickAttribute.Description = LanguageManager.Instance.GetString("String_Improvement_SelectAttribute");
-
-					// Add MAG and/or RES to the list of Attributes if they are enabled on the form.
-					if (_objCharacter.MAGEnabled)
-						frmPickAttribute.AddMAG();
-					if (_objCharacter.RESEnabled)
-						frmPickAttribute.AddRES();
-
-					if (nodBonus["selectattribute"].InnerXml.Contains("<attribute>"))
+					List<string> lstAttributes = InnerTexts(nodBonus["selectattribute"].SelectNodes("attribute"));
+					if (lstAttributes.Count == 0)
 					{
-						List<string> strValue = new List<string>();
-						foreach (XmlNode objXmlAttribute in nodBonus["selectattribute"].SelectNodes("attribute"))
-							strValue.Add(objXmlAttribute.InnerText);
-						frmPickAttribute.LimitToList(strValue);
+						lstAttributes.AddRange(new[] { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "EDG" });
+						if (_objCharacter.MAGEnabled)
+							lstAttributes.Add("MAG");
+						if (_objCharacter.RESEnabled)
+							lstAttributes.Add("RES");
 					}
+					List<string> lstExcluded = InnerTexts(nodBonus["selectattribute"].SelectNodes("excludeattribute"));
+					lstAttributes.RemoveAll(lstExcluded.Contains);
 
-					if (nodBonus["selectattribute"].InnerXml.Contains("<excludeattribute>"))
-					{
-						List<string> strValue = new List<string>();
-						foreach (XmlNode objXmlAttribute in nodBonus["selectattribute"].SelectNodes("excludeattribute"))
-							strValue.Add(objXmlAttribute.InnerText);
-						frmPickAttribute.RemoveFromList(strValue);
-					}
-
-					// Check to see if there is only one possible selection because of _strLimitSelection.
-					if (_strForcedValue != "")
-						_strLimitSelection = _strForcedValue;
-
-					if (_strLimitSelection != "")
-					{
-						frmPickAttribute.SingleAttribute(_strLimitSelection);
-						frmPickAttribute.Opacity = 0;
-					}
-
-					frmPickAttribute.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickAttribute.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return false;
-					}
-
-					_strSelectedValue = frmPickAttribute.SelectedAttribute;
-					if (blnConcatSelectedValue)
-						strSourceName += " (" + _strSelectedValue + ")";
+					if (!TryPickAttribute(lstAttributes, strFriendlyName, out string strAttribute))
+						return Cancel();
+					strSourceName = Select(strAttribute, strSourceName, blnConcatSelectedValue);
 
 					// Record the improvement.
 					int intMin = 0;
@@ -519,8 +441,6 @@ namespace Chummer
 					if (nodBonus["selectattribute"].InnerXml.Contains("aug"))
 						intAugMax = ValueToInt(nodBonus["selectattribute"]["aug"].InnerXml, intRating);
 
-					string strAttribute = frmPickAttribute.SelectedAttribute;
-
 					if (nodBonus["selectattribute"]["affectbase"] != null)
 						strAttribute += "Base";
 
@@ -530,58 +450,15 @@ namespace Chummer
 				// Select an Attribute.
 				if (NodeExists(nodBonus, "swapskillattribute"))
 				{
-					// Display the Select Attribute window and record which Skill was selected.
-					frmSelectAttribute frmPickAttribute = new frmSelectAttribute();
-					if (strFriendlyName != "")
-						frmPickAttribute.Description = LanguageManager.Instance.GetString("String_Improvement_SelectAttributeNamed").Replace("{0}", strFriendlyName);
-					else
-						frmPickAttribute.Description = LanguageManager.Instance.GetString("String_Improvement_SelectAttribute");
+					List<string> lstAttributes = InnerTexts(nodBonus["swapskillattribute"].SelectNodes("attribute"));
+					if (lstAttributes.Count == 0)
+						lstAttributes.AddRange(new[] { "BOD", "AGI", "REA", "STR" });
 
-					List<string> strValue = new List<string>();
-					strValue.Add("LOG");
-					strValue.Add("WIL");
-					strValue.Add("INT");
-					strValue.Add("CHA");
-					strValue.Add("EDG");
-					strValue.Add("MAG");
-					strValue.Add("RES");
-					frmPickAttribute.RemoveFromList(strValue);
+					if (!TryPickAttribute(lstAttributes, strFriendlyName, out string strAttribute))
+						return Cancel();
+					strSourceName = Select(strAttribute, strSourceName, blnConcatSelectedValue);
 
-					if (nodBonus["swapskillattribute"].InnerXml.Contains("<attribute>"))
-					{
-						List<string> strLimitValue = new List<string>();
-						foreach (XmlNode objXmlAttribute in nodBonus["swapskillattribute"].SelectNodes("attribute"))
-							strLimitValue.Add(objXmlAttribute.InnerText);
-						frmPickAttribute.LimitToList(strLimitValue);
-					}
-
-					// Check to see if there is only one possible selection because of _strLimitSelection.
-					if (_strForcedValue != "")
-						_strLimitSelection = _strForcedValue;
-
-					if (_strLimitSelection != "")
-					{
-						frmPickAttribute.SingleAttribute(_strLimitSelection);
-						frmPickAttribute.Opacity = 0;
-					}
-
-					frmPickAttribute.ShowDialog();
-
-					// Make sure the dialogue window was not canceled.
-					if (frmPickAttribute.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return false;
-					}
-
-					_strSelectedValue = frmPickAttribute.SelectedAttribute;
-					if (blnConcatSelectedValue)
-						strSourceName += " (" + _strSelectedValue + ")";
-
-					CreateImprovement(frmPickAttribute.SelectedAttribute, objImprovementSource, strSourceName, Improvement.ImprovementType.SwapSkillAttribute, strUnique);
+					CreateImprovement(strAttribute, objImprovementSource, strSourceName, Improvement.ImprovementType.SwapSkillAttribute, strUnique);
 				}
 
 				// Select a Spell.
@@ -602,17 +479,9 @@ namespace Chummer
 
 					// Make sure the dialogue window was not canceled.
 					if (frmPickSpell.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return false;
-					}
+						return Cancel();
 
-					_strSelectedValue = frmPickSpell.SelectedSpell;
-					if (blnConcatSelectedValue)
-						strSourceName += " (" + _strSelectedValue + ")";
+					strSourceName = Select(frmPickSpell.SelectedSpell, strSourceName, blnConcatSelectedValue);
 
 					CreateImprovement(frmPickSpell.SelectedSpell, objImprovementSource, strSourceName, Improvement.ImprovementType.Text, strUnique);
 				}
@@ -999,13 +868,7 @@ namespace Chummer
 
 					// Make sure the dialogue window was not canceled.
 					if (frmPickMentorSpirit.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return blnSuccess;
-					}
+						return Cancel();
 
 					_strSelectedValue = frmPickMentorSpirit.SelectedMentor;
 					string strHoldValue = _strSelectedValue;
@@ -1016,12 +879,7 @@ namespace Chummer
 					{
 						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
 						if (!blnSuccess)
-						{
-							Rollback();
-							_strForcedValue = "";
-							_strLimitSelection = "";
-							return blnSuccess;
-						}
+							return Cancel();
 					}
 
 					if (frmPickMentorSpirit.Choice1BonusNode != null)
@@ -1030,12 +888,7 @@ namespace Chummer
 						_strForcedValue = frmPickMentorSpirit.Choice1;
 						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.Choice1BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
 						if (!blnSuccess)
-						{
-							Rollback();
-							_strForcedValue = "";
-							_strLimitSelection = "";
-							return blnSuccess;
-						}
+							return Cancel();
 						_strForcedValue = strForce;
 						_objCharacter.Improvements.Last().Notes = frmPickMentorSpirit.Choice1;
 					}
@@ -1046,12 +899,7 @@ namespace Chummer
 						_strForcedValue = frmPickMentorSpirit.Choice2;
 						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.Choice2BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
 						if (!blnSuccess)
-						{
-							Rollback();
-							_strForcedValue = "";
-							_strLimitSelection = "";
-							return blnSuccess;
-						}
+							return Cancel();
 						_strForcedValue = strForce;
 						_objCharacter.Improvements.Last().Notes = frmPickMentorSpirit.Choice2;
 					}
@@ -1068,13 +916,7 @@ namespace Chummer
 
 					// Make sure the dialogue window was not canceled.
 					if (frmPickMentorSpirit.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return blnSuccess;
-					}
+						return Cancel();
 
 					_strSelectedValue = frmPickMentorSpirit.SelectedMentor;
 					string strHoldValue = _strSelectedValue;
@@ -1085,12 +927,7 @@ namespace Chummer
 					{
 						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
 						if (!blnSuccess)
-						{
-							Rollback();
-							_strForcedValue = "";
-							_strLimitSelection = "";
-							return blnSuccess;
-						}
+							return Cancel();
 					}
 
 					if (frmPickMentorSpirit.Choice1BonusNode != null)
@@ -1099,12 +936,7 @@ namespace Chummer
 						_strForcedValue = frmPickMentorSpirit.Choice1;
 						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.Choice1BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
 						if (!blnSuccess)
-						{
-							Rollback();
-							_strForcedValue = "";
-							_strLimitSelection = "";
-							return blnSuccess;
-						}
+							return Cancel();
 						_strForcedValue = strForce;
 						_objCharacter.Improvements.Last().Notes = frmPickMentorSpirit.Choice1;
 					}
@@ -1115,12 +947,7 @@ namespace Chummer
 						_strForcedValue = frmPickMentorSpirit.Choice2;
 						blnSuccess = CreateImprovements(objImprovementSource, strSourceName, frmPickMentorSpirit.Choice2BonusNode, blnConcatSelectedValue, intRating, strFriendlyName);
 						if (!blnSuccess)
-						{
-							Rollback();
-							_strForcedValue = "";
-							_strLimitSelection = "";
-							return blnSuccess;
-						}
+							return Cancel();
 						_strForcedValue = strForce;
 						_objCharacter.Improvements.Last().Notes = frmPickMentorSpirit.Choice2;
 					}
@@ -1200,13 +1027,7 @@ namespace Chummer
 
 					// Make sure the dialogue window was not canceled.
 					if (frmPickSide.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return blnSuccess;
-					}
+						return Cancel();
 
 					_strSelectedValue = frmPickSide.SelectedSide;
 				}
@@ -1402,22 +1223,11 @@ namespace Chummer
 						lstCritters.Add(objItem);
 					}
 
-					frmSelectItem frmPickItem = new frmSelectItem();
-					frmPickItem.GeneralItems = lstCritters;
-					frmPickItem.ShowDialog();
+					if (!Prompt.TryPickItem("", lstCritters, "", out string strSprite))
+						return Cancel();
+					_strSelectedValue = strSprite;
 
-					if (frmPickItem.DialogResult == DialogResult.Cancel)
-					{
-						Rollback();
-						blnSuccess = false;
-						_strForcedValue = "";
-						_strLimitSelection = "";
-						return blnSuccess;
-					}
-
-					_strSelectedValue = frmPickItem.SelectedItem;
-
-					CreateImprovement(frmPickItem.SelectedItem, objImprovementSource, strSourceName, Improvement.ImprovementType.AddSprite, "");
+					CreateImprovement(strSprite, objImprovementSource, strSourceName, Improvement.ImprovementType.AddSprite, "");
 				}
 
 				// Check for Black Market Discount.
@@ -1430,83 +1240,21 @@ namespace Chummer
 				// Select Weapon (custom entry for things like Spare Clip).
 				if (NodeExists(nodBonus, "selectweapon"))
 				{
-					string strSelectedValue = "";
-					if (_strForcedValue != "")
-						_strLimitSelection = _strForcedValue;
-
-					if (_objCharacter == null)
+					List<ListItem> lstWeapons = new List<ListItem>();
+					foreach (Weapon objWeapon in _objCharacter.Weapons)
 					{
-						// If the character is null (this is a Vehicle), the user must enter their own string.
-						// Display the Select Item window and record the value that was entered.
-						frmSelectText frmPickText = new frmSelectText();
-						frmPickText.Description = LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", strFriendlyName);
-
-						if (_strLimitSelection != "")
-						{
-							frmPickText.SelectedValue = _strLimitSelection;
-							frmPickText.Opacity = 0;
-						}
-
-						frmPickText.ShowDialog();
-
-						// Make sure the dialogue window was not canceled.
-						if (frmPickText.DialogResult == DialogResult.Cancel)
-						{
-							Rollback();
-							blnSuccess = false;
-							_strForcedValue = "";
-							_strLimitSelection = "";
-							return false;
-						}
-
-						_strSelectedValue = frmPickText.SelectedValue;
-						if (blnConcatSelectedValue)
-							strSourceName += " (" + _strSelectedValue + ")";
-
-						strSelectedValue = frmPickText.SelectedValue;
+						ListItem objItem = new ListItem();
+						objItem.Value = objWeapon.Name;
+						objItem.Name = objWeapon.DisplayName;
+						lstWeapons.Add(objItem);
 					}
-					else
-					{
-						List<ListItem> lstWeapons = new List<ListItem>();
-						foreach (Weapon objWeapon in _objCharacter.Weapons)
-						{
-							ListItem objItem = new ListItem();
-							objItem.Value = objWeapon.Name;
-							objItem.Name = objWeapon.DisplayName;
-							lstWeapons.Add(objItem);
-						}
 
-						frmSelectItem frmPickItem = new frmSelectItem();
-						frmPickItem.Description = LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", strFriendlyName);
-						frmPickItem.GeneralItems = lstWeapons;
-
-						if (_strLimitSelection != "")
-						{
-							frmPickItem.ForceItem = _strLimitSelection;
-							frmPickItem.Opacity = 0;
-						}
-
-						frmPickItem.ShowDialog();
-
-						// Make sure the dialogue window was not canceled.
-						if (frmPickItem.DialogResult == DialogResult.Cancel)
-						{
-							Rollback();
-							blnSuccess = false;
-							_strForcedValue = "";
-							_strLimitSelection = "";
-							return false;
-						}
-
-						_strSelectedValue = frmPickItem.SelectedItem;
-						if (blnConcatSelectedValue)
-							strSourceName += " (" + _strSelectedValue + ")";
-
-						strSelectedValue = frmPickItem.SelectedItem;
-					}
+					if (!Prompt.TryPickItem(LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", strFriendlyName), lstWeapons, ForcedOrLimit(), out string strWeapon))
+						return Cancel();
+					strSourceName = Select(strWeapon, strSourceName, blnConcatSelectedValue);
 
 					// Create the Improvement.
-					CreateImprovement(strSelectedValue, objImprovementSource, strSourceName, Improvement.ImprovementType.Text, strUnique);
+					CreateImprovement(strWeapon, objImprovementSource, strSourceName, Improvement.ImprovementType.Text, strUnique);
 				}
 			}
 
@@ -1516,6 +1264,50 @@ namespace Chummer
 			_strForcedValue = "";
 			_strLimitSelection = "";
 			return blnSuccess;
+		}
+
+		/// <summary>
+		/// Take back what the bonus has created so far. Always false, the result of a cancelled bonus.
+		/// </summary>
+		private bool Cancel()
+		{
+			Rollback();
+			_strForcedValue = "";
+			_strLimitSelection = "";
+			return false;
+		}
+
+		/// <summary>
+		/// Remember what was selected. Returns the source name, with the selection in it if asked for.
+		/// </summary>
+		private string Select(string strSelected, string strSourceName, bool blnConcatSelectedValue)
+		{
+			_strSelectedValue = strSelected;
+			return blnConcatSelectedValue ? strSourceName + " (" + strSelected + ")" : strSourceName;
+		}
+
+		/// <summary>
+		/// The forced value, or else the one the selection is limited to.
+		/// </summary>
+		private string ForcedOrLimit()
+		{
+			return _strForcedValue != "" ? _strForcedValue : _strLimitSelection;
+		}
+
+		/// <summary>
+		/// Ask for one of the Attributes.
+		/// </summary>
+		private bool TryPickAttribute(List<string> lstAttributes, string strFriendlyName, out string strAttribute)
+		{
+			string strDescription = strFriendlyName != ""
+				? LanguageManager.Instance.GetString("String_Improvement_SelectAttributeNamed").Replace("{0}", strFriendlyName)
+				: LanguageManager.Instance.GetString("String_Improvement_SelectAttribute");
+			return Prompt.TryPickAttribute(strDescription, lstAttributes, ForcedOrLimit(), out strAttribute);
+		}
+
+		private static List<string> InnerTexts(XmlNodeList objNodes)
+		{
+			return objNodes.Cast<XmlNode>().Select(objChild => objChild.InnerText).ToList();
 		}
 
 		/// <summary>

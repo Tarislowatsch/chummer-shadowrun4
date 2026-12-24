@@ -19,6 +19,14 @@ namespace Chummer.Tests.Presentation
 				UiCoupling.KnownInInfrastructure, UiCoupling.CountsIn("Infrastructure"));
 		}
 
+		// Without it every bonus that asks for a selection throws, and no test runs Main.
+		[Fact]
+		public void TheAppAnswersPromptsWithItsForms()
+		{
+			Assert.Contains("ImprovementManager.DefaultPrompt = new FormSelectionPrompt();",
+				SourceCorpus.Declaring("Program").Source.JoinedCode);
+		}
+
 		[Theory]
 		[InlineData("Domain")]
 		[InlineData("Infrastructure")]

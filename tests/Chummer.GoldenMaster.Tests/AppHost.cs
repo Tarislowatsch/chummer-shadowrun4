@@ -33,6 +33,8 @@ namespace Chummer.GoldenMaster.Tests
 			CrashLog.Register();
 			IsolateCurrentUserRegistry();
 			RedirectStartupPath();
+			// Program.Main does this in the app.
+			ImprovementManager.DefaultPrompt = new FormSelectionPrompt();
 		}
 
 		// xUnit reports a throw here as a cleanup failure of the collection.
