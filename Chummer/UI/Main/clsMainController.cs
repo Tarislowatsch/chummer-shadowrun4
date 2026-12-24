@@ -665,16 +665,14 @@ namespace Chummer
 		/// </summary>
 		public void ClearTechnomancerTab(TreeView treComplexForms)
 		{
-			// Run through all of the Complex Forms and remove their Improvements.
-			foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
+			while (_objCharacter.TechPrograms.Count > 0)
+				_objFunctions.DeleteComplexForm(_objCharacter.TechPrograms[0], _objImprovementManager);
 
 			// Clear the list of Complex Forms.
 			foreach (TreeNode objNode in treComplexForms.Nodes)
 				objNode.Nodes.Clear();
 
 			_objCharacter.Spirits.Clear();
-			_objCharacter.TechPrograms.Clear();
 		}
 
 		/// <summary>

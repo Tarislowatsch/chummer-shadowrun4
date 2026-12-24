@@ -3692,7 +3692,10 @@ namespace Chummer
 
 			_objCharacter.GetAttribute(strAttribute).Value += 1;
 			if (strAttribute == "MAG")
-				FollowMagChange();
+			{
+				ShowMagicianMaximum();
+				_objCharacter.FollowFreeSpiritMaxima();
+			}
 
 			UpdateCharacterInfo();
 
@@ -3790,10 +3793,9 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
-		private void FollowMagChange()
+		private void ShowMagicianMaximum()
 		{
 			nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-			_objCharacter.FollowFreeSpiritMaxima();
 		}
 
 		// A saved grouped skill can lack its group: the question names the group as saved then.
@@ -6919,7 +6921,7 @@ namespace Chummer
 					TechProgram objProgram = new TechProgram(_objCharacter);
 					TechProgramOption objOption = _objFunctions.FindTechProgramOption(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms, out objProgram);
 
-					objProgram.Options.Remove(objOption);
+					_objFunctions.DeleteComplexFormOption(objProgram, objOption, _objImprovementManager);
 					treComplexForms.SelectedNode.Remove();
 				}
 				UpdateCharacterInfo();
@@ -12414,7 +12416,7 @@ namespace Chummer
 			{
 				case KarmaExpenseType.ImproveAttribute:
 					if (objUndo.ObjectId == "MAG")
-						nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
+						ShowMagicianMaximum();
 					break;
 				case KarmaExpenseType.ImproveInitiateGrade:
 					lblInitiateGrade.Text = (_objCharacter.MAGEnabled ? _objCharacter.InitiateGrade : _objCharacter.SubmersionGrade).ToString();

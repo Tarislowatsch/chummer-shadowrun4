@@ -5297,9 +5297,7 @@ namespace Chummer
 					// Locate the Spell that is selected in the tree.
 					Spell objSpell = _objFunctions.FindSpell(treSpells.SelectedNode.Tag.ToString(), _objCharacter.Spells);
 
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId);
-
-					_objCharacter.Spells.Remove(objSpell);
+					_objFunctions.DeleteSpell(objSpell, _objImprovementManager);
 					treSpells.SelectedNode.Remove();
 				}
 				UpdateCharacterInfo();
@@ -6776,13 +6774,7 @@ namespace Chummer
 						// Delete the selected Martial Art.
 						MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
-						// Remove the Improvements for any Advantages for the Martial Art that is being removed.
-						foreach (MartialArtAdvantage objAdvantage in objMartialArt.Advantages)
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objAdvantage.InternalId);
-						}
-
-						_objCharacter.MartialArts.Remove(objMartialArt);
+						_objFunctions.DeleteMartialArt(objMartialArt, _objImprovementManager);
 						treMartialArts.SelectedNode.Remove();
 					}
 					else
@@ -7041,11 +7033,7 @@ namespace Chummer
 					// Locate the selected Metamagic.
 					Metamagic objMetamagic = _objFunctions.FindMetamagic(treMetamagic.SelectedNode.Tag.ToString(), _objCharacter.Metamagics);
 
-					// Remove the Improvements created by the Metamagic.
-					_objImprovementManager.RemoveImprovements(objMetamagic.SourceType, objMetamagic.InternalId);
-
-					// Remove the Metamagic from the character.
-					_objCharacter.Metamagics.Remove(objMetamagic);
+					_objFunctions.DeleteMetamagic(objMetamagic, _objImprovementManager);
 
 					treMetamagic.SelectedNode.Remove();
 
@@ -7219,9 +7207,7 @@ namespace Chummer
 					// Locate the Program that is selected in the tree.
 					TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
-
-					_objCharacter.TechPrograms.Remove(objProgram);
+					_objFunctions.DeleteComplexForm(objProgram, _objImprovementManager);
 					treComplexForms.SelectedNode.Remove();
 				}
 				if (treComplexForms.SelectedNode.Level == 2)
@@ -7233,7 +7219,7 @@ namespace Chummer
 					TechProgram objProgram = new TechProgram(_objCharacter);
 					TechProgramOption objOption = _objFunctions.FindTechProgramOption(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms, out objProgram);
 
-					objProgram.Options.Remove(objOption);
+					_objFunctions.DeleteComplexFormOption(objProgram, objOption, _objImprovementManager);
 					treComplexForms.SelectedNode.Remove();
 				}
 				UpdateCharacterInfo();

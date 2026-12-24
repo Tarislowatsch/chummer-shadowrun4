@@ -783,12 +783,23 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Remove a Complex Form and its Improvements from the character.
+		/// Remove a Complex Form, its Options and their Improvements from the character.
 		/// </summary>
 		public void DeleteComplexForm(TechProgram objProgram, ImprovementManager objImprovementManager)
 		{
+			while (objProgram.Options.Count > 0)
+				DeleteComplexFormOption(objProgram, objProgram.Options[0], objImprovementManager);
 			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
 			_objCharacter.TechPrograms.Remove(objProgram);
+		}
+
+		/// <summary>
+		/// Remove an Option and its Improvements from a Complex Form.
+		/// </summary>
+		public void DeleteComplexFormOption(TechProgram objProgram, TechProgramOption objOption, ImprovementManager objImprovementManager)
+		{
+			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objOption.InternalId);
+			objProgram.Options.Remove(objOption);
 		}
 
 		/// <summary>

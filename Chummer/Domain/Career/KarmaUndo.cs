@@ -12,6 +12,7 @@ namespace Chummer
 		/// </summary>
 		// - skills and RemoveQuality are only refunded: the form still reverses them
 		// - a purchase deleted since is refunded all the same
+		// - qualities and critter powers that came with a quality stay on the character
 		public static List<string> TakeBack(Character objCharacter, ImprovementManager objImprovementManager, ExpenseLogEntry objEntry)
 		{
 			List<string> lstRemoved = Reverse(objCharacter, objImprovementManager, objEntry.Undo);
@@ -100,7 +101,7 @@ namespace Chummer
 					TechProgramOption objOption = objFunctions.FindTechProgramOption(strId, objCharacter.TechPrograms, out objParent);
 					if (objOption == null)
 						break;
-					objParent.Options.Remove(objOption);
+					objFunctions.DeleteComplexFormOption(objParent, objOption, objImprovementManager);
 					lstRemoved.Add(strId);
 					break;
 				case KarmaExpenseType.ImproveComplexFormOption:

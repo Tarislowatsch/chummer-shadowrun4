@@ -235,17 +235,22 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		[Fact]
-		public void AnUndoneComplexFormOptionIsForgotten()
+		// Limitation asks for a text and keeps it as an improvement.
+		[Theory]
+		[InlineData("Armor Piercing")]
+		[InlineData("Limitation")]
+		public void AnUndoneComplexFormOptionIsForgotten(string name)
 		{
 			Undo(Technomancer, character => AddComplexForm(character, false), form =>
 			{
 				Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
 				FormHost.Click(form, "tsAddComplexFormOption_Click");
-				Assert.Equal("Armor Piercing", Of(form).TechPrograms.Single().Options.Single().Name);
+				Assert.Equal(name, Of(form).TechPrograms.Single().Options.Single().Name);
 			}, (form, character) => Assert.Empty(character.TechPrograms.Single().Options),
 			dialog => FormHost.Confirm<frmSelectProgramOption>(dialog,
-				() => Choose(dialog, "lstOptions", "Armor Piercing")));
+				() => Choose(dialog, "lstOptions", name))
+				|| FormHost.Confirm<frmSelectText>(dialog,
+					() => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test"));
 		}
 
 		// Unbinding takes the bonus: the undo leaves the gear itself.
@@ -425,7 +430,7 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.ControlField<Character>(form, "_objCharacter");
 		}
 
-		private static XmlNode Data(string file, string path, string name)
+		internal static XmlNode Data(string file, string path, string name)
 		{
 			return XmlManager.Instance.Load(file).SelectSingleNode(path + "[name = \"" + name + "\"]");
 		}
@@ -439,7 +444,7 @@ namespace Chummer.GoldenMaster.Tests
 			manager.Commit();
 		}
 
-		private static void AddMartialArt(Character character, int rating)
+		internal static void AddMartialArt(Character character, int rating)
 		{
 			MartialArt art = new MartialArt(character);
 			art.Create(Data("martialarts.xml", "/chummer/martialarts/martialart", "Arnis De Mano"),
@@ -458,7 +463,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Contains(character.Improvements, entry => entry.SourceName == advantage.InternalId);
 		}
 
-		private static void AddComplexForm(Character character, bool withOption)
+		internal static void AddComplexForm(Character character, bool withOption)
 		{
 			TechProgram program = new TechProgram(character);
 			program.Create(Data("programs.xml", "/chummer/programs/program", "Attack"), character, new TreeNode());
@@ -478,12 +483,12 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = name;
 		}
 
-		private static void Pick(Form dialog, string tree, string tag)
+		internal static void Pick(Form dialog, string tree, string tag)
 		{
 			FormHost.ControlField<TreeView>(dialog, tree).SelectedNode = Node(dialog, tree, tag);
 		}
 
-		private static TreeNode Node(Form form, string tree, string tag)
+		internal static TreeNode Node(Form form, string tree, string tag)
 		{
 			return FormHost.Nodes(FormHost.ControlField<TreeView>(form, tree).Nodes)
 				.Single(node => Convert.ToString(node.Tag) == tag);
