@@ -136,6 +136,7 @@ namespace Chummer.GoldenMaster.Tests
 		// Rituals hang on the last node of the tree.
 		[Theory]
 		[InlineData("Manabolt")]
+		[InlineData("Ley Sight")]
 		public void AnUndoneSpellIsForgotten(string name)
 		{
 			Undo(Magician, character => character.Spells.Clear(), form =>
@@ -150,6 +151,8 @@ namespace Chummer.GoldenMaster.Tests
 		// - an advantage picked since the purchase goes with its art
 		[Theory]
 		[InlineData(false, false)]
+		[InlineData(true, false)]
+		[InlineData(false, true)]
 		public void AnUndoneMartialArtIsForgotten(bool translated, bool advantage)
 		{
 			Undo(Magician, character => character.MartialArts.Clear(), form =>
@@ -207,6 +210,29 @@ namespace Chummer.GoldenMaster.Tests
 			}, (form, character) => Assert.Empty(character.TechPrograms),
 			dialog => FormHost.Confirm<frmSelectProgram>(dialog,
 				() => Pick(dialog, "trePrograms", "Empathy Software")));
+		}
+
+		[Theory]
+		[InlineData(false)]
+		[InlineData(true)]
+		public void AnUndoneComplexFormRaiseDropsBack(bool option)
+		{
+			Undo(Technomancer, character => AddComplexForm(character, true), form =>
+			{
+				TechProgram program = Of(form).TechPrograms.Single();
+				Pick(form, "treComplexForms",
+					option ? program.Options.Single().InternalId : program.InternalId);
+				FormHost.Click(form, "cmdImproveComplexForm_Click");
+				Assert.Equal(option ? 4 : 5, program.Rating);
+				Assert.Equal(option ? 2 : 1, program.Options.Single().Rating);
+			}, (form, character) =>
+			{
+				TechProgram program = character.TechPrograms.Single();
+				Assert.Equal(4, program.Rating);
+				Assert.Equal(1, program.Options.Single().Rating);
+				Assert.Equal(option ? "1" : "4",
+					FormHost.ControlField<Label>(form, "lblComplexFormRating").Text);
+			});
 		}
 
 		[Fact]

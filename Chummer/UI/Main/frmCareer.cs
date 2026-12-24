@@ -12383,7 +12383,7 @@ namespace Chummer
 							_objCharacter.Spells.Remove(objSpell);
 
 							// Remove the Spell from the Tree.
-							for (int i = 0; i <= 4; i++)
+							for (int i = 0; i < treSpells.Nodes.Count; i++)
 							{
 								foreach (TreeNode objNode in treSpells.Nodes[i].Nodes)
 								{
@@ -12543,13 +12543,16 @@ namespace Chummer
 					{
 						if (objMartialArt.Name == objEntry.Undo.ObjectId)
 						{
+							foreach (MartialArtAdvantage objAdvantage in objMartialArt.Advantages)
+								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objAdvantage.InternalId);
+
 							// Remove the Martial Art from the character.
 							_objCharacter.MartialArts.Remove(objMartialArt);
 
 							// Remove the Martial Art from the Tree.
 							foreach (TreeNode objNode in treMartialArts.Nodes[0].Nodes)
 							{
-								if (objNode.Text == objEntry.Undo.ObjectId)
+								if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
 								{
 									objNode.Remove();
 									break;
@@ -12637,6 +12640,7 @@ namespace Chummer
 						if (objProgram.InternalId == objEntry.Undo.ObjectId)
 						{
 							objProgram.Rating--;
+							_objFunctions.FindNode(objProgram.InternalId, treComplexForms).Text = objProgram.DisplayName;
 							try
 							{
 								if (treComplexForms.SelectedNode.Tag.ToString() == objProgram.InternalId)
@@ -12689,6 +12693,7 @@ namespace Chummer
 							if (objOption.InternalId == objEntry.Undo.ObjectId)
 							{
 								objOption.Rating--;
+								_objFunctions.FindNode(objOption.InternalId, treComplexForms).Text = objOption.DisplayName;
 								try
 								{
 									if (treComplexForms.SelectedNode.Tag.ToString() == objOption.InternalId)
