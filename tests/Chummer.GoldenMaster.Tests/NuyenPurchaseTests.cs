@@ -587,6 +587,34 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Picker Ammo = Pick<frmSelectGear>("lstGear", "Ammunition",
 			"Ammo: Regular Ammo");
 
+		// The glasses have room for one plugin.
+		[Fact]
+		public void APluginWithoutRoom()
+		{
+			int answered = 0;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddGear_Click");
+				Gear glasses = character.Gear.Last();
+				FormHost.Click(form, "tsGearAddAsPlugin_Click");
+				int nuyen = character.Nuyen;
+
+				FormHost.Click(form, "tsGearAddAsPlugin_Click");
+
+				Assert.Equal(3, answered);
+				Assert.Single(glasses.Children);
+				Assert.Equal(nuyen, character.Nuyen);
+			}, dialog => answered < 3 && (answered == 0 ? Glasses : Smartlink)(dialog, new Choice())
+				&& ++answered > 0,
+			character =>
+			{
+				character.Nuyen = 10000;
+				character.Options.EnforceCapacity = true;
+			});
+			Assert.Contains(Title("Message_CapacityReached"),
+				Assert.Single(result.DialogTexts, text => !text.EndsWith("-> answered")));
+		}
+
 		// More of the selected ammunition joins that stack, not the first of its kind.
 		[Fact]
 		public void MoreOfTheSelectedStack()
