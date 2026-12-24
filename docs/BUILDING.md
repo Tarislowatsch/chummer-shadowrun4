@@ -528,9 +528,11 @@ job is not a required check.
   share the changed lines, and `mutation tests` turns their reports into one
   summary. The matrix in `ci.yml` is the only source of the count. A run of
   changed lines is cut only after the closing brace of a member: a mutant that
-  crosses a span would be lost. One long member therefore stays in one part. A
-  part that hits the time limit has no report. The summary then lists its lines
-  as not tested, next to the results of the others.
+  crosses a span would be lost. The cut goes by indentation, so in
+  `SplitButton.cs`, which has no namespace, it can fall inside a member. One
+  long member stays in one part. A part that hits the time limit has no report.
+  The summary then lists its lines as not tested, next to the results of the
+  others.
 - **One mutant at a time.** Tests write `custom_*.xml` and `override_*.xml`
   into the output's `data` folder. Two test runs in parallel kill each other's
   mutants.
@@ -543,8 +545,8 @@ job is not a required check.
   Without that, every mutant would be switched off in those tests.
 - **Fixed cost.** Two to five minutes per part before the first mutant: Stryker
   builds the solution, runs the selected tests once and generates every mutant
-  of `Chummer.exe`, then filters them. Methods whose mutants do not compile (`CS0165`) are taken out
-  whole by Stryker's safe mode.
+  of `Chummer.exe`, then filters them. Methods whose mutants do not compile
+  (`CS0165`) are taken out whole by Stryker's safe mode.
 - **Reading survivors.** A survivor is not always a missing test: `break` in a
   search loop that finds at most one match changes nothing. Check each one by
   hand. The report lists them with line, mutator and replacement, and the

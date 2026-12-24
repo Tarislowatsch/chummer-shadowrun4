@@ -269,11 +269,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  # Runs without all parts too: the summary then names the untested lines.
+  # - runs without all parts too: the summary then names the untested lines
+  # - always(): GitHub marks a timed-out part as cancelled, not as failed
   mutation:
     name: mutation tests
     needs: mutants
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && !inputs.version }}
+    if: always() && github.event_name == 'pull_request' && !inputs.version
     runs-on: ubuntu-latest
 
     steps:
