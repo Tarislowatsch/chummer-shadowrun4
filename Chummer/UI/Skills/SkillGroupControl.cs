@@ -14,6 +14,7 @@ namespace Chummer
 		private SkillGroup _objSkillGroup;
 		private readonly bool _blnCareer = false;
 		private bool _blnIsEnabled = true;
+		private bool _blnShownBroken = false;
 
         // GroupRatingChanged Event.
         public event GroupRatingChangedHandler GroupRatingChanged;
@@ -85,6 +86,7 @@ namespace Chummer
 			set
 			{
 				_objSkillGroup = value;
+				_blnShownBroken = value.Broken;
 			}
 		}
 
@@ -175,6 +177,7 @@ namespace Chummer
 			set
 			{
 				_objSkillGroup.Broken = value;
+				_blnShownBroken = value;
 
 				if (value)
 				{
@@ -186,6 +189,17 @@ namespace Chummer
 					IsEnabled = true;
 				}
 			}
+		}
+
+		// Only a change of Broken enables: a trait can keep a whole group disabled.
+		public void ShowGroup()
+		{
+			if (_blnShownBroken != _objSkillGroup.Broken)
+			{
+				_blnShownBroken = _objSkillGroup.Broken;
+				IsEnabled = !_objSkillGroup.Broken;
+			}
+			GroupRating = _objSkillGroup.Rating;
 		}
 
 		/// <summary>

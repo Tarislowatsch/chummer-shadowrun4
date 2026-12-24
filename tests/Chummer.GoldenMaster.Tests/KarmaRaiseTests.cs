@@ -657,7 +657,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// The control asks for karma only when its combo box loses focus.
-		private static void Specialize(SkillControl skill, string specialization)
+		internal static void Specialize(SkillControl skill, string specialization)
 		{
 			FormHost.Click(skill, "cmdChangeSpec_Click");
 			FormHost.ControlField<ComboBox>(skill, "cboSpec").Text = specialization;
