@@ -610,10 +610,6 @@ namespace Chummer.GoldenMaster.Tests
 			character => character.Nuyen = 10000);
 		}
 
-		// These reopen another handler's dialog after a refusal.
-		private static readonly string[] ReopensAnother = { "WeaponUnderbarrel", "VehicleUnderbarrel",
-			"CyberwareGearPlugin", "WeaponAccessoryGearPlugin", "VehicleWeaponAccessoryGearPlugin" };
-
 		// The nexus dialogs have no button for another item, cyberware for a vehicle ignores it.
 		public static IEnumerable<object[]> AddAgainCases()
 		{
@@ -631,7 +627,7 @@ namespace Chummer.GoldenMaster.Tests
 			answers.Add(dialog => purchase.Step.Pick(dialog, new Choice { AddAgain = true }));
 			answers.Add(dialog => purchase.Step.Pick(dialog, new Choice { Free = true }));
 			int answered = 0;
-			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
 				foreach (Step step in purchase.Setup)
 					Run(form, character, step);
@@ -639,10 +635,12 @@ namespace Chummer.GoldenMaster.Tests
 
 				Run(form, character, purchase.Step);
 
-				int added = ReopensAnother.Contains(name) ? 0 : 1;
-				Assert.Equal(before + added, purchase.Items(character).Count());
+				Assert.Equal(answers.Count, answered);
+				Assert.Equal(before + 1, purchase.Items(character).Count());
 			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0,
 			character => character.Nuyen = 0);
+			Assert.Contains(Title("Message_NotEnoughNuyen"),
+				Assert.Single(result.DialogTexts, text => !text.EndsWith("-> answered")));
 		}
 
 		// The retrofit replaces the obsolescence.

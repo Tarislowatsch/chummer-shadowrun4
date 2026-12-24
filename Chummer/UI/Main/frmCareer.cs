@@ -9782,7 +9782,7 @@ namespace Chummer
 				NuyenExpenseType.AddVehicleWeapon, objWeapon.InternalId))
 			{
 				if (frmPickWeapon.AddAgain)
-					cmdAddWeapon_Click(sender, e);
+					tsVehicleAddUnderbarrelWeapon_Click(sender, e);
 				return;
 			}
 
@@ -12042,7 +12042,7 @@ namespace Chummer
 				NuyenExpenseType.AddWeapon, objWeapon.InternalId))
 			{
 				if (frmPickWeapon.AddAgain)
-					cmdAddWeapon_Click(sender, e);
+					tsWeaponAddUnderbarrel_Click(sender, e);
 				return;
 			}
 
@@ -15430,7 +15430,7 @@ namespace Chummer
 			{
 				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
 				if (frmPickGear.AddAgain)
-					tsVehicleSensorAddAsPlugin_Click(sender, e);
+					tsCyberwareGearMenuAddAsPlugin_Click(sender, e);
 				return;
 			}
 
@@ -15665,7 +15665,7 @@ namespace Chummer
 			{
 				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
 				if (frmPickGear.AddAgain)
-					tsVehicleSensorAddAsPlugin_Click(sender, e);
+					tsWeaponAccessoryGearMenuAddAsPlugin_Click(sender, e);
 				return;
 			}
 
@@ -15905,7 +15905,7 @@ namespace Chummer
 			{
 				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
 				if (frmPickGear.AddAgain)
-					tsVehicleSensorAddAsPlugin_Click(sender, e);
+					tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click(sender, e);
 				return;
 			}
 
