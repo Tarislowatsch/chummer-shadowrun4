@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections;
-using System.Windows.Forms;
-
-namespace Chummer
+﻿namespace Chummer
 {
 	/// <summary>
 	/// ListItem class to make populating a DropDownList from a DataSource easier.
