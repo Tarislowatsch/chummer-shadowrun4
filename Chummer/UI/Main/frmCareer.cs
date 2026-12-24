@@ -3692,10 +3692,7 @@ namespace Chummer
 
 			_objCharacter.GetAttribute(strAttribute).Value += 1;
 			if (strAttribute == "MAG")
-			{
-				ShowMagicianMaximum();
 				_objCharacter.FollowFreeSpiritMaxima();
-			}
 
 			UpdateCharacterInfo();
 
@@ -3791,11 +3788,6 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
-		}
-
-		private void ShowMagicianMaximum()
-		{
-			nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
 		}
 
 		// A saved grouped skill can lack its group: the question names the group as saved then.
@@ -12414,12 +12406,7 @@ namespace Chummer
 
 			switch (objUndo.KarmaType)
 			{
-				case KarmaExpenseType.ImproveAttribute:
-					if (objUndo.ObjectId == "MAG")
-						ShowMagicianMaximum();
-					break;
 				case KarmaExpenseType.ImproveInitiateGrade:
-					lblInitiateGrade.Text = (_objCharacter.MAGEnabled ? _objCharacter.InitiateGrade : _objCharacter.SubmersionGrade).ToString();
 					UpdateInitiationGradeList();
 					break;
 				case KarmaExpenseType.ImproveMartialArt:

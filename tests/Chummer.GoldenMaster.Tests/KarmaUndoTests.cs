@@ -59,6 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			int grade = 0;
 			int maximum = 0;
+			string[] grades = null;
 			Undo(fixture, character =>
 			{
 				if (!fromScratch)
@@ -72,13 +73,17 @@ namespace Chummer.GoldenMaster.Tests
 				Character character = FormHost.ControlField<Character>(form, "_objCharacter");
 				grade = Grade(character);
 				maximum = Maximum(character);
+				grades = Grades(form);
 				FormHost.Click(form, "cmdImproveInitiation_Click");
+				Assert.Equal(grades.Length + 1, Grades(form).Length);
 				Assert.Equal(grade + 1, Grade(character));
 				Assert.Equal(maximum + 1, Maximum(character));
 			}, (form, character) =>
 			{
 				Assert.Equal(grade, Grade(character));
 				Assert.Equal(maximum, Maximum(character));
+				Assert.Equal(grades, Grades(form));
+				Assert.Equal(grade.ToString(), FormHost.ControlField<Label>(form, "lblInitiateGrade").Text);
 			});
 		}
 
@@ -103,15 +108,20 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AnUndoneGradeLowersAnEchoThatFollowsIt()
 		{
+			Metamagic biowire = null;
 			Undo(Technomancer, character =>
 			{
 				XmlNode echo = Data("echoes.xml", "/chummer/echoes/echo", "Biowire");
-				Metamagic biowire = new Metamagic(character);
+				biowire = new Metamagic(character);
 				biowire.Create(echo, character, new TreeNode(), Improvement.ImprovementSource.Echo);
 				character.Metamagics.Add(biowire);
+				character.Metamagics.Add(WithoutBonus(character));
 				Follow(character, biowire);
-			}, form => FormHost.Click(form, "cmdImproveInitiation_Click"),
-			(form, character) => { });
+			}, form =>
+			{
+				FormHost.Click(form, "cmdImproveInitiation_Click");
+				AssertFollows(Of(form), biowire);
+			}, (form, character) => AssertFollows(character, biowire));
 		}
 
 		// Its natural weapon goes with it.
@@ -130,6 +140,21 @@ namespace Chummer.GoldenMaster.Tests
 					Assert.Equal(weapons, character.Weapons.Select(weapon => weapon.Name));
 				}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
 					() => Choose(dialog, "lstQualities", "Goring Horns")));
+		}
+
+		[Fact]
+		public void AnUndoneQualityTakesItsBonusAlong()
+		{
+			Undo(Magician, character => { }, form =>
+			{
+				FormHost.Click(form, "cmdAddQuality_Click");
+				Quality added = Of(form).Qualities.Last();
+				Assert.Equal("Toughness", added.Name);
+				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == added.InternalId);
+			}, (form, character) =>
+				Assert.DoesNotContain("Toughness", character.Qualities.Select(quality => quality.Name)),
+			dialog => FormHost.Confirm<frmSelectQuality>(dialog,
+				() => Choose(dialog, "lstQualities", "Toughness")));
 		}
 
 		// Rituals hang on the last node of the tree.
@@ -167,18 +192,24 @@ namespace Chummer.GoldenMaster.Tests
 				() => Choose(dialog, "lstMartialArts", "Arnis De Mano")));
 		}
 
-		[Fact]
-		public void AnUndoneMartialArtRaiseDropsBack()
+		// The label shows the selected art only.
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AnUndoneMartialArtRaiseDropsBack(bool selected)
 		{
 			Undo(Magician, character => AddMartialArt(character, 1), form =>
 			{
 				Pick(form, "treMartialArts", "Arnis De Mano");
 				FormHost.Click(form, "cmdImproveMartialArtsRating_Click");
 				Assert.Equal(2, Of(form).MartialArts.Single().Rating);
+				if (!selected)
+					FormHost.ControlField<TreeView>(form, "treMartialArts").SelectedNode = null;
 			}, (form, character) =>
 			{
 				Assert.Equal(1, character.MartialArts.Single().Rating);
-				Assert.Equal("1", FormHost.ControlField<Label>(form, "lblMartialArtsRating").Text);
+				Assert.Equal(selected ? "1" : "2",
+					FormHost.ControlField<Label>(form, "lblMartialArtsRating").Text);
 			});
 		}
 
@@ -252,6 +283,57 @@ namespace Chummer.GoldenMaster.Tests
 					() => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test"));
 		}
 
+		// Without a form: there, unchecking the node unbinds as well.
+		[Fact]
+		public void TheDomainAloneFreesAFocus()
+		{
+			Character character = Fixtures.Load(Magician, new RecordingMugshotStore());
+			Gear focus = AddFocus(character);
+			string[] before = Improvements(character);
+			int foci = character.Foci.Count;
+			character.Foci.Add(new Focus { GearId = focus.InternalId, Rating = 1 });
+			focus.Bonded = true;
+			ImprovementManager manager = new ImprovementManager(character);
+			manager.CreateImprovements(Improvement.ImprovementSource.Gear, focus.InternalId, focus.Bonus, false, 1, focus.Name);
+			manager.Commit();
+			Assert.NotEqual(before, Improvements(character));
+			ExpenseLogEntry entry = new ExpenseLogEntry { Undo = new ExpenseUndo() };
+			entry.Undo.CreateKarma(KarmaExpenseType.BindFocus, focus.InternalId);
+
+			KarmaUndo.TakeBack(character, manager, entry);
+
+			Assert.False(focus.Bonded);
+			Assert.Equal(foci, character.Foci.Count);
+			Assert.Equal(before, Improvements(character));
+		}
+
+		// Unchecked by hand, the binding is lost without a refund.
+		[Fact]
+		public void AnUncheckedFocusIsFreed()
+		{
+			Gear focus = null;
+			FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				string[] before = Improvements(character);
+				int foci = character.Foci.Count;
+				Node(form, "treFoci", focus.InternalId).Checked = true;
+				Assert.True(focus.Bonded);
+				int karma = character.Karma;
+
+				Node(form, "treFoci", focus.InternalId).Checked = false;
+
+				Assert.False(focus.Bonded);
+				Assert.Equal(foci, character.Foci.Count);
+				Assert.Equal(before, Improvements(character));
+				Assert.Equal(karma, character.Karma);
+			}, dialog => false, character =>
+			{
+				character.Options.ConfirmKarmaExpense = false;
+				character.Karma = Karma;
+				focus = AddFocus(character);
+			}, new[] { FormHost.IDYES });
+		}
+
 		// Unbinding takes the bonus: the undo leaves the gear itself.
 		[Fact]
 		public void AnUndoneBindingFreesTheFocus()
@@ -260,10 +342,7 @@ namespace Chummer.GoldenMaster.Tests
 			int foci = 0;
 			Undo(Magician, character =>
 			{
-				focus = new Gear(character);
-				focus.Create(Data("gear.xml", "/chummer/gears/gear", "Power Focus"), character,
-					new TreeNode(), 1, new List<Weapon>(), new List<TreeNode>(), "", false, false, false);
-				character.Gear.Add(focus);
+				focus = AddFocus(character);
 				foci = character.Foci.Count;
 			}, form =>
 			{
@@ -412,6 +491,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(before, Improvements(character));
 				Assert.Equal(trees, Trees(form));
 				check(form, character);
+				Assert.False(FormHost.ControlField<bool>(form, "_blnSkipRefresh"));
 			}, answer ?? (dialog => false),
 			character =>
 			{
@@ -422,6 +502,8 @@ namespace Chummer.GoldenMaster.Tests
 
 			string undo = LanguageManager.Instance.GetString("MessageTitle_UndoExpense");
 			Assert.Single(result.DialogTitles, undo);
+			// The undo itself asks nothing else.
+			Assert.Equal(undo, result.DialogTitles.Last());
 		}
 
 		private static Character Of(Form form)
@@ -441,6 +523,37 @@ namespace Chummer.GoldenMaster.Tests
 			manager.CreateImprovements(echo.SourceType, echo.InternalId, echo.Bonus, false,
 				Grade(character), echo.DisplayNameShort);
 			manager.Commit();
+		}
+
+		// The follower's bonus is the grade itself.
+		internal static void AssertFollows(Character character, Metamagic follower)
+		{
+			Improvement granted = character.Improvements.Single(entry => entry.SourceName == follower.InternalId);
+			Assert.Equal(follower.SourceType, granted.ImproveSource);
+			Assert.Equal(Grade(character), granted.Value);
+		}
+
+		internal static Metamagic WithoutBonus(Character character)
+		{
+			Metamagic echo = new Metamagic(character);
+			echo.Create(Data("echoes.xml", "/chummer/echoes/echo", "Blur"), character,
+				new TreeNode(), Improvement.ImprovementSource.Echo);
+			Assert.Null(echo.Bonus);
+			return echo;
+		}
+
+		private static Gear AddFocus(Character character)
+		{
+			Gear focus = new Gear(character);
+			focus.Create(Data("gear.xml", "/chummer/gears/gear", "Power Focus"), character,
+				new TreeNode(), 1, new List<Weapon>(), new List<TreeNode>(), "", false, false, false);
+			character.Gear.Add(focus);
+			return focus;
+		}
+
+		private static string[] Grades(Form form)
+		{
+			return FormHost.ControlField<ListBox>(form, "lstInitiation").Items.Cast<string>().ToArray();
 		}
 
 		internal static void AddMartialArt(Character character, int rating)

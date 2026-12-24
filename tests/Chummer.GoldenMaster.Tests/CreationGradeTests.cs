@@ -29,11 +29,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(grade + 1, KarmaUndoTests.Grade(character));
 				Assert.Equal(maximum + 1, KarmaUndoTests.Maximum(character));
 				Assert.Equal((grade + 1).ToString(), FormHost.ControlField<Label>(form, "lblInitiateGrade").Text);
-				Improvement[] granted = character.Improvements
-					.Where(entry => entry.SourceName == follower.InternalId).ToArray();
-				Assert.NotEmpty(granted);
-				Assert.All(granted, entry => Assert.Equal(follower.SourceType, entry.ImproveSource));
-				Assert.NotEqual(before, KarmaUndoTests.Improvements(character));
+				KarmaUndoTests.AssertFollows(character, follower);
 
 				FormHost.Click(form, "cmdReduceInitiation_Click");
 
@@ -55,6 +51,7 @@ namespace Chummer.GoldenMaster.Tests
 					new TreeNode(), magic ? Improvement.ImprovementSource.Metamagic : Improvement.ImprovementSource.Echo);
 				character.Metamagics.Clear();
 				character.Metamagics.Add(follower);
+				character.Metamagics.Add(KarmaUndoTests.WithoutBonus(character));
 				KarmaUndoTests.Follow(character, follower);
 			});
 		}
