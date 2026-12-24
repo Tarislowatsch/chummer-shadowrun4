@@ -9796,6 +9796,9 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+
+			if (frmPickWeapon.AddAgain)
+				tsVehicleAddUnderbarrelWeapon_Click(sender, e);
 		}
 
 		private void tsVehicleAddWeaponAccessoryAlt_Click(object sender, EventArgs e)
@@ -12058,6 +12061,9 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+
+			if (frmPickWeapon.AddAgain)
+				tsWeaponAddUnderbarrel_Click(sender, e);
 		}
 
 		private void tsAddComplexFormOption_Click(object sender, EventArgs e)
@@ -14770,6 +14776,8 @@ namespace Chummer
 			if (!frmPickCyberware.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleCyberware") + " " + objCyberware.DisplayNameShort,
 				NuyenExpenseType.AddVehicleModCyberware, objCyberware.InternalId))
 			{
+				if (frmPickCyberware.AddAgain)
+					tsVehicleAddCyberware_Click(sender, e);
 				return;
 			}
 

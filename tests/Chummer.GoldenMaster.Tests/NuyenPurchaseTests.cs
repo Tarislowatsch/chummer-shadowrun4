@@ -610,11 +610,11 @@ namespace Chummer.GoldenMaster.Tests
 			character => character.Nuyen = 10000);
 		}
 
-		// The nexus dialogs have no button for another item, cyberware for a vehicle ignores it.
+		// The nexus dialogs have no button for another item.
 		public static IEnumerable<object[]> AddAgainCases()
 		{
-			return Purchases.Where(row => row.Value.Items != null && !row.Key.EndsWith("Nexus")
-				&& row.Key != "VehicleCyberware").Select(row => new object[] { row.Key });
+			return Purchases.Where(row => row.Value.Items != null && !row.Key.EndsWith("Nexus"))
+				.Select(row => new object[] { row.Key });
 		}
 
 		// Refused for lack of nuyen, the dialog comes back: the second pick is free.
@@ -641,6 +641,32 @@ namespace Chummer.GoldenMaster.Tests
 			character => character.Nuyen = 0);
 			Assert.Contains(Title("Message_NotEnoughNuyen"),
 				Assert.Single(result.DialogTexts, text => !text.EndsWith("-> answered")));
+		}
+
+		// Both weapons go under the one chosen first, not under each other.
+		[Theory]
+		[InlineData("Career", "WeaponUnderbarrel")]
+		[InlineData("Career", "VehicleUnderbarrel")]
+		[InlineData("Creation", "WeaponUnderbarrel")]
+		[InlineData("Creation", "VehicleUnderbarrel")]
+		public void AnotherUnderbarrelWeapon(string mode, string name)
+		{
+			Purchase purchase = Purchases[name];
+			List<Func<Form, bool>> answers = Answers(purchase.Setup);
+			answers.Add(dialog => purchase.Step.Pick(dialog, new Choice { Free = true, AddAgain = true }));
+			answers.Add(dialog => purchase.Step.Pick(dialog, new Choice { Free = true }));
+			int answered = 0;
+			FormHost.Shared.OpenChecked(mode == "Career" ? Career : Creation, (form, character) =>
+			{
+				foreach (Step step in purchase.Setup)
+					Run(form, character, step);
+				int before = purchase.Items(character).Count();
+
+				Run(form, character, purchase.Step);
+
+				Assert.Equal(answers.Count, answered);
+				Assert.Equal(before + 2, purchase.Items(character).Count());
+			}, dialog => answered < answers.Count && answers[answered](dialog) && ++answered > 0);
 		}
 
 		// The retrofit replaces the obsolescence.

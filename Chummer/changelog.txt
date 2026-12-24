@@ -1,6 +1,7 @@
 Unreleased
 - in career mode, gear bought for a vehicle, cyberware or a weapon accessory now costs the markup its dialog shows; it was charged without it
-- in career mode, Add & More after a purchase refused for lack of Nuyen now reopens the same dialog for underbarrel weapons and for plugins of gear in cyberware and weapon accessories
+- in career mode, Add & More after a purchase refused for lack of Nuyen now reopens the same dialog for underbarrel weapons, for cyberware in a vehicle and for plugins of gear in cyberware and weapon accessories
+- Add & More now asks for the next weapon after an underbarrel weapon was added; it closed the dialog like OK
 - a hacked program added as a plugin to gear in armor costs a tenth, like everywhere else; it cost the full price
 - gear that is no program is no longer bought hacked when the hacked box was ticked for a program picked before
 - data: the paragon category Disonance is now spelled Dissonance, which changes the sourceid keys of Abort, Disinformation, Jormungand, Nemesis, Noise, Snuff and Tiamat
