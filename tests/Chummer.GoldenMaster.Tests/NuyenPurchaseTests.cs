@@ -603,6 +603,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - known defect: the undo looks for the second box, which is in no vehicle
 		[Theory]
 		[InlineData("Career", "Vehicle", 0)]
+		[InlineData("Career", "Armor", Rounds)]
 		[InlineData("Creation", "Vehicle", 0)]
 		[InlineData("Creation", "Armor", 0)]
 		public void AmmunitionJoinsAStack(string mode, string place, int undone)
@@ -650,42 +651,31 @@ namespace Chummer.GoldenMaster.Tests
 			character => character.Nuyen = 10000, new[] { FormHost.IDYES });
 		}
 
+		// Gear joins the first of its kind, plugins or not.
+		[Theory]
+		[InlineData("Glasses", "Vision Enhancers", 1, "Tinted", true)]
+		[InlineData("Goggles", "Vision Enhancers", 1, "Tinted", false)]
+		[InlineData("Glasses", "Commlink", 1, "Tinted", false)]
+		[InlineData("Glasses", "Vision Enhancers", 2, "Tinted", false)]
+		[InlineData("Glasses", "Vision Enhancers", 1, "", false)]
+		public void AStackIsOfOneKind(string name, string category, int rating, string extra, bool joins)
+		{
+			Func<string, string, int, string, Gear> make = (n, c, r, e) =>
+				new Gear(new Character()) { Name = n, Category = c, MaxRating = 6, Rating = r, Extra = e };
+			Gear other = make("Contacts", "Vision Enhancers", 1, "Tinted");
+			Gear stack = make("Glasses", "Vision Enhancers", 1, "Tinted");
+			stack.Children.Add(make("Smartlink", "Vision Enhancements", 0, ""));
+			Gear later = make("Glasses", "Vision Enhancers", 1, "Tinted");
+
+			Gear found = make(name, category, rating, extra).FindStack(new[] { other, stack, later });
+
+			Assert.Same(joins ? stack : null, found);
+		}
+
 		private static string NodeText(Form form, Gear gear)
 		{
 			return Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
 				.Single(node => gear.InternalId.Equals(node.Tag)).Text;
-		}
-
-		// - ammunition bought for armor joins the character's own stack, and so does the undo's id
-		// - known defect: selecting the stack in the armor tree throws after the booking
-		[Fact]
-		public void AmmunitionForArmor()
-		{
-			List<Func<Form, bool>> answers = Answers(ArmorGear);
-			answers.Insert(0, dialog => Ammo(dialog, new Choice { Quantity = Rounds }));
-			answers.Add(answers[0]);
-			int answered = 0;
-			FormHost.Shared.OpenChecked(Career, (form, character) =>
-			{
-				FormHost.Click(form, "cmdAddGear_Click");
-				Gear stack = character.Gear.Last();
-				foreach (Step step in ArmorGear)
-					Run(form, character, step);
-
-				TargetInvocationException error = Assert.Throws<TargetInvocationException>(
-					() => FormHost.Click(form, "tsArmorGearAddAsPlugin_Click"));
-
-				Assert.IsType<NullReferenceException>(error.InnerException);
-				Assert.Equal(answers.Count, answered);
-				Assert.Empty(character.Armor.Last().Gear.Last().Children);
-				Assert.Equal(2 * Rounds, stack.Quantity);
-				ExpenseUndo undo = character.ExpenseEntries.Last().Undo;
-				Assert.Equal(NuyenExpenseType.AddArmorGear, undo.NuyenType);
-				Assert.Equal(stack.InternalId, undo.ObjectId);
-				Assert.Equal(Rounds, undo.Qty);
-			}, dialog => FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { })
-				|| answered < answers.Count && answers[answered](dialog) && ++answered > 0,
-			character => character.Nuyen = 10000);
 		}
 
 		// The nexus dialogs have no button for another item.

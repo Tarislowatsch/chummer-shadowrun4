@@ -16662,36 +16662,29 @@ namespace Chummer
 				treWeapons.Nodes[0].Expand();
 			}
 
-			bool blnMatchFound = false;
 			// If this is Ammunition, see if the character already has it on them.
+			Gear objStackWith = null;
 			if (objNewGear.Category == "Ammunition")
+				objStackWith = objNewGear.FindStack(_objCharacter.Gear);
+
+			if (objStackWith != null)
 			{
-				foreach (Gear objCharacterGear in _objCharacter.Gear)
+				// A match was found, so increase the quantity instead.
+				objStackWith.Quantity += objNewGear.Quantity;
+
+				foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
 				{
-					if (objCharacterGear.Name == objNewGear.Name && objCharacterGear.Category == objNewGear.Category && objCharacterGear.Rating == objNewGear.Rating && objCharacterGear.Extra == objNewGear.Extra)
+					if (objStackWith.InternalId == objGearNode.Tag.ToString())
 					{
-						// A match was found, so increase the quantity instead.
-						objCharacterGear.Quantity += objNewGear.Quantity;
-						blnMatchFound = true;
-
-						foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
-						{
-							if (objCharacterGear.InternalId == objGearNode.Tag.ToString())
-							{
-								objGearNode.Text = objCharacterGear.DisplayName;
-								treGear.SelectedNode = objGearNode;
-								break;
-							}
-						}
-
+						objGearNode.Text = objStackWith.DisplayName;
+						treGear.SelectedNode = objGearNode;
 						break;
 					}
 				}
 			}
-
-			// Add the Gear.
-			if (!blnMatchFound)
+			else
 			{
+				// Add the Gear.
 				if (objSelectedGear.Name == string.Empty)
 				{
 					objNode.ContextMenuStrip = cmsArmorGear;
