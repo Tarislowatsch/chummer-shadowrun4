@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using System.Xml;
-using System.Xml.XPath;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -381,18 +380,32 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// - pinned as it is: the category and the book filter are joined by two "and"
-		// - the shipped settings turn the option on, which puts a filter between them
-		[Fact]
-		public void ASpellOfACategoryThrowsWithoutExtendedDetection()
+		// - the shipped settings turn the option on, which hides the extended spells
+		// - without it the list has them as spells of their own
+		[Theory]
+		[InlineData("Detection", true, false)]
+		[InlineData("Detection", false, true)]
+		[InlineData("", true, false)]
+		[InlineData("", false, true)]
+		public void TheExtendedSpellsFollowTheOption(string category, bool option, bool listed)
 		{
-			Assert.Throws<XPathException>(() => Run("spell", CancelIfLeftOpen, () =>
+			string[] spells = null;
+			Run("spell", dialog =>
+			{
+				dialog.BeginInvoke((Action)(() => spells = FormHost.Nodes(
+					FormHost.ControlField<TreeView>(dialog, "treSpells").Nodes)
+					.Select(node => (string)node.Tag).ToArray()));
+				return CancelIfLeftOpen(dialog);
+			}, () =>
 			{
 				Character character = NewCharacter();
-				character.Options.ExtendAnyDetectionSpell = false;
-				Create(new ImprovementManager(character), "<selectspell category=\"Combat\" />");
+				character.Options.ExtendAnyDetectionSpell = option;
+				Create(new ImprovementManager(character), category == "" ? "<selectspell />"
+					: "<selectspell category=\"" + category + "\" />");
 				return null;
-			}));
+			});
+			Assert.Contains("Detect Enemies", spells);
+			Assert.Equal(listed, spells.Any(name => name.Contains(", Extended")));
 		}
 
 		// The user may want to enter another item.

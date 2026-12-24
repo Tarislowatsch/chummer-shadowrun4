@@ -1,4 +1,5 @@
 Unreleased
+- buying a spell formula such as Combat Formulae no longer crashes when the option to extend any Detection spell is off
 - in career mode, gear bought for a vehicle, cyberware or a weapon accessory now costs the markup its dialog shows; it was charged without it
 - in career mode, Add & More after a purchase refused for lack of Nuyen now reopens the same dialog for underbarrel weapons, for cyberware in a vehicle and for plugins of gear in cyberware and weapon accessories
 - Add & More now asks for the next weapon after an underbarrel weapon was added; it closed the dialog like OK
