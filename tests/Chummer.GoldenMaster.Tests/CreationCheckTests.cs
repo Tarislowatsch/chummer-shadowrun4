@@ -30,6 +30,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "avail 13R", character => FinishProbe.Put(character, "Gear", "13R") },
 			{ "avail 13F", character => FinishProbe.Put(character, "Gear", "13F") },
 			{ "loose surcharge", character => FinishProbe.Put(character, "Gear", "+13R") },
+			{ "loose surcharge with a part", character =>
+				FinishProbe.Add(character, FinishProbe.Put(character, "Gear", "+12R"), "Gear", avail: "+1") },
 			{ "surcharge", character => FinishProbe.Put(character, "Weapon/Accessory/Gear", "+13R") },
 			{ "built in", character => FinishProbe.Put(character, "Weapon/WeaponMod", "13R", included: true) },
 			{ "two items", character => { FinishProbe.Put(character, "Armor", "13", "A"); FinishProbe.Put(character, "Armor", "20", "B"); } },
@@ -106,6 +108,7 @@ avail 13: Availability 1 of 12 Item
 avail 13R: Availability 1 of 12 Item
 avail 13F: Availability 1 of 12 Item
 loose surcharge: Availability 1 of 12 Item
+loose surcharge with a part: Availability 1 of 12 Item
 surcharge: passed
 built in: passed
 two items: Availability 2 of 12 A B

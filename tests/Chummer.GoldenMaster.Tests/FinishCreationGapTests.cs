@@ -134,10 +134,12 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 			{
 				int change = confirmed ? -20 : 0;
 				expected = (character.BuildPoints + change) + ", "
-					+ (new BuildPointCalculator(character).Calculate().Remaining + change) + ", unsaved " + confirmed;
+					+ (new BuildPointCalculator(character).Calculate().Remaining + change)
+					+ ", unsaved " + confirmed + ", starred " + confirmed;
 				FormHost.Click(form, "mnuSpecialBPAvailLimit_Click");
 				seen = FormHost.ControlField<ToolStripItem>(form, "tssBP").Text + ", "
-					+ FormHost.ControlField<ToolStripItem>(form, "tssBPRemain").Text + ", unsaved " + FormHost.IsDirty(form);
+					+ FormHost.ControlField<ToolStripItem>(form, "tssBPRemain").Text
+					+ ", unsaved " + FormHost.IsDirty(form) + ", starred " + form.Text.EndsWith("*");
 			}, dialog => confirmed && LowerBudget(dialog));
 
 			Assert.Equal(expected, seen);
@@ -256,6 +258,20 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 			Assert.Equal("Karma 77, Nuyen 88, lifestyles 0, backup False", chosen);
 			Assert.True(File.Exists(Backup));
 			Assert.Equal("Starting Nuyen", Title(outcome.Dialogs.Last()));
+		}
+
+		// Without the tick on Created only the file dialog is left to cancel.
+		[Fact]
+		public void CancelInTheFileDialogSavesNothing()
+		{
+			string name = "";
+			FinishProbe.Outcome outcome = FinishProbe.Finish(character => character.FileName = SaveFile,
+				form => FormHost.Click(form, "mnuFileSaveAs_Click"), new[] { FormHost.IDCANCEL },
+				(form, character) => name = character.FileName);
+
+			Assert.Equal("a file name", Title(Assert.Single(outcome.Dialogs)));
+			Assert.Equal(SaveFile, name);
+			Assert.False(File.Exists(SaveFile));
 		}
 
 		private static void SetLeftovers(Character character)
