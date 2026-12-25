@@ -1,0 +1,194 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+using Xunit;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// - known gaps of finishing a character in creation, pinned as they are
+	// - refused saves are no gap: they share the setup
+	// - small on purpose: the mutation job runs a changed class once per mutant
+	[Collection(AppHost.Collection)]
+	public class FinishCreationGapTests : FinishTestBase
+	{
+		private static readonly string Backup = BackupOf("FinishCreationGapTests");
+
+		private static readonly string SaveFile = Path.Combine(AppHost.AppDirectory, "FinishCreationGapTests.chum");
+
+		public FinishCreationGapTests() : base(Backup, SaveFile)
+		{
+		}
+
+		// Each place holds an item above the limit.
+		[Fact]
+		public void ItemsAboveTheAvailabilityInRarePlaces()
+		{
+			string[] places =
+			{
+				"Weapon/Underbarrel", "Weapon/Underbarrel/WeaponMod",
+				"Weapon/Underbarrel/Accessory", "Weapon/Underbarrel/Accessory/Gear",
+				"Vehicle/VehicleMod/Weapon/Underbarrel", "Vehicle/VehicleMod/Weapon/Accessory/Gear",
+				"Vehicle/VehicleMod/Cyberware", "Vehicle/VehicleMod/Cyberware/Cyberware",
+				"Vehicle/VehicleMod/Cyberware/Gear",
+				"Vehicle/Weapon", "Vehicle/Weapon/WeaponMod",
+				"Vehicle/Weapon/Accessory", "Vehicle/Weapon/Underbarrel",
+			};
+			Dictionary<string, Action<Character>> cases = places.ToDictionary(place => place, place =>
+				(Action<Character>)(character => FinishProbe.Put(character, place, "13R")));
+			cases.Add("built-in underbarrel", character =>
+				FinishProbe.Put(character, "Weapon/Underbarrel", "13R", included: true));
+			cases.Add("plugin of a loose surcharge", character =>
+			{
+				FinishProbe.Put(character, "Gear/Gear/Gear", "13R");
+				character.Gear[0].Children[0].Avail = "+1";
+			});
+
+			FinishProbe.AssertComplaints(@"
+Weapon/Underbarrel:
+Weapon/Underbarrel/WeaponMod:
+Weapon/Underbarrel/Accessory:
+Weapon/Underbarrel/Accessory/Gear:
+Vehicle/VehicleMod/Weapon/Underbarrel:
+Vehicle/VehicleMod/Weapon/Accessory/Gear:
+Vehicle/VehicleMod/Cyberware:
+Vehicle/VehicleMod/Cyberware/Cyberware:
+Vehicle/VehicleMod/Cyberware/Gear:
+Vehicle/Weapon:
+Vehicle/Weapon/WeaponMod:
+Vehicle/Weapon/Accessory:
+Vehicle/Weapon/Underbarrel:
+built-in underbarrel:
+plugin of a loose surcharge:", cases);
+		}
+
+		[Fact]
+		public void EnemiesAndNegativeQualities()
+		{
+			FinishProbe.AssertComplaints(@"
+25 BP of enemies:
+26 BP of enemies:
+35 BP together:
+36 BP together:
+36 BP of qualities:
+both:", new Dictionary<string, Action<Character>>
+			{
+				{ "25 BP of enemies", character => AddEnemies(character, 25, 0) },
+				{ "26 BP of enemies", character => AddEnemies(character, 26, 0) },
+				{ "35 BP together", character => AddEnemies(character, 10, 25) },
+				{ "36 BP together", character => AddEnemies(character, 10, 26) },
+				{ "36 BP of qualities", character => AddEnemies(character, 0, 36) },
+				{ "both", character => AddEnemies(character, 26, 36) },
+			});
+		}
+
+		[Fact]
+		public void EveryRuleBrokenAtOnce()
+		{
+			FinishProbe.AssertComplaints(@"
+BP: 2 BP over allotted limit; 100¥ over your Nuyen total; 0.01 over the Essence limit; No Technomancer Stream has been selected; above 12: Item; 1 items over their Capacity.
+Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the Essence limit; No Technomancer Stream has been selected; above 12: Item; 1 items over their Capacity.", new[] { CharacterBuildMethod.BP, CharacterBuildMethod.Karma }
+				.ToDictionary(method => method.ToString(), method => (Action<Character>)(character =>
+				{
+					NuyenBudgetTests.SetNuyen(character, method, -100);
+					FinishProbe.SetTechnomancer(character, "");
+					Cyberware ware = FinishProbe.AddEssenceCost(character, "6", "13R");
+					character.Options.EnforceCapacity = true;
+					((Cyberware)FinishProbe.Add(character, ware, "Cyberware")).Capacity = "[1]";
+					FinishProbe.SetRemainingPoints(character, -2);
+				})));
+		}
+
+		// The budget is changed in the menu while the form is open.
+		[Theory]
+		[InlineData(0, "points:")]
+		[InlineData(400, "points: 408 BP over allotted limit")]
+		public void ABudgetChangedInTheOpenForm(int before, string expected)
+		{
+			FinishProbe.AssertComplaints(expected, new Dictionary<string, Action<Character>>
+			{
+				{ "points", character =>
+				{
+					if (before == 0)
+						FinishProbe.SetRemainingPoints(character, -1);
+					else
+						character.BuildPoints = 0;
+				} },
+			}, character => character.BuildPoints = before);
+		}
+
+		// - keep: No to losing Karma, asked without the save around it
+		// - cancel: Cancel in the file dialog
+		// - broken: Yes to the first question, but a rule is broken
+		[Theory]
+		[InlineData("keep", "Karma 77, Nuyen 10, lifestyles 1, Stealth broken, backup True, "
+			+ "asked Extra Karma, Starting Nuyen")]
+		[InlineData("cancel", "Karma 5, Nuyen 10, lifestyles 1, Stealth broken, created True, ticked True, backup True, "
+			+ "asked Confirm Created Status, Extra Karma, Starting Nuyen, a file name")]
+		[InlineData("finish", "Karma 5, Nuyen 10, lifestyles 1, Stealth broken, created True, ticked True, backup True, "
+			+ "asked Confirm Created Status, Extra Karma, Starting Nuyen")]
+		[InlineData("decline", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, created False, ticked False, backup False, "
+			+ "saved False, asked Confirm Created Status")]
+		[InlineData("broken", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, created False, ticked False, backup False, "
+			+ "saved False, asked Confirm Created Status, Invalid Character")]
+		public void WhatFinishingLeaves(string answer, string expected)
+		{
+			string left = "";
+			bool refused = answer == "decline" || answer == "broken";
+			int[] buttons = answer == "keep" || answer == "decline"
+				? new[] { FormHost.IDNO } : new[] { FormHost.IDYES, FormHost.IDCANCEL };
+			FinishProbe.Outcome outcome = FinishProbe.Finish(character =>
+			{
+				character.Alias = "FinishCreationGapTests";
+				character.FileName = answer == "finish" || refused ? SaveFile : "";
+				character.Options.CreateBackupOnCareer = true;
+				character.Options.KarmaCarryover = 5;
+				character.Karma = 77;
+				character.Nuyen = 88;
+				character.BuildMethod = CharacterBuildMethod.Karma;
+				character.Skills.First(skill => skill.SkillGroup == "Stealth").Rating = 1;
+				FinishProbe.SetRemainingPoints(character, answer == "broken" ? -1 : 6);
+			}, form =>
+			{
+				FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked = true;
+				if (answer == "keep")
+					Assert.False(FinishProbe.Validate(form));
+				else if (answer == "finish")
+					Assert.True(((frmCreate)form).ConfirmSaveCreatedCharacter());
+				else
+					FormHost.Click(form, "mnuFileSave_Click");
+			}, buttons, (form, character) => left =
+				"Karma " + character.Karma + ", Nuyen " + character.Nuyen + ", lifestyles " + character.Lifestyles.Count
+				+ ", Stealth " + (character.SkillGroups.Single(group => group.Name == "Stealth").Broken ? "broken" : "whole")
+				+ (answer == "keep" ? "" : ", created " + character.Created
+				+ ", ticked " + FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked));
+
+			FinishProbe.AssertSame(expected, left + ", backup " + File.Exists(Backup)
+				+ (refused ? ", saved " + File.Exists(SaveFile) : "")
+				+ ", asked " + string.Join(", ", outcome.Dialogs.Select(Title)));
+		}
+
+		// Windows names the file dialog in its own language.
+		private static string Title(string dialog)
+		{
+			string title = dialog.Split('\'')[1];
+			return new[] { "Confirm Created Status", "Extra Karma", "Starting Nuyen", "Invalid Character" }.Contains(title)
+				? title : "a file name";
+		}
+
+		private static void AddEnemies(Character character, int enemies, int qualities)
+		{
+			// Two enemies: one alone gives at most 20 BP.
+			for (int left = enemies; left > 0; left -= 13)
+				character.Contacts.Add(new Contact(character)
+				{
+					EntityType = ContactType.Enemy, Connection = Math.Min(left, 13) - 1, Loyalty = 1,
+				});
+			if (qualities > 0)
+				character.Qualities.Add(new Quality(character)
+					{ Name = "Probe", Type = QualityType.Negative, BP = -qualities });
+			FinishProbe.SetRemainingPoints(character, 0);
+		}
+	}
+}
