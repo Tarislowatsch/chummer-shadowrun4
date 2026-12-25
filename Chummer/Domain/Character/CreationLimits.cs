@@ -117,7 +117,7 @@ namespace Chummer
 			if (intWanted < intLowest)
 			{
 				objMartialArt.Rating = intLowest;
-				enmLimit = intWanted < intAdvantages ? CreationLimit.MartialArtAdvantages : CreationLimit.MartialArtManeuvers;
+				enmLimit = intLowest <= intAdvantages ? CreationLimit.MartialArtAdvantages : CreationLimit.MartialArtManeuvers;
 			}
 
 			while (objMartialArt.Rating > intLowest && IsAboveQualityLimit(0))

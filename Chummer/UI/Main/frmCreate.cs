@@ -3767,7 +3767,6 @@ namespace Chummer
 			ShowLimit(enmLimit, objLimits);
 		}
 
-
 		private void nudMysticAdeptMAGMagician_ValueChanged(object sender, EventArgs e)
 		{
 			_objCharacter.MAGMagician = Convert.ToInt32(nudMysticAdeptMAGMagician.Value);

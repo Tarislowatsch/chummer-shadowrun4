@@ -308,6 +308,7 @@ Aikido 1 = 1", steps =>
 		[InlineData(4, 0, 6, 0, 1, "2 MartialArtManeuvers")]
 		[InlineData(4, 3, 6, 0, 2, "3 MartialArtAdvantages")]
 		[InlineData(4, 2, 8, 0, 2, "3 MartialArtManeuvers")]
+		[InlineData(4, 2, 8, 0, 1, "3 MartialArtManeuvers")]
 		[InlineData(2, 0, 12, 0, 1, "2 MartialArtManeuvers")]
 		[InlineData(2, 3, 0, 0, 1, "2 MartialArtAdvantages")]
 		[InlineData(1, 3, 0, 0, 2, "2 None")]
@@ -329,7 +330,6 @@ Aikido 1 = 1", steps =>
 			Assert.Equal(expected, art.Rating + " " + limit);
 		}
 
-		// The flag switches the handlers of other fields off while it is set.
 		[Fact]
 		public void ResonanceBoundsTheSelectedComplexForm()
 		{
@@ -337,12 +337,18 @@ Aikido 1 = 1", steps =>
 			{
 				TreeView tree = FormHost.ControlField<TreeView>(form, "treComplexForms");
 				tree.SelectedNode = tree.Nodes.Cast<TreeNode>().First(node => node.Nodes.Count > 0).Nodes[0];
-				character.TechPrograms.Single(program => program.InternalId == (string)tree.SelectedNode.Tag).MaxRating = 0;
+				TechProgram selected = character.TechPrograms.Single(program => program.InternalId == (string)tree.SelectedNode.Tag);
+				selected.MaxRating = 0;
+				NumericUpDown rating = FormHost.ControlField<NumericUpDown>(form, "nudComplexFormRating");
 
 				FormHost.ControlField<NumericUpDown>(form, "nudRES").Value = 2;
 
-				Assert.Equal(2, FormHost.ControlField<NumericUpDown>(form, "nudComplexFormRating").Maximum);
-				Assert.False(FormHost.ControlField<bool>(form, "_blnSkipRefresh"));
+				Assert.Equal(2, rating.Maximum);
+				foreach (int value in new[] { 1, 2, 1 })
+				{
+					rating.Value = value;
+					Assert.Equal(value, selected.Rating);
+				}
 			}, loaded: WithEqualAttributes);
 		}
 
