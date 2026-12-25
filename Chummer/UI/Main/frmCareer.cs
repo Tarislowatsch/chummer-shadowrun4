@@ -12290,8 +12290,6 @@ namespace Chummer
 				return;
 			}
 
-			FormFunctions objCommon = new FormFunctions(_objCharacter);
-
 			ExpenseLogEntry objEntry = new ExpenseLogEntry();
 			objItem = lstNuyen.SelectedItems[0];
 
@@ -12320,168 +12318,36 @@ namespace Chummer
 			{
 				case NuyenExpenseType.AddCyberware:
 					// Locate the Cyberware that was added.
-					int intOldPenalty = 0;
-					int intNewPenalty = 0;
-					foreach (Cyberware objCyberware in _objCharacter.Cyberware)
+					Cyberware objBoughtCyberware = _objFunctions.FindCyberware(objEntry.Undo.ObjectId, _objCharacter.Cyberware);
+					if (objBoughtCyberware != null)
 					{
-						if (objCyberware.InternalId == objEntry.Undo.ObjectId)
+						// Remove what the item and its child items created.
+						foreach (Cyberware objPart in objBoughtCyberware.Children.Concat(new[] { objBoughtCyberware }))
 						{
-							foreach (Cyberware objChild in objCyberware.Children)
-							{
-								// Remove the Improvements created by child items.
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Cyberware, objChild.InternalId);
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Bioware, objChild.InternalId);
-							}
-							// Remove the Improvements created by the item.
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Cyberware, objCyberware.InternalId);
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Bioware, objCyberware.InternalId);
-
-							// Determine the character's Essence penalty before removing the Cyberware.
-							intOldPenalty = _objCharacter.EssencePenalty;
-							// Remove the Cyberware.
-							_objCharacter.Cyberware.Remove(objCyberware);
-							// Determine the character's Essence penalty after removing the Cyberware.
-							intNewPenalty = _objCharacter.EssencePenalty;
-
-							// Restore the character's MAG/RES if they have it.
-							//if (!_objCharacter.OverrideSpecialAttributeEssenceLoss && !_objCharacter.OverrideSpecialAttributeEssenceLoss)
-							//{
-							//    if (intOldPenalty != intNewPenalty)
-							//    {
-							//        if (_objCharacter.MAGEnabled)
-							//            _objCharacter.MAG.Value += (intOldPenalty - intNewPenalty);
-							//        if (_objCharacter.RESEnabled)
-							//            _objCharacter.RES.Value += (intOldPenalty - intNewPenalty);
-							//    }
-							//}
-
-							// Remove the item from the Tree.
-							foreach (TreeNode objNode in treCyberware.Nodes[0].Nodes)
-							{
-								if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-								{
-									objNode.Remove();
-									break;
-								}
-							}
-							foreach (TreeNode objNode in treCyberware.Nodes[1].Nodes)
-							{
-								if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-								{
-									objNode.Remove();
-									break;
-								}
-							}
-
-							// Remove any Weapon that the Cyberware created.
-							if (objCyberware.WeaponID != Guid.Empty.ToString())
-							{
-								foreach (Weapon objWeapon in _objCharacter.Weapons)
-								{
-									if (objWeapon.InternalId == objCyberware.WeaponID)
-									{
-										_objCharacter.Weapons.Remove(objWeapon);
-										break;
-									}
-								}
-
-								// Remove the TreeNode for the Weapon.
-								foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-								{
-									if (objWeaponNode.Tag.ToString() == objCyberware.WeaponID)
-									{
-										treWeapons.Nodes[0].Nodes.Remove(objWeaponNode);
-										break;
-									}
-								}
-							}
-							break;
+							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Cyberware, objPart.InternalId);
+							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Bioware, objPart.InternalId);
+							foreach (Gear objPartGear in objPart.Gear)
+								_objFunctions.DeleteGear(objPartGear, treWeapons, _objImprovementManager);
+							RemoveCreatedWeapon(objPart.WeaponID);
 						}
+
+						if (objBoughtCyberware.Parent != null)
+							objBoughtCyberware.Parent.Children.Remove(objBoughtCyberware);
 						else
-						{
-							foreach (Cyberware objChild in objCyberware.Children)
-							{
-								if (objChild.InternalId == objEntry.Undo.ObjectId)
-								{
-									// Remove the Improvements created by the item.
-									_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Cyberware, objChild.InternalId);
-									objCyberware.Children.Remove(objChild);
-
-									// Remove the item from the Tree.
-									foreach (TreeNode objNode in treCyberware.Nodes[0].Nodes)
-									{
-										foreach (TreeNode objChildNode in objNode.Nodes)
-										{
-											if (objChildNode.Tag.ToString() == objEntry.Undo.ObjectId)
-											{
-												objChildNode.Remove();
-												break;
-											}
-										}
-									}
-									foreach (TreeNode objNode in treCyberware.Nodes[1].Nodes)
-									{
-										foreach (TreeNode objChildNode in objNode.Nodes)
-										{
-											if (objChildNode.Tag.ToString() == objEntry.Undo.ObjectId)
-											{
-												objNode.Remove();
-												break;
-											}
-										}
-									}
-									break;
-								}
-
-								// Remove any Weapon that the Cyberware created.
-								if (objChild.WeaponID != Guid.Empty.ToString())
-								{
-									foreach (Weapon objWeapon in _objCharacter.Weapons)
-									{
-										if (objWeapon.InternalId == objChild.WeaponID)
-										{
-											_objCharacter.Weapons.Remove(objWeapon);
-											break;
-										}
-									}
-
-									// Remove the TreeNode for the Weapon.
-									foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-									{
-										if (objWeaponNode.Tag.ToString() == objChild.WeaponID)
-										{
-											treWeapons.Nodes[0].Nodes.Remove(objWeaponNode);
-											break;
-										}
-									}
-								}
-							}
-						}
+							_objCharacter.Cyberware.Remove(objBoughtCyberware);
+						RemoveNode(objBoughtCyberware.InternalId, treCyberware);
 					}
 					break;
 				case NuyenExpenseType.AddGear:
 					// Locate the Gear that was added.
-					Gear objGear = objCommon.FindGear(objEntry.Undo.ObjectId, _objCharacter.Gear);
-					objGear.Quantity -= objEntry.Undo.Qty;
-
-					if (objGear.Quantity <= 0)
+					Gear objGear = _objFunctions.FindGear(objEntry.Undo.ObjectId, _objCharacter.Gear);
+					if (objGear != null)
 					{
-						if (objGear.Parent != null)
-							objGear.Parent.Children.Remove(objGear);
-						else
-							_objCharacter.Gear.Remove(objGear);
+						if (UndoGearQuantity(objGear, _objCharacter.Gear, objEntry.Undo.Qty, treGear))
+							_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
 
-						objCommon.DeleteGear(objGear, treWeapons, _objImprovementManager);
-						TreeNode objNode = objCommon.FindNode(objGear.InternalId, treGear);
-						objNode.Remove();
+						_objController.PopulateFocusList(treFoci);
 					}
-					else
-					{
-						TreeNode objNode = objCommon.FindNode(objGear.InternalId, treGear);
-						objNode.Text = objGear.DisplayName;
-					}
-
-					_objController.PopulateFocusList(treFoci);
 					break;
 				case NuyenExpenseType.AddVehicle:
 					// Locate the Vehicle that was added.
@@ -12542,119 +12408,10 @@ namespace Chummer
 					break;
 				case NuyenExpenseType.AddVehicleGear:
 					// Locate the Gear that was added.
-					foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-					{
-						foreach (Gear objVehicleGear in objVehicle.Gear)
-						{
-							if (objVehicleGear.InternalId == objEntry.Undo.ObjectId)
-							{
-								// Deduct the Qty from the Gear.
-								objVehicleGear.Quantity -= objEntry.Undo.Qty;
-								foreach (TreeNode objVNode in treVehicles.Nodes[0].Nodes)
-								{
-									foreach (TreeNode objNode in objVNode.Nodes)
-									{
-										if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-										{
-											objNode.Text = objVehicleGear.DisplayName;
-											// Remove the Node if its Qty has been reduced to 0.
-											if (objVehicleGear.Quantity <= 0)
-												objNode.Remove();
-											break;
-										}
-									}
-								}
-
-								// Remove the Gear if its Qty has been reduced to 0.
-								if (objVehicleGear.Quantity <= 0)
-								{
-									objVehicle.Gear.Remove(objVehicleGear);
-								}
-
-								break;
-							}
-							else
-							{
-								// Look in child items.
-								foreach (Gear objChild in objVehicleGear.Children)
-								{
-									if (objChild.InternalId == objEntry.Undo.ObjectId)
-									{
-										// Deduct the Qty from the Gear.
-										objChild.Quantity -= objEntry.Undo.Qty;
-										foreach (TreeNode objVNode in treVehicles.Nodes[0].Nodes)
-										{
-											foreach (TreeNode objNode in objVNode.Nodes)
-											{
-												foreach (TreeNode objChildNode in objNode.Nodes)
-												{
-													if (objChildNode.Tag.ToString() == objEntry.Undo.ObjectId)
-													{
-														objChildNode.Text = objChild.DisplayName;
-														// Remove the Node if its Qty has been reduced to 0.
-														if (objChild.Quantity <= 0)
-														{
-															objChildNode.Remove();
-														}
-														break;
-													}
-												}
-											}
-										}
-
-										// Remove the Gear if its Qty has been reduce to 0.
-										if (objChild.Quantity <= 0)
-										{
-											objVehicleGear.Children.Remove(objChild);
-										}
-
-										break;
-									}
-									else
-									{
-										foreach (Gear objSubChild in objChild.Children)
-										{
-											if (objSubChild.InternalId == objEntry.Undo.ObjectId)
-											{
-												// Deduct the Qty from the Gear.
-												objSubChild.Quantity -= objEntry.Undo.Qty;
-												foreach (TreeNode objVNode in treVehicles.Nodes[0].Nodes)
-												{
-													foreach (TreeNode objNode in objVNode.Nodes)
-													{
-														foreach (TreeNode objChildNode in objNode.Nodes)
-														{
-															foreach (TreeNode objSubChildNode in objChildNode.Nodes)
-															{
-																if (objSubChildNode.Tag.ToString() == objEntry.Undo.ObjectId)
-																{
-																	objSubChildNode.Text = objSubChild.DisplayName;
-																	// Remove the Node if its Qty has been reduced to 0.
-																	if (objSubChild.Quantity <= 0)
-																	{
-																		objSubChildNode.Remove();
-																	}
-																	break;
-																}
-															}
-														}
-													}
-												}
-
-												// Remove the Gear if its Qty has been reduce to 0.
-												if (objSubChild.Quantity <= 0)
-												{
-													objChild.Children.Remove(objSubChild);
-												}
-
-												break;
-											}
-										}
-									}
-								}
-							}
-						}
-					}
+					Vehicle objGearVehicle;
+					Gear objVehicleGear = _objFunctions.FindVehicleGear(objEntry.Undo.ObjectId, _objCharacter.Vehicles, out objGearVehicle);
+					if (objVehicleGear != null)
+						UndoGearQuantity(objVehicleGear, objGearVehicle.Gear, objEntry.Undo.Qty, treVehicles);
 					break;
 				case NuyenExpenseType.AddVehicleWeapon:
 					// Locate the Weapon that was added.
@@ -12811,7 +12568,7 @@ namespace Chummer
 							{
 								foreach (WeaponMod objWMod in objWeapon.WeaponMods)
 								{
-									if (objMod.InternalId == objEntry.Undo.ObjectId)
+									if (objWMod.InternalId == objEntry.Undo.ObjectId)
 									{
 										// Remove the Weapon Mod.
 										objWeapon.WeaponMods.Remove(objWMod);
@@ -12880,23 +12637,25 @@ namespace Chummer
 					break;
 				case NuyenExpenseType.AddArmor:
 					// Locate the Armor that was added.
-					Armor objArmor = objCommon.FindArmor(objEntry.Undo.ObjectId, _objCharacter.Armor);
+					Armor objArmor = _objFunctions.FindArmor(objEntry.Undo.ObjectId, _objCharacter.Armor);
 
 					if (objArmor != null)
 					{
-						// Remove the Improvements for any child items.
+						// Remove what the child items created.
 						foreach (ArmorMod objMod in objArmor.ArmorMods)
+						{
 							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
+							RemoveCreatedWeapon(objMod.WeaponID);
+						}
+						foreach (Gear objChildGear in objArmor.Gear)
+							_objFunctions.DeleteGear(objChildGear, treWeapons, _objImprovementManager);
 
 						// Remove the Improvements for the Armor.
 						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
 
 						// Remove the Armor from the character.
 						_objCharacter.Armor.Remove(objArmor);
-
-						// Remove the Armor from the Tree.
-						TreeNode objArmorNode = objCommon.FindNode(objEntry.Undo.ObjectId, treArmor);
-						objArmorNode.Remove();
+						RemoveNode(objArmor.InternalId, treArmor);
 					}
 
 					break;
@@ -12913,32 +12672,8 @@ namespace Chummer
 
 								// Remove the Armor Mod from the Armor.
 								objFoundArmor.ArmorMods.Remove(objMod);
-
-								// Remove the Cyberweapon created by the Mod if applicable.
-								if (objMod.WeaponID != Guid.Empty.ToString())
-								{
-									// Remove the Weapon from the TreeView.
-									TreeNode objRemoveNode = new TreeNode();
-									foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-									{
-										if (objWeaponNode.Tag.ToString() == objMod.WeaponID)
-											objRemoveNode = objWeaponNode;
-									}
-									treWeapons.Nodes.Remove(objRemoveNode);
-
-									// Remove the Weapon from the Character.
-									Weapon objRemoveWeapon = new Weapon(_objCharacter);
-									foreach (Weapon objWeapon in _objCharacter.Weapons)
-									{
-										if (objWeapon.InternalId == objMod.WeaponID)
-											objRemoveWeapon = objWeapon;
-									}
-									_objCharacter.Weapons.Remove(objRemoveWeapon);
-								}
-
-								// Remove the Armor Mod from the Tree.
-								TreeNode objNode = objCommon.FindNode(objMod.InternalId, treArmor.Nodes[0]);
-								objNode.Remove();
+								RemoveCreatedWeapon(objMod.WeaponID);
+								RemoveNode(objMod.InternalId, treArmor);
 								break;
 							}
 						}
@@ -12953,15 +12688,7 @@ namespace Chummer
 							// Remove the Weapn from the character.
 							_objCharacter.Weapons.Remove(objWeapon);
 
-							// Remove the Weapon from the Tree.
-							foreach (TreeNode objNode in treWeapons.Nodes[0].Nodes)
-							{
-								if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-								{
-									objNode.Remove();
-									break;
-								}
-							}
+							RemoveNode(objWeapon.InternalId, treWeapons);
 							break;
 						}
 					}
@@ -12976,19 +12703,7 @@ namespace Chummer
 							{
 								// Remove the Weapon Accessory.
 								objWeapon.WeaponAccessories.Remove(objAccessory);
-
-								// Remove the Weapon Accessory from the tree.
-								foreach (TreeNode objNode in treWeapons.Nodes[0].Nodes)
-								{
-									foreach (TreeNode objChild in objNode.Nodes)
-									{
-										if (objChild.Tag.ToString() == objEntry.Undo.ObjectId)
-										{
-											objChild.Remove();
-											break;
-										}
-									}
-								}
+								RemoveNode(objAccessory.InternalId, treWeapons);
 								break;
 							}
 						}
@@ -13004,19 +12719,7 @@ namespace Chummer
 							{
 								// Remove the Weapon Mod.
 								objWeapon.WeaponMods.Remove(objMod);
-
-								// Remove the Weapon Mod from the tree.
-								foreach (TreeNode objNode in treWeapons.Nodes[0].Nodes)
-								{
-									foreach (TreeNode objChild in objNode.Nodes)
-									{
-										if (objChild.Tag.ToString() == objEntry.Undo.ObjectId)
-										{
-											objChild.Remove();
-											break;
-										}
-									}
-								}
+								RemoveNode(objMod.InternalId, treWeapons);
 								break;
 							}
 						}
@@ -13036,179 +12739,10 @@ namespace Chummer
 					break;
 				case NuyenExpenseType.AddArmorGear:
 					// Locate the Armor Gear that was added.
-					foreach (Armor objFoundArmor in _objCharacter.Armor)
-					{
-						foreach (Gear objArmorGear in objFoundArmor.Gear)
-						{
-							if (objArmorGear.InternalId == objEntry.Undo.ObjectId)
-							{
-								// Deduct the Qty from the Gear.
-								objArmorGear.Quantity -= objEntry.Undo.Qty;
-								foreach (TreeNode objArmorNode in treArmor.Nodes[0].Nodes)
-								{
-									foreach (TreeNode objNode in objArmorNode.Nodes)
-									{
-										if (objNode.Tag.ToString() == objEntry.Undo.ObjectId)
-										{
-											objNode.Text = objArmorGear.DisplayName;
-											// Remove the Node if its Qty has been reduced to 0.
-											if (objArmorGear.Quantity <= 0)
-												objNode.Remove();
-											break;
-										}
-									}
-								}
-
-								// Remove the Gear if its Qty has been reduced to 0.
-								if (objArmorGear.Quantity <= 0)
-								{
-									// Remove any Improvements created by the Gear.
-									_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objArmorGear.InternalId);
-									objFoundArmor.Gear.Remove(objArmorGear);
-
-									// Remove any Weapons created by the Gear.
-									foreach (Weapon objWeapon in _objCharacter.Weapons)
-									{
-										if (objWeapon.InternalId == objArmorGear.WeaponID)
-										{
-											_objCharacter.Weapons.Remove(objWeapon);
-											foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-											{
-												if (objWeaponNode.Tag.ToString() == objArmorGear.WeaponID)
-												{
-													objWeaponNode.Remove();
-													break;
-												}
-											}
-											break;
-										}
-									}
-								}
-
-								break;
-							}
-							else
-							{
-								// Look in child items.
-								foreach (Gear objChild in objArmorGear.Children)
-								{
-									if (objChild.InternalId == objEntry.Undo.ObjectId)
-									{
-										// Deduct the Qty from the Gear.
-										objChild.Quantity -= objEntry.Undo.Qty;
-										foreach (TreeNode objArmorNode in treArmor.Nodes[0].Nodes)
-										{
-											foreach (TreeNode objNode in objArmorNode.Nodes)
-											{
-												foreach (TreeNode objChildNode in objNode.Nodes)
-												{
-													if (objChildNode.Tag.ToString() == objEntry.Undo.ObjectId)
-													{
-														objChildNode.Text = objChild.DisplayName;
-														// Remove the Node if its Qty has been reduced to 0.
-														if (objChild.Quantity <= 0)
-														{
-															objChildNode.Remove();
-
-															// Remove any Weapons created by the Gear.
-															foreach (Weapon objWeapon in _objCharacter.Weapons)
-															{
-																if (objWeapon.InternalId == objChild.WeaponID)
-																{
-																	_objCharacter.Weapons.Remove(objWeapon);
-																	foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-																	{
-																		if (objWeaponNode.Tag.ToString() == objChild.WeaponID)
-																		{
-																			objWeaponNode.Remove();
-																			break;
-																		}
-																	}
-																	break;
-																}
-															}
-														}
-														break;
-													}
-												}
-											}
-										}
-
-										// Remove the Gear if its Qty has been reduce to 0.
-										if (objChild.Quantity <= 0)
-										{
-											// Remove any Improvements created by the Gear.
-											_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objChild.InternalId);
-											objArmorGear.Children.Remove(objChild);
-										}
-
-										break;
-									}
-									else
-									{
-										foreach (Gear objSubChild in objChild.Children)
-										{
-											if (objSubChild.InternalId == objEntry.Undo.ObjectId)
-											{
-												// Deduct the Qty from the Gear.
-												objSubChild.Quantity -= objEntry.Undo.Qty;
-												foreach (TreeNode objArmorNode in treArmor.Nodes[0].Nodes)
-												{
-													foreach (TreeNode objNode in objArmorNode.Nodes)
-													{
-														foreach (TreeNode objChildNode in objNode.Nodes)
-														{
-															foreach (TreeNode objSubChildNode in objChildNode.Nodes)
-															{
-																if (objSubChildNode.Tag.ToString() == objEntry.Undo.ObjectId)
-																{
-																	objSubChildNode.Text = objSubChild.DisplayName;
-																	// Remove the Node if its Qty has been reduced to 0.
-																	if (objSubChild.Quantity <= 0)
-																	{
-																		objSubChildNode.Remove();
-
-																		// Remove any Weapons created by the Gear.
-																		foreach (Weapon objWeapon in _objCharacter.Weapons)
-																		{
-																			if (objWeapon.InternalId == objSubChild.WeaponID)
-																			{
-																				_objCharacter.Weapons.Remove(objWeapon);
-																				foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-																				{
-																					if (objWeaponNode.Tag.ToString() == objSubChild.WeaponID)
-																					{
-																						objWeaponNode.Remove();
-																						break;
-																					}
-																				}
-																				break;
-																			}
-																		}
-																	}
-																	break;
-																}
-															}
-														}
-													}
-												}
-
-												// Remove the Gear if its Qty has been reduce to 0.
-												if (objSubChild.Quantity <= 0)
-												{
-													// Remove any Improvements created by the Gear.
-													_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objSubChild.InternalId);
-													objChild.Children.Remove(objSubChild);
-												}
-
-												break;
-											}
-										}
-									}
-								}
-							}
-						}
-					}
+					Armor objGearArmor;
+					Gear objArmorGear = _objFunctions.FindArmorGear(objEntry.Undo.ObjectId, _objCharacter.Armor, out objGearArmor);
+					if (objArmorGear != null && UndoGearQuantity(objArmorGear, objGearArmor.Gear, objEntry.Undo.Qty, treArmor))
+						_objFunctions.DeleteGear(objArmorGear, treWeapons, _objImprovementManager);
 					break;
 				case NuyenExpenseType.AddVehicleModCyberware:
 					// Locate the Cyberware that was added.
@@ -13281,6 +12815,48 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
+
+		/// <summary>
+		/// Take back a bought quantity of Gear, and the Gear itself once none is left.
+		/// </summary>
+		/// <param name="objGear">Gear that was bought.</param>
+		/// <param name="lstGear">List that holds the Gear unless it is a plugin.</param>
+		/// <param name="intQty">Quantity that was bought.</param>
+		/// <param name="treTree">TreeView that shows the Gear.</param>
+		/// <returns>Whether the Gear was removed.</returns>
+		private bool UndoGearQuantity(Gear objGear, List<Gear> lstGear, int intQty, TreeView treTree)
+		{
+			objGear.Quantity -= intQty;
+			if (objGear.Quantity > 0)
+			{
+				_objFunctions.FindNode(objGear.InternalId, treTree).Text = objGear.DisplayName;
+				return false;
+			}
+
+			(objGear.Parent != null ? objGear.Parent.Children : lstGear).Remove(objGear);
+			RemoveNode(objGear.InternalId, treTree);
+			return true;
+		}
+
+		/// <summary>
+		/// Remove a Weapon that another item brought along.
+		/// </summary>
+		/// <param name="strWeaponId">InternalId of the Weapon, the empty id for none.</param>
+		private void RemoveCreatedWeapon(string strWeaponId)
+		{
+			_objCharacter.Weapons.RemoveAll(objWeapon => objWeapon.InternalId == strWeaponId);
+			RemoveNode(strWeaponId, treWeapons);
+		}
+
+		/// <summary>
+		/// Remove an item from its TreeView, in any location.
+		/// </summary>
+		/// <param name="strId">InternalId of the item.</param>
+		/// <param name="treTree">TreeView that shows the item.</param>
+		private void RemoveNode(string strId, TreeView treTree)
+		{
+			_objFunctions.FindNode(strId, treTree)?.Remove();
 		}
 
 		private void tsEditNuyenExpense_Click(object sender, EventArgs e)

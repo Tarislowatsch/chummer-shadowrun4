@@ -1,0 +1,344 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using Xunit;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// - undoing a purchase from the nuyen list, for items in a location of their own and items with parts
+	// - NuyenPurchaseTests covers the plain purchase of each kind
+	[Collection(AppHost.Collection)]
+	public class NuyenUndoTests
+	{
+		private const string Career = @"10 Mercs\New Assets\Quicksilver.chum";
+		private const string Locker = "Locker";
+		private const int Price = 100;
+
+		private static readonly Dictionary<string, Func<Character, CatalogEntity>> InALocation =
+			new Dictionary<string, Func<Character, CatalogEntity>>
+			{
+				{ "AddWeapon", character => NewWeapon(character, Locker) },
+				{ "AddWeaponAccessory", character =>
+				{
+					WeaponAccessory accessory = new WeaponAccessory(character);
+					NewWeapon(character, Locker).WeaponAccessories.Add(accessory);
+					return accessory;
+				} },
+				{ "AddWeaponMod", character =>
+				{
+					WeaponMod mod = new WeaponMod(character);
+					NewWeapon(character, Locker).WeaponMods.Add(mod);
+					return mod;
+				} },
+				{ "AddArmor", character => NewArmor(character) },
+				{ "AddArmorMod", character =>
+				{
+					ArmorMod mod = new ArmorMod(character);
+					NewArmor(character).ArmorMods.Add(mod);
+					return mod;
+				} },
+				{ "AddArmorGear", character => Nested(character, NewArmor(character).Gear, 0) },
+				{ "AddArmorGear, plugin", character => Nested(character, NewArmor(character).Gear, 1) },
+				{ "AddArmorGear, plugin of a plugin", character => Nested(character, NewArmor(character).Gear, 2) },
+				{ "AddVehicleGear", character => Nested(character, NewVehicle(character).Gear, 0) },
+				{ "AddVehicleGear, plugin", character => Nested(character, NewVehicle(character).Gear, 1) },
+				{ "AddVehicleGear, plugin of a plugin", character => Nested(character, NewVehicle(character).Gear, 2) },
+			};
+
+		public static IEnumerable<object[]> InALocationCases()
+		{
+			return InALocation.Keys.Select(name => new object[] { name });
+		}
+
+		[Theory]
+		[MemberData(nameof(InALocationCases))]
+		public void AnItemInALocationLeavesItsTree(string name)
+		{
+			CatalogEntity bought = null;
+			Undo(name.Split(',')[0], character => bought = InALocation[name](character), form =>
+				Assert.True(IsShown(form, bought.InternalId)), (form, character) =>
+				Assert.False(IsShown(form, bought.InternalId)));
+		}
+
+		[Fact]
+		public void AModOfAVehicleWeaponIsRemoved()
+		{
+			WeaponMod bought = null;
+			Weapon weapon = null;
+			Undo("AddVehicleWeaponMod", character =>
+			{
+				VehicleMod mount = new VehicleMod(character);
+				NewVehicle(character).Mods.Add(mount);
+				weapon = new Weapon(character);
+				mount.Weapons.Add(weapon);
+				weapon.WeaponMods.Add(new WeaponMod(character));
+				bought = new WeaponMod(character);
+				weapon.WeaponMods.Add(bought);
+				return bought;
+			}, form => { }, (form, character) =>
+			{
+				Assert.DoesNotContain(bought, weapon.WeaponMods);
+				Assert.Single(weapon.WeaponMods);
+				Assert.False(IsShown(form, bought.InternalId));
+			});
+		}
+
+		// The entry goes and the nuyen come back, as for armor.
+		[Theory]
+		[InlineData("AddGear")]
+		[InlineData("AddArmor")]
+		public void AnItemThatIsGoneIsStillRefunded(string type)
+		{
+			Undo(type, character => new Gear(character), form => { }, (form, character) => { });
+		}
+
+		// Three in the stack, one of them bought last.
+		[Theory]
+		[InlineData("AddGear")]
+		[InlineData("AddArmorGear")]
+		[InlineData("AddVehicleGear")]
+		public void AStackKeepsTheRest(string type)
+		{
+			Gear stack = null;
+			Undo(type, character =>
+			{
+				stack = Nested(character, type == "AddGear" ? character.Gear
+					: type == "AddArmorGear" ? NewArmor(character).Gear : NewVehicle(character).Gear, 0);
+				stack.Quantity = 3;
+				return stack;
+			}, form => { }, (form, character) =>
+			{
+				Assert.Equal(2, stack.Quantity);
+				Assert.Equal(stack.DisplayName, Shown(form, stack.InternalId).Single().Text);
+			});
+		}
+
+		// Weapons with an owner: the bought item's own go, those of the other items stay.
+		[Fact]
+		public void APluginOfCyberwareTakesOnlyItsOwnWeaponAlong()
+		{
+			Weapon[] others = null;
+			Weapon own = null;
+			Undo("AddCyberware", character =>
+			{
+				Cyberware first = NewCyberware(character);
+				Cyberware second = NewCyberware(character);
+				Cyberware bought = NewPlugin(character, second);
+				others = new[] { NewPlugin(character, first), NewPlugin(character, second) }
+					.Select(plugin => Created(character, id => plugin.WeaponID = id)).ToArray();
+				second.Children.Reverse();
+				own = Created(character, id => bought.WeaponID = id);
+				return bought;
+			}, form => { }, (form, character) =>
+			{
+				AssertGone(form, character, own);
+				Assert.All(others, weapon => Assert.Contains(weapon, character.Weapons));
+				Assert.All(others, weapon => Assert.True(IsShown(form, weapon.InternalId)));
+			});
+		}
+
+		[Fact]
+		public void APluginOfBiowareLeavesItsParentInTheTree()
+		{
+			Cyberware parent = null;
+			Cyberware bought = null;
+			Undo("AddCyberware", character =>
+			{
+				parent = NewCyberware(character, Improvement.ImprovementSource.Bioware);
+				return bought = NewPlugin(character, parent);
+			}, form => { }, (form, character) =>
+			{
+				Assert.True(IsShown(form, parent.InternalId));
+				Assert.False(IsShown(form, bought.InternalId));
+			});
+		}
+
+		[Fact]
+		public void CyberwareTakesTheWeaponsAndBonusesOfItsPartsAlong()
+		{
+			Weapon[] weapons = null;
+			Gear gear = null;
+			Undo("AddCyberware", character =>
+			{
+				Cyberware bought = NewCyberware(character);
+				Cyberware plugin = NewPlugin(character, bought);
+				gear = NewGearWithBonus(character);
+				bought.Gear.Add(gear);
+				weapons = new[]
+				{
+					Created(character, id => bought.WeaponID = id), Created(character, id => plugin.WeaponID = id),
+					Created(character, id => gear.WeaponID = id),
+				};
+				return bought;
+			}, form => { }, (form, character) =>
+			{
+				Assert.All(weapons, weapon => AssertGone(form, character, weapon));
+				AssertNoBonus(character, gear);
+			});
+		}
+
+		[Fact]
+		public void ArmorTakesTheWeaponsAndBonusesOfItsPartsAlong()
+		{
+			Weapon[] weapons = null;
+			Gear gear = null;
+			Undo("AddArmor", character =>
+			{
+				Armor bought = NewArmor(character);
+				ArmorMod mod = new ArmorMod(character);
+				bought.ArmorMods.Add(mod);
+				gear = NewGearWithBonus(character);
+				bought.Gear.Add(gear);
+				weapons = new[] { Created(character, id => mod.WeaponID = id), Created(character, id => gear.WeaponID = id) };
+				return bought;
+			}, form => { }, (form, character) =>
+			{
+				Assert.All(weapons, weapon => AssertGone(form, character, weapon));
+				AssertNoBonus(character, gear);
+			});
+		}
+
+		[Theory]
+		[InlineData("AddArmorMod")]
+		[InlineData("AddArmorGear")]
+		[InlineData("AddGear")]
+		public void AWeaponInALocationGoesWithTheItemThatCreatedIt(string type)
+		{
+			Weapon weapon = null;
+			Undo(type, character =>
+			{
+				if (type == "AddArmorMod")
+				{
+					ArmorMod mod = new ArmorMod(character);
+					NewArmor(character).ArmorMods.Add(mod);
+					weapon = Created(character, id => mod.WeaponID = id);
+					return mod;
+				}
+				Gear gear = Nested(character, type == "AddGear" ? character.Gear : NewArmor(character).Gear, 0);
+				weapon = Created(character, id => gear.WeaponID = id);
+				return gear;
+			}, form => Assert.True(IsShown(form, weapon.InternalId)), (form, character) =>
+				AssertGone(form, character, weapon));
+		}
+
+		// Books the item the way the form does, then undoes that expense.
+		private static void Undo(string type, Func<Character, CatalogEntity> buy, Action<Form> before,
+			Action<Form, Character> after)
+		{
+			ExpenseLogEntry entry = new ExpenseLogEntry();
+			int nuyen = 0;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				before(form);
+
+				KarmaUndoTests.UndoExpense(form, entry);
+
+				Assert.DoesNotContain(entry, character.ExpenseEntries);
+				Assert.Equal(nuyen + Price, character.Nuyen);
+				after(form, character);
+			}, dialog => false, character =>
+			{
+				character.ArmorBundles.Add(Locker);
+				character.WeaponLocations.Add(Locker);
+				CatalogEntity bought = buy(character);
+				entry.Create(-Price, "bought", ExpenseType.Nuyen, DateTime.Now);
+				entry.Undo = new ExpenseUndo();
+				entry.Undo.CreateNuyen((NuyenExpenseType)Enum.Parse(typeof(NuyenExpenseType), type), bought.InternalId, 1);
+				character.ExpenseEntries.Add(entry);
+				nuyen = character.Nuyen;
+			}, new[] { FormHost.IDYES });
+			Assert.Contains(KarmaRaiseTests.Title("Message_UndoExpense"), Assert.Single(result.DialogTexts));
+		}
+
+		private static Weapon NewWeapon(Character character, string location)
+		{
+			Weapon weapon = new Weapon(character) { Location = location };
+			character.Weapons.Add(weapon);
+			return weapon;
+		}
+
+		// A weapon that another item brings along, moved to a location by the user.
+		private static Weapon Created(Character character, Action<string> setWeaponId)
+		{
+			Weapon weapon = NewWeapon(character, Locker);
+			setWeaponId(weapon.InternalId);
+			return weapon;
+		}
+
+		private static Armor NewArmor(Character character)
+		{
+			Armor armor = new Armor(character) { Location = Locker };
+			character.Armor.Add(armor);
+			return armor;
+		}
+
+		private static Vehicle NewVehicle(Character character)
+		{
+			Vehicle vehicle = new Vehicle(character);
+			vehicle.Locations.Add(Locker);
+			character.Vehicles.Add(vehicle);
+			return vehicle;
+		}
+
+		private static Cyberware NewCyberware(Character character,
+			Improvement.ImprovementSource source = Improvement.ImprovementSource.Cyberware)
+		{
+			Cyberware cyberware = new Cyberware(character) { ESS = "0", SourceType = source };
+			character.Cyberware.Add(cyberware);
+			return cyberware;
+		}
+
+		private static Cyberware NewPlugin(Character character, Cyberware parent)
+		{
+			Cyberware plugin = new Cyberware(character) { ESS = "0", SourceType = parent.SourceType, Parent = parent };
+			parent.Children.Add(plugin);
+			return plugin;
+		}
+
+		// Gear with plugins down to the given depth, returns the innermost one.
+		private static Gear Nested(Character character, List<Gear> gears, int depth)
+		{
+			Gear gear = new Gear(character) { Name = "Gear", Location = gears == character.Gear ? "" : Locker };
+			gears.Add(gear);
+			for (int level = 0; level < depth; level++)
+			{
+				Gear plugin = new Gear(character) { Name = "Plugin", Parent = gear };
+				gear.Children.Add(plugin);
+				gear = plugin;
+			}
+			return gear;
+		}
+
+		private static Gear NewGearWithBonus(Character character)
+		{
+			Gear gear = new Gear(character);
+			character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.Initiative, "", "", 1,
+				Improvement.ImprovementSource.Gear, gear.InternalId, false));
+			return gear;
+		}
+
+		private static void AssertNoBonus(Character character, Gear gear)
+		{
+			Assert.DoesNotContain(character.Improvements, improvement => improvement.SourceName == gear.InternalId);
+		}
+
+		private static void AssertGone(Form form, Character character, Weapon weapon)
+		{
+			Assert.DoesNotContain(weapon, character.Weapons);
+			Assert.False(IsShown(form, weapon.InternalId));
+		}
+
+		private static bool IsShown(Form form, string id)
+		{
+			return Shown(form, id).Any();
+		}
+
+		private static IEnumerable<TreeNode> Shown(Form form, string id)
+		{
+			return new[] { "treWeapons", "treArmor", "treVehicles", "treCyberware", "treGear" }
+				.SelectMany(name => FormHost.Nodes(FormHost.ControlField<TreeView>(form, name).Nodes))
+				.Where(node => id.Equals(node.Tag));
+		}
+	}
+}
