@@ -13,12 +13,12 @@ namespace Chummer.GoldenMaster.Tests
 	public class TreeFunctionTests
 	{
 		private readonly Character _character = new Character();
-		private readonly CommonFunctions _functions;
+		private readonly FormFunctions _functions;
 		private readonly Dictionary<string, string> _names = new Dictionary<string, string>();
 
 		public TreeFunctionTests()
 		{
-			_functions = new CommonFunctions(_character);
+			_functions = new FormFunctions(_character);
 		}
 
 		[Fact]

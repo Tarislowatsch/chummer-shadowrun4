@@ -17,7 +17,7 @@ namespace Chummer
 		private MainController _objController;
 
 		private CharacterOptions _objOptions;
-		private CommonFunctions _objFunctions;
+		private FormFunctions _objFunctions;
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
 		private bool _blnShowingAttribute = false;
@@ -40,7 +40,7 @@ namespace Chummer
 		{
 			_objCharacter = objCharacter;
 			_objOptions = _objCharacter.Options;
-			_objFunctions = new CommonFunctions(_objCharacter);
+			_objFunctions = new FormFunctions(_objCharacter);
 			_objImprovementManager = new ImprovementManager(_objCharacter);
 			_objBuildPoints = new BuildPointCalculator(_objCharacter);
 			_objController = new MainController(_objCharacter);
