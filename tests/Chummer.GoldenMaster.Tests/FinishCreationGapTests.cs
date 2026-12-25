@@ -119,19 +119,22 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 		}
 
 		// A stale status bar would contradict the message about points above the limit.
-		[Fact]
-		public void TheStatusBarFollowsABudgetChangedInTheMenu()
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void TheStatusBarFollowsABudgetChangedInTheMenu(bool confirmed)
 		{
 			string expected = "";
 			string seen = "";
 			FormHost.Shared.OpenChecked(@"examples\Combat Mage.chum", (form, character) =>
 			{
-				int budget = character.BuildPoints - 20;
-				expected = budget + ", " + (new BuildPointCalculator(character).Calculate().Remaining - 20);
+				int change = confirmed ? -20 : 0;
+				expected = (character.BuildPoints + change) + ", "
+					+ (new BuildPointCalculator(character).Calculate().Remaining + change) + ", unsaved " + confirmed;
 				FormHost.Click(form, "mnuSpecialBPAvailLimit_Click");
 				seen = FormHost.ControlField<ToolStripItem>(form, "tssBP").Text + ", "
-					+ FormHost.ControlField<ToolStripItem>(form, "tssBPRemain").Text;
-			}, dialog => FormHost.Confirm<frmSelectBP>(dialog, () =>
+					+ FormHost.ControlField<ToolStripItem>(form, "tssBPRemain").Text + ", unsaved " + FormHost.IsDirty(form);
+			}, dialog => confirmed && FormHost.Confirm<frmSelectBP>(dialog, () =>
 				FormHost.ControlField<NumericUpDown>(dialog, "nudBP").Value -= 20));
 
 			Assert.Equal(expected, seen);

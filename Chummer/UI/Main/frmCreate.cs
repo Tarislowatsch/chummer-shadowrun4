@@ -3615,8 +3615,13 @@ namespace Chummer
 			frmSelectBP frmPickBP = new frmSelectBP(_objCharacter, true);
 			frmPickBP.ShowDialog(this);
 
-			if (frmPickBP.DialogResult == DialogResult.OK)
-				UpdateCharacterInfo();
+			if (frmPickBP.DialogResult != DialogResult.OK)
+				return;
+
+			UpdateCharacterInfo();
+
+			_blnIsDirty = true;
+			UpdateWindowTitle();
 		}
 
 		private void mnuSpecialConvertToFreeSprite_Click(object sender, EventArgs e)
