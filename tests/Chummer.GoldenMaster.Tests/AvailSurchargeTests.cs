@@ -54,9 +54,9 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.Equal(new[]
 			{
-				"+4R 100, English +4R",
-				"+4F 100, English +4F",
-				"+(Rating)R 100, English +(Rating)R",
+				"+4E 300, English +4R",
+				"+4V 500, English +4F",
+				"+(Rating)E 300, English +(Rating)R",
 				"13E 300, English 13R",
 				"+4 100, English +4",
 			}, InGerman(worker => worker.GearPrices()));

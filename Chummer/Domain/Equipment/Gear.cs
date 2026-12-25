@@ -1717,7 +1717,7 @@ namespace Chummer
 			{
 				blnIncludePlus = true;
 				if (!blnCalculateAdditions)
-					return _strAvail;
+					return blnForceEnglish ? _strAvail : AvailText.Translate(_strAvail);
 			}
 
 			string strCalculated = "";
