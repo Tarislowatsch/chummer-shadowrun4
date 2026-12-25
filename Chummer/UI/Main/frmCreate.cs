@@ -3768,7 +3768,6 @@ namespace Chummer
 		private void nudMysticAdeptMAGMagician_ValueChanged(object sender, EventArgs e)
 		{
 			_objCharacter.MAGMagician = Convert.ToInt32(nudMysticAdeptMAGMagician.Value);
-			_objCharacter.MAGAdept = Convert.ToInt32(_objCharacter.MAG.TotalValue - nudMysticAdeptMAGMagician.Value);
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
@@ -13420,16 +13419,8 @@ namespace Chummer
 				string strTip = "";
 				_blnSkipUpdate = true;
 
-				// If the character is an A.I., set the Edge MetatypeMaximum to their Rating.
-				if (_objCharacter.Metatype.EndsWith("A.I.") || _objCharacter.MetatypeCategory == "Technocritters" || _objCharacter.MetatypeCategory == "Protosapients")
-					_objCharacter.EDG.MetatypeMaximum = _objCharacter.Rating;
+				new DependentValues(_objCharacter).Update();
 
-				// Calculate Free Knowledge Skill Points. Free points = (INT + LOG) * 3.
-				// Characters built using the Karma system do not get free Knowledge Skills.
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP || (_objCharacter.BuildMethod == CharacterBuildMethod.Karma && _objOptions.FreeKarmaKnowledge))
-					_objCharacter.KnowledgeSkillPoints = (int)(nudINT.Value + nudLOG.Value) * 3;
-				else
-					_objCharacter.KnowledgeSkillPoints = 0;
 				lblKnowledgeSkillPoints.Text = String.Format("{0} " + LanguageManager.Instance.GetString("String_Of") + " {1}", _objCharacter.KnowledgeSkillPoints.ToString(), _objCharacter.KnowledgeSkillPoints.ToString());
 
 				// Update the character's Skill information.
@@ -13477,21 +13468,6 @@ namespace Chummer
 					strArmorToolTip += " + " + LanguageManager.Instance.GetString("Tip_Modifiers") + " (" + (_objCharacter.TotalImpactArmorRating - _objCharacter.ImpactArmorRating).ToString() + ")";
 				tipTooltip.SetToolTip(lblImpactArmor, strArmorToolTip);
 
-				// Remove any Improvements from Armor Encumbrance.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorEncumbrance, "Ballistic Encumbrance");
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorEncumbrance, "Impact Encumbrance");
-				// Create the Armor Encumbrance Improvements.
-				if (_objCharacter.BallisticArmorEncumbrance < 0)
-				{
-					_objImprovementManager.CreateImprovement("AGI", Improvement.ImprovementSource.ArmorEncumbrance, "Ballistic Encumbrance", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, _objCharacter.BallisticArmorEncumbrance);
-					_objImprovementManager.CreateImprovement("REA", Improvement.ImprovementSource.ArmorEncumbrance, "Ballistic Encumbrance", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, _objCharacter.BallisticArmorEncumbrance);
-				}
-				if (_objCharacter.ImpactArmorEncumbrance < 0)
-				{
-					_objImprovementManager.CreateImprovement("AGI", Improvement.ImprovementSource.ArmorEncumbrance, "Impact Encumbrance", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, _objCharacter.ImpactArmorEncumbrance);
-					_objImprovementManager.CreateImprovement("REA", Improvement.ImprovementSource.ArmorEncumbrance, "Impact Encumbrance", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, _objCharacter.ImpactArmorEncumbrance);
-				}
-
 				// Nuyen can be affected by Qualities, so adjust the total amount available to the character.
 				if (!_objCharacter.IgnoreRules)
 					nudNuyen.Maximum = _objCharacter.NuyenMaximumBP;
@@ -13515,34 +13491,6 @@ namespace Chummer
 				lblCyberwareESS.Text = string.Format(strFormat, _objCharacter.CyberwareEssence);
 				lblBiowareESS.Text = string.Format(strFormat, _objCharacter.BiowareEssence);
 				lblEssenceHoleESS.Text = string.Format(strFormat, _objCharacter.EssenceHole);
-
-				// Reduce a character's MAG and RES from Essence Loss.
-				int intReduction = _objCharacter.ESS.MetatypeMaximum - Convert.ToInt32(Math.Floor(decESS));
-
-				// Remove any Improvements from MAG and RES from Essence Loss.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.EssenceLoss, "Essence Loss");
-
-				// Create the Essence Loss Improvements which reduce the Maximum of MAG/RES.
-				if (intReduction > 0)
-				{
-					_objImprovementManager.CreateImprovement("MAG", Improvement.ImprovementSource.EssenceLoss, "Essence Loss", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intReduction * -1);
-					_objImprovementManager.CreateImprovement("RES", Improvement.ImprovementSource.EssenceLoss, "Essence Loss", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intReduction * -1);
-				}
-
-				// If the character is Cyberzombie, adjust their Attributes based on their Essence.
-				if (_objCharacter.MetatypeCategory == "Cyberzombie")
-				{
-					int intESSModifier = _objCharacter.EssencePenalty - Convert.ToInt32(_objCharacter.EssenceMaximum);
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes");
-					_objImprovementManager.CreateImprovement("BOD", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("AGI", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("REA", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("STR", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("CHA", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("INT", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("LOG", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("WIL", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-				}
 
 				// Update the Attribute information.
 				// Attribute: Body.
@@ -13713,7 +13661,7 @@ namespace Chummer
 				// Update the MAG pseudo-Attributes if applicable.
 				if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
 				{
-					_objCharacter.MAGAdept = Convert.ToInt32(_objCharacter.MAG.TotalValue - nudMysticAdeptMAGMagician.Value);
+					nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
 					lblMysticAdeptMAGAdept.Text = _objCharacter.MAGAdept.ToString();
 				}
 
@@ -13748,13 +13696,6 @@ namespace Chummer
 						objSpiritControl.ForceMaximum = _objCharacter.RES.TotalValue;
 						objSpiritControl.Force = Convert.ToInt32(_objCharacter.RES.TotalValue);
 						objSpiritControl.RebuildSpiritList(_objCharacter.TechnomancerStream);
-					}
-
-					// Make sure none of the Copmlex Forms are above the current RES.
-					foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-					{
-						if (objProgram.Rating > _objCharacter.RES.TotalValue)
-							objProgram.Rating = _objCharacter.RES.TotalValue;
 					}
 				}
 
@@ -14004,85 +13945,6 @@ namespace Chummer
 					lblRating.Text = _objCharacter.Rating.ToString();
 					lblSystem.Text = _objCharacter.System.ToString();
 					lblFirewall.Text = _objCharacter.Firewall.ToString();
-				}
-
-				// If this is a Mutant Critter, determine their Essence loss: -1 for each of: Every 2 points added to a Skill, Each Quality (or Quality Rating). This can be offset by a Negative Quality (or Quality Rating)
-				if (_objCharacter.MetatypeCategory == "Mutant Critters")
-				{
-					// Remove any current Essence Improvements from MutantCritter.
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MutantCritter, "");
-
-					int intEssencePenalty = 0;
-					int intIntuitionPenalty = 0;
-					int intAttributeDiff = 0;
-					int intQualityPoints = 0;
-					int intSkillPoints = 0;
-
-					intAttributeDiff += (_objCharacter.BOD.Value - _objCharacter.BOD.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.AGI.Value - _objCharacter.AGI.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.REA.Value - _objCharacter.REA.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.STR.Value - _objCharacter.STR.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.CHA.Value - _objCharacter.CHA.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.INT.Value - _objCharacter.INT.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.LOG.Value - _objCharacter.LOG.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.WIL.Value - _objCharacter.WIL.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.EDG.Value - _objCharacter.EDG.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.MAG.Value - _objCharacter.MAG.MetatypeMinimum);
-					intAttributeDiff += (_objCharacter.RES.Value - _objCharacter.RES.MetatypeMinimum);
-
-					// -1 Essence for every 2 points spent on Attributes.
-					intEssencePenalty += Convert.ToInt32(Math.Ceiling(Convert.ToDouble(intAttributeDiff, GlobalOptions.Instance.CultureInfo) / 2));
-
-					// Run through the Qualities the Critter has and add up their Mutant Points.
-					foreach (Quality objQuality in _objCharacter.Qualities)
-					{
-						if (objQuality.OriginSource != QualitySource.Metatype && objQuality.OriginSource != QualitySource.MetatypeRemovable)
-							intQualityPoints += objQuality.MutantPoints;
-					}
-					// Negative Qualities can only offset the cost of Positive Qualities, so set this back to 0 if there are more Negative than Positive.
-					if (intQualityPoints < 0)
-						intQualityPoints = 0;
-
-					// Run through the Skills the Critter has.
-					foreach (Skill objSkill in _objCharacter.Skills)
-						intSkillPoints += objSkill.Rating;
-
-					// Subtract the number fo Skill points the Critter had when it mutated.
-					intSkillPoints -= _objCharacter.MutantCritterBaseSkills;
-
-					// Make sure this doesn't go below 0.
-					if (intSkillPoints < 0)
-						intSkillPoints = 0;
-
-					// Every 2 points causes another point of Essence loss.
-					intEssencePenalty += Convert.ToInt32(Math.Ceiling(Convert.ToDouble(intSkillPoints, GlobalOptions.Instance.CultureInfo) / 2));
-
-					intEssencePenalty += intQualityPoints;
-
-					// Essence cannot go below 1 from these changes, so make sure we don't go over ESS - 1.
-					if (intEssencePenalty > _objCharacter.ESS.MetatypeMaximum - 1)
-						intEssencePenalty = _objCharacter.ESS.MetatypeMaximum - 1;
-					// INT is reduced for every 2 points of ESS lost to a minimum of 1.
-					intIntuitionPenalty = Convert.ToInt32(Math.Ceiling(Convert.ToDouble(intEssencePenalty, GlobalOptions.Instance.CultureInfo) / 2));
-					if (_objCharacter.INT.TotalValue - intIntuitionPenalty < 1)
-						intIntuitionPenalty = _objCharacter.INT.TotalValue - 1;
-
-					// Now that everything is calculated, create the Essence Loss and Intuition Penalty Improvements.
-					intEssencePenalty *= -1;
-					intIntuitionPenalty *= -1;
-					if (intEssencePenalty < 0)
-						_objImprovementManager.CreateImprovement("", Improvement.ImprovementSource.MutantCritter, "", Improvement.ImprovementType.Essence, "", intEssencePenalty);
-					if (intIntuitionPenalty < 0)
-						_objImprovementManager.CreateImprovement("INT", Improvement.ImprovementSource.MutantCritter, "", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, intIntuitionPenalty);
-					if (_objCharacter.INT.TotalValue != nudINT.Value)
-						lblINTAug.Text = string.Format("({0})", _objCharacter.INT.TotalValue);
-					else
-						lblINTAug.Text = "";
-
-					// Refresh the Essence values.
-					decESS = _objCharacter.Essence;
-					lblESSMax.Text = decESS.ToString();
-					tssEssence.Text = string.Format("{0:0.00}", decESS);
 				}
 
 				_blnSkipUpdate = false;

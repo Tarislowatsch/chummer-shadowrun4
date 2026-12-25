@@ -47,8 +47,8 @@ namespace Chummer.GoldenMaster.Tests
 		// - Troll Samurai has cyberware, Bandril none
 		// - a lower BOD carries less armor
 		[Theory]
-		[InlineData(TrollSamurai, 0, Encumbered + ", " + Zombie)]
-		[InlineData(TrollSamurai, -3, Encumbered + ", " + Zombie + " max 3")]
+		[InlineData(TrollSamurai, 0, Zombie + ", " + Encumbered)]
+		[InlineData(TrollSamurai, -3, Zombie + " max 3, " + Encumbered)]
 		[InlineData(CareerMage, 0,
 			Zombie + " max -6, Ballistic Encumbrance AGI/REA aug -3, Impact Encumbrance AGI/REA aug -2")]
 		[InlineData(CareerMage, -3,
@@ -94,10 +94,10 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(CareerMage, -6, true, "MAG 0 in 0/0 (0), RES 1 in 1/6 (6), enabled:")]
 		[InlineData(CareerTechnomancer, -7, false,
 			"MAG 1 in 1/6 (6), RES 8 in 1/6 (6), enabled: RES technomancer")]
-		[InlineData(CareerTechnomancer, -8, false, "MAG 1 in 1/6 (6), RES 0 in 0/6 (0), enabled:")]
+		[InlineData(CareerTechnomancer, -8, false, "MAG 1 in 1/6 (6), RES 0 in 0/0 (0), enabled:")]
 		[InlineData(CareerTechnomancer, -7, true,
 			"MAG 1 in 1/6 (6), RES 8 in 1/6 (6), enabled: RES technomancer")]
-		[InlineData(CareerTechnomancer, -8, true, "MAG 1 in 1/6 (6), RES 0 in 0/6 (0), enabled:")]
+		[InlineData(CareerTechnomancer, -8, true, "MAG 1 in 1/6 (6), RES 0 in 0/0 (0), enabled:")]
 		public void BurnsOutInCareer(string fixture, int essence, bool maximumOnly, string expected)
 		{
 			AssertRedraw(expected, fixture, character =>
@@ -187,14 +187,11 @@ namespace Chummer.GoldenMaster.Tests
 					+ character.KnowledgeSkillPoints);
 		}
 
-		// - the number fields in creation enforce new bounds, career shows labels
-		// - the free knowledge points follow one redraw late
+		// Career leaves a value outside its bounds alone.
 		[Theory]
 		[InlineData(Mage, 0, 0, "3 in 1/6, 21 knowledge points")]
-		[InlineData(Mage, 0, -4,
-			"2 in 1/2, 21 knowledge points then 2 in 1/2, 18 knowledge points")]
-		[InlineData(Mage, 4, 0,
-			"5 in 5/6, 21 knowledge points then 5 in 5/6, 27 knowledge points")]
+		[InlineData(Mage, 0, -4, "2 in 1/2, 18 knowledge points")]
+		[InlineData(Mage, 4, 0, "5 in 5/6, 27 knowledge points")]
 		[InlineData(CareerMage, 0, -4, "5 in 1/2, 27 knowledge points")]
 		[InlineData(CareerMage, 5, 0, "5 in 6/6, 27 knowledge points")]
 		public void NewBoundsMoveAnAttributeInCreation(string fixture, int minimum, int maximum, string expected)
@@ -255,16 +252,12 @@ namespace Chummer.GoldenMaster.Tests
 			AssertSame(expected, seen);
 		}
 
-		// - each redraw counts the Essence of the one before
-		// - a lower MAG counts as points given back
+		// MAG lost to the mutation gives no points back.
 		[Theory]
 		[InlineData(0, 0, "ESS 6, MAG 5: ")]
-		[InlineData(1, 0, "ESS 5, MAG 5: value -1, INT aug -1"
-			+ " then ESS 5, MAG 5: Essence Loss MAG/RES max -1, value -1, INT aug -1")]
-		[InlineData(1, 5, "ESS 2, MAG 5: value -4, INT aug -2"
-			+ " then ESS 4, MAG 2: Essence Loss MAG/RES max -4, value -2, INT aug -1")]
-		[InlineData(0, 30, "ESS 1, MAG 5: value -5, INT aug -2"
-			+ " then ESS 1, MAG 1: Essence Loss MAG/RES max -5, value -5, INT aug -2")]
+		[InlineData(1, 0, "ESS 5, MAG 5: value -1, INT aug -1, Essence Loss MAG/RES max -1")]
+		[InlineData(1, 5, "ESS 2, MAG 2: value -4, INT aug -2, Essence Loss MAG/RES max -4")]
+		[InlineData(0, 30, "ESS 1, MAG 1: value -5, INT aug -2, Essence Loss MAG/RES max -5")]
 		public void AMutantCritterPaysWithEssence(int body, int skillPoints, string expected)
 		{
 			string seen = null;

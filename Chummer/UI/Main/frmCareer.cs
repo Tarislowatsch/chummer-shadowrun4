@@ -528,34 +528,10 @@ namespace Chummer
 			}
 
 			// Populate Knowledge Skills.
-			i = -1;
 			foreach (Skill objSkill in _objCharacter.Skills)
 			{
 				if (objSkill.KnowledgeSkill)
-				{
-					i++;
-					SkillControl objSkillControl = new SkillControl();
-					objSkillControl.SkillObject = objSkill;
-
-					// Attach an EventHandler for the RatingChanged and SpecializationChanged Events.
-					objSkillControl.RatingChanged += objKnowledgeSkill_RatingChanged;
-					objSkillControl.SpecializationChanged += objSkill_SpecializationChanged;
-					objSkillControl.SpecializationLeave += objSkill_SpecializationLeave;
-					objSkillControl.DeleteSkill += objKnowledgeSkill_DeleteSkill;
-					objSkillControl.SkillKarmaClicked += objKnowledgeSkill_KarmaClicked;
-					objSkillControl.DiceRollerClicked += objSkill_DiceRollerClicked;
-
-					objSkillControl.KnowledgeSkill = true;
-					objSkillControl.SkillCategory = objSkill.SkillCategory;
-					objSkillControl.AllowDelete = true;
-					objSkillControl.SkillRatingMaximum = objSkill.RatingMaximum;
-					objSkillControl.SkillRating = objSkill.Rating;
-					objSkillControl.SkillName = objSkill.Name;
-					objSkillControl.SkillSpec = objSkill.Specialization;
-					objSkillControl.Top = i * objSkillControl.Height;
-					objSkillControl.AutoScroll = false;
-					panKnowledgeSkills.Controls.Add(objSkillControl);
-				}
+					AddKnowledgeSkillControl(objSkill);
 			}
 
 			// Populate Contacts and Enemies.
@@ -3576,8 +3552,6 @@ namespace Chummer
 		private void nudMysticAdeptMAGMagician_ValueChanged(object sender, EventArgs e)
 		{
 			_objCharacter.MAGMagician = Convert.ToInt32(nudMysticAdeptMAGMagician.Value);
-			_objCharacter.MAGAdept = Convert.ToInt32(_objCharacter.MAG.Value - nudMysticAdeptMAGMagician.Value - _objCharacter.EssencePenalty);
-
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
@@ -19365,22 +19339,7 @@ namespace Chummer
 			// Also update the Maximum and Augmented Maximum values displayed.
 			_blnSkipUpdate = true;
 
-			int intEssenceLoss = 0;
-			if (!_objOptions.ESSLossReducesMaximumOnly && !_objCharacter.OverrideSpecialAttributeEssenceLoss)
-				intEssenceLoss = _objCharacter.EssencePenalty;
-			else
-			{
-				if (_objCharacter.MAGEnabled)
-				{
-					if (_objCharacter.MAG.Value > _objCharacter.MAG.TotalMaximum)
-						intEssenceLoss = _objCharacter.MAG.Value - _objCharacter.MAG.TotalMaximum;
-				}
-				else if (_objCharacter.RESEnabled)
-				{
-					if (_objCharacter.RES.Value > _objCharacter.RES.TotalMaximum)
-						intEssenceLoss = _objCharacter.RES.Value - _objCharacter.RES.TotalMaximum;
-				}
-			}
+			int intEssenceLoss = _objCharacter.SpecialAttributeLoss;
 
 			lblBOD.Text = _objCharacter.BOD.Value.ToString();
 			lblAGI.Text = _objCharacter.AGI.Value.ToString();
@@ -19421,6 +19380,32 @@ namespace Chummer
 			lblPowerPoints.Text = String.Format("{1} ({0} " + LanguageManager.Instance.GetString("String_Remaining") + ")", strRemain, intPowerPoints);
 		}
 
+		private void AddKnowledgeSkillControl(Skill objSkill)
+		{
+			SkillControl objSkillControl = new SkillControl();
+			objSkillControl.SkillObject = objSkill;
+
+			// Attach an EventHandler for the RatingChanged and SpecializationChanged Events.
+			objSkillControl.RatingChanged += objKnowledgeSkill_RatingChanged;
+			objSkillControl.SpecializationChanged += objSkill_SpecializationChanged;
+			objSkillControl.SpecializationLeave += objSkill_SpecializationLeave;
+			objSkillControl.DeleteSkill += objKnowledgeSkill_DeleteSkill;
+			objSkillControl.SkillKarmaClicked += objKnowledgeSkill_KarmaClicked;
+			objSkillControl.DiceRollerClicked += objSkill_DiceRollerClicked;
+
+			objSkillControl.KnowledgeSkill = true;
+			objSkillControl.SkillCategory = objSkill.SkillCategory;
+			objSkillControl.AllowDelete = true;
+			objSkillControl.SkillRatingMaximum = objSkill.RatingMaximum;
+			objSkillControl.SkillRating = objSkill.Rating;
+			objSkillControl.SkillName = objSkill.Name;
+			objSkillControl.SkillSpec = objSkill.Specialization;
+			// Scrolling the Panel changes the child Controls' Locations.
+			objSkillControl.Top = panKnowledgeSkills.Controls.Count * objSkillControl.Height + panKnowledgeSkills.AutoScrollPosition.Y;
+			objSkillControl.AutoScroll = false;
+			panKnowledgeSkills.Controls.Add(objSkillControl);
+		}
+
 		/// <summary>
 		/// Update the Character information.
 		/// </summary>
@@ -19433,6 +19418,9 @@ namespace Chummer
 			{
 				string strTip = "";
 				_blnSkipUpdate = true;
+
+				foreach (Skill objSkill in new DependentValues(_objCharacter).Update())
+					AddKnowledgeSkillControl(objSkill);
 
 				string strFormat;
 				if (_objCharacter.Options.EssenceDecimals == 4)
@@ -19447,35 +19435,7 @@ namespace Chummer
 				lblBiowareESS.Text = string.Format(strFormat, _objCharacter.BiowareEssence);
 				lblEssenceHoleESS.Text = string.Format(strFormat, _objCharacter.EssenceHole);
 
-				// Reduce a character's MAG and RES from Essence Loss.
-				int intReduction = _objCharacter.ESS.MetatypeMaximum - Convert.ToInt32(Math.Floor(decESS));
-
-				// Remove any Improvements from MAG and RES from Essence Loss.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.EssenceLoss, "Essence Loss");
-
-				// Create the Essence Loss Improvements.
-				if (intReduction > 0)
-				{
-					_objImprovementManager.CreateImprovement("MAG", Improvement.ImprovementSource.EssenceLoss, "Essence Loss", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intReduction * -1);
-					_objImprovementManager.CreateImprovement("RES", Improvement.ImprovementSource.EssenceLoss, "Essence Loss", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intReduction * -1);
-				}
-
-				int intEssenceLoss = 0;
-				if (!_objOptions.ESSLossReducesMaximumOnly && !_objCharacter.OverrideSpecialAttributeEssenceLoss)
-					intEssenceLoss = _objCharacter.EssencePenalty;
-				else
-				{
-					if (_objCharacter.MAGEnabled)
-					{
-						if (_objCharacter.MAG.Value > _objCharacter.MAG.TotalMaximum)
-							intEssenceLoss = _objCharacter.MAG.Value - _objCharacter.MAG.TotalMaximum;
-					}
-					else if (_objCharacter.RESEnabled)
-					{
-						if (_objCharacter.RES.Value > _objCharacter.RES.TotalMaximum)
-							intEssenceLoss = _objCharacter.RES.Value - _objCharacter.RES.TotalMaximum;
-					}
-				}
+				int intEssenceLoss = _objCharacter.SpecialAttributeLoss;
 
 				// Update the Attribute information.
 				lblBOD.Text = _objCharacter.BOD.Value.ToString();
@@ -19495,130 +19455,6 @@ namespace Chummer
 					lblRES.Text = "0";
 				else
 					lblRES.Text = (_objCharacter.RES.Value - intEssenceLoss).ToString();
-
-				// If the Attribute reaches 0, the character has burned out.
-				if (_objCharacter.MAG.Value - intEssenceLoss < 1 && _objCharacter.MAGEnabled)
-				{
-					_objCharacter.MAG.Value = 0;
-					_objCharacter.MAG.MetatypeMinimum = 0;
-					_objCharacter.MAG.MetatypeMaximum = 0;
-					_objCharacter.MAG.MetatypeAugmentedMaximum = 0;
-
-					if (_objCharacter.MAGEnabled)
-					{
-						// Move all MAG-linked Active Skills to Knowledge Skills.
-						List<Skill> lstNewSkills = new List<Skill>();
-						foreach (Skill objSkill in _objCharacter.Skills)
-						{
-							if (objSkill.Attribute == "MAG" && objSkill.Rating > 0)
-							{
-								int i = panKnowledgeSkills.Controls.Count;
-								Skill objKnowledge = new Skill(_objCharacter);
-
-								SkillControl objSkillControl = new SkillControl();
-								objKnowledge.Name = objSkill.Name;
-								objSkillControl.SkillObject = objKnowledge;
-
-								// Attach an EventHandler for the RatingChanged and SpecializationChanged Events.
-								objSkillControl.RatingChanged += objKnowledgeSkill_RatingChanged;
-								objSkillControl.SpecializationChanged += objSkill_SpecializationChanged;
-								objSkillControl.DeleteSkill += objKnowledgeSkill_DeleteSkill;
-								objSkillControl.SkillKarmaClicked += objKnowledgeSkill_KarmaClicked;
-								objSkillControl.DiceRollerClicked += objSkill_DiceRollerClicked;
-
-								objSkillControl.KnowledgeSkill = true;
-								objSkillControl.AllowDelete = true;
-								if (objSkill.Rating > 7)
-									objSkillControl.SkillRatingMaximum = objSkill.Rating;
-								else
-									objSkillControl.SkillRatingMaximum = 6;
-								objSkillControl.SkillRating = objSkill.Rating;
-								objSkillControl.SkillCategory = "Professional";
-								// Set the SkillControl's Location since scrolling the Panel causes it to actually change the child Controls' Locations.
-								objSkillControl.Location = new Point(0, objSkillControl.Height * i + panKnowledgeSkills.AutoScrollPosition.Y);
-								panKnowledgeSkills.Controls.Add(objSkillControl);
-
-								lstNewSkills.Add(objKnowledge);
-							}
-						}
-						foreach (Skill objSkill in lstNewSkills)
-							_objCharacter.Skills.Add(objSkill);
-					}
-
-					_objCharacter.MAGEnabled = false;
-					_objCharacter.MagicianEnabled = false;
-					_objCharacter.AdeptEnabled = false;
-				}
-				if (_objCharacter.RES.Value - intEssenceLoss < 1 && _objCharacter.RESEnabled)
-				{
-					_objCharacter.RES.Value = 0;
-					_objCharacter.RES.MetatypeMinimum = 0;
-					_objCharacter.RES.MetatypeMinimum = 0;
-					_objCharacter.RES.MetatypeAugmentedMaximum = 0;
-
-					if (_objCharacter.RESEnabled)
-					{
-						// Move all RES-linked Active Skills to Knowledge Skills.
-						List<Skill> lstNewSkills = new List<Skill>();
-						foreach (Skill objSkill in _objCharacter.Skills)
-						{
-							if (objSkill.Attribute == "RES" && objSkill.Rating > 0)
-							{
-								int i = panKnowledgeSkills.Controls.Count;
-								Skill objKnowledge = new Skill(_objCharacter);
-
-								SkillControl objSkillControl = new SkillControl();
-								objKnowledge.Name = objSkill.Name;
-								objSkillControl.SkillObject = objKnowledge;
-
-								// Attach an EventHandler for the RatingChanged and SpecializationChanged Events.
-								objSkillControl.RatingChanged += objKnowledgeSkill_RatingChanged;
-								objSkillControl.SpecializationChanged += objSkill_SpecializationChanged;
-								objSkillControl.DeleteSkill += objKnowledgeSkill_DeleteSkill;
-								objSkillControl.SkillKarmaClicked += objKnowledgeSkill_KarmaClicked;
-								objSkillControl.DiceRollerClicked += objSkill_DiceRollerClicked;
-
-								objSkillControl.KnowledgeSkill = true;
-								objSkillControl.AllowDelete = true;
-								if (objSkill.Rating > 7)
-									objSkillControl.SkillRatingMaximum = objSkill.Rating;
-								else
-									objSkillControl.SkillRatingMaximum = 6;
-								objSkillControl.SkillRating = objSkill.Rating;
-								objSkillControl.SkillCategory = "Professional";
-								// Set the SkillControl's Location since scrolling the Panel causes it to actually change the child Controls' Locations.
-								objSkillControl.Location = new Point(0, objSkillControl.Height * i + panKnowledgeSkills.AutoScrollPosition.Y);
-								panKnowledgeSkills.Controls.Add(objSkillControl);
-
-								lstNewSkills.Add(objKnowledge);
-							}
-						}
-						foreach (Skill objSkill in lstNewSkills)
-							_objCharacter.Skills.Add(objSkill);
-					}
-
-					_objCharacter.RESEnabled = false;
-					_objCharacter.TechnomancerEnabled = false;
-				}
-
-				// If the character is an A.I., set the Edge MetatypeMaximum to their Rating.
-				if (_objCharacter.Metatype.EndsWith("A.I.") || _objCharacter.MetatypeCategory == "Technocritters" || _objCharacter.MetatypeCategory == "Protosapients")
-					_objCharacter.EDG.MetatypeMaximum = _objCharacter.Rating;
-
-				// If the character is Cyberzombie, adjust their Attributes based on their Essence.
-				if (_objCharacter.MetatypeCategory == "Cyberzombie")
-				{
-					int intESSModifier = _objCharacter.EssencePenalty - Convert.ToInt32(_objCharacter.EssenceMaximum);
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes");
-					_objImprovementManager.CreateImprovement("BOD", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("AGI", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("REA", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("STR", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("CHA", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("INT", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("LOG", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-					_objImprovementManager.CreateImprovement("WIL", Improvement.ImprovementSource.Cyberzombie, "Cyberzombie Attributes", Improvement.ImprovementType.Attribute, "", 0, 1, 0, intESSModifier);
-				}
 
 				KarmaCost objCost = new KarmaCost(_objCharacter);
 				SetImproveTooltip(cmdImproveBOD, "BOD", objCost);
@@ -19675,9 +19511,6 @@ namespace Chummer
 				tipTooltip.SetToolTip(lblCMStun, strCM);
 
 				int intCMThreshold = _objCharacter.CMThreshold;
-				int intPhysicalCMPenalty = 0;
-				int intStunCMPenalty = 0;
-				int intCMPenalty = 0;
 
 				// Hide any unused Physical CM boxes.
 				foreach (CheckBox objPhysicalCM in panPhysicalCM.Controls.OfType<CheckBox>())
@@ -19698,11 +19531,6 @@ namespace Chummer
 							{
 								int intModifiers = ((Convert.ToInt32(objPhysicalCM.Tag.ToString()) - _objImprovementManager.ValueOf(Improvement.ImprovementType.CMThresholdOffset)) / intCMThreshold) * -1;
 								objPhysicalCM.Text = intModifiers.ToString();
-								if (objPhysicalCM.Checked)
-								{
-									if (intModifiers < intPhysicalCMPenalty)
-										intPhysicalCMPenalty = intModifiers;
-								}
 							}
 							else
 								objPhysicalCM.Text = "";
@@ -19736,11 +19564,6 @@ namespace Chummer
 						{
 							int intModifiers = ((Convert.ToInt32(objStunCM.Tag.ToString()) - _objImprovementManager.ValueOf(Improvement.ImprovementType.CMThresholdOffset)) / intCMThreshold) * -1;
 							objStunCM.Text = intModifiers.ToString();
-							if (objStunCM.Checked)
-							{
-								if (intModifiers < intStunCMPenalty)
-									intStunCMPenalty = intModifiers;
-							}
 						}
 						else
 							objStunCM.Text = "";
@@ -19752,21 +19575,7 @@ namespace Chummer
 					}
 				}
 
-				// Reduce the CM Penalties to 0 if the character has Improvements to ignore them.
-				if (_objCharacter.HasImprovement(Improvement.ImprovementType.IgnoreCMPenaltyStun, true))
-					intStunCMPenalty = 0;
-				if (_objCharacter.HasImprovement(Improvement.ImprovementType.IgnoreCMPenaltyPhysical, true))
-					intPhysicalCMPenalty = 0;
-
-				intCMPenalty = intPhysicalCMPenalty + intStunCMPenalty;
-				lblCMPenalty.Text = intCMPenalty.ToString();
-
-				// Discard any old Condition Monitor penalties.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ConditionMonitor, "");
-
-				// Create the new Condition Monitor penalties.
-				if (intCMPenalty < 0)
-					_objImprovementManager.CreateImprovement("", Improvement.ImprovementSource.ConditionMonitor, "", Improvement.ImprovementType.ConditionMonitor, "", intCMPenalty);
+				lblCMPenalty.Text = _objCharacter.WoundModifiers.ToString();
 
 				// Update the character's Skill information.
 				foreach (SkillControl objSkillControl in panActiveSkills.Controls)
@@ -19796,21 +19605,6 @@ namespace Chummer
 				if (_objCharacter.ImpactArmorRating != _objCharacter.TotalImpactArmorRating)
 					strArmorToolTip += " + " + LanguageManager.Instance.GetString("Tip_Modifiers") + " (" + (_objCharacter.TotalImpactArmorRating - _objCharacter.ImpactArmorRating).ToString() + ")";
 				tipTooltip.SetToolTip(lblImpactArmor, strArmorToolTip);
-
-				// Remove any Improvements from Armor Encumbrance.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorEncumbrance, "Ballistic Encumbrance");
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorEncumbrance, "Impact Encumbrance");
-				// Create the Armor Encumbrance Improvements.
-				if (_objCharacter.BallisticArmorEncumbrance < 0)
-				{
-					_objImprovementManager.CreateImprovement("AGI", Improvement.ImprovementSource.ArmorEncumbrance, "Ballistic Encumbrance", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, _objCharacter.BallisticArmorEncumbrance);
-					_objImprovementManager.CreateImprovement("REA", Improvement.ImprovementSource.ArmorEncumbrance, "Ballistic Encumbrance", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, _objCharacter.BallisticArmorEncumbrance);
-				}
-				if (_objCharacter.ImpactArmorEncumbrance < 0)
-				{
-					_objImprovementManager.CreateImprovement("AGI", Improvement.ImprovementSource.ArmorEncumbrance, "Impact Encumbrance", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, _objCharacter.ImpactArmorEncumbrance);
-					_objImprovementManager.CreateImprovement("REA", Improvement.ImprovementSource.ArmorEncumbrance, "Impact Encumbrance", Improvement.ImprovementType.Attribute, "", 0, 1, 0, 0, _objCharacter.ImpactArmorEncumbrance);
-				}
 
 				// Update the Attribute information.
 				// Attribute: Body.
@@ -19959,9 +19753,7 @@ namespace Chummer
 				// Update the MAG pseudo-Attributes if applicable.
 				if (_objCharacter.AdeptEnabled && _objCharacter.MagicianEnabled)
 				{
-					// Essence loss takes the adept's side first: the share drops only above MAG.
 					nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-					_objCharacter.MAGAdept = Convert.ToInt32(_objCharacter.MAG.TotalValue - nudMysticAdeptMAGMagician.Value);
 					lblMysticAdeptMAGAdept.Text = _objCharacter.MAGAdept.ToString();
 				}
 

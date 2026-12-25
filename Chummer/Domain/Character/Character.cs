@@ -3718,6 +3718,22 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Points of MAG or RES the character has lost to Essence. With the house rule only what is above the maximum.
+		/// </summary>
+		public int SpecialAttributeLoss
+		{
+			get
+			{
+				if (!_objOptions.ESSLossReducesMaximumOnly && !_blnOverrideSpecialAttributeESSLoss)
+					return EssencePenalty;
+				if (!_blnMAGEnabled && !_blnRESEnabled)
+					return 0;
+				Attribute objAttribute = _blnMAGEnabled ? _attMAG : _attRES;
+				return Math.Max(0, objAttribute.Value - objAttribute.TotalMaximum);
+			}
+		}
+
+		/// <summary>
 		/// Initiative.
 		/// </summary>
 		public string Initiative

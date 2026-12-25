@@ -1,4 +1,8 @@
 Unreleased
+- in career mode, a character that burned out loses the maximum of RES as well; it stayed at 6
+- in career mode, a specialization for a skill that became knowledge by burning out costs Karma at once, before that only after reopening
+- in creation, the free knowledge points follow at once when a bonus moves INT or LOG; they were one step behind
+- the Essence of a mutant critter no longer changes from one click to the next; MAG lost to Essence no longer counts as points given back
 - a character can no longer buy more metamagics or echoes than MAG or RES + grade; those paid with Karma in creation were not counted
 - in creation, lowering a martial art below what its maneuvers need no longer raises its rating
 - in creation, a value far above a limit for attributes or martial arts now shows one message instead of one per step
