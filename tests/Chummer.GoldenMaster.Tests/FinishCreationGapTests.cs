@@ -148,10 +148,10 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 		// - cancel: Cancel in the file dialog
 		// - broken: Yes to the first question, but a rule is broken
 		[Theory]
-		[InlineData("keep", "Karma 77, Nuyen 10, lifestyles 1, Stealth broken, backup True, "
-			+ "asked Extra Karma, Starting Nuyen")]
-		[InlineData("cancel", "Karma 5, Nuyen 10, lifestyles 1, Stealth broken, created True, ticked True, backup True, "
-			+ "asked Confirm Created Status, Extra Karma, Starting Nuyen, a file name")]
+		[InlineData("keep", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, backup False, "
+			+ "asked Extra Karma")]
+		[InlineData("cancel", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, created False, ticked False, backup False, "
+			+ "asked Confirm Created Status, Extra Karma, a file name")]
 		[InlineData("finish", "Karma 5, Nuyen 10, lifestyles 1, Stealth broken, created True, ticked True, backup True, "
 			+ "asked Confirm Created Status, Extra Karma, Starting Nuyen")]
 		[InlineData("decline", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, created False, ticked False, backup False, "
@@ -168,11 +168,7 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 			{
 				character.Alias = "FinishCreationGapTests";
 				character.FileName = answer == "finish" || refused ? SaveFile : "";
-				character.Options.CreateBackupOnCareer = true;
-				character.Options.KarmaCarryover = 5;
-				character.Karma = 77;
-				character.Nuyen = 88;
-				character.BuildMethod = CharacterBuildMethod.Karma;
+				SetLeftovers(character);
 				character.Skills.First(skill => skill.SkillGroup == "Stealth").Rating = 1;
 				FinishProbe.SetRemainingPoints(character, answer == "broken" ? -1 : 6);
 			}, form =>
@@ -193,6 +189,42 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 			FinishProbe.AssertSame(expected, left + ", backup " + File.Exists(Backup)
 				+ (refused ? ", saved " + File.Exists(SaveFile) : "")
 				+ ", asked " + string.Join(", ", outcome.Dialogs.Select(Title)));
+		}
+
+		// The roll comes last: the user can no longer cancel there.
+		[Fact]
+		public void TheCharacterIsUntouchedUntilTheFileIsChosen()
+		{
+			string chosen = "";
+			FinishProbe.Outcome outcome = FinishProbe.Finish(character =>
+			{
+				character.FileName = SaveFile;
+				SetLeftovers(character);
+				FinishProbe.SetRemainingPoints(character, 6);
+			}, form =>
+			{
+				Character character = FormHost.ControlField<Character>(form, "_objCharacter");
+				FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked = true;
+				Assert.True(((frmCreate)form).ConfirmSaveCreatedCharacter(() =>
+				{
+					chosen = "Karma " + character.Karma + ", Nuyen " + character.Nuyen
+						+ ", lifestyles " + character.Lifestyles.Count + ", backup " + File.Exists(Backup);
+					return true;
+				}));
+			}, new[] { FormHost.IDYES });
+
+			Assert.Equal("Karma 77, Nuyen 88, lifestyles 0, backup False", chosen);
+			Assert.True(File.Exists(Backup));
+			Assert.Equal("Starting Nuyen", Title(outcome.Dialogs.Last()));
+		}
+
+		private static void SetLeftovers(Character character)
+		{
+			character.Options.CreateBackupOnCareer = true;
+			character.Options.KarmaCarryover = 5;
+			character.Karma = 77;
+			character.Nuyen = 88;
+			character.BuildMethod = CharacterBuildMethod.Karma;
 		}
 
 		// Windows names the file dialog in its own language.

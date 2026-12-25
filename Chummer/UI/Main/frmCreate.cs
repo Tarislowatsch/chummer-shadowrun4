@@ -15807,22 +15807,10 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Save the Character using the Save As dialogue box.
+		/// Ask the user where to save the Character, empty if they cancel.
 		/// </summary>
-		private bool SaveCharacterAs(bool blnEscapeAfterSave = false)
+		private string ChooseFileName()
 		{
-			bool blnSaved = false;
-
-			// If the Created is checked, make sure the user wants to actually save this character.
-			if (chkCharacterCreated.Checked)
-			{
-				if (!ConfirmSaveCreatedCharacter())
-				{
-					chkCharacterCreated.Checked = false;
-					return false;
-				}
-			}
-
 			SaveFileDialog saveFileDialog = new SaveFileDialog();
 			saveFileDialog.Filter = "Chummer Files (*.chum)|*.chum|All Files (*.*)|*.*";
 
@@ -15835,9 +15823,31 @@ namespace Chummer
 
 			saveFileDialog.FileName = strShowFileName;
 
-			if (saveFileDialog.ShowDialog(this) == DialogResult.OK)
+			return saveFileDialog.ShowDialog(this) == DialogResult.OK ? saveFileDialog.FileName : "";
+		}
+
+		/// <summary>
+		/// Save the Character using the Save As dialogue box.
+		/// </summary>
+		private bool SaveCharacterAs(bool blnEscapeAfterSave = false)
+		{
+			bool blnSaved = false;
+			string strFileName = "";
+
+			// If the Created is checked, make sure the user wants to actually save this character.
+			if (chkCharacterCreated.Checked)
 			{
-				string strFileName = saveFileDialog.FileName;
+				if (!ConfirmSaveCreatedCharacter(() => (strFileName = ChooseFileName()) != ""))
+				{
+					chkCharacterCreated.Checked = false;
+					return false;
+				}
+			}
+			else
+				strFileName = ChooseFileName();
+
+			if (strFileName != "")
+			{
 				_objCharacter.FileName = strFileName;
 				_objCharacter.Save();
 				_blnIsDirty = false;
@@ -17586,80 +17596,81 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Check the character and determine if it has broken any of the rules.
+		/// Check the character and, if it broke no rule, take it into its career.
 		/// </summary>
-		public bool ValidateCharacter()
+		/// <param name="funcChooseFile">Asks where to save, returns false if the user cancels.</param>
+		// Every question that can end it comes before the first change.
+		public bool ValidateCharacter(Func<bool> funcChooseFile = null)
 		{
 			CreationCheck objCheck = new CreationCheck(_objCharacter, _blnFreestyle);
 			if (!objCheck.Passed)
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_InvalidBeginning") + string.Concat(objCheck.Problems.Select(ProblemText)), LanguageManager.Instance.GetString("MessageTitle_Invalid"), MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-			bool blnValid = objCheck.Passed;
-			if (blnValid)
 			{
-				if (_objOptions.CreateBackupOnCareer && chkCharacterCreated.Checked)
-				{
-					// Create a pre-Career Mode backup of the character.
-					// Make sure the backup directory exists.
-					if (!Directory.Exists(Path.Combine(Application.StartupPath, "saves", "backup")))
-						Directory.CreateDirectory(Path.Combine(Application.StartupPath, "saves", "backup"));
-
-					string strFileName = _objCharacter.FileName;
-					string[] strParts = strFileName.Split(Path.DirectorySeparatorChar);
-					string strNewName = strParts[strParts.Length - 1].Replace(".chum", " (" + LanguageManager.Instance.GetString("Title_CreateMode") + ").chum");
-					if (strNewName == string.Empty)
-					{
-						strNewName = _objCharacter.Alias;
-						if (strNewName == string.Empty)
-							strNewName = _objCharacter.Name;
-						if (strNewName == string.Empty)
-							strNewName = Guid.NewGuid().ToString().Substring(0, 13).Replace("-", string.Empty);
-						strNewName += " (" + LanguageManager.Instance.GetString("Title_CreateMode") + ").chum";
-					}
-					
-					strNewName = Path.Combine(Application.StartupPath, "saves", "backup", strNewName);
-
-					_objCharacter.FileName = strNewName;
-					_objCharacter.Save();
-					_objCharacter.FileName = strFileName;
-				}
-
-				// See if the character has any Karma remaining.
-				if (CareerStart.LosesKarma(_objCharacter, objCheck.PointsLeft))
-				{
-					if (MessageBox.Show(LanguageManager.Instance.GetString("Message_ExtraKarma").Replace("{0}", objCheck.PointsLeft.ToString()).Replace("{1}", _objOptions.KarmaCarryover.ToString()), LanguageManager.Instance.GetString("MessageTitle_ExtraKarma"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.No)
-						blnValid = false;
-					else
-						_objCharacter.Karma = _objOptions.KarmaCarryover;
-				}
-
-				// If the character does not have any Lifestyles, give them the Street Lifestyle.
-				if (_objCharacter.Lifestyles.Count == 0)
-				{
-					Lifestyle objStreet = new Lifestyle(_objCharacter);
-					XmlDocument objXmlDocument = XmlManager.Instance.Load("lifestyles.xml");
-					XmlNode objXmlLifestyle = objXmlDocument.SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"Street\"]");
-					TreeNode objNode = new TreeNode();
-
-					objStreet.Create(objXmlLifestyle, objNode);
-					treLifestyles.Nodes[0].Nodes.Add(objNode);
-					treLifestyles.Nodes[0].Expand();
-
-					_objCharacter.Lifestyles.Add(objStreet);
-				}
-
-				CareerStart objStart = new CareerStart(_objCharacter, objCheck.NuyenLeft);
-				frmLifestyleNuyen frmStartingNuyen = new frmLifestyleNuyen();
-				frmStartingNuyen.Dice = objStart.Dice;
-				frmStartingNuyen.Multiplier = objStart.Multiplier;
-				frmStartingNuyen.Extra = objStart.Bonus;
-
-				frmStartingNuyen.ShowDialog(this);
-
-				CareerStart.Begin(_objCharacter, frmStartingNuyen.StartingNuyen);
+				MessageBox.Show(LanguageManager.Instance.GetString("Message_InvalidBeginning") + string.Concat(objCheck.Problems.Select(ProblemText)), LanguageManager.Instance.GetString("MessageTitle_Invalid"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+				return false;
 			}
 
-			return blnValid;
+			bool blnLosesKarma = CareerStart.LosesKarma(_objCharacter, objCheck.PointsLeft);
+			if (blnLosesKarma && MessageBox.Show(LanguageManager.Instance.GetString("Message_ExtraKarma").Replace("{0}", objCheck.PointsLeft.ToString()).Replace("{1}", _objOptions.KarmaCarryover.ToString()), LanguageManager.Instance.GetString("MessageTitle_ExtraKarma"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.No)
+				return false;
+
+			if (funcChooseFile != null && !funcChooseFile())
+				return false;
+
+			if (_objOptions.CreateBackupOnCareer && chkCharacterCreated.Checked)
+			{
+				// Create a pre-Career Mode backup of the character.
+				// Make sure the backup directory exists.
+				if (!Directory.Exists(Path.Combine(Application.StartupPath, "saves", "backup")))
+					Directory.CreateDirectory(Path.Combine(Application.StartupPath, "saves", "backup"));
+
+				string strFileName = _objCharacter.FileName;
+				string[] strParts = strFileName.Split(Path.DirectorySeparatorChar);
+				string strNewName = strParts[strParts.Length - 1].Replace(".chum", " (" + LanguageManager.Instance.GetString("Title_CreateMode") + ").chum");
+				if (strNewName == string.Empty)
+				{
+					strNewName = _objCharacter.Alias;
+					if (strNewName == string.Empty)
+						strNewName = _objCharacter.Name;
+					if (strNewName == string.Empty)
+						strNewName = Guid.NewGuid().ToString().Substring(0, 13).Replace("-", string.Empty);
+					strNewName += " (" + LanguageManager.Instance.GetString("Title_CreateMode") + ").chum";
+				}
+
+				strNewName = Path.Combine(Application.StartupPath, "saves", "backup", strNewName);
+
+				_objCharacter.FileName = strNewName;
+				_objCharacter.Save();
+				_objCharacter.FileName = strFileName;
+			}
+
+			if (blnLosesKarma)
+				_objCharacter.Karma = _objOptions.KarmaCarryover;
+
+			// If the character does not have any Lifestyles, give them the Street Lifestyle.
+			if (_objCharacter.Lifestyles.Count == 0)
+			{
+				Lifestyle objStreet = new Lifestyle(_objCharacter);
+				XmlDocument objXmlDocument = XmlManager.Instance.Load("lifestyles.xml");
+				XmlNode objXmlLifestyle = objXmlDocument.SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"Street\"]");
+				TreeNode objNode = new TreeNode();
+
+				objStreet.Create(objXmlLifestyle, objNode);
+				treLifestyles.Nodes[0].Nodes.Add(objNode);
+				treLifestyles.Nodes[0].Expand();
+
+				_objCharacter.Lifestyles.Add(objStreet);
+			}
+
+			CareerStart objStart = new CareerStart(_objCharacter, objCheck.NuyenLeft);
+			frmLifestyleNuyen frmStartingNuyen = new frmLifestyleNuyen();
+			frmStartingNuyen.Dice = objStart.Dice;
+			frmStartingNuyen.Multiplier = objStart.Multiplier;
+			frmStartingNuyen.Extra = objStart.Bonus;
+
+			frmStartingNuyen.ShowDialog(this);
+
+			CareerStart.Begin(_objCharacter, frmStartingNuyen.StartingNuyen);
+			return true;
 		}
 
 		/// <summary>
@@ -17725,12 +17736,13 @@ namespace Chummer
 		/// <summary>
 		/// Verify that the user wants to save this character as Created.
 		/// </summary>
-		public bool ConfirmSaveCreatedCharacter()
+		/// <param name="funcChooseFile">Asks where to save, returns false if the user cancels.</param>
+		public bool ConfirmSaveCreatedCharacter(Func<bool> funcChooseFile = null)
 		{
 			if (MessageBox.Show(LanguageManager.Instance.GetString("Message_ConfirmCreate"), LanguageManager.Instance.GetString("MessageTitle_ConfirmCreate"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
 				return false;
 
-			if (!ValidateCharacter())
+			if (!ValidateCharacter(funcChooseFile))
 				return false;
 
 			// The user has confirmed that the character should be Create.
