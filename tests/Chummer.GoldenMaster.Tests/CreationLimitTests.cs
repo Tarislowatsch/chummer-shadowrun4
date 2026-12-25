@@ -294,6 +294,32 @@ Aikido 1 = 1", steps =>
 			});
 		}
 
+		// Its only value is no step back: there is nothing to tell the user.
+		[Fact]
+		public void AnAttributeWithoutRangeMeetsNoLimit()
+		{
+			Character character = new Character { BuildMethod = BP, BuildPoints = 1000 };
+			WithEqualAttributes(character);
+			character.BOD.Value = 6;
+			character.AGI.MetatypeMaximum = 1;
+
+			Assert.Equal(CreationLimit.None, new CreationLimits(character).AssignAttribute("AGI", 1));
+			Assert.Equal(1, character.AGI.Value);
+		}
+
+		[Fact]
+		public void OpeningChangesNothingAboveTheLimits()
+		{
+			FormHost.Shared.OpenChecked(DeleteButtonTests.MagicianInCreation, (form, character) =>
+				Assert.Equal(new[] { 6, 6 }, new[] { character.BOD.Value, character.AGI.Value }), loaded: character =>
+				{
+					WithEqualAttributes(character);
+					character.BuildPoints = 80;
+					character.BOD.Value = 6;
+					character.AGI.Value = 6;
+				});
+		}
+
 		// - the other art keeps its rating of 1, qualities count in steps of 5 BP
 		// - a rating that was too low before may stay, it must not go up when the user lowers it
 		[Theory]
@@ -349,6 +375,15 @@ Aikido 1 = 1", steps =>
 					rating.Value = value;
 					Assert.Equal(value, selected.Rating);
 				}
+
+				rating.Value = 2;
+				FormHost.ControlField<NumericUpDown>(form, "nudRES").Value = 1;
+				Assert.Equal(1, selected.Rating);
+				Assert.Equal(selected.DisplayName, tree.SelectedNode.Text);
+
+				selected.MaxRating = 2;
+				FormHost.ControlField<NumericUpDown>(form, "nudRES").Value = 3;
+				Assert.Equal(2, rating.Maximum);
 			}, loaded: WithEqualAttributes);
 		}
 
@@ -631,7 +666,8 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 			public void Qualities(int points)
 			{
 				Character.Qualities.Clear();
-				Character.Qualities.Add(new Quality(Character) { Type = QualityType.Positive, BP = points });
+				foreach (int part in new[] { 5, points - 5 })
+					Character.Qualities.Add(new Quality(Character) { Type = QualityType.Positive, BP = part });
 				Character.Qualities.Add(new Quality(Character) { Type = QualityType.Positive, BP = 30, ContributeToLimit = false });
 				Character.Qualities.Add(new Quality(Character) { Type = QualityType.Negative, BP = -10 });
 			}

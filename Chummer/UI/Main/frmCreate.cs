@@ -3727,12 +3727,10 @@ namespace Chummer
 						// Locate the Program that is selected in the tree.
 						TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-						_blnSkipRefresh = true;
 						if (objProgram.MaxRating == 0)
 							nudComplexFormRating.Maximum = _objCharacter.RES.TotalValue;
 						else
 							nudComplexFormRating.Maximum = Math.Min(objProgram.MaxRating, _objCharacter.RES.TotalValue);
-						_blnSkipRefresh = false;
 					}
 				}
 				catch
