@@ -1,4 +1,6 @@
 Unreleased
+- a Fake License can now be chosen for restricted gear in cyberware and weapon accessories, for plugins of gear in armor, for cyberware in vehicles and weapons outside a vehicle mod, and for underbarrel weapons on underbarrel weapons
+- a Fake License can now be chosen in German for gear with a restricted surcharge such as Smartlink; in every language the surcharge now counts what is built into the gear
 - changing the Build Points or Karma of an open character no longer turns its ignored rules back on
 - a character that got its first budget of Build Points or Karma while open is now held to it, before that only after reopening
 - finishing a character no longer changes it when you decline to lose Karma or cancel the file dialog; the starting Nuyen are rolled after the file is chosen
