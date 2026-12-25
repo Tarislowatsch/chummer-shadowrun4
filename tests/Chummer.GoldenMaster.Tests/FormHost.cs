@@ -393,7 +393,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int WM_CLOSE = 0x10;
 		private const int WM_COMMAND = 0x111;
 		internal const int IDOK = 1;
-		private const int IDCANCEL = 2;
+		internal const int IDCANCEL = 2;
 		internal const int IDYES = 6;
 		internal const int IDNO = 7;
 		private const uint SWP_NOSIZE = 0x1;
