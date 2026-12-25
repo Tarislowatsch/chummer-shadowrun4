@@ -3615,7 +3615,7 @@ namespace Chummer
 			frmSelectBP frmPickBP = new frmSelectBP(_objCharacter, true);
 			frmPickBP.ShowDialog(this);
 
-			if (frmPickBP.DialogResult == DialogResult.Cancel)
+			if (frmPickBP.DialogResult == DialogResult.OK)
 				UpdateCharacterInfo();
 		}
 

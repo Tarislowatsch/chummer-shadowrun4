@@ -118,6 +118,25 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 			}, character => character.BuildPoints = before);
 		}
 
+		// A stale status bar would contradict the message about points above the limit.
+		[Fact]
+		public void TheStatusBarFollowsABudgetChangedInTheMenu()
+		{
+			string expected = "";
+			string seen = "";
+			FormHost.Shared.OpenChecked(@"examples\Combat Mage.chum", (form, character) =>
+			{
+				int budget = character.BuildPoints - 20;
+				expected = budget + ", " + (new BuildPointCalculator(character).Calculate().Remaining - 20);
+				FormHost.Click(form, "mnuSpecialBPAvailLimit_Click");
+				seen = FormHost.ControlField<ToolStripItem>(form, "tssBP").Text + ", "
+					+ FormHost.ControlField<ToolStripItem>(form, "tssBPRemain").Text;
+			}, dialog => FormHost.Confirm<frmSelectBP>(dialog, () =>
+				FormHost.ControlField<NumericUpDown>(dialog, "nudBP").Value -= 20));
+
+			Assert.Equal(expected, seen);
+		}
+
 		// - keep: No to losing Karma, asked without the save around it
 		// - cancel: Cancel in the file dialog
 		// - broken: Yes to the first question, but a rule is broken
