@@ -86,11 +86,22 @@ namespace Chummer.GoldenMaster.Tests
 
 		// The entry goes and the nuyen come back, as for armor.
 		[Theory]
-		[InlineData("AddGear")]
-		[InlineData("AddArmor")]
-		public void AnItemThatIsGoneIsStillRefunded(string type)
+		[InlineData("AddGear", false)]
+		[InlineData("AddArmor", false)]
+		[InlineData("AddArmorGear", false)]
+		[InlineData("AddArmorGear", true)]
+		[InlineData("AddVehicleGear", true)]
+		public void AnItemThatIsGoneIsStillRefunded(string type, bool holdersGone)
 		{
-			Undo(type, character => new Gear(character), form => { }, (form, character) => { });
+			Undo(type, character =>
+			{
+				if (holdersGone)
+				{
+					character.Armor.Clear();
+					character.Vehicles.Clear();
+				}
+				return new Gear(character);
+			}, form => { }, (form, character) => { });
 		}
 
 		// Three in the stack, one of them bought last.

@@ -12743,7 +12743,7 @@ namespace Chummer
 					// Locate the Armor Gear that was added.
 					Armor objGearArmor;
 					Gear objArmorGear = _objFunctions.FindArmorGear(objEntry.Undo.ObjectId, _objCharacter.Armor, out objGearArmor);
-					if (objArmorGear != null && UndoGearQuantity(objArmorGear, objGearArmor.Gear, objEntry.Undo.Qty, treArmor))
+					if (objGearArmor != null && UndoGearQuantity(objArmorGear, objGearArmor.Gear, objEntry.Undo.Qty, treArmor))
 						_objFunctions.DeleteGear(objArmorGear, treWeapons, _objImprovementManager);
 					break;
 				case NuyenExpenseType.AddVehicleModCyberware:
