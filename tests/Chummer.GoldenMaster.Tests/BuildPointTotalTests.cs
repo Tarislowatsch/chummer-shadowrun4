@@ -149,6 +149,70 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(lost, without - with);
 		}
 
+		// The fixture owns equipment for 19,800¥.
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, 20, 0, "= 100,000¥", "80,200¥")]
+		[InlineData(CharacterBuildMethod.BP, 20, 700, "= 100,700¥", "80,900¥")]
+		[InlineData(CharacterBuildMethod.Karma, 20, 700, "= 50,700¥", "30,900¥")]
+		public void TheNuyenFollowThePointsSpentOnThem(CharacterBuildMethod method, int points, int bonus, string total, string rest)
+		{
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				FormHost.ControlField<NumericUpDown>(form, "nudNuyen").Value = points;
+
+				Assert.Equal(total + " | " + rest + " | " + rest, FormHost.ControlField<Label>(form, "lblNuyenTotal").Text
+					+ " | " + FormHost.ControlField<Label>(form, "lblRemainingNuyen").Text
+					+ " | " + FormHost.ControlField<ToolStripStatusLabel>(form, "tssNuyenRemaining").Text);
+			}, loaded: character => NuyenBudgetTests.SetNuyen(character, method, bonus));
+		}
+
+		[Theory]
+		[InlineData(0, 0, "19,800¥")]
+		[InlineData(4, -200, null)]
+		public void FinishingNamesTheNuyenOverspent(int points, int bonus, string overspent)
+		{
+			string message = LanguageManager.Instance.GetString("Message_InvalidNuyenExcess");
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				FormHost.ControlField<NumericUpDown>(form, "nudNuyen").Value = points;
+				((frmCreate)form).ValidateCharacter();
+			}, dialog => false, character => NuyenBudgetTests.SetNuyen(character, CharacterBuildMethod.BP, bonus));
+
+			string complaint = message.Replace("{0}", "");
+			string[] named = result.DialogTexts.Where(text => text.Contains(complaint)).ToArray();
+			Assert.Equal(overspent == null ? 0 : 1, named.Length);
+			// FormHost records a line break as a space.
+			Assert.All(named, text => Assert.Contains(" \t" + message.Replace("{0}", overspent), text));
+		}
+
+		// - 4 points leave 200¥ after the fixture's equipment
+		// - three times the dice of the lifestyle is the most
+		[Theory]
+		[InlineData(0, 2)]
+		[InlineData(99, 2)]
+		[InlineData(100, 3)]
+		[InlineData(50000, 9)]
+		public void EachHundredNuyenLeftRaiseTheStartingRoll(int bonus, int extra)
+		{
+			int raised = -1;
+			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
+			{
+				FormHost.ControlField<NumericUpDown>(form, "nudNuyen").Value = 4;
+				Assert.True(((frmCreate)form).ValidateCharacter());
+			}, dialog =>
+			{
+				if (dialog is frmLifestyleNuyen)
+					raised = ((frmLifestyleNuyen)dialog).Extra;
+				return false;
+			}, character =>
+			{
+				character.IgnoreRules = true;
+				NuyenBudgetTests.SetNuyen(character, CharacterBuildMethod.BP, bonus);
+			});
+
+			Assert.Equal(extra, raised);
+		}
+
 		private static void AssertContactLabels(string contacts, string enemies, Action<Character> loaded)
 		{
 			FormHost.Shared.OpenChecked(Fixture, (form, character) =>

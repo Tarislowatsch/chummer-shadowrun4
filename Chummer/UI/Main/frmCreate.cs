@@ -13138,7 +13138,6 @@ namespace Chummer
 
 			RefreshSelectedArmor();
 			UpdateCharacterInfo();
-			CalculateNuyen();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
@@ -14320,14 +14319,10 @@ namespace Chummer
 				else
 					nudNuyen.Maximum = 100000;
 
-				int intNuyen;
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					intNuyen = Convert.ToInt32(nudNuyen.Value) * _objOptions.NuyenPerBP;
-				else
-					intNuyen = Convert.ToInt32(nudNuyen.Value) * _objOptions.KarmaNuyenPer;
-				intNuyen += Convert.ToInt32(_objImprovementManager.ValueOf(Improvement.ImprovementType.Nuyen));
-
-				lblNuyenTotal.Text = String.Format("= {0:###,###,##0¥}", intNuyen);
+				NuyenBudget objNuyen = new NuyenBudget(_objCharacter);
+				lblNuyenTotal.Text = String.Format("= {0:###,###,##0¥}", objNuyen.Total);
+				lblRemainingNuyen.Text = String.Format("{0:###,###,##0¥}", objNuyen.Remaining);
+				tssNuyenRemaining.Text = lblRemainingNuyen.Text;
 
 				string strFormat;
 				if (_objCharacter.Options.EssenceDecimals == 4)
@@ -14777,7 +14772,6 @@ namespace Chummer
 
 				// Calculate the number of Build Points remaining.
 				CalculateBP();
-				CalculateNuyen();
 				if (_objCharacter.AdeptEnabled)
 					CalculatePowerPoints();
 				if ((_objCharacter.Metatype == "Free Spirit" && !_objCharacter.IsCritter) || _objCharacter.MetatypeCategory.EndsWith("Spirits"))
@@ -14922,50 +14916,6 @@ namespace Chummer
 			}
 			RefreshImprovements();
 			UpdateReputation();
-		}
-
-		/// <summary>
-		/// Calculate the amount of Nuyen the character has remaining.
-		/// </summary>
-		private int CalculateNuyen()
-		{
-			int intNuyen;
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				intNuyen = Convert.ToInt32(nudNuyen.Value) * _objOptions.NuyenPerBP;
-			else
-				intNuyen = Convert.ToInt32(nudNuyen.Value) * _objOptions.KarmaNuyenPer;
-			intNuyen += Convert.ToInt32(_objImprovementManager.ValueOf(Improvement.ImprovementType.Nuyen));
-
-			int intDeductions = 0;
-
-			// Cyberware/Bioware cost.
-			foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-				intDeductions += objCyberware.TotalCost;
-
-			// Armor cost.
-			foreach (Armor objArmor in _objCharacter.Armor)
-				intDeductions += objArmor.TotalCost;
-
-			// Weapon cost.
-			foreach (Weapon objWeapon in _objCharacter.Weapons)
-				intDeductions += objWeapon.TotalCost;
-
-			// Gear cost.
-			foreach (Gear objGear in _objCharacter.Gear)
-				intDeductions += objGear.TotalCost;
-
-			// Lifestyle cost.
-			foreach (Lifestyle objLifestyle in _objCharacter.Lifestyles)
-				intDeductions += objLifestyle.TotalCost;
-
-			// Vehicle cost.
-			foreach (Vehicle objVehcile in _objCharacter.Vehicles)
-				intDeductions += objVehcile.TotalCost;
-			
-			lblRemainingNuyen.Text = String.Format("{0:###,###,##0¥}", intNuyen - intDeductions);
-			tssNuyenRemaining.Text = String.Format("{0:###,###,##0¥}", intNuyen - intDeductions);
-
-			return intNuyen - intDeductions;
 		}
 
 		/// <summary>
@@ -17656,11 +17606,11 @@ namespace Chummer
 			}
 
 			// Check if the character has gone over the Nuyen limit.
-			int intNuyen = CalculateNuyen();
-			if (intNuyen < 0)
+			long lngNuyen = new NuyenBudget(_objCharacter).Remaining;
+			if (lngNuyen < 0)
 			{
 				blnValid = false;
-				strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidNuyenExcess").Replace("{0}", String.Format("{0:###,###,##0¥}", (intNuyen * -1)));
+				strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidNuyenExcess").Replace("{0}", String.Format("{0:###,###,##0¥}", (lngNuyen * -1)));
 			}
 
 			// Check if the character's Essence is above 0.
@@ -18252,7 +18202,7 @@ namespace Chummer
 				int intNuyenDice = objLifestyle.Dice;
 
 				// Characters get a +1 bonus to the roll for every 100 Nueyn they have left over, up to a maximum of 3X the number of dice rolled for the Lifestyle.
-				int intNuyenBonus = Convert.ToInt32(Math.Floor((Convert.ToDouble(intNuyen, GlobalOptions.Instance.CultureInfo)) / 100.0));
+				int intNuyenBonus = Convert.ToInt32(Math.Floor((Convert.ToDouble(lngNuyen, GlobalOptions.Instance.CultureInfo)) / 100.0));
 				if (intNuyenBonus > intNuyenDice * 3)
 					intNuyenBonus = intNuyenDice * 3;
 
