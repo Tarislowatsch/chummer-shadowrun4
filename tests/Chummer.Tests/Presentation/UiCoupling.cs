@@ -110,7 +110,6 @@ namespace Chummer.Tests.Presentation
 				{ "Character: MessageBoxIcon", 1 },
 				{ "Character: SortListItem", 6 },
 				{ "Character: TreeNode", 20 },
-				{ "Character: frmViewer", 4 },
 				{ "CharacterOptions: Application", 5 },
 				{ "CharacterOptions: DialogResult", 1 },
 				{ "CharacterOptions: MessageBox", 3 },

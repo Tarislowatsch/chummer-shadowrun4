@@ -23,6 +23,7 @@ namespace Chummer
 
 		private CharacterOptions _objOptions;
 		private FormFunctions _objFunctions;
+		private readonly PrintWindow _objPrintWindow;
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
 		private bool _blnLoading = false;
@@ -48,6 +49,7 @@ namespace Chummer
 			_objCharacter = objCharacter;
 			_objOptions = _objCharacter.Options;
 			_objFunctions = new FormFunctions(_objCharacter);
+			_objPrintWindow = new PrintWindow(_objCharacter);
 			_objImprovementManager = new ImprovementManager(_objCharacter);
 			_objController = new MainController(_objCharacter);
 			InitializeComponent();
@@ -1873,7 +1875,7 @@ namespace Chummer
 
 		private void tsbPrint_Click(object sender, EventArgs e)
 		{
-			_objCharacter.Print(false);
+			_objPrintWindow.Print();
 		}
 
 		private void mnuFileClose_Click(object sender, EventArgs e)
@@ -1883,7 +1885,7 @@ namespace Chummer
 
 		private void mnuFilePrint_Click(object sender, EventArgs e)
 		{
-			_objCharacter.Print(false);
+			_objPrintWindow.Print();
 		}
 
 		private void mnuFileExport_Click(object sender, EventArgs e)
@@ -19639,8 +19641,7 @@ namespace Chummer
 				_objImprovementManager.Commit();
 
 				// If the Viewer window is open for this character, call its RefreshView method which updates it asynchronously
-				if (_objCharacter.PrintWindow != null)
-					_objCharacter.PrintWindow.RefreshView();
+				_objPrintWindow.Refresh();
 
 				cmdQuickenSpell.Visible = _objCharacter.HasImprovement(Improvement.ImprovementType.QuickeningMetamagic, true);
 			}

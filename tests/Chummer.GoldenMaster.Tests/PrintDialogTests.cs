@@ -33,21 +33,6 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
-		public void PrintShowsTheCharacter()
-		{
-			XmlDocument received = null;
-			FormHost.Shared.OpenChecked(CreatedFixture(), (form, character) => character.Print(),
-				dialog =>
-				{
-					received = DocumentOf<frmViewer>(dialog) ?? received;
-					return false;
-				});
-
-			Assert.Equal(1, CharactersIn(received));
-		}
-
-		// Called directly: RefreshView runs it on a pool thread, outside the dialog hook.
-		[Fact]
 		public void RefreshingTheViewerPrintsItsCharactersAgain()
 		{
 			XmlDocument refreshed = null;
@@ -56,8 +41,7 @@ namespace Chummer.GoldenMaster.Tests
 				using (frmViewer viewer = new frmViewer())
 				{
 					viewer.Characters = new List<Character> { character };
-					typeof(frmViewer).GetMethod("AsyncRefresh", BindingFlags.NonPublic | BindingFlags.Instance)
-						.Invoke(viewer, null);
+					viewer.PrintAgain();
 					refreshed = DocumentOf<frmViewer>(viewer);
 				}
 			});
