@@ -18,6 +18,7 @@ namespace Chummer
 
 		private CharacterOptions _objOptions;
 		private FormFunctions _objFunctions;
+		private readonly PrintWindow _objPrintWindow;
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
 		private bool _blnShowingAttribute = false;
@@ -41,6 +42,7 @@ namespace Chummer
 			_objCharacter = objCharacter;
 			_objOptions = _objCharacter.Options;
 			_objFunctions = new FormFunctions(_objCharacter);
+			_objPrintWindow = new PrintWindow(_objCharacter);
 			_objImprovementManager = new ImprovementManager(_objCharacter);
 			_objBuildPoints = new BuildPointCalculator(_objCharacter);
 			_objController = new MainController(_objCharacter);
@@ -1827,12 +1829,12 @@ namespace Chummer
 
 		private void tsbPrint_Click(object sender, EventArgs e)
 		{
-			_objCharacter.Print(false);
+			_objPrintWindow.Print();
 		}
 
 		private void mnuFilePrint_Click(object sender, EventArgs e)
 		{
-			_objCharacter.Print(false);
+			_objPrintWindow.Print();
 		}
 
 		private void mnuFileClose_Click(object sender, EventArgs e)
@@ -13958,8 +13960,7 @@ namespace Chummer
 				_objImprovementManager.Commit();
 
 				// If the Viewer window is open for this character, call its RefreshView method which updates it asynchronously
-				if (_objCharacter.PrintWindow != null)
-					_objCharacter.PrintWindow.RefreshView();
+				_objPrintWindow.Refresh();
 
 				foreach (CreationLimit enmLimit in objDependentValues.MetLimits)
 					ShowLimit(enmLimit, new CreationLimits(_objCharacter));

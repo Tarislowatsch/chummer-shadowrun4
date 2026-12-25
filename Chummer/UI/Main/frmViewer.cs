@@ -195,13 +195,6 @@ namespace Chummer
 				{
 				}
 			}
-
-			// Clear the reference to the character's Print window.
-			if (_lstCharacters.Count > 0)
-			{
-				foreach (Character objCharacter in _lstCharacters)
-					objCharacter.PrintWindow = null;
-			}
 		}
 		#endregion
 

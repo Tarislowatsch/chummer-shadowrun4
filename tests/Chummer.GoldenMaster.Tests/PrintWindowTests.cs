@@ -18,6 +18,15 @@ namespace Chummer.GoldenMaster.Tests
 		[Theory]
 		[InlineData(Career)]
 		[InlineData(Creation)]
+		public void PrintingShowsTheCharacter(string fixture)
+		{
+			WhilePrinting(fixture, (form, character, window) =>
+				Assert.Equal(character.Name, ShownName(window)));
+		}
+
+		[Theory]
+		[InlineData(Career)]
+		[InlineData(Creation)]
 		public void PrintingAgainUsesTheOpenWindow(string fixture)
 		{
 			WhilePrinting(fixture, (form, character, window) =>
@@ -118,7 +127,12 @@ namespace Chummer.GoldenMaster.Tests
 			while (Shown(window) == before && waited.Elapsed < TimeSpan.FromSeconds(20))
 				Thread.Sleep(20);
 			Assert.NotSame(before, Shown(window));
-			Assert.Equal(name, Shown(window).SelectSingleNode("/characters/character/name").InnerText);
+			Assert.Equal(name, ShownName(window));
+		}
+
+		private static string ShownName(frmViewer window)
+		{
+			return Assert.Single(Shown(window).SelectNodes("/characters/character/name").Cast<XmlNode>()).InnerText;
 		}
 	}
 }
