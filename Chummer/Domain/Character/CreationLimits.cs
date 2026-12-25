@@ -1,0 +1,171 @@
+﻿using System;
+using System.Linq;
+
+namespace Chummer
+{
+	/// <summary>
+	/// The limits for a character in creation that hold while the user changes a value.
+	/// </summary>
+	public sealed class CreationLimits
+	{
+		// A rating point of a Martial Art, counted like the points of a Positive Quality.
+		private const int MartialArtPoints = 5;
+		private const int ManeuversPerRating = 2;
+
+		private readonly Character _objCharacter;
+		private readonly CharacterOptions _objOptions;
+		private readonly BuildPointCalculator _objBuildPoints;
+		private readonly bool _blnKarma;
+
+		public CreationLimits(Character objCharacter)
+		{
+			_objCharacter = objCharacter;
+			_objOptions = objCharacter.Options;
+			_objBuildPoints = new BuildPointCalculator(objCharacter);
+			_blnKarma = objCharacter.BuildMethod == CharacterBuildMethod.Karma;
+		}
+
+		/// <summary>
+		/// BP or Karma the character may spend on Attributes.
+		/// </summary>
+		public int AttributePointMaximum
+		{
+			get { return _blnKarma ? _objCharacter.BuildKarma / 2 + _objCharacter.MetatypeBP * 2 : _objCharacter.BuildPoints / 2; }
+		}
+
+		/// <summary>
+		/// BP or Karma the character may spend on Positive Qualities and Martial Arts together.
+		/// </summary>
+		public int PositiveQualityMaximum
+		{
+			get { return _blnKarma ? 70 : 35; }
+		}
+
+		/// <summary>
+		/// Give an Attribute the wanted value, or the next lower one the rules allow.
+		/// </summary>
+		/// <returns>The limit that kept the Attribute below the wanted value.</returns>
+		public CreationLimit AssignAttribute(string strAttribute, int intWanted)
+		{
+			Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
+			objAttribute.Value = intWanted;
+			if (_objCharacter.IgnoreRules)
+				return CreationLimit.None;
+
+			CreationLimit enmLimit = CreationLimit.None;
+			int intMinimum = objAttribute.TotalMinimum;
+			bool blnPrimary = BuildPointCalculator.PrimaryAttributes.Contains(strAttribute);
+			if (blnPrimary && intWanted > intMinimum && intWanted >= objAttribute.TotalMaximum && IsOtherAttributeAtMaximum(strAttribute))
+			{
+				objAttribute.Value = Math.Max(intMinimum, objAttribute.TotalMaximum - 1);
+				enmLimit = CreationLimit.OneAttributeAtMaximum;
+			}
+
+			if (blnPrimary || SpecialAttributesCount)
+			{
+				while (objAttribute.Value > intMinimum && AreAttributesTooExpensive())
+				{
+					objAttribute.Value--;
+					enmLimit = CreationLimit.AttributePoints;
+				}
+			}
+			return enmLimit;
+		}
+
+		private bool IsOtherAttributeAtMaximum(string strAttribute)
+		{
+			return BuildPointCalculator.PrimaryAttributes
+				.Where(strOther => strOther != strAttribute && !_objCharacter.IsAttributeLocked(strOther))
+				.Select(strOther => _objCharacter.GetAttribute(strOther))
+				.Any(objOther => objOther.TotalMaximum != 0 && objOther.Value == objOther.TotalMaximum);
+		}
+
+		private bool SpecialAttributesCount
+		{
+			get { return _blnKarma && !_objOptions.SpecialAttributeKarmaLimit; }
+		}
+
+		private bool AreAttributesTooExpensive()
+		{
+			if (_objOptions.AllowExceedAttributeBP || BuildPointCalculator.IsFreestyle(_objCharacter))
+				return false;
+			int intPoints = _objBuildPoints.PrimaryAttributeBP();
+			if (SpecialAttributesCount)
+				intPoints += _objBuildPoints.SpecialAttributeBP();
+			return intPoints > AttributePointMaximum;
+		}
+
+		/// <summary>
+		/// Give a Martial Art the wanted rating, or the next one the rules allow.
+		/// </summary>
+		/// <returns>The limit that kept the Martial Art from the wanted rating.</returns>
+		public CreationLimit AssignRating(MartialArt objMartialArt, int intWanted)
+		{
+			int intBefore = objMartialArt.Rating;
+			objMartialArt.Rating = intWanted;
+			if (_objCharacter.IgnoreRules)
+				return CreationLimit.None;
+
+			CreationLimit enmLimit = CreationLimit.None;
+			int intAdvantages = objMartialArt.Advantages.Count;
+			int intFromOthers = ManeuverMaximum - intWanted * ManeuversPerRating;
+			int intManeuvers = Math.Max(0, _objCharacter.MartialArtManeuvers.Count - intFromOthers);
+			// Rounds up: a maneuver left over needs a rating point of its own.
+			int intNeeded = Math.Max(intAdvantages, (intManeuvers + ManeuversPerRating - 1) / ManeuversPerRating);
+			// A rating that was too low before must not go up when the user lowers it.
+			int intLowest = Math.Max(1, Math.Min(intNeeded, intBefore));
+			if (intWanted < intLowest)
+			{
+				objMartialArt.Rating = intLowest;
+				enmLimit = intWanted < intAdvantages ? CreationLimit.MartialArtAdvantages : CreationLimit.MartialArtManeuvers;
+			}
+
+			while (objMartialArt.Rating > intLowest && IsAboveQualityLimit(0))
+			{
+				objMartialArt.Rating--;
+				enmLimit = CreationLimit.PositiveQualities;
+			}
+			return enmLimit;
+		}
+
+		/// <summary>
+		/// The limit that keeps the character from learning another Martial Art.
+		/// </summary>
+		public CreationLimit ForNewMartialArt()
+		{
+			return !_objCharacter.IgnoreRules && IsAboveQualityLimit(MartialArtPoints) ? CreationLimit.PositiveQualities : CreationLimit.None;
+		}
+
+		/// <summary>
+		/// The limit that keeps the character from learning another Maneuver.
+		/// </summary>
+		public CreationLimit ForNewManeuver()
+		{
+			return !_objCharacter.IgnoreRules && _objCharacter.MartialArtManeuvers.Count >= ManeuverMaximum ? CreationLimit.MartialArtManeuvers : CreationLimit.None;
+		}
+
+		/// <summary>
+		/// The limit that keeps the character from learning another Advantage of a Martial Art.
+		/// </summary>
+		public CreationLimit ForNewAdvantage(MartialArt objMartialArt)
+		{
+			return !_objCharacter.IgnoreRules && objMartialArt.Advantages.Count >= objMartialArt.Rating ? CreationLimit.MartialArtAdvantages : CreationLimit.None;
+		}
+
+		private int ManeuverMaximum
+		{
+			get { return _objCharacter.MartialArts.Sum(objMartialArt => objMartialArt.Rating) * ManeuversPerRating; }
+		}
+
+		private bool IsAboveQualityLimit(int intNewPoints)
+		{
+			if (_objOptions.ExceedPositiveQualities)
+				return false;
+			int intPoints = intNewPoints
+				+ _objCharacter.Qualities.Where(objQuality => objQuality.Type == QualityType.Positive && objQuality.ContributeToLimit).Sum(objQuality => objQuality.BP)
+				+ _objCharacter.MartialArts.Sum(objMartialArt => objMartialArt.Rating) * MartialArtPoints
+				- new ImprovementManager(_objCharacter).ValueOf(Improvement.ImprovementType.FreePositiveQualities);
+			return intPoints * (_blnKarma ? _objOptions.KarmaQuality : 1) > PositiveQualityMaximum;
+		}
+	}
+}
