@@ -32,32 +32,30 @@ namespace Chummer.GoldenMaster.Tests
 			"Vehicle/VehicleMod/Weapon/Accessory", "Vehicle/VehicleMod/Weapon/Underbarrel",
 			"Vehicle/VehicleMod/Weapon/Underbarrel/WeaponMod", "Vehicle/VehicleMod/Weapon/Underbarrel/Accessory",
 			"Vehicle/Gear", "Vehicle/Gear/Gear", "Vehicle/Gear/Gear/Gear")]
-		public void PartsAreOffered(params string[] paths)
-		{
-			Assert.Equal(paths, Offered(WithItemsAt(paths)));
-		}
-
-		[Theory]
 		[InlineData("Cyberware/Gear", "Cyberware/Cyberware/Gear")]
 		[InlineData("Armor/Gear/Gear", "Armor/Gear/Gear/Gear")]
 		[InlineData("Weapon/Accessory/Gear", "Weapon/Underbarrel/Underbarrel", "Weapon/Underbarrel/Accessory/Gear")]
 		[InlineData("Vehicle/Weapon", "Vehicle/Weapon/WeaponMod", "Vehicle/Weapon/Accessory",
 			"Vehicle/Weapon/Underbarrel", "Vehicle/VehicleMod/Cyberware", "Vehicle/VehicleMod/Cyberware/Cyberware",
 			"Vehicle/VehicleMod/Weapon/Accessory/Gear")]
-		public void PartsAtThesePlacesAreMissing(params string[] paths)
+		public void PartsAreOffered(params string[] paths)
 		{
-			Assert.Empty(Offered(WithItemsAt(paths)));
+			Character character = new Character();
+			foreach (string path in paths)
+				FinishProbe.Put(character, path, "4R", path);
+
+			Assert.Equal(paths, Offered(character));
 		}
 
 		[Fact]
-		public void TheAccessoriesOfAWeaponComeBeforeItsMods()
+		public void TheModsOfAWeaponComeBeforeItsAccessories()
 		{
 			Character character = new Character();
 			object weapon = FinishProbe.Put(character, "Weapon", "4R", "Weapon");
 			foreach (string kind in new[] { "Underbarrel", "Accessory", "WeaponMod" })
 				FinishProbe.Add(character, weapon, kind, kind, "4R");
 
-			Assert.Equal(new[] { "Weapon", "Accessory", "WeaponMod", "Underbarrel" }, Offered(character));
+			Assert.Equal(new[] { "Weapon", "WeaponMod", "Accessory", "Underbarrel" }, Offered(character));
 		}
 
 		// Built-in weapons and armor mods are offered.
@@ -84,17 +82,14 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { "1R", "30R" }, Offered(character));
 		}
 
+		// - a forbidden part makes its holder forbidden, a restricted one makes it restricted
+		// - German has another letter for Restricted
 		[Fact]
-		public void SurchargesAreOffered()
+		public void SurchargesAreOfferedInEveryLanguage()
 		{
-			Assert.Equal(new[] { "+4R", "+4R with +2F", "+2R", "4R" }, OfferedSurcharges());
-		}
-
-		[Fact]
-		public void SurchargesAreMissingInGerman()
-		{
-			Assert.Equal(new[] { "4R" },
-				TranslatedLoad.InLanguage<Worker>("de", worker => worker.OfferedSurcharges()));
+			string[] expected = { "+4R", "+4 with +2R", "+2R", "4R" };
+			Assert.Equal(expected, OfferedSurcharges());
+			Assert.Equal(expected, TranslatedLoad.InLanguage<Worker>("de", worker => worker.OfferedSurcharges()));
 		}
 
 		public sealed class Worker : LanguageWorker
@@ -120,14 +115,6 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			object item = FinishProbe.Put(character, "Gear", avail, avail + " with " + partAvail);
 			FinishProbe.Add(character, item, "Gear", partAvail, partAvail);
-		}
-
-		private static Character WithItemsAt(string[] paths)
-		{
-			Character character = new Character();
-			foreach (string path in paths)
-				FinishProbe.Put(character, path, "4R", path);
-			return character;
 		}
 
 		private static string[] Offered(Character character)
