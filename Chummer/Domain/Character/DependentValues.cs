@@ -17,11 +17,20 @@ namespace Chummer
 
 		private readonly Character _objCharacter;
 		private readonly ImprovementManager _objImprovementManager;
+		private readonly List<CreationLimit> _lstMetLimits = new List<CreationLimit>();
 
 		public DependentValues(Character objCharacter)
 		{
 			_objCharacter = objCharacter;
 			_objImprovementManager = new ImprovementManager(objCharacter);
+		}
+
+		/// <summary>
+		/// The limits that lowered an Attribute further than its new bounds did.
+		/// </summary>
+		public IReadOnlyList<CreationLimit> MetLimits
+		{
+			get { return _lstMetLimits; }
 		}
 
 		/// <summary>
@@ -150,8 +159,20 @@ namespace Chummer
 
 		private void KeepAttributesInBounds()
 		{
-			foreach (Attribute objAttribute in AllAttributes.Select(_objCharacter.GetAttribute))
-				objAttribute.Value = Math.Min(Math.Max(objAttribute.Value, objAttribute.TotalMinimum), objAttribute.TotalMaximum);
+			CreationLimits objLimits = new CreationLimits(_objCharacter);
+			foreach (string strAttribute in AllAttributes)
+			{
+				Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
+				int intValue = Math.Min(Math.Max(objAttribute.Value, objAttribute.TotalMinimum), objAttribute.TotalMaximum);
+				if (intValue == objAttribute.Value)
+					continue;
+
+				CreationLimit enmLimit = objLimits.AssignAttribute(strAttribute, intValue);
+				if (enmLimit != CreationLimit.None && !_lstMetLimits.Contains(enmLimit))
+					_lstMetLimits.Add(enmLimit);
+				if (strAttribute == "MAG")
+					_objCharacter.FollowFreeSpiritMaxima();
+			}
 		}
 
 		private void FollowAttributesInCreation()

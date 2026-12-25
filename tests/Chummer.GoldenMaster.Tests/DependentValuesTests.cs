@@ -205,6 +205,56 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(points, character.KnowledgeSkillPoints);
 		}
 
+		// - LOG 4 stands at its own maximum once that drops by 2
+		// - 20 BP allow 10 for attributes, the mage has spent more
+		[Theory]
+		[InlineData(-2, 400, false, 1, 15, "OneAttributeAtMaximum")]
+		[InlineData(0, 20, false, 1, 15, "AttributePoints")]
+		[InlineData(-2, 20, true, 2, 18, "")]
+		[InlineData(0, 400, false, 2, 18, "")]
+		public void ALimitOfTheRulesHoldsForNewBounds(
+			int logic, int budget, bool ignoreRules, int value, int points, string limits)
+		{
+			Character character = Load(Mage);
+			character.BuildPoints = budget;
+			character.IgnoreRules = ignoreRules;
+			ChangeMaximum(character, "INT", -4);
+			ChangeMaximum(character, "LOG", logic);
+
+			DependentValues first = new DependentValues(character);
+			first.Update();
+			Assert.Equal(limits, string.Join(", ", first.MetLimits));
+			Assert.Equal(value, character.INT.Value);
+			Assert.Equal(points, character.KnowledgeSkillPoints);
+
+			DependentValues second = new DependentValues(character);
+			second.Update();
+			Assert.Empty(second.MetLimits);
+			Assert.Equal(value, character.INT.Value);
+		}
+
+		// Without a new bound a broken limit stays: the check when finishing reports it.
+		[Fact]
+		public void ABrokenLimitAloneChangesNothing()
+		{
+			Assert.Equal(3, Updated(Mage, c => c.BuildPoints = 20).INT.Value);
+		}
+
+		[Theory]
+		[InlineData("Free Spirit", 3)]
+		[InlineData("Human", 6)]
+		public void AFreeSpiritFollowsMagicThatEssenceTook(string metatype, int expected)
+		{
+			Character character = Updated(Mage, c =>
+			{
+				c.Metatype = metatype;
+				Lose(c, -3);
+			});
+
+			Assert.Equal(3, character.MAG.Value);
+			Assert.Equal(expected, character.WIL.MetatypeMaximum);
+		}
+
 		[Theory]
 		[InlineData(3, false, 3)]
 		[InlineData(3, true, 4)]
@@ -328,6 +378,12 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			if (essence != 0)
 				EssencePenaltyTests.ChangeEssence(character, essence);
+		}
+
+		private static void ChangeMaximum(Character character, string name, int change)
+		{
+			new ImprovementManager(character).CreateImprovement(name, Improvement.ImprovementSource.Custom,
+				"probe", Improvement.ImprovementType.Attribute, "", 0, 1, 0, change);
 		}
 
 		private static void Add(Character character, string name, Improvement.ImprovementType type, int value)

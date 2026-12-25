@@ -203,6 +203,32 @@ namespace Chummer.GoldenMaster.Tests
 					+ character.INT.TotalMaximum + ", " + character.KnowledgeSkillPoints + " knowledge points");
 		}
 
+		// - a bonus lowers the maximum of INT from 6 to 2, LOG 4 stands at its own maximum
+		// - a limit met on the way down lowers INT once more
+		[Theory]
+		[InlineData(-2, 400, false, "INT 1, 15 knowledge points, 1 message")]
+		[InlineData(0, 20, false, "INT 1, 15 knowledge points, 1 message")]
+		[InlineData(-2, 20, true, "INT 2, 18 knowledge points, 0 message")]
+		[InlineData(0, 400, false, "INT 2, 18 knowledge points, 0 message")]
+		public void ALimitOfTheRulesHoldsForNewBounds(int logic, int budget, bool ignoreRules, string expected)
+		{
+			string seen = null;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Mage, (form, character) =>
+			{
+				character.BuildPoints = budget;
+				character.IgnoreRules = ignoreRules;
+				ImprovementManager manager = new ImprovementManager(character);
+				manager.CreateImprovement("INT", Improvement.ImprovementSource.Custom, "probe",
+					Improvement.ImprovementType.Attribute, "", 0, 1, 0, -4);
+				manager.CreateImprovement("LOG", Improvement.ImprovementSource.Custom, "probe",
+					Improvement.ImprovementType.Attribute, "", 0, 1, 0, logic);
+				seen = Twice(form, character, c => "INT " + c.INT.Value + ", " + c.KnowledgeSkillPoints
+					+ " knowledge points");
+			}, dialog => false);
+
+			AssertSame(expected, seen + ", " + result.DialogTexts.Count() + " message");
+		}
+
 		[Theory]
 		[InlineData(4, false, "4 of 4")]
 		[InlineData(3, false, "3 of 3")]

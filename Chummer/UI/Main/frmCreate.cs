@@ -20,6 +20,7 @@ namespace Chummer
 		private CommonFunctions _objFunctions;
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
+		private bool _blnShowingAttribute = false;
 		private bool _blnLoading = false;
 		private bool _blnLoweringEnemy = false;
 		private bool _blnIsDirty = false;
@@ -3750,12 +3751,16 @@ namespace Chummer
 				return;
 
 			CreationLimits objLimits = new CreationLimits(_objCharacter);
-			CreationLimit enmLimit = objLimits.AssignAttribute(strAttribute, Convert.ToInt32(nudAttribute.Value));
-			Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
-			// - raises this event again if the rules changed the value
-			// - the control may still have the bounds of the last Metatype
-			nudAttribute.Value = Math.Max(nudAttribute.Minimum, objAttribute.Value);
-			objAttribute.Value = Convert.ToInt32(nudAttribute.Value);
+			CreationLimit enmLimit = CreationLimit.None;
+			if (!_blnShowingAttribute)
+			{
+				enmLimit = objLimits.AssignAttribute(strAttribute, Convert.ToInt32(nudAttribute.Value));
+				Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
+				// - raises this event again if the rules changed the value
+				// - the control may still have the bounds of the last Metatype
+				nudAttribute.Value = Math.Max(nudAttribute.Minimum, objAttribute.Value);
+				objAttribute.Value = Convert.ToInt32(nudAttribute.Value);
+			}
 			if (actFollow != null)
 				actFollow();
 			UpdateCharacterInfo();
@@ -3765,15 +3770,15 @@ namespace Chummer
 			ShowLimit(enmLimit, objLimits);
 		}
 
-		// - bounds that clamp the field would write the clamped value back to the character
-		// - so the field takes the value while it still fits
-		private static void ShowAttribute(NumericUpDown nudAttribute, Attribute objAttribute)
+		// - new bounds clamp the field, and its event passes that on
+		// - the character already has the value the rules left it
+		private void ShowAttribute(NumericUpDown nudAttribute, Attribute objAttribute)
 		{
-			nudAttribute.Minimum = Math.Min(nudAttribute.Minimum, objAttribute.Value);
-			nudAttribute.Maximum = Math.Max(nudAttribute.Maximum, objAttribute.Value);
-			nudAttribute.Value = objAttribute.Value;
+			_blnShowingAttribute = true;
 			nudAttribute.Minimum = objAttribute.TotalMinimum;
 			nudAttribute.Maximum = objAttribute.TotalMaximum;
+			nudAttribute.Value = objAttribute.Value;
+			_blnShowingAttribute = false;
 		}
 
 		private void nudMysticAdeptMAGMagician_ValueChanged(object sender, EventArgs e)
@@ -13430,7 +13435,8 @@ namespace Chummer
 				string strTip = "";
 				_blnSkipUpdate = true;
 
-				new DependentValues(_objCharacter).Update();
+				DependentValues objDependentValues = new DependentValues(_objCharacter);
+				objDependentValues.Update();
 
 				lblKnowledgeSkillPoints.Text = String.Format("{0} " + LanguageManager.Instance.GetString("String_Of") + " {1}", _objCharacter.KnowledgeSkillPoints.ToString(), _objCharacter.KnowledgeSkillPoints.ToString());
 
@@ -13954,6 +13960,9 @@ namespace Chummer
 				// If the Viewer window is open for this character, call its RefreshView method which updates it asynchronously
 				if (_objCharacter.PrintWindow != null)
 					_objCharacter.PrintWindow.RefreshView();
+
+				foreach (CreationLimit enmLimit in objDependentValues.MetLimits)
+					ShowLimit(enmLimit, new CreationLimits(_objCharacter));
 			}
 			RefreshImprovements();
 			UpdateReputation();
