@@ -7,8 +7,8 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// - known gaps of finishing a character in creation, pinned as they are
-	// - refused saves are no gap: they share the setup
+	// - rules that finishing a character once missed
+	// - what is left when it is refused or cancelled
 	// - small on purpose: the mutation job runs a changed class once per mutant
 	[Collection(AppHost.Collection)]
 	public class FinishCreationGapTests : FinishTestBase
@@ -106,8 +106,8 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 
 		// The budget is changed in the menu while the form is open.
 		[Theory]
-		[InlineData(0, "points:")]
-		[InlineData(400, "points: 408 BP over allotted limit")]
+		[InlineData(0, "points: 1 BP over allotted limit")]
+		[InlineData(400, "points:")]
 		public void ABudgetChangedInTheOpenForm(int before, string expected)
 		{
 			FinishProbe.AssertComplaints(expected, new Dictionary<string, Action<Character>>
@@ -142,6 +142,25 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 				FormHost.ControlField<NumericUpDown>(dialog, "nudBP").Value -= 20));
 
 			Assert.Equal(expected, seen);
+		}
+
+		// Without a budget the status bar has no rest to show.
+		[Fact]
+		public void TheStatusBarShowsTheRestOnceThereIsABudget()
+		{
+			string seen = "";
+			FormHost.Shared.OpenChecked(@"examples\Combat Mage.chum", (form, character) =>
+			{
+				ToolStripItem rest = FormHost.ControlField<ToolStripItem>(form, "tssBPRemain");
+				seen = rest.Available + " ";
+				FormHost.Click(form, "mnuSpecialBPAvailLimit_Click");
+				seen += rest.Available + " " + FormHost.ControlField<ToolStripItem>(form, "tssBPRemainLabel").Available
+					+ " " + FormHost.ControlField<ToolStripItem>(form, "tssBP").Text;
+			}, dialog => FormHost.Confirm<frmSelectBP>(dialog, () =>
+				FormHost.ControlField<NumericUpDown>(dialog, "nudBP").Value = 380),
+				character => character.BuildPoints = 0);
+
+			Assert.Equal("False True True 380", seen);
 		}
 
 		// - keep: No to losing Karma, asked without the save around it

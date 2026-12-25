@@ -98,12 +98,7 @@ namespace Chummer
 		private void frmCreate_Load(object sender, EventArgs e)
 		{
 			_blnLoading = true;
-			if (!_objCharacter.IsCritter && (_objCharacter.BuildMethod == CharacterBuildMethod.BP && _objCharacter.BuildPoints == 0) || (_objCharacter.BuildMethod == CharacterBuildMethod.Karma && _objCharacter.BuildKarma == 0))
-			{
-				_blnFreestyle = true;
-				tssBPRemain.Visible = false;
-				tssBPRemainLabel.Visible = false;
-			}
+			FollowBudget();
 
 			// Set the Statusbar Labels if we're using Karma to build.
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
@@ -3610,6 +3605,17 @@ namespace Chummer
 			mnuEditPaste_Click(sender, e);
 		}
 
+		/// <summary>
+		/// Without a budget of points there is no rest to show.
+		/// </summary>
+		private void FollowBudget()
+		{
+			_blnFreestyle = BuildPointCalculator.IsFreestyle(_objCharacter);
+			tssBPRemain.Visible = !_blnFreestyle;
+			tssBPRemainLabel.Visible = !_blnFreestyle;
+			tssBP.ForeColor = SystemColors.ControlText;
+		}
+
 		private void mnuSpecialBPAvailLimit_Click(object sender, EventArgs e)
 		{
 			frmSelectBP frmPickBP = new frmSelectBP(_objCharacter, true);
@@ -3618,6 +3624,7 @@ namespace Chummer
 			if (frmPickBP.DialogResult != DialogResult.OK)
 				return;
 
+			FollowBudget();
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
@@ -17602,7 +17609,7 @@ namespace Chummer
 		// Every question that can end it comes before the first change.
 		public bool ValidateCharacter(Func<bool> funcChooseFile = null)
 		{
-			CreationCheck objCheck = new CreationCheck(_objCharacter, _blnFreestyle);
+			CreationCheck objCheck = new CreationCheck(_objCharacter);
 			if (!objCheck.Passed)
 			{
 				MessageBox.Show(LanguageManager.Instance.GetString("Message_InvalidBeginning") + string.Concat(objCheck.Problems.Select(ProblemText)), LanguageManager.Instance.GetString("MessageTitle_Invalid"), MessageBoxButtons.OK, MessageBoxIcon.Error);

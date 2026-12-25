@@ -12,11 +12,10 @@ namespace Chummer
 		private readonly List<CreationProblem> _lstProblems = new List<CreationProblem>();
 
 		/// <param name="objCharacter">Character to check.</param>
-		/// <param name="blnFreestyle">Whether the character is built without a budget of points.</param>
-		public CreationCheck(Character objCharacter, bool blnFreestyle)
+		public CreationCheck(Character objCharacter)
 		{
 			PointsLeft = new BuildPointCalculator(objCharacter).Calculate().Remaining;
-			if (PointsLeft < 0 && !blnFreestyle)
+			if (PointsLeft < 0 && !BuildPointCalculator.IsFreestyle(objCharacter))
 				Add(CreationRule.Points, -PointsLeft);
 
 			// The common limit holds for Negative Qualities alone, too.

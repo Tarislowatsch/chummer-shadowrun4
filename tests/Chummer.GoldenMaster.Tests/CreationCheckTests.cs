@@ -112,7 +112,7 @@ two items: Availability 2 of 12 A B
 one allowed: passed
 one above the allowed: Availability 1 of 12 A B
 all: Points 1; Nuyen 5; Essence 1.01; Tradition 0; Stream 0; Availability 1 of 12 Item; Capacity 1", string.Join("\n", Cases.Select(entry =>
-				entry.Key + ": " + Seen(new CreationCheck(NewCharacter(entry.Value), false)))));
+				entry.Key + ": " + Seen(new CreationCheck(NewCharacter(entry.Value))))));
 		}
 
 		[Fact]
@@ -121,21 +121,37 @@ all: Points 1; Nuyen 5; Essence 1.01; Tradition 0; Stream 0; Availability 1 of 1
 			Character character = NewCharacter(Cases["points"]);
 			character.IgnoreRules = true;
 
-			Assert.Equal("Points 3passed", Seen(new CreationCheck(character, false)));
+			Assert.Equal("Points 3passed", Seen(new CreationCheck(character)));
 		}
 
 		[Fact]
 		public void WithoutABudgetThePointsMayRunOut()
 		{
-			CreationCheck check = new CreationCheck(NewCharacter(Cases["points"]), true);
+			Character character = new Character { BuildPoints = 0, MetatypeBP = 3 };
+			character.ESS.MetatypeMaximum = 6;
+			CreationCheck check = new CreationCheck(character);
 
 			Assert.Equal("passed -3", Seen(check) + " " + check.PointsLeft);
+		}
+
+		[Theory]
+		[InlineData(CharacterBuildMethod.BP, 0, 750, false, true)]
+		[InlineData(CharacterBuildMethod.BP, 400, 0, false, false)]
+		[InlineData(CharacterBuildMethod.BP, 0, 750, true, false)]
+		[InlineData(CharacterBuildMethod.Karma, 400, 0, false, true)]
+		[InlineData(CharacterBuildMethod.Karma, 0, 750, false, false)]
+		[InlineData(CharacterBuildMethod.Karma, 400, 0, true, true)]
+		public void OnlyTheBudgetOfTheOwnMethodCounts(
+			CharacterBuildMethod method, int points, int karma, bool critter, bool freestyle)
+		{
+			Assert.Equal(freestyle, BuildPointCalculator.IsFreestyle(new Character
+				{ BuildMethod = method, BuildPoints = points, BuildKarma = karma, IsCritter = critter }));
 		}
 
 		[Fact]
 		public void TheNuyenLeftIncludeADebt()
 		{
-			Assert.Equal(-19800, new CreationCheck(NewCharacter(Cases["nuyen"]), false).NuyenLeft);
+			Assert.Equal(-19800, new CreationCheck(NewCharacter(Cases["nuyen"])).NuyenLeft);
 		}
 
 		// A capacity below zero is overfilled without any part.
@@ -192,7 +208,7 @@ all: Points 1; Nuyen 5; Essence 1.01; Tradition 0; Stream 0; Availability 1 of 1
 			Character character = NewCharacter(owner => Overfill(FinishProbe.Put(owner, "Armor", "0")));
 			character.Options.EnforceCapacity = enforced;
 
-			Assert.Equal(expected, Seen(new CreationCheck(character, false)));
+			Assert.Equal(expected, Seen(new CreationCheck(character)));
 		}
 	}
 }
