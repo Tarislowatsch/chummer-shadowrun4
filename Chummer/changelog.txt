@@ -1,4 +1,8 @@
 Unreleased
+- a character can no longer buy more metamagics or echoes than MAG or RES + grade; those paid with Karma in creation were not counted
+- in creation, lowering a martial art below what its maneuvers need no longer raises its rating
+- in creation, a value far above a limit for attributes or martial arts now shows one message instead of one per step
+- in creation, the rating of a selected complex form can be changed again right after RES was changed
 - in German, finishing a character with Dermal Sheath, Chameleon Modification outside a Dermal Sheath no longer crashes
 - in German, that modification now shows and prints its availability as +4E, can be chosen for a Fake License and costs the extra for restricted items if that option is on
 - in career mode, gear with a surcharge such as Smartlink now costs the extra for restricted items in German and for forbidden items in German and French, if those options are on

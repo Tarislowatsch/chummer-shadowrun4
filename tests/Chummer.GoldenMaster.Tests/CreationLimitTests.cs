@@ -54,7 +54,7 @@ it 6 = 5", steps =>
 			}, line => line.Replace(name, "it").Replace(other, "other"));
 		}
 
-		// Every step back asks again, and at the minimum the form gives up without a message.
+		// One message, however many steps it takes to get below the limit.
 		[Fact]
 		public void AttributeFarAboveTheLimit()
 		{
@@ -65,10 +65,6 @@ BOD 6 = 5
 -- 1000 BP
 BOD 6 = 6
 	You cannot spend more than 30 BP on Attributes.
-	You cannot spend more than 30 BP on Attributes.
-	You cannot spend more than 30 BP on Attributes.
-	You cannot spend more than 30 BP on Attributes.
-	You cannot have more than one Attribute at its maximum value during character creation.
 AGI 6 = 1", steps =>
 			{
 				steps.Budget(BP, 80);
@@ -220,7 +216,6 @@ Aikido 2 = 2
 	You cannot spend more than 35 BP on Positive Qualities.
 Aikido 3 = 2
 	You cannot spend more than 35 BP on Positive Qualities.
-	You cannot spend more than 35 BP on Positive Qualities.
 Aikido 4 = 2
 -- FreePositiveQualities 5
 Aikido 3 = 3
@@ -231,7 +226,6 @@ Aikido 4 = 3
 Aikido 2 = 2
 	You cannot spend more than 70 Karma on Positive Qualities.
 Aikido 3 = 2
-	You cannot spend more than 70 Karma on Positive Qualities.
 	You cannot spend more than 70 Karma on Positive Qualities.
 Aikido 4 = 2
 -- FreePositiveQualities 5
@@ -278,7 +272,7 @@ Aikido 3 = 3
 Aikido 2 = 3
 -- Aikido 2/0, Boxing 2/0
 	You may only have 2 Maneuvers per Martial Art Rating.
-Aikido 1 = 4
+Aikido 1 = 2
 -- Aikido 4/2
 Aikido 1 = 1", steps =>
 			{
@@ -298,6 +292,99 @@ Aikido 1 = 1", steps =>
 				steps.Character.IgnoreRules = true;
 				steps.Rate("Aikido", 1);
 			});
+		}
+
+		// Its only value is no step back: there is nothing to tell the user.
+		[Fact]
+		public void AnAttributeWithoutRangeMeetsNoLimit()
+		{
+			Character character = new Character { BuildMethod = BP, BuildPoints = 1000 };
+			WithEqualAttributes(character);
+			character.BOD.Value = 6;
+			character.AGI.MetatypeMaximum = 1;
+
+			Assert.Equal(CreationLimit.None, new CreationLimits(character).AssignAttribute("AGI", 1));
+			Assert.Equal(1, character.AGI.Value);
+		}
+
+		[Fact]
+		public void OpeningChangesNothingAboveTheLimits()
+		{
+			FormHost.Shared.OpenChecked(DeleteButtonTests.MagicianInCreation, (form, character) =>
+				Assert.Equal(new[] { 6, 6 }, new[] { character.BOD.Value, character.AGI.Value }), loaded: character =>
+				{
+					WithEqualAttributes(character);
+					character.BuildPoints = 80;
+					character.BOD.Value = 6;
+					character.AGI.Value = 6;
+				});
+		}
+
+		// - the other art keeps its rating of 1, qualities count in steps of 5 BP
+		// - a rating that was too low before may stay, it must not go up when the user lowers it
+		[Theory]
+		[InlineData(4, 0, 0, 0, 1, "1 None")]
+		[InlineData(4, 0, 0, 6, 1, "1 None")]
+		[InlineData(4, 0, 0, 5, 2, "1 PositiveQualities")]
+		[InlineData(4, 2, 0, 6, 3, "2 PositiveQualities")]
+		[InlineData(1, 0, 0, 0, 4, "4 None")]
+		[InlineData(4, 0, 2, 0, 1, "1 None")]
+		[InlineData(4, 0, 4, 0, 1, "1 None")]
+		[InlineData(4, 0, 5, 0, 1, "2 MartialArtManeuvers")]
+		[InlineData(4, 0, 6, 0, 1, "2 MartialArtManeuvers")]
+		[InlineData(4, 3, 6, 0, 2, "3 MartialArtAdvantages")]
+		[InlineData(4, 2, 8, 0, 2, "3 MartialArtManeuvers")]
+		[InlineData(4, 2, 8, 0, 1, "3 MartialArtManeuvers")]
+		[InlineData(2, 0, 12, 0, 1, "2 MartialArtManeuvers")]
+		[InlineData(2, 3, 0, 0, 1, "2 MartialArtAdvantages")]
+		[InlineData(1, 3, 0, 0, 2, "2 None")]
+		[InlineData(1, 3, 0, 5, 2, "1 PositiveQualities")]
+		public void RatingOfOneOfTwoMartialArts(int before, int advantages, int maneuvers, int qualities, int wanted, string expected)
+		{
+			Character character = new Character { BuildMethod = BP };
+			character.Qualities.Add(new Quality(character) { Type = QualityType.Positive, BP = qualities * 5 });
+			character.MartialArts.Add(new MartialArt(character));
+			MartialArt art = new MartialArt(character) { Rating = before };
+			character.MartialArts.Add(art);
+			for (int i = 0; i < advantages; i++)
+				art.Advantages.Add(new MartialArtAdvantage(character));
+			for (int i = 0; i < maneuvers; i++)
+				character.MartialArtManeuvers.Add(new MartialArtManeuver(character));
+
+			CreationLimit limit = new CreationLimits(character).AssignRating(art, wanted);
+
+			Assert.Equal(expected, art.Rating + " " + limit);
+		}
+
+		[Fact]
+		public void ResonanceBoundsTheSelectedComplexForm()
+		{
+			FormHost.Shared.OpenChecked(DeleteButtonTests.TechnomancerInCreation, (form, character) =>
+			{
+				TreeView tree = FormHost.ControlField<TreeView>(form, "treComplexForms");
+				tree.SelectedNode = tree.Nodes.Cast<TreeNode>().First(node => node.Nodes.Count > 0).Nodes[0];
+				TechProgram selected = character.TechPrograms.Single(program => program.InternalId == (string)tree.SelectedNode.Tag);
+				selected.MaxRating = 0;
+				NumericUpDown rating = FormHost.ControlField<NumericUpDown>(form, "nudComplexFormRating");
+
+				FormHost.ControlField<NumericUpDown>(form, "nudRES").Value = 2;
+
+				Assert.Equal(2, rating.Maximum);
+				foreach (int value in new[] { 1, 2, 1 })
+				{
+					rating.Value = value;
+					Assert.Equal(value, selected.Rating);
+				}
+
+				rating.Value = 2;
+				FormHost.ControlField<NumericUpDown>(form, "nudRES").Value = 1;
+				Assert.Equal(1, selected.Rating);
+				Assert.Equal(selected.DisplayName, tree.SelectedNode.Text);
+
+				selected.MaxRating = 2;
+				FormHost.ControlField<NumericUpDown>(form, "nudRES").Value = 3;
+				Assert.Equal(2, rating.Maximum);
+			}, loaded: WithEqualAttributes);
 		}
 
 		[Fact]
@@ -414,16 +501,14 @@ grade 2, 1 free, 0 paid
 	An additional Metamagic will cost 15 Karma. Are you sure you want to add a new Metamagic?
 	opens Select a Metamagic
 grade 2, 2 free, 0 paid
-	opens Select a Metamagic
+	You may only have a number of Metamagics equal to your MAG + Initiate Grade.
 grade 2, 1 free, 3 paid
 	An additional Metamagic will cost 15 Karma. Are you sure you want to add a new Metamagic?
 	opens Select a Metamagic
 grade 2, 2 free, 1 paid
-	An additional Metamagic will cost 15 Karma. Are you sure you want to add a new Metamagic?
-	opens Select a Metamagic
+	You may only have a number of Metamagics equal to your MAG + Initiate Grade.
 grade 2, 2 free, 2 paid
-	An additional Metamagic will cost 15 Karma. Are you sure you want to add a new Metamagic?
-	opens Select a Metamagic
+	You may only have a number of Metamagics equal to your MAG + Initiate Grade.
 grade 2, 2 free, 9 paid
 	An additional Metamagic will cost 15 Karma. Are you sure you want to add a new Metamagic?
 	opens Select a Metamagic
@@ -447,16 +532,14 @@ grade 2, 1 free, 0 paid
 	An additional Echo will cost you 15 Karma. Are you sure you want to add a new Echo?
 	opens Select an Echo
 grade 2, 2 free, 0 paid
-	opens Select an Echo
+	You may only have a number of Echoes equal to your RES + Submersion Grade.
 grade 2, 1 free, 3 paid
 	An additional Echo will cost you 15 Karma. Are you sure you want to add a new Echo?
 	opens Select an Echo
 grade 2, 2 free, 1 paid
-	An additional Echo will cost you 15 Karma. Are you sure you want to add a new Echo?
-	opens Select an Echo
+	You may only have a number of Echoes equal to your RES + Submersion Grade.
 grade 2, 2 free, 2 paid
-	An additional Echo will cost you 15 Karma. Are you sure you want to add a new Echo?
-	opens Select an Echo
+	You may only have a number of Echoes equal to your RES + Submersion Grade.
 grade 2, 2 free, 9 paid
 	An additional Echo will cost you 15 Karma. Are you sure you want to add a new Echo?
 	opens Select an Echo
@@ -583,7 +666,8 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 			public void Qualities(int points)
 			{
 				Character.Qualities.Clear();
-				Character.Qualities.Add(new Quality(Character) { Type = QualityType.Positive, BP = points });
+				foreach (int part in new[] { 5, points - 5 })
+					Character.Qualities.Add(new Quality(Character) { Type = QualityType.Positive, BP = part });
 				Character.Qualities.Add(new Quality(Character) { Type = QualityType.Positive, BP = 30, ContributeToLimit = false });
 				Character.Qualities.Add(new Quality(Character) { Type = QualityType.Negative, BP = -10 });
 			}

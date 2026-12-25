@@ -3662,783 +3662,107 @@ namespace Chummer
 		#region Attribute Events
 		private void nudBOD_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.BOD.Value = Convert.ToInt32(nudBOD.Value);
-
-			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("BOD") && nudBOD.Value >= nudBOD.Maximum && !_objCharacter.IgnoreRules)
-			{
-				try
-				{
-					nudBOD.Value = nudBOD.Maximum - 1;
-					ShowAttributeRule();
-				}
-				catch
-				{
-					nudBOD.Value = nudBOD.Minimum;
-				}
-			}
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				{
-					if (CalculatePrimaryAttributeBP() > _objCharacter.BuildPoints / 2)
-					{
-						try
-						{
-							nudBOD.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudBOD.Value = nudBOD.Minimum;
-						}
-					}
-				}
-				else
-				{
-					if (!_objOptions.SpecialAttributeKarmaLimit)
-					{
-						// Include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudBOD.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudBOD.Value = nudBOD.Minimum;
-							}
-						}
-					}
-					else
-					{
-						// Don't include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudBOD.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudBOD.Value = nudBOD.Minimum;
-							}
-						}
-					}
-				}
-			}
-			_objCharacter.BOD.Value = Convert.ToInt32(nudBOD.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("BOD", nudBOD);
 		}
 
 		private void nudAGI_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.AGI.Value = Convert.ToInt32(nudAGI.Value);
-
-			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("AGI") && nudAGI.Value >= nudAGI.Maximum && !_objCharacter.IgnoreRules)
-			{
-				try
-				{
-					nudAGI.Value = nudAGI.Maximum - 1;
-					ShowAttributeRule();
-				}
-				catch
-				{
-					nudAGI.Value = nudAGI.Minimum;
-				}
-			}
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				{
-					if (CalculatePrimaryAttributeBP() > _objCharacter.BuildPoints / 2)
-					{
-						try
-						{
-							nudAGI.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudAGI.Value = nudAGI.Minimum;
-						}
-					}
-				}
-				else
-				{
-					if (!_objOptions.SpecialAttributeKarmaLimit)
-					{
-						// Include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudAGI.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudAGI.Value = nudAGI.Minimum;
-							}
-						}
-					}
-					else
-					{
-						// Don't include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudAGI.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudAGI.Value = nudAGI.Minimum;
-							}
-						}
-					}
-				}
-			}
-			_objCharacter.AGI.Value = Convert.ToInt32(nudAGI.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("AGI", nudAGI);
 		}
 
 		private void nudREA_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.REA.Value = Convert.ToInt32(nudREA.Value);
-
-			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("REA") && nudREA.Value >= nudREA.Maximum && !_objCharacter.IgnoreRules)
-			{
-				try
-				{
-					nudREA.Value = nudREA.Maximum - 1;
-					ShowAttributeRule();
-				}
-				catch
-				{
-					nudREA.Value = nudREA.Minimum;
-				}
-			}
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				{
-					if (CalculatePrimaryAttributeBP() > _objCharacter.BuildPoints / 2)
-					{
-						try
-						{
-							nudREA.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudREA.Value = nudREA.Minimum;
-						}
-					}
-				}
-				else
-				{
-					if (!_objOptions.SpecialAttributeKarmaLimit)
-					{
-						// Include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudREA.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudREA.Value = nudREA.Minimum;
-							}
-						}
-					}
-					else
-					{
-						// Don't include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudREA.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudREA.Value = nudREA.Minimum;
-							}
-						}
-					}
-				}
-			}
-			_objCharacter.REA.Value = Convert.ToInt32(nudREA.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("REA", nudREA);
 		}
 
 		private void nudSTR_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.STR.Value = Convert.ToInt32(nudSTR.Value);
-
-			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("STR") && nudSTR.Value >= nudSTR.Maximum && !_objCharacter.IgnoreRules)
-			{
-				try
-				{
-					nudSTR.Value = nudSTR.Maximum - 1;
-					ShowAttributeRule();
-				}
-				catch
-				{
-					nudSTR.Value = nudSTR.Minimum;
-				}
-			}
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				{
-					if (CalculatePrimaryAttributeBP() > _objCharacter.BuildPoints / 2)
-					{
-						try
-						{
-							nudSTR.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudSTR.Value = nudSTR.Minimum;
-						}
-					}
-				}
-				else
-				{
-					if (!_objOptions.SpecialAttributeKarmaLimit)
-					{
-						// Include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudSTR.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudSTR.Value = nudSTR.Minimum;
-							}
-						}
-					}
-					else
-					{
-						// Don't include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudSTR.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudSTR.Value = nudSTR.Minimum;
-							}
-						}
-					}
-				}
-			}
-			_objCharacter.STR.Value = Convert.ToInt32(nudSTR.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("STR", nudSTR);
 		}
 
 		private void nudCHA_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.CHA.Value = Convert.ToInt32(nudCHA.Value);
-
-			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("CHA") && nudCHA.Value >= nudCHA.Maximum && !_objCharacter.IgnoreRules)
-			{
-				try
-				{
-					nudCHA.Value = nudCHA.Maximum - 1;
-					ShowAttributeRule();
-				}
-				catch
-				{
-					nudCHA.Value = nudCHA.Minimum;
-				}
-			}
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				{
-					if (CalculatePrimaryAttributeBP() > _objCharacter.BuildPoints / 2)
-					{
-						try
-						{
-							nudCHA.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudCHA.Value = nudCHA.Minimum;
-						}
-					}
-				}
-				else
-				{
-					if (!_objOptions.SpecialAttributeKarmaLimit)
-					{
-						// Include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudCHA.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudCHA.Value = nudCHA.Minimum;
-							}
-						}
-					}
-					else
-					{
-						// Don't include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudCHA.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudCHA.Value = nudCHA.Minimum;
-							}
-						}
-					}
-				}
-			}
-			_objCharacter.CHA.Value = Convert.ToInt32(nudCHA.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("CHA", nudCHA);
 		}
 
 		private void nudINT_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.INT.Value = Convert.ToInt32(nudINT.Value);
-
-			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("INT") && nudINT.Value >= nudINT.Maximum && !_objCharacter.IgnoreRules)
-			{
-				try
-				{
-					nudINT.Value = nudINT.Maximum - 1;
-					ShowAttributeRule();
-				}
-				catch
-				{
-					nudINT.Value = nudINT.Minimum;
-				}
-			}
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				{
-					if (CalculatePrimaryAttributeBP() > _objCharacter.BuildPoints / 2)
-					{
-						try
-						{
-							nudINT.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudINT.Value = nudINT.Minimum;
-						}
-					}
-				}
-				else
-				{
-					if (!_objOptions.SpecialAttributeKarmaLimit)
-					{
-						// Include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudINT.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudINT.Value = nudINT.Minimum;
-							}
-						}
-					}
-					else
-					{
-						// Don't include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudINT.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudINT.Value = nudINT.Minimum;
-							}
-						}
-					}
-				}
-			}
-			_objCharacter.INT.Value = Convert.ToInt32(nudINT.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("INT", nudINT);
 		}
 
 		private void nudLOG_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.LOG.Value = Convert.ToInt32(nudLOG.Value);
-
-			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("LOG") && nudLOG.Value >= nudLOG.Maximum && !_objCharacter.IgnoreRules)
-			{
-				try
-				{
-					nudLOG.Value = nudLOG.Maximum - 1;
-					ShowAttributeRule();
-				}
-				catch
-				{
-					nudLOG.Value = nudLOG.Minimum;
-				}
-			}
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				{
-					if (CalculatePrimaryAttributeBP() > _objCharacter.BuildPoints / 2)
-					{
-						try
-						{
-							nudLOG.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudLOG.Value = nudLOG.Minimum;
-						}
-					}
-				}
-				else
-				{
-					if (!_objOptions.SpecialAttributeKarmaLimit)
-					{
-						// Include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudLOG.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudLOG.Value = nudLOG.Minimum;
-							}
-						}
-					}
-					else
-					{
-						// Don't include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudLOG.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudLOG.Value = nudLOG.Minimum;
-							}
-						}
-					}
-				}
-			}
-			_objCharacter.LOG.Value = Convert.ToInt32(nudLOG.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("LOG", nudLOG);
 		}
 
 		private void nudWIL_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.WIL.Value = Convert.ToInt32(nudWIL.Value);
-
-			// Verify that the Attribute can be improved within the rules.
-			if (!CanImproveAttribute("WIL") && nudWIL.Value >= nudWIL.Maximum && !_objCharacter.IgnoreRules)
-			{
-				try
-				{
-					nudWIL.Value = nudWIL.Maximum - 1;
-					ShowAttributeRule();
-				}
-				catch
-				{
-					nudWIL.Value = nudLOG.Minimum;
-				}
-			}
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				{
-					if (CalculatePrimaryAttributeBP() > _objCharacter.BuildPoints / 2)
-					{
-						try
-						{
-							nudWIL.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudWIL.Value = nudWIL.Minimum;
-						}
-					}
-				}
-				else
-				{
-					if (!_objOptions.SpecialAttributeKarmaLimit)
-					{
-						// Include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudWIL.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudWIL.Value = nudWIL.Minimum;
-							}
-						}
-					}
-					else
-					{
-						// Don't include Special Attributes in the max 50% of Karma spent on Attributes limit.
-						if (CalculatePrimaryAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-						{
-							try
-							{
-								nudWIL.Value -= 1;
-								ShowAttributeBPRule();
-							}
-							catch
-							{
-								nudWIL.Value = nudWIL.Minimum;
-							}
-						}
-					}
-				}
-			}
-			_objCharacter.WIL.Value = Convert.ToInt32(nudWIL.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("WIL", nudWIL);
 		}
 
 		private void nudEDG_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.EDG.Value = Convert.ToInt32(nudEDG.Value);
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma && !_objOptions.SpecialAttributeKarmaLimit)
-				{
-					if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-					{
-						try
-						{
-							nudEDG.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudEDG.Value = nudEDG.Minimum;
-						}
-					}
-				}
-			}
-			_objCharacter.EDG.Value = Convert.ToInt32(nudEDG.Value);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ChangeAttribute("EDG", nudEDG);
 		}
 
 		private void nudMAG_ValueChanged(object sender, EventArgs e)
 		{
-			// Don't attempt to do anything while the data is still being populated.
-			if (_blnLoading)
-				return;
-			_objCharacter.MAG.Value = Convert.ToInt32(nudMAG.Value);
-
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
+			ChangeAttribute("MAG", nudMAG, () =>
 			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma && !_objOptions.SpecialAttributeKarmaLimit)
-				{
-					if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-					{
-						try
-						{
-							nudMAG.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudMAG.Value = nudMAG.Minimum;
-						}
-					}
-				}
-			}
-			_objCharacter.MAG.Value = Convert.ToInt32(nudMAG.Value);
+				_objCharacter.FollowFreeSpiritMaxima();
 
-			_objCharacter.FollowFreeSpiritMaxima();
-
-			// Update the maximum value for the Mystic Adept MAG field.
-			nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+				// Update the maximum value for the Mystic Adept MAG field.
+				nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
+			});
 		}
 
 		private void nudRES_ValueChanged(object sender, EventArgs e)
 		{
+			ChangeAttribute("RES", nudRES, () =>
+			{
+				try
+				{
+					if (treComplexForms.SelectedNode.Level == 1)
+					{
+						// Locate the Program that is selected in the tree.
+						TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
+
+						if (objProgram.MaxRating == 0)
+							nudComplexFormRating.Maximum = _objCharacter.RES.TotalValue;
+						else
+							nudComplexFormRating.Maximum = Math.Min(objProgram.MaxRating, _objCharacter.RES.TotalValue);
+					}
+				}
+				catch
+				{
+				}
+			});
+		}
+
+		/// <summary>
+		/// Pass a new value of an Attribute on to the character, and show what the rules made of it.
+		/// </summary>
+		/// <param name="actFollow">Updates what depends on this Attribute alone.</param>
+		private void ChangeAttribute(string strAttribute, NumericUpDown nudAttribute, Action actFollow = null)
+		{
 			// Don't attempt to do anything while the data is still being populated.
 			if (_blnLoading)
 				return;
-			_objCharacter.RES.Value = Convert.ToInt32(nudRES.Value);
 
-			// Make sure the number of BP spent on attributes does not exceed half of the BP allowed for character creation.
-			if (!_objCharacter.IgnoreRules && !_objOptions.AllowExceedAttributeBP && !_blnFreestyle)
-			{
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma && !_objOptions.SpecialAttributeKarmaLimit)
-				{
-					if (CalculatePrimaryAttributeBP() + CalculateSpecialAttributeBP() > ((_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2)))
-					{
-						try
-						{
-							nudRES.Value -= 1;
-							ShowAttributeBPRule();
-						}
-						catch
-						{
-							nudRES.Value = nudRES.Minimum;
-						}
-					}
-				}
-			}
-			_objCharacter.RES.Value = Convert.ToInt32(nudRES.Value);
-
-			try
-			{
-				if (treComplexForms.SelectedNode.Level == 1)
-				{
-					// Locate the Program that is selected in the tree.
-					TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
-
-					_blnSkipRefresh = true;
-					if (objProgram.MaxRating == 0)
-						nudComplexFormRating.Maximum = _objCharacter.RES.TotalValue;
-					else
-						nudComplexFormRating.Maximum = Math.Min(objProgram.MaxRating, _objCharacter.RES.TotalValue);
-					_blnSkipRefresh = true;
-				}
-			}
-			catch
-			{
-			}
-
+			CreationLimits objLimits = new CreationLimits(_objCharacter);
+			CreationLimit enmLimit = objLimits.AssignAttribute(strAttribute, Convert.ToInt32(nudAttribute.Value));
+			Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
+			// - raises this event again if the rules changed the value
+			// - the control may still have the bounds of the last Metatype
+			nudAttribute.Value = Math.Max(nudAttribute.Minimum, objAttribute.Value);
+			objAttribute.Value = Convert.ToInt32(nudAttribute.Value);
+			if (actFollow != null)
+				actFollow();
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+			ShowLimit(enmLimit, objLimits);
 		}
 
 		private void nudMysticAdeptMAGMagician_ValueChanged(object sender, EventArgs e)
@@ -4968,73 +4292,19 @@ namespace Chummer
 				{
 					MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
-					// Make sure the user does not try to set the number lower than the number of Advantages they currently have for the selected Martial Art.
-					if (Convert.ToInt32(nudMartialArtsRating.Value) < objMartialArt.Advantages.Count && !_objCharacter.IgnoreRules)
+					int intRating = Convert.ToInt32(nudMartialArtsRating.Value);
+					if (_blnSkipRefresh)
+						objMartialArt.Rating = intRating;
+					else
 					{
-						MessageBox.Show(LanguageManager.Instance.GetString("Message_MartialArtAdvantageLimit").Replace("{0}", objMartialArt.Name), LanguageManager.Instance.GetString("MessageTitle_MartialArtAdvantageLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-						nudMartialArtsRating.Value = objMartialArt.Advantages.Count;
-						return;
-					}
-
-					objMartialArt.Rating = Convert.ToInt32(nudMartialArtsRating.Value);
-
-					if (!_blnSkipRefresh && !_objCharacter.IgnoreRules)
-					{
-						// Characters may only have 2 Maneuvers per Martial Art Rating.
-						int intTotalRating = 0;
-						foreach (MartialArt objCharacterMartialArt in _objCharacter.MartialArts)
-							intTotalRating += objCharacterMartialArt.Rating * 2;
-
-						if (treMartialArts.Nodes[1].Nodes.Count > intTotalRating)
+						CreationLimits objLimits = new CreationLimits(_objCharacter);
+						CreationLimit enmLimit = objLimits.AssignRating(objMartialArt, intRating);
+						if (enmLimit != CreationLimit.None)
 						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							nudMartialArtsRating.Value = Math.Ceiling(Convert.ToDecimal(treMartialArts.Nodes[1].Nodes.Count / 2.0, GlobalOptions.Instance.CultureInfo));
-							objMartialArt.Rating = Convert.ToInt32(nudMartialArtsRating.Value);
+							// Raises this event again, which updates the points.
+							nudMartialArtsRating.Value = objMartialArt.Rating;
+							ShowLimit(enmLimit, objLimits, objMartialArt.Name);
 							return;
-						}
-
-						// Make sure that adding a new Martial Art will not take the user over 35 BP for Positive Qualities.
-						// Start counting from 5 which is the cost for a new Martial Art at Rating 1.
-						int intBP = 0;
-						foreach (Quality objQuality in _objCharacter.Qualities)
-						{
-							if (objQuality.Type == QualityType.Positive && objQuality.ContributeToLimit)
-								intBP += objQuality.BP;
-						}
-						// Include free Positive Quality Improvements.
-						intBP -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreePositiveQualities);
-
-						if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
-							intBP *= _objOptions.KarmaQuality;
-
-						foreach (MartialArt objCharacterMartialArt in _objCharacter.MartialArts)
-						{
-							if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-								intBP += objCharacterMartialArt.Rating * 5;
-							else
-								intBP += objCharacterMartialArt.Rating * 5 * _objOptions.KarmaQuality;
-						}
-
-						if (!_objOptions.ExceedPositiveQualities)
-						{
-							if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-							{
-								if (intBP > 35 && !_blnLoading && !_objCharacter.IgnoreRules)
-								{
-									MessageBox.Show(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", "35 " + LanguageManager.Instance.GetString("String_BP")), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-									nudMartialArtsRating.Value -= 1;
-									return;
-								}
-							}
-							else
-							{
-								if (intBP > 70 && !_blnLoading && !_objCharacter.IgnoreRules)
-								{
-									MessageBox.Show(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", "70 " + LanguageManager.Instance.GetString("String_Karma")), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-									nudMartialArtsRating.Value -= 1;
-									return;
-								}
-							}
 						}
 					}
 
@@ -6649,56 +5919,9 @@ namespace Chummer
 
 		private void cmdAddMartialArt_Click(object sender, EventArgs e)
 		{
-			// Make sure that adding a new Martial Art will not take the user over 35 BP for Positive Qualities.
-			if (!_objCharacter.IgnoreRules)
-			{
-				// Count the BP used by Positive Qualities.
-				int intBP = 0;
-				foreach (Quality objQuality in _objCharacter.Qualities)
-				{
-					if (objQuality.Type == QualityType.Positive && objQuality.ContributeToLimit)
-						intBP += objQuality.BP;
-				}
-				// Include free Positive Quality Improvements.
-				intBP -= _objImprovementManager.ValueOf(Improvement.ImprovementType.FreePositiveQualities);
-
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
-					intBP *= _objOptions.KarmaQuality;
-
-				// Add 5 which is the cost for a new Martial Art at Rating 1.
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					intBP += 5;
-				else
-					intBP += (5 * _objOptions.KarmaQuality);
-
-				foreach (MartialArt objCharacterMartialArt in _objCharacter.MartialArts)
-				{
-					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-						intBP += objCharacterMartialArt.Rating * 5;
-					else
-						intBP += objCharacterMartialArt.Rating * 5 * _objOptions.KarmaQuality;
-				}
-
-				if (!_objOptions.ExceedPositiveQualities)
-				{
-					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					{
-						if (intBP > 35 && !_objCharacter.IgnoreRules)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", "35 " + LanguageManager.Instance.GetString("String_BP")), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-					}
-					else
-					{
-						if (intBP > 70 && !_objCharacter.IgnoreRules)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", "70 " + LanguageManager.Instance.GetString("String_Karma")), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-					}
-				}
-			}
+			CreationLimits objLimits = new CreationLimits(_objCharacter);
+			if (!ShowLimit(objLimits.ForNewMartialArt(), objLimits))
+				return;
 
 			frmSelectMartialArt frmPickMartialArt = new frmSelectMartialArt(_objCharacter);
 			frmPickMartialArt.ShowDialog(this);
@@ -6801,16 +6024,9 @@ namespace Chummer
 
 		private void cmdAddManeuver_Click(object sender, EventArgs e)
 		{
-			// Characters may only have 2 Maneuvers per Martial Art Rating.
-			int intTotalRating = 0;
-			foreach (MartialArt objMartialArt in _objCharacter.MartialArts)
-				intTotalRating += objMartialArt.Rating * 2;
-
-			if (treMartialArts.Nodes[1].Nodes.Count >= intTotalRating && !_objCharacter.IgnoreRules)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			CreationLimits objLimits = new CreationLimits(_objCharacter);
+			if (!ShowLimit(objLimits.ForNewManeuver(), objLimits))
 				return;
-			}
 
 			frmSelectMartialArtManeuver frmPickMartialArtManeuver = new frmSelectMartialArtManeuver(_objCharacter);
 			frmPickMartialArtManeuver.ShowDialog(this);
@@ -6878,17 +6094,10 @@ namespace Chummer
 		{
 			// Character can only have a number of Metamagics/Echoes equal to their Initiate Grade. Additional ones cost Karma.
 			bool blnPayWithKarma = false;
-			int intCount = 0;
-
-			// Count the number of free Metamagics the character has and compare it to their Initiate Grade. If they have reached their limit, a new one is added for Karma.
-			foreach (Metamagic objCharacterMetamagic in _objCharacter.Metamagics)
-			{
-				if (!objCharacterMetamagic.PaidWithKarma)
-					intCount++;
-			}
+			InitiationLimit objLimit = new InitiationLimit(_objCharacter);
 
 			// Make sure the character has Initiated.
-			if (Convert.ToInt32(lblInitiateGrade.Text) == 0)
+			if (objLimit.Grade == 0)
 			{
 				if (_objCharacter.MAGEnabled)
 					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotSelectMetamagic"), LanguageManager.Instance.GetString("MessageTitle_CannotSelectMetamagic"), MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -6898,38 +6107,27 @@ namespace Chummer
 			}
 
 			// Character can only have MAG/RES + Grade Metamagics. Do not let them go beyond this limit.
-			if (intCount + 1 > Convert.ToInt32(lblInitiateGrade.Text))
+			if (!objLimit.CanLearnMetamagic)
 			{
 				string strMessage = "";
 				string strTitle = "";
-				int intGrade = Convert.ToInt32(lblInitiateGrade.Text);
-				int intAttribute = 0;
-
 				if (_objCharacter.MAGEnabled)
-					intAttribute = _objCharacter.MAG.TotalValue;
-				else
-					intAttribute = _objCharacter.RES.TotalValue;
-
-				if (intCount + 1 > intAttribute + intGrade)
 				{
-					if (_objCharacter.MAGEnabled)
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_AdditionalMetamagicLimit");
-						strTitle = LanguageManager.Instance.GetString("MessageTitle_AdditionalMetamagic");
-					}
-					else if (_objCharacter.RESEnabled)
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_AdditionalEchoLimit");
-						strTitle = LanguageManager.Instance.GetString("MessageTitle_CannotSelectEcho");
-					}
-
-					MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
-					return;
+					strMessage = LanguageManager.Instance.GetString("Message_AdditionalMetamagicLimit");
+					strTitle = LanguageManager.Instance.GetString("MessageTitle_AdditionalMetamagic");
 				}
+				else if (_objCharacter.RESEnabled)
+				{
+					strMessage = LanguageManager.Instance.GetString("Message_AdditionalEchoLimit");
+					strTitle = LanguageManager.Instance.GetString("MessageTitle_CannotSelectEcho");
+				}
+
+				MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+				return;
 			}
 
 			// Additional Metamagics beyond the standard 1 per Grade cost additional Karma, so ask if the user wants to spend the additional Karma.
-			if (intCount >= Convert.ToInt32(lblInitiateGrade.Text))
+			if (objLimit.MetamagicCostsKarma)
 			{
 				string strMessage = "";
 				string strTitle = "";
@@ -7616,7 +6814,7 @@ namespace Chummer
 			if (_objCharacter.MAGEnabled)
 			{
 				// Make sure that the Initiate Grade is not attempting to go above the character's MAG Attribute.
-				if (_objCharacter.InitiateGrade + 1 > _objCharacter.MAG.TotalValue)
+				if (!new InitiationLimit(_objCharacter).CanRaiseGrade)
 				{
 					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotIncreaseInitiateGrade"), LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseInitiateGrade"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 					return;
@@ -7637,7 +6835,7 @@ namespace Chummer
 			else if (_objCharacter.RESEnabled)
 			{
 				// Make sure that the Initiate Grade is not attempting to go above the character's RES Attribute.
-				if (_objCharacter.SubmersionGrade + 1 > _objCharacter.RES.TotalValue)
+				if (!new InitiationLimit(_objCharacter).CanRaiseGrade)
 				{
 					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotIncreaseSubmersionGrade"), LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseSubmersionGrade"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 					return;
@@ -8712,12 +7910,9 @@ namespace Chummer
 
 				MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
-				// Make sure the user is not trying to add more Advantages than they are allowed (1 per Rating for the selected Martial Art).
-				if (objMartialArt.Advantages.Count >= objMartialArt.Rating && !_objCharacter.IgnoreRules)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_MartialArtAdvantageLimit").Replace("{0}", objMartialArt.Name), LanguageManager.Instance.GetString("MessageTitle_MartialArtAdvantageLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				CreationLimits objLimits = new CreationLimits(_objCharacter);
+				if (!ShowLimit(objLimits.ForNewAdvantage(objMartialArt), objLimits, objMartialArt.Name))
 					return;
-				}
 
 				frmSelectMartialArtAdvantage frmPickMartialArtAdvantage = new frmSelectMartialArtAdvantage(_objCharacter);
 				frmPickMartialArtAdvantage.MartialArt = objMartialArt.Name;
@@ -13964,32 +13159,38 @@ namespace Chummer
 
 		#region Custom Methods
 		/// <summary>
-		/// Show the dialogue that notifies the user that characters cannot have more than 1 Attribute at its maximum value during character creation.
+		/// Tell the user which limit was reached.
 		/// </summary>
-		public void ShowAttributeRule()
+		/// <returns>Whether there was no limit.</returns>
+		private bool ShowLimit(CreationLimit enmLimit, CreationLimits objLimits, string strMartialArt = "")
 		{
-			MessageBox.Show(LanguageManager.Instance.GetString("Message_AttributeMaximum"), LanguageManager.Instance.GetString("MessageTitle_Attribute"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			string strPoints = " " + LanguageManager.Instance.GetString("String_Karma");
+			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
+				strPoints = " " + LanguageManager.Instance.GetString("String_BP");
+			switch (enmLimit)
+			{
+				case CreationLimit.OneAttributeAtMaximum:
+					ShowRule(LanguageManager.Instance.GetString("Message_AttributeMaximum"), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
+					break;
+				case CreationLimit.AttributePoints:
+					ShowRule(LanguageManager.Instance.GetString("Message_AttributeBuildPoints").Replace("{0}", objLimits.AttributePointMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
+					break;
+				case CreationLimit.PositiveQualities:
+					ShowRule(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", objLimits.PositiveQualityMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"));
+					break;
+				case CreationLimit.MartialArtAdvantages:
+					ShowRule(LanguageManager.Instance.GetString("Message_MartialArtAdvantageLimit").Replace("{0}", strMartialArt), LanguageManager.Instance.GetString("MessageTitle_MartialArtAdvantageLimit"));
+					break;
+				case CreationLimit.MartialArtManeuvers:
+					ShowRule(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"));
+					break;
+			}
+			return enmLimit == CreationLimit.None;
 		}
 
-		/// <summary>
-		/// Show the message that describes the number of BP/Karma the character can spend on Primary Attributes.
-		/// </summary>
-		public void ShowAttributeBPRule()
+		private static void ShowRule(string strMessage, string strTitle)
 		{
-			int intPoints = 0;
-			string strMethod = "";
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-			{
-				intPoints = _objCharacter.BuildPoints / 2;
-				strMethod = LanguageManager.Instance.GetString("String_BP");
-			}
-			else
-			{
-				intPoints = (_objCharacter.BuildKarma / 2) + (_objCharacter.MetatypeBP * 2);
-				strMethod = LanguageManager.Instance.GetString("String_Karma");
-			}
-			strMethod = intPoints.ToString() + " " + strMethod;
-			MessageBox.Show(LanguageManager.Instance.GetString("Message_AttributeBuildPoints").Replace("{0}", strMethod), LanguageManager.Instance.GetString("MessageTitle_Attribute"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>
@@ -14073,23 +13274,6 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Check if any other Attribute is already at its Metatype Maximum.
-		/// </summary>
-		/// <param name="strAttribute">Attribute that is being improved.</param>
-		private bool CanImproveAttribute(string strAttribute)
-		{
-			foreach (string strOther in BuildPointCalculator.PrimaryAttributes)
-			{
-				if (strOther == strAttribute || _objCharacter.IsAttributeLocked(strOther))
-					continue;
-				Attribute objOther = _objCharacter.GetAttribute(strOther);
-				if (objOther.Value == objOther.TotalMaximum && objOther.TotalMaximum != 0)
-					return false;
-			}
-			return true;
-		}
-
-		/// <summary>
 		/// Check if any other Skill is already at its maximum value (1 at 6 or 2 at 5).
 		/// </summary>
 		/// <param name="strSkill"></param>
@@ -14126,22 +13310,6 @@ namespace Chummer
 				}
 			}
 			return !(intSkillsAtSix == 1 | intSkillsAtFive == 2);
-		}
-
-		/// <summary>
-		/// Calculate the BP used by Primary Attributes.
-		/// </summary>
-		private int CalculatePrimaryAttributeBP()
-		{
-			return _objBuildPoints.PrimaryAttributeBP();
-		}
-
-		/// <summary>
-		/// Calculate the BP used by Special Attributes.
-		/// </summary>
-		private int CalculateSpecialAttributeBP()
-		{
-			return _objBuildPoints.SpecialAttributeBP();
 		}
 
 		/// <summary>

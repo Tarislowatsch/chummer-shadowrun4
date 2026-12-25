@@ -6260,29 +6260,11 @@ namespace Chummer
 		{
 			// Character can only have a number of Metamagics/Echoes equal to their Initiate Grade. Additional ones cost Karma.
 			bool blnPayWithKarma = false;
-			int intCount = 0;
+			InitiationLimit objLimit = new InitiationLimit(_objCharacter);
 			string strType = "";
 
-			// Count the number of free Metamagics the character has and compare it to their Initiate Grade. If they have reached their limit, a new one is added for Karma.
-			foreach (Metamagic objCharacterMetamagic in _objCharacter.Metamagics)
-			{
-				if (!objCharacterMetamagic.PaidWithKarma)
-					intCount++;
-			}
-
-			try
-			{
-				// Make sure the character has Initiated.
-				if (Convert.ToInt32(lblInitiateGrade.Text) == 0)
-				{
-					if (_objCharacter.MAGEnabled)
-						MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotSelectMetamagic"), LanguageManager.Instance.GetString("MessageTitle_CannotSelectMetamagic"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					else if (_objCharacter.RESEnabled)
-						MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotSelectEcho"), LanguageManager.Instance.GetString("MessageTitle_CannotSelectEcho"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
+			// Make sure the character has Initiated.
+			if (objLimit.Grade == 0)
 			{
 				if (_objCharacter.MAGEnabled)
 					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotSelectMetamagic"), LanguageManager.Instance.GetString("MessageTitle_CannotSelectMetamagic"), MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -6292,38 +6274,27 @@ namespace Chummer
 			}
 
 			// Character can only have MAG/RES + Grade Metamagics. Do not let them go beyond this limit.
-			if (intCount + 1 > Convert.ToInt32(lblInitiateGrade.Text))
+			if (!objLimit.CanLearnMetamagic)
 			{
 				string strMessage = "";
 				string strTitle = "";
-				int intGrade = Convert.ToInt32(lblInitiateGrade.Text);
-				int intAttribute = 0;
-
 				if (_objCharacter.MAGEnabled)
-					intAttribute = _objCharacter.MAG.TotalValue;
-				else
-					intAttribute = _objCharacter.RES.TotalValue;
-
-				if (intCount + 1 > intAttribute + intGrade)
 				{
-					if (_objCharacter.MAGEnabled)
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_AdditionalMetamagicLimit");
-						strTitle = LanguageManager.Instance.GetString("MessageTitle_AdditionalMetamagic");
-					}
-					else if (_objCharacter.RESEnabled)
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_AdditionalEchoLimit");
-						strTitle = LanguageManager.Instance.GetString("MessageTitle_CannotSelectEcho");
-					}
-
-					MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
-					return;
+					strMessage = LanguageManager.Instance.GetString("Message_AdditionalMetamagicLimit");
+					strTitle = LanguageManager.Instance.GetString("MessageTitle_AdditionalMetamagic");
 				}
+				else if (_objCharacter.RESEnabled)
+				{
+					strMessage = LanguageManager.Instance.GetString("Message_AdditionalEchoLimit");
+					strTitle = LanguageManager.Instance.GetString("MessageTitle_CannotSelectEcho");
+				}
+
+				MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+				return;
 			}
 
 			// Additional Metamagics beyond the standard 1 per Grade cost additional Karma, so ask if the user wants to spend the additional Karma.
-			if (intCount >= Convert.ToInt32(lblInitiateGrade.Text))
+			if (objLimit.MetamagicCostsKarma)
 			{
 				string strMessage = "";
 				string strTitle = "";
