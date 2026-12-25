@@ -19,12 +19,12 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.Equal(new[]
 			{
-				"Cyberware: +4R +4F 13E 13V 4",
-				"Cyberware/Cyberware: +4R +4F 13E 13V 4",
-				"Armor: +4R +4F 13E 13V 4",
-				"Armor/ArmorMod: +4R +4F 13E 13V 4",
-				"Vehicle/VehicleMod: +4R +4F 13E 13V 4",
-				"Cyberware by rating: +2F",
+				"Cyberware: +4E +4V 13E 13V 4",
+				"Cyberware/Cyberware: +4E +4V 13E 13V 4",
+				"Armor: +4E +4V 13E 13V 4",
+				"Armor/ArmorMod: +4E +4V 13E 13V 4",
+				"Vehicle/VehicleMod: +4E +4V 13E 13V 4",
+				"Cyberware by rating: +2V",
 			}, InGerman(worker => worker.Letters()));
 		}
 
@@ -33,11 +33,11 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.Equal(new[]
 			{
-				"Cyberware: no license, price 100, FormatException",
-				"Cyberware/Cyberware: no license, price 100, 0 above the limit",
-				"Armor: no license, price 100, FormatException",
-				"Armor/ArmorMod: no license, price 100, 0 above the limit",
-				"Vehicle/VehicleMod: no license, price 100, 0 above the limit",
+				"Cyberware: license, price 300, 0 above the limit",
+				"Cyberware/Cyberware: license, price 300, 0 above the limit",
+				"Armor: license, price 300, 0 above the limit",
+				"Armor/ArmorMod: license, price 300, 0 above the limit",
+				"Vehicle/VehicleMod: license, price 300, 0 above the limit",
 			}, InGerman(worker => worker.Readers()));
 		}
 
@@ -45,7 +45,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void TheChameleonModificationInGerman()
 		{
-			Assert.Equal(new[] { "print +4R, English +4R", "finishing FormatException" }, InGerman(worker => worker.Shipped()));
+			Assert.Equal(new[] { "print +4E, English +4R", "finishing accepted" }, InGerman(worker => worker.Shipped()));
 		}
 
 		private static string[] InGerman(Func<Worker, string[]> run)
@@ -78,7 +78,7 @@ namespace Chummer.GoldenMaster.Tests
 					string avail = EquipmentWalk.All(character).Last().Avail;
 					return path + ": " + (LicensableItems.Of(character).Any(place => place.Name == "Item") ? "license" : "no license")
 						+ ", price " + NuyenPurchase.Price(character.Options, 100, avail)
-						+ ", " + Outcome(() => RestrictedItems.Of(character).Count + " above the limit");
+						+ ", " + RestrictedItems.Of(character).Count + " above the limit";
 				}).ToArray();
 			}
 
@@ -92,8 +92,8 @@ namespace Chummer.GoldenMaster.Tests
 				return new[]
 				{
 					"print " + printed["avail"].InnerText + ", English " + printed["avail_english"].InnerText,
-					"finishing " + Outcome(() => FinishProbe.Finish(
-						open => open.Cyberware.Add(NewModification(open))).Finished ? "accepted" : "refused"),
+					"finishing " + (FinishProbe.Finish(
+						AddFreeModification).Finished ? "accepted" : "refused"),
 				};
 			}
 
@@ -104,6 +104,15 @@ namespace Chummer.GoldenMaster.Tests
 				return character;
 			}
 
+			// The character has neither Nuyen nor points left.
+			private static void AddFreeModification(Character character)
+			{
+				Cyberware modification = NewModification(character);
+				modification.Cost = "0";
+				modification.ESS = "0";
+				character.Cyberware.Add(modification);
+			}
+
 			private static Cyberware NewModification(Character character)
 			{
 				Cyberware modification = new Cyberware(character);
@@ -112,18 +121,6 @@ namespace Chummer.GoldenMaster.Tests
 					character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), Improvement.ImprovementSource.Cyberware,
 					0, new TreeNode(), new List<Weapon>(), new List<TreeNode>());
 				return modification;
-			}
-
-			private static string Outcome(Func<string> run)
-			{
-				try
-				{
-					return run();
-				}
-				catch (FormatException error)
-				{
-					return error.GetType().Name;
-				}
 			}
 		}
 	}

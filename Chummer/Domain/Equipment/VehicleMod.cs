@@ -375,7 +375,7 @@ namespace Chummer
 			objWriter.WriteElementString("limit", _strLimit);
 			objWriter.WriteElementString("slots", _strSlots);
 			objWriter.WriteElementString("rating", _intRating.ToString());
-			objWriter.WriteTranslated("avail", TotalAvail, CalculateAvail(true));
+			objWriter.WriteTranslated("avail", TotalAvail, CalculateAvail());
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());
 			PrintSource(objWriter);
@@ -814,15 +814,14 @@ namespace Chummer
 		{
 			get
 			{
-				return CalculateAvail(false);
+				return AvailText.Translate(CalculateAvail());
 			}
 		}
 
 		/// <summary>
-		/// Total Availability, in the program's language or in English.
+		/// Total Availability with the letters R and F of the data files.
 		/// </summary>
-		/// <param name="blnForceEnglish">True to keep the letters R and F of the data files.</param>
-		private string CalculateAvail(bool blnForceEnglish)
+		private string CalculateAvail()
 		{
 			// If the Avail contains "+", return the base string and don't try to calculate anything since we're looking at a child component.
 			if (_strAvail.StartsWith("+"))
@@ -873,13 +872,6 @@ namespace Chummer
 				intAvail = Convert.ToInt32(strCalculated);
 
 			strReturn = intAvail.ToString() + strAvailText;
-
-			// Translate the Avail string.
-			if (!blnForceEnglish)
-			{
-				strReturn = strReturn.Replace("R", LanguageManager.Instance.GetString("String_AvailRestricted"));
-				strReturn = strReturn.Replace("F", LanguageManager.Instance.GetString("String_AvailForbidden"));
-			}
 
 			return strReturn;
 		}
