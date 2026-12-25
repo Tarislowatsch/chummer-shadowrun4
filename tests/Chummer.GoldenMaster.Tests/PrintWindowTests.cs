@@ -12,8 +12,17 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class PrintWindowTests
 	{
-		private const string Career = @"examples\Street Samurai.chum";
+		private const string Career = @"10 Mercs\New Assets\Quicksilver.chum";
 		private const string Creation = @"examples\Combat Mage.chum";
+
+		[Theory]
+		[InlineData(Career)]
+		[InlineData(Creation)]
+		public void PrintingShowsTheCharacter(string fixture)
+		{
+			WhilePrinting(fixture, (form, character, window) =>
+				Assert.Equal(character.Name, ShownName(window)));
+		}
 
 		[Theory]
 		[InlineData(Career)]
@@ -79,6 +88,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
+				Assert.Equal(fixture == Career, form is frmCareer);
 				try
 				{
 					FormHost.Click(form, "tsbPrint_Click");
@@ -118,7 +128,12 @@ namespace Chummer.GoldenMaster.Tests
 			while (Shown(window) == before && waited.Elapsed < TimeSpan.FromSeconds(20))
 				Thread.Sleep(20);
 			Assert.NotSame(before, Shown(window));
-			Assert.Equal(name, Shown(window).SelectSingleNode("/characters/character/name").InnerText);
+			Assert.Equal(name, ShownName(window));
+		}
+
+		private static string ShownName(frmViewer window)
+		{
+			return Assert.Single(Shown(window).SelectNodes("/characters/character/name").Cast<XmlNode>()).InnerText;
 		}
 	}
 }
