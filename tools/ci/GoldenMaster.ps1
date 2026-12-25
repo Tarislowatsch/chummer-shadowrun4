@@ -4,6 +4,8 @@
 
 param(
     [string]$Configuration = 'Debug',
+    # index/count, such as 0/3: runs one shard. Empty runs all of them.
+    [string]$Shard = '',
     # Each part writes a Cobertura report into its results folder.
     [switch]$Coverage
 )
@@ -15,24 +17,51 @@ Push-Location (Split-Path (Split-Path $PSScriptRoot))
 try {
     $output = "tests/Chummer.GoldenMaster.Tests/bin/$Configuration/net48"
     $tests = 'Chummer.GoldenMaster.Tests.'
-    $classes = [ordered]@{
-        print     = @('PrintTests.')
-        roundtrip = @('SaveRoundTripTests.')
-        # Together about as slow as all prints.
-        languages = @('FireModeTests.', 'DicePoolTooltipTests.', 'VehicleWeaponLookupTests.')
-        create    = @('CreateBaselineTests.')
-        # The slowest form nets: left in the rest, they made it the last part by far.
-        nets      = @('KarmaRaiseTests.', 'NuyenPurchaseTests.', 'KarmaTooltipTests.')
+    # - one entry per shard, one process per part
+    # - split by measured time: docs/BUILDING.md, "Golden master in parts"
+    $shards = @(
+        [ordered]@{
+            purchases = @('NuyenPurchaseTests')
+            changes   = @('RedrawEffectTests', 'KarmaUndoTests', 'SkillUndoTests', 'FinishCreationTests', 'FinishCreationGapTests')
+            print     = @('PrintTests', 'SaveRoundTripTests', 'FireModeTests', 'DicePoolTooltipTests', 'VehicleWeaponLookupTests')
+        },
+        [ordered]@{
+            limits   = @('SpiritForceLimitTests', 'BuildPointTotalTests', 'EnemyLimitTests', 'AttributeBuildPointTests')
+            create   = @('CreateBaselineTests')
+            tooltips = @('KarmaTooltipTests')
+        },
+        [ordered]@{
+            karma   = @('KarmaRaiseTests')
+            windows = @('EnglishTwinTests', 'TraditionListTests', 'RowDeleteTests', 'PrintContractTests', 'PrintWindowTests')
+            # The complement: a test outside the other parts still runs here.
+            rest    = @()
+        }
+    )
+
+    $listed = @($shards | ForEach-Object { $_.Values } | ForEach-Object { $_ })
+    $twice = @($listed | Group-Object | Where-Object Count -gt 1 | ForEach-Object Name)
+    if ($twice) { throw "In more than one part: $($twice -join ', ')." }
+
+    $chosen = $shards
+    if ($Shard) {
+        # A caller with another count would leave out a shard and its tests.
+        if ($Shard -notmatch '^(\d+)/(\d+)$' -or [int]$Matches[2] -ne $shards.Count -or [int]$Matches[1] -ge $shards.Count) {
+            throw "Shard '$Shard' does not fit the $($shards.Count) shards of this script."
+        }
+        $chosen = @($shards[[int]$Matches[1]])
     }
 
-    # The rest is the complement: a test outside the other parts still runs there.
     $parts = [ordered]@{}
-    $notIn = @('Category!=FormPrint')
-    foreach ($name in $classes.Keys) {
-        $parts[$name] = @($classes[$name] | ForEach-Object { "FullyQualifiedName~$tests$_" }) -join '|'
-        $notIn += @($classes[$name] | ForEach-Object { "FullyQualifiedName!~$tests$_" })
+    foreach ($group in $chosen) {
+        foreach ($name in $group.Keys) {
+            $parts[$name] = if ($name -eq 'rest') {
+                (@('Category!=FormPrint') + @($listed | ForEach-Object { "FullyQualifiedName!~$tests$_." })) -join '&'
+            }
+            else {
+                @($group[$name] | ForEach-Object { "FullyQualifiedName~$tests$_." }) -join '|'
+            }
+        }
     }
-    $parts['rest'] = $notIn -join '&'
 
     # - tests write custom and override files into data/: another process loading then would read them
     # - each part runs from its own copy below the repo, where Fixtures finds the repo root
