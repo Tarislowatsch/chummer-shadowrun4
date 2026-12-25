@@ -310,20 +310,66 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Character character = Updated(Mage, c =>
 			{
-				c.MetatypeCategory = "Mutant Critters";
-				foreach (Attribute attribute in Attributes(c))
-					attribute.MetatypeMinimum = attribute.Value;
+				Mutate(c);
 				c.MAG.MetatypeMinimum -= bought;
 				c.BOD.Value += body;
-				c.MutantCritterBaseSkills = c.Skills.Sum(skill => skill.Rating) - skills;
-				foreach (Quality owned in c.Qualities)
-					owned.OriginSource = QualitySource.Metatype;
+				c.MutantCritterBaseSkills -= skills;
 				if (quality != 0)
 					c.Qualities.Add(Mutation(c, quality));
 			});
 
 			Assert.Equal(essence, character.Essence);
 			Assert.Equal(magic, character.MAG.Value);
+		}
+
+		[Fact]
+		public void AMutantCritterPaysForAttributesTogether()
+		{
+			Character character = Updated(Mage, c =>
+			{
+				Mutate(c);
+				c.BOD.Value += 2;
+				c.WIL.Value += 2;
+			});
+
+			Assert.Equal(4, character.Essence);
+		}
+
+		[Theory]
+		[InlineData(QualitySource.Metatype, 6)]
+		[InlineData(QualitySource.MetatypeRemovable, 6)]
+		[InlineData(QualitySource.Selected, 4)]
+		public void QualitiesOfTheMetatypeCostAMutantCritterNothing(QualitySource source, int expected)
+		{
+			Character character = Updated(Mage, c =>
+			{
+				Mutate(c);
+				Quality quality = Mutation(c, 2);
+				quality.OriginSource = source;
+				c.Qualities.Add(quality);
+			});
+
+			Assert.Equal(expected, character.Essence);
+		}
+
+		[Fact]
+		public void AMagicianHasNoAdeptShare()
+		{
+			Character character = Updated(Mage, c => { });
+
+			Assert.True(character.MagicianEnabled);
+			Assert.Equal(0, character.MAGAdept);
+		}
+
+		// The critter as it is costs nothing.
+		private static void Mutate(Character character)
+		{
+			character.MetatypeCategory = "Mutant Critters";
+			foreach (Attribute attribute in Attributes(character))
+				attribute.MetatypeMinimum = attribute.Value;
+			character.MutantCritterBaseSkills = character.Skills.Sum(skill => skill.Rating);
+			foreach (Quality owned in character.Qualities)
+				owned.OriginSource = QualitySource.Metatype;
 		}
 
 		private static Quality Mutation(Character character, int points)

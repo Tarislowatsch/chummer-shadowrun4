@@ -203,6 +203,28 @@ namespace Chummer.GoldenMaster.Tests
 					+ character.INT.TotalMaximum + ", " + character.KnowledgeSkillPoints + " knowledge points");
 		}
 
+		[Fact]
+		public void EachFieldFollowsTheBoundsOfItsAttribute()
+		{
+			FormHost.Shared.OpenChecked(Mage, (form, character) =>
+			{
+				string[] names = BuildPointCalculator.PrimaryAttributes
+					.Concat(BuildPointCalculator.SpecialAttributes).ToArray();
+				character.IgnoreRules = true;
+				for (int i = 0; i < names.Length; i++)
+					character.GetAttribute(names[i]).AssignLimits("1", (i + 2).ToString(), "20");
+				Redraw(form);
+
+				Assert.All(names, name =>
+				{
+					NumericUpDown field = FormHost.ControlField<NumericUpDown>(form, "nud" + name);
+					Attribute attribute = character.GetAttribute(name);
+					Assert.Equal(name + " " + attribute.Value + " in " + attribute.TotalMinimum + "/"
+						+ attribute.TotalMaximum, name + " " + field.Value + " in " + field.Minimum + "/" + field.Maximum);
+				});
+			});
+		}
+
 		// - a bonus lowers the maximum of INT from 6 to 2, LOG 4 stands at its own maximum
 		// - a limit met on the way down lowers INT once more
 		[Theory]
