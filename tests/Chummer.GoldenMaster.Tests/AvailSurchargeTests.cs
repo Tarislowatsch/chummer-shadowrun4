@@ -48,6 +48,19 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { "print +4E, English +4R", "finishing accepted" }, InGerman(worker => worker.Shipped()));
 		}
 
+		[Fact]
+		public void ThePrintInGerman()
+		{
+			Assert.Equal(new[]
+			{
+				"Cyberware: +4E, English +4R",
+				"Cyberware/Cyberware: +4E, English +4R",
+				"Armor: +4E, English +4R",
+				"Armor/ArmorMod: +4E, English +4R",
+				"Vehicle/VehicleMod: +4E, English +4R",
+			}, InGerman(worker => worker.Printed()));
+		}
+
 		// Career mode hands this availability to the price at every purchase of gear.
 		[Fact]
 		public void ThePriceOfGearInGerman()
@@ -94,6 +107,14 @@ namespace Chummer.GoldenMaster.Tests
 				}).ToArray();
 			}
 
+			public string[] Printed()
+			{
+				Character character = NewMage();
+				foreach (string path in Paths)
+					FinishProbe.Put(character, path, "+4R", path);
+				return Paths.Select(path => path + ": " + PrintedAvail(character, path)).ToArray();
+			}
+
 			public string[] GearPrices()
 			{
 				return new[] { "+4R", "+4F", "+(Rating)R", "13R", "+4" }.Select(avail =>
@@ -107,16 +128,27 @@ namespace Chummer.GoldenMaster.Tests
 
 			public string[] Shipped()
 			{
-				Character character = Fixtures.Load(@"examples\Combat Mage.chum", new RecordingMugshotStore());
+				Character character = NewMage();
 				character.Cyberware.Add(NewModification(character));
-				XmlDocument print = new XmlDocument();
-				print.LoadXml(Fixtures.PrintLoaded(character));
-				XmlNode printed = print.SelectSingleNode("//cyberware[name_english = '" + Modification + "']");
 				return new[]
 				{
-					"print " + printed["avail"].InnerText + ", English " + printed["avail_english"].InnerText,
+					"print " + PrintedAvail(character, Modification),
 					"finishing " + (FinishProbe.Finish(AddFreeModification).Finished ? "accepted" : "refused"),
 				};
+			}
+
+			private static Character NewMage()
+			{
+				return Fixtures.Load(@"examples\Combat Mage.chum", new RecordingMugshotStore());
+			}
+
+			private static string PrintedAvail(Character character, string name)
+			{
+				XmlDocument print = new XmlDocument();
+				print.LoadXml(Fixtures.PrintLoaded(character));
+				// The mage has a spell called Armor as well.
+				XmlNode item = print.SelectSingleNode("//*[avail_english and name_english = '" + name + "']");
+				return item["avail"].InnerText + ", English " + item["avail_english"].InnerText;
 			}
 
 			private static Character With(string path, string avail)
