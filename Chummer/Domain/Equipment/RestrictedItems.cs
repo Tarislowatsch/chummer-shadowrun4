@@ -12,7 +12,7 @@ namespace Chummer
 		public static IReadOnlyList<EquipmentPlace> Of(Character objCharacter)
 		{
 			return EquipmentWalk.All(objCharacter)
-				.Where(objPlace => !objPlace.BuiltIn && !IsSkipped(objPlace) && !IsSurcharge(objPlace)
+				.Where(objPlace => !objPlace.BuiltIn && !IsSurcharge(objPlace)
 					&& AvailInt(objPlace.Avail) > objCharacter.MaximumAvailability)
 				.ToList();
 		}
@@ -22,24 +22,6 @@ namespace Chummer
 		private static bool IsSurcharge(EquipmentPlace objPlace)
 		{
 			return objPlace.Holder != null && objPlace.Avail.StartsWith("+");
-		}
-
-		// Places the check has always missed.
-		private static bool IsSkipped(EquipmentPlace objPlace)
-		{
-			if (objPlace.Root.Item is Gear && objPlace.Holder != null && IsSurcharge(objPlace.Holder))
-				return true;
-			for (EquipmentPlace objPart = objPlace; objPart.Holder != null; objPart = objPart.Holder)
-			{
-				CatalogEntity objHolder = objPart.Holder.Item;
-				if (objPart.Item is Weapon && !(objHolder is VehicleMod))
-					return true;
-				if (objPart.Item is Cyberware && objHolder is VehicleMod)
-					return true;
-				if (objHolder is WeaponAccessory && objPlace.Root.Item is Vehicle)
-					return true;
-			}
-			return false;
 		}
 
 		/// <summary>

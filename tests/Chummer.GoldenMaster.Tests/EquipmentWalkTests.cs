@@ -14,7 +14,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "Cyberware", new[] { "Cyberware", "Gear" } },
 			{ "Armor", new[] { "ArmorMod", "Gear" } },
 			{ "Weapon", new[] { "WeaponMod", "Accessory", "Underbarrel" } },
-			{ "Underbarrel", new[] { "WeaponMod", "Accessory", "Underbarrel" } },
+			{ "Underbarrel", new[] { "WeaponMod", "Accessory" } },
 			{ "Accessory", new[] { "Gear" } },
 			{ "Vehicle", new[] { "VehicleMod", "Gear", "Weapon" } },
 			{ "VehicleMod", new[] { "Weapon", "Cyberware" } },
@@ -63,6 +63,17 @@ namespace Chummer.GoldenMaster.Tests
 		private static int Depth(EquipmentPlace place)
 		{
 			return place.Holder == null ? 0 : 1 + Depth(place.Holder);
+		}
+
+		// The form can hang an underbarrel weapon on another one.
+		[Fact]
+		public void UnderbarrelWeaponsAreFoundAtAnyDepth()
+		{
+			Character character = new Character();
+			FinishProbe.Put(character, "Weapon/Underbarrel/Underbarrel/WeaponMod", "0", "Probe");
+
+			Assert.Equal("Holder1, Holder2, Holder3, Probe",
+				string.Join(", ", EquipmentWalk.All(character).Select(place => place.Name)));
 		}
 
 		[Fact]

@@ -7,7 +7,7 @@ namespace Chummer
 	/// Everything a character owns, each item before what is built into it.
 	/// </summary>
 	// - the one place that knows where equipment sits
-	// - deeper levels are left out, as they always were
+	// - gear and cyberware below their last level are left out, as they always were
 	public static class EquipmentWalk
 	{
 		private const int GearLevels = 3;
@@ -74,8 +74,6 @@ namespace Chummer
 					foreach (EquipmentPlace objPart in AllGear(objAccessory.Gear, objAccessoryPlace))
 						yield return objPart;
 				}
-				if (objHolder != null && objHolder.Item is Weapon)
-					continue;
 				foreach (EquipmentPlace objPart in AllWeapons(objWeapon.UnderbarrelWeapons, objPlace))
 					yield return objPart;
 			}

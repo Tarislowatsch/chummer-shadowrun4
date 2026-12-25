@@ -39,6 +39,8 @@ namespace Chummer.GoldenMaster.Tests
 				(Action<Character>)(character => FinishProbe.Put(character, place, "13R")));
 			cases.Add("built-in underbarrel", character =>
 				FinishProbe.Put(character, "Weapon/Underbarrel", "13R", included: true));
+			cases.Add("part of a built-in underbarrel", character => FinishProbe.Add(character,
+				FinishProbe.Put(character, "Weapon/Underbarrel", "13R", included: true), "WeaponMod", avail: "13R"));
 			cases.Add("plugin of a loose surcharge", character =>
 			{
 				FinishProbe.Put(character, "Gear/Gear/Gear", "13R");
@@ -46,21 +48,22 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			FinishProbe.AssertComplaints(@"
-Weapon/Underbarrel:
-Weapon/Underbarrel/WeaponMod:
-Weapon/Underbarrel/Accessory:
-Weapon/Underbarrel/Accessory/Gear:
-Vehicle/VehicleMod/Weapon/Underbarrel:
-Vehicle/VehicleMod/Weapon/Accessory/Gear:
-Vehicle/VehicleMod/Cyberware:
-Vehicle/VehicleMod/Cyberware/Cyberware:
-Vehicle/VehicleMod/Cyberware/Gear:
-Vehicle/Weapon:
-Vehicle/Weapon/WeaponMod:
-Vehicle/Weapon/Accessory:
-Vehicle/Weapon/Underbarrel:
+Weapon/Underbarrel: above 12: Item
+Weapon/Underbarrel/WeaponMod: above 12: Item
+Weapon/Underbarrel/Accessory: above 12: Item
+Weapon/Underbarrel/Accessory/Gear: above 12: Item
+Vehicle/VehicleMod/Weapon/Underbarrel: above 12: Item
+Vehicle/VehicleMod/Weapon/Accessory/Gear: above 12: Item
+Vehicle/VehicleMod/Cyberware: above 12: Item
+Vehicle/VehicleMod/Cyberware/Cyberware: above 12: Item
+Vehicle/VehicleMod/Cyberware/Gear: above 12: Item
+Vehicle/Weapon: above 12: Item
+Vehicle/Weapon/WeaponMod: above 12: Item
+Vehicle/Weapon/Accessory: above 12: Item
+Vehicle/Weapon/Underbarrel: above 12: Item
 built-in underbarrel:
-plugin of a loose surcharge:", cases);
+part of a built-in underbarrel: above 12: Part
+plugin of a loose surcharge: above 12: Item", cases);
 		}
 
 		[Fact]
