@@ -1,0 +1,409 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using Xunit;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// - the nodes both character forms build for equipment, and the question before a deletion
+	// - a node reads: text #tag <menu> colour 'tooltip' +, the + for an expanded one
+	[Collection(AppHost.Collection)]
+	public class TreeFunctionTests
+	{
+		private readonly Character _character = new Character();
+		private readonly CommonFunctions _functions;
+		private readonly Dictionary<string, string> _names = new Dictionary<string, string>();
+
+		public TreeFunctionTests()
+		{
+			_functions = new CommonFunctions(_character);
+		}
+
+		[Fact]
+		public void GearBringsItsChildrenAndBecomesTheirParent()
+		{
+			Gear gear = NewGear("G");
+			Gear child = NewGear("G-a", "note");
+			Gear grandchild = NewGear("G-a-i");
+			gear.Children.Add(child);
+			gear.Children.Add(NewGear("G-b"));
+			child.Children.Add(grandchild);
+			TreeNode node = new TreeNode("G") { Tag = "G" };
+
+			_functions.BuildGearTree(gear, node, Menu("gear"));
+
+			PinnedLines.AssertEqual("gear", new[]
+			{
+				"G #G +",
+				"  G-a #G-a <gear> SaddleBrown 'note' +",
+				"    G-a-i #G-a-i <gear>",
+				"  G-b #G-b <gear>",
+			}, Lines(node));
+			Assert.Same(gear, child.Parent);
+			Assert.Same(child, grandchild.Parent);
+		}
+
+		[Fact]
+		public void CyberwareBringsItsChildrenAndGear()
+		{
+			Cyberware cyberware = NewCyberware("C", "note");
+			cyberware.Children.Add(NewCyberware("C-a"));
+			cyberware.Children[0].Gear.Add(NewGear("C-a-G"));
+			Gear gear = NewGear("C-G", "gear note");
+			gear.Children.Add(NewGear("C-G-a"));
+			cyberware.Gear.Add(gear);
+			TreeNode parent = new TreeNode("root") { Tag = "root" };
+
+			_functions.BuildCyberwareTree(cyberware, parent, Menu("cyberware"), Menu("gear"));
+
+			PinnedLines.AssertEqual("cyberware", new[]
+			{
+				"root #root +",
+				"  C #C <cyberware> SaddleBrown 'note' +",
+				"    C-a #C-a <cyberware> +",
+				"      C-a-G #C-a-G <gear>",
+				"    C-G #C-G <gear> SaddleBrown 'gear note' +",
+				"      C-G-a #C-G-a <gear>",
+			}, Lines(parent));
+		}
+
+		[Fact]
+		public void ArmorBringsItsModsAndGear()
+		{
+			Armor armor = NewArmor("A", "", "note");
+			armor.ArmorMods.Add(Named(new ArmorMod(_character) { Name = "A-Mod", Notes = "mod note" }, "A-Mod"));
+			armor.ArmorMods.Add(Named(new ArmorMod(_character) { Name = "A-Mod2" }, "A-Mod2"));
+			Gear gear = NewGear("A-G", "gear note");
+			gear.Children.Add(NewGear("A-G-a"));
+			armor.Gear.Add(gear);
+			armor.Gear.Add(NewGear("A-G2"));
+
+			PinnedLines.AssertEqual("armor", new[]
+			{
+				"root +",
+				"  A #A <armor> SaddleBrown 'note' +",
+				"    A-Mod #A-Mod <mod> SaddleBrown 'mod note'",
+				"    A-Mod2 #A-Mod2 <mod>",
+				"    A-G #A-G <gear> SaddleBrown 'gear note' +",
+				"      A-G-a #A-G-a <gear>",
+				"    A-G2 #A-G2 <gear>",
+				"Locker",
+			}, ArmorTree(armor));
+		}
+
+		// - an unknown location loses the node: it hangs below a node of no tree
+		[Fact]
+		public void ArmorGoesBelowItsLocation()
+		{
+			PinnedLines.AssertEqual("armor locations", new[]
+			{
+				"root +",
+				"  A3 #A3 <armor>",
+				"Locker +",
+				"  A1 #A1 <armor>",
+			},
+				ArmorTree(NewArmor("A1", "Locker"), NewArmor("A2", "Gone"), NewArmor("A3", "")));
+		}
+
+		[Fact]
+		public void WeaponBringsItsPartsAndUnderbarrelWeapons()
+		{
+			Weapon weapon = NewWeapon("W", notes: "note");
+			WeaponAccessory accessory = NewAccessory("W-Acc", "accessory note");
+			Gear gear = NewGear("W-Acc-G", "gear note");
+			gear.Children.Add(NewGear("W-Acc-G-a"));
+			accessory.Gear.Add(gear);
+			weapon.WeaponAccessories.Add(accessory);
+			weapon.WeaponAccessories.Add(NewAccessory("W-Acc2"));
+			weapon.WeaponMods.Add(Named(new WeaponMod(_character) { Name = "W-Mod", Notes = "mod note" }, "W-Mod"));
+			weapon.WeaponMods.Add(Named(new WeaponMod(_character) { Name = "W-Mod2" }, "W-Mod2"));
+			// - an underbarrel weapon stays with its weapon, whatever its location
+			Weapon underbarrel = NewWeapon("W-UB", location: "Locker");
+			underbarrel.IsUnderbarrelWeapon = true;
+			weapon.UnderbarrelWeapons.Add(underbarrel);
+
+			PinnedLines.AssertEqual("weapon", new[]
+			{
+				"root +",
+				"  W #W <weapon> SaddleBrown 'note' +",
+				"    W-Acc #W-Acc <accessory> SaddleBrown 'accessory note' +",
+				"      W-Acc-G #W-Acc-G <gear> SaddleBrown 'gear note' +",
+				"        W-Acc-G-a #W-Acc-G-a <gear>",
+				"    W-Acc2 #W-Acc2 <accessory>",
+				"    W-Mod #W-Mod <mod> SaddleBrown 'mod note'",
+				"    W-Mod2 #W-Mod2 <mod>",
+				"    W-UB #W-UB <weapon>",
+				"Locker",
+			}, WeaponTree(weapon));
+		}
+
+		[Fact]
+		public void WeaponOfAnImplantGearOrQualityIsGrey()
+		{
+			PinnedLines.AssertEqual("weapon categories", new[]
+			{
+				"root +",
+				"  implant #implant <weapon> GrayText",
+				"  gear #gear <weapon> GrayText",
+				"  quality #quality <weapon> GrayText",
+				"  noted gear #noted gear <weapon> SaddleBrown 'note'",
+				"  blade #blade <weapon>",
+				"Locker",
+			}, WeaponTree(
+				NewWeapon("implant", "Cyberware Blades"),
+				NewWeapon("gear", "Gear"),
+				NewWeapon("quality", "Quality Claws"),
+				NewWeapon("noted gear", "Gear", notes: "note"),
+				NewWeapon("blade", "Blades")));
+		}
+
+		// - unlike armor, a weapon with an unknown location stays below the first node
+		[Fact]
+		public void WeaponGoesBelowItsLocation()
+		{
+			PinnedLines.AssertEqual("weapon locations", new[]
+			{
+				"root +",
+				"  W2 #W2 <weapon>",
+				"  W3 #W3 <weapon>",
+				"Locker +",
+				"  W1 #W1 <weapon>",
+			}, WeaponTree(
+				NewWeapon("W1", location: "Locker"), NewWeapon("W2", location: "Gone"), NewWeapon("W3")));
+		}
+
+		[Fact]
+		public void VehicleBringsItsEquipment()
+		{
+			Vehicle vehicle = Named(new Vehicle(_character) { Name = "V", Notes = "note" }, "V");
+			vehicle.Locations.Add("Trunk");
+			vehicle.Locations.Add("Roof");
+			VehicleMod mod = Named(new VehicleMod(_character) { Name = "V-Mod", Notes = "mod note" }, "V-Mod");
+			mod.Cyberware.Add(NewCyberware("V-Mod-C", "cyberware note"));
+			mod.Cyberware.Add(NewCyberware("V-Mod-C2"));
+			mod.Weapons.Add(NewWeapon("V-Mod-W"));
+			vehicle.Mods.Add(mod);
+			vehicle.Mods.Add(Named(new VehicleMod(_character) { Name = "V-Mod2", IncludedInVehicle = true }, "V-Mod2"));
+			vehicle.Mods.Add(Named(
+				new VehicleMod(_character) { Name = "V-Mod3", IncludedInVehicle = true, Notes = "both" }, "V-Mod3"));
+			Weapon weapon = NewWeapon("V-W");
+			weapon.WeaponMods.Add(Named(new WeaponMod(_character) { Name = "V-W-Mod" }, "V-W-Mod"));
+			WeaponAccessory accessory = NewAccessory("V-W-Acc");
+			accessory.Gear.Add(NewGear("V-W-Acc-G"));
+			weapon.WeaponAccessories.Add(accessory);
+			vehicle.Weapons.Add(weapon);
+			Gear gear = NewGear("V-G", "gear note");
+			gear.Children.Add(NewGear("V-G-a"));
+			vehicle.Gear.Add(gear);
+			vehicle.Gear.Add(NewGear("V-G2", location: "Roof"));
+			vehicle.Gear.Add(NewGear("V-G3", location: "Gone"));
+
+			TreeView tree = NewTree();
+			_functions.CreateVehicleTreeNode(vehicle, tree, Menu("vehicle"), Menu("location"), Menu("weapon"),
+				Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"), Menu("gear"));
+
+			PinnedLines.AssertEqual("vehicle", new[]
+			{
+				"root +",
+				"  V #V <vehicle> SaddleBrown 'note' +",
+				"    Trunk #Trunk <location>",
+				"    Roof #Roof <location> +",
+				"      V-G2 #V-G2 <gear>",
+				"    V-Mod #V-Mod <vehicle> SaddleBrown 'mod note' +",
+				"      V-Mod-C #V-Mod-C SaddleBrown 'cyberware note'",
+				"      V-Mod-C2 #V-Mod-C2",
+				"      V-Mod-W #V-Mod-W <weapon>",
+				"    V-Mod2 #V-Mod2 <vehicle> GrayText",
+				"    V-Mod3 #V-Mod3 <vehicle> SaddleBrown 'both'",
+				"    V-W #V-W <weapon> +",
+				"      V-W-Acc #V-W-Acc <accessory> +",
+				"        V-W-Acc-G #V-W-Acc-G <accessory gear>",
+				"      V-W-Mod #V-W-Mod <weapon mod>",
+				"    V-G #V-G <gear> SaddleBrown 'gear note' +",
+				"      V-G-a #V-G-a <gear>",
+				"Locker",
+			}, Lines(tree));
+		}
+
+		// - brackets do not count for the order
+		// - the groups themselves stay where they are
+		[Fact]
+		public void SortingOrdersTheNodesOfEachGroup()
+		{
+			TreeView tree = new TreeView();
+			tree.Nodes.Add(NewGroup("Z", "c", "[b]", "a", "[d"));
+			tree.Nodes.Add(NewGroup("Y", "2", "1"));
+			tree.Nodes[0].Nodes[0].Nodes.Add("z");
+			tree.Nodes[0].Nodes[0].Nodes.Add("y");
+
+			_functions.SortTree(tree);
+
+			PinnedLines.AssertEqual("sorted", new[]
+			{
+				"Z +",
+				"  a",
+				"  [b]",
+				"  c",
+				"    z",
+				"    y",
+				"  [d",
+				"Y +",
+				"  1",
+				"  2",
+			}, Lines(tree));
+		}
+
+		[Fact]
+		public void ClearingTheBackgroundSparesTheHighlightedNode()
+		{
+			TreeView tree = new TreeView();
+			tree.Nodes.Add(NewGroup("A", "A1", "A2"));
+			tree.Nodes.Add(NewGroup("B", "B1"));
+			tree.Nodes[0].Nodes[0].Nodes.Add("A1a");
+			tree.Nodes[0].Nodes[0].Nodes.Add("A1b");
+
+			Assert.Equal("", StillRed(tree, null));
+			Assert.Equal("A", StillRed(tree, tree.Nodes[0]));
+			Assert.Equal("A1", StillRed(tree, tree.Nodes[0].Nodes[0]));
+			Assert.Equal("A1b", StillRed(tree, tree.Nodes[0].Nodes[0].Nodes[1]));
+		}
+
+		[Theory]
+		[InlineData(FormHost.IDYES, "True")]
+		[InlineData(FormHost.IDNO, "False")]
+		public void DeletingAsksFirst(int button, string expected)
+		{
+			_character.Options.ConfirmDelete = true;
+
+			FormHost.Result result = Ask(button);
+
+			Assert.Equal(expected, result.Output);
+			Assert.Contains("Delete it?", Assert.Single(result.DialogTexts));
+			Assert.Equal(LanguageManager.Instance.GetString("MessageTitle_Delete"), Assert.Single(result.DialogTitles));
+		}
+
+		[Fact]
+		public void DeletingDoesNotAskWhenTheOptionIsOff()
+		{
+			_character.Options.ConfirmDelete = false;
+
+			FormHost.Result result = Ask(FormHost.IDNO);
+
+			Assert.Equal("True", result.Output);
+			Assert.Empty(result.DialogTexts);
+		}
+
+		private FormHost.Result Ask(int button)
+		{
+			FormHost.Result result = FormHost.Shared.Run("confirm delete", run =>
+			{
+				run.Buttons = new[] { button };
+				return _functions.ConfirmDelete("Delete it?").ToString();
+			});
+			Assert.Null(result.Error);
+			return result;
+		}
+
+		private string StillRed(TreeView tree, TreeNode highlighted)
+		{
+			foreach (TreeNode node in FormHost.Nodes(tree.Nodes))
+				node.BackColor = Color.Red;
+			_functions.ClearNodeBackground(tree, highlighted);
+			TreeNode[] cleared = FormHost.Nodes(tree.Nodes).Where(node => node.BackColor != Color.Red).ToArray();
+			Assert.All(cleared, node => Assert.Equal(SystemColors.Window, node.BackColor));
+			return string.Join(", ", FormHost.Nodes(tree.Nodes).Except(cleared).Select(node => node.Text));
+		}
+
+		private IEnumerable<string> ArmorTree(params Armor[] armors)
+		{
+			TreeView tree = NewTree();
+			foreach (Armor armor in armors)
+				_functions.CreateArmorTreeNode(armor, tree, Menu("armor"), Menu("mod"), Menu("gear"));
+			return Lines(tree);
+		}
+
+		private IEnumerable<string> WeaponTree(params Weapon[] weapons)
+		{
+			TreeView tree = NewTree();
+			foreach (Weapon weapon in weapons)
+				_functions.CreateWeaponTreeNode(weapon, tree.Nodes[0],
+					Menu("weapon"), Menu("mod"), Menu("accessory"), Menu("gear"));
+			return Lines(tree);
+		}
+
+		private static TreeView NewTree()
+		{
+			TreeView tree = new TreeView();
+			tree.Nodes.Add(NewGroup("root"));
+			tree.Nodes.Add(NewGroup("Locker"));
+			return tree;
+		}
+
+		private static TreeNode NewGroup(string name, params string[] children)
+		{
+			return new TreeNode(name, children.Select(child => new TreeNode(child)).ToArray());
+		}
+
+		private static ContextMenuStrip Menu(string name)
+		{
+			return new ContextMenuStrip { Name = name };
+		}
+
+		private Gear NewGear(string name, string notes = "", string location = "")
+		{
+			return Named(new Gear(_character) { Name = name, Notes = notes, Location = location }, name);
+		}
+
+		private Cyberware NewCyberware(string name, string notes = "")
+		{
+			return Named(new Cyberware(_character) { Name = name, Notes = notes }, name);
+		}
+
+		private Armor NewArmor(string name, string location, string notes = "")
+		{
+			return Named(new Armor(_character) { Name = name, Location = location, Notes = notes }, name);
+		}
+
+		private Weapon NewWeapon(string name, string category = "", string location = "", string notes = "")
+		{
+			return Named(
+				new Weapon(_character) { Name = name, Category = category, Location = location, Notes = notes }, name);
+		}
+
+		private WeaponAccessory NewAccessory(string name, string notes = "")
+		{
+			return Named(new WeaponAccessory(_character) { Name = name, Notes = notes }, name);
+		}
+
+		// - the ids are new in every run, the pins name the object instead
+		private T Named<T>(T item, string name)
+		{
+			_names.Add((string)typeof(T).GetProperty("InternalId").GetValue(item), name);
+			return item;
+		}
+
+		private IEnumerable<string> Lines(TreeView tree)
+		{
+			return tree.Nodes.Cast<TreeNode>().SelectMany(Lines);
+		}
+
+		private IEnumerable<string> Lines(TreeNode node)
+		{
+			return new[] { Line(node) }
+				.Concat(node.Nodes.Cast<TreeNode>().SelectMany(Lines).Select(line => "  " + line));
+		}
+
+		private string Line(TreeNode node)
+		{
+			string tag = node.Tag as string;
+			return node.Text
+				+ (tag == null ? "" : " #" + (_names.ContainsKey(tag) ? _names[tag] : tag))
+				+ (node.ContextMenuStrip == null ? "" : " <" + node.ContextMenuStrip.Name + ">")
+				+ (node.ForeColor.IsEmpty ? "" : " " + node.ForeColor.Name)
+				+ (node.ToolTipText.Length == 0 ? "" : " '" + node.ToolTipText + "'")
+				+ (node.IsExpanded ? " +" : "");
+		}
+	}
+}
