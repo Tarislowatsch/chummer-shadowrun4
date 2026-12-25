@@ -8,6 +8,7 @@ using Xunit;
 namespace Chummer.GoldenMaster.Tests
 {
 	// - known gaps of finishing a character in creation, pinned as they are
+	// - refused saves are no gap: they share the setup
 	// - small on purpose: the mutation job runs a changed class once per mutant
 	[Collection(AppHost.Collection)]
 	public class FinishCreationGapTests : FinishTestBase
@@ -119,8 +120,7 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 
 		// - keep: No to losing Karma, asked without the save around it
 		// - cancel: Cancel in the file dialog
-		// - decline: No to the first question
-		// - broken: Yes to it, but a rule is broken
+		// - broken: Yes to the first question, but a rule is broken
 		[Theory]
 		[InlineData("keep", "Karma 77, Nuyen 10, lifestyles 1, Stealth broken, backup True, "
 			+ "asked Extra Karma, Starting Nuyen")]
@@ -129,18 +129,19 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 		[InlineData("finish", "Karma 5, Nuyen 10, lifestyles 1, Stealth broken, created True, ticked True, backup True, "
 			+ "asked Confirm Created Status, Extra Karma, Starting Nuyen")]
 		[InlineData("decline", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, created False, ticked False, backup False, "
-			+ "asked Confirm Created Status")]
+			+ "saved False, asked Confirm Created Status")]
 		[InlineData("broken", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, created False, ticked False, backup False, "
-			+ "asked Confirm Created Status, Invalid Character")]
+			+ "saved False, asked Confirm Created Status, Invalid Character")]
 		public void WhatFinishingLeaves(string answer, string expected)
 		{
 			string left = "";
+			bool refused = answer == "decline" || answer == "broken";
 			int[] buttons = answer == "keep" || answer == "decline"
 				? new[] { FormHost.IDNO } : new[] { FormHost.IDYES, FormHost.IDCANCEL };
 			FinishProbe.Outcome outcome = FinishProbe.Finish(character =>
 			{
 				character.Alias = "FinishCreationGapTests";
-				character.FileName = answer == "finish" || answer == "broken" ? SaveFile : "";
+				character.FileName = answer == "finish" || refused ? SaveFile : "";
 				character.Options.CreateBackupOnCareer = true;
 				character.Options.KarmaCarryover = 5;
 				character.Karma = 77;
@@ -164,6 +165,7 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 				+ ", ticked " + FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked));
 
 			FinishProbe.AssertSame(expected, left + ", backup " + File.Exists(Backup)
+				+ (refused ? ", saved " + File.Exists(SaveFile) : "")
 				+ ", asked " + string.Join(", ", outcome.Dialogs.Select(Title)));
 		}
 
