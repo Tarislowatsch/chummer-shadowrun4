@@ -12,7 +12,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class PrintWindowTests
 	{
-		private const string Career = @"examples\Street Samurai.chum";
+		private const string Career = @"10 Mercs\New Assets\Quicksilver.chum";
 		private const string Creation = @"examples\Combat Mage.chum";
 
 		[Theory]
@@ -88,6 +88,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
+				Assert.Equal(fixture == Career, form is frmCareer);
 				try
 				{
 					FormHost.Click(form, "tsbPrint_Click");
