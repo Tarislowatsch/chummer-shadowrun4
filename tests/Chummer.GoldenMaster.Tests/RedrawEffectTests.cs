@@ -10,11 +10,11 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class RedrawEffectTests
 	{
-		private const string Mage = @"examples\Combat Mage.chum";
-		private const string Technomancer = @"examples\Technomancer.chum";
-		private const string TrollSamurai = @"The Way of the Samurai\Troll Samurai.chum";
-		private const string CareerMage = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
-		private const string CareerTechnomancer =
+		internal const string Mage = @"examples\Combat Mage.chum";
+		internal const string Technomancer = @"examples\Technomancer.chum";
+		internal const string TrollSamurai = @"The Way of the Samurai\Troll Samurai.chum";
+		internal const string CareerMage = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
+		internal const string CareerTechnomancer =
 			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
 
 		private const string Encumbered =
@@ -47,8 +47,8 @@ namespace Chummer.GoldenMaster.Tests
 		// - Troll Samurai has cyberware, Bandril none
 		// - a lower BOD carries less armor
 		[Theory]
-		[InlineData(TrollSamurai, 0, Encumbered + ", " + Zombie)]
-		[InlineData(TrollSamurai, -3, Encumbered + ", " + Zombie + " max 3")]
+		[InlineData(TrollSamurai, 0, Zombie + ", " + Encumbered)]
+		[InlineData(TrollSamurai, -3, Zombie + " max 3, " + Encumbered)]
 		[InlineData(CareerMage, 0,
 			Zombie + " max -6, Ballistic Encumbrance AGI/REA aug -3, Impact Encumbrance AGI/REA aug -2")]
 		[InlineData(CareerMage, -3,
@@ -94,10 +94,10 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(CareerMage, -6, true, "MAG 0 in 0/0 (0), RES 1 in 1/6 (6), enabled:")]
 		[InlineData(CareerTechnomancer, -7, false,
 			"MAG 1 in 1/6 (6), RES 8 in 1/6 (6), enabled: RES technomancer")]
-		[InlineData(CareerTechnomancer, -8, false, "MAG 1 in 1/6 (6), RES 0 in 0/6 (0), enabled:")]
+		[InlineData(CareerTechnomancer, -8, false, "MAG 1 in 1/6 (6), RES 0 in 0/0 (0), enabled:")]
 		[InlineData(CareerTechnomancer, -7, true,
 			"MAG 1 in 1/6 (6), RES 8 in 1/6 (6), enabled: RES technomancer")]
-		[InlineData(CareerTechnomancer, -8, true, "MAG 1 in 1/6 (6), RES 0 in 0/6 (0), enabled:")]
+		[InlineData(CareerTechnomancer, -8, true, "MAG 1 in 1/6 (6), RES 0 in 0/0 (0), enabled:")]
 		public void BurnsOutInCareer(string fixture, int essence, bool maximumOnly, string expected)
 		{
 			AssertRedraw(expected, fixture, character =>
@@ -187,14 +187,11 @@ namespace Chummer.GoldenMaster.Tests
 					+ character.KnowledgeSkillPoints);
 		}
 
-		// - the number fields in creation enforce new bounds, career shows labels
-		// - the free knowledge points follow one redraw late
+		// Career leaves a value outside its bounds alone.
 		[Theory]
 		[InlineData(Mage, 0, 0, "3 in 1/6, 21 knowledge points")]
-		[InlineData(Mage, 0, -4,
-			"2 in 1/2, 21 knowledge points then 2 in 1/2, 18 knowledge points")]
-		[InlineData(Mage, 4, 0,
-			"5 in 5/6, 21 knowledge points then 5 in 5/6, 27 knowledge points")]
+		[InlineData(Mage, 0, -4, "2 in 1/2, 18 knowledge points")]
+		[InlineData(Mage, 4, 0, "5 in 5/6, 27 knowledge points")]
 		[InlineData(CareerMage, 0, -4, "5 in 1/2, 27 knowledge points")]
 		[InlineData(CareerMage, 5, 0, "5 in 6/6, 27 knowledge points")]
 		public void NewBoundsMoveAnAttributeInCreation(string fixture, int minimum, int maximum, string expected)
@@ -204,6 +201,54 @@ namespace Chummer.GoldenMaster.Tests
 					0, 1, minimum, maximum),
 				character => character.INT.Value + " in " + character.INT.TotalMinimum + "/"
 					+ character.INT.TotalMaximum + ", " + character.KnowledgeSkillPoints + " knowledge points");
+		}
+
+		[Fact]
+		public void EachFieldFollowsTheBoundsOfItsAttribute()
+		{
+			FormHost.Shared.OpenChecked(Mage, (form, character) =>
+			{
+				string[] names = BuildPointCalculator.PrimaryAttributes
+					.Concat(BuildPointCalculator.SpecialAttributes).ToArray();
+				character.IgnoreRules = true;
+				for (int i = 0; i < names.Length; i++)
+					character.GetAttribute(names[i]).AssignLimits("1", (i + 2).ToString(), "20");
+				Redraw(form);
+
+				Assert.All(names, name =>
+				{
+					NumericUpDown field = FormHost.ControlField<NumericUpDown>(form, "nud" + name);
+					Attribute attribute = character.GetAttribute(name);
+					Assert.Equal(name + " " + attribute.Value + " in " + attribute.TotalMinimum + "/"
+						+ attribute.TotalMaximum, name + " " + field.Value + " in " + field.Minimum + "/" + field.Maximum);
+				});
+			});
+		}
+
+		// - a bonus lowers the maximum of INT from 6 to 2, LOG 4 stands at its own maximum
+		// - a limit met on the way down lowers INT once more
+		[Theory]
+		[InlineData(-2, 400, false, "INT 1, 15 knowledge points, 1 message")]
+		[InlineData(0, 20, false, "INT 1, 15 knowledge points, 1 message")]
+		[InlineData(-2, 20, true, "INT 2, 18 knowledge points, 0 message")]
+		[InlineData(0, 400, false, "INT 2, 18 knowledge points, 0 message")]
+		public void ALimitOfTheRulesHoldsForNewBounds(int logic, int budget, bool ignoreRules, string expected)
+		{
+			string seen = null;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Mage, (form, character) =>
+			{
+				character.BuildPoints = budget;
+				character.IgnoreRules = ignoreRules;
+				ImprovementManager manager = new ImprovementManager(character);
+				manager.CreateImprovement("INT", Improvement.ImprovementSource.Custom, "probe",
+					Improvement.ImprovementType.Attribute, "", 0, 1, 0, -4);
+				manager.CreateImprovement("LOG", Improvement.ImprovementSource.Custom, "probe",
+					Improvement.ImprovementType.Attribute, "", 0, 1, 0, logic);
+				seen = Twice(form, character, c => "INT " + c.INT.Value + ", " + c.KnowledgeSkillPoints
+					+ " knowledge points");
+			}, dialog => false);
+
+			AssertSame(expected, seen + ", " + result.DialogTexts.Count() + " message");
 		}
 
 		[Theory]
@@ -255,16 +300,12 @@ namespace Chummer.GoldenMaster.Tests
 			AssertSame(expected, seen);
 		}
 
-		// - each redraw counts the Essence of the one before
-		// - a lower MAG counts as points given back
+		// MAG lost to the mutation gives no points back.
 		[Theory]
 		[InlineData(0, 0, "ESS 6, MAG 5: ")]
-		[InlineData(1, 0, "ESS 5, MAG 5: value -1, INT aug -1"
-			+ " then ESS 5, MAG 5: Essence Loss MAG/RES max -1, value -1, INT aug -1")]
-		[InlineData(1, 5, "ESS 2, MAG 5: value -4, INT aug -2"
-			+ " then ESS 4, MAG 2: Essence Loss MAG/RES max -4, value -2, INT aug -1")]
-		[InlineData(0, 30, "ESS 1, MAG 5: value -5, INT aug -2"
-			+ " then ESS 1, MAG 1: Essence Loss MAG/RES max -5, value -5, INT aug -2")]
+		[InlineData(1, 0, "ESS 5, MAG 5: value -1, INT aug -1, Essence Loss MAG/RES max -1")]
+		[InlineData(1, 5, "ESS 2, MAG 2: value -4, INT aug -2, Essence Loss MAG/RES max -4")]
+		[InlineData(0, 30, "ESS 1, MAG 1: value -5, INT aug -2, Essence Loss MAG/RES max -5")]
 		public void AMutantCritterPaysWithEssence(int body, int skillPoints, string expected)
 		{
 			string seen = null;
@@ -275,6 +316,37 @@ namespace Chummer.GoldenMaster.Tests
 				character.MutantCritterBaseSkills -= skillPoints;
 				seen = Twice(form, character, c => "ESS " + c.Essence + ", MAG " + c.MAG.Value + ": " + Effects(c,
 					Improvement.ImprovementSource.MutantCritter, Improvement.ImprovementSource.EssenceLoss));
+			});
+
+			AssertSame(expected, seen);
+		}
+
+		// - the mutation is paid from the bought points: some of them do not survive it
+		// - the field must show what the character has left
+		[Theory]
+		[InlineData(Mage, "MAG", 5, 6, 0, "field 5, MAG 5, ESS 6")]
+		[InlineData(Mage, "MAG", 2, 6, 0, "field 4, MAG 4, ESS 5")]
+		[InlineData(Mage, "MAG", 3, 6, 2, "field 3, MAG 3, ESS 5")]
+		[InlineData(Technomancer, "RES", 5, 6, 0, "field 5, RES 5, ESS 6")]
+		[InlineData(Technomancer, "RES", 2, 6, 0, "field 4, RES 4, ESS 5")]
+		[InlineData(Technomancer, "RES", 3, 6, 2, "field 3, RES 3, ESS 5")]
+		public void AMutantCritterShowsThePointsItKeeps(
+			string fixture, string name, int start, int wanted, int skillPoints, string expected)
+		{
+			string seen = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				NumericUpDown field = FormHost.ControlField<NumericUpDown>(form, "nud" + name);
+				Attribute attribute = character.GetAttribute(name);
+				Func<Character, string> read = c =>
+					"field " + field.Value + ", " + name + " " + attribute.Value + ", ESS " + c.Essence;
+				field.Value = start;
+				FormHost.Click(form, "mnuSpecialMutantCritter_Click");
+				character.MutantCritterBaseSkills -= skillPoints;
+				field.Value = wanted;
+				string clicked = read(character);
+				string settled = Twice(form, character, read);
+				seen = settled == clicked ? clicked : clicked + " then " + settled;
 			});
 
 			AssertSame(expected, seen);
