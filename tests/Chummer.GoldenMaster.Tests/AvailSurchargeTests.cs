@@ -48,6 +48,20 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { "print +4E, English +4R", "finishing accepted" }, InGerman(worker => worker.Shipped()));
 		}
 
+		// Career mode hands this availability to the price at every purchase of gear.
+		[Fact]
+		public void ThePriceOfGearInGerman()
+		{
+			Assert.Equal(new[]
+			{
+				"+4R 100, English +4R",
+				"+4F 100, English +4F",
+				"+(Rating)R 100, English +(Rating)R",
+				"13E 300, English 13R",
+				"+4 100, English +4",
+			}, InGerman(worker => worker.GearPrices()));
+		}
+
 		private static string[] InGerman(Func<Worker, string[]> run)
 		{
 			return TranslatedLoad.InLanguage("de", run);
@@ -72,13 +86,22 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				return Paths.Select(path =>
 				{
-					Character character = With(path, "+4R");
-					character.Options.MultiplyRestrictedCost = true;
-					character.Options.RestrictedCostMultiplier = 3;
+					Character character = WithMultipliers(path, "+4R");
 					string avail = EquipmentWalk.All(character).Last().Avail;
 					return path + ": " + (LicensableItems.Of(character).Any(place => place.Name == "Item") ? "license" : "no license")
 						+ ", price " + NuyenPurchase.Price(character.Options, 100, avail)
 						+ ", " + RestrictedItems.Of(character).Count + " above the limit";
+				}).ToArray();
+			}
+
+			public string[] GearPrices()
+			{
+				return new[] { "+4R", "+4F", "+(Rating)R", "13R", "+4" }.Select(avail =>
+				{
+					Character character = WithMultipliers("Gear", avail);
+					Gear gear = character.Gear[0];
+					return gear.TotalAvail() + " " + NuyenPurchase.Price(character.Options, 100, gear.TotalAvail())
+						+ ", English " + gear.TotalAvail(false, true);
 				}).ToArray();
 			}
 
@@ -92,8 +115,7 @@ namespace Chummer.GoldenMaster.Tests
 				return new[]
 				{
 					"print " + printed["avail"].InnerText + ", English " + printed["avail_english"].InnerText,
-					"finishing " + (FinishProbe.Finish(
-						AddFreeModification).Finished ? "accepted" : "refused"),
+					"finishing " + (FinishProbe.Finish(AddFreeModification).Finished ? "accepted" : "refused"),
 				};
 			}
 
@@ -101,6 +123,16 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Character character = new Character();
 				FinishProbe.Put(character, path, avail);
+				return character;
+			}
+
+			private static Character WithMultipliers(string path, string avail)
+			{
+				Character character = With(path, avail);
+				character.Options.MultiplyRestrictedCost = true;
+				character.Options.RestrictedCostMultiplier = 3;
+				character.Options.MultiplyForbiddenCost = true;
+				character.Options.ForbiddenCostMultiplier = 5;
 				return character;
 			}
 
