@@ -1,4 +1,10 @@
 Unreleased
+- in career mode, undoing a Nuyen expense now works for items in a location or an armor bundle; they stayed visible, and for an armor mod it crashed
+- in career mode, undoing the purchase of gear that is already gone no longer crashes
+- in career mode, undoing the purchase of armor or cyberware also removes the weapons and bonuses of its parts; a cyberware plugin no longer takes the weapon of another implant along
+- in career mode, undoing the purchase of a mod for a vehicle weapon now removes the mod
+- deleting gear also removes its weapon from the list if that weapon is in a location
+- armor and vehicle gear with a location that does not exist are shown again
 - in career mode, a character that burned out loses the maximum of RES as well; it stayed at 6
 - in career mode, a specialization for a skill that became knowledge by burning out costs Karma at once, before that only after reopening
 - in creation, the free knowledge points follow at once when a bonus or a limit moves INT or LOG; they were one step behind
