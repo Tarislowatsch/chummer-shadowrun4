@@ -93,13 +93,14 @@ namespace Chummer.GoldenMaster.Tests
 			}, ArmorTree(armor));
 		}
 
-		// - an unknown location loses the node: it hangs below a node of no tree
+		// An unknown location falls back to the first node, as for a weapon.
 		[Fact]
 		public void ArmorGoesBelowItsLocation()
 		{
 			PinnedLines.AssertEqual("armor locations", new[]
 			{
 				"root +",
+				"  A2 #A2 <armor>",
 				"  A3 #A3 <armor>",
 				"Locker +",
 				"  A1 #A1 <armor>",
@@ -159,7 +160,7 @@ namespace Chummer.GoldenMaster.Tests
 				NewWeapon("blade", "Blades")));
 		}
 
-		// - unlike armor, a weapon with an unknown location stays below the first node
+		// - a weapon with an unknown location stays below the first node
 		[Fact]
 		public void WeaponGoesBelowItsLocation()
 		{
@@ -223,6 +224,7 @@ namespace Chummer.GoldenMaster.Tests
 				"      V-W-Mod #V-W-Mod <weapon mod>",
 				"    V-G #V-G <gear> SaddleBrown 'gear note' +",
 				"      V-G-a #V-G-a <gear>",
+				"    V-G3 #V-G3 <gear>",
 				"Locker",
 			}, Lines(tree));
 		}

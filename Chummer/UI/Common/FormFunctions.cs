@@ -5,7 +5,8 @@ using System.Windows.Forms;
 namespace Chummer
 {
 	/// <summary>
-	/// CommonFunctions plus what needs a window: the equipment trees and the question before a deletion.
+	/// CommonFunctions plus the equipment trees and the question before a deletion.
+	/// DeleteGear and DeleteVehicleGear still take a TreeView in the base class.
 	/// </summary>
 	public class FormFunctions : CommonFunctions
 	{
@@ -237,10 +238,9 @@ namespace Chummer
 				objNode.Expand();
 			}
 
-			TreeNode objParent = new TreeNode();
-			if (objArmor.Location == "")
-				objParent = treArmor.Nodes[0];
-			else
+			// An unknown Location falls back to the first Node: the Armor would not be shown at all.
+			TreeNode objParent = treArmor.Nodes[0];
+			if (objArmor.Location != "")
 			{
 				foreach (TreeNode objFind in treArmor.Nodes)
 				{
@@ -267,6 +267,7 @@ namespace Chummer
 		/// <param name="cmsVehicleWeapon">ContextMenuStrip for Vehicle Weapon Nodes.</param>
 		/// <param name="cmsWeaponMod">ContextMenuStrip for Vehicle Weapon Mod Nodes.</param>
 		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Vehicle Weapon Accessory Nodes.</param>
+		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Vehicle Weapon Accessory Gear Nodes.</param>
 		/// <param name="cmsVehicleGear">ContextMenuStrip for Vehicle Gear Nodes.</param>
 		public void CreateVehicleTreeNode(Vehicle objVehicle, TreeView treVehicles, ContextMenuStrip cmsVehicle, ContextMenuStrip cmsVehicleLocation, ContextMenuStrip cmsVehicleWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear, ContextMenuStrip cmsVehicleGear)
 		{
@@ -341,10 +342,8 @@ namespace Chummer
 
 				objGearNode.ContextMenuStrip = cmsVehicleGear;
 
-				TreeNode objParent = new TreeNode();
-				if (objGear.Location == "")
-					objParent = objNode;
-				else
+				TreeNode objParent = objNode;
+				if (objGear.Location != "")
 				{
 					foreach (TreeNode objFind in objNode.Nodes)
 					{
