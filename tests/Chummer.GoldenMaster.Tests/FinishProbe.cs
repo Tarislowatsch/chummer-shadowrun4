@@ -8,6 +8,32 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
+	// - names the files its tests write and removes them before and after each
+	// - before as well: a killed run leaves them behind
+	public abstract class FinishTestBase : IDisposable
+	{
+		protected static readonly string BackupFolder = Path.Combine(AppHost.AppDirectory, "saves", "backup");
+		private readonly string[] files;
+
+		protected FinishTestBase(params string[] files)
+		{
+			this.files = files;
+			Dispose();
+		}
+
+		public void Dispose()
+		{
+			// File.Delete throws when the folder is missing.
+			foreach (string file in files.Where(File.Exists))
+				File.Delete(file);
+		}
+
+		protected static string BackupOf(string name)
+		{
+			return Path.Combine(BackupFolder, name + " (Create Mode).chum");
+		}
+	}
+
 	// Finishes a character in the creation form and tells what the user sees.
 	internal static class FinishProbe
 	{
@@ -107,11 +133,20 @@ namespace Chummer.GoldenMaster.Tests
 			SetRemainingPoints(character, 0);
 		}
 
-		// File.Delete throws when the folder is missing.
-		internal static void Delete(string file)
+		internal static Cyberware AddEssenceCost(Character character, string essence, string avail = "0")
 		{
-			if (File.Exists(file))
-				File.Delete(file);
+			Cyberware ware = (Cyberware)Put(character, "Cyberware", avail);
+			ware.Grade = GlobalOptions.CyberwareGrades.GetGrade("Standard");
+			ware.ESS = essence;
+			SetRemainingPoints(character, 0);
+			return ware;
+		}
+
+		internal static void SetTechnomancer(Character character, string stream)
+		{
+			character.RESEnabled = true;
+			character.TechnomancerStream = stream;
+			SetRemainingPoints(character, 0);
 		}
 
 		internal static void SetRemainingPoints(Character character, int remaining)

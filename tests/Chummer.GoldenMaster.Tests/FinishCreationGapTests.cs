@@ -10,23 +10,14 @@ namespace Chummer.GoldenMaster.Tests
 	// - known gaps of finishing a character in creation, pinned as they are
 	// - small on purpose: the mutation job runs a changed class once per mutant
 	[Collection(AppHost.Collection)]
-	public class FinishCreationGapTests : IDisposable
+	public class FinishCreationGapTests : FinishTestBase
 	{
-		private static readonly string Backup = Path.Combine(
-			AppHost.AppDirectory, "saves", "backup", "FinishCreationGapTests (Create Mode).chum");
+		private static readonly string Backup = BackupOf("FinishCreationGapTests");
 
 		private static readonly string SaveFile = Path.Combine(AppHost.AppDirectory, "FinishCreationGapTests.chum");
 
-		// A killed run leaves the files behind.
-		public FinishCreationGapTests()
+		public FinishCreationGapTests() : base(Backup, SaveFile)
 		{
-			Dispose();
-		}
-
-		public void Dispose()
-		{
-			FinishProbe.Delete(Backup);
-			FinishProbe.Delete(SaveFile);
 		}
 
 		// Each place holds an item above the limit.
@@ -100,11 +91,8 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 				.ToDictionary(method => method.ToString(), method => (Action<Character>)(character =>
 				{
 					NuyenBudgetTests.SetNuyen(character, method, -100);
-					character.RESEnabled = true;
-					character.TechnomancerStream = "";
-					Cyberware ware = (Cyberware)FinishProbe.Put(character, "Cyberware", "13R");
-					ware.Grade = GlobalOptions.CyberwareGrades.GetGrade("Standard");
-					ware.ESS = "6";
+					FinishProbe.SetTechnomancer(character, "");
+					Cyberware ware = FinishProbe.AddEssenceCost(character, "6", "13R");
 					character.Options.EnforceCapacity = true;
 					((Cyberware)FinishProbe.Add(character, ware, "Cyberware")).Capacity = "[1]";
 					FinishProbe.SetRemainingPoints(character, -2);
@@ -129,28 +117,37 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 			}, character => character.BuildPoints = before);
 		}
 
-		// No to losing Karma, Cancel in the file dialog, and neither.
+		// - keep: No to losing Karma, asked without the save around it
+		// - cancel: Cancel in the file dialog
+		// - decline: No to the first question
+		// - broken: Yes to it, but a rule is broken
 		[Theory]
-		[InlineData("keep", "Karma 77, Nuyen 10, lifestyles 1, Stealth broken, created False, ticked True, backup True, "
+		[InlineData("keep", "Karma 77, Nuyen 10, lifestyles 1, Stealth broken, backup True, "
 			+ "asked Extra Karma, Starting Nuyen")]
 		[InlineData("cancel", "Karma 5, Nuyen 10, lifestyles 1, Stealth broken, created True, ticked True, backup True, "
 			+ "asked Confirm Created Status, Extra Karma, Starting Nuyen, a file name")]
 		[InlineData("finish", "Karma 5, Nuyen 10, lifestyles 1, Stealth broken, created True, ticked True, backup True, "
 			+ "asked Confirm Created Status, Extra Karma, Starting Nuyen")]
+		[InlineData("decline", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, created False, ticked False, backup False, "
+			+ "asked Confirm Created Status")]
+		[InlineData("broken", "Karma 77, Nuyen 88, lifestyles 0, Stealth whole, created False, ticked False, backup False, "
+			+ "asked Confirm Created Status, Invalid Character")]
 		public void WhatFinishingLeaves(string answer, string expected)
 		{
 			string left = "";
+			int[] buttons = answer == "keep" || answer == "decline"
+				? new[] { FormHost.IDNO } : new[] { FormHost.IDYES, FormHost.IDCANCEL };
 			FinishProbe.Outcome outcome = FinishProbe.Finish(character =>
 			{
 				character.Alias = "FinishCreationGapTests";
-				character.FileName = answer == "finish" ? SaveFile : "";
+				character.FileName = answer == "finish" || answer == "broken" ? SaveFile : "";
 				character.Options.CreateBackupOnCareer = true;
 				character.Options.KarmaCarryover = 5;
 				character.Karma = 77;
 				character.Nuyen = 88;
 				character.BuildMethod = CharacterBuildMethod.Karma;
 				character.Skills.First(skill => skill.SkillGroup == "Stealth").Rating = 1;
-				FinishProbe.SetRemainingPoints(character, 6);
+				FinishProbe.SetRemainingPoints(character, answer == "broken" ? -1 : 6);
 			}, form =>
 			{
 				FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked = true;
@@ -160,11 +157,11 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 					Assert.True(((frmCreate)form).ConfirmSaveCreatedCharacter());
 				else
 					FormHost.Click(form, "mnuFileSave_Click");
-			}, answer == "keep" ? new[] { FormHost.IDNO } : new[] { FormHost.IDYES, FormHost.IDCANCEL }, (form, character) => left =
+			}, buttons, (form, character) => left =
 				"Karma " + character.Karma + ", Nuyen " + character.Nuyen + ", lifestyles " + character.Lifestyles.Count
 				+ ", Stealth " + (character.SkillGroups.Single(group => group.Name == "Stealth").Broken ? "broken" : "whole")
-				+ ", created " + character.Created
-				+ ", ticked " + FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked);
+				+ (answer == "keep" ? "" : ", created " + character.Created
+				+ ", ticked " + FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked));
 
 			FinishProbe.AssertSame(expected, left + ", backup " + File.Exists(Backup)
 				+ ", asked " + string.Join(", ", outcome.Dialogs.Select(Title)));
@@ -174,7 +171,8 @@ Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the E
 		private static string Title(string dialog)
 		{
 			string title = dialog.Split('\'')[1];
-			return new[] { "Confirm Created Status", "Extra Karma", "Starting Nuyen" }.Contains(title) ? title : "a file name";
+			return new[] { "Confirm Created Status", "Extra Karma", "Starting Nuyen", "Invalid Character" }.Contains(title)
+				? title : "a file name";
 		}
 
 		private static void AddEnemies(Character character, int enemies, int qualities)

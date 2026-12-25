@@ -9,23 +9,15 @@ namespace Chummer.GoldenMaster.Tests
 {
 	// What finishing a character in creation checks and changes.
 	[Collection(AppHost.Collection)]
-	public class FinishCreationTests : IDisposable
+	public class FinishCreationTests : FinishTestBase
 	{
 		private const CharacterBuildMethod BP = CharacterBuildMethod.BP;
 		private const CharacterBuildMethod Karma = CharacterBuildMethod.Karma;
 
-		private static readonly string Backup = Path.Combine(
-			AppHost.AppDirectory, "saves", "backup", "FinishCreationTests (Create Mode).chum");
+		private static readonly string Backup = BackupOf("FinishCreationTests");
 
-		// A killed run leaves the file behind.
-		public FinishCreationTests()
+		public FinishCreationTests() : base(Backup)
 		{
-			Dispose();
-		}
-
-		public void Dispose()
-		{
-			FinishProbe.Delete(Backup);
 		}
 
 		[Fact]
@@ -50,12 +42,38 @@ stream:", new Dictionary<string, Action<Character>>
 				{ "Karma -3", character => SetKarma(character, -3) },
 				{ "Nuyen 0", character => NuyenBudgetTests.SetNuyen(character, BP, 0) },
 				{ "Nuyen -19800", character => SetNuyen(character, -19800) },
-				{ "Essence 0.01", character => AddEssenceCost(character, "5.99") },
-				{ "Essence 0", character => AddEssenceCost(character, "6") },
-				{ "Essence -0.5", character => AddEssenceCost(character, "6.5") },
-				{ "no stream", character => SetTechnomancer(character, "") },
-				{ "stream", character => SetTechnomancer(character, "Cyberadept") },
+				{ "Essence 0.01", character => FinishProbe.AddEssenceCost(character, "5.99") },
+				{ "Essence 0", character => FinishProbe.AddEssenceCost(character, "6") },
+				{ "Essence -0.5", character => FinishProbe.AddEssenceCost(character, "6.5") },
+				{ "no stream", character => FinishProbe.SetTechnomancer(character, "") },
+				{ "stream", character => FinishProbe.SetTechnomancer(character, "Cyberadept") },
 			});
+		}
+
+		[Fact]
+		public void AMundaneCharacterNeedsNoTradition()
+		{
+			Assert.True(FinishProbe.Finish(character =>
+			{
+				character.MagicianEnabled = false;
+				character.MagicTradition = "";
+				FinishProbe.SetRemainingPoints(character, 0);
+			}).Finished);
+		}
+
+		// 50 critters and one metatype have no Essence at all.
+		[Fact]
+		public void AMetatypeWithoutEssenceBreaksNoLimit()
+		{
+			decimal essence = -1;
+			FinishProbe.Outcome outcome = FinishProbe.Finish(character =>
+			{
+				character.ESS.MetatypeMaximum = 0;
+				FinishProbe.SetRemainingPoints(character, 0);
+			}, after: (form, character) => essence = character.Essence);
+
+			Assert.Equal(0, essence);
+			Assert.True(outcome.Finished);
 		}
 
 		[Fact]
@@ -381,6 +399,37 @@ not enforced:", cases);
 			Assert.Equal(expected, Saved(Backup));
 		}
 
+		// Without a file name the alias names the copy, then the name, then a part of a GUID.
+		[Theory]
+		[InlineData("FinishCreationTests", "Other", "^FinishCreationTests$")]
+		[InlineData("", "FinishCreationTests", "^FinishCreationTests$")]
+		[InlineData("", "", "^[0-9a-f]{12}$")]
+		public void ABackupOfAnUnsavedCharacterIsNamed(string alias, string name, string expected)
+		{
+			string[] before = Backups();
+			FinishProbe.Finish(character =>
+			{
+				character.FileName = "";
+				character.Alias = alias;
+				character.Name = name;
+				character.Options.CreateBackupOnCareer = true;
+			}, form =>
+			{
+				FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked = true;
+				FinishProbe.Validate(form);
+			});
+
+			string added = Assert.Single(Backups().Except(before));
+			File.Delete(added);
+			Assert.EndsWith(" (Create Mode).chum", added);
+			Assert.Matches(expected, Path.GetFileName(added).Replace(" (Create Mode).chum", ""));
+		}
+
+		private static string[] Backups()
+		{
+			return Directory.Exists(BackupFolder) ? Directory.GetFiles(BackupFolder) : new string[0];
+		}
+
 		private static string Saved(string file)
 		{
 			if (!File.Exists(file))
@@ -401,24 +450,9 @@ not enforced:", cases);
 			NuyenBudgetTests.SetNuyen(character, BP, rest);
 		}
 
-		private static void AddEssenceCost(Character character, string essence)
-		{
-			Cyberware ware = (Cyberware)FinishProbe.Put(character, "Cyberware", "0");
-			ware.Grade = GlobalOptions.CyberwareGrades.GetGrade("Standard");
-			ware.ESS = essence;
-			FinishProbe.SetRemainingPoints(character, 0);
-		}
-
 		private static void AddLifestyle(Character character, int dice, int multiplier)
 		{
 			character.Lifestyles.Add(new Lifestyle(character) { Name = "Probe", Dice = dice, Multiplier = multiplier });
-		}
-
-		private static void SetTechnomancer(Character character, string stream)
-		{
-			character.RESEnabled = true;
-			character.TechnomancerStream = stream;
-			FinishProbe.SetRemainingPoints(character, 0);
 		}
 
 		private static void SetGroup(Character character, string name, int group)
