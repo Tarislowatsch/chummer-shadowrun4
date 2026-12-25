@@ -12784,6 +12784,8 @@ namespace Chummer
 					// Locate the Gear that was added.
 					Cyberware objFoundCyberware = new Cyberware(_objCharacter);
 					Gear objFoundGear = _objFunctions.FindCyberwareGear(objEntry.Undo.ObjectId, _objCharacter.Cyberware, out objFoundCyberware);
+					if (objFoundCyberware == null)
+						break;
 					_objFunctions.DeleteGear(objFoundGear, treWeapons, _objImprovementManager);
 					if (objFoundGear.Parent == null)
 						objFoundCyberware.Gear.Remove(objFoundGear);
@@ -12797,6 +12799,8 @@ namespace Chummer
 					IEnumerable<Weapon> lstVehicleWeapons = _objCharacter.Vehicles.SelectMany(objVehicle => objVehicle.Weapons.Concat(objVehicle.Mods.SelectMany(objMod => objMod.Weapons)));
 					WeaponAccessory objFoundAccessory;
 					Gear objFoundAccGear = _objFunctions.FindWeaponGear(objEntry.Undo.ObjectId, _objCharacter.Weapons.Concat(lstVehicleWeapons).ToList(), out objFoundAccessory);
+					if (objFoundAccessory == null)
+						break;
 					_objFunctions.DeleteGear(objFoundAccGear, treWeapons, _objImprovementManager);
 					if (objFoundAccGear.Parent == null)
 						objFoundAccessory.Gear.Remove(objFoundAccGear);

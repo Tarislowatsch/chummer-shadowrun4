@@ -91,6 +91,8 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("AddArmorGear", false)]
 		[InlineData("AddArmorGear", true)]
 		[InlineData("AddVehicleGear", true)]
+		[InlineData("AddCyberwareGear", false)]
+		[InlineData("AddWeaponGear", false)]
 		public void AnItemThatIsGoneIsStillRefunded(string type, bool holdersGone)
 		{
 			Undo(type, character =>
