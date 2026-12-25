@@ -85,7 +85,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - a forbidden part makes its holder forbidden, a restricted one makes it restricted
 		// - German has another letter for Restricted
 		[Fact]
-		public void SurchargesAreOfferedInEveryLanguage()
+		public void SurchargesOfGearAreOfferedInEveryLanguage()
 		{
 			string[] expected = { "+4R", "+4 with +2R", "+2R", "4R" };
 			Assert.Equal(expected, OfferedSurcharges());
