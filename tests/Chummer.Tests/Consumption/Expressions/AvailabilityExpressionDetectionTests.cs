@@ -60,7 +60,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				"<gear><rating>8</rating><avail>Rating</avail><avail10>(Rating</avail10></gear>"));
 		}
 
-		// - the Straight branch cuts one character, GetAvailInt replaces every R and F
+		// - the Straight branch cuts one character, AvailInt replaces every R and F
 		// - so a doubled suffix crashes a calculating class but passes a raw-text one
 		[Fact]
 		public void DoubledSuffixFailsOnlyWhereTheCalculatorCutsOneCharacter()

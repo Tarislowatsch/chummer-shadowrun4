@@ -1,0 +1,177 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Xunit;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// No form here: the mutation job runs this class once per mutant.
+	[Collection(AppHost.Collection)]
+	public class CreationCheckTests
+	{
+		private static readonly Dictionary<string, Action<Character>> Cases = new Dictionary<string, Action<Character>>
+		{
+			{ "nothing", character => { } },
+			{ "points", character => FinishProbe.SetRemainingPoints(character, -3) },
+			{ "nuyen", character => NuyenBudgetTests.SetNuyen(character, CharacterBuildMethod.BP, -19800) },
+			{ "essence left", character => FinishProbe.AddEssenceCost(character, "5.99") },
+			{ "essence", character => FinishProbe.AddEssenceCost(character, "6.5") },
+			{ "no essence", character => character.ESS.MetatypeMaximum = 0 },
+			{ "no tradition", character => character.MagicianEnabled = true },
+			{ "tradition", character => { character.MagicianEnabled = true; character.MagicTradition = "Hermetic"; } },
+			{ "no stream", character => FinishProbe.SetTechnomancer(character, "") },
+			{ "stream", character => FinishProbe.SetTechnomancer(character, "Cyberadept") },
+			{ "avail 12F", character => FinishProbe.Put(character, "Gear", "12F") },
+			{ "avail 13", character => FinishProbe.Put(character, "Gear", "13") },
+			{ "avail 13R", character => FinishProbe.Put(character, "Gear", "13R") },
+			{ "avail 13F", character => FinishProbe.Put(character, "Gear", "13F") },
+			{ "loose surcharge", character => FinishProbe.Put(character, "Gear", "+13R") },
+			{ "surcharge", character => FinishProbe.Put(character, "Weapon/Accessory/Gear", "+13R") },
+			{ "built in", character => FinishProbe.Put(character, "Weapon/WeaponMod", "13R", included: true) },
+			{ "two items", character => { FinishProbe.Put(character, "Armor", "13", "A"); FinishProbe.Put(character, "Armor", "20", "B"); } },
+			{ "one allowed", character => { Allow(character, 1); FinishProbe.Put(character, "Armor", "13"); } },
+			{ "one above the allowed", character =>
+				{ Allow(character, 1); FinishProbe.Put(character, "Armor", "13", "A"); FinishProbe.Put(character, "Armor", "20", "B"); } },
+			{ "all", character =>
+				{
+					character.MagicianEnabled = true;
+					FinishProbe.AddEssenceCost(character, "7", "13");
+					FinishProbe.SetTechnomancer(character, "");
+					NuyenBudgetTests.SetNuyen(character, CharacterBuildMethod.BP, -5);
+					character.Options.EnforceCapacity = true;
+					Overfill(FinishProbe.Put(character, "Armor", "0"));
+					FinishProbe.SetRemainingPoints(character, -1);
+				} },
+		};
+
+		private static void Allow(Character character, int items)
+		{
+			character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.RestrictedItemCount,
+				"", "", items, Improvement.ImprovementSource.Custom, "Probe", true));
+		}
+
+		private static Character NewCharacter(Action<Character> arrange)
+		{
+			Character character = new Character { MaximumAvailability = 12 };
+			character.ESS.MetatypeMaximum = 6;
+			FinishProbe.SetRemainingPoints(character, 0);
+			arrange(character);
+			return character;
+		}
+
+		private static string Seen(CreationCheck check)
+		{
+			return string.Join("; ", check.Problems.Select(problem => problem.Rule + " " + problem.Excess.ToString(CultureInfo.InvariantCulture)
+				+ string.Concat(problem.Items.Select(item => " " + item.Name)))) + (check.Passed ? "passed" : "");
+		}
+
+		[Fact]
+		public void EachBrokenRuleIsReported()
+		{
+			FinishProbe.AssertSame(@"
+nothing: passed
+points: Points 3
+nuyen: Nuyen 19800
+essence left: passed
+essence: Essence 0.51
+no essence: passed
+no tradition: Tradition 0
+tradition: passed
+no stream: Stream 0
+stream: passed
+avail 12F: passed
+avail 13: Availability 1 Item
+avail 13R: Availability 1 Item
+avail 13F: Availability 1 Item
+loose surcharge: Availability 1 Item
+surcharge: passed
+built in: passed
+two items: Availability 2 A B
+one allowed: passed
+one above the allowed: Availability 1 A B
+all: Points 1; Nuyen 5; Essence 1.01; Tradition 0; Stream 0; Availability 1 Item; Capacity 1", string.Join("\n", Cases.Select(entry =>
+				entry.Key + ": " + Seen(new CreationCheck(NewCharacter(entry.Value), false)))));
+		}
+
+		[Fact]
+		public void ACharacterThatIgnoresTheRulesPassesWithItsProblems()
+		{
+			Character character = NewCharacter(Cases["points"]);
+			character.IgnoreRules = true;
+
+			Assert.Equal("Points 3passed", Seen(new CreationCheck(character, false)));
+		}
+
+		[Fact]
+		public void WithoutABudgetThePointsMayRunOut()
+		{
+			CreationCheck check = new CreationCheck(NewCharacter(Cases["points"]), true);
+
+			Assert.Equal("passed -3", Seen(check) + " " + check.PointsLeft);
+		}
+
+		[Fact]
+		public void TheNuyenLeftIncludeADebt()
+		{
+			Assert.Equal(-19800, new CreationCheck(NewCharacter(Cases["nuyen"]), false).NuyenLeft);
+		}
+
+		// A capacity below zero is overfilled without any part.
+		private static void Overfill(object item)
+		{
+			switch (item)
+			{
+				case Gear gear:
+					gear.Capacity = "-1";
+					break;
+				case Cyberware ware:
+					ware.Capacity = "-1";
+					break;
+				case Armor armor:
+					armor.ArmorCapacity = "-1";
+					break;
+				case Weapon weapon:
+					weapon.WeaponMods.Add(new WeaponMod(null) { Slots = 7 });
+					break;
+				case Vehicle vehicle:
+					vehicle.Mods.Add(new VehicleMod(null) { Slots = "5", Avail = "0" });
+					break;
+			}
+		}
+
+		[Theory]
+		[InlineData("Armor", 1)]
+		[InlineData("Weapon", 1)]
+		[InlineData("Vehicle", 1)]
+		[InlineData("Cyberware/Cyberware", 1)]
+		[InlineData("Vehicle/VehicleMod/Cyberware", 0)]
+		[InlineData("Gear", 1)]
+		[InlineData("Gear/Gear", 1)]
+		[InlineData("Gear/Gear/Gear", 0)]
+		[InlineData("Armor/Gear", 0)]
+		[InlineData("Vehicle/Gear", 1)]
+		[InlineData("Vehicle/Gear/Gear", 1)]
+		[InlineData("Vehicle/Gear/Gear/Gear", 0)]
+		public void OverfilledItemsAreCountedWhereTheCapacityIsChecked(string path, int count)
+		{
+			Character character = new Character();
+			FinishProbe.Put(character, path, "0");
+			int before = OverfilledItems.Count(character);
+			Overfill(FinishProbe.Put(character, path, "0"));
+
+			Assert.Equal("0 " + count, before + " " + OverfilledItems.Count(character));
+		}
+
+		[Theory]
+		[InlineData(true, "Capacity 1")]
+		[InlineData(false, "passed")]
+		public void TheCapacityIsCheckedOnlyIfTheOptionSaysSo(bool enforced, string expected)
+		{
+			Character character = NewCharacter(owner => Overfill(FinishProbe.Put(owner, "Armor", "0")));
+			character.Options.EnforceCapacity = enforced;
+
+			Assert.Equal(expected, Seen(new CreationCheck(character, false)));
+		}
+	}
+}

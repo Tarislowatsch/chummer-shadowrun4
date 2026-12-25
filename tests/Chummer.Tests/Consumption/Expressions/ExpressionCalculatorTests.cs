@@ -23,7 +23,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "Weapon.TotalAvail", "92E0764828135116" },
 				{ "WeaponAccessory.TotalAvail", "92E0764828135116" },
 				{ "WeaponMod.TotalAvail", "92E0764828135116" },
-				{ "frmCreate.GetAvailInt", "5FBAB326C1072FD0" },
+				{ "RestrictedItems.AvailInt", "B1715E87C704C076" },
 				{ "ArmorMod.TotalCost", "932CC7B19BF1149B" },
 				{ "Cyberware.OwnCost", "E701F41021BAA841" },
 				{ "Cyberware.TotalCost", "E35C70252BE4A26C" },

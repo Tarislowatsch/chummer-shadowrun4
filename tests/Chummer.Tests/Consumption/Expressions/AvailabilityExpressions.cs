@@ -4,9 +4,9 @@ using System.Xml;
 
 namespace Chummer.Tests.Consumption.Expressions
 {
-	// - each port replays one TotalAvail plus the GetAvailInt ValidateCharacter runs on it
+	// - each port replays one TotalAvail plus the AvailInt that RestrictedItems runs on it
 	// - ports, not a common grammar: Armor knows no Rating, Cyberware alone knows FixedValues
-	// - English run: the translated suffix GetAvailInt strips is then R or F
+	// - English run: the translated suffix AvailInt strips is then R or F
 	public static class AvailabilityExpressions
 	{
 		// - the selection dialogs parse the raw XML on their own and are not replayed here
@@ -44,14 +44,14 @@ namespace Chummer.Tests.Consumption.Expressions
 			"WeaponAccessory.TotalAvail",
 			"WeaponMod.TotalAvail",
 			"Vehicle.CalculatedAvail",
-			"frmCreate.GetAvailInt",
+			"RestrictedItems.AvailInt",
 		};
 
 		private static ExpressionChecks.ExpressionRule Rule(string entity,
 			Func<XmlNode, int, string> calculator)
 		{
 			return new ExpressionChecks.ExpressionRule(entity, "avail",
-				(item, rating) => GetAvailInt(calculator(item, rating)));
+				(item, rating) => AvailInt(calculator(item, rating)));
 		}
 
 		private static string ArmorMod(XmlNode item, int rating)
@@ -106,7 +106,7 @@ namespace Chummer.Tests.Consumption.Expressions
 			return ParseCalculated(calculated);
 		}
 
-		// - TotalAvail(true), the call ValidateCharacter makes
+		// - TotalAvail(true), the call EquipmentWalk makes
 		private static string Gear(XmlNode item, int rating)
 		{
 			string avail = ExpressionChecks.FieldOf(item, "avail");
@@ -205,9 +205,9 @@ namespace Chummer.Tests.Consumption.Expressions
 			return Convert.ToInt32(calculated).ToString();
 		}
 
-		// - frmCreate.GetAvailInt, every TotalAvail result passes it in ValidateCharacter
+		// - RestrictedItems.AvailInt, every TotalAvail result passes it
 		// - Replace drops every R or F, not just the last: "24FF" parses here
-		public static int GetAvailInt(string avail)
+		public static int AvailInt(string avail)
 		{
 			string result = avail;
 			if (avail.StartsWith("+"))
