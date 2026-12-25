@@ -23,8 +23,10 @@ namespace Chummer
 		{
 			if (_frmViewer != null)
 			{
+				// - not in the background: an error there is lost and the old sheet looks current
+				// - a failed print must not bring the old sheet to the front
+				_frmViewer.PrintAgain();
 				_frmViewer.Activate();
-				_frmViewer.RefreshView();
 				return;
 			}
 

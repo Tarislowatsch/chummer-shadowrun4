@@ -220,7 +220,7 @@ namespace Chummer
 			if (Platform.IsMono)
 			{
 				_strOutput = new StreamReader(objStream).ReadToEnd();
-				// AsyncRefresh runs this on a worker thread, a sheet change on the UI thread.
+				// RefreshView runs this on a worker thread, a sheet change on the UI thread.
 				lock (_objExternalFileLock)
 					File.WriteAllText(_strExternalFile, _strOutput);
 				// Only once: later refreshes rewrite the file for a reload.
@@ -255,14 +255,14 @@ namespace Chummer
 		public void RefreshView()
 		{
 			// Create a delegate to handle refreshing the window.
-			MethodInvoker objRefreshDelegate = AsyncRefresh;
+			MethodInvoker objRefreshDelegate = PrintAgain;
 			objRefreshDelegate.BeginInvoke(null, null);
 		}
 
 		/// <summary>
-		/// Update the contents of the Viewer window.
+		/// Update the contents of the Viewer window before returning, an error reaches the caller.
 		/// </summary>
-		private void AsyncRefresh()
+		public void PrintAgain()
 		{
 			_objCharacterXML = CharacterPrint.ToDocument(_lstCharacters);
 			GenerateOutput();

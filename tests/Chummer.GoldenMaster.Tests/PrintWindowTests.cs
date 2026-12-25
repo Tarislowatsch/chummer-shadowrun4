@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 using System.Xml;
@@ -35,6 +36,27 @@ namespace Chummer.GoldenMaster.Tests
 
 				AssertRefreshes(window, "Printed Again", () => FormHost.Click(form, "mnuFilePrint_Click"));
 
+				Assert.Same(window, OpenWindow());
+			});
+		}
+
+		// The window keeps the last sheet that worked.
+		[Theory]
+		[InlineData(Career)]
+		[InlineData(Creation)]
+		public void AnErrorWhilePrintingAgainReachesTheUser(string fixture)
+		{
+			WhilePrinting(fixture, (form, character, window) =>
+			{
+				XmlDocument before = Shown(window);
+				character.Armor.Add(null);
+
+				Exception error = Assert.Throws<TargetInvocationException>(
+					() => FormHost.Click(form, "mnuFilePrint_Click"));
+
+				character.Armor.Remove(null);
+				Assert.IsType<NullReferenceException>(error.InnerException);
+				Assert.Same(before, Shown(window));
 				Assert.Same(window, OpenWindow());
 			});
 		}
