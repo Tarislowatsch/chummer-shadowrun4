@@ -167,21 +167,22 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(0, "19,800¥")]
-		[InlineData(4, null)]
-		public void FinishingNamesTheNuyenOverspent(int points, string overspent)
+		[InlineData(0, 0, "19,800¥")]
+		[InlineData(4, -200, null)]
+		public void FinishingNamesTheNuyenOverspent(int points, int bonus, string overspent)
 		{
 			string message = LanguageManager.Instance.GetString("Message_InvalidNuyenExcess");
 			FormHost.Result result = FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
 				FormHost.ControlField<NumericUpDown>(form, "nudNuyen").Value = points;
 				((frmCreate)form).ValidateCharacter();
-			}, dialog => false, character => NuyenBudgetTests.SetNuyen(character, CharacterBuildMethod.BP, 0));
+			}, dialog => false, character => NuyenBudgetTests.SetNuyen(character, CharacterBuildMethod.BP, bonus));
 
 			string complaint = message.Replace("{0}", "");
 			string[] named = result.DialogTexts.Where(text => text.Contains(complaint)).ToArray();
 			Assert.Equal(overspent == null ? 0 : 1, named.Length);
-			Assert.All(named, text => Assert.Contains(message.Replace("{0}", overspent), text));
+			// FormHost records a line break as a space.
+			Assert.All(named, text => Assert.Contains(" \t" + message.Replace("{0}", overspent), text));
 		}
 
 		// - 4 points leave 200¥ after the fixture's equipment
