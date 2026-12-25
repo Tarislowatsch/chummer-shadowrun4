@@ -814,13 +814,17 @@ namespace Chummer
 			if (objGear.WeaponID != Guid.Empty.ToString())
 			{
 				// Remove the Weapon from the TreeView.
-				TreeNode objRemoveNode = new TreeNode();
-				foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
+				foreach (TreeNode objLocationNode in treWeapons.Nodes)
 				{
-					if (objWeaponNode.Tag.ToString() == objGear.WeaponID)
-						objRemoveNode = objWeaponNode;
+					foreach (TreeNode objWeaponNode in objLocationNode.Nodes)
+					{
+						if (objWeaponNode.Tag.ToString() == objGear.WeaponID)
+						{
+							objWeaponNode.Remove();
+							break;
+						}
+					}
 				}
-				treWeapons.Nodes.Remove(objRemoveNode);
 
 				// Remove the Weapon from the Character.
 				Weapon objRemoveWeapon = new Weapon(_objCharacter);

@@ -116,7 +116,7 @@ namespace Chummer.Tests.Presentation
 				{ "CharacterOptions: MessageBoxButtons", 3 },
 				{ "CharacterOptions: MessageBoxIcon", 3 },
 				{ "Commlink: TreeNode", 15 },
-				{ "CommonFunctions: TreeNode", 7 },
+				{ "CommonFunctions: TreeNode", 6 },
 				{ "CommonFunctions: TreeView", 2 },
 				{ "CritterPower: TreeNode", 1 },
 				{ "Cyberware: TreeNode", 6 },
