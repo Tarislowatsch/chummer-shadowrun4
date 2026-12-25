@@ -271,7 +271,7 @@ namespace Chummer.GoldenMaster.Tests
 			private readonly Dictionary<string, string> _ids = new Dictionary<string, string>();
 			private readonly Character _character = new Character();
 
-			internal readonly CommonFunctions Find;
+			internal readonly FormFunctions Find;
 			internal readonly List<Gear> Gear = new List<Gear>();
 			internal readonly List<Gear> CommlinkGear = new List<Gear>();
 			internal readonly List<Vehicle> Vehicles = new List<Vehicle>();
@@ -293,7 +293,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			internal Tree()
 			{
-				Find = new CommonFunctions(_character);
+				Find = new FormFunctions(_character);
 				BuildNodes();
 
 				Gear g1 = NewGear("G1", Gear);
