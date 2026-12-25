@@ -4667,11 +4667,10 @@ namespace Chummer
 		#region EnemyControl Events
 		private void ShowEnemyLimit(EnemyLimit objLimit)
 		{
-			string strUnit = " " + (_objCharacter.BuildMethod == CharacterBuildMethod.BP ? LanguageManager.Instance.GetString("String_BP") : LanguageManager.Instance.GetString("String_Karma"));
 			if (objLimit.EnemiesOver > 0)
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_EnemyLimit").Replace("{0}", objLimit.EnemyMaximum + strUnit), LanguageManager.Instance.GetString("MessageTitle_EnemyLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				MessageBox.Show(ProblemMessage(CreationRule.Enemies).Replace("{0}", PointsText(objLimit.EnemyMaximum)), LanguageManager.Instance.GetString("MessageTitle_EnemyLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 			else
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NegativeQualityLimit").Replace("{0}", objLimit.TotalMaximum + strUnit), LanguageManager.Instance.GetString("MessageTitle_NegativeQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				MessageBox.Show(ProblemMessage(CreationRule.NegativeQualities).Replace("{0}", PointsText(objLimit.TotalMaximum)), LanguageManager.Instance.GetString("MessageTitle_NegativeQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		private void objEnemy_ConnectionRatingChanged(Object sender)
@@ -17669,8 +17668,8 @@ namespace Chummer
 		private string ProblemText(CreationProblem objProblem)
 		{
 			return "\n\t" + ProblemMessage(objProblem.Rule)
-				.Replace("{0}", ExcessText(objProblem))
-				.Replace("{1}", _objCharacter.MaximumAvailability.ToString())
+				.Replace("{0}", ProblemAmount(objProblem))
+				.Replace("{1}", objProblem.Limit.ToString())
 				+ string.Concat(objProblem.Items.Select(objItem => "\n\t\t" + objItem.Name));
 		}
 
@@ -17680,6 +17679,10 @@ namespace Chummer
 			{
 				case CreationRule.Points:
 					return LanguageManager.Instance.GetString("Message_InvalidPointExcess");
+				case CreationRule.Enemies:
+					return LanguageManager.Instance.GetString("Message_EnemyLimit");
+				case CreationRule.NegativeQualities:
+					return LanguageManager.Instance.GetString("Message_NegativeQualityLimit");
 				case CreationRule.Nuyen:
 					return LanguageManager.Instance.GetString("Message_InvalidNuyenExcess");
 				case CreationRule.Essence:
@@ -17697,17 +17700,26 @@ namespace Chummer
 			}
 		}
 
-		private string ExcessText(CreationProblem objProblem)
+		// The texts for Enemies and Negative Qualities name the limit, not the excess.
+		private string ProblemAmount(CreationProblem objProblem)
 		{
 			switch (objProblem.Rule)
 			{
 				case CreationRule.Points:
-					return objProblem.Excess + " " + (_objCharacter.BuildMethod == CharacterBuildMethod.BP ? LanguageManager.Instance.GetString("String_BP") : LanguageManager.Instance.GetString("String_Karma"));
+					return PointsText(objProblem.Excess);
+				case CreationRule.Enemies:
+				case CreationRule.NegativeQualities:
+					return PointsText(objProblem.Limit);
 				case CreationRule.Nuyen:
 					return String.Format("{0:###,###,##0¥}", objProblem.Excess);
 				default:
 					return objProblem.Excess.ToString();
 			}
+		}
+
+		private string PointsText(decimal decPoints)
+		{
+			return decPoints + " " + (_objCharacter.BuildMethod == CharacterBuildMethod.BP ? LanguageManager.Instance.GetString("String_BP") : LanguageManager.Instance.GetString("String_Karma"));
 		}
 
 		/// <summary>

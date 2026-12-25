@@ -6,6 +6,8 @@
 	public enum CreationRule
 	{
 		Points,
+		Enemies,
+		NegativeQualities,
 		Nuyen,
 		Essence,
 		Tradition,

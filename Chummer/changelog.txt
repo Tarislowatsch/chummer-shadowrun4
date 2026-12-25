@@ -1,4 +1,5 @@
 Unreleased
+- finishing a character now reports enemies and negative qualities above their limits
 - finishing a character now checks the availability of underbarrel weapons, of cyberware and further weapons in vehicles, and of everything attached to them
 - changing the Build Points or Karma of an open character in the Special menu now updates the status bar, and closing the character asks to save the change
 - in career mode, undoing the purchase of gear for an accessory of a vehicle's weapon no longer crashes

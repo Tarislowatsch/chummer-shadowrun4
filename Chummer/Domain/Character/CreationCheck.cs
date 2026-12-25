@@ -19,6 +19,13 @@ namespace Chummer
 			if (PointsLeft < 0 && !blnFreestyle)
 				Add(CreationRule.Points, -PointsLeft);
 
+			// The common limit holds for Negative Qualities alone, too.
+			EnemyLimit objLimit = new EnemyLimit(objCharacter);
+			if (objLimit.EnemiesOver > 0)
+				Add(CreationRule.Enemies, objLimit.EnemiesOver, objLimit.EnemyMaximum);
+			if (objLimit.TotalOver > 0)
+				Add(CreationRule.NegativeQualities, objLimit.TotalOver, objLimit.TotalMaximum);
+
 			NuyenLeft = new NuyenBudget(objCharacter).Remaining;
 			if (NuyenLeft < 0)
 				Add(CreationRule.Nuyen, -NuyenLeft);
@@ -36,7 +43,7 @@ namespace Chummer
 			IReadOnlyList<EquipmentPlace> lstRestricted = RestrictedItems.Of(objCharacter);
 			int intAllowed = new ImprovementManager(objCharacter).ValueOf(Improvement.ImprovementType.RestrictedItemCount);
 			if (lstRestricted.Count > intAllowed)
-				Add(CreationRule.Availability, lstRestricted.Count - intAllowed, lstRestricted);
+				Add(CreationRule.Availability, lstRestricted.Count - intAllowed, objCharacter.MaximumAvailability, lstRestricted);
 
 			int intOverfilled = objCharacter.Options.EnforceCapacity ? OverfilledItems.Count(objCharacter) : 0;
 			if (intOverfilled > 0)
@@ -65,9 +72,9 @@ namespace Chummer
 		/// </summary>
 		public bool Passed { get; }
 
-		private void Add(CreationRule eRule, decimal decExcess = 0, IReadOnlyList<EquipmentPlace> lstItems = null)
+		private void Add(CreationRule eRule, decimal decExcess = 0, int intLimit = 0, IReadOnlyList<EquipmentPlace> lstItems = null)
 		{
-			_lstProblems.Add(new CreationProblem(eRule, decExcess, lstItems));
+			_lstProblems.Add(new CreationProblem(eRule, decExcess, intLimit, lstItems));
 		}
 	}
 }

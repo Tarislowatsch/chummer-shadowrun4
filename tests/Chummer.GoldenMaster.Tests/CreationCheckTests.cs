@@ -14,6 +14,9 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			{ "nothing", character => { } },
 			{ "points", character => FinishProbe.SetRemainingPoints(character, -3) },
+			{ "35 of qualities", character => AddQuality(character, 35) },
+			{ "36 of qualities", character => AddQuality(character, 36) },
+			{ "26 of enemies", character => AddEnemies(character) },
 			{ "nuyen", character => NuyenBudgetTests.SetNuyen(character, CharacterBuildMethod.BP, -19800) },
 			{ "essence left", character => FinishProbe.AddEssenceCost(character, "5.99") },
 			{ "essence", character => FinishProbe.AddEssenceCost(character, "6.5") },
@@ -45,6 +48,20 @@ namespace Chummer.GoldenMaster.Tests
 				} },
 		};
 
+		private static void AddQuality(Character character, int points)
+		{
+			character.Qualities.Add(new Quality(character) { Name = "Probe", Type = QualityType.Negative, BP = -points });
+			FinishProbe.SetRemainingPoints(character, 0);
+		}
+
+		// Two enemies: one alone gives at most 20 BP.
+		private static void AddEnemies(Character character)
+		{
+			for (int i = 0; i < 2; i++)
+				character.Contacts.Add(new Contact(character) { EntityType = ContactType.Enemy, Connection = 12, Loyalty = 1 });
+			FinishProbe.SetRemainingPoints(character, 0);
+		}
+
 		private static void Allow(Character character, int items)
 		{
 			character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.RestrictedItemCount,
@@ -63,6 +80,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static string Seen(CreationCheck check)
 		{
 			return string.Join("; ", check.Problems.Select(problem => problem.Rule + " " + problem.Excess.ToString(CultureInfo.InvariantCulture)
+				+ (problem.Limit > 0 ? " of " + problem.Limit : "")
 				+ string.Concat(problem.Items.Select(item => " " + item.Name)))) + (check.Passed ? "passed" : "");
 		}
 
@@ -72,6 +90,9 @@ namespace Chummer.GoldenMaster.Tests
 			FinishProbe.AssertSame(@"
 nothing: passed
 points: Points 3
+35 of qualities: passed
+36 of qualities: NegativeQualities 1 of 35
+26 of enemies: Enemies 1 of 25
 nuyen: Nuyen 19800
 essence left: passed
 essence: Essence 0.51
@@ -81,16 +102,16 @@ tradition: passed
 no stream: Stream 0
 stream: passed
 avail 12F: passed
-avail 13: Availability 1 Item
-avail 13R: Availability 1 Item
-avail 13F: Availability 1 Item
-loose surcharge: Availability 1 Item
+avail 13: Availability 1 of 12 Item
+avail 13R: Availability 1 of 12 Item
+avail 13F: Availability 1 of 12 Item
+loose surcharge: Availability 1 of 12 Item
 surcharge: passed
 built in: passed
-two items: Availability 2 A B
+two items: Availability 2 of 12 A B
 one allowed: passed
-one above the allowed: Availability 1 A B
-all: Points 1; Nuyen 5; Essence 1.01; Tradition 0; Stream 0; Availability 1 Item; Capacity 1", string.Join("\n", Cases.Select(entry =>
+one above the allowed: Availability 1 of 12 A B
+all: Points 1; Nuyen 5; Essence 1.01; Tradition 0; Stream 0; Availability 1 of 12 Item; Capacity 1", string.Join("\n", Cases.Select(entry =>
 				entry.Key + ": " + Seen(new CreationCheck(NewCharacter(entry.Value), false)))));
 		}
 

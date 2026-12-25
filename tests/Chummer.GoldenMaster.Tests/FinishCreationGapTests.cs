@@ -71,11 +71,11 @@ plugin of a loose surcharge: above 12: Item", cases);
 		{
 			FinishProbe.AssertComplaints(@"
 25 BP of enemies:
-26 BP of enemies:
+26 BP of enemies: You cannot gain more than 25 BP from Enemies.
 35 BP together:
-36 BP together:
-36 BP of qualities:
-both:", new Dictionary<string, Action<Character>>
+36 BP together: You cannot gain more than 35 BP from Negative Qualities.
+36 BP of qualities: You cannot gain more than 35 BP from Negative Qualities.
+both: You cannot gain more than 25 BP from Enemies.; You cannot gain more than 35 BP from Negative Qualities.", new Dictionary<string, Action<Character>>
 			{
 				{ "25 BP of enemies", character => AddEnemies(character, 25, 0) },
 				{ "26 BP of enemies", character => AddEnemies(character, 26, 0) },
@@ -90,11 +90,12 @@ both:", new Dictionary<string, Action<Character>>
 		public void EveryRuleBrokenAtOnce()
 		{
 			FinishProbe.AssertComplaints(@"
-BP: 2 BP over allotted limit; 100¥ over your Nuyen total; 0.01 over the Essence limit; No Technomancer Stream has been selected; above 12: Item; 1 items over their Capacity.
-Karma: 2 Karma over allotted limit; 100¥ over your Nuyen total; 0.01 over the Essence limit; No Technomancer Stream has been selected; above 12: Item; 1 items over their Capacity.", new[] { CharacterBuildMethod.BP, CharacterBuildMethod.Karma }
+BP: 2 BP over allotted limit; You cannot gain more than 25 BP from Enemies.; You cannot gain more than 35 BP from Negative Qualities.; 100¥ over your Nuyen total; 0.01 over the Essence limit; No Technomancer Stream has been selected; above 12: Item; 1 items over their Capacity.
+Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enemies.; You cannot gain more than 70 Karma from Negative Qualities.; 100¥ over your Nuyen total; 0.01 over the Essence limit; No Technomancer Stream has been selected; above 12: Item; 1 items over their Capacity.", new[] { CharacterBuildMethod.BP, CharacterBuildMethod.Karma }
 				.ToDictionary(method => method.ToString(), method => (Action<Character>)(character =>
 				{
 					NuyenBudgetTests.SetNuyen(character, method, -100);
+					AddEnemies(character, 26, 36);
 					FinishProbe.SetTechnomancer(character, "");
 					Cyberware ware = FinishProbe.AddEssenceCost(character, "6", "13R");
 					character.Options.EnforceCapacity = true;
