@@ -138,8 +138,7 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 				FormHost.Click(form, "mnuSpecialBPAvailLimit_Click");
 				seen = FormHost.ControlField<ToolStripItem>(form, "tssBP").Text + ", "
 					+ FormHost.ControlField<ToolStripItem>(form, "tssBPRemain").Text + ", unsaved " + FormHost.IsDirty(form);
-			}, dialog => confirmed && FormHost.Confirm<frmSelectBP>(dialog, () =>
-				FormHost.ControlField<NumericUpDown>(dialog, "nudBP").Value -= 20));
+			}, dialog => confirmed && LowerBudget(dialog));
 
 			Assert.Equal(expected, seen);
 		}
@@ -156,11 +155,33 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 				FormHost.Click(form, "mnuSpecialBPAvailLimit_Click");
 				seen += rest.Available + " " + FormHost.ControlField<ToolStripItem>(form, "tssBPRemainLabel").Available
 					+ " " + FormHost.ControlField<ToolStripItem>(form, "tssBP").Text;
-			}, dialog => FormHost.Confirm<frmSelectBP>(dialog, () =>
-				FormHost.ControlField<NumericUpDown>(dialog, "nudBP").Value = 380),
-				character => character.BuildPoints = 0);
+			}, LowerBudget, character => character.BuildPoints = 0);
 
 			Assert.Equal("False True True 380", seen);
+		}
+
+		// The user changes only the budget.
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void TheMenuKeepsWhetherTheRulesAreIgnored(bool ignored)
+		{
+			string seen = "";
+			FormHost.Shared.OpenChecked(@"examples\Combat Mage.chum", (form, character) =>
+			{
+				character.IgnoreRules = ignored;
+				FormHost.Click(form, "mnuSpecialBPAvailLimit_Click");
+				seen = character.BuildPoints + " " + character.IgnoreRules;
+			}, LowerBudget);
+
+			Assert.Equal("380 " + ignored, seen);
+		}
+
+		// The fixture has 400 BP.
+		private static bool LowerBudget(Form dialog)
+		{
+			return FormHost.Confirm<frmSelectBP>(dialog, () =>
+				FormHost.ControlField<NumericUpDown>(dialog, "nudBP").Value = 380);
 		}
 
 		// - keep: No to losing Karma, asked without the save around it

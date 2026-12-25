@@ -1,4 +1,5 @@
 Unreleased
+- changing the Build Points or Karma of an open character no longer turns its ignored rules back on
 - a character that got its first budget of Build Points or Karma while open is now held to it, before that only after reopening
 - finishing a character no longer changes it when you decline to lose Karma or cancel the file dialog; the starting Nuyen are rolled after the file is chosen
 - finishing a character now reports enemies and negative qualities above their limits
