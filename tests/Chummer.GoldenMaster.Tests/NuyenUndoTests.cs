@@ -101,17 +101,33 @@ namespace Chummer.GoldenMaster.Tests
 		public void AStackKeepsTheRest(string type)
 		{
 			Gear stack = null;
+			Weapon weapon = null;
 			Undo(type, character =>
 			{
 				stack = Nested(character, type == "AddGear" ? character.Gear
 					: type == "AddArmorGear" ? NewArmor(character).Gear : NewVehicle(character).Gear, 0);
 				stack.Quantity = 3;
+				weapon = Created(character, id => stack.WeaponID = id);
 				return stack;
 			}, form => { }, (form, character) =>
 			{
 				Assert.Equal(2, stack.Quantity);
 				Assert.Equal(stack.DisplayName, Shown(form, stack.InternalId).Single().Text);
-			});
+				Assert.Contains(weapon, character.Weapons);
+			}, remains: true);
+		}
+
+		[Fact]
+		public void AFocusLeavesTheListOfFoci()
+		{
+			Gear focus = null;
+			Undo("AddGear", character =>
+			{
+				focus = Nested(character, character.Gear, 0);
+				focus.Category = "Foci";
+				return focus;
+			}, form => Assert.Equal(2, Shown(form, focus.InternalId).Count()), (form, character) =>
+				Assert.False(IsShown(form, focus.InternalId)));
 		}
 
 		// Weapons with an owner: the bought item's own go, those of the other items stay.
@@ -154,17 +170,20 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		[Fact]
-		public void CyberwareTakesTheWeaponsAndBonusesOfItsPartsAlong()
+		[Theory]
+		[InlineData(Improvement.ImprovementSource.Cyberware)]
+		[InlineData(Improvement.ImprovementSource.Bioware)]
+		public void CyberwareTakesTheWeaponsAndBonusesOfItsPartsAlong(Improvement.ImprovementSource source)
 		{
 			Weapon[] weapons = null;
-			Gear gear = null;
+			CatalogEntity[] parts = null;
 			Undo("AddCyberware", character =>
 			{
-				Cyberware bought = NewCyberware(character);
-				Cyberware plugin = NewPlugin(character, bought);
-				gear = NewGearWithBonus(character);
+				Cyberware bought = WithBonus(character, NewCyberware(character, source), source);
+				Cyberware plugin = WithBonus(character, NewPlugin(character, bought), source);
+				Gear gear = WithBonus(character, new Gear(character), Improvement.ImprovementSource.Gear);
 				bought.Gear.Add(gear);
+				parts = new CatalogEntity[] { bought, plugin, gear };
 				weapons = new[]
 				{
 					Created(character, id => bought.WeaponID = id), Created(character, id => plugin.WeaponID = id),
@@ -174,7 +193,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, form => { }, (form, character) =>
 			{
 				Assert.All(weapons, weapon => AssertGone(form, character, weapon));
-				AssertNoBonus(character, gear);
+				Assert.All(parts, part => AssertNoBonus(character, part));
 			});
 		}
 
@@ -188,7 +207,7 @@ namespace Chummer.GoldenMaster.Tests
 				Armor bought = NewArmor(character);
 				ArmorMod mod = new ArmorMod(character);
 				bought.ArmorMods.Add(mod);
-				gear = NewGearWithBonus(character);
+				gear = WithBonus(character, new Gear(character), Improvement.ImprovementSource.Gear);
 				bought.Gear.Add(gear);
 				weapons = new[] { Created(character, id => mod.WeaponID = id), Created(character, id => gear.WeaponID = id) };
 				return bought;
@@ -224,9 +243,10 @@ namespace Chummer.GoldenMaster.Tests
 
 		// Books the item the way the form does, then undoes that expense.
 		private static void Undo(string type, Func<Character, CatalogEntity> buy, Action<Form> before,
-			Action<Form, Character> after)
+			Action<Form, Character> after, bool remains = false)
 		{
 			ExpenseLogEntry entry = new ExpenseLogEntry();
+			CatalogEntity bought = null;
 			int nuyen = 0;
 			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
@@ -236,12 +256,13 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.DoesNotContain(entry, character.ExpenseEntries);
 				Assert.Equal(nuyen + Price, character.Nuyen);
+				Assert.Equal(remains, Owned(character).Contains(bought));
 				after(form, character);
 			}, dialog => false, character =>
 			{
 				character.ArmorBundles.Add(Locker);
 				character.WeaponLocations.Add(Locker);
-				CatalogEntity bought = buy(character);
+				bought = buy(character);
 				entry.Create(-Price, "bought", ExpenseType.Nuyen, DateTime.Now);
 				entry.Undo = new ExpenseUndo();
 				entry.Undo.CreateNuyen((NuyenExpenseType)Enum.Parse(typeof(NuyenExpenseType), type), bought.InternalId, 1);
@@ -310,23 +331,44 @@ namespace Chummer.GoldenMaster.Tests
 			return gear;
 		}
 
-		private static Gear NewGearWithBonus(Character character)
+		private static T WithBonus<T>(Character character, T item, Improvement.ImprovementSource source)
+			where T : CatalogEntity
 		{
-			Gear gear = new Gear(character);
 			character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.Initiative, "", "", 1,
-				Improvement.ImprovementSource.Gear, gear.InternalId, false));
-			return gear;
+				source, item.InternalId, false));
+			return item;
 		}
 
-		private static void AssertNoBonus(Character character, Gear gear)
+		private static void AssertNoBonus(Character character, CatalogEntity item)
 		{
-			Assert.DoesNotContain(character.Improvements, improvement => improvement.SourceName == gear.InternalId);
+			Assert.DoesNotContain(character.Improvements, improvement => improvement.SourceName == item.InternalId);
 		}
 
 		private static void AssertGone(Form form, Character character, Weapon weapon)
 		{
 			Assert.DoesNotContain(weapon, character.Weapons);
 			Assert.False(IsShown(form, weapon.InternalId));
+		}
+
+		// Every item the undo can take back, at any depth.
+		private static IEnumerable<CatalogEntity> Owned(Character character)
+		{
+			Weapon[] weapons = character.Weapons
+				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Mods).SelectMany(mod => mod.Weapons)).ToArray();
+			return character.Armor.Cast<CatalogEntity>()
+				.Concat(character.Armor.SelectMany(armor => armor.ArmorMods))
+				.Concat(weapons)
+				.Concat(weapons.SelectMany(weapon => weapon.WeaponAccessories))
+				.Concat(weapons.SelectMany(weapon => weapon.WeaponMods))
+				.Concat(character.Cyberware)
+				.Concat(character.Cyberware.SelectMany(cyberware => cyberware.Children))
+				.Concat(WithPlugins(character.Gear.Concat(character.Armor.SelectMany(armor => armor.Gear))
+					.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Gear))));
+		}
+
+		private static IEnumerable<Gear> WithPlugins(IEnumerable<Gear> gears)
+		{
+			return gears.SelectMany(gear => new[] { gear }.Concat(WithPlugins(gear.Children)));
 		}
 
 		private static bool IsShown(Form form, string id)
@@ -336,7 +378,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static IEnumerable<TreeNode> Shown(Form form, string id)
 		{
-			return new[] { "treWeapons", "treArmor", "treVehicles", "treCyberware", "treGear" }
+			return new[] { "treWeapons", "treArmor", "treVehicles", "treCyberware", "treGear", "treFoci" }
 				.SelectMany(name => FormHost.Nodes(FormHost.ControlField<TreeView>(form, name).Nodes))
 				.Where(node => id.Equals(node.Tag));
 		}
