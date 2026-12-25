@@ -6,7 +6,7 @@ using Xunit;
 
 namespace Chummer.Tests.Consumption.Expressions
 {
-	// - ValidateCharacter parses every item's availability when a character is finished
+	// - RestrictedItems parses every item's availability when a character is finished
 	// - an avail its calculator cannot parse throws there, with nothing catching it
 	// - deliberately no allowlist: every avail in the data parses today
 	public class AvailabilityExpressionTests

@@ -98,12 +98,7 @@ namespace Chummer
 		private void frmCreate_Load(object sender, EventArgs e)
 		{
 			_blnLoading = true;
-			if (!_objCharacter.IsCritter && (_objCharacter.BuildMethod == CharacterBuildMethod.BP && _objCharacter.BuildPoints == 0) || (_objCharacter.BuildMethod == CharacterBuildMethod.Karma && _objCharacter.BuildKarma == 0))
-			{
-				_blnFreestyle = true;
-				tssBPRemain.Visible = false;
-				tssBPRemainLabel.Visible = false;
-			}
+			FollowBudget();
 
 			// Set the Statusbar Labels if we're using Karma to build.
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
@@ -3610,13 +3605,30 @@ namespace Chummer
 			mnuEditPaste_Click(sender, e);
 		}
 
+		/// <summary>
+		/// Without a budget of points there is no rest to show.
+		/// </summary>
+		private void FollowBudget()
+		{
+			_blnFreestyle = BuildPointCalculator.IsFreestyle(_objCharacter);
+			tssBPRemain.Visible = !_blnFreestyle;
+			tssBPRemainLabel.Visible = !_blnFreestyle;
+			tssBP.ForeColor = SystemColors.ControlText;
+		}
+
 		private void mnuSpecialBPAvailLimit_Click(object sender, EventArgs e)
 		{
 			frmSelectBP frmPickBP = new frmSelectBP(_objCharacter, true);
 			frmPickBP.ShowDialog(this);
 
-			if (frmPickBP.DialogResult == DialogResult.Cancel)
-				UpdateCharacterInfo();
+			if (frmPickBP.DialogResult != DialogResult.OK)
+				return;
+
+			FollowBudget();
+			UpdateCharacterInfo();
+
+			_blnIsDirty = true;
+			UpdateWindowTitle();
 		}
 
 		private void mnuSpecialConvertToFreeSprite_Click(object sender, EventArgs e)
@@ -4662,11 +4674,10 @@ namespace Chummer
 		#region EnemyControl Events
 		private void ShowEnemyLimit(EnemyLimit objLimit)
 		{
-			string strUnit = " " + (_objCharacter.BuildMethod == CharacterBuildMethod.BP ? LanguageManager.Instance.GetString("String_BP") : LanguageManager.Instance.GetString("String_Karma"));
 			if (objLimit.EnemiesOver > 0)
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_EnemyLimit").Replace("{0}", objLimit.EnemyMaximum + strUnit), LanguageManager.Instance.GetString("MessageTitle_EnemyLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				MessageBox.Show(ProblemMessage(CreationRule.Enemies).Replace("{0}", PointsText(objLimit.EnemyMaximum)), LanguageManager.Instance.GetString("MessageTitle_EnemyLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 			else
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NegativeQualityLimit").Replace("{0}", objLimit.TotalMaximum + strUnit), LanguageManager.Instance.GetString("MessageTitle_NegativeQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				MessageBox.Show(ProblemMessage(CreationRule.NegativeQualities).Replace("{0}", PointsText(objLimit.TotalMaximum)), LanguageManager.Instance.GetString("MessageTitle_NegativeQualityLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		private void objEnemy_ConnectionRatingChanged(Object sender)
@@ -15803,22 +15814,10 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Save the Character using the Save As dialogue box.
+		/// Ask the user where to save the Character, empty if they cancel.
 		/// </summary>
-		private bool SaveCharacterAs(bool blnEscapeAfterSave = false)
+		private string ChooseFileName()
 		{
-			bool blnSaved = false;
-
-			// If the Created is checked, make sure the user wants to actually save this character.
-			if (chkCharacterCreated.Checked)
-			{
-				if (!ConfirmSaveCreatedCharacter())
-				{
-					chkCharacterCreated.Checked = false;
-					return false;
-				}
-			}
-
 			SaveFileDialog saveFileDialog = new SaveFileDialog();
 			saveFileDialog.Filter = "Chummer Files (*.chum)|*.chum|All Files (*.*)|*.*";
 
@@ -15831,9 +15830,31 @@ namespace Chummer
 
 			saveFileDialog.FileName = strShowFileName;
 
-			if (saveFileDialog.ShowDialog(this) == DialogResult.OK)
+			return saveFileDialog.ShowDialog(this) == DialogResult.OK ? saveFileDialog.FileName : "";
+		}
+
+		/// <summary>
+		/// Save the Character using the Save As dialogue box.
+		/// </summary>
+		private bool SaveCharacterAs(bool blnEscapeAfterSave = false)
+		{
+			bool blnSaved = false;
+			string strFileName = "";
+
+			// If the Created is checked, make sure the user wants to actually save this character.
+			if (chkCharacterCreated.Checked)
 			{
-				string strFileName = saveFileDialog.FileName;
+				if (!ConfirmSaveCreatedCharacter(() => (strFileName = ChooseFileName()) != ""))
+				{
+					chkCharacterCreated.Checked = false;
+					return false;
+				}
+			}
+			else
+				strFileName = ChooseFileName();
+
+			if (strFileName != "")
+			{
 				_objCharacter.FileName = strFileName;
 				_objCharacter.Save();
 				_blnIsDirty = false;
@@ -17582,669 +17603,153 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Check the character and determine if it has broken any of the rules.
+		/// Check the character and, if it broke no rule, take it into its career.
 		/// </summary>
-		public bool ValidateCharacter()
+		/// <param name="funcChooseFile">Asks where to save, returns false if the user cancels.</param>
+		// Every question that can end it comes before the first change.
+		public bool ValidateCharacter(Func<bool> funcChooseFile = null)
 		{
-			bool blnValid = true;
-			string strMessage = LanguageManager.Instance.GetString("Message_InvalidBeginning");
-
-			// Number of items over the specified Availability the character is allowed to have (typically from the Restricted Gear Quality).
-			int intRestrictedAllowed = _objImprovementManager.ValueOf(Improvement.ImprovementType.RestrictedItemCount);
-			int intRestrictedCount = 0;
-			string strAvailItems = "";
-
-			// Check if the character has gone over the Build Point total.
-			int intBuildPoints = CalculateBP();
-			if (intBuildPoints < 0 && !_blnFreestyle)
+			CreationCheck objCheck = new CreationCheck(_objCharacter);
+			if (!objCheck.Passed)
 			{
-				blnValid = false;
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-					strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidPointExcess").Replace("{0}", (intBuildPoints * -1).ToString() + " " + LanguageManager.Instance.GetString("String_BP"));
-				else
-					strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidPointExcess").Replace("{0}", (intBuildPoints * -1).ToString() + " " + LanguageManager.Instance.GetString("String_Karma"));
+				MessageBox.Show(LanguageManager.Instance.GetString("Message_InvalidBeginning") + string.Concat(objCheck.Problems.Select(ProblemText)), LanguageManager.Instance.GetString("MessageTitle_Invalid"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+				return false;
 			}
 
-			// Check if the character has gone over the Nuyen limit.
-			long lngNuyen = new NuyenBudget(_objCharacter).Remaining;
-			if (lngNuyen < 0)
+			bool blnLosesKarma = CareerStart.LosesKarma(_objCharacter, objCheck.PointsLeft);
+			if (blnLosesKarma && MessageBox.Show(LanguageManager.Instance.GetString("Message_ExtraKarma").Replace("{0}", objCheck.PointsLeft.ToString()).Replace("{1}", _objOptions.KarmaCarryover.ToString()), LanguageManager.Instance.GetString("MessageTitle_ExtraKarma"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.No)
+				return false;
+
+			if (funcChooseFile != null && !funcChooseFile())
+				return false;
+
+			if (_objOptions.CreateBackupOnCareer && chkCharacterCreated.Checked)
 			{
-				blnValid = false;
-				strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidNuyenExcess").Replace("{0}", String.Format("{0:###,###,##0¥}", (lngNuyen * -1)));
-			}
+				// Create a pre-Career Mode backup of the character.
+				// Make sure the backup directory exists.
+				if (!Directory.Exists(Path.Combine(Application.StartupPath, "saves", "backup")))
+					Directory.CreateDirectory(Path.Combine(Application.StartupPath, "saves", "backup"));
 
-			// Check if the character's Essence is above 0.
-			decimal decEss = _objCharacter.Essence;
-			if (decEss < 0.01m && _objCharacter.ESS.MetatypeMaximum > 0)
-			{
-				blnValid = false;
-				strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidEssenceExcess").Replace("{0}", ((decEss - 0.01m) * -1).ToString());
-			}
-
-			// If the character has Magician enabled, make sure a Tradition has been selected.
-			if (_objCharacter.MagicianEnabled && _objCharacter.MagicTradition == "")
-			{
-				blnValid = false;
-				strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidNoTradition");
-			}
-
-			// If the character has RES enabled, make sure a Stream has been selected.
-			if (_objCharacter.RESEnabled && _objCharacter.TechnomancerStream == "")
-			{
-				blnValid = false;
-				strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidNoStream");
-			}
-
-			// Check the character's equipment and make sure nothing goes over their set Maximum Availability.
-			// Gear Availability.
-			foreach (Gear objGear in _objCharacter.Gear)
-			{
-				if (GetAvailInt(objGear.TotalAvail(true)) > _objCharacter.MaximumAvailability)
+				string strFileName = _objCharacter.FileName;
+				string[] strParts = strFileName.Split(Path.DirectorySeparatorChar);
+				string strNewName = strParts[strParts.Length - 1].Replace(".chum", " (" + LanguageManager.Instance.GetString("Title_CreateMode") + ").chum");
+				if (strNewName == string.Empty)
 				{
-					intRestrictedCount++;
-					strAvailItems += "\n\t\t" + objGear.DisplayNameShort;
-				}
-				foreach (Gear objChild in objGear.Children)
-				{
-					if (!objChild.TotalAvail().StartsWith("+"))
-					{
-						if (GetAvailInt(objChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objChild.DisplayNameShort;
-						}
-						foreach (Gear objSubChild in objChild.Children)
-						{
-							if (!objSubChild.TotalAvail().StartsWith("+"))
-							{
-								if (GetAvailInt(objSubChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-								{
-									intRestrictedCount++;
-									strAvailItems += "\n\t\t" + objSubChild.DisplayNameShort;
-								}
-							}
-						}
-					}
-				}
-			}
-			
-			// Cyberware Availability.
-			foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-			{
-				if (GetAvailInt(objCyberware.TotalAvail) > _objCharacter.MaximumAvailability)
-				{
-					intRestrictedCount++;
-					strAvailItems += "\n\t\t" + objCyberware.DisplayNameShort;
-				}
-				foreach (Cyberware objPlugin in objCyberware.Children)
-				{
-					if (!objPlugin.TotalAvail.StartsWith("+"))
-					{
-						if (GetAvailInt(objPlugin.TotalAvail) > _objCharacter.MaximumAvailability)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objPlugin.DisplayNameShort;
-						}
-					}
-
-					foreach (Gear objGear in objPlugin.Gear)
-					{
-						if (!objGear.TotalAvail().StartsWith("+"))
-						{
-							if (GetAvailInt(objGear.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-							{
-								intRestrictedCount++;
-								strAvailItems += "\n\t\t" + objGear.DisplayNameShort;
-							}
-						}
-						foreach (Gear objChild in objGear.Children)
-						{
-							if (!objChild.TotalAvail().StartsWith("+"))
-							{
-								if (GetAvailInt(objChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-								{
-									intRestrictedCount++;
-									strAvailItems += "\n\t\t" + objChild.DisplayNameShort;
-								}
-							}
-							foreach (Gear objSubChild in objChild.Children)
-							{
-								if (!objSubChild.TotalAvail().StartsWith("+"))
-								{
-									if (GetAvailInt(objSubChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-									{
-										intRestrictedCount++;
-										strAvailItems += "\n\t\t" + objSubChild.DisplayNameShort;
-									}
-								}
-							}
-						}
-					}
-				}
-
-				foreach (Gear objGear in objCyberware.Gear)
-				{
-					if (!objGear.TotalAvail().StartsWith("+"))
-					{
-						if (GetAvailInt(objGear.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objGear.DisplayNameShort;
-						}
-					}
-					foreach (Gear objChild in objGear.Children)
-					{
-						if (!objChild.TotalAvail().StartsWith("+"))
-						{
-							if (GetAvailInt(objChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-							{
-								intRestrictedCount++;
-								strAvailItems += "\n\t\t" + objChild.DisplayNameShort;
-							}
-						}
-						foreach (Gear objSubChild in objChild.Children)
-						{
-							if (!objSubChild.TotalAvail().StartsWith("+"))
-							{
-								if (GetAvailInt(objSubChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-								{
-									intRestrictedCount++;
-									strAvailItems += "\n\t\t" + objSubChild.DisplayNameShort;
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Armor Availability.
-			foreach (Armor objArmor in _objCharacter.Armor)
-			{
-				if (GetAvailInt(objArmor.TotalAvail) > _objCharacter.MaximumAvailability)
-				{
-					intRestrictedCount++;
-					strAvailItems += "\n\t\t" + objArmor.DisplayNameShort;
-				}
-				foreach (ArmorMod objMod in objArmor.ArmorMods)
-				{
-					if (!objMod.TotalAvail.StartsWith("+"))
-					{
-						if (GetAvailInt(objMod.TotalAvail) > _objCharacter.MaximumAvailability)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objMod.DisplayNameShort;
-						}
-					}
-				}
-				foreach (Gear objGear in objArmor.Gear)
-				{
-					if (!objGear.TotalAvail().StartsWith("+"))
-					{
-						if (GetAvailInt(objGear.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objGear.DisplayNameShort;
-						}
-					}
-					foreach (Gear objChild in objGear.Children)
-					{
-						if (!objChild.TotalAvail().StartsWith("+"))
-						{
-							if (GetAvailInt(objChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-							{
-								intRestrictedCount++;
-								strAvailItems += "\n\t\t" + objChild.DisplayNameShort;
-							}
-						}
-						foreach (Gear objSubChild in objChild.Children)
-						{
-							if (!objSubChild.TotalAvail().StartsWith("+"))
-							{
-								if (GetAvailInt(objSubChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-								{
-									intRestrictedCount++;
-									strAvailItems += "\n\t\t" + objSubChild.DisplayNameShort;
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Weapon Availability.
-			foreach (Weapon objWeapon in _objCharacter.Weapons)
-			{
-				if (GetAvailInt(objWeapon.TotalAvail) > _objCharacter.MaximumAvailability)
-				{
-					intRestrictedCount++;
-					strAvailItems += "\n\t\t" + objWeapon.DisplayNameShort;
-				}
-				foreach (WeaponMod objMod in objWeapon.WeaponMods)
-				{
-					if (!objMod.TotalAvail.StartsWith("+"))
-					{
-						if (GetAvailInt(objMod.TotalAvail) > _objCharacter.MaximumAvailability && !objMod.IncludedInWeapon)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objMod.DisplayNameShort;
-						}
-					}
-				}
-				foreach (WeaponAccessory objAccessory in objWeapon.WeaponAccessories)
-				{
-					if (!objAccessory.TotalAvail.StartsWith("+"))
-					{
-						if (GetAvailInt(objAccessory.TotalAvail) > _objCharacter.MaximumAvailability && !objAccessory.IncludedInWeapon)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objAccessory.DisplayNameShort;
-						}
-					}
-
-					foreach (Gear objGear in objAccessory.Gear)
-					{
-						if (!objGear.TotalAvail().StartsWith("+"))
-						{
-							if (GetAvailInt(objGear.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-							{
-								intRestrictedCount++;
-								strAvailItems += "\n\t\t" + objGear.DisplayNameShort;
-							}
-						}
-						foreach (Gear objChild in objGear.Children)
-						{
-							if (!objChild.TotalAvail().StartsWith("+"))
-							{
-								if (GetAvailInt(objChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-								{
-									intRestrictedCount++;
-									strAvailItems += "\n\t\t" + objChild.DisplayNameShort;
-								}
-							}
-							foreach (Gear objSubChild in objChild.Children)
-							{
-								if (!objSubChild.TotalAvail().StartsWith("+"))
-								{
-									if (GetAvailInt(objSubChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-									{
-										intRestrictedCount++;
-										strAvailItems += "\n\t\t" + objSubChild.DisplayNameShort;
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Vehicle Availability.
-			foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-			{
-				if (GetAvailInt(objVehicle.CalculatedAvail) > _objCharacter.MaximumAvailability)
-				{
-					intRestrictedCount++;
-					strAvailItems += "\n\t\t" + objVehicle.DisplayNameShort;
-				}
-				foreach (VehicleMod objVehicleMod in objVehicle.Mods)
-				{
-					if (!objVehicleMod.TotalAvail.StartsWith("+"))
-					{
-						if (GetAvailInt(objVehicleMod.TotalAvail) > _objCharacter.MaximumAvailability && !objVehicleMod.IncludedInVehicle)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objVehicleMod.DisplayNameShort;
-						}
-					}
-					foreach (Weapon objWeapon in objVehicleMod.Weapons)
-					{
-						if (GetAvailInt(objWeapon.TotalAvail) > _objCharacter.MaximumAvailability)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objWeapon.DisplayNameShort;
-						}
-						foreach (WeaponMod objMod in objWeapon.WeaponMods)
-						{
-							if (!objMod.TotalAvail.StartsWith("+"))
-							{
-								if (GetAvailInt(objMod.TotalAvail) > _objCharacter.MaximumAvailability && !objMod.IncludedInWeapon)
-								{
-									intRestrictedCount++;
-									strAvailItems += "\n\t\t" + objMod.DisplayNameShort;
-								}
-							}
-						}
-						foreach (WeaponAccessory objAccessory in objWeapon.WeaponAccessories)
-						{
-							if (!objAccessory.TotalAvail.StartsWith("+"))
-							{
-								if (GetAvailInt(objAccessory.TotalAvail) > _objCharacter.MaximumAvailability && !objAccessory.IncludedInWeapon)
-								{
-									intRestrictedCount++;
-									strAvailItems += "\n\t\t" + objAccessory.DisplayNameShort;
-								}
-							}
-						}
-					}
-				}
-				foreach (Gear objGear in objVehicle.Gear)
-				{
-					if (!objGear.TotalAvail().StartsWith("+"))
-					{
-						if (GetAvailInt(objGear.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-						{
-							intRestrictedCount++;
-							strAvailItems += "\n\t\t" + objGear.DisplayNameShort;
-						}
-					}
-					foreach (Gear objChild in objGear.Children)
-					{
-						if (!objChild.TotalAvail().StartsWith("+"))
-						{
-							if (GetAvailInt(objChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-							{
-								intRestrictedCount++;
-								strAvailItems += "\n\t\t" + objChild.DisplayNameShort;
-							}
-						}
-						foreach (Gear objSubChild in objChild.Children)
-						{
-							if (!objSubChild.TotalAvail().StartsWith("+"))
-							{
-								if (GetAvailInt(objSubChild.TotalAvail(true)) > _objCharacter.MaximumAvailability)
-								{
-									intRestrictedCount++;
-									strAvailItems += "\n\t\t" + objSubChild.DisplayNameShort;
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Make sure the character is not carrying more items over the allowed Avail than they are allowed.
-			if (intRestrictedCount > intRestrictedAllowed)
-			{
-				blnValid = false;
-				strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_InvalidAvail").Replace("{0}", (intRestrictedCount - intRestrictedAllowed).ToString()).Replace("{1}", _objCharacter.MaximumAvailability.ToString());
-				strMessage += strAvailItems;
-			}
-
-			// Check item Capacities if the option is enabled.
-			if (_objOptions.EnforceCapacity)
-			{
-				bool blnOverCapacity = false;
-				int intCapacityOver = 0;
-				// Armor Capacity.
-				foreach (Armor objArmor in _objCharacter.Armor)
-				{
-					if (objArmor.CapacityRemaining < 0)
-					{
-						blnOverCapacity = true;
-						intCapacityOver++;
-					}
-				}
-
-				// Weapon Capacity.
-				foreach (Weapon objWeapon in _objCharacter.Weapons)
-				{
-					if (objWeapon.SlotsRemaining < 0)
-					{
-						blnOverCapacity = true;
-						intCapacityOver++;
-					}
-					// Check Underbarrel Weapons.
-					if (objWeapon.UnderbarrelWeapons.Count > 0)
-					{
-						foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-						{
-							if (objUnderbarrelWeapon.SlotsRemaining < 0)
-							{
-								blnOverCapacity = true;
-								intCapacityOver++;
-							}
-						}
-					}
-				}
-
-				// Gear Capacity.
-				foreach (Gear objGear in _objCharacter.Gear)
-				{
-					if (objGear.CapacityRemaining < 0)
-					{
-						blnOverCapacity = true;
-						intCapacityOver++;
-					}
-					// Child Gear.
-					foreach (Gear objChild in objGear.Children)
-					{
-						if (objChild.CapacityRemaining < 0)
-						{
-							blnOverCapacity = true;
-							intCapacityOver++;
-						}
-					}
-				}
-
-				// Cyberware Capacity.
-				foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-				{
-					if (objCyberware.CapacityRemaining < 0)
-					{
-						blnOverCapacity = true;
-						intCapacityOver++;
-					}
-					// Check plugins.
-					foreach (Cyberware objChild in objCyberware.Children)
-					{
-						if (objChild.CapacityRemaining < 0)
-						{
-							blnOverCapacity = true;
-							intCapacityOver++;
-						}
-					}
-				}
-
-				// Vehicle Capacity.
-				foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-				{
-					if (objVehicle.Slots - objVehicle.SlotsUsed < 0)
-					{
-						blnOverCapacity = true;
-						intCapacityOver++;
-					}
-					// Check Vehicle Weapons.
-					foreach (Weapon objWeapon in objVehicle.Weapons)
-					{
-						if (objWeapon.SlotsRemaining < 0)
-						{
-							blnOverCapacity = true;
-							intCapacityOver++;
-						}
-						// Check Underbarrel Weapons.
-						if (objWeapon.UnderbarrelWeapons.Count > 0)
-						{
-							foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-							{
-								if (objUnderbarrelWeapon.SlotsRemaining < 0)
-								{
-									blnOverCapacity = true;
-									intCapacityOver++;
-								}
-							}
-						}
-					}
-					// Check Vehicle Gear.
-					foreach (Gear objGear in objVehicle.Gear)
-					{
-						if (objGear.CapacityRemaining < 0)
-						{
-							blnOverCapacity = true;
-							intCapacityOver++;
-						}
-						// Check Child Gear.
-						foreach (Gear objChild in objGear.Children)
-						{
-							if (objChild.CapacityRemaining < 0)
-							{
-								blnOverCapacity = true;
-								intCapacityOver++;
-							}
-						}
-					}
-					// Check Vehicle Mods.
-					foreach (VehicleMod objMod in objVehicle.Mods)
-					{
-						// Check Weapons.
-						foreach (Weapon objWeapon in objMod.Weapons)
-						{
-							if (objWeapon.SlotsRemaining < 0)
-							{
-								blnOverCapacity = true;
-								intCapacityOver++;
-							}
-							// Check Underbarrel Weapons.
-							if (objWeapon.UnderbarrelWeapons.Count > 0)
-							{
-								foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-								{
-									if (objUnderbarrelWeapon.SlotsRemaining < 0)
-									{
-										blnOverCapacity = true;
-										intCapacityOver++;
-									}
-								}
-							}
-						}
-					}
-				}
-
-				if (blnOverCapacity)
-				{
-					blnValid = false;
-					strMessage += "\n\t" + LanguageManager.Instance.GetString("Message_CapacityReachedValidate").Replace("{0}", intCapacityOver.ToString());
-				}
-			}
-
-			if (!_objCharacter.IgnoreRules)
-			{
-				if (!blnValid)
-					MessageBox.Show(strMessage, LanguageManager.Instance.GetString("MessageTitle_Invalid"), MessageBoxButtons.OK, MessageBoxIcon.Error);
-			}
-			else
-				blnValid = true;
-
-			if (blnValid)
-			{
-				if (_objOptions.CreateBackupOnCareer && chkCharacterCreated.Checked)
-				{
-					// Create a pre-Career Mode backup of the character.
-					// Make sure the backup directory exists.
-					if (!Directory.Exists(Path.Combine(Application.StartupPath, "saves", "backup")))
-						Directory.CreateDirectory(Path.Combine(Application.StartupPath, "saves", "backup"));
-
-					string strFileName = _objCharacter.FileName;
-					string[] strParts = strFileName.Split(Path.DirectorySeparatorChar);
-					string strNewName = strParts[strParts.Length - 1].Replace(".chum", " (" + LanguageManager.Instance.GetString("Title_CreateMode") + ").chum");
+					strNewName = _objCharacter.Alias;
 					if (strNewName == string.Empty)
-					{
-						strNewName = _objCharacter.Alias;
-						if (strNewName == string.Empty)
-							strNewName = _objCharacter.Name;
-						if (strNewName == string.Empty)
-							strNewName = Guid.NewGuid().ToString().Substring(0, 13).Replace("-", string.Empty);
-						strNewName += " (" + LanguageManager.Instance.GetString("Title_CreateMode") + ").chum";
-					}
-					
-					strNewName = Path.Combine(Application.StartupPath, "saves", "backup", strNewName);
-
-					_objCharacter.FileName = strNewName;
-					_objCharacter.Save();
-					_objCharacter.FileName = strFileName;
+						strNewName = _objCharacter.Name;
+					if (strNewName == string.Empty)
+						strNewName = Guid.NewGuid().ToString().Substring(0, 13).Replace("-", string.Empty);
+					strNewName += " (" + LanguageManager.Instance.GetString("Title_CreateMode") + ").chum";
 				}
 
-				// See if the character has any Karma remaining.
-				if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma)
-				{
-					if (intBuildPoints > _objOptions.KarmaCarryover)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_ExtraKarma").Replace("{0}", intBuildPoints.ToString()).Replace("{1}", _objOptions.KarmaCarryover.ToString()), LanguageManager.Instance.GetString("MessageTitle_ExtraKarma"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.No)
-							blnValid = false;
-						else
-							_objCharacter.Karma = _objOptions.KarmaCarryover;
-					}
-				}
+				strNewName = Path.Combine(Application.StartupPath, "saves", "backup", strNewName);
 
-				// Determine the highest Lifestyle the character has.
-				Lifestyle objLifestyle = new Lifestyle(_objCharacter);
-				foreach (Lifestyle objCharacterLifestyle in _objCharacter.Lifestyles)
-				{
-					if (objCharacterLifestyle.Multiplier > objLifestyle.Multiplier)
-						objLifestyle = objCharacterLifestyle;
-				}
-
-				// If the character does not have any Lifestyles, give them the Street Lifestyle.
-				if (_objCharacter.Lifestyles.Count == 0)
-				{
-					Lifestyle objStreet = new Lifestyle(_objCharacter);
-					XmlDocument objXmlDocument = XmlManager.Instance.Load("lifestyles.xml");
-					XmlNode objXmlLifestyle = objXmlDocument.SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"Street\"]");
-					TreeNode objNode = new TreeNode();
-
-					objStreet.Create(objXmlLifestyle, objNode);
-					treLifestyles.Nodes[0].Nodes.Add(objNode);
-					treLifestyles.Nodes[0].Expand();
-
-					_objCharacter.Lifestyles.Add(objStreet);
-					
-					objLifestyle = objStreet;
-				}
-
-				int intNuyenDice = objLifestyle.Dice;
-
-				// Characters get a +1 bonus to the roll for every 100 Nueyn they have left over, up to a maximum of 3X the number of dice rolled for the Lifestyle.
-				int intNuyenBonus = Convert.ToInt32(Math.Floor((Convert.ToDouble(lngNuyen, GlobalOptions.Instance.CultureInfo)) / 100.0));
-				if (intNuyenBonus > intNuyenDice * 3)
-					intNuyenBonus = intNuyenDice * 3;
-
-				frmLifestyleNuyen frmStartingNuyen = new frmLifestyleNuyen();
-				frmStartingNuyen.Dice = intNuyenDice;
-				frmStartingNuyen.Multiplier = objLifestyle.Multiplier;
-				frmStartingNuyen.Extra = intNuyenBonus;
-
-				frmStartingNuyen.ShowDialog(this);
-
-				// Assign the starting Nuyen amount.
-				int intStartingNuyen = frmStartingNuyen.StartingNuyen;
-				if (intStartingNuyen < 0)
-					intStartingNuyen = 0;
-				_objCharacter.Nuyen = intStartingNuyen;
-
-				// Break any Skill Groups if any of their associated Skills have a Rating while that does not match the Group's.
-				foreach (SkillGroup objGroup in _objCharacter.SkillGroups)
-				{
-					foreach (Skill objSkill in _objCharacter.Skills)
-					{
-						if (objSkill.Rating != objGroup.Rating && objSkill.SkillGroup == objGroup.Name)
-						{
-							objGroup.Broken = true;
-							break;
-						}
-					}
-				}
+				_objCharacter.FileName = strNewName;
+				_objCharacter.Save();
+				_objCharacter.FileName = strFileName;
 			}
 
-			return blnValid;
+			if (blnLosesKarma)
+				_objCharacter.Karma = _objOptions.KarmaCarryover;
+
+			// If the character does not have any Lifestyles, give them the Street Lifestyle.
+			if (_objCharacter.Lifestyles.Count == 0)
+			{
+				Lifestyle objStreet = new Lifestyle(_objCharacter);
+				XmlDocument objXmlDocument = XmlManager.Instance.Load("lifestyles.xml");
+				XmlNode objXmlLifestyle = objXmlDocument.SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"Street\"]");
+				TreeNode objNode = new TreeNode();
+
+				objStreet.Create(objXmlLifestyle, objNode);
+				treLifestyles.Nodes[0].Nodes.Add(objNode);
+				treLifestyles.Nodes[0].Expand();
+
+				_objCharacter.Lifestyles.Add(objStreet);
+			}
+
+			CareerStart objStart = new CareerStart(_objCharacter, objCheck.NuyenLeft);
+			frmLifestyleNuyen frmStartingNuyen = new frmLifestyleNuyen();
+			frmStartingNuyen.Dice = objStart.Dice;
+			frmStartingNuyen.Multiplier = objStart.Multiplier;
+			frmStartingNuyen.Extra = objStart.Bonus;
+
+			frmStartingNuyen.ShowDialog(this);
+
+			CareerStart.Begin(_objCharacter, frmStartingNuyen.StartingNuyen);
+			return true;
+		}
+
+		/// <summary>
+		/// The line that tells the user which rule is broken.
+		/// </summary>
+		private string ProblemText(CreationProblem objProblem)
+		{
+			return "\n\t" + ProblemMessage(objProblem.Rule)
+				.Replace("{0}", ProblemAmount(objProblem))
+				.Replace("{1}", objProblem.Limit.ToString())
+				+ string.Concat(objProblem.Items.Select(objItem => "\n\t\t" + objItem.Name));
+		}
+
+		private static string ProblemMessage(CreationRule eRule)
+		{
+			switch (eRule)
+			{
+				case CreationRule.Points:
+					return LanguageManager.Instance.GetString("Message_InvalidPointExcess");
+				case CreationRule.Enemies:
+					return LanguageManager.Instance.GetString("Message_EnemyLimit");
+				case CreationRule.NegativeQualities:
+					return LanguageManager.Instance.GetString("Message_NegativeQualityLimit");
+				case CreationRule.Nuyen:
+					return LanguageManager.Instance.GetString("Message_InvalidNuyenExcess");
+				case CreationRule.Essence:
+					return LanguageManager.Instance.GetString("Message_InvalidEssenceExcess");
+				case CreationRule.Tradition:
+					return LanguageManager.Instance.GetString("Message_InvalidNoTradition");
+				case CreationRule.Stream:
+					return LanguageManager.Instance.GetString("Message_InvalidNoStream");
+				case CreationRule.Availability:
+					return LanguageManager.Instance.GetString("Message_InvalidAvail");
+				case CreationRule.Capacity:
+					return LanguageManager.Instance.GetString("Message_CapacityReachedValidate");
+				default:
+					throw new ArgumentOutOfRangeException(nameof(eRule));
+			}
+		}
+
+		// The texts for Enemies and Negative Qualities name the limit, not the excess.
+		private string ProblemAmount(CreationProblem objProblem)
+		{
+			switch (objProblem.Rule)
+			{
+				case CreationRule.Points:
+					return PointsText(objProblem.Excess);
+				case CreationRule.Enemies:
+				case CreationRule.NegativeQualities:
+					return PointsText(objProblem.Limit);
+				case CreationRule.Nuyen:
+					return String.Format("{0:###,###,##0¥}", objProblem.Excess);
+				default:
+					return objProblem.Excess.ToString();
+			}
+		}
+
+		private string PointsText(decimal decPoints)
+		{
+			return decPoints + " " + (_objCharacter.BuildMethod == CharacterBuildMethod.BP ? LanguageManager.Instance.GetString("String_BP") : LanguageManager.Instance.GetString("String_Karma"));
 		}
 
 		/// <summary>
 		/// Verify that the user wants to save this character as Created.
 		/// </summary>
-		public bool ConfirmSaveCreatedCharacter()
+		/// <param name="funcChooseFile">Asks where to save, returns false if the user cancels.</param>
+		public bool ConfirmSaveCreatedCharacter(Func<bool> funcChooseFile = null)
 		{
 			if (MessageBox.Show(LanguageManager.Instance.GetString("Message_ConfirmCreate"), LanguageManager.Instance.GetString("MessageTitle_ConfirmCreate"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
 				return false;
 
-			if (!ValidateCharacter())
+			if (!ValidateCharacter(funcChooseFile))
 				return false;
 
 			// The user has confirmed that the character should be Create.
@@ -19803,23 +19308,6 @@ namespace Chummer
 				lblParagon.Text = objParagon.Name;
 				lblParagonInformation.Text = objParagon.Advantages;
 			}
-		}
-
-		/// <summary>
-		/// Determine the integer portion of an item's Availability.
-		/// </summary>
-		/// <param name="strAvail">Availability string to parse.</param>
-		private int GetAvailInt(string strAvail)
-		{
-			string strReturn = strAvail;
-			if (strAvail.StartsWith("+"))
-				strReturn = strReturn.Replace("+", string.Empty);
-			if (strAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailRestricted")))
-				strReturn = strReturn.Replace(LanguageManager.Instance.GetString("String_AvailRestricted"), string.Empty);
-			if (strAvail.EndsWith(LanguageManager.Instance.GetString("String_AvailForbidden")))
-				strReturn = strReturn.Replace(LanguageManager.Instance.GetString("String_AvailForbidden"), string.Empty);
-
-			return Convert.ToInt32(strReturn);
 		}
 
 		/// <summary>

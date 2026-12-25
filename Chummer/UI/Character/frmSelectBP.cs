@@ -55,6 +55,7 @@ namespace Chummer
 				}
 
 				nudMaxAvail.Value = objCharacter.MaximumAvailability;
+				chkIgnoreRules.Checked = objCharacter.IgnoreRules;
 
 				cboBuildMethod.Enabled = false;
 			}

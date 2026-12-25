@@ -23,6 +23,17 @@ namespace Chummer
 			_objImprovementManager = new ImprovementManager(objCharacter);
 		}
 
+		/// <summary>
+		/// Whether the character is built without a budget: it may spend any number of points.
+		/// </summary>
+		// A critter in BP has no budget either, but its points are checked.
+		public static bool IsFreestyle(Character objCharacter)
+		{
+			if (objCharacter.BuildMethod == CharacterBuildMethod.Karma)
+				return objCharacter.BuildKarma == 0;
+			return !objCharacter.IsCritter && objCharacter.BuildPoints == 0;
+		}
+
 		public int PrimaryAttributeBP()
 		{
 			// Primary and Special Attributes are calculated separately since you can only spend a maximum of 1/2 your BP allotment on Primary Attributes.
