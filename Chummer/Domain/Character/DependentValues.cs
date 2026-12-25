@@ -13,7 +13,7 @@ namespace Chummer
 		private const string Cyberzombie = "Cyberzombie Attributes";
 
 		private static readonly string[] AllAttributes =
-			BuildPointCalculator.PrimaryAttributes.Concat(new[] { "EDG", "MAG", "RES" }).ToArray();
+			BuildPointCalculator.PrimaryAttributes.Concat(BuildPointCalculator.SpecialAttributes).ToArray();
 
 		private readonly Character _objCharacter;
 		private readonly ImprovementManager _objImprovementManager;

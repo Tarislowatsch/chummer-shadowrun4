@@ -10,12 +10,11 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class DependentValuesTests
 	{
-		private const string Mage = @"examples\Combat Mage.chum";
-		private const string Technomancer = @"examples\Technomancer.chum";
-		private const string TrollSamurai = @"The Way of the Samurai\Troll Samurai.chum";
-		private const string CareerMage = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
-		private const string CareerTechnomancer =
-			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
+		private const string Mage = RedrawEffectTests.Mage;
+		private const string Technomancer = RedrawEffectTests.Technomancer;
+		private const string TrollSamurai = RedrawEffectTests.TrollSamurai;
+		private const string CareerMage = RedrawEffectTests.CareerMage;
+		private const string CareerTechnomancer = RedrawEffectTests.CareerTechnomancer;
 
 		[Theory]
 		[InlineData(Mage, 0, 0)]
@@ -293,11 +292,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static IEnumerable<Attribute> Attributes(Character character)
 		{
-			return BuildPointCalculator.PrimaryAttributes.Concat(new[] { "EDG", "MAG", "RES" })
+			return BuildPointCalculator.PrimaryAttributes.Concat(BuildPointCalculator.SpecialAttributes)
 				.Select(character.GetAttribute);
 		}
 
-		// Every case also proves that a second run changes nothing.
+		// Also proves that a second run changes nothing.
 		private static Character Updated(string fixture, Action<Character> change)
 		{
 			Character character = Load(fixture);
@@ -319,8 +318,10 @@ namespace Chummer.GoldenMaster.Tests
 			return string.Join("\n", Attributes(character).Select(a => a.Value + "/" + a.TotalMaximum)
 				.Concat(character.Improvements.Select(e => e.ImproveSource + e.SourceName + e.ImprovedName
 					+ " " + e.Value + " " + e.Maximum + " " + e.Augmented).OrderBy(line => line, StringComparer.Ordinal))
+				.Concat(character.Skills.Select(skill => skill.Name + " " + skill.Rating))
+				.Concat(character.TechPrograms.Select(program => program.Name + " " + program.Rating))
 				.Concat(new[] { character.KnowledgeSkillPoints + " " + character.NuyenBP + " "
-					+ character.MAGMagician + " " + character.MAGAdept + " " + character.Skills.Count }));
+					+ character.MAGMagician + " " + character.MAGAdept }));
 		}
 
 		private static void Lose(Character character, int essence)

@@ -10,11 +10,11 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class RedrawEffectTests
 	{
-		private const string Mage = @"examples\Combat Mage.chum";
-		private const string Technomancer = @"examples\Technomancer.chum";
-		private const string TrollSamurai = @"The Way of the Samurai\Troll Samurai.chum";
-		private const string CareerMage = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
-		private const string CareerTechnomancer =
+		internal const string Mage = @"examples\Combat Mage.chum";
+		internal const string Technomancer = @"examples\Technomancer.chum";
+		internal const string TrollSamurai = @"The Way of the Samurai\Troll Samurai.chum";
+		internal const string CareerMage = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
+		internal const string CareerTechnomancer =
 			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
 
 		private const string Encumbered =
@@ -268,6 +268,37 @@ namespace Chummer.GoldenMaster.Tests
 				character.MutantCritterBaseSkills -= skillPoints;
 				seen = Twice(form, character, c => "ESS " + c.Essence + ", MAG " + c.MAG.Value + ": " + Effects(c,
 					Improvement.ImprovementSource.MutantCritter, Improvement.ImprovementSource.EssenceLoss));
+			});
+
+			AssertSame(expected, seen);
+		}
+
+		// - the mutation is paid from the bought points: some of them do not survive it
+		// - the field must show what the character has left
+		[Theory]
+		[InlineData(Mage, "MAG", 5, 6, 0, "field 5, MAG 5, ESS 6")]
+		[InlineData(Mage, "MAG", 2, 6, 0, "field 4, MAG 4, ESS 5")]
+		[InlineData(Mage, "MAG", 3, 6, 2, "field 3, MAG 3, ESS 5")]
+		[InlineData(Technomancer, "RES", 5, 6, 0, "field 5, RES 5, ESS 6")]
+		[InlineData(Technomancer, "RES", 2, 6, 0, "field 4, RES 4, ESS 5")]
+		[InlineData(Technomancer, "RES", 3, 6, 2, "field 3, RES 3, ESS 5")]
+		public void AMutantCritterShowsThePointsItKeeps(
+			string fixture, string name, int start, int wanted, int skillPoints, string expected)
+		{
+			string seen = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				NumericUpDown field = FormHost.ControlField<NumericUpDown>(form, "nud" + name);
+				Attribute attribute = character.GetAttribute(name);
+				Func<Character, string> read = c =>
+					"field " + field.Value + ", " + name + " " + attribute.Value + ", ESS " + c.Essence;
+				field.Value = start;
+				FormHost.Click(form, "mnuSpecialMutantCritter_Click");
+				character.MutantCritterBaseSkills -= skillPoints;
+				field.Value = wanted;
+				string clicked = read(character);
+				string settled = Twice(form, character, read);
+				seen = settled == clicked ? clicked : clicked + " then " + settled;
 			});
 
 			AssertSame(expected, seen);

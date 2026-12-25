@@ -3765,6 +3765,17 @@ namespace Chummer
 			ShowLimit(enmLimit, objLimits);
 		}
 
+		// - bounds that clamp the field would write the clamped value back to the character
+		// - so the field takes the value while it still fits
+		private static void ShowAttribute(NumericUpDown nudAttribute, Attribute objAttribute)
+		{
+			nudAttribute.Minimum = Math.Min(nudAttribute.Minimum, objAttribute.Value);
+			nudAttribute.Maximum = Math.Max(nudAttribute.Maximum, objAttribute.Value);
+			nudAttribute.Value = objAttribute.Value;
+			nudAttribute.Minimum = objAttribute.TotalMinimum;
+			nudAttribute.Maximum = objAttribute.TotalMaximum;
+		}
+
 		private void nudMysticAdeptMAGMagician_ValueChanged(object sender, EventArgs e)
 		{
 			_objCharacter.MAGMagician = Convert.ToInt32(nudMysticAdeptMAGMagician.Value);
@@ -13495,8 +13506,7 @@ namespace Chummer
 				// Update the Attribute information.
 				// Attribute: Body.
 				lblBODMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.BOD.TotalMinimum, _objCharacter.BOD.TotalMaximum, _objCharacter.BOD.TotalAugmentedMaximum);
-				nudBOD.Minimum = _objCharacter.BOD.TotalMinimum;
-				nudBOD.Maximum = _objCharacter.BOD.TotalMaximum;
+				ShowAttribute(nudBOD, _objCharacter.BOD);
 				if (_objCharacter.BOD.HasModifiers)
 				{
 					lblBODAug.Text = string.Format("({0})", _objCharacter.BOD.TotalValue);
@@ -13510,8 +13520,7 @@ namespace Chummer
 
 				// Attribute: Agility.
 				lblAGIMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.AGI.TotalMinimum, _objCharacter.AGI.TotalMaximum, _objCharacter.AGI.TotalAugmentedMaximum);
-				nudAGI.Minimum = _objCharacter.AGI.TotalMinimum;
-				nudAGI.Maximum = _objCharacter.AGI.TotalMaximum;
+				ShowAttribute(nudAGI, _objCharacter.AGI);
 				if (_objCharacter.AGI.HasModifiers)
 				{
 					lblAGIAug.Text = string.Format("({0})", _objCharacter.AGI.TotalValue);
@@ -13525,8 +13534,7 @@ namespace Chummer
 
 				// Attribute: Reaction.
 				lblREAMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.REA.TotalMinimum, _objCharacter.REA.TotalMaximum, _objCharacter.REA.TotalAugmentedMaximum);
-				nudREA.Minimum = _objCharacter.REA.TotalMinimum;
-				nudREA.Maximum = _objCharacter.REA.TotalMaximum;
+				ShowAttribute(nudREA, _objCharacter.REA);
 				if (_objCharacter.REA.HasModifiers)
 				{
 					lblREAAug.Text = string.Format("({0})", _objCharacter.REA.TotalValue);
@@ -13540,8 +13548,7 @@ namespace Chummer
 
 				// Attribute: Strength.
 				lblSTRMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.STR.TotalMinimum, _objCharacter.STR.TotalMaximum, _objCharacter.STR.TotalAugmentedMaximum);
-				nudSTR.Minimum = _objCharacter.STR.TotalMinimum;
-				nudSTR.Maximum = _objCharacter.STR.TotalMaximum;
+				ShowAttribute(nudSTR, _objCharacter.STR);
 				if (_objCharacter.STR.HasModifiers)
 				{
 					lblSTRAug.Text = string.Format("({0})", _objCharacter.STR.TotalValue);
@@ -13555,8 +13562,7 @@ namespace Chummer
 
 				// Attribute: Charisma.
 				lblCHAMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.CHA.TotalMinimum, _objCharacter.CHA.TotalMaximum, _objCharacter.CHA.TotalAugmentedMaximum);
-				nudCHA.Minimum = _objCharacter.CHA.TotalMinimum;
-				nudCHA.Maximum = _objCharacter.CHA.TotalMaximum;
+				ShowAttribute(nudCHA, _objCharacter.CHA);
 				if (_objCharacter.CHA.HasModifiers)
 				{
 					lblCHAAug.Text = string.Format("({0})", _objCharacter.CHA.TotalValue);
@@ -13570,8 +13576,7 @@ namespace Chummer
 
 				// Attribute: Intuition.
 				lblINTMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.INT.TotalMinimum, _objCharacter.INT.TotalMaximum, _objCharacter.INT.TotalAugmentedMaximum);
-				nudINT.Minimum = _objCharacter.INT.TotalMinimum;
-				nudINT.Maximum = _objCharacter.INT.TotalMaximum;
+				ShowAttribute(nudINT, _objCharacter.INT);
 				if (_objCharacter.INT.HasModifiers)
 				{
 					lblINTAug.Text = string.Format("({0})", _objCharacter.INT.TotalValue);
@@ -13585,8 +13590,7 @@ namespace Chummer
 
 				// Attribute: Logic.
 				lblLOGMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.LOG.TotalMinimum, _objCharacter.LOG.TotalMaximum, _objCharacter.LOG.TotalAugmentedMaximum);
-				nudLOG.Minimum = _objCharacter.LOG.TotalMinimum;
-				nudLOG.Maximum = _objCharacter.LOG.TotalMaximum;
+				ShowAttribute(nudLOG, _objCharacter.LOG);
 				if (_objCharacter.LOG.HasModifiers)
 				{
 					lblLOGAug.Text = string.Format("({0})", _objCharacter.LOG.TotalValue);
@@ -13600,8 +13604,7 @@ namespace Chummer
 
 				// Attribute: Willpower.
 				lblWILMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.WIL.TotalMinimum, _objCharacter.WIL.TotalMaximum, _objCharacter.WIL.TotalAugmentedMaximum);
-				nudWIL.Minimum = _objCharacter.WIL.TotalMinimum;
-				nudWIL.Maximum = _objCharacter.WIL.TotalMaximum;
+				ShowAttribute(nudWIL, _objCharacter.WIL);
 				if (_objCharacter.WIL.HasModifiers)
 				{
 					lblWILAug.Text = string.Format("({0})", _objCharacter.WIL.TotalValue);
@@ -13615,8 +13618,7 @@ namespace Chummer
 
 				// Attribute: Edge.
 				lblEDGMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.EDG.TotalMinimum, _objCharacter.EDG.TotalMaximum, _objCharacter.EDG.TotalAugmentedMaximum);
-				nudEDG.Minimum = _objCharacter.EDG.TotalMinimum;
-				nudEDG.Maximum = _objCharacter.EDG.TotalMaximum;
+				ShowAttribute(nudEDG, _objCharacter.EDG);
 				if (_objCharacter.EDG.HasModifiers)
 				{
 					lblEDGAug.Text = string.Format("({0})", _objCharacter.EDG.TotalValue);
@@ -13630,8 +13632,7 @@ namespace Chummer
 
 				// Attribute: Magic.
 				lblMAGMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.MAG.TotalMinimum, _objCharacter.MAG.TotalMaximum, _objCharacter.MAG.TotalAugmentedMaximum);
-				nudMAG.Minimum = _objCharacter.MAG.TotalMinimum;
-				nudMAG.Maximum = _objCharacter.MAG.TotalMaximum;
+				ShowAttribute(nudMAG, _objCharacter.MAG);
 				if (_objCharacter.MAG.HasModifiers)
 				{
 					lblMAGAug.Text = string.Format("({0})", _objCharacter.MAG.TotalValue);
@@ -13645,8 +13646,7 @@ namespace Chummer
 
 				// Attribute: Resonance.
 				lblRESMetatype.Text = string.Format("{0} / {1} ({2})", _objCharacter.RES.TotalMinimum, _objCharacter.RES.TotalMaximum, _objCharacter.RES.TotalAugmentedMaximum);
-				nudRES.Minimum = _objCharacter.RES.TotalMinimum;
-				nudRES.Maximum = _objCharacter.RES.TotalMaximum;
+				ShowAttribute(nudRES, _objCharacter.RES);
 				if (_objCharacter.RES.HasModifiers)
 				{
 					lblRESAug.Text = string.Format("({0})", _objCharacter.RES.TotalValue);
