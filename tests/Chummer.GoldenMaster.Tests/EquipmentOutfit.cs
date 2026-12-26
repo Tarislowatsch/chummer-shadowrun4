@@ -16,12 +16,14 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal static readonly string[] Deletable =
 		{
-			"ware", "ware/part", "ware/part/chip", "ware/chip", "ware/chip/sub",
+			"ware", "ware/part", "ware/part/chip", "ware/part/gun/scope", "ware/part/gun/scope/gear",
+			"ware/chip", "ware/chip/sub",
 			"armor", "armor/mod", "armor/gear", "armor/gear/sub",
 			"rifle", "rifle/stock", "rifle/scope", "rifle/scope/gear", "rifle/scope/gear/sub",
 			"rifle/under", "rifle/under/stock", "rifle/under/scope", "rifle/under/scope/gear",
 			"pack", "pack/box", "pack/box/bag",
-			"van", "van/gear", "van/gear/box", "van/gear/box/bag", "van/stored", "van/mount", "van/mount/arm",
+			"van", "van/gear", "van/gear/box", "van/gear/box/bag", "van/stored", "van/stored/box",
+			"van/mount", "van/mount/arm",
 			"van/mount/arm/gun/scope", "van/mount/arm/gun/scope/gear",
 			"van/mount/turret", "van/mount/turret/stock", "van/mount/turret/scope", "van/mount/turret/scope/gear",
 			"van/mount/turret/under", "van/mount/turret/under/stock", "van/mount/turret/under/scope",
@@ -114,6 +116,13 @@ namespace Chummer.GoldenMaster.Tests
 			builtIn.Parent = ware;
 			builtIn.Capacity = "[*]";
 			Add("van/builtin", new VehicleMod(character) { Avail = "0", IncludedInVehicle = true }, van.Mods);
+		}
+
+		internal void DropRifleMod()
+		{
+			rifle.WeaponMods.Clear();
+			Ids.Remove("rifle/stock");
+			Prices.Remove("rifle/stock");
 		}
 
 		internal void Store(string kind)
@@ -264,7 +273,7 @@ namespace Chummer.GoldenMaster.Tests
 		// The weapon an item brings is among the weapons, in a vehicle beside the item.
 		internal static string ShownAs(string item)
 		{
-			return item.EndsWith("/gun") && !InVehicle(item) ? "Weapon" : KindOf(item);
+			return item.Contains("/gun") && !InVehicle(item) ? "Weapon" : KindOf(item);
 		}
 
 		internal static string TreeOf(string item)

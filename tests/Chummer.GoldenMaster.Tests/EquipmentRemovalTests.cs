@@ -45,10 +45,11 @@ namespace Chummer.GoldenMaster.Tests
 		private static string FaultOf(Form form, Character character, EquipmentOutfit outfit, string deleted)
 		{
 			TreeView tree = FormHost.ControlField<TreeView>(form, TreeOf(deleted));
-			FormHost.SetClean(form);
 			KarmaUndoTests.Pick(form, tree.Name, outfit.Ids[deleted]);
+			// Picking some items already counts as a change.
+			FormHost.SetClean(form);
 
-			FormHost.Click(form, "cmdDelete" + KindOf(deleted) + "_Click");
+			FormHost.Click(form, "cmdDelete" + ShownAs(deleted) + "_Click");
 
 			return string.Join(", ", outfit.FaultsWithout(deleted, form));
 		}

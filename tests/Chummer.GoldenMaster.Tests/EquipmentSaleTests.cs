@@ -31,12 +31,14 @@ namespace Chummer.GoldenMaster.Tests
 			{ "ware/chip/sub", "Sold Cyberwear Gear ware/chip/sub" },
 			{ "ware/part", "Sold Cyberware ware/part; does not pay ./gun/scope, ./gun/scope/gear; leaves the bonus of ./chip, ./gun/scope/gear; leaves ./chip/gun, ./gun/scope/gear/gun" },
 			{ "ware/part/chip", "Sold Cyberwear Gear ware/part/chip" },
+			{ "ware/part/gun/scope", "Sold Weapon Accessory ware/part/gun/scope; asks 2 times; leaves the bonus of ./gear; leaves ./gear/gun; not a change" },
+			{ "ware/part/gun/scope/gear", "Sold Weapon Gear ware/part/gun/scope/gear" },
 			{ "armor", "Sold Armor armor; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun" },
 			{ "armor/gear", "Sold Armor Gear armor/gear" },
 			{ "armor/gear/sub", "Sold Armor Gear armor/gear/sub" },
 			{ "armor/mod", "Sold Armor Mod armor/mod" },
 			{ "rifle", "Sold Weapon rifle; leaves the bonus of ./scope/gear, ./under/scope/gear, ./scope/gear/sub; leaves ./scope/gear/gun, ./under/scope/gear/gun, ./scope/gear/sub/gun" },
-			{ "rifle/scope", "Sold Weapon Accessory rifle/scope; Sold Weapon Mod rifle/stock; pays rifle/stock; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; takes rifle/stock" },
+			{ "rifle/scope", "Sold Weapon Accessory rifle/scope; Sold Weapon Mod rifle/stock; asks 2 times; pays rifle/stock; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; takes rifle/stock" },
 			{ "rifle/scope/gear", "Sold Weapon Gear rifle/scope/gear" },
 			{ "rifle/scope/gear/sub", "Sold Weapon Gear rifle/scope/gear/sub" },
 			{ "rifle/stock", "Sold Weapon Mod rifle/stock" },
@@ -53,18 +55,34 @@ namespace Chummer.GoldenMaster.Tests
 			{ "van/gear/box/bag", "Sold Vehicle Gear van/gear/box/bag" },
 			{ "van/mount", "Sold Vehicle Mod van/mount; does not pay ./arm/gun/scope, ./arm/gun/scope/gear; leaves the bonus of ./turret/scope/gear, ./turret/under/scope/gear, ./arm/gun/scope/gear; leaves ./turret/scope/gear/gun, ./turret/under/scope/gear/gun, ./arm/gun, ./arm/gun/scope, ./arm/gun/scope/gear, ./arm/gun/scope/gear/gun" },
 			{ "van/mount/arm", "Sold Vehicle Cyberware Plugin van/mount/arm; does not pay ./gun/scope, ./gun/scope/gear; leaves ./gun, ./gun/scope, ./gun/scope/gear, ./gun/scope/gear/gun; leaves the bonus of ./gun/scope/gear" },
-			{ "van/mount/arm/gun/scope", "does not pay van/mount/arm/gun/scope, ./gear; leaves van/mount/arm/gun/scope, ./gear, ./gear/gun; leaves the bonus of ./gear" },
+			{ "van/mount/arm/gun/scope", "asks 0 times; does not pay van/mount/arm/gun/scope, ./gear; leaves van/mount/arm/gun/scope, ./gear, ./gear/gun; leaves the bonus of ./gear" },
 			{ "van/mount/arm/gun/scope/gear", "does not pay van/mount/arm/gun/scope/gear; leaves van/mount/arm/gun/scope/gear, ./gun; leaves the bonus of van/mount/arm/gun/scope/gear; not a change" },
 			{ "van/mount/turret", "Sold Vehicle Weapon van/mount/turret; leaves the bonus of ./scope/gear, ./under/scope/gear; leaves ./scope/gear/gun, ./under/scope/gear/gun" },
-			{ "van/mount/turret/scope", "Sold Vehicle Weapon Accessory van/mount/turret/scope; Sold Vehicle Weapon Mod van/mount; Sold Vehicle Weapon van/mount; pays van/mount/turret/stock, van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock; leaves the bonus of ./gear; leaves ./gear/gun; takes van/mount/turret/stock, van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock" },
+			{ "van/mount/turret/scope", "Sold Vehicle Weapon Accessory van/mount/turret/scope; Sold Vehicle Weapon Mod van/mount; Sold Vehicle Weapon van/mount; asks 3 times; pays van/mount/turret/stock, van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock; leaves the bonus of ./gear; leaves ./gear/gun; takes van/mount/turret/stock, van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock" },
 			{ "van/mount/turret/scope/gear", "does not pay van/mount/turret/scope/gear; leaves van/mount/turret/scope/gear, ./gun; leaves the bonus of van/mount/turret/scope/gear; not a change" },
-			{ "van/mount/turret/stock", "Sold Vehicle Weapon Mod van/mount; Sold Vehicle Weapon van/mount; pays van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock; takes van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock" },
+			{ "van/mount/turret/stock", "Sold Vehicle Weapon Mod van/mount; Sold Vehicle Weapon van/mount; asks 2 times; pays van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock; takes van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock" },
 			{ "van/mount/turret/under", "Sold Vehicle Weapon van/mount; leaves the bonus of ./scope/gear; leaves ./scope/gear/gun" },
-			{ "van/mount/turret/under/scope", "Sold Vehicle Weapon Accessory van/mount/turret/under/scope; Sold Vehicle Weapon Mod van/mount; pays van/mount/turret/under/stock; leaves the bonus of ./gear; leaves ./gear/gun; takes van/mount/turret/under/stock" },
+			{ "van/mount/turret/under/scope", "Sold Vehicle Weapon Accessory van/mount/turret/under/scope; Sold Vehicle Weapon Mod van/mount; asks 2 times; pays van/mount/turret/under/stock; leaves the bonus of ./gear; leaves ./gear/gun; takes van/mount/turret/under/stock" },
 			{ "van/mount/turret/under/scope/gear", "does not pay van/mount/turret/under/scope/gear; leaves van/mount/turret/under/scope/gear, ./gun; leaves the bonus of van/mount/turret/under/scope/gear; not a change" },
 			{ "van/mount/turret/under/stock", "Sold Vehicle Weapon Mod van/mount" },
 			{ "van/stored", "does not pay van/stored, ./box; leaves van/stored, ./gun, ./box, ./box/gun; leaves the bonus of van/stored, ./box; not a change" },
+			{ "van/stored/box", "Sold Vehicle Gear van/stored/box" },
 		};
+
+		// - the dialog comes again after the item is gone: Cancel then ends the sale halfway
+		// - "no mod": the most common weapon, nothing is left for the second dialog to sell
+		private static readonly Dictionary<string, string> PinnedSecondDialogs = new Dictionary<string, string>
+		{
+			{ "rifle/scope, no mod", "Sold Weapon Accessory rifle/scope; asks 2 times; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; not a change" },
+			{ "rifle/scope, no mod, second cancelled", "Sold Weapon Accessory rifle/scope; asks 2 times; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; not a change" },
+			{ "rifle/scope, second cancelled", "Sold Weapon Accessory rifle/scope; asks 2 times; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; not a change" },
+			{ "van/mount/turret/scope, second cancelled", "Sold Vehicle Weapon Accessory van/mount/turret/scope; asks 2 times; leaves the bonus of ./gear; leaves ./gear/gun; not a change" },
+			{ "van/mount/turret/stock, second cancelled", "Sold Vehicle Weapon Mod van/mount; asks 2 times; not a change" },
+			{ "van/mount/turret/under/scope, second cancelled", "Sold Vehicle Weapon Accessory van/mount/turret/under/scope; asks 2 times; leaves the bonus of ./gear; leaves ./gear/gun; not a change" },
+		};
+
+		private readonly HashSet<Form> asked = new HashSet<Form>();
+		private int confirmed = int.MaxValue;
 
 		[Theory]
 		[InlineData("Cyberware")]
@@ -88,34 +106,83 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void ASecondDialogFollowsSomeSales()
+		{
+			string[] cases =
+			{
+				"rifle/scope, second cancelled", "rifle/scope, no mod", "rifle/scope, no mod, second cancelled",
+				"van/mount/turret/scope, second cancelled", "van/mount/turret/stock, second cancelled",
+				"van/mount/turret/under/scope, second cancelled",
+			};
+			EquipmentOutfit[] outfits = null;
+			Dictionary<string, string> sales = new Dictionary<string, string>();
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				ShowTrees(form);
+				for (int i = 0; i < cases.Length; i++)
+				{
+					confirmed = cases[i].EndsWith("cancelled") ? 1 : int.MaxValue;
+					sales.Add(cases[i], Outcome(form, character, outfits[i], cases[i].Split(',')[0]));
+				}
+			}, SellAt(25), character => outfits = cases.Select(sale =>
+			{
+				EquipmentOutfit outfit = new EquipmentOutfit(character, KindOf(sale));
+				if (sale.Contains("no mod"))
+					outfit.DropRifleMod();
+				return outfit;
+			}).ToArray());
+			PinnedLines.AssertEqual("Sales with a second dialog differ from the pin", PinnedSecondDialogs, sales);
+		}
+
+		[Fact]
 		public void ACancelledSaleChangesNothing()
 		{
 			EquipmentOutfit outfit = null;
+			confirmed = 0;
+			List<string> unasked = new List<string>();
+			List<string> marked = new List<string>();
 			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
 			{
 				ShowTrees(form);
 				string before = Saved(character);
 
 				foreach (string item in EquipmentOutfit.Deletable)
+				{
 					Sell(form, outfit, item);
+					if (asked.Count != 1)
+						unasked.Add(item);
+					if (FormHost.IsDirty(form))
+						marked.Add(item);
+				}
 
 				Assert.Equal(before, Saved(character));
-			}, dialog => false, character => outfit = new EquipmentOutfit(character));
+				Assert.Equal(new[] { "van/mount/arm/gun/scope" }, unasked);
+				Assert.Equal(new[] { "van/mount/arm/gun/scope" }, marked);
+				Assert.Equal(outfit.Ids.Keys.Where(item => !item.EndsWith("/gun")).OrderBy(item => item),
+					EquipmentOutfit.Deletable.OrderBy(item => item));
+			}, SellAt(25), character => outfit = new EquipmentOutfit(character));
 		}
 
 		[Fact]
 		public void AnItemThatBelongsToAnotherIsNotSold()
 		{
 			EquipmentOutfit outfit = null;
+			List<string> marked = new List<string>();
 			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
 			{
 				ShowTrees(form);
 				string before = Saved(character);
 
 				foreach (string item in BroughtByAnother.Concat(new[] { "skill", "ware/builtin", "van/builtin" }))
+				{
 					Sell(form, outfit, item);
+					Assert.Empty(asked);
+					if (FormHost.IsDirty(form))
+						marked.Add(item);
+				}
 
 				Assert.Equal(before, Saved(character));
+				Assert.Equal(new[] { "van/gear/gun" }, marked);
 			}, SellAt(25), character =>
 			{
 				outfit = new EquipmentOutfit(character);
@@ -191,34 +258,44 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		private static Func<Form, bool> SellAt(int percent)
+		// What is not confirmed is cancelled by the form host.
+		private Func<Form, bool> SellAt(int percent)
 		{
-			return dialog => FormHost.Confirm<frmSellItem>(dialog,
-				() => FormHost.ControlField<NumericUpDown>(dialog, "nudPercent").Value = percent);
+			return dialog =>
+			{
+				if (dialog is frmSellItem)
+					asked.Add(dialog);
+				return asked.Count <= confirmed && FormHost.Confirm<frmSellItem>(dialog,
+					() => FormHost.ControlField<NumericUpDown>(dialog, "nudPercent").Value = percent);
+			};
 		}
 
-		private static void Sell(Form form, EquipmentOutfit outfit, string item)
+		private void Sell(Form form, EquipmentOutfit outfit, string item)
 		{
+			asked.Clear();
 			KarmaUndoTests.Pick(form, TreeOf(item), outfit.Ids[item]);
+			// Picking some items already counts as a change.
+			FormHost.SetClean(form);
 			FormHost.Click(form, Handlers[ShownAs(item)]);
 		}
 
-		private static string Outcome(Form form, Character character, EquipmentOutfit outfit, string sold)
+		private string Outcome(Form form, Character character, EquipmentOutfit outfit, string sold)
 		{
 			int nuyen = character.Nuyen;
 			int entries = character.ExpenseEntries.Count;
-			FormHost.SetClean(form);
 
 			Sell(form, outfit, sold);
 
 			ExpenseLogEntry[] booked = character.ExpenseEntries.Skip(entries).ToArray();
+			Assert.All(booked, entry => Assert.Equal(ExpenseType.Nuyen, entry.Type));
 			int paid = character.Nuyen - nuyen;
 			Assert.Equal(paid, booked.Sum(entry => entry.Amount));
 			IEnumerable<string> faults = outfit.Prices.Where(price => price.Value > 0 && IsIn(sold, price.Key) != ((paid * 4 & price.Value) != 0))
 				.Select(price => (IsIn(sold, price.Key) ? "does not pay " : "pays ") + price.Key)
 				.Concat(outfit.FaultsWithout(sold, form));
 			// Grouped by what is wrong: the last word is the item.
-			return string.Join("; ", booked.Select(entry => entry.Reason).Concat(
+			return string.Join("; ", booked.Select(entry => entry.Reason)
+				.Concat(asked.Count == 1 ? new string[0] : new[] { "asks " + asked.Count + " times" }).Concat(
 				faults.GroupBy(fault => fault.Substring(0, fault.LastIndexOf(' ')), fault => fault.Substring(fault.LastIndexOf(' ') + 1))
 					.Select(items => items.Key + " " + string.Join(", ", items.Select(item => item.Replace(sold + "/", "./"))))));
 		}
