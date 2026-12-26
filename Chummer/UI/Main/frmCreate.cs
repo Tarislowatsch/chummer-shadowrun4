@@ -16978,6 +16978,7 @@ namespace Chummer
 					int intWanted = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.GetAttribute(strAttribute).MetatypeMaximum);
 					lstLimits.AddRange(objEditor.ChangeAttribute(strAttribute, intWanted));
 				}
+				// The fields show the outcome while a limit's message is open.
 				UpdateCharacterInfo();
 
 				CreationLimits objLimits = new CreationLimits(_objCharacter);
