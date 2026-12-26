@@ -49,8 +49,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "vehicle cyberware unknown", "null" },
 				{ "vehicle gear", "V2-G / V2" },
 				{ "vehicle gear child", "V1-G-c / V1" },
-				// - only weapons in a vehicle mod are searched for accessory gear
-				{ "vehicle gear on weapon accessory", "null / null" },
+				{ "vehicle gear on weapon accessory", "V1-W-Acc-G / V1" },
 				{ "vehicle gear on mod weapon accessory", "V1-Mod-W-Acc-G / V1" },
 				{ "vehicle gear in mod cyberware", "V1-Mod-C-G / V1" },
 				{ "vehicle gear unknown", "null / null" },
@@ -67,9 +66,8 @@ namespace Chummer.GoldenMaster.Tests
 				{ "cyberware grandchild", "C1-Grand" },
 				{ "cyberware unknown", "null" },
 				{ "cyberware gear", "C2-G / C2" },
-				// - the out parameter names the top-level cyberware, not the holder
-				{ "cyberware gear in child", "C1-Child-G / C1" },
-				{ "cyberware gear in grandchild", "C1-Grand-G / C1" },
+				{ "cyberware gear in child", "C1-Child-G / C1-Child" },
+				{ "cyberware gear in grandchild", "C1-Grand-G / C1-Grand" },
 				{ "cyberware gear unknown", "null / null" },
 				{ "cyberware gear empty list", "empty / null" },
 				{ "weapon", "W2" },

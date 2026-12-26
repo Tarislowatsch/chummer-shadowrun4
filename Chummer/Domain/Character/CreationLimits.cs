@@ -153,6 +153,17 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// The limit that keeps the character from giving up a Martial Art, also after creation.
+		/// </summary>
+		public CreationLimit ForLosingMartialArt()
+		{
+			// Only creation lets an ignored rule set give it up.
+			bool blnLimited = _objCharacter.Created || !_objCharacter.IgnoreRules;
+			return blnLimited && _objCharacter.MartialArtManeuvers.Count > ManeuverMaximum - ManeuversPerRating
+				? CreationLimit.MartialArtManeuvers : CreationLimit.None;
+		}
+
+		/// <summary>
 		/// The limit that keeps the character from learning another Advantage of a Martial Art.
 		/// </summary>
 		public CreationLimit ForNewAdvantage(MartialArt objMartialArt)

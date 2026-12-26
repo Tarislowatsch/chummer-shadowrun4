@@ -300,6 +300,11 @@ namespace Chummer.GoldenMaster.Tests
 			return ControlField<bool>(form, "_blnIsDirty");
 		}
 
+		internal static void SetClean(Form form)
+		{
+			Declared(form, "field _blnIsDirty", (type, flags) => type.GetField("_blnIsDirty", flags)).SetValue(form, false);
+		}
+
 		internal static T ControlField<T>(Control control, string name)
 		{
 			FieldInfo field = Declared(control, "field " + name,

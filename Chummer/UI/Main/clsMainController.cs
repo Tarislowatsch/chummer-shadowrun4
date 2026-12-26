@@ -507,11 +507,7 @@ namespace Chummer
 			if (!blnAllowMove)
 				return;
 
-			// Remove the Gear from the Vehicle.
-			if (objGear.Parent == null)
-				objVehicle.Gear.Remove(objGear);
-			else
-				objGear.Parent.Children.Remove(objGear);
+			_objFunctions.TakeOutOfVehicle(objGear, objVehicle);
 
 			if (blnDestinationLocation)
 			{

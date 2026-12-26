@@ -107,21 +107,16 @@ namespace Chummer
 				}
 
 				// Look for any Gear that might be attached to this Vehicle through Weapon Accessories or Cyberware.
+				WeaponAccessory objAccessory;
+				objReturn = FindWeaponGear(strGuid, WeaponsOf(objVehicle), out objAccessory);
+				if (objAccessory != null)
+				{
+					objFoundVehicle = objVehicle;
+					return objReturn;
+				}
+
 				foreach (VehicleMod objMod in objVehicle.Mods)
 				{
-					// Weapon Accessories.
-					WeaponAccessory objAccessory = new WeaponAccessory(_objCharacter);
-					objReturn = FindWeaponGear(strGuid, objMod.Weapons, out objAccessory);
-
-					if (objReturn != null)
-					{
-						if (objReturn.InternalId != Guid.Empty.ToString() && objReturn.Name != "")
-						{
-							objFoundVehicle = objVehicle;
-							return objReturn;
-						}
-					}
-
 					// Cyberware.
 					Cyberware objCyberware = new Cyberware(_objCharacter);
 					objReturn = FindCyberwareGear(strGuid, objMod.Cyberware, out objCyberware);
@@ -140,6 +135,14 @@ namespace Chummer
 			objFoundVehicle = null;
 			objReturn = null;
 			return objReturn;
+		}
+
+		/// <summary>
+		/// Weapons that Gear or Cyberware brought into a Vehicle, and those mounted on its mods.
+		/// </summary>
+		internal static List<Weapon> WeaponsOf(Vehicle objVehicle)
+		{
+			return objVehicle.Weapons.Concat(objVehicle.Mods.SelectMany(objMod => objMod.Weapons)).ToList();
 		}
 
 		/// <summary>
@@ -376,10 +379,7 @@ namespace Chummer
 					if (objReturn != null)
 					{
 						if (objReturn.InternalId != Guid.Empty.ToString() && objReturn.Name != "")
-						{
-							objFoundCyberware = objCyberware;
 							return objReturn;
-						}
 					}
 				}
 			}
@@ -767,6 +767,32 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Remove a Martial Art, one of its Advantages or a Maneuver from the character.
+		/// </summary>
+		/// <param name="strId">Name of the Martial Art, or InternalId of the Advantage or Maneuver.</param>
+		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
+		/// <returns>The limit that keeps the Martial Art, None if the item was removed.</returns>
+		public CreationLimit DeleteMartialArt(string strId, ImprovementManager objImprovementManager)
+		{
+			MartialArt objMartialArt = FindMartialArt(strId, _objCharacter.MartialArts);
+			if (objMartialArt != null)
+			{
+				CreationLimit enmLimit = new CreationLimits(_objCharacter).ForLosingMartialArt();
+				if (enmLimit == CreationLimit.None)
+					DeleteMartialArt(objMartialArt, objImprovementManager);
+				return enmLimit;
+			}
+
+			if (_objCharacter.MartialArtManeuvers.RemoveAll(objManeuver => objManeuver.InternalId == strId) == 0)
+			{
+				MartialArtAdvantage objAdvantage = FindMartialArtAdvantage(strId, _objCharacter.MartialArts, out objMartialArt);
+				objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, strId);
+				objMartialArt.Advantages.Remove(objAdvantage);
+			}
+			return CreationLimit.None;
+		}
+
+		/// <summary>
 		/// Remove a Martial Art and the Improvements of its Advantages from the character.
 		/// </summary>
 		public void DeleteMartialArt(MartialArt objMartialArt, ImprovementManager objImprovementManager)
@@ -808,7 +834,7 @@ namespace Chummer
 		{
 			// Remove any children the Gear may have.
 			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteGear(objChild, objImprovementManager)).ToList();
-			lstWeaponIds.AddRange(RemoveGearWeapon(objGear, _objCharacter.Weapons));
+			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, _objCharacter.Weapons, objPart => DeleteGear(objPart, objImprovementManager)));
 
 			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
 
@@ -847,12 +873,16 @@ namespace Chummer
 		/// </summary>
 		/// <param name="objGear">Gear to delete.</param>
 		/// <param name="objVehicle">Vehicle to remove items from.</param>
+		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
 		/// <returns>InternalIds of the Weapons the Gear refers to, whether or not they were still there.</returns>
-		public IReadOnlyList<string> DeleteVehicleGear(Gear objGear, Vehicle objVehicle)
+		public IReadOnlyList<string> DeleteVehicleGear(Gear objGear, Vehicle objVehicle, ImprovementManager objImprovementManager)
 		{
 			// Remove any children the Gear may have.
-			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteVehicleGear(objChild, objVehicle)).ToList();
-			lstWeaponIds.AddRange(RemoveGearWeapon(objGear, objVehicle.Weapons));
+			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteVehicleGear(objChild, objVehicle, objImprovementManager)).ToList();
+			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, objVehicle.Weapons, objPart => DeleteVehicleGear(objPart, objVehicle, objImprovementManager)));
+
+			// Only Gear that comes with a Vehicle gives a bonus from inside it, such as in an Emotitoy.
+			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
 			return lstWeaponIds;
 		}
 
@@ -869,18 +899,39 @@ namespace Chummer
 			else if (!objVehicle.Gear.Remove(objGear))
 			{
 				WeaponAccessory objAccessory;
-				FindWeaponGear(objGear.InternalId, objVehicle.Mods.SelectMany(objMod => objMod.Weapons).ToList(), out objAccessory);
+				FindWeaponGear(objGear.InternalId, WeaponsOf(objVehicle), out objAccessory);
 				objAccessory.Gear.Remove(objGear);
 			}
 		}
 
-		private static IEnumerable<string> RemoveGearWeapon(Gear objGear, List<Weapon> lstWeapons)
+		/// <summary>
+		/// Remove the Weapon an item brought along, and the Gear in its accessories.
+		/// </summary>
+		/// <returns>The InternalId as given and those of the Gear's Weapons, nothing if the item brought no Weapon.</returns>
+		internal static IReadOnlyList<string> RemoveBroughtWeapon(string strWeaponId, List<Weapon> lstWeapons, Func<Gear, IEnumerable<string>> funcDeleteGear)
 		{
-			if (objGear.WeaponID == Guid.Empty.ToString())
+			if (strWeaponId == Guid.Empty.ToString())
 				return new string[0];
 
-			lstWeapons.RemoveAll(objWeapon => objWeapon.InternalId == objGear.WeaponID);
-			return new[] { objGear.WeaponID };
+			List<Gear> lstInside = GearOf(lstWeapons.Where(objWeapon => objWeapon.InternalId == strWeaponId)).ToList();
+			lstWeapons.RemoveAll(objWeapon => objWeapon.InternalId == strWeaponId);
+			return lstInside.SelectMany(funcDeleteGear).Concat(new[] { strWeaponId }).ToList();
+		}
+
+		/// <summary>
+		/// Gear in the accessories of the Weapons and their underbarrel Weapons.
+		/// </summary>
+		internal static IEnumerable<Gear> GearOf(IEnumerable<Weapon> lstWeapons)
+		{
+			return WithUnderbarrels(lstWeapons).SelectMany(objWeapon => objWeapon.WeaponAccessories).SelectMany(objAccessory => objAccessory.Gear);
+		}
+
+		/// <summary>
+		/// The Weapons and their underbarrel Weapons.
+		/// </summary>
+		internal static IEnumerable<Weapon> WithUnderbarrels(IEnumerable<Weapon> lstWeapons)
+		{
+			return lstWeapons.SelectMany(objWeapon => new[] { objWeapon }.Concat(WithUnderbarrels(objWeapon.UnderbarrelWeapons)));
 		}
 		#endregion
 

@@ -18,6 +18,7 @@ namespace Chummer
 
 		private CharacterOptions _objOptions;
 		private FormFunctions _objFunctions;
+		private readonly EquipmentRemover _objRemover;
 		private readonly PrintWindow _objPrintWindow;
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
@@ -44,6 +45,7 @@ namespace Chummer
 			_objFunctions = new FormFunctions(_objCharacter);
 			_objPrintWindow = new PrintWindow(_objCharacter);
 			_objImprovementManager = new ImprovementManager(_objCharacter);
+			_objRemover = new EquipmentRemover(_objCharacter, _objImprovementManager);
 			_objBuildPoints = new BuildPointCalculator(_objCharacter);
 			_objController = new MainController(_objCharacter);
 			InitializeComponent();
@@ -4737,115 +4739,22 @@ namespace Chummer
 			{
 				if (treCyberware.SelectedNode.Level > 0)
 				{
-					Cyberware objCyberware = new Cyberware(_objCharacter);
-					Cyberware objParent = new Cyberware(_objCharacter);
-					bool blnFound = false;
-					// Locate the piece of Cyberware that is selected in the tree.
-					objCyberware = _objFunctions.FindCyberware(treCyberware.SelectedNode.Tag.ToString(), _objCharacter.Cyberware);
+					string strId = treCyberware.SelectedNode.Tag.ToString();
+					if (_objFunctions.ShowRefusal(_objRemover.RefusalFor(strId)))
+						return;
+
+					// Gear inside Cyberware goes without a question.
+					Cyberware objCyberware = _objFunctions.FindCyberware(strId, _objCharacter.Cyberware);
 					if (objCyberware != null)
 					{
-						blnFound = true;
-						objParent = objCyberware.Parent;
-					}
-
-					if (blnFound)
-					{
-						if (objCyberware.Capacity == "[*]" && treCyberware.SelectedNode.Level == 2 && !_objCharacter.IgnoreRules)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotRemoveCyberware"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+						string strQuestion = objCyberware.SourceType == Improvement.ImprovementSource.Bioware
+							? LanguageManager.Instance.GetString("Message_DeleteBioware")
+							: LanguageManager.Instance.GetString("Message_DeleteCyberware");
+						if (!_objFunctions.ConfirmDelete(strQuestion))
 							return;
-						}
-
-						if (objCyberware.SourceType == Improvement.ImprovementSource.Cyberware)
-						{
-							if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteCyberware")))
-								return;
-						}
-						if (objCyberware.SourceType == Improvement.ImprovementSource.Bioware)
-						{
-							if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteBioware")))
-								return;
-						}
-
-						// Run through the Cyberware's child elements and remove any Improvements and Cyberweapons.
-						foreach (Cyberware objChildCyberware in objCyberware.Children)
-						{
-							_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objChildCyberware.InternalId);
-							if (objChildCyberware.WeaponID != Guid.Empty.ToString())
-							{
-								// Remove the Weapon from the TreeView.
-								TreeNode objRemoveNode = new TreeNode();
-								foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-								{
-									if (objWeaponNode.Tag.ToString() == objChildCyberware.WeaponID)
-										objRemoveNode = objWeaponNode;
-								}
-								treWeapons.Nodes.Remove(objRemoveNode);
-
-								// Remove the Weapon from the Character.
-								Weapon objRemoveWeapon = new Weapon(_objCharacter);
-								foreach (Weapon objWeapon in _objCharacter.Weapons)
-								{
-									if (objWeapon.InternalId == objChildCyberware.WeaponID)
-										objRemoveWeapon = objWeapon;
-								}
-								_objCharacter.Weapons.Remove(objRemoveWeapon);
-							}
-						}
-						// Remove the Children.
-						objCyberware.Children.Clear();
-
-						// Remove the Cyberweapon created by the Cyberware if applicable.
-						if (objCyberware.WeaponID != Guid.Empty.ToString())
-						{
-							// Remove the Weapon from the TreeView.
-							TreeNode objRemoveNode = new TreeNode();
-							foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-							{
-								if (objWeaponNode.Tag.ToString() == objCyberware.WeaponID)
-									objRemoveNode = objWeaponNode;
-							}
-							treWeapons.Nodes.Remove(objRemoveNode);
-
-							// Remove the Weapon from the Character.
-							Weapon objRemoveWeapon = new Weapon(_objCharacter);
-							foreach (Weapon objWeapon in _objCharacter.Weapons)
-							{
-								if (objWeapon.InternalId == objCyberware.WeaponID)
-									objRemoveWeapon = objWeapon;
-							}
-							_objCharacter.Weapons.Remove(objRemoveWeapon);
-
-							// Remove any Gear attached to the Cyberware.
-							foreach (Gear objGear in objCyberware.Gear)
-								_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-						}
-
-						// Remove any Gear attached to the Cyberware.
-						foreach (Gear objGear in objCyberware.Gear)
-							_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-
-						// Remove any Improvements created by the piece of Cyberware.
-						_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objCyberware.InternalId);
-						_objCharacter.Cyberware.Remove(objCyberware);
-					}
-					else
-					{
-						// Find and remove the selected piece of Gear.
-						Gear objGear = _objFunctions.FindCyberwareGear(treCyberware.SelectedNode.Tag.ToString(), _objCharacter.Cyberware, out objCyberware);
-						if (objGear.Parent == null)
-							objCyberware.Gear.Remove(objGear);
-						else
-							objGear.Parent.Children.Remove(objGear);
-						_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
 					}
 
-					// Remove the item from the TreeView.
-					treCyberware.Nodes.Remove(treCyberware.SelectedNode);
-
-					// If the Parent is populated, remove the item from its Parent.
-					if (objParent != null)
-						objParent.Children.Remove(objCyberware);
+					_objFunctions.ShowRemoval(_objRemover.RemoveCyberware(strId), treCyberware, treWeapons);
 				}
 				RefreshSelectedCyberware();
 			}
@@ -4991,147 +4900,15 @@ namespace Chummer
 					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteArmorLocation")))
 						return;
 
-					// Move all of the child nodes in the current parent to the Selected Armor parent node.
-					foreach (TreeNode objNode in treArmor.SelectedNode.Nodes)
-					{
-						Armor objArmor = _objFunctions.FindArmor(objNode.Tag.ToString(), _objCharacter.Armor);
-
-						// Change the Location for the Armor.
-						objArmor.Location = "";
-
-						TreeNode nodNewNode = new TreeNode();
-						nodNewNode.Text = objNode.Text;
-						nodNewNode.Tag = objNode.Tag;
-						nodNewNode.ContextMenuStrip = cmsArmor;
-
-						// Add child nodes.
-						foreach (ArmorMod objChild in objArmor.ArmorMods)
-						{
-							TreeNode nodChildNode = new TreeNode();
-							nodChildNode.Text = objChild.DisplayName;
-							nodChildNode.Tag = objChild.InternalId;
-							nodChildNode.ContextMenuStrip = cmsArmorMod;
-							nodNewNode.Nodes.Add(nodChildNode);
-							nodNewNode.Expand();
-						}
-
-						foreach (Gear objChild in objArmor.Gear)
-						{
-							TreeNode nodChildNode = new TreeNode();
-							nodChildNode.Text = objChild.DisplayName;
-							nodChildNode.Tag = objChild.InternalId;
-							nodChildNode.ContextMenuStrip = cmsArmorGear;
-							nodNewNode.Nodes.Add(nodChildNode);
-							nodNewNode.Expand();
-						}
-
-						treArmor.Nodes[0].Nodes.Add(nodNewNode);
-						treArmor.Nodes[0].Expand();
-					}
-
-					// Remove the Location from the character, then remove the selected node.
-					_objCharacter.ArmorBundles.Remove(treArmor.SelectedNode.Text);
-					treArmor.SelectedNode.Remove();
-					return;
+					_objRemover.RemoveArmorLocation(treArmor.SelectedNode.Text);
+					_objFunctions.DissolveLocation(treArmor.SelectedNode, treArmor.Nodes[0]);
 				}
-
-				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteArmor")))
-					return;
-
-				if (treArmor.SelectedNode.Level == 1)
+				else
 				{
-					Armor objArmor = _objFunctions.FindArmor(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
-					if (objArmor == null)
+					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteArmor")))
 						return;
 
-					// Remove any Improvements created by the Armor and its children.
-					foreach (ArmorMod objMod in objArmor.ArmorMods)
-					{
-						// Remove the Cyberweapon created by the Mod if applicable.
-						if (objMod.WeaponID != Guid.Empty.ToString())
-						{
-							// Remove the Weapon from the TreeView.
-							TreeNode objRemoveNode = new TreeNode();
-							foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-							{
-								if (objWeaponNode.Tag.ToString() == objMod.WeaponID)
-									objRemoveNode = objWeaponNode;
-							}
-							treWeapons.Nodes.Remove(objRemoveNode);
-
-							// Remove the Weapon from the Character.
-							Weapon objRemoveWeapon = new Weapon(_objCharacter);
-							foreach (Weapon objWeapon in _objCharacter.Weapons)
-							{
-								if (objWeapon.InternalId == objMod.WeaponID)
-									objRemoveWeapon = objWeapon;
-							}
-							_objCharacter.Weapons.Remove(objRemoveWeapon);
-						}
-
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-					}
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
-
-					// Remove any Improvements created by the Armor's Gear.
-					foreach (Gear objGear in objArmor.Gear)
-						_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-
-					_objCharacter.Armor.Remove(objArmor);
-					treArmor.SelectedNode.Remove();
-				}
-				else if (treArmor.SelectedNode.Level == 2)
-				{
-					bool blnIsMod = false;
-					ArmorMod objMod = _objFunctions.FindArmorMod(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
-					if (objMod != null)
-						blnIsMod = true;
-
-					if (blnIsMod)
-					{
-						// Remove the Cyberweapon created by the Mod if applicable.
-						if (objMod.WeaponID != Guid.Empty.ToString())
-						{
-							// Remove the Weapon from the TreeView.
-							TreeNode objRemoveNode = new TreeNode();
-							foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-							{
-								if (objWeaponNode.Tag.ToString() == objMod.WeaponID)
-									objRemoveNode = objWeaponNode;
-							}
-							treWeapons.Nodes.Remove(objRemoveNode);
-
-							// Remove the Weapon from the Character.
-							Weapon objRemoveWeapon = new Weapon(_objCharacter);
-							foreach (Weapon objWeapon in _objCharacter.Weapons)
-							{
-								if (objWeapon.InternalId == objMod.WeaponID)
-									objRemoveWeapon = objWeapon;
-							}
-							_objCharacter.Weapons.Remove(objRemoveWeapon);
-						}
-
-						// Remove any Improvements created by the ArmorMod.
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-						objMod.Parent.ArmorMods.Remove(objMod);
-					}
-					else
-					{
-						Armor objSelectedArmor = new Armor(_objCharacter);
-						Gear objGear = _objFunctions.FindArmorGear(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor, out objSelectedArmor);
-						_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-						objSelectedArmor.Gear.Remove(objGear);
-					}
-					treArmor.SelectedNode.Remove();
-				}
-				else if (treArmor.SelectedNode.Level > 2)
-				{
-					Armor objSelectedArmor = new Armor(_objCharacter);
-					Gear objGear = _objFunctions.FindArmorGear(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor, out objSelectedArmor);
-					objGear.Parent.Children.Remove(objGear);
-					_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-					objSelectedArmor.Gear.Remove(objGear);
-					treArmor.SelectedNode.Remove();
+					_objFunctions.ShowRemoval(_objRemover.RemoveArmor(treArmor.SelectedNode.Tag.ToString()), treArmor, treWeapons);
 				}
 				UpdateCharacterInfo();
 				RefreshSelectedArmor();
@@ -5199,157 +4976,16 @@ namespace Chummer
 					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteWeaponLocation")))
 						return;
 
-					// Move all of the child nodes in the current parent to the Selected Weapons parent node.
-					foreach (TreeNode objNode in treWeapons.SelectedNode.Nodes)
-					{
-						Weapon objWeapon = new Weapon(_objCharacter);
-						objWeapon = _objFunctions.FindWeapon(objNode.Tag.ToString(), _objCharacter.Weapons);
-
-						// Change the Location for the Weapon.
-						objWeapon.Location = "";
-					}
-
-					List<TreeNode> lstMoveNodes = new List<TreeNode>();
-					foreach (TreeNode objNode in treWeapons.SelectedNode.Nodes)
-						lstMoveNodes.Add(objNode);
-
-					foreach (TreeNode objNode in lstMoveNodes)
-					{
-						treWeapons.SelectedNode.Nodes.Remove(objNode);
-						treWeapons.Nodes[0].Nodes.Add(objNode);
-					}
-
-					// Remove the Weapon Location from the character, then remove the selected node.
-					_objCharacter.WeaponLocations.Remove(treWeapons.SelectedNode.Text);
-					treWeapons.SelectedNode.Remove();
+					_objRemover.RemoveWeaponLocation(treWeapons.SelectedNode.Text);
+					_objFunctions.DissolveLocation(treWeapons.SelectedNode, treWeapons.Nodes[0]);
 				}
-
-				if (treWeapons.SelectedNode.Level > 0)
+				else
 				{
 					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteWeapon")))
 						return;
 
-					if (treWeapons.SelectedNode.Level == 1)
-					{
-						// Locate the Weapon that is selected in the tree.
-						Weapon objWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
-
-						// Cyberweapons cannot be removed through here and must be done by removing the piece of Cyberware.
-						if (objWeapon.Category.StartsWith("Cyberware"))
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotRemoveCyberweapon"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveCyberweapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-						if (objWeapon.Category == "Gear")
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotRemoveGearWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveGearWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-						if (objWeapon.Category.StartsWith("Quality"))
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotRemoveQualityWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveQualityWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-
-						foreach (WeaponAccessory objDelAccessory in objWeapon.WeaponAccessories)
-						{
-							foreach (Gear objGear in objDelAccessory.Gear)
-								_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-						}
-						if (objWeapon.UnderbarrelWeapons.Count > 0)
-						{
-							foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-							{
-								foreach (WeaponAccessory objDelAccessory in objUnderbarrelWeapon.WeaponAccessories)
-								{
-									foreach (Gear objGear in objDelAccessory.Gear)
-										_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-								}
-							}
-						}
-
-						_objCharacter.Weapons.Remove(objWeapon);
-						treWeapons.SelectedNode.Remove();
-					}
-					else
-					{
-						bool blnAccessory = false;
-						// Locate the selected Underbarrel Weapon if applicable.
-						foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-						{
-							if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-							{
-								foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-								{
-									if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-									{
-										objCharacterWeapon.UnderbarrelWeapons.Remove(objUnderbarrelWeapon);
-										treWeapons.SelectedNode.Remove();
-										return;
-									}
-								}
-							}
-						}
-
-						Weapon objWeapon = new Weapon(_objCharacter);
-						// Locate the Weapon that is selected in the tree.
-						foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-						{
-							if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Parent.Tag.ToString())
-							{
-								objWeapon = objCharacterWeapon;
-								break;
-							}
-							if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-							{
-								foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-								{
-									if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Parent.Tag.ToString())
-									{
-										objWeapon = objUnderbarrelWeapon;
-										break;
-									}
-								}
-							}
-						}
-
-						// Locate the Accessory that is selected in the tree.
-						WeaponAccessory objAccessory = _objFunctions.FindWeaponAccessory(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
-						if (objAccessory != null)
-						{
-							foreach (Gear objGear in objAccessory.Gear)
-								_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-							objWeapon.WeaponAccessories.Remove(objAccessory);
-							treWeapons.SelectedNode.Remove();
-							blnAccessory = true;
-						}
-
-						if (!blnAccessory)
-						{
-							// Locate the Mod that is selected in the tree.
-							bool blnMod = false;
-							WeaponMod objMod = _objFunctions.FindWeaponMod(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
-							if (objMod != null)
-								blnMod = true;
-
-							if (blnMod)
-							{
-								objWeapon.WeaponMods.Remove(objMod);
-								treWeapons.SelectedNode.Remove();
-							}
-							else
-							{
-								// Find the selected Gear.
-								Gear objGear = _objFunctions.FindWeaponGear(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons, out objAccessory);
-								_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-								if (objGear.Parent == null)
-									objAccessory.Gear.Remove(objGear);
-								else
-									objGear.Parent.Children.Remove(objGear);
-								treWeapons.SelectedNode.Remove();
-							}
-						}
-					}
+					if (!_objFunctions.ShowRemoval(_objRemover.RemoveWeapon(treWeapons.SelectedNode.Tag.ToString()), treWeapons, treWeapons))
+						return;
 				}
 				UpdateCharacterInfo();
 				RefreshSelectedWeapon();
@@ -5441,48 +5077,15 @@ namespace Chummer
 					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteGearLocation")))
 						return;
 
-					// Move all of the child nodes in the current parent to the Selected Gear parent node.
-					foreach (TreeNode objNode in treGear.SelectedNode.Nodes)
-					{
-						Gear objGear = new Gear(_objCharacter);
-						objGear = _objFunctions.FindGear(objNode.Tag.ToString(), _objCharacter.Gear);
-
-						// Change the Location for the Gear.
-						objGear.Location = "";
-					}
-
-					List<TreeNode> lstMoveNodes = new List<TreeNode>();
-					foreach (TreeNode objNode in treGear.SelectedNode.Nodes)
-						lstMoveNodes.Add(objNode);
-
-					foreach (TreeNode objNode in lstMoveNodes)
-					{
-						treGear.SelectedNode.Nodes.Remove(objNode);
-						treGear.Nodes[0].Nodes.Add(objNode);
-					}
-
-					// Remove the Location from the character, then remove the selected node.
-					_objCharacter.Locations.Remove(treGear.SelectedNode.Text);
-					treGear.SelectedNode.Remove();
+					_objRemover.RemoveGearLocation(treGear.SelectedNode.Text);
+					_objFunctions.DissolveLocation(treGear.SelectedNode, treGear.Nodes[0]);
 				}
-				if (treGear.SelectedNode.Level > 0)
+				else
 				{
 					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteGear")))
 						return;
 
-					Gear objGear = new Gear(_objCharacter);
-					objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-					Gear objParent = new Gear(_objCharacter);
-					objParent = _objFunctions.FindGear(treGear.SelectedNode.Parent.Tag.ToString(), _objCharacter.Gear);
-
-					_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-
-					_objCharacter.Gear.Remove(objGear);
-					treGear.SelectedNode.Remove();
-
-					// If the Parent is populated, remove the item from its Parent.
-					if (objParent != null)
-						objParent.Children.Remove(objGear);
+					_objFunctions.ShowRemoval(_objRemover.RemoveGear(treGear.SelectedNode.Tag.ToString()), treGear, treWeapons);
 				}
 				_objController.PopulateFocusList(treFoci);
 				UpdateCharacterInfo();
@@ -5549,37 +5152,29 @@ namespace Chummer
 				return;
 			}
 
-			if (treVehicles.SelectedNode.Level != 2)
+			string strId = treVehicles.SelectedNode.Tag.ToString();
+			if (_objFunctions.ShowRefusal(_objRemover.RefusalFor(strId)))
+				return;
+
+			// Anything else has an InternalId for its Tag. After a renaming, only the text is right.
+			Vehicle objFoundVehicle = _objFunctions.FindVehicle(treVehicles.SelectedNode.Parent.Tag.ToString(), _objCharacter.Vehicles);
+			Guid guiItem;
+			if (objFoundVehicle != null && !Guid.TryParse(strId, out guiItem))
+			{
+				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicleLocation")))
+					return;
+
+				_objRemover.RemoveVehicleLocation(treVehicles.SelectedNode.Text, objFoundVehicle);
+				_objFunctions.DissolveLocation(treVehicles.SelectedNode, treVehicles.SelectedNode.Parent);
+			}
+			else
 			{
 				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicle")))
 					return;
-			}
 
-			if (treVehicles.SelectedNode.Level == 1)
-			{
-				// Locate the Vehicle that is selected in the tree.
-				Vehicle objVehicle = _objFunctions.FindVehicle(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles);
-
-				// Remove any Gear Improvements from the character (primarily those provided by an Emotitoy).
-				foreach (Gear objGear in objVehicle.Gear)
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-
-				_objCharacter.Vehicles.Remove(objVehicle);
-				treVehicles.SelectedNode.Remove();
-			}
-			else if (treVehicles.SelectedNode.Level == 2)
-			{
-				bool blnFound = false;
-				// Locate the VehicleMod that is selected in the tree.
-				Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-				VehicleMod objMod = _objFunctions.FindVehicleMod(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
+				VehicleMod objMod = _objFunctions.FindVehicleMod(strId, _objCharacter.Vehicles, out objFoundVehicle);
 				if (objMod != null)
 				{
-					blnFound = true;
-
-					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicle")))
-						return;
-
 					// Check for Improved Sensor bonus.
 					if (objMod.Bonus != null)
 					{
@@ -5616,298 +5211,9 @@ namespace Chummer
 						objFoundVehicle.Mods.Add(objRetrofit);
 						treVehicles.SelectedNode.Parent.Nodes.Add(objTreeNode);
 					}
-
-					objFoundVehicle.Mods.Remove(objMod);
-					treVehicles.SelectedNode.Remove();
 				}
 
-				if (!blnFound)
-				{
-					// Locate the Sensor or Ammunition that is selected in the tree.
-					foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-					{
-						foreach (Gear objGear in objCharacterVehicle.Gear)
-						{
-							if (objGear.InternalId == treVehicles.SelectedNode.Tag.ToString())
-							{
-								if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicle")))
-									return;
-
-								_objFunctions.DeleteVehicleGear(objGear, treVehicles, objCharacterVehicle);
-								objCharacterVehicle.Gear.Remove(objGear);
-								treVehicles.SelectedNode.Remove();
-								blnFound = true;
-								break;
-							}
-						}
-					}
-				}
-
-				if (!blnFound)
-				{
-					// Locate the Weapon that is selected in the tree.
-					foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-					{
-						foreach (Weapon objWeapon in objCharacterVehicle.Weapons)
-						{
-							if (objWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-							{
-								blnFound = true;
-								MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotRemoveGearWeaponVehicle"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveGearWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-								break;
-							}
-						}
-					}
-				}
-
-				if (!blnFound)
-				{
-					// This must be a Location, so find it.
-					TreeNode objVehicleNode = treVehicles.SelectedNode.Parent;
-					Vehicle objVehicle = _objFunctions.FindVehicle(objVehicleNode.Tag.ToString(), _objCharacter.Vehicles);
-
-					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicleLocation")))
-						return;
-
-					// Change the Location of the Gear.
-					foreach (Gear objGear in objVehicle.Gear)
-					{
-						if (objGear.Location == treVehicles.SelectedNode.Text)
-							objGear.Location = "";
-					}
-
-					// Move all of the child nodes in the current parent to the Vehicle.
-					List<TreeNode> lstMoveNodes = new List<TreeNode>();
-					foreach (TreeNode objNode in treVehicles.SelectedNode.Nodes)
-						lstMoveNodes.Add(objNode);
-
-					foreach (TreeNode objNode in lstMoveNodes)
-					{
-						treVehicles.SelectedNode.Nodes.Remove(objNode);
-						objVehicleNode.Nodes.Add(objNode);
-					}
-
-					// Remove the Location from the Vehicle, then remove the selected node.
-					objVehicle.Locations.Remove(treVehicles.SelectedNode.Text);
-					treVehicles.SelectedNode.Remove();
-				}
-			}
-			else if (treVehicles.SelectedNode.Level == 3)
-			{
-				bool blnFound = false;
-				// Locate the selected VehicleWeapon that is selected in the tree.
-				foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-				{
-					foreach (VehicleMod objMod in objCharacterVehicle.Mods)
-					{
-						foreach (Weapon objWeapon in objMod.Weapons)
-						{
-							if (objWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-							{
-								objMod.Weapons.Remove(objWeapon);
-								treVehicles.SelectedNode.Remove();
-								blnFound = true;
-								break;
-							}
-						}
-					}
-				}
-
-				if (!blnFound)
-				{
-					// Locate the selected Sensor Plugin.
-					// Locate the Sensor that is selected in the tree.
-					Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-					Gear objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-					if (objGear != null)
-					{
-						blnFound = true;
-						_objFunctions.TakeOutOfVehicle(objGear, objFoundVehicle);
-						treVehicles.SelectedNode.Remove();
-
-						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
-					}
-				}
-
-				if (!blnFound)
-				{
-					// Locate the selected Cyberware.
-					foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-					{
-						foreach (VehicleMod objMod in objCharacterVehicle.Mods)
-						{
-							foreach (Cyberware objCyberware in objMod.Cyberware)
-							{
-								if (objCyberware.InternalId == treVehicles.SelectedNode.Tag.ToString())
-								{
-									// Remove the Cyberweapon created by the Cyberware if applicable.
-									if (objCyberware.WeaponID != Guid.Empty.ToString())
-									{
-										// Remove the Weapon from the TreeView.
-										TreeNode objRemoveNode = new TreeNode();
-										foreach (TreeNode objWeaponNode in treVehicles.SelectedNode.Parent.Parent.Nodes)
-										{
-											if (objWeaponNode.Tag.ToString() == objCyberware.WeaponID)
-												objRemoveNode = objWeaponNode;
-										}
-										treWeapons.Nodes.Remove(objRemoveNode);
-
-										// Remove the Weapon from the Vehicle.
-										Weapon objRemoveWeapon = new Weapon(_objCharacter);
-										foreach (Weapon objWeapon in objCharacterVehicle.Weapons)
-										{
-											if (objWeapon.InternalId == objCyberware.WeaponID)
-												objRemoveWeapon = objWeapon;
-										}
-										objCharacterVehicle.Weapons.Remove(objRemoveWeapon);
-									}
-
-									objMod.Cyberware.Remove(objCyberware);
-									treVehicles.SelectedNode.Remove();
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
-			else if (treVehicles.SelectedNode.Level == 4)
-			{
-				bool blnFound = false;
-				// Locate the selected WeaponAccessory or VehicleWeaponMod that is selected in the tree.
-				foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-				{
-					foreach (VehicleMod objMod in objCharacterVehicle.Mods)
-					{
-						foreach (Weapon objWeapon in objMod.Weapons)
-						{
-							foreach (WeaponAccessory objAccessory in objWeapon.WeaponAccessories)
-							{
-								if (objAccessory.InternalId == treVehicles.SelectedNode.Tag.ToString())
-								{
-									objWeapon.WeaponAccessories.Remove(objAccessory);
-									treVehicles.SelectedNode.Remove();
-									blnFound = true;
-									break;
-								}
-							}
-							if (!blnFound)
-							{
-								foreach (WeaponMod objWeaponMod in objWeapon.WeaponMods)
-								{
-									if (objWeaponMod.InternalId == treVehicles.SelectedNode.Tag.ToString())
-									{
-										objWeapon.WeaponMods.Remove(objWeaponMod);
-										treVehicles.SelectedNode.Remove();
-										blnFound = true;
-										break;
-									}
-								}
-							}
-							if (!blnFound)
-							{
-								// Remove the Underbarrel Weapon if the selected item it is one.
-								if (objWeapon.UnderbarrelWeapons.Count > 0)
-								{
-									foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-									{
-										if (objUnderbarrelWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-										{
-											objWeapon.UnderbarrelWeapons.Remove(objUnderbarrelWeapon);
-											treVehicles.SelectedNode.Remove();
-											break;
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-
-				if (!blnFound)
-				{
-					// Locate the selected Sensor Plugin.
-					// Locate the Sensor that is selected in the tree.
-					Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-					Gear objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-					if (objGear != null)
-					{
-						blnFound = true;
-						_objFunctions.TakeOutOfVehicle(objGear, objFoundVehicle);
-						treVehicles.SelectedNode.Remove();
-
-						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
-					}
-				}
-			}
-			else if (treVehicles.SelectedNode.Level == 5)
-			{
-				// Locate the selected WeaponAccessory or VehicleWeaponMod that is selected in the tree.
-				bool blnFound = false;
-				foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-				{
-					foreach (VehicleMod objMod in objCharacterVehicle.Mods)
-					{
-						foreach (Weapon objWeapon in objMod.Weapons)
-						{
-							if (objWeapon.UnderbarrelWeapons.Count > 0)
-							{
-								foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-								{
-									foreach (WeaponAccessory objAccessory in objUnderbarrelWeapon.WeaponAccessories)
-									{
-										if (objAccessory.InternalId == treVehicles.SelectedNode.Tag.ToString())
-										{
-											objUnderbarrelWeapon.WeaponAccessories.Remove(objAccessory);
-											treVehicles.SelectedNode.Remove();
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-									{
-										foreach (WeaponMod objWeaponMod in objUnderbarrelWeapon.WeaponMods)
-										{
-											if (objWeaponMod.InternalId == treVehicles.SelectedNode.Tag.ToString())
-											{
-												objUnderbarrelWeapon.WeaponMods.Remove(objWeaponMod);
-												treVehicles.SelectedNode.Remove();
-												blnFound = true;
-												break;
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-
-				if (!blnFound)
-				{
-					Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-					Gear objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-					if (objGear != null)
-					{
-						blnFound = true;
-						_objFunctions.TakeOutOfVehicle(objGear, objFoundVehicle);
-						treVehicles.SelectedNode.Remove();
-
-						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
-					}
-				}
-			}
-			else if (treVehicles.SelectedNode.Level > 5)
-			{
-				Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-				Gear objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-				if (objGear != null)
-				{
-					_objFunctions.TakeOutOfVehicle(objGear, objFoundVehicle);
-					treVehicles.SelectedNode.Remove();
-
-					_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
-				}
+				_objFunctions.ShowRemoval(_objRemover.RemoveVehicle(strId), treVehicles, treVehicles);
 			}
 
 			UpdateCharacterInfo();
@@ -5957,65 +5263,14 @@ namespace Chummer
 		{
 			try
 			{
-				if (treMartialArts.SelectedNode.Level == 0)
+				if (!_objFunctions.DeleteMartialArt(treMartialArts, _objImprovementManager))
 					return;
 
-				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteMartialArt")))
-					return;
+				CalculateBP();
+				UpdateCharacterInfo();
 
-				if (treMartialArts.SelectedNode.Level == 1)
-				{
-					if (treMartialArts.SelectedNode.Parent == treMartialArts.Nodes[0])
-					{
-						// Characters may only have 2 Maneuvers per Martial Art Rating (start at -2 since we're potentially removing one).
-						int intTotalRating = -2;
-						foreach (MartialArt objCharacterMartialArt in _objCharacter.MartialArts)
-							intTotalRating += objCharacterMartialArt.Rating * 2;
-
-						if (treMartialArts.Nodes[1].Nodes.Count > intTotalRating && !_objCharacter.IgnoreRules)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-
-						// Delete the selected Martial Art.
-						MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
-
-						_objFunctions.DeleteMartialArt(objMartialArt, _objImprovementManager);
-						treMartialArts.SelectedNode.Remove();
-					}
-					else
-					{
-						// Delete the selected Martial Art Maenuver.
-						MartialArtManeuver objManeuver = _objFunctions.FindMartialArtManeuver(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArtManeuvers);
-
-						_objCharacter.MartialArtManeuvers.Remove(objManeuver);
-						treMartialArts.SelectedNode.Remove();
-					}
-
-					CalculateBP();
-					UpdateCharacterInfo();
-
-					_blnIsDirty = true;
-					UpdateWindowTitle();
-				}
-				if (treMartialArts.SelectedNode.Level == 2)
-				{
-					// Find the selected Advantage object.
-					MartialArt objSelectedMartialArt = new MartialArt(_objCharacter);
-					MartialArtAdvantage objSelectedAdvantage = _objFunctions.FindMartialArtAdvantage(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts, out objSelectedMartialArt);
-
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objSelectedAdvantage.InternalId);
-					treMartialArts.SelectedNode.Remove();
-
-					objSelectedMartialArt.Advantages.Remove(objSelectedAdvantage);
-
-					CalculateBP();
-					UpdateCharacterInfo();
-
-					_blnIsDirty = true;
-					UpdateWindowTitle();
-				}
+				_blnIsDirty = true;
+				UpdateWindowTitle();
 			}
 			catch
 			{
