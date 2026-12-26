@@ -39,12 +39,14 @@ namespace Chummer
 			Cyberware objCyberware = _objFunctions.FindCyberware(strId, _objCharacter.Cyberware);
 			if (objCyberware != null)
 			{
-				string strText = objCyberware.SourceType == Improvement.ImprovementSource.Bioware ? "String_ExpenseSoldBioware" : "String_ExpenseSoldCyberware";
-				return Sell(_objRemover.RemoveCyberware, strId, dblShare, strText, objCyberware.DisplayNameShort, objCyberware.TotalCost);
+				string strText = objCyberware.SourceType == Improvement.ImprovementSource.Bioware
+					? LanguageManager.Instance.GetString("String_ExpenseSoldBioware")
+					: LanguageManager.Instance.GetString("String_ExpenseSoldCyberware");
+				return Sell(_objRemover.RemoveCyberware, strId, dblShare, strText + " " + objCyberware.DisplayNameShort, objCyberware.TotalCost);
 			}
 
 			Gear objGear = _objFunctions.FindCyberwareGear(strId, _objCharacter.Cyberware, out objCyberware);
-			return Sell(_objRemover.RemoveCyberware, strId, dblShare, "String_ExpenseSoldCyberwareGear", objGear.DisplayNameShort, objGear.TotalCost);
+			return Sell(_objRemover.RemoveCyberware, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldCyberwareGear") + " " + objGear.DisplayNameShort, objGear.TotalCost);
 		}
 
 		/// <summary>
@@ -55,15 +57,15 @@ namespace Chummer
 		{
 			Armor objArmor = _objFunctions.FindArmor(strId, _objCharacter.Armor);
 			if (objArmor != null)
-				return Sell(_objRemover.RemoveArmor, strId, dblShare, "String_ExpenseSoldArmor", objArmor.DisplayNameShort, objArmor.TotalCost);
+				return Sell(_objRemover.RemoveArmor, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldArmor") + " " + objArmor.DisplayNameShort, objArmor.TotalCost);
 
 			ArmorMod objMod = _objFunctions.FindArmorMod(strId, _objCharacter.Armor);
 			if (objMod != null)
-				return Sell(_objRemover.RemoveArmor, strId, dblShare, "String_ExpenseSoldArmorMod", objMod.DisplayNameShort,
+				return Sell(_objRemover.RemoveArmor, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldArmorMod") + " " + objMod.DisplayNameShort,
 					objMod.Parent.TotalCost, () => objMod.Parent.TotalCost);
 
 			Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out objArmor);
-			return Sell(_objRemover.RemoveArmor, strId, dblShare, "String_ExpenseSoldArmorGear", objGear.DisplayNameShort,
+			return Sell(_objRemover.RemoveArmor, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldArmorGear") + " " + objGear.DisplayNameShort,
 				objArmor.TotalCost, () => objArmor.TotalCost);
 		}
 
@@ -75,21 +77,21 @@ namespace Chummer
 		{
 			Weapon objCarried = _objCharacter.Weapons.Find(objWeapon => objWeapon.InternalId == strId);
 			if (objCarried != null)
-				return Sell(_objRemover.RemoveWeapon, strId, dblShare, "String_ExpenseSoldWeapon", objCarried.DisplayNameShort, objCarried.TotalCost);
+				return Sell(_objRemover.RemoveWeapon, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldWeapon") + " " + objCarried.DisplayNameShort, objCarried.TotalCost);
 
 			WeaponAccessory objAccessory = _objFunctions.FindWeaponAccessory(strId, _objCharacter.Weapons);
 			if (objAccessory != null)
-				return SellWeaponPart(strId, dblShare, "String_ExpenseSoldWeaponAccessory", objAccessory.DisplayNameShort);
+				return SellWeaponPart(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldWeaponAccessory") + " " + objAccessory.DisplayNameShort);
 			WeaponMod objMod = _objFunctions.FindWeaponMod(strId, _objCharacter.Weapons);
 			if (objMod != null)
-				return SellWeaponPart(strId, dblShare, "String_ExpenseSoldWeaponMod", objMod.DisplayNameShort);
+				return SellWeaponPart(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldWeaponMod") + " " + objMod.DisplayNameShort);
 			Weapon objUnderbarrel = _objFunctions.FindWeapon(strId, _objCharacter.Weapons);
 			if (objUnderbarrel != null)
-				return SellWeaponPart(strId, dblShare, "String_ExpenseSoldWeapon", objUnderbarrel.DisplayNameShort);
+				return SellWeaponPart(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldWeapon") + " " + objUnderbarrel.DisplayNameShort);
 
 			// Last, because FindWeaponGear can return an empty Gear when it finds nothing.
 			Gear objGear = _objFunctions.FindWeaponGear(strId, _objCharacter.Weapons, out objAccessory);
-			return Sell(_objRemover.RemoveWeapon, strId, dblShare, "String_ExpenseSoldWeaponGear", objGear.DisplayNameShort, objGear.TotalCost);
+			return Sell(_objRemover.RemoveWeapon, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldWeaponGear") + " " + objGear.DisplayNameShort, objGear.TotalCost);
 		}
 
 		/// <summary>
@@ -99,7 +101,7 @@ namespace Chummer
 		public EquipmentRemoval SellGear(string strId, double dblShare)
 		{
 			Gear objGear = _objFunctions.FindGear(strId, _objCharacter.Gear);
-			return Sell(_objRemover.RemoveGear, strId, dblShare, "String_ExpenseSoldGear", objGear.DisplayNameShort, objGear.TotalCost);
+			return Sell(_objRemover.RemoveGear, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldGear") + " " + objGear.DisplayNameShort, objGear.TotalCost);
 		}
 
 		/// <summary>
@@ -110,30 +112,30 @@ namespace Chummer
 		{
 			Vehicle objVehicle = _objFunctions.FindVehicle(strId, _objCharacter.Vehicles);
 			if (objVehicle != null)
-				return SellFromVehicles(strId, dblShare, "String_ExpenseSoldVehicle", objVehicle.DisplayNameShort);
+				return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicle") + " " + objVehicle.DisplayNameShort);
 			VehicleMod objMod = _objFunctions.FindVehicleMod(strId, _objCharacter.Vehicles, out objVehicle);
 			if (objMod != null)
-				return SellFromVehicles(strId, dblShare, "String_ExpenseSoldVehicleMod", objMod.DisplayNameShort);
+				return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicleMod") + " " + objMod.DisplayNameShort);
 			Gear objGear = _objFunctions.FindVehicleGear(strId, _objCharacter.Vehicles, out objVehicle);
 			if (objGear != null)
-				return SellFromVehicles(strId, dblShare, "String_ExpenseSoldVehicleGear", objGear.DisplayNameShort);
+				return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicleGear") + " " + objGear.DisplayNameShort);
 			WeaponAccessory objAccessory = _objFunctions.FindVehicleWeaponAccessory(strId, _objCharacter.Vehicles);
 			if (objAccessory != null)
-				return SellFromVehicles(strId, dblShare, "String_ExpenseSoldVehicleWeaponAccessory", objAccessory.DisplayNameShort);
+				return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicleWeaponAccessory") + " " + objAccessory.DisplayNameShort);
 			WeaponMod objWeaponMod = _objFunctions.FindVehicleWeaponMod(strId, _objCharacter.Vehicles);
 			if (objWeaponMod != null)
-				return SellFromVehicles(strId, dblShare, "String_ExpenseSoldVehicleWeaponMod", objWeaponMod.DisplayNameShort);
+				return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicleWeaponMod") + " " + objWeaponMod.DisplayNameShort);
 			Weapon objWeapon = _objFunctions.FindVehicleWeapon(strId, _objCharacter.Vehicles, out objVehicle);
 			if (objWeapon != null)
-				return SellFromVehicles(strId, dblShare, "String_ExpenseSoldVehicleWeapon", objWeapon.DisplayNameShort);
+				return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicleWeapon") + " " + objWeapon.DisplayNameShort);
 
 			Cyberware objCyberware = _objFunctions.FindVehicleCyberware(strId, _objCharacter.Vehicles);
-			return SellFromVehicles(strId, dblShare, "String_ExpenseSoldVehicleCyberware", objCyberware.DisplayNameShort);
+			return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicleCyberware") + " " + objCyberware.DisplayNameShort);
 		}
 
-		private EquipmentRemoval SellFromVehicles(string strId, double dblShare, string strText, string strName)
+		private EquipmentRemoval SellFromVehicles(string strId, double dblShare, string strReason)
 		{
-			return Sell(_objRemover.RemoveVehicle, strId, dblShare, strText, strName, WorthOfVehicles(), WorthOfVehicles);
+			return Sell(_objRemover.RemoveVehicle, strId, dblShare, strReason, WorthOfVehicles(), WorthOfVehicles);
 		}
 
 		private int WorthOfVehicles()
@@ -149,18 +151,18 @@ namespace Chummer
 			return lstBrought.Sum(objWeapon => objWeapon.TotalCost - objWeapon.OwnCost);
 		}
 
-		private EquipmentRemoval SellWeaponPart(string strId, double dblShare, string strText, string strName)
+		private EquipmentRemoval SellWeaponPart(string strId, double dblShare, string strReason)
 		{
 			Weapon objHolder = CommonFunctions.WithUnderbarrels(_objCharacter.Weapons).First(objWeapon =>
 				objWeapon.WeaponAccessories.Any(objPart => objPart.InternalId == strId)
 				|| objWeapon.WeaponMods.Any(objPart => objPart.InternalId == strId)
 				|| objWeapon.UnderbarrelWeapons.Any(objPart => objPart.InternalId == strId));
-			return Sell(_objRemover.RemoveWeapon, strId, dblShare, strText, strName, objHolder.TotalCost, () => objHolder.TotalCost);
+			return Sell(_objRemover.RemoveWeapon, strId, dblShare, strReason, objHolder.TotalCost, () => objHolder.TotalCost);
 		}
 
 		/// <param name="intWorth">Worth of the item, or of what holds it.</param>
 		/// <param name="funcLeft">Worth of the holder without the item, null if the item was measured itself.</param>
-		private EquipmentRemoval Sell(Func<string, EquipmentRemoval> funcRemove, string strId, double dblShare, string strText, string strName, int intWorth,
+		private EquipmentRemoval Sell(Func<string, EquipmentRemoval> funcRemove, string strId, double dblShare, string strReason, int intWorth,
 			Func<int> funcLeft = null)
 		{
 			RemovalRefusal enmRefusal = RefusalFor(strId);
@@ -172,7 +174,7 @@ namespace Chummer
 			intWorth += WorthOfParts(lstCarried.Except(_objCharacter.Weapons).Where(objWeapon => objWeapon.InternalId != strId));
 			int intAmount = Convert.ToInt32((intWorth - (funcLeft == null ? 0 : funcLeft())) * dblShare);
 			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intAmount, LanguageManager.Instance.GetString(strText) + " " + strName, ExpenseType.Nuyen, DateTime.Now);
+			objExpense.Create(intAmount, strReason, ExpenseType.Nuyen, DateTime.Now);
 			_objCharacter.ExpenseEntries.Add(objExpense);
 			_objCharacter.Nuyen += intAmount;
 			return objRemoval;
