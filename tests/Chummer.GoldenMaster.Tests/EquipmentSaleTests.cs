@@ -25,10 +25,10 @@ namespace Chummer.GoldenMaster.Tests
 		// - a second entry, or an entry that names another item, is one too
 		private static readonly Dictionary<string, string> PinnedSales = new Dictionary<string, string>
 		{
-			{ "ware", "Sold Cyberware ware; does not pay ./part/gun/scope, ./part/gun/scope/gear; leaves the bonus of ./part/chip, ./part/gun/scope/gear, ./chip, ./chip/sub; leaves ./part/chip/gun, ./part/gun/scope/gear/gun, ./chip/gun, ./chip/sub/gun" },
+			{ "ware", "Sold Cyberware ware; does not pay ./part/gun/scope, ./part/gun/scope/gear" },
 			{ "ware/chip", "Sold Cyberwear Gear ware/chip" },
 			{ "ware/chip/sub", "Sold Cyberwear Gear ware/chip/sub" },
-			{ "ware/part", "Sold Cyberware ware/part; does not pay ./gun/scope, ./gun/scope/gear; leaves the bonus of ./chip, ./gun/scope/gear; leaves ./chip/gun, ./gun/scope/gear/gun" },
+			{ "ware/part", "Sold Cyberware ware/part; does not pay ./gun/scope, ./gun/scope/gear" },
 			{ "ware/part/chip", "Sold Cyberwear Gear ware/part/chip" },
 			{ "ware/part/gun/scope", "Sold Weapon Accessory ware/part/gun/scope; asks 2 times; leaves the bonus of ./gear; leaves ./gear/gun; not a change" },
 			{ "ware/part/gun/scope/gear", "Sold Weapon Gear ware/part/gun/scope/gear" },

@@ -1,4 +1,5 @@
 Unreleased
+- in career mode, selling cyberware also removes the weapons and bonuses of the gear inside it, at any depth
 - in career mode, undoing a Nuyen expense now works for items in a location or an armor bundle; they stayed visible, and for an armor mod it crashed
 - in career mode, undoing the purchase of gear that is already gone no longer crashes
 - in career mode, undoing the purchase of armor or cyberware also removes the weapons and bonuses of its parts; a cyberware plugin no longer takes the weapon of another implant along

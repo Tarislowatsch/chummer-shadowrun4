@@ -24,6 +24,7 @@ namespace Chummer
 		private CharacterOptions _objOptions;
 		private FormFunctions _objFunctions;
 		private readonly EquipmentRemover _objRemover;
+		private readonly EquipmentSeller _objSeller;
 		private readonly PrintWindow _objPrintWindow;
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
@@ -53,6 +54,7 @@ namespace Chummer
 			_objPrintWindow = new PrintWindow(_objCharacter);
 			_objImprovementManager = new ImprovementManager(_objCharacter);
 			_objRemover = new EquipmentRemover(_objCharacter, _objImprovementManager);
+			_objSeller = new EquipmentSeller(_objCharacter, _objRemover);
 			_objController = new MainController(_objCharacter);
 			InitializeComponent();
 			CreateExpenseCharts();
@@ -9807,158 +9809,35 @@ namespace Chummer
 
 		private void tsCyberwareSell_Click(object sender, EventArgs e)
 		{
-			try
-			{
-				if (treCyberware.SelectedNode.Level > 0)
-				{
-					bool blnFound = false;
-					Cyberware objCyberware = new Cyberware(_objCharacter);
-					Cyberware objParent = new Cyberware(_objCharacter);
-					// Locate the piece of Cyberware that is selected in the tree.
-					foreach (Cyberware objCharacterCyberware in _objCharacter.Cyberware)
-					{
-						if (objCharacterCyberware.InternalId == treCyberware.SelectedNode.Tag.ToString())
-						{
-							objCyberware = objCharacterCyberware;
-							blnFound = true;
-							break;
-						}
-						foreach (Cyberware objChildCyberware in objCharacterCyberware.Children)
-						{
-							if (objChildCyberware.InternalId == treCyberware.SelectedNode.Tag.ToString())
-							{
-								objCyberware = objChildCyberware;
-								objParent = objCharacterCyberware;
-								blnFound = true;
-								break;
-							}
-						}
-					}
-
-					if (blnFound)
-					{
-						if (objCyberware.Capacity == "[*]" && treCyberware.SelectedNode.Level == 2)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotRemoveCyberware"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-
-						frmSellItem frmSell = new frmSellItem();
-						frmSell.ShowDialog(this);
-
-						if (frmSell.DialogResult == DialogResult.Cancel)
-							return;
-
-						// Create the Expense Log Entry for the sale.
-						int intAmount = Convert.ToInt32(Convert.ToDouble(objCyberware.TotalCost, GlobalOptions.Instance.CultureInfo) * frmSell.SellPercent);
-						ExpenseLogEntry objExpense = new ExpenseLogEntry();
-						string strEntry = "";
-						if (objCyberware.SourceType == Improvement.ImprovementSource.Cyberware)
-							strEntry = LanguageManager.Instance.GetString("String_ExpenseSoldCyberware");
-						else
-							strEntry = LanguageManager.Instance.GetString("String_ExpenseSoldBioware");
-						objExpense.Create(intAmount, strEntry + " " + objCyberware.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-						_objCharacter.ExpenseEntries.Add(objExpense);
-						_objCharacter.Nuyen += intAmount;
-
-						// Run through the Cyberware's child elements and remove any Improvements and Cyberweapons.
-						foreach (Cyberware objChildCyberware in objCyberware.Children)
-						{
-							_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objChildCyberware.InternalId);
-							if (objChildCyberware.WeaponID != Guid.Empty.ToString())
-							{
-								// Remove the Weapon from the TreeView.
-								TreeNode objRemoveNode = new TreeNode();
-								foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-								{
-									if (objWeaponNode.Tag.ToString() == objChildCyberware.WeaponID)
-										objRemoveNode = objWeaponNode;
-								}
-								treWeapons.Nodes.Remove(objRemoveNode);
-
-								// Remove the Weapon from the Character.
-								Weapon objRemoveWeapon = new Weapon(_objCharacter);
-								foreach (Weapon objWeapon in _objCharacter.Weapons)
-								{
-									if (objWeapon.InternalId == objChildCyberware.WeaponID)
-										objRemoveWeapon = objWeapon;
-								}
-								_objCharacter.Weapons.Remove(objRemoveWeapon);
-							}
-						}
-						// Remove the Children.
-						objCyberware.Children.Clear();
-
-						// Remove the Cyberweapon created by the Cyberware if applicable.
-						if (objCyberware.WeaponID != Guid.Empty.ToString())
-						{
-							// Remove the Weapon from the TreeView.
-							TreeNode objRemoveNode = new TreeNode();
-							foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-							{
-								if (objWeaponNode.Tag.ToString() == objCyberware.WeaponID)
-									objRemoveNode = objWeaponNode;
-							}
-							treWeapons.Nodes.Remove(objRemoveNode);
-
-							// Remove the Weapon from the Character.
-							Weapon objRemoveWeapon = new Weapon(_objCharacter);
-							foreach (Weapon objWeapon in _objCharacter.Weapons)
-							{
-								if (objWeapon.InternalId == objCyberware.WeaponID)
-									objRemoveWeapon = objWeapon;
-							}
-							_objCharacter.Weapons.Remove(objRemoveWeapon);
-						}
-
-						// Remove any Improvements created by the piece of Cyberware.
-						_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objCyberware.InternalId);
-						_objCharacter.Cyberware.Remove(objCyberware);
-
-						// Remove the item from the TreeView.
-						treCyberware.Nodes.Remove(treCyberware.SelectedNode);
-
-						// If the Parent is populated, remove the item from its Parent.
-						objParent.Children.Remove(objCyberware);
-					}
-					else
-					{
-						// Locate the selected piece of Gear.
-						Gear objGear = _objFunctions.FindCyberwareGear(treCyberware.SelectedNode.Tag.ToString(), _objCharacter.Cyberware, out objCyberware);
-
-						frmSellItem frmSell = new frmSellItem();
-						frmSell.ShowDialog(this);
-
-						if (frmSell.DialogResult == DialogResult.Cancel)
-							return;
-
-						// Create the Expense Log Entry for the sale.
-						int intAmount = Convert.ToInt32(Convert.ToDouble(objGear.TotalCost, GlobalOptions.Instance.CultureInfo) * frmSell.SellPercent);
-						ExpenseLogEntry objExpense = new ExpenseLogEntry();
-						string strEntry = LanguageManager.Instance.GetString("String_ExpenseSoldCyberwareGear");
-						objExpense.Create(intAmount, strEntry + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-						_objCharacter.ExpenseEntries.Add(objExpense);
-						_objCharacter.Nuyen += intAmount;
-
-						if (objGear.Parent == null)
-							objCyberware.Gear.Remove(objGear);
-						else
-							objGear.Parent.Children.Remove(objGear);
-
-						_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-						treCyberware.SelectedNode.Remove();
-					}
-
-					_blnIsDirty = true;
-					UpdateWindowTitle();
-				}
+			if (SellSelected(treCyberware, treWeapons, _objSeller.SellCyberware))
 				RefreshSelectedCyberware();
-			}
-			catch
-			{
-			}
+		}
 
+		/// <summary>
+		/// Sell the item selected in a TreeView once the user has chosen a percentage.
+		/// </summary>
+		/// <returns>Whether it was sold.</returns>
+		private bool SellSelected(TreeView treItems, TreeView treItemWeapons, Func<string, double, EquipmentRemoval> funcSell)
+		{
+			TreeNode objNode = treItems.SelectedNode;
+			Guid guiItem;
+			// Roots and locations have no InternalId for their Tag.
+			if (objNode?.Tag == null || !Guid.TryParse(objNode.Tag.ToString(), out guiItem))
+				return false;
+			string strId = objNode.Tag.ToString();
+			if (_objFunctions.ShowRefusal(_objSeller.RefusalFor(strId)))
+				return false;
+
+			frmSellItem frmSell = new frmSellItem();
+			frmSell.ShowDialog(this);
+			if (frmSell.DialogResult == DialogResult.Cancel)
+				return false;
+
+			_objFunctions.ShowRemoval(funcSell(strId, frmSell.SellPercent), treItems, treItemWeapons);
 			UpdateCharacterInfo();
+			_blnIsDirty = true;
+			UpdateWindowTitle();
+			return true;
 		}
 
 		private void tsArmorSell_Click(object sender, EventArgs e)
