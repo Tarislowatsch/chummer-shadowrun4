@@ -10744,7 +10744,7 @@ namespace Chummer
 
 						objGear.Parent.Children.Remove(objGear);
 						treVehicles.SelectedNode.Remove();
-						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
+						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle, _objImprovementManager);
 
 						// Create the Expense Log Entry for the sale.
 						int intAmount = Convert.ToInt32(Convert.ToDouble(intOriginal - objFoundVehicle.TotalCost, GlobalOptions.Instance.CultureInfo) * frmSell.SellPercent);
@@ -10842,7 +10842,7 @@ namespace Chummer
 
 						objGear.Parent.Children.Remove(objGear);
 						treVehicles.SelectedNode.Remove();
-						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
+						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle, _objImprovementManager);
 
 						// Create the Expense Log Entry for the sale.
 						int intAmount = Convert.ToInt32(Convert.ToDouble(intOriginal - objFoundVehicle.TotalCost, GlobalOptions.Instance.CultureInfo) * frmSell.SellPercent);
@@ -10871,7 +10871,7 @@ namespace Chummer
 
 						objGear.Parent.Children.Remove(objGear);
 						treVehicles.SelectedNode.Remove();
-						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
+						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle, _objImprovementManager);
 
 						// Create the Expense Log Entry for the sale.
 						int intAmount = Convert.ToInt32(Convert.ToDouble(intOriginal - objFoundVehicle.TotalCost, GlobalOptions.Instance.CultureInfo) * frmSell.SellPercent);

@@ -101,7 +101,7 @@ namespace Chummer.GoldenMaster.Tests
 			root.Nodes[1].Nodes.AddRange(new[] { Node("child weapon"), Node("mod"), Node("gear weapon") });
 			TreeView tree = Tree(root);
 
-			_functions.DeleteVehicleGear(gear, tree, vehicle);
+			_functions.DeleteVehicleGear(gear, tree, vehicle, _improvements);
 
 			Assert.Equal(new[] { "other weapon" }, WeaponNames(vehicle.Weapons));
 			Assert.Equal(new[] { "carried weapon" }, WeaponNames(_character.Weapons));
@@ -122,7 +122,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { "child weapon", "carried weapon" },
 				_functions.DeleteGear(carried, _improvements).Select(id => _names[id]));
 			Assert.Equal(new[] { "part weapon", "stowed weapon" },
-				_functions.DeleteVehicleGear(stowed, vehicle).Select(id => _names[id]));
+				_functions.DeleteVehicleGear(stowed, vehicle, _improvements).Select(id => _names[id]));
 		}
 
 		// With weapons given, the gear brings one named after it.

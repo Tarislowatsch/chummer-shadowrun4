@@ -207,9 +207,10 @@ namespace Chummer
 		/// <param name="objGear">Gear to delete.</param>
 		/// <param name="treVehicles">TreeView that holds the list of Vehicles.</param>
 		/// <param name="objVehicle">Vehicle to remove items from.</param>
-		public void DeleteVehicleGear(Gear objGear, TreeView treVehicles, Vehicle objVehicle)
+		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
+		public void DeleteVehicleGear(Gear objGear, TreeView treVehicles, Vehicle objVehicle, ImprovementManager objImprovementManager)
 		{
-			RemoveNodes(DeleteVehicleGear(objGear, objVehicle), treVehicles);
+			RemoveNodes(DeleteVehicleGear(objGear, objVehicle, objImprovementManager), treVehicles);
 		}
 
 		/// <summary>

@@ -131,18 +131,16 @@ namespace Chummer
 				Vehicle objVehicle = _objFunctions.FindVehicle(strId, _objCharacter.Vehicles);
 				if (objVehicle != null)
 				{
-					// Only a few pieces of Gear give a bonus from inside a Vehicle, such as an Emotitoy.
-					foreach (Gear objPart in objVehicle.Gear)
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objPart.InternalId);
 					_objCharacter.Vehicles.Remove(objVehicle);
-					return new string[0];
+					return objVehicle.Gear.Concat(CommonFunctions.GearOf(CommonFunctions.WeaponsOf(objVehicle))).ToList()
+						.SelectMany(objPart => _objFunctions.DeleteVehicleGear(objPart, objVehicle, _objImprovementManager));
 				}
 
 				Gear objGear = _objFunctions.FindVehicleGear(strId, _objCharacter.Vehicles, out objVehicle);
 				if (objGear != null)
 				{
 					_objFunctions.TakeOutOfVehicle(objGear, objVehicle);
-					return _objFunctions.DeleteVehicleGear(objGear, objVehicle);
+					return _objFunctions.DeleteVehicleGear(objGear, objVehicle, _objImprovementManager);
 				}
 
 				return _objCharacter.Vehicles.SelectMany(objHolder => RemoveVehiclePart(strId, objHolder)).ToList();
@@ -194,7 +192,7 @@ namespace Chummer
 
 		private IEnumerable<string> RemoveVehiclePart(string strId, Vehicle objVehicle)
 		{
-			Func<Gear, IEnumerable<string>> funcDelete = objGear => _objFunctions.DeleteVehicleGear(objGear, objVehicle);
+			Func<Gear, IEnumerable<string>> funcDelete = objGear => _objFunctions.DeleteVehicleGear(objGear, objVehicle, _objImprovementManager);
 			VehicleMod objRemoved = objVehicle.Mods.Find(objMod => objMod.InternalId == strId);
 			if (objVehicle.Mods.Remove(objRemoved))
 				return CommonFunctions.GearOf(objRemoved.Weapons).SelectMany(funcDelete)

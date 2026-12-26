@@ -315,7 +315,7 @@ namespace Chummer.GoldenMaster.Tests
 			private Gear AddGear(string name, List<Gear> holder, List<Weapon> weapons)
 			{
 				Gear gear = Add(name, new Gear(character) { Avail = "0", Cost = "0", Capacity = "0" }, holder,
-					InVehicle(name) ? (Improvement.ImprovementSource?)null : Improvement.ImprovementSource.Gear);
+					Improvement.ImprovementSource.Gear);
 				gear.WeaponID = AddWeapon(name + "/gun", weapons, "Gear").InternalId;
 				return gear;
 			}

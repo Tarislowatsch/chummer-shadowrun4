@@ -873,12 +873,16 @@ namespace Chummer
 		/// </summary>
 		/// <param name="objGear">Gear to delete.</param>
 		/// <param name="objVehicle">Vehicle to remove items from.</param>
+		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
 		/// <returns>InternalIds of the Weapons the Gear refers to, whether or not they were still there.</returns>
-		public IReadOnlyList<string> DeleteVehicleGear(Gear objGear, Vehicle objVehicle)
+		public IReadOnlyList<string> DeleteVehicleGear(Gear objGear, Vehicle objVehicle, ImprovementManager objImprovementManager)
 		{
 			// Remove any children the Gear may have.
-			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteVehicleGear(objChild, objVehicle)).ToList();
-			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, objVehicle.Weapons, objPart => DeleteVehicleGear(objPart, objVehicle)));
+			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteVehicleGear(objChild, objVehicle, objImprovementManager)).ToList();
+			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, objVehicle.Weapons, objPart => DeleteVehicleGear(objPart, objVehicle, objImprovementManager)));
+
+			// Only Gear that comes with a Vehicle gives a bonus from inside it, such as in an Emotitoy.
+			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
 			return lstWeaponIds;
 		}
 
