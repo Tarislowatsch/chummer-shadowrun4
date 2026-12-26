@@ -136,9 +136,15 @@ else {
 
     # --msbuild-path is refused in the config file.
     $watch = [Diagnostics.Stopwatch]::StartNew()
+    $rawLog = Join-Path $outputDir 'stryker.log'
     & dotnet tool run dotnet-stryker --config-file $configFile --msbuild-path $MSBuildPath `
-        --output $outputDir --skip-version-check | Format-StrykerLog | Out-Host
-    if ($LASTEXITCODE) { throw "Stryker failed with exit code $LASTEXITCODE." }
+        --output $outputDir --skip-version-check | Tee-Object -FilePath $rawLog | Format-StrykerLog | Out-Host
+    if ($LASTEXITCODE) {
+        # The filter may have hidden the reason.
+        Write-Host "The last lines of Stryker's unfiltered log:"
+        Get-Content -LiteralPath $rawLog -Tail 50 -ErrorAction Ignore | Write-Host
+        throw "Stryker failed with exit code $LASTEXITCODE."
+    }
     # Beside the report, so that it reaches the summary with it.
     [IO.File]::WriteAllText((Join-Path $outputDir "reports/$MinutesFile"), [string][int]$watch.Elapsed.TotalMinutes)
 

@@ -85,6 +85,26 @@ try {
         throw "A report of another commit was read: '$message'."
     }
     Write-Host 'Mutation.ps1: a file without mutants is read, a report of another commit is refused.'
+
+    # Stands in for Stryker, which aborts here with a message the filter hides.
+    function dotnet {
+        $global:LASTEXITCODE = 0
+        if ($args -contains 'restore') { return }
+        '[10:00:00 DBG] Discovered something'
+        'The reason of the abort'
+        $global:LASTEXITCODE = 3
+    }
+    $shown = Join-Path $repo 'shown.txt'
+    $message = ''
+    try { & $script -Base base -MSBuildPath msbuild 6> $shown }
+    catch { $message = "$_" }
+    # GitHub ends the step with the last exit code.
+    $global:LASTEXITCODE = 0
+    if ($message -ne 'Stryker failed with exit code 3.') { throw "The abort of Stryker gives '$message'." }
+    if ((Get-Content -LiteralPath $shown) -notcontains 'The reason of the abort') {
+        throw "The reason of the abort is missing:`n$(Get-Content -LiteralPath $shown -Raw)"
+    }
+    Write-Host 'Mutation.ps1: an abort of Stryker shows the lines the filter hides.'
 }
 finally {
     Pop-Location
