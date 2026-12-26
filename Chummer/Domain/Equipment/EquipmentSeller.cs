@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Chummer
 {
@@ -64,6 +65,31 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Sell a Weapon the character carries, one of its parts, or Gear inside an accessory.
+		/// </summary>
+		/// <param name="dblShare">Share of the worth that is paid, 1 for all of it.</param>
+		public EquipmentRemoval SellWeapon(string strId, double dblShare)
+		{
+			Weapon objCarried = _objCharacter.Weapons.Find(objWeapon => objWeapon.InternalId == strId);
+			if (objCarried != null)
+				return Sell(_objRemover.RemoveWeapon, strId, dblShare, "String_ExpenseSoldWeapon", objCarried.DisplayNameShort, objCarried.TotalCost);
+
+			WeaponAccessory objAccessory = _objFunctions.FindWeaponAccessory(strId, _objCharacter.Weapons);
+			if (objAccessory != null)
+				return SellWeaponPart(strId, dblShare, "String_ExpenseSoldWeaponAccessory", objAccessory.DisplayNameShort);
+			WeaponMod objMod = _objFunctions.FindWeaponMod(strId, _objCharacter.Weapons);
+			if (objMod != null)
+				return SellWeaponPart(strId, dblShare, "String_ExpenseSoldWeaponMod", objMod.DisplayNameShort);
+			Weapon objUnderbarrel = _objFunctions.FindWeapon(strId, _objCharacter.Weapons);
+			if (objUnderbarrel != null)
+				return SellWeaponPart(strId, dblShare, "String_ExpenseSoldWeapon", objUnderbarrel.DisplayNameShort);
+
+			// Last, because FindWeaponGear can return an empty Gear when it finds nothing.
+			Gear objGear = _objFunctions.FindWeaponGear(strId, _objCharacter.Weapons, out objAccessory);
+			return Sell(_objRemover.RemoveWeapon, strId, dblShare, "String_ExpenseSoldWeaponGear", objGear.DisplayNameShort, objGear.TotalCost);
+		}
+
+		/// <summary>
 		/// Sell Gear the character carries, or Gear inside it.
 		/// </summary>
 		/// <param name="dblShare">Share of the worth that is paid, 1 for all of it.</param>
@@ -71,6 +97,15 @@ namespace Chummer
 		{
 			Gear objGear = _objFunctions.FindGear(strId, _objCharacter.Gear);
 			return Sell(_objRemover.RemoveGear, strId, dblShare, "String_ExpenseSoldGear", objGear.DisplayNameShort, objGear.TotalCost);
+		}
+
+		private EquipmentRemoval SellWeaponPart(string strId, double dblShare, string strText, string strName)
+		{
+			Weapon objHolder = CommonFunctions.WithUnderbarrels(_objCharacter.Weapons).First(objWeapon =>
+				objWeapon.WeaponAccessories.Any(objPart => objPart.InternalId == strId)
+				|| objWeapon.WeaponMods.Any(objPart => objPart.InternalId == strId)
+				|| objWeapon.UnderbarrelWeapons.Any(objPart => objPart.InternalId == strId));
+			return Sell(_objRemover.RemoveWeapon, strId, dblShare, strText, strName, objHolder.TotalCost, () => objHolder.TotalCost);
 		}
 
 		/// <param name="intWorth">Worth of the item, or of what holds it.</param>

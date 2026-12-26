@@ -30,21 +30,21 @@ namespace Chummer.GoldenMaster.Tests
 			{ "ware/chip/sub", "Sold Cyberwear Gear ware/chip/sub" },
 			{ "ware/part", "Sold Cyberware ware/part; does not pay ./gun/scope, ./gun/scope/gear" },
 			{ "ware/part/chip", "Sold Cyberwear Gear ware/part/chip" },
-			{ "ware/part/gun/scope", "Sold Weapon Accessory ware/part/gun/scope; asks 2 times; leaves the bonus of ./gear; leaves ./gear/gun; not a change" },
+			{ "ware/part/gun/scope", "Sold Weapon Accessory ware/part/gun/scope" },
 			{ "ware/part/gun/scope/gear", "Sold Weapon Gear ware/part/gun/scope/gear" },
 			{ "armor", "Sold Armor armor" },
 			{ "armor/gear", "Sold Armor Gear armor/gear" },
 			{ "armor/gear/sub", "Sold Armor Gear armor/gear/sub" },
 			{ "armor/mod", "Sold Armor Mod armor/mod" },
-			{ "rifle", "Sold Weapon rifle; leaves the bonus of ./scope/gear, ./under/scope/gear, ./scope/gear/sub; leaves ./scope/gear/gun, ./under/scope/gear/gun, ./scope/gear/sub/gun" },
-			{ "rifle/scope", "Sold Weapon Accessory rifle/scope; Sold Weapon Mod rifle/stock; asks 2 times; pays rifle/stock; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; takes rifle/stock" },
+			{ "rifle", "Sold Weapon rifle" },
+			{ "rifle/scope", "Sold Weapon Accessory rifle/scope" },
 			{ "rifle/scope/gear", "Sold Weapon Gear rifle/scope/gear" },
 			{ "rifle/scope/gear/sub", "Sold Weapon Gear rifle/scope/gear/sub" },
 			{ "rifle/stock", "Sold Weapon Mod rifle/stock" },
-			{ "rifle/under", "does not pay rifle/under, ./scope, ./scope/gear, ./stock; leaves rifle/under, ./scope, ./scope/gear, ./scope/gear/gun, ./stock; leaves the bonus of ./scope/gear; not a change" },
-			{ "rifle/under/scope", "does not pay rifle/under/scope, ./gear; leaves rifle/under/scope, ./gear, ./gear/gun; leaves the bonus of ./gear; not a change" },
+			{ "rifle/under", "Sold Weapon rifle/under" },
+			{ "rifle/under/scope", "Sold Weapon Accessory rifle/under/scope" },
 			{ "rifle/under/scope/gear", "Sold Weapon Gear rifle/under/scope/gear" },
-			{ "rifle/under/stock", "does not pay rifle/under/stock; leaves rifle/under/stock; not a change" },
+			{ "rifle/under/stock", "Sold Weapon Mod rifle/under/stock" },
 			{ "pack", "Sold Gear pack" },
 			{ "pack/box", "Sold Gear pack/box" },
 			{ "pack/box/bag", "Sold Gear pack/box/bag" },
@@ -74,9 +74,9 @@ namespace Chummer.GoldenMaster.Tests
 		// - "no mod": the most common weapon, nothing is left for the second dialog to sell
 		private static readonly Dictionary<string, string> PinnedSecondDialogs = new Dictionary<string, string>
 		{
-			{ "rifle/scope, no mod", "Sold Weapon Accessory rifle/scope; asks 2 times; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; not a change" },
-			{ "rifle/scope, no mod, second cancelled", "Sold Weapon Accessory rifle/scope; asks 2 times; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; not a change" },
-			{ "rifle/scope, second cancelled", "Sold Weapon Accessory rifle/scope; asks 2 times; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; not a change" },
+			{ "rifle/scope, no mod", "Sold Weapon Accessory rifle/scope" },
+			{ "rifle/scope, no mod, second cancelled", "Sold Weapon Accessory rifle/scope" },
+			{ "rifle/scope, second cancelled", "Sold Weapon Accessory rifle/scope" },
 			{ "van/mount/turret/scope, second cancelled", "Sold Vehicle Weapon Accessory van/mount/turret/scope; asks 2 times; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; not a change" },
 			{ "van/mount/turret/stock, second cancelled", "Sold Vehicle Weapon Mod van/mount; asks 2 times; not a change" },
 			{ "van/mount/turret/under/scope, second cancelled", "Sold Vehicle Weapon Accessory van/mount/turret/under/scope; asks 2 times; leaves the bonus of ./gear; leaves ./gear/gun; not a change" },
@@ -183,6 +183,23 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(paid, character.Nuyen - nuyen);
 				Assert.Equal(paid, character.ExpenseEntries.Last().Amount);
 			}, (character, outfit) => character.Cyberware.Last().Children[0].Gear[0].Cost = cost.ToString());
+		}
+
+		[Fact]
+		public void AModOfAWeaponWithoutAccessoriesIsSold()
+		{
+			WithOutfit(25, "Weapon", (form, character, outfit) =>
+			{
+				Sell(form, outfit, "rifle/stock");
+
+				Assert.Equal("Sold Weapon Mod rifle/stock", character.ExpenseEntries.Last().Reason);
+				Assert.Empty(character.Weapons.Last().WeaponMods);
+			}, (character, outfit) =>
+			{
+				character.Weapons.RemoveAll(weapon => weapon.InternalId != outfit.Ids["rifle"]);
+				character.Weapons[0].WeaponAccessories.Clear();
+				character.Weapons[0].UnderbarrelWeapons.Clear();
+			});
 		}
 
 		[Fact]
