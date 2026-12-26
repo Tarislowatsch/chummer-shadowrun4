@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
@@ -9,7 +10,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class GearDeletionTests
 	{
-		private readonly Character _character = new Character();
+		private Character _character = new Character();
 		private readonly FormFunctions _functions;
 		private readonly ImprovementManager _improvements;
 		private readonly Dictionary<string, string> _names = new Dictionary<string, string>();
@@ -122,6 +123,42 @@ namespace Chummer.GoldenMaster.Tests
 				_functions.DeleteGear(carried, _improvements).Select(id => _names[id]));
 			Assert.Equal(new[] { "part weapon", "stowed weapon" },
 				_functions.DeleteVehicleGear(stowed, vehicle).Select(id => _names[id]));
+		}
+
+		// The Delete button of the vehicle tab, for each depth of gear inside gear.
+		[Theory]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "outer", "other")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "inner", "other, outer")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "innermost", "other, outer, inner")]
+		[InlineData(KarmaRaiseTests.Magician, "outer", "other")]
+		[InlineData(KarmaRaiseTests.Magician, "inner", "other, outer")]
+		[InlineData(KarmaRaiseTests.Magician, "innermost", "other, outer, inner")]
+		public void TheDeleteButtonTakesTheWeaponsOfVehicleGearAlong(string fixture, string deleted, string kept)
+		{
+			Vehicle vehicle = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				string id = _names.Single(name => name.Value == deleted).Key;
+				KarmaUndoTests.Pick(form, "treVehicles", id);
+
+				FormHost.Click(form, "cmdDeleteVehicle_Click");
+
+				string[] left = kept.Split(new[] { ", " }, StringSplitOptions.None);
+				Assert.Equal(left.Select(name => name + " weapon"), WeaponNames(vehicle.Weapons));
+				IEnumerable<string> tags = FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treVehicles").Nodes)
+					.Select(node => Convert.ToString(node.Tag));
+				Assert.Equal(left.Concat(left.Select(name => name + " weapon")).OrderBy(name => name),
+					tags.Where(_names.ContainsKey).Select(tag => _names[tag]).OrderBy(name => name));
+			}, dialog => false, character =>
+			{
+				_character = character;
+				vehicle = new Vehicle(character) { Name = "van", Cost = "0" };
+				character.Vehicles.Add(vehicle);
+				vehicle.Gear.Add(NewGear("other", vehicle.Weapons));
+				vehicle.Gear.Add(NewGear("outer", vehicle.Weapons));
+				vehicle.Gear[1].Children.Add(NewGear("inner", vehicle.Weapons));
+				vehicle.Gear[1].Children[0].Children.Add(NewGear("innermost", vehicle.Weapons));
+			}, new[] { FormHost.IDYES });
 		}
 
 		// With weapons given, the gear brings one named after it.

@@ -5633,29 +5633,7 @@ namespace Chummer
 								if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicle")))
 									return;
 
-								// Remove the Gear Weapon created by the Gear if applicable.
-								if (objGear.WeaponID != Guid.Empty.ToString())
-								{
-									// Remove the Weapon from the TreeView.
-									foreach (TreeNode objWeaponNode in treVehicles.SelectedNode.Parent.Nodes)
-									{
-										if (objWeaponNode.Tag.ToString() == objGear.WeaponID)
-										{
-											treVehicles.SelectedNode.Parent.Nodes.Remove(objWeaponNode);
-											break;
-										}
-									}
-
-									// Remove the Weapon from the Vehicle.
-									Weapon objRemoveWeapon = new Weapon(_objCharacter);
-									foreach (Weapon objWeapon in objCharacterVehicle.Weapons)
-									{
-										if (objWeapon.InternalId == objGear.WeaponID)
-											objRemoveWeapon = objWeapon;
-									}
-									objCharacterVehicle.Weapons.Remove(objRemoveWeapon);
-								}
-
+								_objFunctions.DeleteVehicleGear(objGear, treVehicles, objCharacterVehicle);
 								objCharacterVehicle.Gear.Remove(objGear);
 								treVehicles.SelectedNode.Remove();
 								blnFound = true;
