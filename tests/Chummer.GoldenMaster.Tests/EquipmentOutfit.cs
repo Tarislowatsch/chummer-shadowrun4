@@ -223,6 +223,36 @@ namespace Chummer.GoldenMaster.Tests
 			return name.StartsWith("van");
 		}
 
+		// - one form for all cases, because opening it is slow
+		// - a case has equipment of its own, so no case sees what another one did
+		internal static Dictionary<string, string> OutcomePerCase(string fixture, string[] cases,
+			Func<Character, string, EquipmentOutfit> equip, Func<Form, Character, EquipmentOutfit, string, string> outcome,
+			Func<Form, bool> answer, int[] buttons = null)
+		{
+			EquipmentOutfit[] outfits = null;
+			Dictionary<string, string> outcomes = new Dictionary<string, string>();
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				ShowTrees(form);
+				for (int i = 0; i < cases.Length; i++)
+					outcomes.Add(cases[i], outcome(form, character, outfits[i], cases[i]));
+			}, answer, character => outfits = cases.Select(name => equip(character, name)).ToArray(), buttons);
+			return outcomes;
+		}
+
+		internal static string[] DeletableIn(string kind)
+		{
+			return Deletable.Where(item => KindOf(item) == kind).ToArray();
+		}
+
+		internal void PickAndClick(Form form, string item, string handler)
+		{
+			KarmaUndoTests.Pick(form, TreeOf(item), Ids[item]);
+			// Picking some items already counts as a change.
+			FormHost.SetClean(form);
+			FormHost.Click(form, handler);
+		}
+
 		// What is wrong once an item should be gone, with everything inside it and nothing else.
 		internal IEnumerable<string> FaultsWithout(string deleted, Form form)
 		{

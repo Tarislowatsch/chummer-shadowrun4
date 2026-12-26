@@ -92,15 +92,8 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("Vehicle")]
 		public void AnItemIsSoldWithWhatIsInsideIt(string kind)
 		{
-			string[] items = EquipmentOutfit.Deletable.Where(item => KindOf(item) == kind).ToArray();
-			EquipmentOutfit[] outfits = null;
-			Dictionary<string, string> sales = new Dictionary<string, string>();
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
-			{
-				ShowTrees(form);
-				for (int i = 0; i < items.Length; i++)
-					sales.Add(items[i], Outcome(form, character, outfits[i], items[i]));
-			}, SellAt(25), character => outfits = items.Select(item => new EquipmentOutfit(character, kind)).ToArray());
+			Dictionary<string, string> sales = OutcomePerCase(KarmaRaiseTests.Magician, DeletableIn(kind),
+				(character, item) => new EquipmentOutfit(character, kind), Outcome, SellAt(25));
 			PinnedLines.AssertEqual("Sales differ from the pin",
 				PinnedSales.Where(sale => KindOf(sale.Key) == kind).ToDictionary(sale => sale.Key, sale => sale.Value), sales);
 		}
@@ -114,36 +107,28 @@ namespace Chummer.GoldenMaster.Tests
 				"van/mount/turret/scope, second cancelled", "van/mount/turret/stock, second cancelled",
 				"van/mount/turret/under/scope, second cancelled",
 			};
-			EquipmentOutfit[] outfits = null;
-			Dictionary<string, string> sales = new Dictionary<string, string>();
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
-			{
-				ShowTrees(form);
-				for (int i = 0; i < cases.Length; i++)
-				{
-					confirmed = cases[i].EndsWith("cancelled") ? 1 : int.MaxValue;
-					sales.Add(cases[i], Outcome(form, character, outfits[i], cases[i].Split(',')[0]));
-				}
-			}, SellAt(25), character => outfits = cases.Select(sale =>
+			Dictionary<string, string> sales = OutcomePerCase(KarmaRaiseTests.Magician, cases, (character, sale) =>
 			{
 				EquipmentOutfit outfit = new EquipmentOutfit(character, KindOf(sale));
 				if (sale.Contains("no mod"))
 					outfit.DropRifleMod();
 				return outfit;
-			}).ToArray());
+			}, (form, character, outfit, sale) =>
+			{
+				confirmed = sale.EndsWith("cancelled") ? 1 : int.MaxValue;
+				return Outcome(form, character, outfit, sale.Split(',')[0]);
+			}, SellAt(25));
 			PinnedLines.AssertEqual("Sales with a second dialog differ from the pin", PinnedSecondDialogs, sales);
 		}
 
 		[Fact]
 		public void ACancelledSaleChangesNothing()
 		{
-			EquipmentOutfit outfit = null;
 			confirmed = 0;
 			List<string> unasked = new List<string>();
 			List<string> marked = new List<string>();
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			WithOutfit(25, null, (form, character, outfit) =>
 			{
-				ShowTrees(form);
 				string before = Saved(character);
 
 				foreach (string item in EquipmentOutfit.Deletable)
@@ -160,17 +145,15 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(new[] { "van/mount/arm/gun/scope" }, marked);
 				Assert.Equal(outfit.Ids.Keys.Where(item => !item.EndsWith("/gun")).OrderBy(item => item),
 					EquipmentOutfit.Deletable.OrderBy(item => item));
-			}, SellAt(25), character => outfit = new EquipmentOutfit(character));
+			});
 		}
 
 		[Fact]
 		public void AnItemThatBelongsToAnotherIsNotSold()
 		{
-			EquipmentOutfit outfit = null;
 			List<string> marked = new List<string>();
-			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Result result = WithOutfit(25, null, (form, character, outfit) =>
 			{
-				ShowTrees(form);
 				string before = Saved(character);
 
 				foreach (string item in BroughtByAnother.Concat(new[] { "skill", "ware/builtin", "van/builtin" }))
@@ -183,11 +166,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal(before, Saved(character));
 				Assert.Equal(new[] { "van/gear/gun" }, marked);
-			}, SellAt(25), character =>
-			{
-				outfit = new EquipmentOutfit(character);
-				outfit.AddRefused();
-			}, new[] { FormHost.IDOK });
+			}, (character, outfit) => outfit.AddRefused());
 			Assert.Equal(new[] { "Cyberweapon", "Gear Weapon", "Gear Weapon", "Quality Weapon", "Cyberware", "Modification" }
 				.Select(what => "Cannot Remove " + what), result.DialogTitles);
 		}
@@ -200,8 +179,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(100, 150, 150)]
 		public void ASalePaysWholeNuyen(int cost, int percent, int paid)
 		{
-			EquipmentOutfit outfit = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			WithOutfit(percent, "Cyberware", (form, character, outfit) =>
 			{
 				int nuyen = character.Nuyen;
 
@@ -209,35 +187,25 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal(paid, character.Nuyen - nuyen);
 				Assert.Equal(paid, character.ExpenseEntries.Last().Amount);
-			}, SellAt(percent), character =>
-			{
-				outfit = new EquipmentOutfit(character, "Cyberware");
-				character.Cyberware.Last().Children[0].Gear[0].Cost = cost.ToString();
-			});
+			}, (character, outfit) => character.Cyberware.Last().Children[0].Gear[0].Cost = cost.ToString());
 		}
 
 		[Fact]
 		public void BiowareIsBookedAsBioware()
 		{
-			EquipmentOutfit outfit = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			WithOutfit(25, "Cyberware", (form, character, outfit) =>
 			{
 				Sell(form, outfit, "ware/part");
 
 				Assert.Equal("Sold Bioware ware/part", character.ExpenseEntries.Last().Reason);
-			}, SellAt(25), character =>
-			{
-				outfit = new EquipmentOutfit(character, "Cyberware");
-				character.Cyberware.Last().Children[0].SourceType = Improvement.ImprovementSource.Bioware;
-			});
+			}, (character, outfit) => character.Cyberware.Last().Children[0].SourceType = Improvement.ImprovementSource.Bioware);
 		}
 
 		// The better sensor is part of what the mod was worth.
 		[Fact]
 		public void AModThatImprovedTheSensorTakesThatAlong()
 		{
-			EquipmentOutfit outfit = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			WithOutfit(100, "Vehicle", (form, character, outfit) =>
 			{
 				Vehicle van = character.Vehicles.Last();
 				int nuyen = character.Nuyen;
@@ -247,15 +215,29 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal("Large Drone Sensor", van.Gear[0].Name);
 				Assert.Equal(worth - van.TotalCost, character.Nuyen - nuyen);
-			}, SellAt(100), character =>
+			}, (character, outfit) =>
 			{
-				outfit = new EquipmentOutfit(character, "Vehicle");
 				Vehicle van = character.Vehicles.Last();
 				van.Gear[0].Name = "Vehicle Sensor";
 				XmlDocument bonus = new XmlDocument();
 				bonus.LoadXml("<bonus><improvesensor /></bonus>");
 				van.Mods[0].Bonus = bonus.DocumentElement;
 			});
+		}
+
+		private FormHost.Result WithOutfit(int percent, string kind, Action<Form, Character, EquipmentOutfit> sale,
+			Action<Character, EquipmentOutfit> prepare = null)
+		{
+			EquipmentOutfit outfit = null;
+			return FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				ShowTrees(form);
+				sale(form, character, outfit);
+			}, SellAt(percent), character =>
+			{
+				outfit = new EquipmentOutfit(character, kind);
+				prepare?.Invoke(character, outfit);
+			}, new[] { FormHost.IDCANCEL, FormHost.IDOK });
 		}
 
 		// What is not confirmed is cancelled by the form host.
@@ -273,10 +255,7 @@ namespace Chummer.GoldenMaster.Tests
 		private void Sell(Form form, EquipmentOutfit outfit, string item)
 		{
 			asked.Clear();
-			KarmaUndoTests.Pick(form, TreeOf(item), outfit.Ids[item]);
-			// Picking some items already counts as a change.
-			FormHost.SetClean(form);
-			FormHost.Click(form, Handlers[ShownAs(item)]);
+			outfit.PickAndClick(form, item, Handlers[ShownAs(item)]);
 		}
 
 		private string Outcome(Form form, Character character, EquipmentOutfit outfit, string sold)
