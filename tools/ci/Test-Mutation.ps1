@@ -6,6 +6,31 @@ $ErrorActionPreference = 'Stop'
 
 $script = Join-Path $PSScriptRoot 'Mutation.ps1'
 
+Import-Module (Join-Path $PSScriptRoot 'StrykerProgress.psm1') -Force
+
+$log = @(
+    '[10:00:00 INF] 2     total mutants will be tested'
+    '[10:00:01 DBG] Discovered something'
+    'with a second line'
+    '[10:01:00 DBG] Test run for 7: Negate expression is failed '
+    '[10:02:00 DBG] Test run for 9: Block removal is success '
+    '[10:02:01 INF] The final mutation score is 50.00 %'
+    ''
+)
+$shown = @($log | Format-StrykerLog)
+$expected = @(
+    '[[]10:00:00 INF] 2 *'
+    'Mutant 1 of 2, 0 min, about 0 min left: 7: Negate expression, a test failed'
+    'Mutant 2 of 2, 0 min, about 0 min left: 9: Block removal, no test failed'
+    '[[]10:02:01 INF] The final*'
+    ''
+)
+if ($shown.Count -ne $expected.Count) { throw "Format-StrykerLog shows:`n$($shown -join "`n")" }
+for ($i = 0; $i -lt $expected.Count; $i++) {
+    if ($shown[$i] -notlike $expected[$i]) { throw "Format-StrykerLog: expected '$($expected[$i])', found '$($shown[$i])'." }
+}
+Write-Host 'Format-StrykerLog: one line per mutant, no other debug line.'
+
 function Invoke-Git {
     & git -c user.name=test -c user.email=test@example.invalid @args
     if ($LASTEXITCODE) { throw "git $args failed." }
@@ -45,9 +70,11 @@ try {
     Invoke-Git commit -q -a -m change
 
     Write-StrykerReport "a();`nb();`n"
+    Set-Content -LiteralPath (Join-Path $repo 'minutes.txt') -Value '12'
     & $script -Base base -FromReport $repo -Summary $summary
     $text = Get-Content -LiteralPath $summary -Raw
     if ($text -notmatch '`Chummer/Code\.cs` \| 1 \| 1 \|') { throw "The killed mutant is missing:`n$text" }
+    if ($text -notmatch 'Duration: part 0 12 min\.') { throw "The duration is missing:`n$text" }
     if ($text -match 'Blank\.cs') { throw "The blank line is listed:`n$text" }
 
     Write-StrykerReport "a();`nc();`n"

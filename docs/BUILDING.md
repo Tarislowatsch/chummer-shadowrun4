@@ -567,6 +567,13 @@ job is not a required check.
   builds the solution, runs the selected tests once and generates every mutant
   of `Chummer.exe`, then filters them. Methods whose mutants do not compile
   (`CS0165`) are taken out whole by Stryker's safe mode.
+- **Progress.** Each part logs one line per tested mutant: the count, the
+  minutes since the first mutant, an estimate of the minutes left, the mutant,
+  and whether a test failed. A run that timed out reads "no test failed"; its
+  status is in the report. The lines come from Stryker's debug log, filtered in
+  [`StrykerProgress.psm1`](../tools/ci/StrykerProgress.psm1). GitHub shows
+  them live on the page of the running job. The summary lists how long each
+  part took.
 - **Reading survivors.** A survivor is not always a missing test: `break` in a
   search loop that finds at most one match changes nothing. Check each one by
   hand. The report lists them with line, mutator and replacement, and the
