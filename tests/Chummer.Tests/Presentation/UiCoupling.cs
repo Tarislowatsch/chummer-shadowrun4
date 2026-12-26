@@ -137,6 +137,7 @@ namespace Chummer.Tests.Presentation
 				{ "Vehicle: TreeNode", 15 },
 				{ "VehicleMod: TreeNode", 1 },
 				{ "VehicleMod: frmSelectNumber", 2 },
+				{ "VehicleSensor: TreeNode", 2 },
 				{ "Weapon: ContextMenuStrip", 3 },
 				{ "Weapon: TreeNode", 7 },
 				{ "WeaponAccessory: TreeNode", 1 },

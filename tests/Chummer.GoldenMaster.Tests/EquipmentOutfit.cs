@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
+using System.Xml;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -120,11 +121,13 @@ namespace Chummer.GoldenMaster.Tests
 			Add("van/builtin", new VehicleMod(character) { Avail = "0", IncludedInVehicle = true }, van.Mods);
 		}
 
-		internal void DropRifleMod()
+		// As if the mod had raised the sensor to a Vehicle Sensor.
+		internal static void ImproveSensor(VehicleMod mod, Gear sensor)
 		{
-			rifle.WeaponMods.Clear();
-			Ids.Remove("rifle/stock");
-			Prices.Remove("rifle/stock");
+			sensor.Name = "Vehicle Sensor";
+			XmlDocument bonus = new XmlDocument();
+			bonus.LoadXml("<bonus><improvesensor /></bonus>");
+			mod.Bonus = bonus.DocumentElement;
 		}
 
 		internal void Store(string kind)
