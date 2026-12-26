@@ -9,12 +9,12 @@ namespace Chummer
 	{
 		public InitiationLimit(Character objCharacter)
 		{
-			bool blnMagic = objCharacter.MAGEnabled;
-			int intAttribute = (blnMagic ? objCharacter.MAG : objCharacter.RES).TotalValue;
-			Grade = blnMagic ? objCharacter.InitiateGrade : objCharacter.SubmersionGrade;
-			CanRaiseGrade = Grade < intAttribute;
-			CanLearnMetamagic = objCharacter.Metamagics.Count < intAttribute + Grade;
-			MetamagicCostsKarma = objCharacter.Metamagics.Count(objMetamagic => !objMetamagic.PaidWithKarma) >= Grade;
+			bool blnMagic = objCharacter.MAGEnabled; // probe
+			int intAttribute = (blnMagic ? objCharacter.MAG : objCharacter.RES).TotalValue; // probe
+			Grade = blnMagic ? objCharacter.InitiateGrade : objCharacter.SubmersionGrade; // probe
+			CanRaiseGrade = Grade < intAttribute; // probe
+			CanLearnMetamagic = objCharacter.Metamagics.Count < intAttribute + Grade; // probe
+			MetamagicCostsKarma = objCharacter.Metamagics.Count(objMetamagic => !objMetamagic.PaidWithKarma) >= Grade; // probe
 		}
 
 		public int Grade { get; }
