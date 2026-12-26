@@ -43,13 +43,36 @@ namespace Chummer
 			return Sell(_objRemover.RemoveCyberware, strId, dblShare, "String_ExpenseSoldCyberwareGear", objGear.DisplayNameShort, objGear.TotalCost);
 		}
 
-		private EquipmentRemoval Sell(Func<string, EquipmentRemoval> funcRemove, string strId, double dblShare, string strText, string strName, int intWorth)
+		/// <summary>
+		/// Sell a piece of Armor, one of its mods, or Gear inside it.
+		/// </summary>
+		/// <param name="dblShare">Share of the worth that is paid, 1 for all of it.</param>
+		public EquipmentRemoval SellArmor(string strId, double dblShare)
+		{
+			Armor objArmor = _objFunctions.FindArmor(strId, _objCharacter.Armor);
+			if (objArmor != null)
+				return Sell(_objRemover.RemoveArmor, strId, dblShare, "String_ExpenseSoldArmor", objArmor.DisplayNameShort, objArmor.TotalCost);
+
+			ArmorMod objMod = _objFunctions.FindArmorMod(strId, _objCharacter.Armor);
+			if (objMod != null)
+				return Sell(_objRemover.RemoveArmor, strId, dblShare, "String_ExpenseSoldArmorMod", objMod.DisplayNameShort,
+					objMod.Parent.TotalCost, () => objMod.Parent.TotalCost);
+
+			Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out objArmor);
+			return Sell(_objRemover.RemoveArmor, strId, dblShare, "String_ExpenseSoldArmorGear", objGear.DisplayNameShort,
+				objArmor.TotalCost, () => objArmor.TotalCost);
+		}
+
+		/// <param name="intWorth">Worth of the item, or of what holds it.</param>
+		/// <param name="funcLeft">Worth of the holder without the item, null if the item was measured itself.</param>
+		private EquipmentRemoval Sell(Func<string, EquipmentRemoval> funcRemove, string strId, double dblShare, string strText, string strName, int intWorth,
+			Func<int> funcLeft = null)
 		{
 			EquipmentRemoval objRemoval = funcRemove(strId);
 			if (objRemoval.Refusal != RemovalRefusal.None)
 				return objRemoval;
 
-			int intAmount = Convert.ToInt32(intWorth * dblShare);
+			int intAmount = Convert.ToInt32((intWorth - (funcLeft == null ? 0 : funcLeft())) * dblShare);
 			ExpenseLogEntry objExpense = new ExpenseLogEntry();
 			objExpense.Create(intAmount, LanguageManager.Instance.GetString(strText) + " " + strName, ExpenseType.Nuyen, DateTime.Now);
 			_objCharacter.ExpenseEntries.Add(objExpense);

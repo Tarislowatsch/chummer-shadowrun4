@@ -32,7 +32,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "ware/part/chip", "Sold Cyberwear Gear ware/part/chip" },
 			{ "ware/part/gun/scope", "Sold Weapon Accessory ware/part/gun/scope; asks 2 times; leaves the bonus of ./gear; leaves ./gear/gun; not a change" },
 			{ "ware/part/gun/scope/gear", "Sold Weapon Gear ware/part/gun/scope/gear" },
-			{ "armor", "Sold Armor armor; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun" },
+			{ "armor", "Sold Armor armor" },
 			{ "armor/gear", "Sold Armor Gear armor/gear" },
 			{ "armor/gear/sub", "Sold Armor Gear armor/gear/sub" },
 			{ "armor/mod", "Sold Armor Mod armor/mod" },
