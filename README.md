@@ -63,8 +63,9 @@ Every change goes through these steps:
 - **Hand tests where no test reaches.** UI changes are tried in the running
   application. A fix inside the UI forms waits until a test can cover it.
 - **Releases ship what was tested.** A release publishes the exact package
-  that was built and tested in its pull request. Only the manual fallback
-  builds anew.
+  built in its pull request, and only if all tests passed there. The golden
+  master and the form tests run on separate builds of the same commit, without
+  the version number. Only the manual fallback builds the package anew.
 
 ## Optional content packs
 

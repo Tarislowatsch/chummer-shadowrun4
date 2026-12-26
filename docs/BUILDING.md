@@ -338,26 +338,41 @@ CI uses it to split the net across parallel jobs.
 
 ### Golden master in parts
 
-Everything outside the form net takes two to three minutes in one process,
-because the tests of one collection run one after another.
-[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs it in six
-processes at once, and CI uses it in both build jobs:
+The tests of one collection run one after another, so
+[`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs everything
+outside the form net in nine processes at once. CI spreads them over three jobs
+per configuration:
 
 ```
 .\tools\ci\GoldenMaster.ps1 -Configuration Debug
+.\tools\ci\GoldenMaster.ps1 -Configuration Debug -Shard 0/3
 ```
 
-- **The parts:** `PrintTests`, `SaveRoundTripTests`, the three slowest
-  language tests, `CreateBaselineTests`, the three slowest form nets
-  (`KarmaRaiseTests`, `NuyenPurchaseTests`, `KarmaTooltipTests`), and the rest.
-  The round trip loads every fixture twice and takes about as long as the
-  prints, which would add up in the rest, already the slowest part.
-  `CreateBaselineTests` builds every record of the data files. Locally that
-  took two minutes, 85 % of it for the critters, which open `frmMetatype` once
-  per record. The rest is defined as everything else, so a new test class lands
-  there without a change to the script.
-- **The form nets** open a form per case. In the rest they summed to 300 of
-  676 seconds (23.12.2026) and pushed the step past its 15 minutes in CI.
+- **Shards and parts.** The table in the script has one entry per shard, and
+  in it one line per part with its test classes. Each part is one process.
+  Without `-Shard` all parts run on one machine.
+- **Shards help, more processes do not.** On 25.12.2026 six processes took
+  837 s on a machine with 16 threads, and nine took 804 s. Most parts ran
+  two to five times longer than before the split: they slow each other down.
+- **Every test runs exactly once.** The part `rest` is defined as everything
+  the others do not list, so a new test class lands there without a change to
+  the script. A class listed twice stops the script.
+- **The split follows measured time**, not the number of tests. On 25.12.2026
+  the slowest classes, with six processes running, took `NuyenPurchaseTests`
+  265 s, `CreateBaselineTests` 215 s, `KarmaRaiseTests` 177 s and
+  `KarmaTooltipTests` 134 s. They open a form per case or, for
+  `CreateBaselineTests`, per critter. A class is never divided, so the slowest
+  one is the lower limit for the whole run.
+- **Compare several CI runs before moving a part.** The runners differ in
+  speed: in two runs on 25.12.2026 the Release part `print` took 75 s and
+  115 s, and `limits` took 304 s and 240 s. `limits`, a part of four classes,
+  was the slowest one in both Debug runs.
+- **When a part grows well past the others,** move classes to another part.
+  `'--logger', 'trx'` added to the script's arguments records the time of each
+  test in `net48-<part>-results`.
+- **To change the number of shards,** change the table and the matrix of the
+  `golden-master` job together. The script fails if the two differ, because a
+  shard no job runs would go unnoticed.
 - **One output folder per part.** Some tests write `custom_*.xml` or
   `override_*.xml` into `data/` for a moment. `XmlManager.Load` merges both
   into its cache, so a shared folder would let another process pick them up.
@@ -431,12 +446,15 @@ Remove-Item Env:CHUMMER_PROBE
   driver out.
 - **`Platform` is passed explicitly**, so the build does not depend on how a
   given MSBuild version resolves a default.
-- **The golden master runs in parts** within each build job, see
-  "Golden master in parts". It then takes as long as its slowest part, not as
-  long as all parts in a row.
+- **The golden master runs in its own jobs**, three shards for each
+  configuration, see "Golden master in parts". Each job builds for itself: that
+  takes about 40 seconds and saves handing the output from job to job.
+- **The package does not wait for the golden master.** A release still does:
+  `release.yml` takes the newest candidate run in which every job passed.
 - **The form net runs in its own job**, `form net`, split into three shards that
   run in parallel. It builds Debug only: Release runs the same form code.
-- **What crashed a test host** is reported in both jobs. When a job fails, CI
+- **What crashed a test host** is reported in every job that runs
+  tests, except the mutation tests. When such a job fails, CI
   runs [`tools/ci/TestHostCrashes.ps1`](../tools/ci/TestHostCrashes.ps1), which
   prints the event log entries about the test host: the faulting module and
   exception code of a native crash, or the stack of an unhandled managed
@@ -446,10 +464,12 @@ Remove-Item Env:CHUMMER_PROBE
   `unhandled-exceptions.log` in the output folder. `TestHostCrashes.ps1` prints
   every such log. Why the event log is not enough: `CrashLog.cs`.
 - **Required checks are job names.** Branch protection on `main` requires
-  `build (Debug)`, `build (Release)` and `form net (0)` to `form net (2)`. The
-  shard names come from the matrix. A change to the shard count must update
-  branch protection in the same step. A new shard is not required on its own,
-  and a removed one blocks every pull request.
+  `build (Debug)`, `build (Release)`, `golden master` and `form net (0)` to
+  `form net (2)`. The job `golden master` only passes if all its shards did, so
+  their number can change without touching branch protection. The form net has
+  no such job: a change to its shard count must update branch protection in the
+  same step. A new shard is not required on its own, and a removed one blocks
+  every pull request.
 - **Diff coverage and mutation tests are reported, not required.** See below.
 
 ### Diff coverage
@@ -459,8 +479,8 @@ executable lines a pull request adds or modifies in `Chummer/*.cs` count.
 For now the `diff coverage` job only reports: a miss is a warning, and the
 job is not a required check.
 
-- **Where the numbers come from.** In a pull request, `build (Debug)` runs
-  `GoldenMaster.ps1 -Coverage` and each `form net` shard adds
+- **Where the numbers come from.** In a pull request, the Debug shards of
+  the golden master run `GoldenMaster.ps1 -Coverage`. Each `form net` shard adds
   `--collect "Code Coverage;Format=cobertura"`, using the built-in collector
   of `Microsoft.CodeCoverage`. Each run uploads its Cobertura report. Locally
   the collector costs no measurable time. Its cost in CI is still open.

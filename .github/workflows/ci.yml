@@ -71,38 +71,10 @@ jobs:
       - name: Run tests
         run: dotnet test tests/Chummer.Tests/Chummer.Tests.csproj --configuration ${{ matrix.configuration }} --no-build --no-restore
 
-      # - loads and prints every fixture character through the application
-      # - in parts at once: docs/BUILDING.md, "Golden master in parts"
-      # - the form net runs in the form-net job below
-      - name: Run golden master tests
-        shell: pwsh
-        # Backstop only: the script ends a hung test itself after 5 minutes.
-        timeout-minutes: 25
-        run: >
-          ./tools/ci/GoldenMaster.ps1 -Configuration ${{ matrix.configuration }}
-          -Coverage:$($env:COVERAGE -eq 'true' -and '${{ matrix.configuration }}' -eq 'Debug')
-
-      - uses: actions/upload-artifact@v4
-        if: env.COVERAGE == 'true' && matrix.configuration == 'Debug'
-        with:
-          name: coverage-golden-master
-          path: tests/Chummer.GoldenMaster.Tests/bin/Debug/net48-*-results/**/*.cobertura.xml
-          if-no-files-found: error
-          retention-days: 14
-
       - name: Report test host crashes
         if: failure()
         shell: pwsh
         run: ./tools/ci/TestHostCrashes.ps1
-
-      # A crashed or hung test host leaves only its blame files to name the test.
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: golden-master-blame-${{ matrix.configuration }}
-          path: tests/Chummer.GoldenMaster.Tests/bin/${{ matrix.configuration }}/net48-*-results/
-          if-no-files-found: ignore
-          retention-days: 14
 
       # Verifies the build output can actually start. Every entry is read from
       # Application.StartupPath at run time, so a missing one is a broken build
@@ -157,6 +129,79 @@ jobs:
           # - a candidate must live until its merge
           retention-days: ${{ inputs.version && 90 || 14 }}
 
+  # - loads and prints every fixture character through the application
+  # - in shards, each building for itself: docs/BUILDING.md, "Golden master in parts"
+  # - the form net runs in the form-net job below
+  golden-master:
+    name: golden master (${{ matrix.configuration }}, ${{ matrix.shard }})
+    runs-on: windows-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+        shard: [0, 1, 2]
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: microsoft/setup-msbuild@v2
+
+      # Same build as the build job above.
+      - name: Build
+        run: msbuild ChummerCS.sln -restore /p:Configuration=${{ matrix.configuration }} /p:Platform=x86 /nologo /verbosity:minimal /consoleloggerparameters:Summary
+
+      # - job-total counts both configurations: half of it is the shard count
+      # - the script fails if it has another number of shards
+      - name: Run golden master tests
+        shell: pwsh
+        # Backstop only: the script ends a hung test itself after 5 minutes.
+        timeout-minutes: 25
+        run: >
+          ./tools/ci/GoldenMaster.ps1 -Configuration ${{ matrix.configuration }}
+          -Shard ${{ matrix.shard }}/$(${{ strategy.job-total }} / 2)
+          -Coverage:$($env:COVERAGE -eq 'true' -and '${{ matrix.configuration }}' -eq 'Debug')
+
+      - uses: actions/upload-artifact@v4
+        if: env.COVERAGE == 'true' && matrix.configuration == 'Debug'
+        with:
+          name: coverage-golden-master-${{ matrix.shard }}
+          path: tests/Chummer.GoldenMaster.Tests/bin/Debug/net48-*-results/**/*.cobertura.xml
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Report test host crashes
+        if: failure()
+        shell: pwsh
+        run: ./tools/ci/TestHostCrashes.ps1
+
+      # A crashed or hung test host leaves only its blame files to name the test.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: golden-master-blame-${{ matrix.configuration }}-${{ matrix.shard }}
+          path: tests/Chummer.GoldenMaster.Tests/bin/${{ matrix.configuration }}/net48-*-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # - the one required check for all shards: their number can change freely
+  # - always(): GitHub counts a skipped required check as passed
+  golden-master-result:
+    name: golden master
+    needs: golden-master
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check that every shard passed
+        env:
+          RESULT: ${{ needs.golden-master.result }}
+        run: |
+          echo "golden master shards: $RESULT"
+          [ "$RESULT" = success ]
+
   # FormPrintTests in parallel shards, Debug only: docs/BUILDING.md, "Form net"
   form-net:
     name: form net (${{ matrix.shard }})
@@ -203,7 +248,7 @@ jobs:
   # Report only for now: docs/BUILDING.md, "Diff coverage"
   diff-coverage:
     name: diff coverage
-    needs: [build, form-net]
+    needs: [golden-master, form-net]
     if: github.event_name == 'pull_request' && !inputs.version
     runs-on: ubuntu-latest
 

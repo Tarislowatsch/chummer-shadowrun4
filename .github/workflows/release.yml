@@ -98,18 +98,23 @@ jobs:
           for run in $pending; do
             gh run watch "$run" --repo "$GITHUB_REPOSITORY" > /dev/null || true
           done
-          run=$(gh api --paginate "$api/artifacts?name=chummer-release&per_page=100" \
+          candidates=$(gh api --paginate "$api/artifacts?name=chummer-release&per_page=100" \
             --jq ".artifacts[]
               | select(.workflow_run.head_sha == \"$HEAD_SHA\" and (.expired | not))
               | \"\(.created_at) \(.workflow_run.id)\"" |
-            sort | tail -1 | cut -d' ' -f2)
-          if [ -z "$run" ]; then
+            sort -r | cut -d' ' -f2)
+          if [ -z "$candidates" ]; then
             echo "::error::No release candidate artifact for $HEAD_SHA."; exit 1
           fi
-          if [ "$(gh api "$api/runs/$run" --jq .conclusion)" != success ]; then
-            echo "::error::Release candidate run $run did not succeed."; exit 1
-          fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
+          # - a red run uploads its ZIP too: take the newest one from a green run
+          for run in $candidates; do
+            conclusion=$(gh api "$api/runs/$run" --jq .conclusion)
+            if [ "$conclusion" = success ]; then
+              echo "run=$run" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            echo "Skipping release candidate run $run: $conclusion"
+          done
+          echo "::error::No release candidate run for $HEAD_SHA succeeded."; exit 1
 
       - uses: actions/download-artifact@v4
         with:
