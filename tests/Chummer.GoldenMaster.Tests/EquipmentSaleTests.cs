@@ -233,7 +233,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				outfit = new EquipmentOutfit(character, kind);
 				prepare?.Invoke(character, outfit);
-			}, new[] { FormHost.IDCANCEL, FormHost.IDOK });
+			});
 		}
 
 		// What is not confirmed is cancelled by the form host.
