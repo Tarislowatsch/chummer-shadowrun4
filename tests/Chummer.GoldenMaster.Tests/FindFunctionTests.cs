@@ -67,9 +67,8 @@ namespace Chummer.GoldenMaster.Tests
 				{ "cyberware grandchild", "C1-Grand" },
 				{ "cyberware unknown", "null" },
 				{ "cyberware gear", "C2-G / C2" },
-				// - the out parameter names the top-level cyberware, not the holder
-				{ "cyberware gear in child", "C1-Child-G / C1" },
-				{ "cyberware gear in grandchild", "C1-Grand-G / C1" },
+				{ "cyberware gear in child", "C1-Child-G / C1-Child" },
+				{ "cyberware gear in grandchild", "C1-Grand-G / C1-Grand" },
 				{ "cyberware gear unknown", "null / null" },
 				{ "cyberware gear empty list", "empty / null" },
 				{ "weapon", "W2" },

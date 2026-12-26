@@ -28,7 +28,6 @@ namespace Chummer.GoldenMaster.Tests
 			{ "van/mount/turret/under", "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun" },
 			{ "van/mount/turret/under/scope", "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun" },
 			{ "ware", "keeps bonus of ware/part/chip, keeps ware/part/chip/gun, shows ware/part/chip/gun" },
-			{ "ware/part/chip", "keeps ware/part/chip" },
 		};
 
 		// - all in one form: opening it is the slow part

@@ -376,10 +376,7 @@ namespace Chummer
 					if (objReturn != null)
 					{
 						if (objReturn.InternalId != Guid.Empty.ToString() && objReturn.Name != "")
-						{
-							objFoundCyberware = objCyberware;
 							return objReturn;
-						}
 					}
 				}
 			}
