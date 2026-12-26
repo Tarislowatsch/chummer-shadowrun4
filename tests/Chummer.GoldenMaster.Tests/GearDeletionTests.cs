@@ -1,0 +1,159 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using Xunit;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// What a deleted piece of gear takes along, on the character and in the tree that shows its weapon.
+	[Collection(AppHost.Collection)]
+	public class GearDeletionTests
+	{
+		private readonly Character _character = new Character();
+		private readonly FormFunctions _functions;
+		private readonly ImprovementManager _improvements;
+		private readonly Dictionary<string, string> _names = new Dictionary<string, string>();
+
+		public GearDeletionTests()
+		{
+			_functions = new FormFunctions(_character);
+			_improvements = new ImprovementManager(_character);
+		}
+
+		[Fact]
+		public void GearTakesItsWeaponsAlong()
+		{
+			Gear gear = NewGear("gear", _character.Weapons);
+			gear.Children.Add(NewGear("child", _character.Weapons));
+			gear.Children[0].Children.Add(NewGear("grandchild", _character.Weapons));
+			NewGear("other", _character.Weapons);
+			TreeView tree = Tree(Node("root", "other weapon", "gear weapon"),
+				Node("Locker", "child weapon", "grandchild weapon"));
+
+			_functions.DeleteGear(gear, tree, _improvements);
+
+			Assert.Equal(new[] { "other weapon" }, WeaponNames(_character.Weapons));
+			Assert.Equal(new[] { "root", "other weapon", "Locker" }, NodeNames(tree));
+		}
+
+		[Fact]
+		public void GearTakesItsBonusesAlong()
+		{
+			Gear gear = NewGear("gear");
+			gear.Children.Add(NewGear("child"));
+			foreach (Gear source in new[] { gear, gear.Children[0], NewGear("other") })
+				AddBonus(Improvement.ImprovementSource.Gear, source.InternalId);
+			AddBonus(Improvement.ImprovementSource.Cyberware, gear.InternalId);
+
+			_functions.DeleteGear(gear, Tree(), _improvements);
+
+			Assert.Equal(new[] { "Gear other", "Cyberware gear" }, Bonuses());
+		}
+
+		[Theory]
+		[InlineData("Foci", "other")]
+		[InlineData("Metamagic Foci", "other")]
+		[InlineData("Commlink", "gear, other")]
+		public void AFocusIsNoLongerBound(string category, string expected)
+		{
+			Gear gear = NewGear("gear");
+			gear.Category = category;
+			foreach (Gear bound in new[] { gear, NewGear("other") })
+				_character.Foci.Add(new Focus { GearId = bound.InternalId });
+
+			_functions.DeleteGear(gear, Tree(), _improvements);
+
+			Assert.Equal(expected, string.Join(", ", _character.Foci.Select(focus => _names[focus.GearId])));
+		}
+
+		[Theory]
+		[InlineData("Stacked Focus", "other", "StackedFocus other")]
+		[InlineData("Foci", "gear, other", "StackedFocus gear, StackedFocus other")]
+		public void AStackedFocusGoesWithItsBonuses(string category, string stacks, string bonuses)
+		{
+			Gear gear = NewGear("gear");
+			gear.Category = category;
+			foreach (Gear stacked in new[] { gear, NewGear("other") })
+			{
+				StackedFocus stack = new StackedFocus(_character) { GearId = stacked.InternalId };
+				_character.StackedFoci.Add(stack);
+				_names.Add(stack.InternalId, _names[stacked.InternalId]);
+				AddBonus(Improvement.ImprovementSource.StackedFocus, stack.InternalId);
+			}
+
+			_functions.DeleteGear(gear, Tree(), _improvements);
+
+			Assert.Equal(stacks, string.Join(", ", _character.StackedFoci.Select(stack => _names[stack.GearId])));
+			Assert.Equal(bonuses, string.Join(", ", Bonuses()));
+		}
+
+		[Fact]
+		public void VehicleGearTakesItsWeaponsAlong()
+		{
+			Vehicle vehicle = new Vehicle(_character);
+			Gear gear = NewGear("gear", vehicle.Weapons);
+			gear.Children.Add(NewGear("child", vehicle.Weapons));
+			NewGear("other", vehicle.Weapons);
+			NewGear("carried", _character.Weapons);
+			TreeNode root = Node("root", "bike", "van");
+			root.Nodes[0].Nodes.Add(Node("other weapon"));
+			root.Nodes[1].Nodes.AddRange(new[] { Node("child weapon"), Node("mod"), Node("gear weapon") });
+			TreeView tree = Tree(root);
+
+			_functions.DeleteVehicleGear(gear, tree, vehicle);
+
+			Assert.Equal(new[] { "other weapon" }, WeaponNames(vehicle.Weapons));
+			Assert.Equal(new[] { "carried weapon" }, WeaponNames(_character.Weapons));
+			Assert.Equal(new[] { "root", "bike", "other weapon", "van", "mod" }, NodeNames(tree));
+		}
+
+		// With weapons given, the gear brings one named after it.
+		private Gear NewGear(string name, ICollection<Weapon> weapons = null)
+		{
+			Gear gear = new Gear(_character) { Name = name };
+			_names.Add(gear.InternalId, name);
+			if (weapons != null)
+			{
+				Weapon weapon = new Weapon(_character) { Name = name + " weapon" };
+				_names.Add(weapon.InternalId, weapon.Name);
+				weapons.Add(weapon);
+				gear.WeaponID = weapon.InternalId;
+			}
+			return gear;
+		}
+
+		private void AddBonus(Improvement.ImprovementSource source, string id)
+		{
+			_improvements.CreateImprovement("", source, id, Improvement.ImprovementType.Text, "");
+		}
+
+		private IEnumerable<string> Bonuses()
+		{
+			return _character.Improvements.Select(bonus => bonus.ImproveSource + " " + _names[bonus.SourceName]);
+		}
+
+		private static IEnumerable<string> WeaponNames(IEnumerable<Weapon> weapons)
+		{
+			return weapons.Select(weapon => weapon.Name);
+		}
+
+		private static IEnumerable<string> NodeNames(TreeView tree)
+		{
+			return FormHost.Nodes(tree.Nodes).Select(node => node.Text);
+		}
+
+		private static TreeView Tree(params TreeNode[] nodes)
+		{
+			TreeView tree = new TreeView();
+			tree.Nodes.AddRange(nodes);
+			return tree;
+		}
+
+		// A node for a weapon carries its id, any other its own text.
+		private TreeNode Node(string text, params string[] children)
+		{
+			string id = _names.SingleOrDefault(name => name.Value == text).Key;
+			return new TreeNode(text, children.Select(child => Node(child)).ToArray()) { Tag = id ?? text };
+		}
+	}
+}
