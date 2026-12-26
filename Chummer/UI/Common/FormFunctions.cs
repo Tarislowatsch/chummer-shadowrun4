@@ -292,6 +292,7 @@ namespace Chummer
 				objNode.Remove();
 				objNewParent.Nodes.Add(objNode);
 			}
+			objNewParent.Expand();
 			objLocation.Remove();
 		}
 

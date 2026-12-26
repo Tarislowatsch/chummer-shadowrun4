@@ -123,6 +123,7 @@ namespace Chummer.GoldenMaster.Tests
 				TreeNode home = kind == "Vehicle" ? location.Parent : node.TreeView.Nodes[0];
 				string[] inside = FormHost.Nodes(node.Nodes).Select(child => Convert.ToString(child.Tag)).ToArray();
 				Assert.NotEmpty(inside);
+				home.Collapse();
 				node.TreeView.SelectedNode = location;
 				FormHost.SetClean(form);
 
@@ -130,6 +131,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				node = KarmaUndoTests.Node(form, tree, outfit.Ids[stored]);
 				Assert.Same(home, node.Parent);
+				Assert.True(home.IsExpanded);
 				Assert.Equal(inside, FormHost.Nodes(node.Nodes).Select(child => Convert.ToString(child.Tag)));
 				Assert.DoesNotContain(LocationOf(kind), FormHost.Nodes(node.TreeView.Nodes).Select(left => left.Text));
 				Assert.DoesNotContain(">" + LocationOf(kind) + "<", Saved(character));
