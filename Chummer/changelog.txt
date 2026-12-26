@@ -1,4 +1,5 @@
 Unreleased
+- in career mode, selling an item also pays for the accessories and mods on the weapon it brought
 - in career mode, everything in a vehicle can be sold: gear in a location or in an accessory of a weapon, and accessories of a cyberweapon
 - in career mode, selling a vehicle or something in it also removes the weapons and bonuses of the gear inside, and sells nothing else along with it
 - in career mode, the log names the sold mod or underbarrel weapon of a vehicle weapon; it named the vehicle mod

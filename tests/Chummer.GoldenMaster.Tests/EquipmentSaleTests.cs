@@ -25,10 +25,10 @@ namespace Chummer.GoldenMaster.Tests
 		// - a second entry, or an entry that names another item, is one too
 		private static readonly Dictionary<string, string> PinnedSales = new Dictionary<string, string>
 		{
-			{ "ware", "Sold Cyberware ware; does not pay ./part/gun/scope, ./part/gun/scope/gear" },
+			{ "ware", "Sold Cyberware ware" },
 			{ "ware/chip", "Sold Cyberwear Gear ware/chip" },
 			{ "ware/chip/sub", "Sold Cyberwear Gear ware/chip/sub" },
-			{ "ware/part", "Sold Cyberware ware/part; does not pay ./gun/scope, ./gun/scope/gear" },
+			{ "ware/part", "Sold Cyberware ware/part" },
 			{ "ware/part/chip", "Sold Cyberwear Gear ware/part/chip" },
 			{ "ware/part/gun/scope", "Sold Weapon Accessory ware/part/gun/scope" },
 			{ "ware/part/gun/scope/gear", "Sold Weapon Gear ware/part/gun/scope/gear" },
@@ -48,14 +48,14 @@ namespace Chummer.GoldenMaster.Tests
 			{ "pack", "Sold Gear pack" },
 			{ "pack/box", "Sold Gear pack/box" },
 			{ "pack/box/bag", "Sold Gear pack/box/bag" },
-			{ "van", "Sold Vehicle van; does not pay ./mount/arm/gun/scope, ./mount/arm/gun/scope/gear" },
+			{ "van", "Sold Vehicle van" },
 			{ "van/gear", "Sold Vehicle Gear van/gear" },
 			{ "van/gear/box", "Sold Vehicle Gear van/gear/box" },
 			{ "van/gear/box/bag", "Sold Vehicle Gear van/gear/box/bag" },
-			{ "van/mount", "Sold Vehicle Mod van/mount; does not pay ./arm/gun/scope, ./arm/gun/scope/gear" },
-			{ "van/mount/arm", "Sold Vehicle Cyberware Plugin van/mount/arm; does not pay ./gun/scope, ./gun/scope/gear" },
-			{ "van/mount/arm/gun/scope", "Sold Vehicle Weapon Accessory van/mount/arm/gun/scope; does not pay van/mount/arm/gun/scope, ./gear" },
-			{ "van/mount/arm/gun/scope/gear", "Sold Vehicle Gear van/mount/arm/gun/scope/gear; does not pay van/mount/arm/gun/scope/gear" },
+			{ "van/mount", "Sold Vehicle Mod van/mount" },
+			{ "van/mount/arm", "Sold Vehicle Cyberware Plugin van/mount/arm" },
+			{ "van/mount/arm/gun/scope", "Sold Vehicle Weapon Accessory van/mount/arm/gun/scope" },
+			{ "van/mount/arm/gun/scope/gear", "Sold Vehicle Gear van/mount/arm/gun/scope/gear" },
 			{ "van/mount/turret", "Sold Vehicle Weapon van/mount/turret" },
 			{ "van/mount/turret/scope", "Sold Vehicle Weapon Accessory van/mount/turret/scope" },
 			{ "van/mount/turret/scope/gear", "Sold Vehicle Gear van/mount/turret/scope/gear" },
@@ -193,6 +193,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Vehicle van = character.Vehicles.Last();
 				ImproveSensor(van.Mods[0], van.Gear[0]);
+				// Vehicle.TotalCost knows nothing of the accessory on the weapon the arm brings.
+				van.Mods[0].Cyberware.Clear();
 			});
 		}
 

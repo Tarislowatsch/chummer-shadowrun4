@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Chummer
@@ -137,7 +138,15 @@ namespace Chummer
 
 		private int WorthOfVehicles()
 		{
-			return _objCharacter.Vehicles.Sum(objVehicle => objVehicle.TotalCost);
+			return _objCharacter.Vehicles.Sum(objVehicle => objVehicle.TotalCost + WorthOfParts(objVehicle.Weapons));
+		}
+
+		/// <summary>
+		/// Worth of what was added to Weapons that another item brought. The Weapons themselves are paid with that item.
+		/// </summary>
+		private static int WorthOfParts(IEnumerable<Weapon> lstBrought)
+		{
+			return lstBrought.Sum(objWeapon => objWeapon.TotalCost - objWeapon.OwnCost);
 		}
 
 		private EquipmentRemoval SellWeaponPart(string strId, double dblShare, string strText, string strName)
@@ -158,7 +167,9 @@ namespace Chummer
 			if (enmRefusal != RemovalRefusal.None)
 				return new EquipmentRemoval(enmRefusal, new string[0]);
 
+			List<Weapon> lstCarried = _objCharacter.Weapons.ToList();
 			EquipmentRemoval objRemoval = funcRemove(strId);
+			intWorth += WorthOfParts(lstCarried.Except(_objCharacter.Weapons).Where(objWeapon => objWeapon.InternalId != strId));
 			int intAmount = Convert.ToInt32((intWorth - (funcLeft == null ? 0 : funcLeft())) * dblShare);
 			ExpenseLogEntry objExpense = new ExpenseLogEntry();
 			objExpense.Create(intAmount, LanguageManager.Instance.GetString(strText) + " " + strName, ExpenseType.Nuyen, DateTime.Now);
