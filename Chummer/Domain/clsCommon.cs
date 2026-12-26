@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Xml;
-using System.Windows.Forms;
 using Microsoft.Win32;
 
 namespace Chummer
@@ -802,39 +802,13 @@ namespace Chummer
 		/// Recursive method to delete a piece of Gear and its Improvements from the character.
 		/// </summary>
 		/// <param name="objGear">Gear to delete.</param>
-		/// <param name="treWeapons">TreeView that holds the list of Weapons.</param>
 		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
-		public void DeleteGear(Gear objGear, TreeView treWeapons, ImprovementManager objImprovementManager)
+		/// <returns>InternalIds of the Weapons that went with it.</returns>
+		public IReadOnlyList<string> DeleteGear(Gear objGear, ImprovementManager objImprovementManager)
 		{
 			// Remove any children the Gear may have.
-			foreach (Gear objChild in objGear.Children)
-				DeleteGear(objChild, treWeapons, objImprovementManager);
-
-			// Remove the Gear Weapon created by the Gear if applicable.
-			if (objGear.WeaponID != Guid.Empty.ToString())
-			{
-				// Remove the Weapon from the TreeView.
-				foreach (TreeNode objLocationNode in treWeapons.Nodes)
-				{
-					foreach (TreeNode objWeaponNode in objLocationNode.Nodes)
-					{
-						if (objWeaponNode.Tag.ToString() == objGear.WeaponID)
-						{
-							objWeaponNode.Remove();
-							break;
-						}
-					}
-				}
-
-				// Remove the Weapon from the Character.
-				Weapon objRemoveWeapon = new Weapon(_objCharacter);
-				foreach (Weapon objWeapon in _objCharacter.Weapons)
-				{
-					if (objWeapon.InternalId == objGear.WeaponID)
-						objRemoveWeapon = objWeapon;
-				}
-				_objCharacter.Weapons.Remove(objRemoveWeapon);
-			}
+			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteGear(objChild, objImprovementManager)).ToList();
+			lstWeaponIds.AddRange(RemoveGearWeapon(objGear, _objCharacter.Weapons));
 
 			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
 
@@ -864,44 +838,31 @@ namespace Chummer
 					}
 				}
 			}
+
+			return lstWeaponIds;
 		}
 
 		/// <summary>
 		/// Recursive method to delete a piece of Gear and from a Vehicle.
 		/// </summary>
 		/// <param name="objGear">Gear to delete.</param>
-		/// <param name="treVehicles">TreeView that holds the list of Vehicles.</param>
 		/// <param name="objVehicle">Vehicle to remove items from.</param>
-		public void DeleteVehicleGear(Gear objGear, TreeView treVehicles, Vehicle objVehicle)
+		/// <returns>InternalIds of the Weapons that went with it.</returns>
+		public IReadOnlyList<string> DeleteVehicleGear(Gear objGear, Vehicle objVehicle)
 		{
 			// Remove any children the Gear may have.
-			foreach (Gear objChild in objGear.Children)
-				DeleteVehicleGear(objChild, treVehicles, objVehicle);
+			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteVehicleGear(objChild, objVehicle)).ToList();
+			lstWeaponIds.AddRange(RemoveGearWeapon(objGear, objVehicle.Weapons));
+			return lstWeaponIds;
+		}
 
-			// Remove the Gear Weapon created by the Gear if applicable.
-			if (objGear.WeaponID != Guid.Empty.ToString())
-			{
-				// Remove the Weapon from the TreeView.
-				TreeNode objRemoveNode = new TreeNode();
-				foreach (TreeNode objVehicleNode in treVehicles.Nodes[0].Nodes)
-				{
-					foreach (TreeNode objWeaponNode in objVehicleNode.Nodes)
-					{
-						if (objWeaponNode.Tag.ToString() == objGear.WeaponID)
-							objRemoveNode = objWeaponNode;
-					}
-					objVehicleNode.Nodes.Remove(objRemoveNode);
-				}
-				
-				// Remove the Weapon from the Vehicle.
-				Weapon objRemoveWeapon = new Weapon(_objCharacter);
-				foreach (Weapon objWeapon in objVehicle.Weapons)
-				{
-					if (objWeapon.InternalId == objGear.WeaponID)
-						objRemoveWeapon = objWeapon;
-				}
-				objVehicle.Weapons.Remove(objRemoveWeapon);
-			}
+		private static IEnumerable<string> RemoveGearWeapon(Gear objGear, List<Weapon> lstWeapons)
+		{
+			if (objGear.WeaponID == Guid.Empty.ToString())
+				return new string[0];
+
+			lstWeapons.RemoveAll(objWeapon => objWeapon.InternalId == objGear.WeaponID);
+			return new[] { objGear.WeaponID };
 		}
 		#endregion
 

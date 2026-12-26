@@ -6,7 +6,6 @@ namespace Chummer
 {
 	/// <summary>
 	/// CommonFunctions plus the equipment trees and the question before a deletion.
-	/// DeleteGear and DeleteVehicleGear still take a TreeView in the base class.
 	/// </summary>
 	public class FormFunctions : CommonFunctions
 	{
@@ -188,6 +187,34 @@ namespace Chummer
 
 				treTree.Nodes[i].Expand();
 			}
+		}
+
+		/// <summary>
+		/// Delete a piece of Gear from the character, and its Weapons from their TreeView.
+		/// </summary>
+		/// <param name="objGear">Gear to delete.</param>
+		/// <param name="treWeapons">TreeView that holds the list of Weapons.</param>
+		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
+		public void DeleteGear(Gear objGear, TreeView treWeapons, ImprovementManager objImprovementManager)
+		{
+			RemoveNodes(DeleteGear(objGear, objImprovementManager), treWeapons);
+		}
+
+		/// <summary>
+		/// Delete a piece of Gear from a Vehicle, and its Weapons from their TreeView.
+		/// </summary>
+		/// <param name="objGear">Gear to delete.</param>
+		/// <param name="treVehicles">TreeView that holds the list of Vehicles.</param>
+		/// <param name="objVehicle">Vehicle to remove items from.</param>
+		public void DeleteVehicleGear(Gear objGear, TreeView treVehicles, Vehicle objVehicle)
+		{
+			RemoveNodes(DeleteVehicleGear(objGear, objVehicle), treVehicles);
+		}
+
+		private void RemoveNodes(IEnumerable<string> lstIds, TreeView treTree)
+		{
+			foreach (string strId in lstIds)
+				FindNode(strId, treTree)?.Remove();
 		}
 		#endregion
 

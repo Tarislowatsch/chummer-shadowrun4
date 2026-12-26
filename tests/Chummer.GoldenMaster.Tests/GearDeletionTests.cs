@@ -107,6 +107,23 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { "root", "bike", "other weapon", "van", "mod" }, NodeNames(tree));
 		}
 
+		// A caller without a tree learns from the ids what to take off its screen.
+		[Fact]
+		public void DeletingReturnsTheWeaponsThatWent()
+		{
+			Vehicle vehicle = new Vehicle(_character);
+			Gear carried = NewGear("carried", _character.Weapons);
+			carried.Children.Add(NewGear("child", _character.Weapons));
+			carried.Children.Add(NewGear("plain"));
+			Gear stowed = NewGear("stowed", vehicle.Weapons);
+			stowed.Children.Add(NewGear("part", vehicle.Weapons));
+
+			Assert.Equal(new[] { "child weapon", "carried weapon" },
+				_functions.DeleteGear(carried, _improvements).Select(id => _names[id]));
+			Assert.Equal(new[] { "part weapon", "stowed weapon" },
+				_functions.DeleteVehicleGear(stowed, vehicle).Select(id => _names[id]));
+		}
+
 		// With weapons given, the gear brings one named after it.
 		private Gear NewGear(string name, ICollection<Weapon> weapons = null)
 		{
