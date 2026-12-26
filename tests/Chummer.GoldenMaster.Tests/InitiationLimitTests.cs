@@ -1,6 +1,5 @@
 ﻿using Xunit;
 
-// probe
 namespace Chummer.GoldenMaster.Tests
 {
 	// A character has at most MAG or RES + grade metamagics or echoes, in creation and in its career.
