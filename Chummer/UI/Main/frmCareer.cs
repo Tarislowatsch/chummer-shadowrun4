@@ -5807,11 +5807,7 @@ namespace Chummer
 					if (objGear != null)
 					{
 						blnFound = true;
-						// Gear in a Location is as deep in the tree, but has no parent.
-						if (objGear.Parent == null)
-							objFoundVehicle.Gear.Remove(objGear);
-						else
-							objGear.Parent.Children.Remove(objGear);
+						_objFunctions.TakeOutOfVehicle(objGear, objFoundVehicle);
 						treVehicles.SelectedNode.Remove();
 
 						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
@@ -5922,7 +5918,7 @@ namespace Chummer
 					if (objGear != null)
 					{
 						blnFound = true;
-						objGear.Parent.Children.Remove(objGear);
+						_objFunctions.TakeOutOfVehicle(objGear, objFoundVehicle);
 						treVehicles.SelectedNode.Remove();
 
 						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
@@ -5979,7 +5975,7 @@ namespace Chummer
 					if (objGear != null)
 					{
 						blnFound = true;
-						objGear.Parent.Children.Remove(objGear);
+						_objFunctions.TakeOutOfVehicle(objGear, objFoundVehicle);
 						treVehicles.SelectedNode.Remove();
 
 						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
@@ -5992,7 +5988,7 @@ namespace Chummer
 				Gear objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
 				if (objGear != null)
 				{
-					objGear.Parent.Children.Remove(objGear);
+					_objFunctions.TakeOutOfVehicle(objGear, objFoundVehicle);
 					treVehicles.SelectedNode.Remove();
 
 					_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);

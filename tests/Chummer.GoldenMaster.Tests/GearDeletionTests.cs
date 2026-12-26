@@ -125,29 +125,35 @@ namespace Chummer.GoldenMaster.Tests
 				_functions.DeleteVehicleGear(stowed, vehicle).Select(id => _names[id]));
 		}
 
-		// - the Delete button of the vehicle tab, for each depth of gear inside gear
-		// - stored gear lies in a location: as deep in the tree as inner gear, but without a parent
+		// - the Delete button of the vehicle tab: the first name is deleted, the others are inside it
+		// - stored, mounted and slung gear has no parent: it lies in a location or in a weapon accessory
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "outer", "other, stored")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "inner", "other, outer, stored")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "innermost", "other, outer, inner, stored")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "stored", "other, outer, inner, innermost")]
-		[InlineData(KarmaRaiseTests.Magician, "outer", "other, stored")]
-		[InlineData(KarmaRaiseTests.Magician, "inner", "other, outer, stored")]
-		[InlineData(KarmaRaiseTests.Magician, "innermost", "other, outer, inner, stored")]
-		[InlineData(KarmaRaiseTests.Magician, "stored", "other, outer, inner, innermost")]
-		public void TheDeleteButtonTakesTheWeaponsOfVehicleGearAlong(string fixture, string deleted, string kept)
+		[InlineData(DeleteButtonTests.MagicianInCreation, "outer, inner, innermost")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "inner, innermost")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "innermost")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "stored")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "mounted")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "slung")]
+		[InlineData(KarmaRaiseTests.Magician, "outer, inner, innermost")]
+		[InlineData(KarmaRaiseTests.Magician, "inner, innermost")]
+		[InlineData(KarmaRaiseTests.Magician, "innermost")]
+		[InlineData(KarmaRaiseTests.Magician, "stored")]
+		[InlineData(KarmaRaiseTests.Magician, "mounted")]
+		[InlineData(KarmaRaiseTests.Magician, "slung")]
+		public void TheDeleteButtonTakesTheWeaponsOfVehicleGearAlong(string fixture, string deleted)
 		{
+			string[] gone = deleted.Split(new[] { ", " }, StringSplitOptions.None);
 			Vehicle vehicle = null;
+			List<Gear>[] places = null;
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
-				string id = _names.Single(name => name.Value == deleted).Key;
+				string id = _names.Single(name => name.Value == gone[0]).Key;
 				KarmaUndoTests.Pick(form, "treVehicles", id);
 
 				FormHost.Click(form, "cmdDeleteVehicle_Click");
 
-				string[] left = kept.Split(new[] { ", " }, StringSplitOptions.None);
-				Assert.Equal(left, GearNames(vehicle.Gear));
+				string[] left = new[] { "other", "outer", "inner", "innermost", "stored", "mounted", "slung" }.Except(gone).ToArray();
+				Assert.Equal(left, GearNames(places.SelectMany(place => place)));
 				Assert.Equal(left.Select(name => name + " weapon"), WeaponNames(vehicle.Weapons));
 				IEnumerable<string> tags = FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treVehicles").Nodes)
 					.Select(node => Convert.ToString(node.Tag));
@@ -156,7 +162,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => false, character =>
 			{
 				_character = character;
-				vehicle = new Vehicle(character) { Name = "van", Cost = "0" };
+				vehicle = new Vehicle(character) { Name = "van", Cost = "0", Accel = "10/20" };
 				character.Vehicles.Add(vehicle);
 				vehicle.Gear.Add(NewGear("other", vehicle.Weapons));
 				vehicle.Gear.Add(NewGear("outer", vehicle.Weapons));
@@ -165,7 +171,21 @@ namespace Chummer.GoldenMaster.Tests
 				vehicle.Locations.Add("Trunk");
 				vehicle.Gear.Add(NewGear("stored", vehicle.Weapons));
 				vehicle.Gear[2].Location = "Trunk";
+				VehicleMod mount = new VehicleMod(character) { Name = "mount", Cost = "0" };
+				vehicle.Mods.Add(mount);
+				mount.Weapons.Add(new Weapon(character) { Name = "gun" });
+				mount.Weapons[0].UnderbarrelWeapons.Add(new Weapon(character) { Name = "launcher" });
+				places = new[] { vehicle.Gear, AccessoryGear(mount.Weapons[0]), AccessoryGear(mount.Weapons[0].UnderbarrelWeapons[0]) };
+				places[1].Add(NewGear("mounted", vehicle.Weapons));
+				places[2].Add(NewGear("slung", vehicle.Weapons));
 			}, new[] { FormHost.IDYES });
+		}
+
+		private List<Gear> AccessoryGear(Weapon weapon)
+		{
+			WeaponAccessory accessory = new WeaponAccessory(_character) { Name = "accessory", Cost = "0", Parent = weapon };
+			weapon.WeaponAccessories.Add(accessory);
+			return accessory.Gear;
 		}
 
 		// With weapons given, the gear brings one named after it.

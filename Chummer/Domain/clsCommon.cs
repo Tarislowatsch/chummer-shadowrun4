@@ -856,6 +856,24 @@ namespace Chummer
 			return lstWeaponIds;
 		}
 
+		/// <summary>
+		/// Take a piece of Gear out of whatever holds it in a Vehicle: other Gear, the Vehicle itself or a Weapon Accessory.
+		/// </summary>
+		/// <param name="objGear">Gear to take out.</param>
+		/// <param name="objVehicle">Vehicle the Gear is in.</param>
+		public void TakeOutOfVehicle(Gear objGear, Vehicle objVehicle)
+		{
+			// Only Gear inside other Gear has a parent.
+			if (objGear.Parent != null)
+				objGear.Parent.Children.Remove(objGear);
+			else if (!objVehicle.Gear.Remove(objGear))
+			{
+				WeaponAccessory objAccessory;
+				FindWeaponGear(objGear.InternalId, objVehicle.Mods.SelectMany(objMod => objMod.Weapons).ToList(), out objAccessory);
+				objAccessory.Gear.Remove(objGear);
+			}
+		}
+
 		private static IEnumerable<string> RemoveGearWeapon(Gear objGear, List<Weapon> lstWeapons)
 		{
 			if (objGear.WeaponID == Guid.Empty.ToString())
