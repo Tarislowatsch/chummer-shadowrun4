@@ -9816,8 +9816,9 @@ namespace Chummer
 		/// <summary>
 		/// Sell the item selected in a TreeView once the user has chosen a percentage.
 		/// </summary>
+		/// <param name="funcSold">What to refresh before the character's values are shown again.</param>
 		/// <returns>Whether it was sold.</returns>
-		private bool SellSelected(TreeView treItems, TreeView treItemWeapons, Func<string, double, EquipmentRemoval> funcSell)
+		private bool SellSelected(TreeView treItems, TreeView treItemWeapons, Func<string, double, EquipmentRemoval> funcSell, Action funcSold = null)
 		{
 			TreeNode objNode = treItems.SelectedNode;
 			Guid guiItem;
@@ -9834,6 +9835,7 @@ namespace Chummer
 				return false;
 
 			_objFunctions.ShowRemoval(funcSell(strId, frmSell.SellPercent), treItems, treItemWeapons);
+			funcSold?.Invoke();
 			UpdateCharacterInfo();
 			_blnIsDirty = true;
 			UpdateWindowTitle();
@@ -9854,11 +9856,8 @@ namespace Chummer
 
 		private void sellItemToolStripMenuItem_Click(object sender, EventArgs e)
 		{
-			if (SellSelected(treGear, treWeapons, _objSeller.SellGear))
-			{
-				_objController.PopulateFocusList(treFoci);
+			if (SellSelected(treGear, treWeapons, _objSeller.SellGear, () => _objController.PopulateFocusList(treFoci)))
 				RefreshSelectedGear();
-			}
 		}
 
 		private void tsVehicleSell_Click(object sender, EventArgs e)

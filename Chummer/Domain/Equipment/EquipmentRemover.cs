@@ -128,7 +128,7 @@ namespace Chummer
 		{
 			Vehicle objVehicle;
 			VehicleMod objRemoved = _objFunctions.FindVehicleMod(strId, _objCharacter.Vehicles, out objVehicle);
-			Gear objSensor = objRemoved == null ? null : VehicleSensor.TakeBack(objRemoved, objVehicle, _objCharacter);
+			Gear objSensor = objRemoved == null || RefusalFor(strId) != RemovalRefusal.None ? null : VehicleSensor.TakeBack(objRemoved, objVehicle, _objCharacter);
 			return Remove(strId, () =>
 			{
 				objVehicle = _objFunctions.FindVehicle(strId, _objCharacter.Vehicles);
