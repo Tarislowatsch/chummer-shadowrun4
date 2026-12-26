@@ -50,6 +50,74 @@ namespace Chummer.GoldenMaster.Tests
 			}, new[] { FormHost.IDYES });
 		}
 
+		// - two maneuvers per rating point of all arts
+		// - the art to delete counts as one point, whatever its rating
+		[Theory]
+		[InlineData(MagicianInCreation, 1, 1, false, true)]
+		[InlineData(MagicianInCreation, 1, 1, true, false)]
+		[InlineData(MagicianInCreation, 3, 4, false, false)]
+		[InlineData(MagicianInCreation, 3, 5, false, true)]
+		[InlineData(KarmaRaiseTests.Magician, 1, 1, false, true)]
+		[InlineData(KarmaRaiseTests.Magician, 1, 1, true, true)]
+		[InlineData(KarmaRaiseTests.Magician, 3, 4, false, false)]
+		[InlineData(KarmaRaiseTests.Magician, 3, 5, false, true)]
+		public void AMartialArtStaysWhileItsManeuversNeedIt(string fixture, int rating, int maneuvers, bool ignoreRules, bool stays)
+		{
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				KarmaUndoTests.Pick(form, "treMartialArts", character.MartialArts.Single().Name);
+				FormHost.SetClean(form);
+
+				FormHost.Click(form, "cmdDeleteMartialArt_Click");
+
+				Assert.Equal(stays ? 1 : 0, character.MartialArts.Count);
+				Assert.Equal(stays ? 1 : 0, FormHost.ControlField<TreeView>(form, "treMartialArts").Nodes[0].Nodes.Count);
+				Assert.Equal(!stays, FormHost.IsDirty(form));
+			}, dialog => false, character =>
+			{
+				character.IgnoreRules = ignoreRules;
+				KarmaUndoTests.AddMartialArt(character, rating);
+				character.MartialArtManeuvers.Clear();
+				character.MartialArtManeuvers.AddRange(Enumerable.Range(0, maneuvers).Select(i => new MartialArtManeuver(character)));
+			}, new[] { FormHost.IDYES, FormHost.IDOK });
+		}
+
+		[Theory]
+		[InlineData(MagicianInCreation, false)]
+		[InlineData(MagicianInCreation, true)]
+		[InlineData(KarmaRaiseTests.Magician, false)]
+		[InlineData(KarmaRaiseTests.Magician, true)]
+		public void AMartialArtKeepsWhatIsNotDeleted(string fixture, bool deleteManeuver)
+		{
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				MartialArt art = character.MartialArts.Single();
+				string deleted = deleteManeuver ? character.MartialArtManeuvers[0].InternalId : art.Advantages[0].InternalId;
+				string[] kept = character.MartialArtManeuvers.Select(maneuver => maneuver.InternalId)
+					.Concat(art.Advantages.Select(advantage => advantage.InternalId)).Where(id => id != deleted).ToArray();
+				KarmaUndoTests.Pick(form, "treMartialArts", deleted);
+				FormHost.SetClean(form);
+
+				FormHost.Click(form, "cmdDeleteMartialArt_Click");
+
+				Assert.Same(art, character.MartialArts.Single());
+				Assert.Equal(kept, character.MartialArtManeuvers.Select(maneuver => maneuver.InternalId)
+					.Concat(art.Advantages.Select(advantage => advantage.InternalId)));
+				Assert.Equal(kept.OrderBy(id => id), FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treMartialArts").Nodes)
+					.Select(node => Convert.ToString(node.Tag)).Where(id => id == deleted || kept.Contains(id)).OrderBy(id => id));
+				Assert.Equal(deleteManeuver, character.Improvements.Any(entry => entry.ImproveSource == Improvement.ImprovementSource.MartialArtAdvantage));
+				Assert.True(FormHost.IsDirty(form));
+			}, dialog => false, character =>
+			{
+				Add(character, "MartialArt");
+				MartialArt art = character.MartialArts.Single();
+				art.Rating = 2;
+				art.Advantages.Add(new MartialArtAdvantage(character));
+				character.MartialArtManeuvers.Add(new MartialArtManeuver(character));
+				character.MartialArtManeuvers.Add(new MartialArtManeuver(character));
+			}, new[] { FormHost.IDYES });
+		}
+
 		[Theory]
 		[InlineData(TechnomancerInCreation)]
 		[InlineData(KarmaRaiseTests.Technomancer)]
