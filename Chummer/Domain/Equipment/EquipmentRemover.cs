@@ -56,13 +56,9 @@ namespace Chummer
 				}
 
 				(objCyberware.Parent == null ? _objCharacter.Cyberware : objCyberware.Parent.Children).Remove(objCyberware);
-				List<string> lstWeaponIds = new List<string>();
-				foreach (Cyberware objPart in objCyberware.Children.Concat(new[] { objCyberware }))
-				{
+				foreach (Cyberware objPart in WithParts(objCyberware))
 					_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objPart.InternalId);
-					lstWeaponIds.AddRange(CommonFunctions.RemoveBroughtWeapon(objPart.WeaponID, _objCharacter.Weapons));
-				}
-				return lstWeaponIds.Concat(DeleteAll(objCyberware.Gear));
+				return Empty(objCyberware, _objCharacter.Weapons, Delete);
 			});
 		}
 
@@ -104,13 +100,14 @@ namespace Chummer
 				if (objCarried != null)
 				{
 					_objCharacter.Weapons.Remove(objCarried);
-					return DeleteAll(WithUnderbarrels(new[] { objCarried }).SelectMany(objWeapon => objWeapon.WeaponAccessories).SelectMany(objPart => objPart.Gear));
+					return DeleteAll(CommonFunctions.GearOf(new[] { objCarried }));
 				}
 
-				WeaponAccessory objAccessory = _objFunctions.FindWeaponAccessory(strId, _objCharacter.Weapons);
-				if (RemoveWeaponPart(strId, _objCharacter.Weapons))
-					return objAccessory == null ? new List<string>() : DeleteAll(objAccessory.Gear);
+				IEnumerable<Gear> lstInside = TakeWeaponPart(strId, _objCharacter.Weapons);
+				if (lstInside != null)
+					return DeleteAll(lstInside);
 
+				WeaponAccessory objAccessory;
 				Gear objGear = _objFunctions.FindWeaponGear(strId, _objCharacter.Weapons, out objAccessory);
 				return RemoveGear(objGear, objAccessory.Gear);
 			});
@@ -195,31 +192,62 @@ namespace Chummer
 			lstLocations.Remove(strLocation);
 		}
 
-		private static IEnumerable<string> RemoveVehiclePart(string strId, Vehicle objVehicle)
+		private IEnumerable<string> RemoveVehiclePart(string strId, Vehicle objVehicle)
 		{
-			objVehicle.Mods.RemoveAll(objMod => objMod.InternalId == strId);
-			RemoveWeaponPart(strId, CommonFunctions.WeaponsOf(objVehicle));
+			Func<Gear, IEnumerable<string>> funcDelete = objGear => _objFunctions.DeleteVehicleGear(objGear, objVehicle);
+			VehicleMod objRemoved = objVehicle.Mods.Find(objMod => objMod.InternalId == strId);
+			if (objVehicle.Mods.Remove(objRemoved))
+				return CommonFunctions.GearOf(objRemoved.Weapons).SelectMany(funcDelete)
+					.Concat(objRemoved.Cyberware.SelectMany(objPart => Empty(objPart, objVehicle.Weapons, funcDelete)));
+
+			IEnumerable<Gear> lstInside = TakeWeaponPart(strId, CommonFunctions.WeaponsOf(objVehicle));
+			if (lstInside != null)
+				return lstInside.SelectMany(funcDelete);
+
 			foreach (VehicleMod objMod in objVehicle.Mods)
 			{
-				objMod.Weapons.RemoveAll(objWeapon => objWeapon.InternalId == strId);
+				Weapon objWeapon = objMod.Weapons.Find(objPart => objPart.InternalId == strId);
+				if (objMod.Weapons.Remove(objWeapon))
+					return CommonFunctions.GearOf(new[] { objWeapon }).SelectMany(funcDelete);
 				Cyberware objCyberware = objMod.Cyberware.Find(objPart => objPart.InternalId == strId);
 				if (objMod.Cyberware.Remove(objCyberware))
-					return CommonFunctions.RemoveBroughtWeapon(objCyberware.WeaponID, objVehicle.Weapons);
+					return Empty(objCyberware, objVehicle.Weapons, funcDelete);
 			}
 			return new string[0];
 		}
 
-		private static bool RemoveWeaponPart(string strId, IEnumerable<Weapon> lstWeapons)
+		/// <summary>
+		/// Take an accessory, a mod or an underbarrel Weapon off the Weapon that has it.
+		/// </summary>
+		/// <returns>The Gear inside the part, null if no Weapon has it.</returns>
+		private static IEnumerable<Gear> TakeWeaponPart(string strId, IEnumerable<Weapon> lstWeapons)
 		{
-			return WithUnderbarrels(lstWeapons).ToList().Any(objWeapon =>
-				objWeapon.WeaponAccessories.RemoveAll(objPart => objPart.InternalId == strId) > 0
-				|| objWeapon.WeaponMods.RemoveAll(objPart => objPart.InternalId == strId) > 0
-				|| objWeapon.UnderbarrelWeapons.RemoveAll(objPart => objPart.InternalId == strId) > 0);
+			foreach (Weapon objWeapon in CommonFunctions.WithUnderbarrels(lstWeapons))
+			{
+				WeaponAccessory objAccessory = objWeapon.WeaponAccessories.Find(objPart => objPart.InternalId == strId);
+				if (objWeapon.WeaponAccessories.Remove(objAccessory))
+					return objAccessory.Gear;
+				Weapon objUnderbarrel = objWeapon.UnderbarrelWeapons.Find(objPart => objPart.InternalId == strId);
+				if (objWeapon.UnderbarrelWeapons.Remove(objUnderbarrel))
+					return CommonFunctions.GearOf(new[] { objUnderbarrel });
+				if (objWeapon.WeaponMods.RemoveAll(objPart => objPart.InternalId == strId) > 0)
+					return new Gear[0];
+			}
+			return null;
 		}
 
-		private static IEnumerable<Weapon> WithUnderbarrels(IEnumerable<Weapon> lstWeapons)
+		/// <summary>
+		/// Delete the Gear and the Weapons that a piece of Cyberware and its parts brought.
+		/// </summary>
+		private static IEnumerable<string> Empty(Cyberware objCyberware, List<Weapon> lstWeapons, Func<Gear, IEnumerable<string>> funcDeleteGear)
 		{
-			return lstWeapons.SelectMany(objWeapon => new[] { objWeapon }.Concat(WithUnderbarrels(objWeapon.UnderbarrelWeapons)));
+			return WithParts(objCyberware).SelectMany(objPart => objPart.Gear.SelectMany(funcDeleteGear)
+				.Concat(CommonFunctions.RemoveBroughtWeapon(objPart.WeaponID, lstWeapons, funcDeleteGear)));
+		}
+
+		private static IEnumerable<Cyberware> WithParts(Cyberware objCyberware)
+		{
+			return new[] { objCyberware }.Concat(objCyberware.Children.SelectMany(WithParts));
 		}
 
 		private EquipmentRemoval Remove(string strId, Func<IEnumerable<string>> funcRemove)
@@ -231,18 +259,23 @@ namespace Chummer
 		private IEnumerable<string> RemoveGear(Gear objGear, List<Gear> lstHolder)
 		{
 			(objGear.Parent == null ? lstHolder : objGear.Parent.Children).Remove(objGear);
+			return Delete(objGear);
+		}
+
+		private IEnumerable<string> Delete(Gear objGear)
+		{
 			return _objFunctions.DeleteGear(objGear, _objImprovementManager);
 		}
 
 		private IEnumerable<string> Delete(ArmorMod objMod)
 		{
 			_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-			return CommonFunctions.RemoveBroughtWeapon(objMod.WeaponID, _objCharacter.Weapons);
+			return CommonFunctions.RemoveBroughtWeapon(objMod.WeaponID, _objCharacter.Weapons, Delete);
 		}
 
 		private List<string> DeleteAll(IEnumerable<Gear> lstGear)
 		{
-			return lstGear.SelectMany(objGear => _objFunctions.DeleteGear(objGear, _objImprovementManager)).ToList();
+			return lstGear.SelectMany(Delete).ToList();
 		}
 
 		// - in creation an ignored rule set lets it go, in career it never did

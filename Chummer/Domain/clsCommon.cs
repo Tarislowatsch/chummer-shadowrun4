@@ -808,7 +808,7 @@ namespace Chummer
 		{
 			// Remove any children the Gear may have.
 			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteGear(objChild, objImprovementManager)).ToList();
-			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, _objCharacter.Weapons));
+			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, _objCharacter.Weapons, objPart => DeleteGear(objPart, objImprovementManager)));
 
 			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
 
@@ -852,7 +852,7 @@ namespace Chummer
 		{
 			// Remove any children the Gear may have.
 			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteVehicleGear(objChild, objVehicle)).ToList();
-			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, objVehicle.Weapons));
+			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, objVehicle.Weapons, objPart => DeleteVehicleGear(objPart, objVehicle)));
 			return lstWeaponIds;
 		}
 
@@ -875,16 +875,33 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Remove the Weapon an item brought along.
+		/// Remove the Weapon an item brought along, and the Gear in its accessories.
 		/// </summary>
-		/// <returns>The InternalId as given, nothing if the item brought no Weapon.</returns>
-		internal static IEnumerable<string> RemoveBroughtWeapon(string strWeaponId, List<Weapon> lstWeapons)
+		/// <returns>The InternalId as given and those of the Gear's Weapons, nothing if the item brought no Weapon.</returns>
+		internal static IReadOnlyList<string> RemoveBroughtWeapon(string strWeaponId, List<Weapon> lstWeapons, Func<Gear, IEnumerable<string>> funcDeleteGear)
 		{
 			if (strWeaponId == Guid.Empty.ToString())
 				return new string[0];
 
+			List<Gear> lstInside = GearOf(lstWeapons.Where(objWeapon => objWeapon.InternalId == strWeaponId)).ToList();
 			lstWeapons.RemoveAll(objWeapon => objWeapon.InternalId == strWeaponId);
-			return new[] { strWeaponId };
+			return lstInside.SelectMany(funcDeleteGear).Concat(new[] { strWeaponId }).ToList();
+		}
+
+		/// <summary>
+		/// Gear in the accessories of the Weapons and their underbarrel Weapons.
+		/// </summary>
+		internal static IEnumerable<Gear> GearOf(IEnumerable<Weapon> lstWeapons)
+		{
+			return WithUnderbarrels(lstWeapons).SelectMany(objWeapon => objWeapon.WeaponAccessories).SelectMany(objAccessory => objAccessory.Gear);
+		}
+
+		/// <summary>
+		/// The Weapons and their underbarrel Weapons.
+		/// </summary>
+		internal static IEnumerable<Weapon> WithUnderbarrels(IEnumerable<Weapon> lstWeapons)
+		{
+			return lstWeapons.SelectMany(objWeapon => new[] { objWeapon }.Concat(WithUnderbarrels(objWeapon.UnderbarrelWeapons)));
 		}
 		#endregion
 

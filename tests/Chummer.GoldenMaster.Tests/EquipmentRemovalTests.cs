@@ -13,30 +13,7 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		private static readonly string[] Trees = { "Cyberware", "Armor", "Weapon", "Gear", "Vehicle" };
 
-		// - item deleted -> what is wrong afterwards
 		// - an item takes along whatever is inside it, and nothing else
-		private static readonly Dictionary<string, string> KnownFaults = new Dictionary<string, string>
-		{
-			{ "rifle/under", "keeps bonus of rifle/under/scope/gear, keeps rifle/under/scope/gear/gun, shows rifle/under/scope/gear/gun" },
-			{ "van/mount", "keeps van/mount/turret/scope/gear/gun, shows van/mount/turret/scope/gear/gun, "
-				+ "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun, "
-				+ "keeps van/mount/arm/gun, shows van/mount/arm/gun, keeps van/mount/arm/gun/scope, "
-				+ "shows van/mount/arm/gun/scope, keeps van/mount/arm/gun/scope/gear, shows van/mount/arm/gun/scope/gear, "
-				+ "keeps van/mount/arm/gun/scope/gear/gun, shows van/mount/arm/gun/scope/gear/gun" },
-			{ "van/mount/arm", "keeps van/mount/arm/gun/scope/gear/gun, shows van/mount/arm/gun/scope/gear/gun" },
-			{ "van/mount/arm/gun/scope", "keeps van/mount/arm/gun/scope/gear/gun, shows van/mount/arm/gun/scope/gear/gun" },
-			{ "van/mount/turret", "keeps van/mount/turret/scope/gear/gun, shows van/mount/turret/scope/gear/gun, "
-				+ "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun" },
-			{ "van/mount/turret/scope", "keeps van/mount/turret/scope/gear/gun, shows van/mount/turret/scope/gear/gun" },
-			{ "van/mount/turret/under", "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun" },
-			{ "van/mount/turret/under/scope", "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun" },
-			{ "ware", "keeps bonus of ware/part/chip, keeps ware/part/chip/gun, shows ware/part/chip/gun, "
-				+ "keeps bonus of ware/part/gun/scope/gear, keeps ware/part/gun/scope/gear/gun, "
-				+ "shows ware/part/gun/scope/gear/gun" },
-			{ "ware/part", "keeps bonus of ware/part/gun/scope/gear, keeps ware/part/gun/scope/gear/gun, "
-				+ "shows ware/part/gun/scope/gear/gun" },
-		};
-
 		// - all in one form: opening it is the slow part
 		// - an outfit loses one item per tree: those do not touch each other
 		[Theory]
@@ -61,7 +38,7 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}, dialog => false, character => outfits = Enumerable.Range(0, Outfit.Deletable.GroupBy(KindOf).Max(items => items.Count()))
 				.Select(i => new Outfit(character)).ToArray(), new[] { FormHost.IDYES, FormHost.IDOK });
-			Assert.Equal(Lines(KnownFaults), Lines(faults));
+			Assert.Equal("", Lines(faults));
 		}
 
 		private static string FaultOf(Form form, Character character, Outfit outfit, string deleted)
