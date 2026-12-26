@@ -125,14 +125,17 @@ namespace Chummer.GoldenMaster.Tests
 				_functions.DeleteVehicleGear(stowed, vehicle).Select(id => _names[id]));
 		}
 
-		// The Delete button of the vehicle tab, for each depth of gear inside gear.
+		// - the Delete button of the vehicle tab, for each depth of gear inside gear
+		// - stored gear lies in a location: as deep in the tree as inner gear, but without a parent
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "outer", "other")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "inner", "other, outer")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "innermost", "other, outer, inner")]
-		[InlineData(KarmaRaiseTests.Magician, "outer", "other")]
-		[InlineData(KarmaRaiseTests.Magician, "inner", "other, outer")]
-		[InlineData(KarmaRaiseTests.Magician, "innermost", "other, outer, inner")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "outer", "other, stored")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "inner", "other, outer, stored")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "innermost", "other, outer, inner, stored")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "stored", "other, outer, inner, innermost")]
+		[InlineData(KarmaRaiseTests.Magician, "outer", "other, stored")]
+		[InlineData(KarmaRaiseTests.Magician, "inner", "other, outer, stored")]
+		[InlineData(KarmaRaiseTests.Magician, "innermost", "other, outer, inner, stored")]
+		[InlineData(KarmaRaiseTests.Magician, "stored", "other, outer, inner, innermost")]
 		public void TheDeleteButtonTakesTheWeaponsOfVehicleGearAlong(string fixture, string deleted, string kept)
 		{
 			Vehicle vehicle = null;
@@ -144,6 +147,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdDeleteVehicle_Click");
 
 				string[] left = kept.Split(new[] { ", " }, StringSplitOptions.None);
+				Assert.Equal(left, GearNames(vehicle.Gear));
 				Assert.Equal(left.Select(name => name + " weapon"), WeaponNames(vehicle.Weapons));
 				IEnumerable<string> tags = FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treVehicles").Nodes)
 					.Select(node => Convert.ToString(node.Tag));
@@ -158,6 +162,9 @@ namespace Chummer.GoldenMaster.Tests
 				vehicle.Gear.Add(NewGear("outer", vehicle.Weapons));
 				vehicle.Gear[1].Children.Add(NewGear("inner", vehicle.Weapons));
 				vehicle.Gear[1].Children[0].Children.Add(NewGear("innermost", vehicle.Weapons));
+				vehicle.Locations.Add("Trunk");
+				vehicle.Gear.Add(NewGear("stored", vehicle.Weapons));
+				vehicle.Gear[2].Location = "Trunk";
 			}, new[] { FormHost.IDYES });
 		}
 
@@ -184,6 +191,11 @@ namespace Chummer.GoldenMaster.Tests
 		private IEnumerable<string> Bonuses()
 		{
 			return _character.Improvements.Select(bonus => bonus.ImproveSource + " " + _names[bonus.SourceName]);
+		}
+
+		private static IEnumerable<string> GearNames(IEnumerable<Gear> gears)
+		{
+			return gears.SelectMany(gear => new[] { gear.Name }.Concat(GearNames(gear.Children)));
 		}
 
 		private static IEnumerable<string> WeaponNames(IEnumerable<Weapon> weapons)

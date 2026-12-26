@@ -5722,7 +5722,11 @@ namespace Chummer
 					if (objGear != null)
 					{
 						blnFound = true;
-						objGear.Parent.Children.Remove(objGear);
+						// Gear in a Location is as deep in the tree, but has no parent.
+						if (objGear.Parent == null)
+							objFoundVehicle.Gear.Remove(objGear);
+						else
+							objGear.Parent.Children.Remove(objGear);
 						treVehicles.SelectedNode.Remove();
 
 						_objFunctions.DeleteVehicleGear(objGear, treVehicles, objFoundVehicle);
