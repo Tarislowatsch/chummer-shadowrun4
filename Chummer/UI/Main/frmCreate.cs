@@ -4902,13 +4902,14 @@ namespace Chummer
 
 					_objRemover.RemoveArmorLocation(treArmor.SelectedNode.Text);
 					_objFunctions.DissolveLocation(treArmor.SelectedNode, treArmor.Nodes[0]);
-					return;
 				}
+				else
+				{
+					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteArmor")))
+						return;
 
-				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteArmor")))
-					return;
-
-				_objFunctions.ShowRemoval(_objRemover.RemoveArmor(treArmor.SelectedNode.Tag.ToString()), treArmor, treWeapons);
+					_objFunctions.ShowRemoval(_objRemover.RemoveArmor(treArmor.SelectedNode.Tag.ToString()), treArmor, treWeapons);
+				}
 				UpdateCharacterInfo();
 				RefreshSelectedArmor();
 
@@ -4983,10 +4984,7 @@ namespace Chummer
 					if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteWeapon")))
 						return;
 
-					string strId = treWeapons.SelectedNode.Tag.ToString();
-					Weapon objWeapon = _objFunctions.FindWeapon(strId, _objCharacter.Weapons);
-					bool blnUnderbarrel = objWeapon != null && !_objCharacter.Weapons.Contains(objWeapon);
-					if (!_objFunctions.ShowRemoval(_objRemover.RemoveWeapon(strId), treWeapons, treWeapons) || blnUnderbarrel)
+					if (!_objFunctions.ShowRemoval(_objRemover.RemoveWeapon(treWeapons.SelectedNode.Tag.ToString()), treWeapons, treWeapons))
 						return;
 				}
 				UpdateCharacterInfo();

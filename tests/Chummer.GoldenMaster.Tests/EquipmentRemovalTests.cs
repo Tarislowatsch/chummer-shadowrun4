@@ -18,7 +18,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Dictionary<string, string> KnownFaults = new Dictionary<string, string>
 		{
 			{ "rifle/under", "keeps bonus of rifle/under/scope/gear, keeps rifle/under/scope/gear/gun, "
-				+ "shows rifle/under/scope/gear/gun, not a change" },
+				+ "shows rifle/under/scope/gear/gun" },
 			{ "van/mount", "keeps van/mount/turret/scope/gear/gun, shows van/mount/turret/scope/gear/gun, "
 				+ "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun, "
 				+ "keeps van/mount/arm/gun, shows van/mount/arm/gun" },
@@ -119,9 +119,11 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "Armor", "armor")]
 		[InlineData(DeleteButtonTests.MagicianInCreation, "Weapon", "rifle")]
 		[InlineData(DeleteButtonTests.MagicianInCreation, "Gear", "pack")]
 		[InlineData(DeleteButtonTests.MagicianInCreation, "Vehicle", "van/stored")]
+		[InlineData(KarmaRaiseTests.Magician, "Armor", "armor")]
 		[InlineData(KarmaRaiseTests.Magician, "Weapon", "rifle")]
 		[InlineData(KarmaRaiseTests.Magician, "Gear", "pack")]
 		[InlineData(KarmaRaiseTests.Magician, "Vehicle", "van/stored")]
