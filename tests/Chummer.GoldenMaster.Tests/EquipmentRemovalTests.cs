@@ -164,6 +164,25 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => false, character => outfit = new Outfit(character), new[] { FormHost.IDYES });
 		}
 
+		[Theory]
+		[InlineData("van/gear")]
+		[InlineData("van/gear/box")]
+		[InlineData("van/mount/turret/scope/gear")]
+		[InlineData("van/mount/arm/gun/scope/gear")]
+		public void TheLastPieceOfVehicleGearGoes(string reduced)
+		{
+			Outfit outfit = null;
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				ShowTrees(form);
+				KarmaUndoTests.Pick(form, "treVehicles", outfit.Ids[reduced]);
+
+				FormHost.Click(form, "cmdVehicleGearReduceQty_Click");
+
+				Assert.DoesNotContain("<guid>" + outfit.Ids[reduced], Saved(character));
+			}, dialog => false, character => outfit = new Outfit(character), new[] { FormHost.IDYES });
+		}
+
 		private static string Lines(Dictionary<string, string> faults)
 		{
 			return string.Join("\n", faults.OrderBy(fault => fault.Key, StringComparer.Ordinal).Select(fault => fault.Key + ": " + fault.Value));

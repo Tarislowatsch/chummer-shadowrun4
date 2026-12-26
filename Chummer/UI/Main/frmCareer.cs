@@ -6720,12 +6720,9 @@ namespace Chummer
 
 		private void cmdVehicleGearReduceQty_Click(object sender, EventArgs e)
 		{
-			Gear objGear = new Gear(_objCharacter);
-			Gear objParent = new Gear(_objCharacter);
-			Vehicle objVehicle = new Vehicle(_objCharacter);
+			Vehicle objVehicle;
 			// Locate the currently selected piece of Gear.
-			objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objVehicle);
-			objParent = objGear.Parent;
+			Gear objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objVehicle);
 
 			if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_ReduceQty")))
 				return;
@@ -6740,16 +6737,8 @@ namespace Chummer
 			else
 			{
 				// Remove the Gear if its quantity has been reduced to 0.
-				if (objParent == null)
-				{
-					objVehicle.Gear.Remove(objGear);
-					treVehicles.SelectedNode.Remove();
-				}
-				else
-				{
-					objParent.Children.Remove(objGear);
-					treVehicles.SelectedNode.Remove();
-				}
+				_objFunctions.TakeOutOfVehicle(objGear, objVehicle);
+				treVehicles.SelectedNode.Remove();
 			}
 
 			_blnIsDirty = true;

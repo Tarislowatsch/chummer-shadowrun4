@@ -5,6 +5,7 @@ Unreleased
 - in career mode, undoing the purchase of a mod for a vehicle weapon now removes the mod
 - deleting an underbarrel weapon or an armor location now counts as a change: closing the character asks to save
 - deleting an underbarrel weapon, cyberware or anything in a vehicle also removes the weapons and bonuses of all gear inside it, at any depth
+- in career mode, using up the last piece of gear in an accessory of a vehicle weapon now removes it from the character, not only from the list
 - dragging gear out of an accessory of a vehicle weapon no longer leaves a copy of it there
 - gear in an accessory of a cyberweapon in a vehicle can be selected and deleted; selecting it crashed
 - deleting or selling gear inside a cyberware plugin now removes it; it came back with the next opening
