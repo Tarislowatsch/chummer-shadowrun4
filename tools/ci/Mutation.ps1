@@ -21,8 +21,10 @@ Set-StrictMode -Version 3.0
 $ErrorActionPreference = 'Stop'
 
 Import-Module (Join-Path $PSScriptRoot 'ChangedLines.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'StrykerProgress.psm1') -Force
 
 $TestProject = 'tests/Chummer.GoldenMaster.Tests'
+$MinutesFile = 'minutes.txt'
 $Statuses = 'Killed', 'Survived', 'Timeout', 'CompileError', 'RuntimeError'
 
 # - Stryker takes character positions in the text without its BOM, not line numbers
@@ -121,7 +123,9 @@ else {
             'coverage-analysis' = 'off'
             # Two test runs at once share data/: they kill each other's mutants.
             'concurrency'       = 1
-            'reporters'         = @('progress', 'json', 'html')
+            'reporters'         = @('json', 'html')
+            # Format-StrykerLog needs it.
+            'verbosity'         = 'debug'
         }
     }
     $configFile = Join-Path $outputDir 'stryker-config.json'
@@ -131,9 +135,18 @@ else {
     if ($LASTEXITCODE) { throw 'dotnet tool restore failed.' }
 
     # --msbuild-path is refused in the config file.
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    $rawLog = Join-Path $outputDir 'stryker.log'
     & dotnet tool run dotnet-stryker --config-file $configFile --msbuild-path $MSBuildPath `
-        --output $outputDir --skip-version-check
-    if ($LASTEXITCODE) { throw "Stryker failed with exit code $LASTEXITCODE." }
+        --output $outputDir --skip-version-check | Tee-Object -FilePath $rawLog | Format-StrykerLog | Out-Host
+    if ($LASTEXITCODE) {
+        # The filter may have hidden the reason.
+        Write-Host "The last lines of Stryker's unfiltered log:"
+        Get-Content -LiteralPath $rawLog -Tail 50 -ErrorAction Ignore | Write-Host
+        throw "Stryker failed with exit code $LASTEXITCODE."
+    }
+    # Beside the report, so that it reaches the summary with it.
+    [IO.File]::WriteAllText((Join-Path $outputDir "reports/$MinutesFile"), [string][int]$watch.Elapsed.TotalMinutes)
 
     # The parts are reported together, see -FromReport.
     if ($count -gt 1) { return }
@@ -145,12 +158,15 @@ $survivors = @()
 $tested = @{}
 $inReport = @{}
 $untested = @()
+$times = @()
 for ($index = 0; $index -lt $count; $index++) {
     $lines = $parts[$index].Lines
     if (-not $reports.ContainsKey($index)) {
         $untested += @(foreach ($file in $lines.Keys) { "| ``$file`` | $(Format-Ranges $lines[$file]) |" })
         continue
     }
+    $minutes = Join-Path (Split-Path $reports[$index]) $MinutesFile
+    if (Test-Path -LiteralPath $minutes) { $times += "part $index $(Get-Content -LiteralPath $minutes) min" }
     $report = Get-Content -LiteralPath $reports[$index] -Raw -Encoding UTF8 | ConvertFrom-Json
     foreach ($entry in $report.files.PSObject.Properties) {
         $path = $entry.Name.Replace('\', '/')
@@ -231,6 +247,7 @@ $unmutated = @(foreach ($file in @($changed.Keys | Sort-Object)) {
 
 $names = ($classes | ForEach-Object { '`' + $_ + '`' }) -join ', '
 $md = @('## Mutation tests', '', "Changed lines in ``Chummer/*.cs`` against $names.", '')
+if ($times) { $md += "Duration: $($times -join ', ').", '' }
 if ($untested) {
     $md += 'Not tested, their part ended without a report:', ''
     $md += '| File | Lines |'
