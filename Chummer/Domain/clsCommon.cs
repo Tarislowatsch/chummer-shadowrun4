@@ -808,7 +808,7 @@ namespace Chummer
 		{
 			// Remove any children the Gear may have.
 			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteGear(objChild, objImprovementManager)).ToList();
-			lstWeaponIds.AddRange(RemoveGearWeapon(objGear, _objCharacter.Weapons));
+			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, _objCharacter.Weapons));
 
 			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
 
@@ -852,7 +852,7 @@ namespace Chummer
 		{
 			// Remove any children the Gear may have.
 			List<string> lstWeaponIds = objGear.Children.SelectMany(objChild => DeleteVehicleGear(objChild, objVehicle)).ToList();
-			lstWeaponIds.AddRange(RemoveGearWeapon(objGear, objVehicle.Weapons));
+			lstWeaponIds.AddRange(RemoveBroughtWeapon(objGear.WeaponID, objVehicle.Weapons));
 			return lstWeaponIds;
 		}
 
@@ -874,13 +874,17 @@ namespace Chummer
 			}
 		}
 
-		private static IEnumerable<string> RemoveGearWeapon(Gear objGear, List<Weapon> lstWeapons)
+		/// <summary>
+		/// Remove the Weapon an item brought along.
+		/// </summary>
+		/// <returns>The InternalId as given, nothing if the item brought no Weapon.</returns>
+		internal static IEnumerable<string> RemoveBroughtWeapon(string strWeaponId, List<Weapon> lstWeapons)
 		{
-			if (objGear.WeaponID == Guid.Empty.ToString())
+			if (strWeaponId == Guid.Empty.ToString())
 				return new string[0];
 
-			lstWeapons.RemoveAll(objWeapon => objWeapon.InternalId == objGear.WeaponID);
-			return new[] { objGear.WeaponID };
+			lstWeapons.RemoveAll(objWeapon => objWeapon.InternalId == strWeaponId);
+			return new[] { strWeaponId };
 		}
 		#endregion
 

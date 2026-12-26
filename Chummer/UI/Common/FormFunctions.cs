@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace Chummer
@@ -209,6 +210,70 @@ namespace Chummer
 		public void DeleteVehicleGear(Gear objGear, TreeView treVehicles, Vehicle objVehicle)
 		{
 			RemoveNodes(DeleteVehicleGear(objGear, objVehicle), treVehicles);
+		}
+
+		/// <summary>
+		/// Tell the user why an item cannot be removed.
+		/// </summary>
+		/// <returns>Whether there was anything to tell.</returns>
+		public bool ShowRefusal(RemovalRefusal enmRefusal)
+		{
+			switch (enmRefusal)
+			{
+				case RemovalRefusal.BuiltInCyberware:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotRemoveCyberware"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveCyberware"));
+					return true;
+				case RemovalRefusal.Cyberweapon:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotRemoveCyberweapon"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveCyberweapon"));
+					return true;
+				case RemovalRefusal.GearWeapon:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotRemoveGearWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveGearWeapon"));
+					return true;
+				case RemovalRefusal.QualityWeapon:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotRemoveQualityWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveQualityWeapon"));
+					return true;
+				case RemovalRefusal.VehicleGearWeapon:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotRemoveGearWeaponVehicle"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveGearWeapon"));
+					return true;
+				default:
+					return false;
+			}
+		}
+
+		private static void ShowRefusal(string strMessage, string strTitle)
+		{
+			MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+		}
+
+		/// <summary>
+		/// Take a removed item and its Weapons off the screen, or tell why it was not removed.
+		/// </summary>
+		/// <param name="objRemoval">What came of removing the selected item.</param>
+		/// <param name="treItems">TreeView the item is selected in.</param>
+		/// <param name="treWeapons">TreeView that holds the Weapons.</param>
+		/// <returns>Whether the item was removed.</returns>
+		public bool ShowRemoval(EquipmentRemoval objRemoval, TreeView treItems, TreeView treWeapons)
+		{
+			if (ShowRefusal(objRemoval.Refusal))
+				return false;
+
+			TreeNode objNode = treItems.SelectedNode;
+			RemoveNodes(objRemoval.WeaponIds, treWeapons);
+			objNode.Remove();
+			return true;
+		}
+
+		/// <summary>
+		/// Remove the Node of a location and hang what was in it below another one.
+		/// </summary>
+		public void DissolveLocation(TreeNode objLocation, TreeNode objNewParent)
+		{
+			foreach (TreeNode objNode in objLocation.Nodes.Cast<TreeNode>().ToList())
+			{
+				objNode.Remove();
+				objNewParent.Nodes.Add(objNode);
+			}
+			objLocation.Remove();
 		}
 
 		private void RemoveNodes(IEnumerable<string> lstIds, TreeView treTree)
