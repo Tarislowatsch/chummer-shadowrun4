@@ -47,7 +47,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "rifle/under/stock", "does not pay rifle/under/stock; leaves rifle/under/stock; not a change" },
 			{ "pack", "Sold Gear pack" },
 			{ "pack/box", "Sold Gear pack/box" },
-			{ "pack/box/bag", "Sold Gear ; does not pay pack/box/bag; leaves in the save pack/box/bag; leaves the bonus of pack/box/bag; leaves ./gun" },
+			{ "pack/box/bag", "Sold Gear pack/box/bag" },
 			{ "van", "Sold Vehicle van; does not pay ./mount/arm/gun/scope, ./mount/arm/gun/scope/gear; leaves the bonus of ./gear, ./gear/box, ./gear/box/bag, ./stored, ./stored/box, ./stored/box/bag, ./mount/turret/scope/gear, ./mount/turret/under/scope/gear, ./mount/turret/scope/gear/sub, ./mount/arm/gun/scope/gear" },
 			{ "van/gear", "Sold Vehicle Gear van/gear; leaves the bonus of van/gear, ./box, ./box/bag; leaves ./box/gun, ./box/bag/gun" },
 			{ "van/gear/box", "Sold Vehicle Gear van/gear/box; leaves the bonus of van/gear/box, ./bag; leaves ./gun, ./bag/gun" },

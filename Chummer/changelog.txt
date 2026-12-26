@@ -1,4 +1,5 @@
 Unreleased
+- in career mode, gear inside gear inside gear can be sold; it paid nothing, vanished from the list and was back with the next opening
 - in career mode, selling armor also removes the weapons and bonuses of the gear inside it
 - in career mode, selling cyberware also removes the weapons and bonuses of the gear inside it, at any depth
 - in career mode, undoing a Nuyen expense now works for items in a location or an armor bundle; they stayed visible, and for an armor mod it crashed

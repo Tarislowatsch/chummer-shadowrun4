@@ -10010,62 +10010,10 @@ namespace Chummer
 
 		private void sellItemToolStripMenuItem_Click(object sender, EventArgs e)
 		{
-			// Delete the selected Gear.
-			try
+			if (SellSelected(treGear, treWeapons, _objSeller.SellGear))
 			{
-				if (treGear.SelectedNode.Level > 0)
-				{
-					Gear objGear = new Gear(_objCharacter);
-					Gear objParent = new Gear(_objCharacter);
-					// Locate the piece of Gear that is selected in the tree.
-					foreach (Gear objCharacterGear in _objCharacter.Gear)
-					{
-						if (objCharacterGear.InternalId == treGear.SelectedNode.Tag.ToString())
-						{
-							objGear = objCharacterGear;
-							break;
-						}
-						foreach (Gear objChildGear in objCharacterGear.Children)
-						{
-							if (objChildGear.InternalId == treGear.SelectedNode.Tag.ToString())
-							{
-								objGear = objChildGear;
-								objParent = objCharacterGear;
-								break;
-							}
-						}
-					}
-
-					frmSellItem frmSell = new frmSellItem();
-					frmSell.ShowDialog(this);
-
-					if (frmSell.DialogResult == DialogResult.Cancel)
-						return;
-
-					// Create the Expense Log Entry for the sale.
-					int intAmount = Convert.ToInt32(Convert.ToDouble(objGear.TotalCost, GlobalOptions.Instance.CultureInfo) * frmSell.SellPercent);
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intAmount, LanguageManager.Instance.GetString("String_ExpenseSoldGear") + " " + objGear.DisplayNameShort, ExpenseType.Nuyen, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Nuyen += intAmount;
-
-					_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-
-					_objCharacter.Gear.Remove(objGear);
-					treGear.SelectedNode.Remove();
-
-					// If the Parent is populated, remove the item from its Parent.
-					objParent.Children.Remove(objGear);
-				}
 				_objController.PopulateFocusList(treFoci);
-				UpdateCharacterInfo();
 				RefreshSelectedGear();
-
-				_blnIsDirty = true;
-				UpdateWindowTitle();
-			}
-			catch
-			{
 			}
 		}
 

@@ -63,6 +63,16 @@ namespace Chummer
 				objArmor.TotalCost, () => objArmor.TotalCost);
 		}
 
+		/// <summary>
+		/// Sell Gear the character carries, or Gear inside it.
+		/// </summary>
+		/// <param name="dblShare">Share of the worth that is paid, 1 for all of it.</param>
+		public EquipmentRemoval SellGear(string strId, double dblShare)
+		{
+			Gear objGear = _objFunctions.FindGear(strId, _objCharacter.Gear);
+			return Sell(_objRemover.RemoveGear, strId, dblShare, "String_ExpenseSoldGear", objGear.DisplayNameShort, objGear.TotalCost);
+		}
+
 		/// <param name="intWorth">Worth of the item, or of what holds it.</param>
 		/// <param name="funcLeft">Worth of the holder without the item, null if the item was measured itself.</param>
 		private EquipmentRemoval Sell(Func<string, EquipmentRemoval> funcRemove, string strId, double dblShare, string strText, string strName, int intWorth,
