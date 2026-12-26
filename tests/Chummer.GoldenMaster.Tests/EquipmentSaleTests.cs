@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using System.Xml;
 using Xunit;
 using static Chummer.GoldenMaster.Tests.EquipmentOutfit;
 
@@ -214,10 +213,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, (character, outfit) =>
 			{
 				Vehicle van = character.Vehicles.Last();
-				van.Gear[0].Name = "Vehicle Sensor";
-				XmlDocument bonus = new XmlDocument();
-				bonus.LoadXml("<bonus><improvesensor /></bonus>");
-				van.Mods[0].Bonus = bonus.DocumentElement;
+				ImproveSensor(van.Mods[0], van.Gear[0]);
 			});
 		}
 

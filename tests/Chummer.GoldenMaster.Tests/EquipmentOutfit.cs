@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
+using System.Xml;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -118,6 +119,15 @@ namespace Chummer.GoldenMaster.Tests
 			builtIn.Parent = ware;
 			builtIn.Capacity = "[*]";
 			Add("van/builtin", new VehicleMod(character) { Avail = "0", IncludedInVehicle = true }, van.Mods);
+		}
+
+		// As if the mod had raised the sensor to a Vehicle Sensor.
+		internal static void ImproveSensor(VehicleMod mod, Gear sensor)
+		{
+			sensor.Name = "Vehicle Sensor";
+			XmlDocument bonus = new XmlDocument();
+			bonus.LoadXml("<bonus><improvesensor /></bonus>");
+			mod.Bonus = bonus.DocumentElement;
 		}
 
 		internal void DropRifleMod()

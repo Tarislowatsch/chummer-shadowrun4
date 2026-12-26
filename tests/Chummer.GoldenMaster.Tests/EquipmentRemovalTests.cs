@@ -149,6 +149,28 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => false, character => outfit = new EquipmentOutfit(character), new[] { FormHost.IDYES });
 		}
 
+		[Theory]
+		[InlineData(DeleteButtonTests.MagicianInCreation)]
+		[InlineData(KarmaRaiseTests.Magician)]
+		public void AModThatImprovedTheSensorTakesThatAlong(string fixture)
+		{
+			EquipmentOutfit outfit = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				ShowTrees(form);
+
+				outfit.PickAndClick(form, "van/mount", DeleteHandler("van/mount"));
+
+				Assert.Equal("Large Drone Sensor", character.Vehicles.Last().Gear[0].Name);
+				Assert.StartsWith("Large Drone Sensor", KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/gear"]).Text);
+			}, dialog => false, character =>
+			{
+				outfit = new EquipmentOutfit(character, "Vehicle");
+				Vehicle van = character.Vehicles.Last();
+				ImproveSensor(van.Mods[0], van.Gear[0]);
+			}, new[] { FormHost.IDYES });
+		}
+
 		private static string Lines(IEnumerable<KeyValuePair<string, string>> faults)
 		{
 			return string.Join("\n", faults.OrderBy(fault => fault.Key, StringComparer.Ordinal).Select(fault => fault.Key + ": " + fault.Value));
