@@ -363,6 +363,10 @@ per configuration:
   `KarmaTooltipTests` 134 s. They open a form per case or, for
   `CreateBaselineTests`, per critter. A class is never divided, so the slowest
   one is the lower limit for the whole run.
+- **Compare several CI runs before moving a part.** The runners differ in
+  speed: in two runs on 25.12.2026 the Release part `print` took 75 s and
+  115 s, and `limits` took 304 s and 240 s. `limits`, a part of four classes,
+  was the slowest one in both Debug runs.
 - **When a part grows well past the others,** move classes to another part.
   `'--logger', 'trx'` added to the script's arguments records the time of each
   test in `net48-<part>-results`.
@@ -446,7 +450,7 @@ Remove-Item Env:CHUMMER_PROBE
   configuration, see "Golden master in parts". Each job builds for itself: that
   takes about 40 seconds and saves handing the output from job to job.
 - **The package does not wait for the golden master.** A release still does:
-  `release.yml` only publishes from a candidate run in which every job passed.
+  `release.yml` takes the newest candidate run in which every job passed.
 - **The form net runs in its own job**, `form net`, split into three shards that
   run in parallel. It builds Debug only: Release runs the same form code.
 - **What crashed a test host** is reported in every job that runs

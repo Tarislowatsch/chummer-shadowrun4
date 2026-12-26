@@ -1,7 +1,8 @@
 name: Release candidate
 
 # - a PR with a release:* label builds the exact ZIP its merge publishes
-# - release.yml then ships that artifact: what was tested is what ships
+# - release.yml then ships that artifact, if every job of the run passed
+# - golden master and form net test unstamped builds of the same commit
 on:
   pull_request:
     branches: [main]

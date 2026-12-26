@@ -23,12 +23,12 @@ try {
         [ordered]@{
             purchases = @('NuyenPurchaseTests')
             changes   = @('RedrawEffectTests', 'KarmaUndoTests', 'SkillUndoTests', 'FinishCreationTests', 'FinishCreationGapTests')
-            print     = @('PrintTests', 'SaveRoundTripTests', 'FireModeTests', 'DicePoolTooltipTests', 'VehicleWeaponLookupTests')
+            tooltips  = @('KarmaTooltipTests')
         },
         [ordered]@{
-            limits   = @('SpiritForceLimitTests', 'BuildPointTotalTests', 'EnemyLimitTests', 'AttributeBuildPointTests')
-            create   = @('CreateBaselineTests')
-            tooltips = @('KarmaTooltipTests')
+            limits = @('SpiritForceLimitTests', 'BuildPointTotalTests', 'EnemyLimitTests', 'AttributeBuildPointTests')
+            create = @('CreateBaselineTests')
+            print  = @('PrintTests', 'SaveRoundTripTests', 'FireModeTests', 'DicePoolTooltipTests', 'VehicleWeaponLookupTests')
         },
         [ordered]@{
             karma   = @('KarmaRaiseTests')
