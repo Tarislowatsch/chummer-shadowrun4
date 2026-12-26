@@ -16969,46 +16969,20 @@ namespace Chummer
 				nudEDG.Value = nudEDG.Minimum;
 				nudMAG.Value = nudMAG.Minimum;
 				nudRES.Value = nudRES.Minimum;
+				CreationEditor objEditor = new CreationEditor(_objCharacter);
+				List<CreationLimit> lstLimits = new List<CreationLimit>();
 				foreach (XmlNode objXmlAttribute in objXmlKit["attributes"])
 				{
+					string strAttribute = objXmlAttribute.Name.ToUpperInvariant();
 					// The Attribute is calculated as given value - (6 - Metatype Maximum) so that each Metatype has the values from the file adjusted correctly.
-					switch (objXmlAttribute.Name)
-					{
-						case "bod":
-							nudBOD.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.BOD.MetatypeMaximum);
-							break;
-						case "agi":
-							nudAGI.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.AGI.MetatypeMaximum);
-							break;
-						case "rea":
-							nudREA.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.REA.MetatypeMaximum);
-							break;
-						case "str":
-							nudSTR.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.STR.MetatypeMaximum);
-							break;
-						case "cha":
-							nudCHA.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.CHA.MetatypeMaximum);
-							break;
-						case "int":
-							nudINT.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.INT.MetatypeMaximum);
-							break;
-						case "log":
-							nudLOG.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.LOG.MetatypeMaximum);
-							break;
-						case "wil":
-							nudWIL.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.WIL.MetatypeMaximum);
-							break;
-						case "mag":
-							nudMAG.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.MAG.MetatypeMaximum);
-							break;
-						case "res":
-							nudRES.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.RES.MetatypeMaximum);
-							break;
-						default:
-							nudEDG.Value = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.EDG.MetatypeMaximum);
-							break;
-					}
+					int intWanted = Convert.ToInt32(objXmlAttribute.InnerText) - (6 - _objCharacter.GetAttribute(strAttribute).MetatypeMaximum);
+					lstLimits.AddRange(objEditor.ChangeAttribute(strAttribute, intWanted));
 				}
+				UpdateCharacterInfo();
+
+				CreationLimits objLimits = new CreationLimits(_objCharacter);
+				foreach (CreationLimit enmLimit in lstLimits)
+					ShowLimit(enmLimit, objLimits);
 			}
 
 			// Update Skills.

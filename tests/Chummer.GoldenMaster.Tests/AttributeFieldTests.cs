@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+﻿using System.Linq;
+using System.Windows.Forms;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -58,19 +59,40 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
-		// A kit's quality has to switch the attribute on before the kit sets it.
+		// - a kit's quality has to switch the attribute on before the kit sets it
+		// - Street Samurai lost Essence: the kit's 5 is above the maximum
 		[Theory]
-		[InlineData("Combat Mage", "MAG")]
-		[InlineData("Resonance Prophet", "RES")]
-		public void AKitSetsTheAttributeItsQualityAdds(string kit, string name)
+		[InlineData("Weapon Specialist", "Combat Mage", "MAG", "5 5")]
+		[InlineData("Weapon Specialist", "Resonance Prophet", "RES", "5 5")]
+		[InlineData("Street Samurai", "Combat Mage", "MAG", "1 1")]
+		[InlineData("Street Samurai", "Resonance Prophet", "RES", "1 1")]
+		public void AKitSetsTheAttributeItsQualityAdds(string fixture, string kit, string name, string expected)
 		{
-			FormHost.Shared.OpenChecked(@"examples\Weapon Specialist.chum", (form, character) =>
+			FormHost.Shared.OpenChecked(@"examples\" + fixture + ".chum", (form, character) =>
 			{
-				Assert.Equal("1 1", Shown(form, character, name));
+				Assert.False(name == "MAG" ? character.MAGEnabled : character.RESEnabled);
 				((frmCreate)form).AddPACKSKit();
-				Assert.Equal("5 5", Shown(form, character, name));
+				Assert.Equal(expected, Shown(form, character, name));
 			}, dialog => FormHost.Confirm<frmSelectPACKSKit>(dialog,
 				() => KitForm.Select(dialog, "Attribute Kits", kit)));
+		}
+
+		// Of 200 BP only 100 may go into attributes, the kit wants more.
+		[Fact]
+		public void AKitAboveTheAttributePointsIsCutWithAMessage()
+		{
+			int points = 0;
+			FormHost.Result result = FormHost.Shared.OpenChecked(@"examples\Weapon Specialist.chum", (form, character) =>
+			{
+				character.BuildPoints = 200;
+				((frmCreate)form).AddPACKSKit();
+				points = new BuildPointCalculator(character).PrimaryAttributeBP();
+				Assert.Equal("1 1", Shown(form, character, "WIL"));
+			}, dialog => dialog is frmSelectPACKSKit && FormHost.Confirm<frmSelectPACKSKit>(dialog,
+				() => KitForm.Select(dialog, "Attribute Kits", "Combat Mage")));
+
+			Assert.Equal(100, points);
+			Assert.Equal(3, result.DialogTexts.Count(text => text.StartsWith("'Attribute Rule'")));
 		}
 
 		private static void Switch(Character character, string name, bool enabled)
