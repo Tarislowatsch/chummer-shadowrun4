@@ -20,10 +20,11 @@ namespace Chummer
 	/// </summary>
 	public sealed class EquipmentRemoval
 	{
-		internal EquipmentRemoval(RemovalRefusal enmRefusal, IReadOnlyList<string> lstWeaponIds)
+		internal EquipmentRemoval(RemovalRefusal enmRefusal, IReadOnlyList<string> lstWeaponIds, Gear objChangedSensor = null)
 		{
 			Refusal = enmRefusal;
 			WeaponIds = lstWeaponIds;
+			ChangedSensor = objChangedSensor;
 		}
 
 		/// <summary>
@@ -35,5 +36,10 @@ namespace Chummer
 		/// InternalIds of the Weapons the item and its parts refer to, whether or not they were still there.
 		/// </summary>
 		public IReadOnlyList<string> WeaponIds { get; }
+
+		/// <summary>
+		/// Sensor of the Vehicle that lost a step with the item, null if there is none.
+		/// </summary>
+		public Gear ChangedSensor { get; }
 	}
 }

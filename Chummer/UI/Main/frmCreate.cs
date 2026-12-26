@@ -5175,15 +5175,6 @@ namespace Chummer
 				VehicleMod objMod = _objFunctions.FindVehicleMod(strId, _objCharacter.Vehicles, out objFoundVehicle);
 				if (objMod != null)
 				{
-					// Check for Improved Sensor bonus.
-					if (objMod.Bonus != null)
-					{
-						if (objMod.Bonus["improvesensor"] != null)
-						{
-							ChangeVehicleSensor(objFoundVehicle, false);
-						}
-					}
-
 					// If this is the Obsolete Mod, the user must select a percentage. This will create an Expense that costs X% of the Vehicle's base cost to remove the special Obsolete Mod.
 					if (objMod.Name == "Obsolete" || (objMod.Name == "Obsolescent" && _objOptions.AllowObsolescentUpgrade))
 					{
@@ -6883,7 +6874,7 @@ namespace Chummer
 				}
 				if (objMod.Bonus["improvesensor"] != null)
 				{
-					ChangeVehicleSensor(objSelectedVehicle, true);
+					_objFunctions.ShowSensor(VehicleSensor.Improve(objSelectedVehicle, _objCharacter), treVehicles);
 				}
 			}
 
@@ -18149,122 +18140,6 @@ namespace Chummer
 			lblMovement.Left = lblCMPhysical.Left;
 			lblSwim.Left = lblCMPhysical.Left;
 			lblFly.Left = lblCMPhysical.Left;
-		}
-
-		/// <summary>
-		/// Change the size of a Vehicle's Sensor
-		/// </summary>
-		/// <param name="objVehicle">Vehicle to modify.</param>
-		/// <param name="blnIncrease">True if the Sensor should increase in size, False if it should decrease.</param>
-		private void ChangeVehicleSensor(Vehicle objVehicle, bool blnIncrease)
-		{
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-			XmlNode objNewNode;
-			bool blnFound = false;
-
-			Gear objSensor = new Gear(_objCharacter);
-			Gear objNewSensor = new Gear(_objCharacter);
-
-			TreeNode objTreeNode = new TreeNode();
-			List<Weapon> lstWeapons = new List<Weapon>();
-			List<TreeNode> lstWeaponNodes = new List<TreeNode>();
-			foreach (Gear objCurrentGear in objVehicle.Gear)
-			{
-				if (objCurrentGear.Name == "Microdrone Sensor")
-				{
-					if (blnIncrease)
-					{
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Minidrone Sensor\" and category = \"Sensors\"]");
-						objNewSensor.Create(objNewNode, _objCharacter, objTreeNode, 0, lstWeapons, lstWeaponNodes);
-						objSensor = objCurrentGear;
-						blnFound = true;
-					}
-					break;
-				}
-				else if (objCurrentGear.Name == "Minidrone Sensor")
-				{
-					if (blnIncrease)
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Small Drone Sensor\" and category = \"Sensors\"]");
-					else
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Microdrone Sensor\" and category = \"Sensors\"]");
-					objNewSensor.Create(objNewNode, _objCharacter, objTreeNode, 0, lstWeapons, lstWeaponNodes);
-					objSensor = objCurrentGear;
-					blnFound = true;
-					break;
-				}
-				else if (objCurrentGear.Name == "Small Drone Sensor")
-				{
-					if (blnIncrease)
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Medium Drone Sensor\" and category = \"Sensors\"]");
-					else
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Minidrone Sensor\" and category = \"Sensors\"]");
-					objNewSensor.Create(objNewNode, _objCharacter, objTreeNode, 0, lstWeapons, lstWeaponNodes);
-					objSensor = objCurrentGear;
-					blnFound = true;
-					break;
-				}
-				else if (objCurrentGear.Name == "Medium Drone Sensor")
-				{
-					if (blnIncrease)
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Large Drone Sensor\" and category = \"Sensors\"]");
-					else
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Small Drone Sensor\" and category = \"Sensors\"]");
-					objNewSensor.Create(objNewNode, _objCharacter, objTreeNode, 0, lstWeapons, lstWeaponNodes);
-					objSensor = objCurrentGear;
-					blnFound = true;
-					break;
-				}
-				else if (objCurrentGear.Name == "Large Drone Sensor")
-				{
-					if (blnIncrease)
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Vehicle Sensor\" and category = \"Sensors\"]");
-					else
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Medium Drone Sensor\" and category = \"Sensors\"]");
-					objNewSensor.Create(objNewNode, _objCharacter, objTreeNode, 0, lstWeapons, lstWeaponNodes);
-					objSensor = objCurrentGear;
-					blnFound = true;
-					break;
-				}
-				else if (objCurrentGear.Name == "Vehicle Sensor")
-				{
-					if (blnIncrease)
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Extra-Large Vehicle Sensor\" and category = \"Sensors\"]");
-					else
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Large Drone Sensor\" and category = \"Sensors\"]");
-					objNewSensor.Create(objNewNode, _objCharacter, objTreeNode, 0, lstWeapons, lstWeaponNodes);
-					objSensor = objCurrentGear;
-					blnFound = true;
-					break;
-				}
-				else if (objCurrentGear.Name == "Extra-Large Vehicle Sensor")
-				{
-					if (!blnIncrease)
-					{
-						objNewNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Vehicle Sensor\" and category = \"Sensors\"]");
-						objNewSensor.Create(objNewNode, _objCharacter, objTreeNode, 0, lstWeapons, lstWeaponNodes);
-						objSensor = objCurrentGear;
-						blnFound = true;
-					}
-					break;
-				}
-			}
-
-			// If the item was found, update the Vehicle Sensor information.
-			if (blnFound)
-			{
-				objSensor.Name = objNewSensor.Name;
-				objSensor.Rating = objNewSensor.Rating;
-				objSensor.Capacity = objNewSensor.Capacity;
-				objSensor.Signal = objNewSensor.Signal;
-				objSensor.Avail = objNewSensor.Avail;
-				objSensor.Cost = objNewSensor.Cost;
-				objSensor.Source = objNewSensor.Source;
-				objSensor.Page = objNewSensor.Page;
-
-				// Update the name of the item in the TreeView.
-				TreeNode objNode = _objFunctions.FindNode(objSensor.InternalId, treVehicles);
-				objNode.Text = objSensor.DisplayNameShort;
-			}
 		}
 
 		/// <summary>

@@ -279,8 +279,18 @@ namespace Chummer
 
 			TreeNode objNode = treItems.SelectedNode;
 			RemoveNodes(objRemoval.WeaponIds, treWeapons);
+			ShowSensor(objRemoval.ChangedSensor, treItems);
 			objNode.Remove();
 			return true;
+		}
+
+		/// <summary>
+		/// Show the name of a Vehicle's Sensor after it changed. Null is no change.
+		/// </summary>
+		public void ShowSensor(Gear objSensor, TreeView treVehicles)
+		{
+			if (objSensor != null)
+				FindNode(objSensor.InternalId, treVehicles).Text = objSensor.DisplayNameShort;
 		}
 
 		/// <summary>
