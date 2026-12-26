@@ -246,6 +246,25 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Delete the selected Martial Art, Advantage or Maneuver once the user agrees.
+		/// </summary>
+		/// <returns>Whether it was deleted.</returns>
+		public bool DeleteMartialArt(TreeView treMartialArts, ImprovementManager objImprovementManager)
+		{
+			TreeNode objSelected = treMartialArts.SelectedNode;
+			if (objSelected.Level == 0 || !ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteMartialArt")))
+				return false;
+
+			if (DeleteMartialArt(objSelected.Tag.ToString(), objImprovementManager) != CreationLimit.None)
+			{
+				ShowRefusal(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"));
+				return false;
+			}
+			objSelected.Remove();
+			return true;
+		}
+
+		/// <summary>
 		/// Take a removed item and its Weapons off the screen, or tell why it was not removed.
 		/// </summary>
 		/// <param name="objRemoval">What came of removing the selected item.</param>

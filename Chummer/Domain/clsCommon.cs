@@ -767,6 +767,32 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Remove a Martial Art, one of its Advantages or a Maneuver from the character.
+		/// </summary>
+		/// <param name="strId">Name of the Martial Art, or InternalId of the Advantage or Maneuver.</param>
+		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
+		/// <returns>The limit that keeps the Martial Art, None if the item was removed.</returns>
+		public CreationLimit DeleteMartialArt(string strId, ImprovementManager objImprovementManager)
+		{
+			MartialArt objMartialArt = FindMartialArt(strId, _objCharacter.MartialArts);
+			if (objMartialArt != null)
+			{
+				CreationLimit enmLimit = new CreationLimits(_objCharacter).ForLosingMartialArt();
+				if (enmLimit == CreationLimit.None)
+					DeleteMartialArt(objMartialArt, objImprovementManager);
+				return enmLimit;
+			}
+
+			if (_objCharacter.MartialArtManeuvers.RemoveAll(objManeuver => objManeuver.InternalId == strId) == 0)
+			{
+				MartialArtAdvantage objAdvantage = FindMartialArtAdvantage(strId, _objCharacter.MartialArts, out objMartialArt);
+				objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, strId);
+				objMartialArt.Advantages.Remove(objAdvantage);
+			}
+			return CreationLimit.None;
+		}
+
+		/// <summary>
 		/// Remove a Martial Art and the Improvements of its Advantages from the character.
 		/// </summary>
 		public void DeleteMartialArt(MartialArt objMartialArt, ImprovementManager objImprovementManager)

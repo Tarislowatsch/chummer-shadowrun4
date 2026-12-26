@@ -5263,65 +5263,14 @@ namespace Chummer
 		{
 			try
 			{
-				if (treMartialArts.SelectedNode.Level == 0)
+				if (!_objFunctions.DeleteMartialArt(treMartialArts, _objImprovementManager))
 					return;
 
-				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteMartialArt")))
-					return;
+				CalculateBP();
+				UpdateCharacterInfo();
 
-				if (treMartialArts.SelectedNode.Level == 1)
-				{
-					if (treMartialArts.SelectedNode.Parent == treMartialArts.Nodes[0])
-					{
-						// Characters may only have 2 Maneuvers per Martial Art Rating (start at -2 since we're potentially removing one).
-						int intTotalRating = -2;
-						foreach (MartialArt objCharacterMartialArt in _objCharacter.MartialArts)
-							intTotalRating += objCharacterMartialArt.Rating * 2;
-
-						if (treMartialArts.Nodes[1].Nodes.Count > intTotalRating && !_objCharacter.IgnoreRules)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-
-						// Delete the selected Martial Art.
-						MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
-
-						_objFunctions.DeleteMartialArt(objMartialArt, _objImprovementManager);
-						treMartialArts.SelectedNode.Remove();
-					}
-					else
-					{
-						// Delete the selected Martial Art Maenuver.
-						MartialArtManeuver objManeuver = _objFunctions.FindMartialArtManeuver(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArtManeuvers);
-
-						_objCharacter.MartialArtManeuvers.Remove(objManeuver);
-						treMartialArts.SelectedNode.Remove();
-					}
-
-					CalculateBP();
-					UpdateCharacterInfo();
-
-					_blnIsDirty = true;
-					UpdateWindowTitle();
-				}
-				if (treMartialArts.SelectedNode.Level == 2)
-				{
-					// Find the selected Advantage object.
-					MartialArt objSelectedMartialArt = new MartialArt(_objCharacter);
-					MartialArtAdvantage objSelectedAdvantage = _objFunctions.FindMartialArtAdvantage(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts, out objSelectedMartialArt);
-
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objSelectedAdvantage.InternalId);
-					treMartialArts.SelectedNode.Remove();
-
-					objSelectedMartialArt.Advantages.Remove(objSelectedAdvantage);
-
-					CalculateBP();
-					UpdateCharacterInfo();
-
-					_blnIsDirty = true;
-					UpdateWindowTitle();
-				}
+				_blnIsDirty = true;
+				UpdateWindowTitle();
 			}
 			catch
 			{
