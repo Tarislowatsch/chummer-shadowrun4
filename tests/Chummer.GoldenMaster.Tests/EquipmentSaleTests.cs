@@ -48,42 +48,30 @@ namespace Chummer.GoldenMaster.Tests
 			{ "pack", "Sold Gear pack" },
 			{ "pack/box", "Sold Gear pack/box" },
 			{ "pack/box/bag", "Sold Gear pack/box/bag" },
-			{ "van", "Sold Vehicle van; does not pay ./mount/arm/gun/scope, ./mount/arm/gun/scope/gear; leaves the bonus of ./gear, ./gear/box, ./gear/box/bag, ./stored, ./stored/box, ./stored/box/bag, ./mount/turret/scope/gear, ./mount/turret/under/scope/gear, ./mount/turret/scope/gear/sub, ./mount/arm/gun/scope/gear" },
-			{ "van/gear", "Sold Vehicle Gear van/gear; leaves the bonus of van/gear, ./box, ./box/bag; leaves ./box/gun, ./box/bag/gun" },
-			{ "van/gear/box", "Sold Vehicle Gear van/gear/box; leaves the bonus of van/gear/box, ./bag; leaves ./gun, ./bag/gun" },
+			{ "van", "Sold Vehicle van; does not pay ./mount/arm/gun/scope, ./mount/arm/gun/scope/gear" },
+			{ "van/gear", "Sold Vehicle Gear van/gear" },
+			{ "van/gear/box", "Sold Vehicle Gear van/gear/box" },
 			{ "van/gear/box/bag", "Sold Vehicle Gear van/gear/box/bag" },
-			{ "van/mount", "Sold Vehicle Mod van/mount; does not pay ./arm/gun/scope, ./arm/gun/scope/gear; leaves the bonus of ./turret/scope/gear, ./turret/under/scope/gear, ./turret/scope/gear/sub, ./arm/gun/scope/gear; leaves ./turret/scope/gear/gun, ./turret/under/scope/gear/gun, ./turret/scope/gear/sub/gun, ./arm/gun, ./arm/gun/scope, ./arm/gun/scope/gear, ./arm/gun/scope/gear/gun" },
-			{ "van/mount/arm", "Sold Vehicle Cyberware Plugin van/mount/arm; does not pay ./gun/scope, ./gun/scope/gear; leaves ./gun, ./gun/scope, ./gun/scope/gear, ./gun/scope/gear/gun; leaves the bonus of ./gun/scope/gear" },
-			{ "van/mount/arm/gun/scope", "asks 0 times; does not pay van/mount/arm/gun/scope, ./gear; leaves van/mount/arm/gun/scope, ./gear, ./gear/gun; leaves the bonus of ./gear" },
-			{ "van/mount/arm/gun/scope/gear", "does not pay van/mount/arm/gun/scope/gear; leaves van/mount/arm/gun/scope/gear, ./gun; leaves the bonus of van/mount/arm/gun/scope/gear; not a change" },
-			{ "van/mount/turret", "Sold Vehicle Weapon van/mount/turret; leaves the bonus of ./scope/gear, ./under/scope/gear, ./scope/gear/sub; leaves ./scope/gear/gun, ./under/scope/gear/gun, ./scope/gear/sub/gun" },
-			{ "van/mount/turret/scope", "Sold Vehicle Weapon Accessory van/mount/turret/scope; Sold Vehicle Weapon Mod van/mount; Sold Vehicle Weapon van/mount; asks 3 times; pays van/mount/turret/stock, van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; takes van/mount/turret/stock, van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock" },
-			{ "van/mount/turret/scope/gear", "does not pay van/mount/turret/scope/gear, ./sub; leaves van/mount/turret/scope/gear, ./gun, ./sub, ./sub/gun; leaves the bonus of van/mount/turret/scope/gear, ./sub; not a change" },
+			{ "van/mount", "Sold Vehicle Mod van/mount; does not pay ./arm/gun/scope, ./arm/gun/scope/gear" },
+			{ "van/mount/arm", "Sold Vehicle Cyberware Plugin van/mount/arm; does not pay ./gun/scope, ./gun/scope/gear" },
+			{ "van/mount/arm/gun/scope", "Sold Vehicle Weapon Accessory van/mount/arm/gun/scope; does not pay van/mount/arm/gun/scope, ./gear" },
+			{ "van/mount/arm/gun/scope/gear", "Sold Vehicle Gear van/mount/arm/gun/scope/gear; does not pay van/mount/arm/gun/scope/gear" },
+			{ "van/mount/turret", "Sold Vehicle Weapon van/mount/turret" },
+			{ "van/mount/turret/scope", "Sold Vehicle Weapon Accessory van/mount/turret/scope" },
+			{ "van/mount/turret/scope/gear", "Sold Vehicle Gear van/mount/turret/scope/gear" },
 			{ "van/mount/turret/scope/gear/sub", "Sold Vehicle Gear van/mount/turret/scope/gear/sub" },
-			{ "van/mount/turret/stock", "Sold Vehicle Weapon Mod van/mount; Sold Vehicle Weapon van/mount; asks 2 times; pays van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock; takes van/mount/turret/under, van/mount/turret/under/scope, van/mount/turret/under/scope/gear, van/mount/turret/under/stock" },
-			{ "van/mount/turret/under", "Sold Vehicle Weapon van/mount; leaves the bonus of ./scope/gear; leaves ./scope/gear/gun" },
-			{ "van/mount/turret/under/scope", "Sold Vehicle Weapon Accessory van/mount/turret/under/scope; Sold Vehicle Weapon Mod van/mount; asks 2 times; pays van/mount/turret/under/stock; leaves the bonus of ./gear; leaves ./gear/gun; takes van/mount/turret/under/stock" },
-			{ "van/mount/turret/under/scope/gear", "does not pay van/mount/turret/under/scope/gear; leaves van/mount/turret/under/scope/gear, ./gun; leaves the bonus of van/mount/turret/under/scope/gear; not a change" },
-			{ "van/mount/turret/under/stock", "Sold Vehicle Weapon Mod van/mount" },
-			{ "van/stored", "does not pay van/stored, ./box, ./box/bag; leaves van/stored, ./gun, ./box, ./box/gun, ./box/bag, ./box/bag/gun; leaves the bonus of van/stored, ./box, ./box/bag; not a change" },
+			{ "van/mount/turret/stock", "Sold Vehicle Weapon Mod van/mount/turret/stock" },
+			{ "van/mount/turret/under", "Sold Vehicle Weapon van/mount/turret/under" },
+			{ "van/mount/turret/under/scope", "Sold Vehicle Weapon Accessory van/mount/turret/under/scope" },
+			{ "van/mount/turret/under/scope/gear", "Sold Vehicle Gear van/mount/turret/under/scope/gear" },
+			{ "van/mount/turret/under/stock", "Sold Vehicle Weapon Mod van/mount/turret/under/stock" },
+			{ "van/stored", "Sold Vehicle Gear van/stored" },
 			{ "van/stored/box", "Sold Vehicle Gear van/stored/box" },
 			{ "van/stored/box/bag", "Sold Vehicle Gear van/stored/box/bag" },
 		};
 
-		// - the dialog comes again after the item is gone: Cancel then ends the sale halfway
-		// - "no mod": the most common weapon, nothing is left for the second dialog to sell
-		private static readonly Dictionary<string, string> PinnedSecondDialogs = new Dictionary<string, string>
-		{
-			{ "rifle/scope, no mod", "Sold Weapon Accessory rifle/scope" },
-			{ "rifle/scope, no mod, second cancelled", "Sold Weapon Accessory rifle/scope" },
-			{ "rifle/scope, second cancelled", "Sold Weapon Accessory rifle/scope" },
-			{ "van/mount/turret/scope, second cancelled", "Sold Vehicle Weapon Accessory van/mount/turret/scope; asks 2 times; leaves the bonus of ./gear, ./gear/sub; leaves ./gear/gun, ./gear/sub/gun; not a change" },
-			{ "van/mount/turret/stock, second cancelled", "Sold Vehicle Weapon Mod van/mount; asks 2 times; not a change" },
-			{ "van/mount/turret/under/scope, second cancelled", "Sold Vehicle Weapon Accessory van/mount/turret/under/scope; asks 2 times; leaves the bonus of ./gear; leaves ./gear/gun; not a change" },
-		};
-
 		private readonly HashSet<Form> asked = new HashSet<Form>();
-		private int confirmed = int.MaxValue;
+		private bool cancelled;
 
 		[Theory]
 		[InlineData("Cyberware")]
@@ -100,28 +88,9 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
-		public void ASecondDialogFollowsSomeSales()
-		{
-			Dictionary<string, string> sales = OutcomePerCase(KarmaRaiseTests.Magician, PinnedSecondDialogs.Keys.ToArray(), (character, sale) =>
-			{
-				EquipmentOutfit outfit = new EquipmentOutfit(character, KindOf(sale));
-				if (sale.Contains("no mod"))
-					outfit.DropRifleMod();
-				return outfit;
-			}, (form, character, outfit, sale) =>
-			{
-				confirmed = sale.EndsWith("cancelled") ? 1 : int.MaxValue;
-				return Outcome(form, character, outfit, sale.Split(',')[0]);
-			}, SellAt(25));
-			PinnedLines.AssertEqual("Sales with a second dialog differ from the pin", PinnedSecondDialogs, sales);
-		}
-
-		[Fact]
 		public void ACancelledSaleChangesNothing()
 		{
-			confirmed = 0;
-			List<string> unasked = new List<string>();
-			List<string> marked = new List<string>();
+			cancelled = true;
 			WithOutfit(25, null, (form, character, outfit) =>
 			{
 				string before = Saved(character);
@@ -129,15 +98,11 @@ namespace Chummer.GoldenMaster.Tests
 				foreach (string item in EquipmentOutfit.Deletable)
 				{
 					Sell(form, outfit, item);
-					if (asked.Count != 1)
-						unasked.Add(item);
-					if (FormHost.IsDirty(form))
-						marked.Add(item);
+					Assert.Single(asked);
+					Assert.False(FormHost.IsDirty(form));
 				}
 
 				Assert.Equal(before, Saved(character));
-				Assert.Equal(new[] { "van/mount/arm/gun/scope" }, unasked);
-				Assert.Equal(new[] { "van/mount/arm/gun/scope" }, marked);
 				Assert.Equal(outfit.Ids.Keys.Where(item => !item.EndsWith("/gun")).OrderBy(item => item),
 					EquipmentOutfit.Deletable.OrderBy(item => item));
 			});
@@ -146,7 +111,6 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AnItemThatBelongsToAnotherIsNotSold()
 		{
-			List<string> marked = new List<string>();
 			FormHost.Result result = WithOutfit(25, null, (form, character, outfit) =>
 			{
 				string before = Saved(character);
@@ -155,12 +119,10 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Sell(form, outfit, item);
 					Assert.Empty(asked);
-					if (FormHost.IsDirty(form))
-						marked.Add(item);
+					Assert.False(FormHost.IsDirty(form));
 				}
 
 				Assert.Equal(before, Saved(character));
-				Assert.Equal(new[] { "van/gear/gun" }, marked);
 			}, (character, outfit) => outfit.AddRefused());
 			Assert.Equal(new[] { "Cyberweapon", "Gear Weapon", "Gear Weapon", "Quality Weapon", "Cyberware", "Modification" }
 				.Select(what => "Cannot Remove " + what), result.DialogTitles);
@@ -256,7 +218,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				if (dialog is frmSellItem)
 					asked.Add(dialog);
-				return asked.Count <= confirmed && FormHost.Confirm<frmSellItem>(dialog,
+				return !cancelled && FormHost.Confirm<frmSellItem>(dialog,
 					() => FormHost.ControlField<NumericUpDown>(dialog, "nudPercent").Value = percent);
 			};
 		}

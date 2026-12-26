@@ -96,16 +96,11 @@ namespace Chummer.GoldenMaster.Tests
 			gear.Children.Add(NewGear("child", vehicle.Weapons));
 			NewGear("other", vehicle.Weapons);
 			NewGear("carried", _character.Weapons);
-			TreeNode root = Node("root", "bike", "van");
-			root.Nodes[0].Nodes.Add(Node("other weapon"));
-			root.Nodes[1].Nodes.AddRange(new[] { Node("child weapon"), Node("mod"), Node("gear weapon") });
-			TreeView tree = Tree(root);
 
-			_functions.DeleteVehicleGear(gear, tree, vehicle, _improvements);
+			_functions.DeleteVehicleGear(gear, vehicle, _improvements);
 
 			Assert.Equal(new[] { "other weapon" }, WeaponNames(vehicle.Weapons));
 			Assert.Equal(new[] { "carried weapon" }, WeaponNames(_character.Weapons));
-			Assert.Equal(new[] { "root", "bike", "other weapon", "van", "mod" }, NodeNames(tree));
 		}
 
 		// A caller without a tree learns from the ids what to take off its screen.

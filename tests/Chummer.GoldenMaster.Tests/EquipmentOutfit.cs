@@ -130,13 +130,6 @@ namespace Chummer.GoldenMaster.Tests
 			mod.Bonus = bonus.DocumentElement;
 		}
 
-		internal void DropRifleMod()
-		{
-			rifle.WeaponMods.Clear();
-			Ids.Remove("rifle/stock");
-			Prices.Remove("rifle/stock");
-		}
-
 		internal void Store(string kind)
 		{
 			string location = LocationOf(kind);

@@ -13,6 +13,7 @@ namespace Chummer
 		GearWeapon,
 		QualityWeapon,
 		VehicleGearWeapon,
+		IncludedVehicleMod,
 	}
 
 	/// <summary>

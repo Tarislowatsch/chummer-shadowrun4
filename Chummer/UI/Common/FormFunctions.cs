@@ -202,18 +202,6 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Delete a piece of Gear from a Vehicle, and its Weapons from their TreeView.
-		/// </summary>
-		/// <param name="objGear">Gear to delete.</param>
-		/// <param name="treVehicles">TreeView that holds the list of Vehicles.</param>
-		/// <param name="objVehicle">Vehicle to remove items from.</param>
-		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
-		public void DeleteVehicleGear(Gear objGear, TreeView treVehicles, Vehicle objVehicle, ImprovementManager objImprovementManager)
-		{
-			RemoveNodes(DeleteVehicleGear(objGear, objVehicle, objImprovementManager), treVehicles);
-		}
-
-		/// <summary>
 		/// Tell the user why an item cannot be removed.
 		/// </summary>
 		/// <returns>Whether there was anything to tell.</returns>
@@ -235,6 +223,9 @@ namespace Chummer
 					return true;
 				case RemovalRefusal.VehicleGearWeapon:
 					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotRemoveGearWeaponVehicle"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveGearWeapon"));
+					return true;
+				case RemovalRefusal.IncludedVehicleMod:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotRemoveVehicleMod"), LanguageManager.Instance.GetString("MessageTitle_CannotRemoveVehicleMod"));
 					return true;
 				default:
 					return false;
