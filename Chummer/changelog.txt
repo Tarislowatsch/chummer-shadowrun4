@@ -1,4 +1,14 @@
 Unreleased
+- in career mode, selling an item also pays for the accessories and mods on the weapon it brought
+- in career mode, everything in a vehicle can be sold: gear in a location or in an accessory of a weapon, and accessories of a cyberweapon
+- in career mode, selling a vehicle or something in it also removes the weapons and bonuses of the gear inside, and sells nothing else along with it
+- in career mode, the log names the sold mod or underbarrel weapon of a vehicle weapon; it named the vehicle mod
+- in career mode, selling a weapon accessory asks once and sells only the accessory; it asked again for the next mod, and the sale was lost without a warning when closing
+- in career mode, an underbarrel weapon, its accessories and its mods can be sold
+- in career mode, selling a weapon or an accessory also removes the weapons and bonuses of the gear inside it
+- in career mode, gear inside gear inside gear can be sold; it paid nothing, vanished from the list and was back with the next opening
+- in career mode, selling armor also removes the weapons and bonuses of the gear inside it
+- in career mode, selling cyberware also removes the weapons and bonuses of the gear inside it, at any depth
 - in career mode, undoing a Nuyen expense now works for items in a location or an armor bundle; they stayed visible, and for an armor mod it crashed
 - in career mode, undoing the purchase of gear that is already gone no longer crashes
 - in career mode, undoing the purchase of armor or cyberware also removes the weapons and bonuses of its parts; a cyberware plugin no longer takes the weapon of another implant along

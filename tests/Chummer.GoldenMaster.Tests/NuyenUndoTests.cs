@@ -84,6 +84,22 @@ namespace Chummer.GoldenMaster.Tests
 			});
 		}
 
+		[Fact]
+		public void AModThatImprovedTheSensorTakesThatAlong()
+		{
+			Gear sensor = null;
+			Undo("AddVehicleMod", character =>
+			{
+				Vehicle vehicle = NewVehicle(character);
+				sensor = new Gear(character);
+				vehicle.Gear.Add(sensor);
+				VehicleMod mod = new VehicleMod(character);
+				vehicle.Mods.Add(mod);
+				EquipmentOutfit.ImproveSensor(mod, sensor);
+				return mod;
+			}, form => { }, (form, character) => Assert.Equal("Large Drone Sensor", sensor.Name));
+		}
+
 		// The entry goes and the nuyen come back, as for armor.
 		[Theory]
 		[InlineData("AddGear", false)]

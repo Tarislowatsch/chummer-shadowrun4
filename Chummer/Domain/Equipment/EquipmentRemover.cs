@@ -126,9 +126,12 @@ namespace Chummer
 		/// </summary>
 		public EquipmentRemoval RemoveVehicle(string strId)
 		{
+			Vehicle objVehicle;
+			VehicleMod objRemoved = _objFunctions.FindVehicleMod(strId, _objCharacter.Vehicles, out objVehicle);
+			Gear objSensor = objRemoved == null || RefusalFor(strId) != RemovalRefusal.None ? null : VehicleSensor.TakeBack(objRemoved, objVehicle, _objCharacter);
 			return Remove(strId, () =>
 			{
-				Vehicle objVehicle = _objFunctions.FindVehicle(strId, _objCharacter.Vehicles);
+				objVehicle = _objFunctions.FindVehicle(strId, _objCharacter.Vehicles);
 				if (objVehicle != null)
 				{
 					_objCharacter.Vehicles.Remove(objVehicle);
@@ -144,7 +147,7 @@ namespace Chummer
 				}
 
 				return _objCharacter.Vehicles.SelectMany(objHolder => RemoveVehiclePart(strId, objHolder)).ToList();
-			});
+			}, objSensor);
 		}
 
 		/// <summary>
@@ -248,10 +251,11 @@ namespace Chummer
 			return new[] { objCyberware }.Concat(objCyberware.Children.SelectMany(WithParts));
 		}
 
-		private EquipmentRemoval Remove(string strId, Func<IEnumerable<string>> funcRemove)
+		private EquipmentRemoval Remove(string strId, Func<IEnumerable<string>> funcRemove, Gear objChangedSensor = null)
 		{
 			RemovalRefusal enmRefusal = RefusalFor(strId);
-			return new EquipmentRemoval(enmRefusal, enmRefusal == RemovalRefusal.None ? funcRemove().ToList() : new List<string>());
+			return new EquipmentRemoval(enmRefusal, enmRefusal == RemovalRefusal.None ? funcRemove().ToList() : new List<string>(),
+				objChangedSensor);
 		}
 
 		private IEnumerable<string> RemoveGear(Gear objGear, List<Gear> lstHolder)
