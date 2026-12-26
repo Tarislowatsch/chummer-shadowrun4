@@ -77,7 +77,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "Weapon", 31 },
 				{ "WeaponAccessory", 9 },
 				{ "WeaponMod", 31 },
-				{ "frmCareer", 141 },
+				{ "frmCareer", 136 },
 				{ "frmCreate", 139 },
 				{ "frmHistory", 1 },
 				{ "frmMain", 4 },
