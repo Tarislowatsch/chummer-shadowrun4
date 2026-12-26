@@ -143,6 +143,27 @@ namespace Chummer.GoldenMaster.Tests
 			}, new[] { FormHost.IDYES });
 		}
 
+		[Theory]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "van/mount/turret/scope/gear")]
+		[InlineData(DeleteButtonTests.MagicianInCreation, "van/mount/arm/gun/scope/gear")]
+		[InlineData(KarmaRaiseTests.Magician, "van/mount/turret/scope/gear")]
+		[InlineData(KarmaRaiseTests.Magician, "van/mount/arm/gun/scope/gear")]
+		public void GearDraggedOutOfAnAccessoryIsThereOnce(string fixture, string dragged)
+		{
+			Outfit outfit = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				ShowTrees(form);
+				KarmaUndoTests.Pick(form, "treVehicles", outfit.Ids[dragged]);
+				TreeNode location = KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/stored"]).Parent;
+
+				new MainController(character).MoveVehicleGearParent(0, location, location.TreeView, null);
+
+				Assert.Same(location, KarmaUndoTests.Node(form, "treVehicles", outfit.Ids[dragged]).Parent);
+				Assert.Equal(2, Saved(character).Split(new[] { "<guid>" + outfit.Ids[dragged] }, StringSplitOptions.None).Length);
+			}, dialog => false, character => outfit = new Outfit(character), new[] { FormHost.IDYES });
+		}
+
 		private static string Lines(Dictionary<string, string> faults)
 		{
 			return string.Join("\n", faults.OrderBy(fault => fault.Key, StringComparer.Ordinal).Select(fault => fault.Key + ": " + fault.Value));
