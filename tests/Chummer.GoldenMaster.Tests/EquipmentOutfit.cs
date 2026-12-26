@@ -22,10 +22,11 @@ namespace Chummer.GoldenMaster.Tests
 			"rifle", "rifle/stock", "rifle/scope", "rifle/scope/gear", "rifle/scope/gear/sub",
 			"rifle/under", "rifle/under/stock", "rifle/under/scope", "rifle/under/scope/gear",
 			"pack", "pack/box", "pack/box/bag",
-			"van", "van/gear", "van/gear/box", "van/gear/box/bag", "van/stored", "van/stored/box",
+			"van", "van/gear", "van/gear/box", "van/gear/box/bag", "van/stored", "van/stored/box", "van/stored/box/bag",
 			"van/mount", "van/mount/arm",
 			"van/mount/arm/gun/scope", "van/mount/arm/gun/scope/gear",
 			"van/mount/turret", "van/mount/turret/stock", "van/mount/turret/scope", "van/mount/turret/scope/gear",
+			"van/mount/turret/scope/gear/sub",
 			"van/mount/turret/under", "van/mount/turret/under/stock", "van/mount/turret/under/scope",
 			"van/mount/turret/under/scope/gear",
 		};
@@ -101,10 +102,11 @@ namespace Chummer.GoldenMaster.Tests
 		private void FillVan()
 		{
 			AddGear("van/gear/box/bag", AddGear("van/gear/box", AddGear("van/gear", van.Gear, van.Weapons)));
-			AddGear("van/stored/box", AddGear("van/stored", van.Gear, van.Weapons));
+			AddGear("van/stored/box/bag", AddGear("van/stored/box", AddGear("van/stored", van.Gear, van.Weapons)));
 			Store("Vehicle");
 			VehicleMod mount = Add("van/mount", new VehicleMod(character) { Avail = "0", Cost = "0" }, van.Mods);
-			AddArmedWeapon("van/mount/turret", mount.Weapons, van.Weapons);
+			Weapon turret = AddArmedWeapon("van/mount/turret", mount.Weapons, van.Weapons);
+			AddGear("van/mount/turret/scope/gear/sub", turret.WeaponAccessories[0].Gear[0]);
 			Cyberware arm = AddWare("van/mount/arm", mount.Cyberware, van.Weapons);
 			AddScope("van/mount/arm/gun", van.Weapons.Find(weapon => weapon.InternalId == arm.WeaponID), van.Weapons);
 		}
