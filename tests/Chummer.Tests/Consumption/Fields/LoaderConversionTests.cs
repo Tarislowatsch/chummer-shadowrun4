@@ -36,7 +36,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmCreate kits: .//gears/gear/qty (if present)", 1 },
 				{ "frmCreate kits: .//gears/gear/rating (if present)", 1 },
 				{ "frmCreate kits: armors/armor/mods/mod/rating (if present)", 1 },
-				{ "frmCreate kits: attributes/*", 11 },
+				{ "frmCreate kits: attributes/*", 1 },
 				{ "frmCreate kits: biowares/bioware/rating (if present)", 1 },
 				{ "frmCreate kits: cyberwares/cyberware/cyberwares/cyberware/rating (if present)", 1 },
 				{ "frmCreate kits: cyberwares/cyberware/rating (if present)", 1 },

@@ -163,15 +163,13 @@ namespace Chummer
 			foreach (string strAttribute in AllAttributes)
 			{
 				Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
-				int intValue = Math.Min(Math.Max(objAttribute.Value, objAttribute.TotalMinimum), objAttribute.TotalMaximum);
+				int intValue = objAttribute.WithinBounds(objAttribute.Value);
 				if (intValue == objAttribute.Value)
 					continue;
 
 				CreationLimit enmLimit = objLimits.AssignAttribute(strAttribute, intValue);
 				if (enmLimit != CreationLimit.None && !_lstMetLimits.Contains(enmLimit))
 					_lstMetLimits.Add(enmLimit);
-				if (strAttribute == "MAG")
-					_objCharacter.FollowFreeSpiritMaxima();
 			}
 		}
 

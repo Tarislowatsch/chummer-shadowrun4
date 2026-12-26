@@ -489,6 +489,14 @@ namespace Chummer
 
 		#region Methods
 		/// <summary>
+		/// The value, or the nearest one between the total minimum and maximum.
+		/// </summary>
+		public int WithinBounds(int intValue)
+		{
+			return Math.Min(Math.Max(intValue, TotalMinimum), TotalMaximum);
+		}
+
+		/// <summary>
 		/// Set the minimum, maximum, and augmented values for the Attribute based on string values from the Metatype XML file.
 		/// </summary>
 		/// <param name="strMin">Metatype's minimum value for the Attribute.</param>
