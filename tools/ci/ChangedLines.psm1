@@ -23,8 +23,9 @@ function ConvertFrom-GitQuotedName([string]$Name) {
 # - $Path is a case-sensitive wildcard, e.g. 'Chummer/*.cs': its `*` also matches '/'
 # - git gets no pathspec: pwsh on Linux expands one against the working tree first
 # - a file without added lines is left out
+# - histogram: after a large deletion the default reports untouched lines as added
 function Get-ChangedLines([string]$Base, [string]$Path) {
-    $diff = & git diff --unified=0 --no-color --no-ext-diff "$Base...HEAD"
+    $diff = & git diff --histogram --unified=0 --no-color --no-ext-diff "$Base...HEAD"
     if ($LASTEXITCODE) { throw "git diff against $Base failed." }
     $changed = [ordered]@{}
     $file = $null
