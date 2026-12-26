@@ -803,7 +803,7 @@ namespace Chummer
 		/// </summary>
 		/// <param name="objGear">Gear to delete.</param>
 		/// <param name="objImprovementManager">Improvement Manager the character is using.</param>
-		/// <returns>InternalIds of the Weapons that went with it.</returns>
+		/// <returns>InternalIds of the Weapons the Gear refers to, whether or not they were still there.</returns>
 		public IReadOnlyList<string> DeleteGear(Gear objGear, ImprovementManager objImprovementManager)
 		{
 			// Remove any children the Gear may have.
@@ -847,7 +847,7 @@ namespace Chummer
 		/// </summary>
 		/// <param name="objGear">Gear to delete.</param>
 		/// <param name="objVehicle">Vehicle to remove items from.</param>
-		/// <returns>InternalIds of the Weapons that went with it.</returns>
+		/// <returns>InternalIds of the Weapons the Gear refers to, whether or not they were still there.</returns>
 		public IReadOnlyList<string> DeleteVehicleGear(Gear objGear, Vehicle objVehicle)
 		{
 			// Remove any children the Gear may have.
