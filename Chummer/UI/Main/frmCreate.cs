@@ -3712,8 +3712,6 @@ namespace Chummer
 		{
 			ChangeAttribute("MAG", nudMAG, () =>
 			{
-				_objCharacter.FollowFreeSpiritMaxima();
-
 				// Update the maximum value for the Mystic Adept MAG field.
 				nudMysticAdeptMAGMagician.Maximum = _objCharacter.MAG.TotalValue;
 			});
@@ -3753,10 +3751,16 @@ namespace Chummer
 				return;
 
 			CreationLimits objLimits = new CreationLimits(_objCharacter);
-			CreationLimit enmLimit = CreationLimit.None;
-			if (!_blnShowingAttribute)
+			IReadOnlyList<CreationLimit> lstLimits = new CreationLimit[0];
+			if (!_blnShowingAttribute && !_blnSkipUpdate)
 			{
-				enmLimit = objLimits.AssignAttribute(strAttribute, Convert.ToInt32(nudAttribute.Value));
+				// UpdateCharacterInfo shows the outcome.
+				lstLimits = new CreationEditor(_objCharacter).ChangeAttribute(strAttribute, Convert.ToInt32(nudAttribute.Value));
+			}
+			else if (!_blnShowingAttribute)
+			{
+				// A new Metatype sets one field after the other: the dependent values wait for the last one.
+				lstLimits = new[] { objLimits.AssignAttribute(strAttribute, Convert.ToInt32(nudAttribute.Value)) };
 				Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
 				// - raises this event again if the rules changed the value
 				// - the control may still have the bounds of the last Metatype
@@ -3769,7 +3773,8 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
-			ShowLimit(enmLimit, objLimits);
+			foreach (CreationLimit enmLimit in lstLimits)
+				ShowLimit(enmLimit, objLimits);
 		}
 
 		// - new bounds clamp the field, and its event passes that on

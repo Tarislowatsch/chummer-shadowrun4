@@ -47,6 +47,14 @@ namespace Chummer
 		/// <returns>The limit that kept the Attribute below the wanted value.</returns>
 		public CreationLimit AssignAttribute(string strAttribute, int intWanted)
 		{
+			CreationLimit enmLimit = LowerUntilAllowed(strAttribute, intWanted);
+			if (strAttribute == "MAG")
+				_objCharacter.FollowFreeSpiritMaxima();
+			return enmLimit;
+		}
+
+		private CreationLimit LowerUntilAllowed(string strAttribute, int intWanted)
+		{
 			Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
 			objAttribute.Value = intWanted;
 			if (_objCharacter.IgnoreRules)

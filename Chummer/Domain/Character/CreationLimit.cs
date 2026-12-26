@@ -6,6 +6,8 @@
 	public enum CreationLimit
 	{
 		None,
+		AttributeLocked,
+		AttributeBounds,
 		OneAttributeAtMaximum,
 		AttributePoints,
 		PositiveQualities,

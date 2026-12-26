@@ -35,7 +35,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Switch(character, name, false);
 				Field(form, name).Value = 3;
-				Assert.Equal("3 3", Shown(form, character, name));
+				Assert.Equal("1 1", Shown(form, character, name));
 			});
 		}
 
@@ -46,7 +46,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				int before = character.BOD.Value;
 				Field(form, "BOD").Value = before + 1;
-				Assert.Equal((before + 1) + " " + (before + 1), Shown(form, character, "BOD"));
+				Assert.Equal(before + " " + before, Shown(form, character, "BOD"));
 				Field(form, "BOD").Value = 1;
 				Assert.Equal("1 1", Shown(form, character, "BOD"));
 			}, loaded: character =>
@@ -56,6 +56,21 @@ namespace Chummer.GoldenMaster.Tests
 				character.Metatype = "Fault Sprite";
 				character.MetatypeCategory = "Sprites";
 			});
+		}
+
+		// A kit's quality has to switch the attribute on before the kit sets it.
+		[Theory]
+		[InlineData("Combat Mage", "MAG")]
+		[InlineData("Resonance Prophet", "RES")]
+		public void AKitSetsTheAttributeItsQualityAdds(string kit, string name)
+		{
+			FormHost.Shared.OpenChecked(@"examples\Weapon Specialist.chum", (form, character) =>
+			{
+				Assert.Equal("1 1", Shown(form, character, name));
+				((frmCreate)form).AddPACKSKit();
+				Assert.Equal("5 5", Shown(form, character, name));
+			}, dialog => FormHost.Confirm<frmSelectPACKSKit>(dialog,
+				() => KitForm.Select(dialog, "Attribute Kits", kit)));
 		}
 
 		private static void Switch(Character character, string name, bool enabled)
