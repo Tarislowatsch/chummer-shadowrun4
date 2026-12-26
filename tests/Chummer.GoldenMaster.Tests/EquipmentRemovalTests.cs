@@ -14,31 +14,34 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly string[] Trees = { "Cyberware", "Armor", "Weapon", "Gear", "Vehicle" };
 
 		// - an item takes along whatever is inside it, and nothing else
-		// - all in one form: opening it is the slow part
-		// - an outfit loses one item per tree: those do not touch each other
+		// - one form per tree: opening it is slow, and so is every click with much equipment
+		// - all trees at once ran into the time limit of the form host under Stryker
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation)]
-		[InlineData(KarmaRaiseTests.Magician)]
-		public void AnItemTakesAlongWhatIsInsideIt(string fixture)
+		[MemberData(nameof(FormsAndTrees))]
+		public void AnItemTakesAlongWhatIsInsideIt(string fixture, string kind)
 		{
+			string[] items = Outfit.Deletable.Where(item => KindOf(item) == kind).ToArray();
 			Outfit[] outfits = null;
 			Dictionary<string, string> faults = new Dictionary<string, string>();
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				ShowTrees(form);
-				foreach (IGrouping<string, string> items in Outfit.Deletable.GroupBy(KindOf))
+				for (int i = 0; i < items.Length; i++)
 				{
-					int next = 0;
-					foreach (string item in items)
-					{
-						string fault = FaultOf(form, character, outfits[next++], item);
-						if (fault != "")
-							faults.Add(item, fault);
-					}
+					string fault = FaultOf(form, character, outfits[i], items[i]);
+					if (fault != "")
+						faults.Add(items[i], fault);
 				}
-			}, dialog => false, character => outfits = Enumerable.Range(0, Outfit.Deletable.GroupBy(KindOf).Max(items => items.Count()))
-				.Select(i => new Outfit(character)).ToArray(), new[] { FormHost.IDYES, FormHost.IDOK });
+			}, dialog => false, character => outfits = items.Select(item => new Outfit(character, kind)).ToArray(),
+				new[] { FormHost.IDYES, FormHost.IDOK });
 			Assert.Equal("", Lines(faults));
+		}
+
+		public static IEnumerable<object[]> FormsAndTrees()
+		{
+			return from fixture in new[] { DeleteButtonTests.MagicianInCreation, KarmaRaiseTests.Magician }
+				from kind in Trees
+				select new object[] { fixture, kind };
 		}
 
 		private static string FaultOf(Form form, Character character, Outfit outfit, string deleted)
@@ -267,28 +270,62 @@ namespace Chummer.GoldenMaster.Tests
 			private readonly Gear pack;
 			private readonly Vehicle van;
 
-			internal Outfit(Character character)
+			// Without a kind, one of every tree.
+			internal Outfit(Character character, string kind = null)
 			{
 				this.character = character;
-				ware = AddWare("ware", character.Cyberware, character.Weapons);
+				if (kind == null || kind == "Cyberware")
+					ware = AddImplant();
+				if (kind == null || kind == "Armor")
+					armor = AddArmor();
+				if (kind == null || kind == "Weapon")
+					rifle = AddRifle();
+				if (kind == null || kind == "Gear")
+					pack = AddPack();
+				if (kind == null || kind == "Vehicle")
+				{
+					van = Add("van", new Vehicle(character) { Avail = "0", Cost = "0", Accel = "0/0" }, character.Vehicles);
+					FillVan();
+				}
+			}
+
+			private Cyberware AddImplant()
+			{
+				Cyberware ware = AddWare("ware", character.Cyberware, character.Weapons);
 				Cyberware part = AddWare("ware/part", ware.Children, character.Weapons);
 				part.Parent = ware;
 				AddGear("ware/part/chip", part.Gear, character.Weapons);
 				AddScope("ware/part/gun", character.Weapons.Find(weapon => weapon.InternalId == part.WeaponID), character.Weapons);
 				AddGear("ware/chip/sub", AddGear("ware/chip", ware.Gear, character.Weapons));
+				return ware;
+			}
 
-				armor = Add("armor", new Armor(character) { Avail = "0" }, character.Armor, Improvement.ImprovementSource.Armor);
+			private Armor AddArmor()
+			{
+				Armor armor = Add("armor", new Armor(character) { Avail = "0" }, character.Armor, Improvement.ImprovementSource.Armor);
 				ArmorMod mod = Add("armor/mod", new ArmorMod(character) { Avail = "0", Cost = "0", Parent = armor }, armor.ArmorMods,
 					Improvement.ImprovementSource.ArmorMod);
 				mod.WeaponID = AddWeapon("armor/mod/gun", character.Weapons, "Gear").InternalId;
 				AddGear("armor/gear/sub", AddGear("armor/gear", armor.Gear, character.Weapons));
+				return armor;
+			}
 
-				rifle = AddArmedWeapon("rifle", character.Weapons, character.Weapons);
+			private Weapon AddRifle()
+			{
+				Weapon rifle = AddArmedWeapon("rifle", character.Weapons, character.Weapons);
 				AddGear("rifle/scope/gear/sub", rifle.WeaponAccessories[0].Gear[0]);
-				pack = AddGear("pack", character.Gear, character.Weapons);
-				AddGear("pack/box/bag", AddGear("pack/box", pack));
+				return rifle;
+			}
 
-				van = Add("van", new Vehicle(character) { Avail = "0", Cost = "0", Accel = "0/0" }, character.Vehicles);
+			private Gear AddPack()
+			{
+				Gear pack = AddGear("pack", character.Gear, character.Weapons);
+				AddGear("pack/box/bag", AddGear("pack/box", pack));
+				return pack;
+			}
+
+			private void FillVan()
+			{
 				AddGear("van/gear/box/bag", AddGear("van/gear/box", AddGear("van/gear", van.Gear, van.Weapons)));
 				AddGear("van/stored/box", AddGear("van/stored", van.Gear, van.Weapons));
 				Store("Vehicle");
