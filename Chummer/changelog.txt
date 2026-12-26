@@ -4,6 +4,7 @@ Unreleased
 - in career mode, undoing the purchase of armor or cyberware also removes the weapons and bonuses of its parts; a cyberware plugin no longer takes the weapon of another implant along
 - in career mode, undoing the purchase of a mod for a vehicle weapon now removes the mod
 - deleting an underbarrel weapon or an armor location now counts as a change: closing the character asks to save
+- gear in an accessory of a cyberweapon in a vehicle can be selected and deleted; selecting it crashed
 - deleting or selling gear inside a cyberware plugin now removes it; it came back with the next opening
 - armor from a deleted location shows the gear inside its gear again
 - deleting gear in a location of a vehicle or in an accessory of a vehicle weapon no longer crashes

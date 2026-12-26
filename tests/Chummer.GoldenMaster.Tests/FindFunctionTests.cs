@@ -49,8 +49,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "vehicle cyberware unknown", "null" },
 				{ "vehicle gear", "V2-G / V2" },
 				{ "vehicle gear child", "V1-G-c / V1" },
-				// - only weapons in a vehicle mod are searched for accessory gear
-				{ "vehicle gear on weapon accessory", "null / null" },
+				{ "vehicle gear on weapon accessory", "V1-W-Acc-G / V1" },
 				{ "vehicle gear on mod weapon accessory", "V1-Mod-W-Acc-G / V1" },
 				{ "vehicle gear in mod cyberware", "V1-Mod-C-G / V1" },
 				{ "vehicle gear unknown", "null / null" },

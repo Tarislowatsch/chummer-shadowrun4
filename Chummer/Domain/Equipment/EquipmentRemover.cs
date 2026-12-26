@@ -198,10 +198,10 @@ namespace Chummer
 		private static IEnumerable<string> RemoveVehiclePart(string strId, Vehicle objVehicle)
 		{
 			objVehicle.Mods.RemoveAll(objMod => objMod.InternalId == strId);
+			RemoveWeaponPart(strId, CommonFunctions.WeaponsOf(objVehicle));
 			foreach (VehicleMod objMod in objVehicle.Mods)
 			{
 				objMod.Weapons.RemoveAll(objWeapon => objWeapon.InternalId == strId);
-				RemoveWeaponPart(strId, objMod.Weapons);
 				Cyberware objCyberware = objMod.Cyberware.Find(objPart => objPart.InternalId == strId);
 				if (objMod.Cyberware.Remove(objCyberware))
 					return CommonFunctions.RemoveBroughtWeapon(objCyberware.WeaponID, objVehicle.Weapons);

@@ -17,17 +17,24 @@ namespace Chummer.GoldenMaster.Tests
 		// - an item takes along whatever is inside it, and nothing else
 		private static readonly Dictionary<string, string> KnownFaults = new Dictionary<string, string>
 		{
-			{ "rifle/under", "keeps bonus of rifle/under/scope/gear, keeps rifle/under/scope/gear/gun, "
-				+ "shows rifle/under/scope/gear/gun" },
+			{ "rifle/under", "keeps bonus of rifle/under/scope/gear, keeps rifle/under/scope/gear/gun, shows rifle/under/scope/gear/gun" },
 			{ "van/mount", "keeps van/mount/turret/scope/gear/gun, shows van/mount/turret/scope/gear/gun, "
 				+ "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun, "
-				+ "keeps van/mount/arm/gun, shows van/mount/arm/gun" },
+				+ "keeps van/mount/arm/gun, shows van/mount/arm/gun, keeps van/mount/arm/gun/scope, "
+				+ "shows van/mount/arm/gun/scope, keeps van/mount/arm/gun/scope/gear, shows van/mount/arm/gun/scope/gear, "
+				+ "keeps van/mount/arm/gun/scope/gear/gun, shows van/mount/arm/gun/scope/gear/gun" },
+			{ "van/mount/arm", "keeps van/mount/arm/gun/scope/gear/gun, shows van/mount/arm/gun/scope/gear/gun" },
+			{ "van/mount/arm/gun/scope", "keeps van/mount/arm/gun/scope/gear/gun, shows van/mount/arm/gun/scope/gear/gun" },
 			{ "van/mount/turret", "keeps van/mount/turret/scope/gear/gun, shows van/mount/turret/scope/gear/gun, "
 				+ "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun" },
 			{ "van/mount/turret/scope", "keeps van/mount/turret/scope/gear/gun, shows van/mount/turret/scope/gear/gun" },
 			{ "van/mount/turret/under", "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun" },
 			{ "van/mount/turret/under/scope", "keeps van/mount/turret/under/scope/gear/gun, shows van/mount/turret/under/scope/gear/gun" },
-			{ "ware", "keeps bonus of ware/part/chip, keeps ware/part/chip/gun, shows ware/part/chip/gun" },
+			{ "ware", "keeps bonus of ware/part/chip, keeps ware/part/chip/gun, shows ware/part/chip/gun, "
+				+ "keeps bonus of ware/part/gun/scope/gear, keeps ware/part/gun/scope/gear/gun, "
+				+ "shows ware/part/gun/scope/gear/gun" },
+			{ "ware/part", "keeps bonus of ware/part/gun/scope/gear, keeps ware/part/gun/scope/gear/gun, "
+				+ "shows ware/part/gun/scope/gear/gun" },
 		};
 
 		// - all in one form: opening it is the slow part
@@ -226,6 +233,7 @@ namespace Chummer.GoldenMaster.Tests
 				"rifle/under", "rifle/under/stock", "rifle/under/scope", "rifle/under/scope/gear",
 				"pack", "pack/box", "pack/box/bag",
 				"van", "van/gear", "van/gear/box", "van/gear/box/bag", "van/stored", "van/mount", "van/mount/arm",
+				"van/mount/arm/gun/scope", "van/mount/arm/gun/scope/gear",
 				"van/mount/turret", "van/mount/turret/stock", "van/mount/turret/scope", "van/mount/turret/scope/gear",
 				"van/mount/turret/under", "van/mount/turret/under/stock", "van/mount/turret/under/scope",
 				"van/mount/turret/under/scope/gear",
@@ -247,6 +255,7 @@ namespace Chummer.GoldenMaster.Tests
 				Cyberware part = AddWare("ware/part", ware.Children, character.Weapons);
 				part.Parent = ware;
 				AddGear("ware/part/chip", part.Gear, character.Weapons);
+				AddScope("ware/part/gun", character.Weapons.Find(weapon => weapon.InternalId == part.WeaponID), character.Weapons);
 				AddGear("ware/chip/sub", AddGear("ware/chip", ware.Gear, character.Weapons));
 
 				armor = Add("armor", new Armor(character) { Avail = "0" }, character.Armor, Improvement.ImprovementSource.Armor);
@@ -266,7 +275,8 @@ namespace Chummer.GoldenMaster.Tests
 				Store("Vehicle");
 				VehicleMod mount = Add("van/mount", new VehicleMod(character) { Avail = "0", Cost = "0" }, van.Mods);
 				AddArmedWeapon("van/mount/turret", mount.Weapons, van.Weapons);
-				AddWare("van/mount/arm", mount.Cyberware, van.Weapons);
+				Cyberware arm = AddWare("van/mount/arm", mount.Cyberware, van.Weapons);
+				AddScope("van/mount/arm/gun", van.Weapons.Find(weapon => weapon.InternalId == arm.WeaponID), van.Weapons);
 			}
 
 			internal void AddRefused()
@@ -330,13 +340,18 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Weapon weapon = AddWeapon(name, holder, "Light Pistols");
 				weapon.IsUnderbarrelWeapon = name.EndsWith("/under");
-				WeaponAccessory scope = Add(name + "/scope", new WeaponAccessory(character) { Avail = "0", Cost = "0", RC = "0", Parent = weapon },
-					weapon.WeaponAccessories);
-				AddGear(name + "/scope/gear", scope.Gear, gearWeapons);
+				AddScope(name, weapon, gearWeapons);
 				Add(name + "/stock", new WeaponMod(character) { Avail = "0", Cost = "0", Parent = weapon }, weapon.WeaponMods);
 				if (!weapon.IsUnderbarrelWeapon)
 					AddArmedWeapon(name + "/under", weapon.UnderbarrelWeapons, gearWeapons);
 				return weapon;
+			}
+
+			private void AddScope(string name, Weapon weapon, List<Weapon> gearWeapons)
+			{
+				WeaponAccessory scope = Add(name + "/scope", new WeaponAccessory(character) { Avail = "0", Cost = "0", RC = "0", Parent = weapon },
+					weapon.WeaponAccessories);
+				AddGear(name + "/scope/gear", scope.Gear, gearWeapons);
 			}
 
 			private Weapon AddWeapon(string name, List<Weapon> holder, string category)

@@ -107,21 +107,16 @@ namespace Chummer
 				}
 
 				// Look for any Gear that might be attached to this Vehicle through Weapon Accessories or Cyberware.
+				WeaponAccessory objAccessory;
+				objReturn = FindWeaponGear(strGuid, WeaponsOf(objVehicle), out objAccessory);
+				if (objAccessory != null)
+				{
+					objFoundVehicle = objVehicle;
+					return objReturn;
+				}
+
 				foreach (VehicleMod objMod in objVehicle.Mods)
 				{
-					// Weapon Accessories.
-					WeaponAccessory objAccessory = new WeaponAccessory(_objCharacter);
-					objReturn = FindWeaponGear(strGuid, objMod.Weapons, out objAccessory);
-
-					if (objReturn != null)
-					{
-						if (objReturn.InternalId != Guid.Empty.ToString() && objReturn.Name != "")
-						{
-							objFoundVehicle = objVehicle;
-							return objReturn;
-						}
-					}
-
 					// Cyberware.
 					Cyberware objCyberware = new Cyberware(_objCharacter);
 					objReturn = FindCyberwareGear(strGuid, objMod.Cyberware, out objCyberware);
@@ -140,6 +135,14 @@ namespace Chummer
 			objFoundVehicle = null;
 			objReturn = null;
 			return objReturn;
+		}
+
+		/// <summary>
+		/// Weapons that Gear or Cyberware brought into a Vehicle, and those mounted on its mods.
+		/// </summary>
+		internal static List<Weapon> WeaponsOf(Vehicle objVehicle)
+		{
+			return objVehicle.Weapons.Concat(objVehicle.Mods.SelectMany(objMod => objMod.Weapons)).ToList();
 		}
 
 		/// <summary>
@@ -866,7 +869,7 @@ namespace Chummer
 			else if (!objVehicle.Gear.Remove(objGear))
 			{
 				WeaponAccessory objAccessory;
-				FindWeaponGear(objGear.InternalId, objVehicle.Mods.SelectMany(objMod => objMod.Weapons).ToList(), out objAccessory);
+				FindWeaponGear(objGear.InternalId, WeaponsOf(objVehicle), out objAccessory);
 				objAccessory.Gear.Remove(objGear);
 			}
 		}

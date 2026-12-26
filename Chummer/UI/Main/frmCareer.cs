@@ -12082,7 +12082,7 @@ namespace Chummer
 					break;
 				case NuyenExpenseType.AddWeaponGear:
 					// Locate the Gear that was added, also in the Weapons of Vehicles.
-					IEnumerable<Weapon> lstVehicleWeapons = _objCharacter.Vehicles.SelectMany(objVehicle => objVehicle.Weapons.Concat(objVehicle.Mods.SelectMany(objMod => objMod.Weapons)));
+					IEnumerable<Weapon> lstVehicleWeapons = _objCharacter.Vehicles.SelectMany(CommonFunctions.WeaponsOf);
 					WeaponAccessory objFoundAccessory;
 					Gear objFoundAccGear = _objFunctions.FindWeaponGear(objEntry.Undo.ObjectId, _objCharacter.Weapons.Concat(lstVehicleWeapons).ToList(), out objFoundAccessory);
 					if (objFoundAccessory == null)
