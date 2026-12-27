@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -25,7 +24,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(2, weapons.Length);
 			if (reloaded)
 			{
-				implant = Load(character, Saved(implant));
+				implant = Load(character, ProbeObjects.Saved(implant.Save).DocumentElement);
 				character.Cyberware[0] = implant;
 			}
 			Weapon other = new Weapon(character);
@@ -42,7 +41,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AnOldSaveStillLoads()
 		{
 			Character character = new Character();
-			XmlNode save = Saved(Create(character, "Jackhammer"));
+			XmlNode save = ProbeObjects.Saved(Create(character, "Jackhammer").Save).DocumentElement;
 			XmlNode[] ids = save.SelectNodes("weaponguid").Cast<XmlNode>().ToArray();
 			foreach (XmlNode id in ids.Take(ids.Length - 1))
 				save.RemoveChild(id);
@@ -88,16 +87,6 @@ namespace Chummer.GoldenMaster.Tests
 			character.Cyberware.Add(implant);
 			character.Weapons.AddRange(weapons);
 			return implant;
-		}
-
-		private static XmlNode Saved(Cyberware implant)
-		{
-			StringWriter text = new StringWriter();
-			using (XmlTextWriter writer = new XmlTextWriter(text))
-				implant.Save(writer);
-			XmlDocument save = new XmlDocument();
-			save.LoadXml(text.ToString());
-			return save.DocumentElement;
 		}
 
 		private static Cyberware Load(Character character, XmlNode save)
