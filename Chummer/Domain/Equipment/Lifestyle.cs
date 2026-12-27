@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -56,10 +55,9 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Lifestyle from an XmlNode and return the TreeNodes for it.
+		/// Create a Lifestyle from an XmlNode.
 		/// <param name="objXmlLifestyle">XmlNode to create the object from.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
-		public void Create(XmlNode objXmlLifestyle, TreeNode objNode)
+		public void Create(XmlNode objXmlLifestyle)
 		{
 			_strName = objXmlLifestyle["name"].InnerText;
 			_intCost = Convert.ToInt32(objXmlLifestyle["cost"].InnerText);
@@ -67,9 +65,6 @@ namespace Chummer
 			_intMultiplier = Convert.ToInt32(objXmlLifestyle["multiplier"].InnerText);
 			_strSource = objXmlLifestyle["source"].InnerText;
 			_strPage = objXmlLifestyle["page"].InnerText;
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID;
 		}
 
 		/// <summary>

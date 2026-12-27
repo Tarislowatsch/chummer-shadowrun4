@@ -43,6 +43,19 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(lost, CareerStart.LosesKarma(character, left));
 		}
 
+		[Fact]
+		public void OnlyACharacterWithoutALifestyleGetsTheStreet()
+		{
+			Character character = new Character();
+
+			Lifestyle street = CareerStart.AddStreetLifestyle(character);
+
+			Assert.Equal("Street", street.Name);
+			Assert.Same(street, Assert.Single(character.Lifestyles));
+			Assert.Null(CareerStart.AddStreetLifestyle(character));
+			Assert.Single(character.Lifestyles);
+		}
+
 		// The rating stays, and a group broken before stays broken.
 		[Theory]
 		[InlineData(300, 2, false, 300, "2")]

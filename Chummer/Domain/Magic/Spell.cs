@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -33,14 +32,13 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Spell from an XmlNode and return the TreeNodes for it.
+		/// Create a Spell from an XmlNode.
 		/// <param name="objXmlSpellNode">XmlNode to create the object from.</param>
 		/// <param name="objCharacter">Character the Gear is being added to.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="strForcedValue">Value to forcefully select for any ImprovementManager prompts.</param>
 		/// <param name="blnLimited">Whether or not the Spell should be marked as Limited.</param>
 		/// <param name="blnExtended">Whether or not the Spell should be marked as Extended.</param>
-		public void Create(XmlNode objXmlSpellNode, Character objCharacter, TreeNode objNode, string strForcedValue = "", bool blnLimited = false, bool blnExtended = false)
+		public void Create(XmlNode objXmlSpellNode, Character objCharacter, string strForcedValue = "", bool blnLimited = false, bool blnExtended = false)
 		{
 			_strName = objXmlSpellNode["name"].InnerText;
 			_strDescriptors = objXmlSpellNode["descriptor"].InnerText;
@@ -90,12 +88,6 @@ namespace Chummer
 					_strExtra = objImprovementManager.SelectedValue;
 				}
 			}
-
-			//TreeNode objNode = new TreeNode();
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
-
-			//return objNode;
 		}
 
 		/// <summary>

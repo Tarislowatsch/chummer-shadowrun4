@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -11,6 +12,9 @@ namespace Chummer
 	public class FormFunctions : CommonFunctions
 	{
 		private readonly Character _objCharacter;
+
+		// In the order of the nodes of the Spell TreeView.
+		private static readonly string[] SpellCategories = { "Combat", "Detection", "Health", "Illusion", "Manipulation", "Geomancy Ritual" };
 
 		public FormFunctions(Character objCharacter) : base(objCharacter)
 		{
@@ -309,6 +313,97 @@ namespace Chummer
 		#endregion
 
 		#region TreeNode Creation Methods
+		/// <summary>
+		/// Add a Spell to the Node of its category.
+		/// </summary>
+		/// <param name="objSpell">Spell to add.</param>
+		/// <param name="treSpells">Spell TreeView.</param>
+		/// <param name="cmsSpell">ContextMenuStrip for the Spell Node.</param>
+		/// <returns>The new Node, outside the TreeView if the category is unknown.</returns>
+		public TreeNode CreateSpellTreeNode(Spell objSpell, TreeView treSpells, ContextMenuStrip cmsSpell)
+		{
+			TreeNode objNode = NewNode(objSpell.DisplayName, objSpell.InternalId, objSpell.Notes, cmsSpell);
+			int intCategory = Array.IndexOf(SpellCategories, objSpell.Category);
+			return intCategory < 0 ? objNode : AddBelow(treSpells.Nodes[intCategory], objNode);
+		}
+
+		/// <summary>
+		/// Add a Martial Art and its Advantages to the Martial Arts TreeView.
+		/// </summary>
+		/// <param name="objMartialArt">Martial Art to add.</param>
+		/// <param name="treMartialArts">Martial Arts TreeView.</param>
+		/// <param name="cmsMartialArts">ContextMenuStrip for the Martial Art Node.</param>
+		public TreeNode CreateMartialArtTreeNode(MartialArt objMartialArt, TreeView treMartialArts, ContextMenuStrip cmsMartialArts)
+		{
+			// The tag is the name: a Martial Art has no InternalId.
+			TreeNode objNode = NewNode(objMartialArt.DisplayName, objMartialArt.Name, objMartialArt.Notes, cmsMartialArts);
+			foreach (MartialArtAdvantage objAdvantage in objMartialArt.Advantages)
+				CreateMartialArtAdvantageTreeNode(objAdvantage, objNode);
+			return AddBelow(treMartialArts.Nodes[0], objNode);
+		}
+
+		/// <summary>
+		/// Add a Martial Art Advantage to the Node of its Martial Art.
+		/// </summary>
+		/// <param name="objAdvantage">Martial Art Advantage to add.</param>
+		/// <param name="objMartialArtNode">Node of the Martial Art.</param>
+		public TreeNode CreateMartialArtAdvantageTreeNode(MartialArtAdvantage objAdvantage, TreeNode objMartialArtNode)
+		{
+			return AddBelow(objMartialArtNode, NewNode(objAdvantage.DisplayName, objAdvantage.InternalId, "", null));
+		}
+
+		/// <summary>
+		/// Add a Martial Art Maneuver to the Martial Arts TreeView.
+		/// </summary>
+		/// <param name="objManeuver">Martial Art Maneuver to add.</param>
+		/// <param name="treMartialArts">Martial Arts TreeView.</param>
+		/// <param name="cmsManeuver">ContextMenuStrip for the Maneuver Node.</param>
+		public TreeNode CreateMartialArtManeuverTreeNode(MartialArtManeuver objManeuver, TreeView treMartialArts, ContextMenuStrip cmsManeuver)
+		{
+			return AddBelow(treMartialArts.Nodes[1], NewNode(objManeuver.DisplayName, objManeuver.InternalId, objManeuver.Notes, cmsManeuver));
+		}
+
+		/// <summary>
+		/// Add a Metamagic or Echo to the Metamagic TreeView.
+		/// </summary>
+		/// <param name="objMetamagic">Metamagic to add.</param>
+		/// <param name="treMetamagic">Metamagic TreeView.</param>
+		/// <param name="cmsMetamagic">ContextMenuStrip for the Metamagic Node.</param>
+		public TreeNode CreateMetamagicTreeNode(Metamagic objMetamagic, TreeView treMetamagic, ContextMenuStrip cmsMetamagic)
+		{
+			TreeNode objNode = NewNode(objMetamagic.DisplayName, objMetamagic.InternalId, objMetamagic.Notes, cmsMetamagic);
+			treMetamagic.Nodes.Add(objNode);
+			return objNode;
+		}
+
+		/// <summary>
+		/// Add a Lifestyle to the Lifestyle TreeView.
+		/// </summary>
+		/// <param name="objLifestyle">Lifestyle to add.</param>
+		/// <param name="treLifestyles">Lifestyle TreeView.</param>
+		/// <param name="cmsLifestyle">ContextMenuStrip for the Node of a standard Lifestyle.</param>
+		/// <param name="cmsAdvancedLifestyle">ContextMenuStrip for the Node of an Advanced Lifestyle.</param>
+		public TreeNode CreateLifestyleTreeNode(Lifestyle objLifestyle, TreeView treLifestyles, ContextMenuStrip cmsLifestyle, ContextMenuStrip cmsAdvancedLifestyle)
+		{
+			ContextMenuStrip cmsMenu = objLifestyle.Comforts != "" ? cmsAdvancedLifestyle : cmsLifestyle;
+			return AddBelow(treLifestyles.Nodes[0], NewNode(objLifestyle.DisplayName, objLifestyle.InternalId, objLifestyle.Notes, cmsMenu));
+		}
+
+		private static TreeNode NewNode(string strText, string strTag, string strNotes, ContextMenuStrip cmsMenu)
+		{
+			TreeNode objNode = new TreeNode(strText) { Tag = strTag, ToolTipText = strNotes, ContextMenuStrip = cmsMenu };
+			if (strNotes != "")
+				objNode.ForeColor = Color.SaddleBrown;
+			return objNode;
+		}
+
+		private static TreeNode AddBelow(TreeNode objParent, TreeNode objNode)
+		{
+			objParent.Nodes.Add(objNode);
+			objParent.Expand();
+			return objNode;
+		}
+
 		/// <summary>
 		/// Add a piece of Armor to the Armor TreeView.
 		/// </summary>

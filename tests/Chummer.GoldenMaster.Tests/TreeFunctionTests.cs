@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// - the nodes both character forms build for equipment, and the question before a deletion
+	// - the nodes both character forms build, and the question before a deletion
 	// - a node reads: text #tag <menu> colour 'tooltip' +, the + for an expanded one
 	[Collection(AppHost.Collection)]
 	public class TreeFunctionTests
@@ -225,6 +225,97 @@ namespace Chummer.GoldenMaster.Tests
 			}, Lines(VehicleTree(_character, vehicle)));
 		}
 
+		[Fact]
+		public void SpellGoesBelowItsCategory()
+		{
+			string[] categories = { "Combat", "Detection", "Health", "Illusion", "Manipulation", "Geomancy Ritual" };
+			TreeView tree = new TreeView();
+			tree.Nodes.AddRange(categories.Select(category => NewGroup(category)).ToArray());
+
+			foreach (string category in categories.Reverse())
+				_functions.CreateSpellTreeNode(NewSpell("in " + category, category), tree, Menu("spell"));
+			TreeNode noted = _functions.CreateSpellTreeNode(NewSpell("noted", "Health", "note"), tree, Menu("spell"));
+			TreeNode unknown = _functions.CreateSpellTreeNode(NewSpell("lost", "Gone"), tree, Menu("spell"));
+
+			PinnedLines.AssertEqual("spells", new[]
+			{
+				"Combat +",
+				"  in Combat #in Combat <spell>",
+				"Detection +",
+				"  in Detection #in Detection <spell>",
+				"Health +",
+				"  in Health #in Health <spell>",
+				"  noted #noted <spell> SaddleBrown 'note'",
+				"Illusion +",
+				"  in Illusion #in Illusion <spell>",
+				"Manipulation +",
+				"  in Manipulation #in Manipulation <spell>",
+				"Geomancy Ritual +",
+				"  in Geomancy Ritual #in Geomancy Ritual <spell>",
+			}, Lines(tree));
+			Assert.Same(tree.Nodes[2].Nodes[1], noted);
+			Assert.Null(unknown.Parent);
+		}
+
+		// An art goes by its name, its advantages have neither a menu nor notes.
+		[Fact]
+		public void MartialArtBringsItsAdvantages()
+		{
+			TreeView tree = NewTree();
+			MartialArt art = new MartialArt(_character) { Name = "Art", Notes = "note" };
+			art.Advantages.Add(Named(new MartialArtAdvantage(_character) { Name = "Adv" }, "A1"));
+			MartialArtManeuver maneuver = Named(
+				new MartialArtManeuver(_character) { Name = "Man", Notes = "maneuver note" }, "M1");
+
+			_functions.CreateMartialArtTreeNode(art, tree, Menu("art"));
+			_functions.CreateMartialArtTreeNode(new MartialArt(_character) { Name = "Bare" }, tree, Menu("art"));
+			_functions.CreateMartialArtManeuverTreeNode(maneuver, tree, Menu("maneuver"));
+
+			PinnedLines.AssertEqual("martial arts", new[]
+			{
+				"root +",
+				"  Art #Art <art> SaddleBrown 'note' +",
+				"    Adv #A1",
+				"  Bare #Bare <art>",
+				"Locker +",
+				"  Man #M1 <maneuver> SaddleBrown 'maneuver note'",
+			}, Lines(tree));
+		}
+
+		[Fact]
+		public void MetamagicStaysOnTheTopLevel()
+		{
+			TreeView tree = NewTree();
+
+			_functions.CreateMetamagicTreeNode(
+				Named(new Metamagic(_character) { Name = "Meta", Notes = "note" }, "M"), tree, Menu("metamagic"));
+
+			PinnedLines.AssertEqual("metamagic", new[] { "root", "Locker", "Meta #M <metamagic> SaddleBrown 'note'" },
+				Lines(tree));
+		}
+
+		// Comforts make a lifestyle an advanced one.
+		[Fact]
+		public void LifestyleHasTheMenuOfItsKind()
+		{
+			TreeView tree = NewTree();
+
+			foreach (Lifestyle lifestyle in new[]
+			{
+				Named(new Lifestyle(_character) { Name = "Plain" }, "L1"),
+				Named(new Lifestyle(_character) { Name = "Own", Comforts = "Low", Notes = "note" }, "L2"),
+			})
+				_functions.CreateLifestyleTreeNode(lifestyle, tree, Menu("lifestyle"), Menu("advanced"));
+
+			PinnedLines.AssertEqual("lifestyles", new[]
+			{
+				"root +",
+				"  Plain #L1 <lifestyle>",
+				"  Own #L2 <advanced> SaddleBrown 'note'",
+				"Locker",
+			}, Lines(tree));
+		}
+
 		// - brackets do not count for the order
 		// - the groups themselves stay where they are
 		[Fact]
@@ -382,6 +473,11 @@ namespace Chummer.GoldenMaster.Tests
 		private WeaponAccessory NewAccessory(string name, string notes = "")
 		{
 			return Named(new WeaponAccessory(_character) { Name = name, Notes = notes }, name);
+		}
+
+		private Spell NewSpell(string name, string category, string notes = "")
+		{
+			return Named(new Spell(_character) { Name = name, Category = category, Notes = notes }, name);
 		}
 
 		// - the ids are new in every run, the pins name the object instead

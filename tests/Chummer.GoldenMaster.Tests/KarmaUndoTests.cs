@@ -113,7 +113,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				XmlNode echo = Data("echoes.xml", "/chummer/echoes/echo", "Biowire");
 				biowire = new Metamagic(character);
-				biowire.Create(echo, character, new TreeNode(), Improvement.ImprovementSource.Echo);
+				biowire.Create(echo, character, Improvement.ImprovementSource.Echo);
 				character.Metamagics.Add(biowire);
 				character.Metamagics.Add(WithoutBonus(character));
 				Follow(character, biowire);
@@ -536,7 +536,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Metamagic echo = new Metamagic(character);
 			echo.Create(Data("echoes.xml", "/chummer/echoes/echo", "Blur"), character,
-				new TreeNode(), Improvement.ImprovementSource.Echo);
+				Improvement.ImprovementSource.Echo);
 			Assert.Null(echo.Bonus);
 			return echo;
 		}
@@ -568,7 +568,7 @@ namespace Chummer.GoldenMaster.Tests
 		internal static Spell AddSpell(Character character)
 		{
 			Spell spell = new Spell(character);
-			spell.Create(Data("spells.xml", "/chummer/spells/spell", "Manabolt"), character, new TreeNode(), "", false, false);
+			spell.Create(Data("spells.xml", "/chummer/spells/spell", "Manabolt"), character);
 			character.Spells.Clear();
 			character.Spells.Add(spell);
 			return spell;
@@ -577,8 +577,7 @@ namespace Chummer.GoldenMaster.Tests
 		internal static void AddMartialArt(Character character, int rating)
 		{
 			MartialArt art = new MartialArt(character);
-			art.Create(Data("martialarts.xml", "/chummer/martialarts/martialart", "Arnis De Mano"),
-				new TreeNode(), character);
+			art.Create(Data("martialarts.xml", "/chummer/martialarts/martialart", "Arnis De Mano"), character);
 			art.Rating = rating;
 			character.MartialArts.Clear();
 			character.MartialArts.Add(art);
@@ -588,7 +587,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			MartialArtAdvantage advantage = new MartialArtAdvantage(character);
 			advantage.Create(Data("martialarts.xml", "/chummer/martialarts/martialart/advantages/advantage",
-				"+1 DV on Club attacks"), character, new TreeNode());
+				"+1 DV on Club attacks"), character);
 			art.Advantages.Add(advantage);
 			Assert.Contains(character.Improvements, entry => entry.SourceName == advantage.InternalId);
 		}

@@ -2,14 +2,12 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
 	// - each way to add a simple item, then the same character opened again: both trees must agree
-	// - a pinned line shows only until ("before") or only after the character is opened again ("after")
 	[Collection(AppHost.Collection)]
 	public class AddedNodeTests
 	{
@@ -46,11 +44,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Career)]
 		public void AnAddedItemLooksAsAfterReopening(string fixture)
 		{
-			AssertAdded(fixture, new[]
-			{
-				"before: treLifestyles 1 'Cyberzombie Lifestyle Addition' #id <> 0 ''",
-				"after: treLifestyles 1 'Cyberzombie Lifestyle Addition' #id <cmsLifestyleNotes> 0 ''",
-			}, Ways, Answer);
+			AssertAdded(fixture, Ways, Answer);
 		}
 
 		// The preview throws on some of these entries: the kit gets them once it is selected.
@@ -72,15 +66,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "kit", form => ((frmCreate)form).AddPACKSKit() },
 			};
 
-			string[] pinned =
-			{
-				"before: treLifestyles 1 'Den' no tag <cmsAdvancedLifestyle> 0 ''",
-				"before: treMartialArts 1 'Aikido' #Aikido <> 0 ''",
-				"after: treLifestyles 1 'Den' #id <cmsAdvancedLifestyle> 0 ''",
-				"after: treMartialArts 1 'Aikido' #Aikido <cmsWeapon> 0 ''",
-			};
-
-			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, pinned, ways,
+			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, ways,
 				dialog => Answer(dialog) || FormHost.Confirm<frmSelectPACKSKit>(dialog, () =>
 				{
 					KitForm.Select(dialog, KitCategory, Kit);
@@ -103,15 +89,10 @@ namespace Chummer.GoldenMaster.Tests
 				Save(character, path);
 			});
 
-			AssertReopened(new[]
-			{
-				"before: treLifestyles 1 'Street' #id <> 0 ''",
-				"after: treLifestyles 1 'Street' #id <cmsLifestyleNotes> 0 ''",
-			}, added, path);
+			AssertReopened(added, path);
 		}
 
-		private static void AssertAdded(string fixture, string[] pinned, Dictionary<string, Action<Form>> ways,
-			Func<Form, bool> answer)
+		private static void AssertAdded(string fixture, Dictionary<string, Action<Form>> ways, Func<Form, bool> answer)
 		{
 			string[] added = null;
 			string path = NewFile();
@@ -129,17 +110,16 @@ namespace Chummer.GoldenMaster.Tests
 				Save(character, path);
 			}, answer, Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
 
-			AssertReopened(pinned, added, path);
+			AssertReopened(added, path);
 		}
 
-		private static void AssertReopened(string[] pinned, string[] added, string path)
+		private static void AssertReopened(string[] added, string path)
 		{
 			string[] reopened = null;
 			FormHost.Shared.OpenChecked(path, (form, character) => reopened = Lines(form));
 
-			PinnedLines.AssertEqual("nodes", pinned, added.Except(reopened).Select(line => "before: " + line)
-				.Concat(reopened.Except(added).Select(line => "after: " + line))
-				.Select(line => Regex.Replace(line, "#[0-9a-f-]{36}", "#id")));
+			Assert.Empty(added.Except(reopened).Select(line => "only before: " + line)
+				.Concat(reopened.Except(added).Select(line => "only after: " + line)));
 		}
 
 		private static string NewFile()
