@@ -78,9 +78,9 @@ namespace Chummer.GoldenMaster.Tests
 					"", "", 1, Improvement.ImprovementSource.Power, "linguistics", false));
 		}
 
-		private static string Improve(int next, int price)
+		internal static string Improve(int next, int price)
 		{
-			return KarmaRaiseTests.Title("Tip_ImproveItem").Replace("{0}", next.ToString()).Replace("{1}", price.ToString());
+			return KarmaRaiseTests.Text("Tip_ImproveItem", next, price);
 		}
 
 		// A skill at its maximum offers no raise: its button names no price.
@@ -129,8 +129,7 @@ namespace Chummer.GoldenMaster.Tests
 			string[] shown = new string[2];
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
-				expected = KarmaRaiseTests.Title("Tip_ImproveItem").Replace("{0}", next(character).ToString())
-					.Replace("{1}", price.ToString());
+				expected = Improve(next(character), price);
 				shown[0] = Tooltip(owner(form), button);
 				raise(form);
 				KarmaUndoTests.UndoLastExpense(form, character);

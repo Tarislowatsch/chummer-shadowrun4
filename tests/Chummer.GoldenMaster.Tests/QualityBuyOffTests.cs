@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Windows.Forms;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -51,10 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			Quality original = null;
 			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
-				TreeView qualities = FormHost.ControlField<TreeView>(form, "treQualities");
-				qualities.SelectedNode = qualities.Nodes.Cast<TreeNode>()
-					.SelectMany(parent => parent.Nodes.Cast<TreeNode>())
-					.Single(node => node.Tag.ToString() == original.InternalId);
+				KarmaUndoTests.Pick(form, "treQualities", original.InternalId);
 				outcome.OriginalBonuses = BonusesOf(character, original);
 				FormHost.Click(form, "cmdDeleteQuality_Click");
 

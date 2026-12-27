@@ -91,7 +91,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void ASpell(string name)
 		{
 			LearnSpell("cmdAddSpell_Click", name, "Title_SelectSpell",
-				dialog => FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name))).Check();
+				dialog => PickSpell(dialog, name)).Check();
 		}
 
 		[Fact]
@@ -146,7 +146,7 @@ namespace Chummer.GoldenMaster.Tests
 					Assert.Equal(entries, character.ExpenseEntries.Count);
 				}
 				Assert.Equal(bought ? 0 : SpellRate, character.Karma);
-			}, dialog => FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name)) || EnterText(dialog), character =>
+			}, dialog => PickSpell(dialog, name) || EnterText(dialog), character =>
 			{
 				SetRates(character.Options);
 				character.Spells.Clear();
@@ -287,7 +287,6 @@ namespace Chummer.GoldenMaster.Tests
 			}.Check();
 		}
 
-		// Learning one is never confirmed.
 		[Fact]
 		public void AMartialArt()
 		{
@@ -335,7 +334,6 @@ namespace Chummer.GoldenMaster.Tests
 			}.Check();
 		}
 
-		// Learning one is never confirmed.
 		[Fact]
 		public void AManeuver()
 		{
@@ -381,7 +379,7 @@ namespace Chummer.GoldenMaster.Tests
 				Reason = Title("String_ExpenseAdd" + kind + "Quality") + " " + name,
 				Type = KarmaExpenseType.AddQuality,
 				Id = character => character.Qualities.Last().InternalId,
-				State = QualityNames,
+				State = character => Names(QualityNames(character)),
 				After = name,
 			}.Check();
 		}
@@ -407,7 +405,7 @@ namespace Chummer.GoldenMaster.Tests
 				Reason = Title("String_ExpenseRemoveNegativeQuality") + " " + name,
 				Type = KarmaExpenseType.RemoveQuality,
 				Id = character => name,
-				State = QualityNames,
+				State = character => Names(QualityNames(character)),
 				After = "",
 			}.Check();
 		}
@@ -459,7 +457,7 @@ namespace Chummer.GoldenMaster.Tests
 				Choice = new[] { "Title_SelectQuality" },
 				Question = Text("Message_QualitySwap", old, name),
 				Reason = Text("String_ExpenseSwap" + kind + "Quality", old, name),
-				State = QualityNames,
+				State = character => Names(QualityNames(character)),
 				After = name,
 			}.Check();
 		}
@@ -473,7 +471,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				int entries = character.ExpenseEntries.Count;
 				Swap(form, id);
-				Assert.Equal("Bad Luck", QualityNames(character));
+				Assert.Equal(new[] { "Bad Luck" }, QualityNames(character));
 				Assert.Equal(0, character.Karma);
 				Assert.Equal(entries, character.ExpenseEntries.Count);
 			}, dialog => PickQuality(dialog, "Bad Luck", "Negative"), character =>
@@ -573,12 +571,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static void AssertTooltip(Form form, string button, int next, int price)
 		{
-			Assert.Equal(Text("Tip_ImproveItem", next, price), KarmaTooltipTests.Tooltip(form, button));
-		}
-
-		private static string QualityNames(Character character)
-		{
-			return Names(character.Qualities.Select(quality => quality.Name));
+			Assert.Equal(KarmaTooltipTests.Improve(next, price), KarmaTooltipTests.Tooltip(form, button));
 		}
 
 		private static string Names(IEnumerable<string> names)

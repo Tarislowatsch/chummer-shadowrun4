@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using System.Xml;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.KarmaUndoTests;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -122,12 +122,9 @@ namespace Chummer.GoldenMaster.Tests
 			Outcome outcome, Action<Form, Character, Before> check)
 		{
 			Quality old = null;
-			return Purchase(outcome, character => old = KarmaUndoTests.AddQuality(character, OldQuality), (form, character) =>
+			return Purchase(outcome, character => old = AddQuality(character, OldQuality), (form, character) =>
 			{
-				TreeView qualities = FormHost.ControlField<TreeView>(form, "treQualities");
-				qualities.SelectedNode = qualities.Nodes.Cast<TreeNode>()
-					.SelectMany(type => type.Nodes.Cast<TreeNode>())
-					.Single(node => node.Tag.ToString() == old.InternalId);
+				Pick(form, "treQualities", old.InternalId);
 				Before before = new Before
 				{
 					Improvements = QualityImprovements(character),
@@ -215,11 +212,6 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return character.Improvements.Count(improvement
 				=> improvement.ImproveSource == Improvement.ImprovementSource.Quality);
-		}
-
-		private static string[] QualityNames(Character character)
-		{
-			return character.Qualities.Select(quality => quality.Name).ToArray();
 		}
 
 		private static int DamageResistance(Form form)

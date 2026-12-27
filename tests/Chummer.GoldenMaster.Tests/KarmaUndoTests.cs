@@ -136,7 +136,7 @@ namespace Chummer.GoldenMaster.Tests
 					Assert.Contains("Goring Horns", Of(form).Weapons.Select(weapon => weapon.Name));
 				}, (form, character) =>
 				{
-					Assert.DoesNotContain("Goring Horns", character.Qualities.Select(quality => quality.Name));
+					Assert.DoesNotContain("Goring Horns", QualityNames(character));
 					Assert.Equal(weapons, character.Weapons.Select(weapon => weapon.Name));
 				}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
 					() => Choose(dialog, "lstQualities", "Goring Horns")));
@@ -152,7 +152,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal("Toughness", added.Name);
 				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == added.InternalId);
 			}, (form, character) =>
-				Assert.DoesNotContain("Toughness", character.Qualities.Select(quality => quality.Name)),
+				Assert.DoesNotContain("Toughness", QualityNames(character)),
 			dialog => FormHost.Confirm<frmSelectQuality>(dialog,
 				() => Choose(dialog, "lstQualities", "Toughness")));
 		}
@@ -168,7 +168,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddSpell_Click");
 				Assert.Equal(name, Of(form).Spells.Single().Name);
 			}, (form, character) => Assert.Empty(character.Spells),
-			dialog => FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name)));
+			dialog => PickSpell(dialog, name));
 		}
 
 		// - a translated tree shows another text than the name the undo entry holds
@@ -415,7 +415,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(before, Improvements(Of(form)));
 				Assert.Equal(trees, Trees(form));
 			}, (form, character) => { }, dialog =>
-				FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name))
+				PickSpell(dialog, name)
 				|| FormHost.Confirm<frmSelectMartialArt>(dialog, () => Choose(dialog, "lstMartialArts", name))
 				|| FormHost.Confirm<frmSelectProgram>(dialog, () => Pick(dialog, "trePrograms", name))
 				|| FormHost.Confirm<frmSelectMetamagic>(dialog, () => Choose(dialog, "lstMetamagic", name)));
@@ -618,6 +618,11 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<frmSelectText>(dialog, () => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test");
 		}
 
+		internal static bool PickSpell(Form dialog, string name)
+		{
+			return FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name));
+		}
+
 		internal static void Pick(Form dialog, string tree, string tag)
 		{
 			FormHost.ControlField<TreeView>(dialog, tree).SelectedNode = Node(dialog, tree, tag);
@@ -662,6 +667,11 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return Skills(form).Single(skill => skill.SkillName == name
 				&& (specialization == "" || skill.SkillSpec == specialization)).SkillRating;
+		}
+
+		internal static string[] QualityNames(Character character)
+		{
+			return character.Qualities.Select(quality => quality.Name).ToArray();
 		}
 
 		internal static bool IsGradeBonus(Improvement improvement)
