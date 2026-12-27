@@ -160,21 +160,7 @@ namespace Chummer
 		{
 			get
 			{
-				int intCost = 0;
-				double dblCost = 10.0 + (_intGrade * _objOptions.KarmaInitiation);
-				double dblMultiplier = 1.0;
-				
-				// Discount for Group.
-				if (_blnGroup)
-					dblMultiplier -= 0.2;
-
-				// Discount for Ordeal.
-				if (_blnOrdeal)
-					dblMultiplier -= 0.2;
-
-				intCost = Convert.ToInt32(Math.Ceiling(dblCost * dblMultiplier));
-
-				return intCost;
+				return Chummer.KarmaCost.Grade(_objOptions, _intGrade, _blnGroup, _blnOrdeal);
 			}
 		}
 

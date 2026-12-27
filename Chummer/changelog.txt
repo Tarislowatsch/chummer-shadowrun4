@@ -1,4 +1,5 @@
 Unreleased
+- in creation, an initiate or submersion grade with both a group and an ordeal no longer costs 1 Karma too much at grades 5, 10, 15 and 20
 - the printed sheet uses the strength of the limb for a weapon in a cyberhand, cyberfoot, lower arm or lower leg, as the forms do; it used that of the body
 - a Hydraulic Press or a Jackhammer now takes both of its weapons along when it is deleted, sold or undone; one stayed and could not be deleted
 - in career mode, the purchase of a cyberware or bioware suite can be undone

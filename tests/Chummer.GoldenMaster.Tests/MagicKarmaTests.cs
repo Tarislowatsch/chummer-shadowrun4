@@ -85,16 +85,6 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { Title(title) }, result.DialogTitles);
 		}
 
-		// The career asks 1 less for each of these grades with a group and an ordeal.
-		[Fact]
-		public void SomeGradesCostOneMoreInCreation()
-		{
-			Character character = new Character();
-			character.Options.KarmaInitiation = GradeRate;
-			Assert.Equal(new[] { 130, 253, 376, 499 }, new[] { 5, 10, 15, 20 }.Select(grade =>
-				new InitiationGrade(character) { Grade = grade, Group = true, Ordeal = true }.KarmaCost));
-		}
-
 		public enum Purchase { Free, NotEnoughKarma, Declined, Cancelled, Paid }
 
 		[Theory]
