@@ -5869,7 +5869,7 @@ namespace Chummer
 
 				if (objProgram.Rating < _objCharacter.RES.TotalValue && objProgram.Rating < intMaxRating)
 				{
-					SetImproveTooltip(cmdImproveComplexForm, objProgram.Rating + 1, (objProgram.Rating + 1) * _objOptions.KarmaImproveComplexForm);
+					SetImproveTooltip(cmdImproveComplexForm, objProgram.Rating + 1, KarmaCost.ComplexForm(_objOptions, objProgram));
 					cmdImproveComplexForm.Enabled = true;
 				}
 				else
@@ -5905,7 +5905,7 @@ namespace Chummer
 
 				if (objProgramOption.Rating < objProgramOption.MaxRating)
 				{
-					SetImproveTooltip(cmdImproveComplexForm, objProgramOption.Rating + 1, _objOptions.KarmaComplexFormOption);
+					SetImproveTooltip(cmdImproveComplexForm, objProgramOption.Rating + 1, KarmaCost.ComplexFormOption(_objOptions, objProgram));
 					cmdImproveComplexForm.Enabled = true;
 				}
 				else
@@ -20700,7 +20700,7 @@ namespace Chummer
 
 					if (objProgram.Rating < _objCharacter.RES.TotalValue && objProgram.Rating < intMaxRating)
 					{
-						SetImproveTooltip(cmdImproveComplexForm, objProgram.Rating + 1, (objProgram.Rating + 1) * _objOptions.KarmaImproveComplexForm);
+						SetImproveTooltip(cmdImproveComplexForm, objProgram.Rating + 1, KarmaCost.ComplexForm(_objOptions, objProgram));
 						cmdImproveComplexForm.Enabled = true;
 					}
 					else
@@ -20740,7 +20740,7 @@ namespace Chummer
 
 					if (objOption.Rating < objOption.MaxRating)
 					{
-						SetImproveTooltip(cmdImproveComplexForm, objOption.Rating + 1, _objOptions.KarmaComplexFormOption);
+						SetImproveTooltip(cmdImproveComplexForm, objOption.Rating + 1, KarmaCost.ComplexFormOption(_objOptions, objProgram));
 						cmdImproveComplexForm.Enabled = true;
 					}
 					else

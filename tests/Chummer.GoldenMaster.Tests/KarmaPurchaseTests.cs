@@ -218,13 +218,12 @@ namespace Chummer.GoldenMaster.Tests
 			}.Check();
 		}
 
-		// The tooltip of a skillsoft names the price of an ordinary form, the raise costs the skillsoft's.
 		[Theory]
-		[InlineData("Common Use", false, 5 * FormRate, 5 * FormRate, 6 * FormRate)]
-		[InlineData(Skillsofts, false, SkillsoftRate, 5 * FormRate, 6 * FormRate)]
-		[InlineData("Common Use", true, OptionRate, OptionRate, OptionRate)]
-		[InlineData(Skillsofts, true, SkillsoftRate, OptionRate, OptionRate)]
-		public void AComplexFormRaise(string category, bool option, int price, int tooltip, int nextTooltip)
+		[InlineData("Common Use", false, 5 * FormRate, 6 * FormRate)]
+		[InlineData(Skillsofts, false, SkillsoftRate, SkillsoftRate)]
+		[InlineData("Common Use", true, OptionRate, OptionRate)]
+		[InlineData(Skillsofts, true, SkillsoftRate, SkillsoftRate)]
+		public void AComplexFormRaise(string category, bool option, int price, int nextPrice)
 		{
 			int rating = option ? 1 : 4;
 			string name = option ? "Armor Piercing" : "Attack";
@@ -243,7 +242,7 @@ namespace Chummer.GoldenMaster.Tests
 					form = opened;
 					TechProgram program = Of(form).TechPrograms.Single();
 					OpenAndPick(form, "treComplexForms", option ? program.Options.Single().InternalId : program.InternalId);
-					AssertTooltip(form, "cmdImproveComplexForm", rating + 1, tooltip);
+					AssertTooltip(form, "cmdImproveComplexForm", rating + 1, price);
 					FormHost.Click(form, "cmdImproveComplexForm_Click");
 				},
 				Question = Text("Message_ConfirmKarmaExpense", name, rating + 1, price),
@@ -251,7 +250,7 @@ namespace Chummer.GoldenMaster.Tests
 				Type = option ? KarmaExpenseType.ImproveComplexFormOption : KarmaExpenseType.ImproveComplexForm,
 				Id = character => option ? character.TechPrograms.Single().Options.Single().InternalId
 					: character.TechPrograms.Single().InternalId,
-				Bought = character => AssertTooltip(form, "cmdImproveComplexForm", rating + 2, nextTooltip),
+				Bought = character => AssertTooltip(form, "cmdImproveComplexForm", rating + 2, nextPrice),
 				State = character => character.TechPrograms.Single().Rating + "/" + character.TechPrograms.Single().Options.Single().Rating,
 				After = option ? "4/2" : "5/1",
 			}.Check();
