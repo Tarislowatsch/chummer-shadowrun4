@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -56,10 +55,9 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Lifestyle from an XmlNode and return the TreeNodes for it.
+		/// Create a Lifestyle from an XmlNode.
 		/// <param name="objXmlLifestyle">XmlNode to create the object from.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
-		public void Create(XmlNode objXmlLifestyle, TreeNode objNode)
+		public void Create(XmlNode objXmlLifestyle)
 		{
 			_strName = objXmlLifestyle["name"].InnerText;
 			_intCost = Convert.ToInt32(objXmlLifestyle["cost"].InnerText);
@@ -67,9 +65,23 @@ namespace Chummer
 			_intMultiplier = Convert.ToInt32(objXmlLifestyle["multiplier"].InnerText);
 			_strSource = objXmlLifestyle["source"].InnerText;
 			_strPage = objXmlLifestyle["page"].InnerText;
+		}
 
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID;
+		/// <summary>
+		/// Give a character a standard Lifestyle that it does not have yet.
+		/// </summary>
+		/// <param name="objCharacter">Character to give the Lifestyle to.</param>
+		/// <param name="strName">Name in lifestyles.xml.</param>
+		/// <returns>The new Lifestyle, null if the character already has it.</returns>
+		public static Lifestyle AddIfMissing(Character objCharacter, string strName)
+		{
+			if (objCharacter.Lifestyles.Any(objOwned => objOwned.Name == strName))
+				return null;
+
+			Lifestyle objLifestyle = new Lifestyle(objCharacter);
+			objLifestyle.Create(XmlManager.Instance.Load("lifestyles.xml").SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"" + strName + "\"]"));
+			objCharacter.Lifestyles.Add(objLifestyle);
+			return objLifestyle;
 		}
 
 		/// <summary>

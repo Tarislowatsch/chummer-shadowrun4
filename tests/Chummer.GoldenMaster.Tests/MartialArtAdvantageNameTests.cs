@@ -100,7 +100,7 @@ namespace Chummer.GoldenMaster.Tests
 				try
 				{
 					MartialArtAdvantage advantage = new MartialArtAdvantage(new Character());
-					advantage.Create(node, new Character(), new TreeNode());
+					advantage.Create(node, new Character());
 					return advantage.DisplayNameShort;
 				}
 				catch (Exception exception)

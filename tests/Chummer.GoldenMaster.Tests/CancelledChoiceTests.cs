@@ -51,9 +51,8 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void EveryKindOfKitEntryGetsAnId()
 		{
-			XmlNode packs = XmlManager.Instance.Load("packs.xml").SelectSingleNode("/chummer/packs");
-			XmlDocumentFragment kit = packs.OwnerDocument.CreateDocumentFragment();
-			kit.InnerXml = "<pack><name>" + KitOfEveryKind + "</name><category>" + KitCategory + "</category>"
+			// 11 choices, the gland's cost and the drone's own preset choice.
+			KitForm.With("<pack><name>" + KitOfEveryKind + "</name><category>" + KitCategory + "</category>"
 				+ "<qualities><positive><quality>Aptitude</quality></positive>"
 				+ "<negative><quality>Allergy (Uncommon, Mild)</quality></negative></qualities>"
 				+ "<programs><program><name>Knowsoft</name><rating>1</rating>"
@@ -67,17 +66,8 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<biowares><bioware><name>Chemical Gland</name><grade>Standard</grade></bioware></biowares>"
 				+ "<gears><gear><name>Maneuver</name></gear></gears>"
 				+ "<vehicles><vehicle><name>Steel Lynx (Large)</name>"
-				+ "<gears><gear><name>Maneuver</name></gear></gears></vehicle></vehicles></pack>";
-			XmlNode added = packs.AppendChild(kit.FirstChild);
-			try
-			{
-				// 11 choices, the gland's cost and the drone's own preset choice.
-				AKitsEntriesGetIds(KitCategory, KitOfEveryKind, 13);
-			}
-			finally
-			{
-				packs.RemoveChild(added);
-			}
+				+ "<gears><gear><name>Maneuver</name></gear></gears></vehicle></vehicles></pack>",
+				added => AKitsEntriesGetIds(KitCategory, KitOfEveryKind, 13));
 		}
 
 		[Theory]
@@ -216,8 +206,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static string[] AssertEveryIdIsItsOwn(Character character)
 		{
 			XmlDocument print = Print(character);
-			character.FileName = Path.Combine(Scratch.Fresh("CancelledChoice"), "saved.chum");
-			character.Save();
+			Fixtures.Save(character, Path.Combine(Scratch.Fresh("CancelledChoice"), "saved.chum"));
 			XmlDocument save = new XmlDocument();
 			save.Load(character.FileName);
 

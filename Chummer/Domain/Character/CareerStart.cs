@@ -49,6 +49,15 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Give a character without a Lifestyle the Street one.
+		/// </summary>
+		/// <returns>The new Lifestyle, null if the character already has one.</returns>
+		public static Lifestyle AddStreetLifestyle(Character objCharacter)
+		{
+			return objCharacter.Lifestyles.Count > 0 ? null : Lifestyle.AddIfMissing(objCharacter, "Street");
+		}
+
+		/// <summary>
 		/// Pay the starting Nuyen and break the Skill Groups whose Skills have another Rating.
 		/// </summary>
 		public static void Begin(Character objCharacter, int intStartingNuyen)

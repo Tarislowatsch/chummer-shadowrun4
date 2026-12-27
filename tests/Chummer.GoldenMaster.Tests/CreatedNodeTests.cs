@@ -64,7 +64,6 @@ namespace Chummer.GoldenMaster.Tests
 				"1594x colour none -> SaddleBrown, first Response 1",
 				"1594x tooltip '' -> 'note', first Response 1",
 			} },
-			{ "lifestyle", new[] { "8x tag type Guid -> String, first Straße" } },
 			{ "vehicle", new[]
 			{
 				"148x <vehicle gear> <vehicle gear> menu <> -> <vehicle gear>, first Kopierschutz (Stufe 2)",
@@ -214,16 +213,6 @@ namespace Chummer.GoldenMaster.Tests
 					CompareWeapons(weapons, weaponNodes, character, compare);
 				}
 			}),
-			Of("spell", "spells.xml", "/chummer/spells/spell", (xml, character, compare) =>
-			{
-				foreach (int flags in Enumerable.Range(0, 4))
-				{
-					Spell spell = new Spell(character);
-					TreeNode node = new TreeNode();
-					spell.Create(xml, character, node, "", (flags & 1) > 0, (flags & 2) > 0);
-					compare(node, Leaf(spell.DisplayName, spell.InternalId));
-				}
-			}),
 			Of("complex form", "programs.xml", "/chummer/programs/program", (xml, character, compare) =>
 			{
 				TechProgram program = new TechProgram(character);
@@ -241,39 +230,6 @@ namespace Chummer.GoldenMaster.Tests
 				string choice = option.Extra != "" ? " (" + new TechProgram(character).Extra + ")" : "";
 				compare(node, Leaf(option.DisplayName + choice, option.InternalId));
 			}),
-			Of("martial art", "martialarts.xml", "/chummer/martialarts/martialart", (xml, character, compare) =>
-			{
-				MartialArt art = new MartialArt(character);
-				TreeNode node = new TreeNode();
-				art.Create(xml, node, character);
-				compare(node, Leaf(art.DisplayName, art.Name));
-			}),
-			Of("martial art advantage", "martialarts.xml", "/chummer/martialarts/martialart/advantages/advantage",
-				(xml, character, compare) =>
-			{
-				MartialArtAdvantage advantage = new MartialArtAdvantage(character);
-				TreeNode node = new TreeNode();
-				advantage.Create(xml, character, node);
-				compare(node, Leaf(advantage.DisplayName, advantage.InternalId));
-			}),
-			Of("maneuver", "martialarts.xml", "/chummer/maneuvers/maneuver", (xml, character, compare) =>
-			{
-				MartialArtManeuver maneuver = new MartialArtManeuver(character);
-				TreeNode node = new TreeNode();
-				maneuver.Create(xml, node);
-				compare(node, Leaf(maneuver.DisplayName, maneuver.InternalId));
-			}),
-			Of("lifestyle", "lifestyles.xml", "/chummer/lifestyles/lifestyle", (xml, character, compare) =>
-			{
-				Lifestyle lifestyle = new Lifestyle(character);
-				TreeNode node = new TreeNode();
-				lifestyle.Create(xml, node);
-				compare(node, Leaf(lifestyle.DisplayName, lifestyle.InternalId));
-			}),
-			Of("metamagic", "metamagic.xml", "/chummer/metamagics/metamagic", (xml, character, compare) =>
-				Metamagic(xml, character, Improvement.ImprovementSource.Metamagic, compare)),
-			Of("echo", "echoes.xml", "/chummer/echoes/echo", (xml, character, compare) =>
-				Metamagic(xml, character, Improvement.ImprovementSource.Echo, compare)),
 			// The selection dialog offers a rating only for a power with <rating>.
 			Of("critter power", "critterpowers.xml", "/chummer/powers/power[not(rating)]", (xml, character, compare) =>
 				CritterPower(xml, character, 0, compare)),
@@ -288,15 +244,6 @@ namespace Chummer.GoldenMaster.Tests
 			TreeNode node = new TreeNode();
 			power.Create(xml, character, node, rating);
 			compare(node, Leaf(power.DisplayName, power.InternalId));
-		}
-
-		private static void Metamagic(XmlNode xml, Character character, Improvement.ImprovementSource source,
-			Action<TreeNode, TreeNode> compare)
-		{
-			Metamagic metamagic = new Metamagic(character);
-			TreeNode node = new TreeNode();
-			metamagic.Create(xml, character, node, source);
-			compare(node, Leaf(metamagic.DisplayName, metamagic.InternalId));
 		}
 
 		private static void Cyberware(XmlNode xml, Character character, Improvement.ImprovementSource source,

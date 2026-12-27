@@ -157,7 +157,7 @@ namespace Chummer.GoldenMaster.Tests
 				case "Metamagic":
 					Metamagic metamagic = new Metamagic(character);
 					metamagic.Create(KarmaUndoTests.Data("metamagic.xml", "/chummer/metamagics/metamagic", "Quickening"),
-						character, new TreeNode(), Improvement.ImprovementSource.Metamagic);
+						character, Improvement.ImprovementSource.Metamagic);
 					character.InitiationEnabled = true;
 					character.InitiateGrade = Math.Max(1, character.InitiateGrade);
 					character.Metamagics.Clear();

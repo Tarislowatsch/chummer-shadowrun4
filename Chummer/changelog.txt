@@ -1,4 +1,7 @@
 Unreleased
+- the Street lifestyle given at the end of creation and the lifestyle of a new Cyberzombie have their context menu at once; it was missing until the character was opened again
+- in creation, a martial art from a PACKS kit has its context menu at once; it was missing until the character was opened again
+- in creation, an advanced lifestyle from a PACKS kit can be selected and deleted at once; selecting it crashed until the character was opened again
 - in career mode, swapping a positive quality for a cheaper one is free; it paid out Karma
 - in career mode, the question before swapping negative qualities shows their translated names; they were in English
 - in career mode, declining the Karma for a new spell also removes its bonus; it stayed on the character

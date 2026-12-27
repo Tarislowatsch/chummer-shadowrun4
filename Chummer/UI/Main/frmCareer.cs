@@ -635,43 +635,7 @@ namespace Chummer
 
 			// Populate Spell list.
 			foreach (Spell objSpell in _objCharacter.Spells)
-			{
-				TreeNode objNode = new TreeNode();
-				objNode.Text = objSpell.DisplayName;
-				objNode.Tag = objSpell.InternalId;
-				objNode.ContextMenuStrip = cmsSpell;
-				if (objSpell.Notes != string.Empty)
-					objNode.ForeColor = Color.SaddleBrown;
-				objNode.ToolTipText = objSpell.Notes;
-
-				switch (objSpell.Category)
-				{
-					case "Combat":
-						treSpells.Nodes[0].Nodes.Add(objNode);
-						treSpells.Nodes[0].Expand();
-						break;
-					case "Detection":
-						treSpells.Nodes[1].Nodes.Add(objNode);
-						treSpells.Nodes[1].Expand();
-						break;
-					case "Health":
-						treSpells.Nodes[2].Nodes.Add(objNode);
-						treSpells.Nodes[2].Expand();
-						break;
-					case "Illusion":
-						treSpells.Nodes[3].Nodes.Add(objNode);
-						treSpells.Nodes[3].Expand();
-						break;
-					case "Manipulation":
-						treSpells.Nodes[4].Nodes.Add(objNode);
-						treSpells.Nodes[4].Expand();
-						break;
-					case "Geomancy Ritual":
-						treSpells.Nodes[5].Nodes.Add(objNode);
-						treSpells.Nodes[5].Expand();
-						break;
-				}
-			}
+				_objFunctions.CreateSpellTreeNode(objSpell, treSpells, cmsSpell);
 
 			// Populate Adept Powers.
 			i = -1;
@@ -844,59 +808,15 @@ namespace Chummer
 
 			// Populate Martial Arts.
 			foreach (MartialArt objMartialArt in _objCharacter.MartialArts)
-			{
-				TreeNode objMartialArtNode = new TreeNode();
-				objMartialArtNode.Text = objMartialArt.DisplayName;
-				objMartialArtNode.Tag = objMartialArt.Name;
-				objMartialArtNode.ContextMenuStrip = cmsMartialArts;
-				if (objMartialArt.Notes != string.Empty)
-					objMartialArtNode.ForeColor = Color.SaddleBrown;
-				objMartialArtNode.ToolTipText = objMartialArt.Notes;
-
-				foreach (MartialArtAdvantage objAdvantage in objMartialArt.Advantages)
-				{
-					TreeNode objAdvantageNode = new TreeNode();
-					objAdvantageNode.Text = objAdvantage.DisplayName;
-					objAdvantageNode.Tag = objAdvantage.InternalId;
-					objMartialArtNode.Nodes.Add(objAdvantageNode);
-					objMartialArtNode.Expand();
-				}
-
-				treMartialArts.Nodes[0].Nodes.Add(objMartialArtNode);
-				treMartialArts.Nodes[0].Expand();
-			}
+				_objFunctions.CreateMartialArtTreeNode(objMartialArt, treMartialArts, cmsMartialArts);
 
 			// Populate Martial Art Maneuvers.
 			foreach (MartialArtManeuver objManeuver in _objCharacter.MartialArtManeuvers)
-			{
-				TreeNode objManeuverNode = new TreeNode();
-				objManeuverNode.Text = objManeuver.DisplayName;
-				objManeuverNode.Tag = objManeuver.InternalId;
-				objManeuverNode.ContextMenuStrip = cmsMartialArtManeuver;
-				if (objManeuver.Notes != string.Empty)
-					objManeuverNode.ForeColor = Color.SaddleBrown;
-				objManeuverNode.ToolTipText = objManeuver.Notes;
-
-				treMartialArts.Nodes[1].Nodes.Add(objManeuverNode);
-				treMartialArts.Nodes[1].Expand();
-			}
+				_objFunctions.CreateMartialArtManeuverTreeNode(objManeuver, treMartialArts, cmsMartialArtManeuver);
 
 			// Populate Lifestyles.
 			foreach (Lifestyle objLifestyle in _objCharacter.Lifestyles)
-			{
-				TreeNode objLifestyleNode = new TreeNode();
-				objLifestyleNode.Text = objLifestyle.DisplayName;
-				objLifestyleNode.Tag = objLifestyle.InternalId;
-				if (objLifestyle.Comforts != "")
-					objLifestyleNode.ContextMenuStrip = cmsAdvancedLifestyle;
-				else
-					objLifestyleNode.ContextMenuStrip = cmsLifestyleNotes;
-				if (objLifestyle.Notes != string.Empty)
-					objLifestyleNode.ForeColor = Color.SaddleBrown;
-				objLifestyleNode.ToolTipText = objLifestyle.Notes;
-				treLifestyles.Nodes[0].Nodes.Add(objLifestyleNode);
-			}
-			treLifestyles.Nodes[0].Expand();
+				_objFunctions.CreateLifestyleTreeNode(objLifestyle, treLifestyles, cmsLifestyleNotes, cmsAdvancedLifestyle);
 
 			PopulateGearList();
 
@@ -913,16 +833,7 @@ namespace Chummer
 			if (_objCharacter.InitiateGrade > 0 || _objCharacter.SubmersionGrade > 0)
 			{
 				foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-				{
-					TreeNode objNode = new TreeNode();
-					objNode.Text = objMetamagic.DisplayName;
-					objNode.Tag = objMetamagic.InternalId;
-					objNode.ContextMenuStrip = cmsMetamagic;
-					if (objMetamagic.Notes != string.Empty)
-						objNode.ForeColor = Color.SaddleBrown;
-					objNode.ToolTipText = objMetamagic.Notes;
-					treMetamagic.Nodes.Add(objNode);
-				}
+					_objFunctions.CreateMetamagicTreeNode(objMetamagic, treMetamagic, cmsMetamagic);
 
 				if (_objCharacter.InitiateGrade > 0)
 					lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
@@ -1941,25 +1852,9 @@ namespace Chummer
 			_objCharacter.MAG.Value = 1;
 
 			// Add the Cyberzombie Lifestyle if it is not already taken.
-			bool blnHasLifestyle = false;
-			foreach (Lifestyle objLifestyle in _objCharacter.Lifestyles)
-			{
-				if (objLifestyle.Name == "Cyberzombie Lifestyle Addition")
-					blnHasLifestyle = true;
-			}
-			if (!blnHasLifestyle)
-			{
-				XmlDocument objXmlLifestyleDocument = XmlManager.Instance.Load("lifestyles.xml");
-				XmlNode objXmlLifestyle = objXmlLifestyleDocument.SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"Cyberzombie Lifestyle Addition\"]");
-
-				TreeNode objLifestyleNode = new TreeNode();
-				Lifestyle objLifestyle = new Lifestyle(_objCharacter);
-				objLifestyle.Create(objXmlLifestyle, objLifestyleNode);
-				_objCharacter.Lifestyles.Add(objLifestyle);
-
-				treLifestyles.Nodes[0].Nodes.Add(objLifestyleNode);
-				treLifestyles.Nodes[0].Expand();
-			}
+			Lifestyle objZombieLifestyle = Lifestyle.AddIfMissing(_objCharacter, "Cyberzombie Lifestyle Addition");
+			if (objZombieLifestyle != null)
+				_objFunctions.CreateLifestyleTreeNode(objZombieLifestyle, treLifestyles, cmsLifestyleNotes, cmsAdvancedLifestyle);
 
 			// Change the MetatypeCategory to Cyberzombie.
 			_objCharacter.MetatypeCategory = "Cyberzombie";
@@ -4395,18 +4290,16 @@ namespace Chummer
 			XmlNode objXmlSpell = objXmlDocument.SelectSingleNode("/chummer/spells/spell[name = \"" + frmPickSpell.SelectedSpell + "\"]");
 
 			Spell objSpell = new Spell(_objCharacter);
-			TreeNode objNode = new TreeNode();
-			objSpell.Create(objXmlSpell, _objCharacter, objNode, "", frmPickSpell.Limited, frmPickSpell.Extended);
-			objNode.ContextMenuStrip = cmsSpell;
+			objSpell.Create(objXmlSpell, _objCharacter, blnLimited: frmPickSpell.Limited, blnExtended: frmPickSpell.Extended);
 			if (objSpell.InternalId == Guid.Empty.ToString())
 				return;
 
-			if (LearnSpell(objSpell, objNode) && frmPickSpell.AddAgain)
+			if (LearnSpell(objSpell) && frmPickSpell.AddAgain)
 				cmdAddSpell_Click(sender, e);
 		}
 
 		// False if the user declines.
-		private bool LearnSpell(Spell objSpell, TreeNode objNode)
+		private bool LearnSpell(Spell objSpell)
 		{
 			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objSpell.DisplayName).Replace("{1}", _objOptions.KarmaSpell.ToString())))
 			{
@@ -4415,36 +4308,7 @@ namespace Chummer
 			}
 
 			_objCharacter.Spells.Add(objSpell);
-
-			switch (objSpell.Category)
-			{
-				case "Combat":
-					treSpells.Nodes[0].Nodes.Add(objNode);
-					treSpells.Nodes[0].Expand();
-					break;
-				case "Detection":
-					treSpells.Nodes[1].Nodes.Add(objNode);
-					treSpells.Nodes[1].Expand();
-					break;
-				case "Health":
-					treSpells.Nodes[2].Nodes.Add(objNode);
-					treSpells.Nodes[2].Expand();
-					break;
-				case "Illusion":
-					treSpells.Nodes[3].Nodes.Add(objNode);
-					treSpells.Nodes[3].Expand();
-					break;
-				case "Manipulation":
-					treSpells.Nodes[4].Nodes.Add(objNode);
-					treSpells.Nodes[4].Expand();
-					break;
-				case "Geomancy Ritual":
-					treSpells.Nodes[5].Nodes.Add(objNode);
-					treSpells.Nodes[5].Expand();
-					break;
-			}
-
-			treSpells.SelectedNode = objNode;
+			treSpells.SelectedNode = _objFunctions.CreateSpellTreeNode(objSpell, treSpells, cmsSpell);
 
 			KarmaPurchase.Book(_objCharacter, _objOptions.KarmaSpell, LanguageManager.Instance.GetString("String_ExpenseLearnSpell") + " " + objSpell.Name, KarmaExpenseType.AddSpell, objSpell.InternalId);
 
@@ -4934,13 +4798,7 @@ namespace Chummer
 			objLifestyle.Months = 0;
 			_objCharacter.Lifestyles.Add(objLifestyle);
 
-			TreeNode objNode = new TreeNode();
-			objNode.Text = objLifestyle.DisplayName;
-			objNode.Tag = objLifestyle.InternalId;
-			objNode.ContextMenuStrip = cmsLifestyleNotes;
-			treLifestyles.Nodes[0].Nodes.Add(objNode);
-			treLifestyles.Nodes[0].Expand();
-			treLifestyles.SelectedNode = objNode;
+			treLifestyles.SelectedNode = _objFunctions.CreateLifestyleTreeNode(objLifestyle, treLifestyles, cmsLifestyleNotes, cmsAdvancedLifestyle);
 
 			UpdateCharacterInfo();
 
@@ -5182,19 +5040,13 @@ namespace Chummer
 
 			XmlNode objXmlArt = objXmlDocument.SelectSingleNode("/chummer/martialarts/martialart[name = \"" + frmPickMartialArt.SelectedMartialArt + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			MartialArt objMartialArt = new MartialArt(_objCharacter);
-			objMartialArt.Create(objXmlArt, objNode, _objCharacter);
+			objMartialArt.Create(objXmlArt, _objCharacter);
 			_objCharacter.MartialArts.Add(objMartialArt);
-
-			objNode.ContextMenuStrip = cmsMartialArts;
 
 			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseLearnMartialArt") + " " + frmPickMartialArt.SelectedMartialArt, KarmaExpenseType.AddMartialArt, objMartialArt.Name);
 
-			treMartialArts.Nodes[0].Nodes.Add(objNode);
-			treMartialArts.Nodes[0].Expand();
-
-			treMartialArts.SelectedNode = objNode;
+			treMartialArts.SelectedNode = _objFunctions.CreateMartialArtTreeNode(objMartialArt, treMartialArts, cmsMartialArts);
 
 			_objFunctions.SortTree(treMartialArts);
 			UpdateCharacterInfo();
@@ -5247,16 +5099,11 @@ namespace Chummer
 
 			XmlNode objXmlManeuver = objXmlDocument.SelectSingleNode("/chummer/maneuvers/maneuver[name = \"" + frmPickMartialArtManeuver.SelectedManeuver + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			MartialArtManeuver objManeuver = new MartialArtManeuver(_objCharacter);
-			objManeuver.Create(objXmlManeuver, objNode);
-			objNode.ContextMenuStrip = cmsMartialArtManeuver;
+			objManeuver.Create(objXmlManeuver);
 			_objCharacter.MartialArtManeuvers.Add(objManeuver);
 
-			treMartialArts.Nodes[1].Nodes.Add(objNode);
-			treMartialArts.Nodes[1].Expand();
-
-			treMartialArts.SelectedNode = objNode;
+			treMartialArts.SelectedNode = _objFunctions.CreateMartialArtManeuverTreeNode(objManeuver, treMartialArts, cmsMartialArtManeuver);
 
 			KarmaPurchase.Book(_objCharacter, _objOptions.KarmaManeuver, LanguageManager.Instance.GetString("String_ExpenseLearnManeuver") + " " + objManeuver.DisplayNameShort, KarmaExpenseType.AddMartialArtManeuver, objManeuver.InternalId);
 
@@ -5377,7 +5224,6 @@ namespace Chummer
 			XmlDocument objXmlDocument = new XmlDocument();
 			XmlNode objXmlMetamagic;
 
-			TreeNode objNode = new TreeNode();
 			Metamagic objMetamagic = new Metamagic(_objCharacter);
 			Improvement.ImprovementSource objSource;
 
@@ -5394,8 +5240,7 @@ namespace Chummer
 				objSource = Improvement.ImprovementSource.Echo;
 			}
 
-			objMetamagic.Create(objXmlMetamagic, _objCharacter, objNode, objSource);
-			objNode.ContextMenuStrip = cmsMetamagic;
+			objMetamagic.Create(objXmlMetamagic, _objCharacter, objSource);
 			if (objMetamagic.InternalId == Guid.Empty.ToString())
 				return;
 
@@ -5405,7 +5250,7 @@ namespace Chummer
 			if (blnPayWithKarma)
 				KarmaPurchase.Book(_objCharacter, _objOptions.KarmaMetamagic, strType + " " + strMetamagic, KarmaExpenseType.AddMetamagic, objMetamagic.InternalId);
 
-			treMetamagic.Nodes.Add(objNode);
+			_objFunctions.CreateMetamagicTreeNode(objMetamagic, treMetamagic, cmsMetamagic);
 
 			UpdateCharacterInfo();
 
@@ -8585,16 +8430,13 @@ namespace Chummer
 				XmlNode objXmlAdvantage = objXmlDocument.SelectSingleNode("/chummer/martialarts/martialart[name = \"" + objMartialArt.Name + "\"]/advantages/advantage[name = \"" + frmPickMartialArtAdvantage.SelectedAdvantage + "\"]");
 
 				// Create the Improvements for the Advantage if there are any.
-				TreeNode objNode = new TreeNode();
 				MartialArtAdvantage objAdvantage = new MartialArtAdvantage(_objCharacter);
-				objAdvantage.Create(objXmlAdvantage, _objCharacter, objNode);
+				objAdvantage.Create(objXmlAdvantage, _objCharacter);
 				if (objAdvantage.InternalId == Guid.Empty.ToString())
 					return;
 
 				objMartialArt.Advantages.Add(objAdvantage);
-
-				treMartialArts.SelectedNode.Nodes.Add(objNode);
-				treMartialArts.SelectedNode.Expand();
+				_objFunctions.CreateMartialArtAdvantageTreeNode(objAdvantage, treMartialArts.SelectedNode);
 
 				UpdateCharacterInfo();
 
@@ -9554,12 +9396,7 @@ namespace Chummer
 			objNewLifestyle.StyleType = LifestyleType.Advanced;
 			_objCharacter.Lifestyles.Add(objNewLifestyle);
 
-			TreeNode objNode = new TreeNode();
-			objNode.Text = objNewLifestyle.Name;
-			objNode.Tag = objNewLifestyle.InternalId;
-			objNode.ContextMenuStrip = cmsAdvancedLifestyle;
-			treLifestyles.Nodes[0].Nodes.Add(objNode);
-			treLifestyles.Nodes[0].Expand();
+			_objFunctions.CreateLifestyleTreeNode(objNewLifestyle, treLifestyles, cmsLifestyleNotes, cmsAdvancedLifestyle);
 
 			if (frmPickLifestyle.AddAgain)
 				tsAdvancedLifestyle_Click(sender, e);
@@ -9584,12 +9421,7 @@ namespace Chummer
 			objNewLifestyle.Months = 0;
 			_objCharacter.Lifestyles.Add(objNewLifestyle);
 
-			TreeNode objNode = new TreeNode();
-			objNode.Text = objNewLifestyle.Name;
-			objNode.Tag = objNewLifestyle.InternalId;
-			objNode.ContextMenuStrip = cmsAdvancedLifestyle;
-			treLifestyles.Nodes[0].Nodes.Add(objNode);
-			treLifestyles.Nodes[0].Expand();
+			_objFunctions.CreateLifestyleTreeNode(objNewLifestyle, treLifestyles, cmsLifestyleNotes, cmsAdvancedLifestyle);
 
 			if (frmPickLifestyle.AddAgain)
 				tsAdvancedLifestyle_Click(sender, e);
@@ -9614,12 +9446,7 @@ namespace Chummer
 			objNewLifestyle.Months = 0;
 			_objCharacter.Lifestyles.Add(objNewLifestyle);
 
-			TreeNode objNode = new TreeNode();
-			objNode.Text = objNewLifestyle.Name;
-			objNode.Tag = objNewLifestyle.InternalId;
-			objNode.ContextMenuStrip = cmsAdvancedLifestyle;
-			treLifestyles.Nodes[0].Nodes.Add(objNode);
-			treLifestyles.Nodes[0].Expand();
+			_objFunctions.CreateLifestyleTreeNode(objNewLifestyle, treLifestyles, cmsLifestyleNotes, cmsAdvancedLifestyle);
 
 			if (frmPickLifestyle.AddAgain)
 				tsAdvancedLifestyle_Click(sender, e);
@@ -11366,13 +11193,7 @@ namespace Chummer
 			if (frmSpell.DialogResult == DialogResult.Cancel)
 				return;
 
-			Spell objSpell = frmSpell.SelectedSpell;
-			TreeNode objNode = new TreeNode();
-			objNode.Text = objSpell.DisplayName;
-			objNode.Tag = objSpell.InternalId;
-			objNode.ContextMenuStrip = cmsSpell;
-
-			LearnSpell(objSpell, objNode);
+			LearnSpell(frmSpell.SelectedSpell);
 		}
 
 		private void tsImprovementNotes_Click(object sender, EventArgs e)

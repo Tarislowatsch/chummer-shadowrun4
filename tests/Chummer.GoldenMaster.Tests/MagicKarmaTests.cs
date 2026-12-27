@@ -431,7 +431,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static bool Learn(Form dialog, string name)
 		{
-			return FormHost.Confirm<frmSelectMetamagic>(dialog, () => KarmaUndoTests.Choose(dialog, "lstMetamagic", name));
+			return KarmaUndoTests.Pick<frmSelectMetamagic>(dialog, "lstMetamagic", name);
 		}
 
 		private static void SetGroupRates(Character character)

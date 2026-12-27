@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -28,11 +27,10 @@ namespace Chummer
 			_objCharacter = objCharacter;
 		}
 
-		/// Create a Martial Art Advantage from an XmlNode and return the TreeNodes for it.
+		/// Create a Martial Art Advantage from an XmlNode.
 		/// <param name="objXmlAdvantageNode">XmlNode to create the object from.</param>
 		/// <param name="objCharacter">Character the Gear is being added to.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
-		public void Create(XmlNode objXmlAdvantageNode, Character objCharacter, TreeNode objNode)
+		public void Create(XmlNode objXmlAdvantageNode, Character objCharacter)
 		{
 			_strName = objXmlAdvantageNode["name"].InnerText;
 			_strMartialArt = objXmlAdvantageNode.ParentNode.ParentNode["name"].InnerText;
@@ -46,9 +44,6 @@ namespace Chummer
 					return;
 				}
 			}
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 		}
 
 		/// <summary>

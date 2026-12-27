@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -22,12 +21,11 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Metamagic from an XmlNode and return the TreeNodes for it.
+		/// Create a Metamagic from an XmlNode.
 		/// <param name="objXmlMetamagicNode">XmlNode to create the object from.</param>
 		/// <param name="objCharacter">Character the Gear is being added to.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="objSource">Source of the Improvement.</param>
-		public void Create(XmlNode objXmlMetamagicNode, Character objCharacter, TreeNode objNode, Improvement.ImprovementSource objSource)
+		public void Create(XmlNode objXmlMetamagicNode, Character objCharacter, Improvement.ImprovementSource objSource)
 		{
 			_strName = objXmlMetamagicNode["name"].InnerText;
 			_strSource = objXmlMetamagicNode["source"].InnerText;
@@ -52,9 +50,6 @@ namespace Chummer
 				if (objImprovementManager.SelectedValue != "")
 					_strName += " (" + objImprovementManager.SelectedValue + ")";
 			}
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 		}
 
 		/// <summary>

@@ -681,13 +681,12 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 				foreach (string[] art in arts.Select(text => text.Split(' ', '/')))
 				{
 					MartialArt added = new MartialArt(Character);
-					TreeNode node = new TreeNode();
-					added.Create(KarmaUndoTests.Data("martialarts.xml", "/chummer/martialarts/martialart", art[0]), node, Character);
+					added.Create(KarmaUndoTests.Data("martialarts.xml", "/chummer/martialarts/martialart", art[0]), Character);
 					added.Rating = int.Parse(art[1]);
 					for (int i = 0; i < int.Parse(art[2]); i++)
 						added.Advantages.Add(new MartialArtAdvantage(Character));
 					Character.MartialArts.Add(added);
-					Tree.Nodes[0].Nodes.Add(node);
+					new FormFunctions(Character).CreateMartialArtTreeNode(added, Tree, null);
 				}
 				if (arts.Length > 0)
 					Say("-- " + string.Join(", ", arts));

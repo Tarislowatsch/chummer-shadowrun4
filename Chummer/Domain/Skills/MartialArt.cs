@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -27,19 +26,15 @@ namespace Chummer
 			_objCharacter = objCharacter;
 		}
 
-		/// Create a Martial Art from an XmlNode and return the TreeNodes for it.
+		/// Create a Martial Art from an XmlNode.
 		/// <param name="objXmlArtNode">XmlNode to create the object from.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="objCharacter">Character the Martial Art is being added to.</param>
-		public void Create(XmlNode objXmlArtNode, TreeNode objNode, Character objCharacter)
+		public void Create(XmlNode objXmlArtNode, Character objCharacter)
 		{
 			_objCharacter = objCharacter;
 			_strName = objXmlArtNode["name"].InnerText;
 			_strSource = objXmlArtNode["source"].InnerText;
 			_strPage = objXmlArtNode["page"].InnerText;
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _strName;
 		}
 
 		/// <summary>

@@ -48,7 +48,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				follower = new Metamagic(character);
 				follower.Create(KarmaUndoTests.Data("echoes.xml", "/chummer/echoes/echo", "Biowire"), character,
-					new TreeNode(), magic ? Improvement.ImprovementSource.Metamagic : Improvement.ImprovementSource.Echo);
+					magic ? Improvement.ImprovementSource.Metamagic : Improvement.ImprovementSource.Echo);
 				character.Metamagics.Clear();
 				character.Metamagics.Add(follower);
 				character.Metamagics.Add(KarmaUndoTests.WithoutBonus(character));

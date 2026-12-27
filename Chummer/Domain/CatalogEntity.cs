@@ -99,13 +99,20 @@ namespace Chummer
 		/// <summary>
 		/// Gives the object a new id if its Create was cancelled, for a caller that keeps it.
 		/// </summary>
+		public void KeepWithoutChoice()
+		{
+			if (_guiID == Guid.Empty)
+				_guiID = Guid.NewGuid();
+		}
+
+		/// <inheritdoc cref="KeepWithoutChoice()"/>
 		/// <param name="objNode">TreeNode that Create was given.</param>
 		public void KeepWithoutChoice(TreeNode objNode)
 		{
 			if (_guiID != Guid.Empty)
 				return;
 
-			_guiID = Guid.NewGuid();
+			KeepWithoutChoice();
 			objNode.Tag = InternalId;
 		}
 
