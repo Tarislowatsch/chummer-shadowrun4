@@ -314,6 +314,7 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 			{
 				CheckBox member = null;
+				ToolStripStatusLabel karma = null;
 				FormHost.Result result = Spend(Magician, outcome, price, character =>
 				{
 					SetGroupRates(character);
@@ -321,10 +322,12 @@ namespace Chummer.GoldenMaster.Tests
 				}, form =>
 				{
 					member = FormHost.ControlField<CheckBox>(form, "chkJoinGroup");
+					karma = FormHost.ControlField<ToolStripStatusLabel>(form, "tssKarma");
 					member.Checked = join;
 				}, character =>
 				{
 					Assert.Equal(join, character.GroupMember);
+					Assert.Equal("0", karma.Text);
 					Assert.Equal(Title("String_Expense" + type), character.ExpenseEntries.Last().Reason);
 				}, character =>
 				{
