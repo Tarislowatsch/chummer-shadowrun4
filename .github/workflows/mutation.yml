@@ -1,0 +1,93 @@
+name: Mutation tests
+
+# - only for a PR with the label mutation-tests, next to its CI run
+# - not in ci.yml: a label event there would restart the whole CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+# - a push cancels the superseded run
+# - a run that skips its jobs gets a group of its own: it must not cancel a real one
+concurrency:
+  group: >-
+    ${{ github.workflow }}-${{ github.ref }}${{
+    (!contains(github.event.pull_request.labels.*.name, 'mutation-tests') ||
+    (github.event.action == 'labeled' && github.event.label.name != 'mutation-tests'))
+    && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Report only: docs/BUILDING.md, "Mutation tests"
+  mutants:
+    name: mutants (${{ matrix.shard }})
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'mutation-tests') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'mutation-tests')
+    runs-on: windows-latest
+    # Backstop: a large change can place hundreds of mutants.
+    timeout-minutes: 90
+
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+
+    steps:
+      # The merge commit's first parent is the base branch: the diff needs it.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - uses: microsoft/setup-msbuild@v2
+
+      # Stryker builds without -restore: docs/BUILDING.md, "Requirements"
+      - name: Restore
+        run: >
+          msbuild ChummerCS.sln -t:Restore /p:Configuration=Debug /p:Platform=x86
+          /nologo /verbosity:minimal
+
+      - name: Run mutation tests
+        shell: pwsh
+        run: ./tools/ci/Mutation.ps1 -Base HEAD^1 -Shard ${{ strategy.job-index }}/${{ strategy.job-total }}
+
+      # Mutation.ps1 -FromReport reads the part from this name.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mutation-report-${{ strategy.job-index }}-of-${{ strategy.job-total }}
+          path: mutation/reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # - runs without all parts too: the summary then names the untested lines
+  # - always(): GitHub marks a timed-out part as cancelled, not as failed
+  mutation:
+    name: mutation tests
+    needs: mutants
+    if: always() && needs.mutants.result != 'skipped'
+    runs-on: ubuntu-latest
+
+    steps:
+      # The merge commit's first parent is the base branch: the diff needs it.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mutation-report-*
+          path: mutation-reports
+
+      - name: Check the report reader
+        shell: pwsh
+        run: ./tools/ci/Test-Mutation.ps1
+
+      # No part delivered: the download leaves no folder.
+      - name: Report mutation tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force mutation-reports | Out-Null
+          ./tools/ci/Mutation.ps1 -Base HEAD^1 -FromReport mutation-reports -Summary $env:GITHUB_STEP_SUMMARY

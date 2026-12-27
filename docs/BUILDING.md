@@ -522,13 +522,19 @@ dotnet test tests/Chummer.GoldenMaster.Tests/Chummer.GoldenMaster.Tests.csproj -
 ### Mutation tests
 
 Coverage says a changed line ran, not that a test checks what it does. The
-`mutation tests` job asks the second question for every pull request: it
-changes the added or modified lines in `Chummer/*.cs` one mutant at a time
-and runs the test classes the pull request adds or changes in
+`mutation tests` job asks the second question for every pull request with the
+label `mutation-tests`: it changes the added or modified lines in
+`Chummer/*.cs` one mutant at a time and runs the test classes the pull
+request adds or changes in
 `tests/Chummer.GoldenMaster.Tests`. A mutant that no test notices survives.
 Like diff coverage, the job only reports: survivors are a warning, and the
 job is not a required check.
 
+- **When it runs.** Setting the label starts the run, next to the CI run, and
+  every later push repeats it. The jobs are in
+  [`mutation.yml`](../.github/workflows/mutation.yml), not in `ci.yml`: a label
+  event there would restart the whole CI. Removing the label does not stop a
+  running one.
 - **Tool.** [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/introduction/)
   4.16, pinned in [`.config/dotnet-tools.json`](../.config/dotnet-tools.json).
   Version 5 does not run with the .NET 8 SDK.
@@ -546,8 +552,8 @@ job is not a required check.
 - **Parts.** Every mutant runs all the changed test classes, so a change next
   to a large class took longer than the job's 90 minutes. Eight `mutants` jobs
   share the changed lines, and `mutation tests` turns their reports into one
-  summary. The matrix in `ci.yml` is the only source of the count. A run of
-  changed lines is cut only after the closing brace of a member: a mutant that
+  summary. The matrix in `mutation.yml` is the only source of the count. A run
+  of changed lines is cut only after the closing brace of a member: a mutant that
   crosses a span would be lost. The cut goes by indentation, so in
   `SplitButton.cs`, which has no namespace, it can fall inside a member. One
   long member stays in one part. A part that hits the time limit has no report.
