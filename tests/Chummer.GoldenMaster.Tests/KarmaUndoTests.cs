@@ -279,8 +279,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, (form, character) => Assert.Empty(character.TechPrograms.Single().Options),
 			dialog => FormHost.Confirm<frmSelectProgramOption>(dialog,
 				() => Choose(dialog, "lstOptions", name))
-				|| FormHost.Confirm<frmSelectText>(dialog,
-					() => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test"));
+				|| EnterText(dialog));
 		}
 
 		// Without a form: there, unchecking the node unbinds as well.
@@ -506,7 +505,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(undo, result.DialogTitles.Last());
 		}
 
-		private static Character Of(Form form)
+		internal static Character Of(Form form)
 		{
 			return FormHost.ControlField<Character>(form, "_objCharacter");
 		}
@@ -556,6 +555,25 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.ControlField<ListBox>(form, "lstInitiation").Items.Cast<string>().ToArray();
 		}
 
+		internal static Quality AddQuality(Character character, string name,
+			QualitySource source = QualitySource.Selected, string text = "")
+		{
+			Quality quality = new Quality(character);
+			quality.Create(Data("qualities.xml", "/chummer/qualities/quality", name), character, source,
+				new TreeNode(), new List<Weapon>(), new List<TreeNode>(), text);
+			character.Qualities.Add(quality);
+			return quality;
+		}
+
+		internal static Spell AddSpell(Character character)
+		{
+			Spell spell = new Spell(character);
+			spell.Create(Data("spells.xml", "/chummer/spells/spell", "Manabolt"), character, new TreeNode(), "", false, false);
+			character.Spells.Clear();
+			character.Spells.Add(spell);
+			return spell;
+		}
+
 		internal static void AddMartialArt(Character character, int rating)
 		{
 			MartialArt art = new MartialArt(character);
@@ -593,6 +611,11 @@ namespace Chummer.GoldenMaster.Tests
 		internal static void Choose(Form dialog, string list, string name)
 		{
 			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = name;
+		}
+
+		internal static bool EnterText(Form dialog)
+		{
+			return FormHost.Confirm<frmSelectText>(dialog, () => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test");
 		}
 
 		internal static void Pick(Form dialog, string tree, string tag)

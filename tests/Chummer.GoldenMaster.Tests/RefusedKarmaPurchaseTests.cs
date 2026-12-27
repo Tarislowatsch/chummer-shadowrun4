@@ -122,15 +122,7 @@ namespace Chummer.GoldenMaster.Tests
 			Outcome outcome, Action<Form, Character, Before> check)
 		{
 			Quality old = null;
-			return Purchase(outcome, character =>
-			{
-				XmlNode data = XmlManager.Instance.Load("qualities.xml")
-					.SelectSingleNode("/chummer/qualities/quality[name = \"" + OldQuality + "\"]");
-				old = new Quality(character);
-				old.Create(data, character, QualitySource.Selected,
-					new TreeNode(), new List<Weapon>(), new List<TreeNode>());
-				character.Qualities.Add(old);
-			}, (form, character) =>
+			return Purchase(outcome, character => old = KarmaUndoTests.AddQuality(character, OldQuality), (form, character) =>
 			{
 				TreeView qualities = FormHost.ControlField<TreeView>(form, "treQualities");
 				qualities.SelectedNode = qualities.Nodes.Cast<TreeNode>()

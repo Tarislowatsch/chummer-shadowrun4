@@ -85,11 +85,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.Qualities.Clear();
 				character.Options.BPContact = contactCost;
 				character.Options.KarmaContact = contactCost;
-			}, dialog => FormHost.Confirm<frmSelectQuality>(dialog, () =>
-			{
-				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Negative";
-				FormHost.ControlField<ListBox>(dialog, "lstQualities").SelectedValue = "Combat Paralysis";
-			}));
+			}, dialog => KarmaPurchaseTests.PickQuality(dialog, "Combat Paralysis", "Negative"));
 
 			Assert.Equal(expected, seen + added);
 		}

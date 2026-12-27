@@ -50,7 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 				{
-					if (outcome == Outcome.Declined && Question == null || outcome == Outcome.NotEnoughKarma && Price == 0)
+					if (outcome == Outcome.Declined && Question == null || outcome == Outcome.NotEnoughKarma && Price <= 0)
 						continue;
 					string before = null;
 					bool undone = false;
@@ -123,25 +123,38 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
-		// The text it asked for stays as an improvement.
-		[Fact]
-		public void ADeclinedSpellLeavesItsBonusBehind()
+		// - the question names the text, the expense does not
+		// - declined, the text wrongly stays as an improvement
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void ASpellWithAText(bool bought)
 		{
 			const string name = "Corrode [Object]";
 			FormHost.Result result = FormHost.Shared.OpenChecked(Magician, (form, character) =>
 			{
+				int entries = character.ExpenseEntries.Count;
 				string[] before = Improvements(character);
 				FormHost.Click(form, "cmdAddSpell_Click");
-				Assert.Empty(character.Spells);
-				Assert.Equal(100, character.Karma);
 				Assert.Single(Improvements(character).Except(before), line => line.StartsWith("Spell|"));
+				if (bought)
+					Assert.Equal(Title("String_ExpenseLearnSpell") + " " + name, Expenses.Booked(character, entries,
+						ExpenseType.Karma, -SpellRate, character.Spells.Single().InternalId).Reason);
+				else
+				{
+					Assert.Empty(character.Spells);
+					Assert.Equal(entries, character.ExpenseEntries.Count);
+				}
+				Assert.Equal(bought ? 0 : SpellRate, character.Karma);
 			}, dialog => FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name)) || EnterText(dialog), character =>
 			{
+				SetRates(character.Options);
 				character.Spells.Clear();
 				character.Options.ConfirmKarmaExpense = true;
-				character.Karma = 100;
-			});
+				character.Karma = SpellRate;
+			}, new[] { bought ? FormHost.IDYES : FormHost.IDNO });
 			Assert.Equal(Title("MessageTitle_ConfirmKarmaExpense"), result.DialogTitles.Last());
+			AssertAsked(result, Text("Message_ConfirmKarmaExpenseSpend", name + " (Test)", SpellRate));
 		}
 
 		// The user names the price.
@@ -154,10 +167,7 @@ namespace Chummer.GoldenMaster.Tests
 				Price = 7,
 				Prepare = character =>
 				{
-					Spell spell = new Spell(character);
-					spell.Create(Data("spells.xml", "/chummer/spells/spell", "Manabolt"), character, new TreeNode(), "", false, false);
-					character.Spells.Clear();
-					character.Spells.Add(spell);
+					Spell spell = AddSpell(character);
 					name = spell.DisplayName;
 					id = spell.InternalId;
 				},
@@ -231,7 +241,7 @@ namespace Chummer.GoldenMaster.Tests
 				Buy = opened =>
 				{
 					form = opened;
-					TechProgram program = FormHost.ControlField<Character>(form, "_objCharacter").TechPrograms.Single();
+					TechProgram program = Of(form).TechPrograms.Single();
 					OpenAndPick(form, "treComplexForms", option ? program.Options.Single().InternalId : program.InternalId);
 					AssertTooltip(form, "cmdImproveComplexForm", rating + 1, tooltip);
 					FormHost.Click(form, "cmdImproveComplexForm_Click");
@@ -263,7 +273,7 @@ namespace Chummer.GoldenMaster.Tests
 				},
 				Buy = form =>
 				{
-					Pick(form, "treComplexForms", FormHost.ControlField<Character>(form, "_objCharacter").TechPrograms.Single().InternalId);
+					Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
 					FormHost.Click(form, "tsAddComplexFormOption_Click");
 				},
 				Choose = dialog => FormHost.Confirm<frmSelectProgramOption>(dialog, () => Choose(dialog, "lstOptions", "Optimization")),
@@ -390,13 +400,9 @@ namespace Chummer.GoldenMaster.Tests
 				Prepare = character =>
 				{
 					character.Options.ConfirmDelete = false;
-					id = AddQuality(character, name, source);
+					id = OnlyQuality(character, name, source);
 				},
-				Buy = form =>
-				{
-					Pick(form, "treQualities", id);
-					FormHost.Click(form, "cmdDeleteQuality_Click");
-				},
+				Buy = form => BuyOff(form, id),
 				Question = source == QualitySource.Selected ? Text("Message_ConfirmKarmaExpenseRemove", name, 5 * QualityRate) : null,
 				Reason = Title("String_ExpenseRemoveNegativeQuality") + " " + name,
 				Type = KarmaExpenseType.RemoveQuality,
@@ -406,11 +412,39 @@ namespace Chummer.GoldenMaster.Tests
 			}.Check();
 		}
 
+		// The text comes back without asking for it again.
+		[Fact]
+		public void AnUndoneBuyOffKeepsTheText()
+		{
+			const string name = "Allergy (Common, Mild)";
+			string id = null;
+			FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				BuyOff(form, id);
+				Assert.Empty(character.Qualities);
+				Assert.DoesNotContain(character.Improvements, entry => entry.SourceName == id);
+
+				UndoLastExpense(form, character);
+
+				Quality quality = character.Qualities.Single();
+				Assert.Equal(name + "/Dust", quality.Name + "/" + quality.Extra);
+				Assert.Single(character.Improvements, entry => entry.SourceName == quality.InternalId);
+			}, dialog => false, character =>
+			{
+				SetRates(character.Options);
+				character.Options.ConfirmKarmaExpense = false;
+				character.Karma = 10 * QualityRate;
+				id = OnlyQuality(character, name, QualitySource.Selected, "Dust");
+				Assert.Single(character.Improvements, entry => entry.SourceName == id);
+			}, new[] { FormHost.IDYES });
+		}
+
 		// - a swap has no undo
-		// - the price is the difference in BP
+		// - the price is the difference in BP: a cheaper positive quality pays out karma
 		// - the last row: the dialog wrongly offers the other kind too
 		[Theory]
 		[InlineData("Ambidextrous", "Toughness", "Positive", 5)]
+		[InlineData("Toughness", "Ambidextrous", "Positive", -5)]
 		[InlineData("Bad Luck", "Weak Immune System", "Negative", 15)]
 		[InlineData("Bad Luck", "Ambidextrous", "Positive", 25)]
 		public void AQualitySwap(string old, string name, string kind, int points)
@@ -419,7 +453,7 @@ namespace Chummer.GoldenMaster.Tests
 			new Purchase
 			{
 				Price = points * QualityRate,
-				Prepare = character => id = AddQuality(character, old, QualitySource.Selected),
+				Prepare = character => id = OnlyQuality(character, old),
 				Buy = form => Swap(form, id),
 				Choose = dialog => PickQuality(dialog, name, kind),
 				Choice = new[] { "Title_SelectQuality" },
@@ -447,7 +481,7 @@ namespace Chummer.GoldenMaster.Tests
 				SetRates(character.Options);
 				character.Options.ConfirmKarmaExpense = true;
 				character.Karma = 0;
-				id = AddQuality(character, "Weak Immune System", QualitySource.Selected);
+				id = OnlyQuality(character, "Weak Immune System");
 			});
 			Assert.Equal(new[] { Title("Title_SelectQuality") }, result.DialogTitles);
 		}
@@ -500,15 +534,17 @@ namespace Chummer.GoldenMaster.Tests
 			options.AlternateComplexFormCost = false;
 		}
 
-		// The only quality the character has.
-		private static string AddQuality(Character character, string name, QualitySource source)
+		private static string OnlyQuality(Character character, string name,
+			QualitySource source = QualitySource.Selected, string text = "")
 		{
-			Quality quality = new Quality(character);
-			quality.Create(Data("qualities.xml", "/chummer/qualities/quality", name), character, source,
-				new TreeNode(), new List<Weapon>(), new List<TreeNode>());
 			character.Qualities.Clear();
-			character.Qualities.Add(quality);
-			return quality.InternalId;
+			return AddQuality(character, name, source, text).InternalId;
+		}
+
+		private static void BuyOff(Form form, string id)
+		{
+			Pick(form, "treQualities", id);
+			FormHost.Click(form, "cmdDeleteQuality_Click");
 		}
 
 		private static void Swap(Form form, string id)
@@ -518,7 +554,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// The dialog opens with the category used last.
-		private static bool PickQuality(Form dialog, string name, string kind, bool free = false)
+		internal static bool PickQuality(Form dialog, string name, string kind, bool free = false)
 		{
 			return FormHost.Confirm<frmSelectQuality>(dialog, () =>
 			{
@@ -526,11 +562,6 @@ namespace Chummer.GoldenMaster.Tests
 				Choose(dialog, "lstQualities", name);
 				FormHost.ControlField<CheckBox>(dialog, "chkFree").Checked = free;
 			});
-		}
-
-		private static bool EnterText(Form dialog)
-		{
-			return FormHost.Confirm<frmSelectText>(dialog, () => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test");
 		}
 
 		// A tree on a tab nobody opened raises no AfterSelect.
