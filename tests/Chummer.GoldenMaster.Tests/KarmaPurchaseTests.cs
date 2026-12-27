@@ -97,11 +97,8 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void ADesignedSpell()
 		{
-			LearnSpell("tsCreateSpell_Click", "Homemade", "Title_CreateSpell", dialog => FormHost.Confirm<frmCreateSpell>(dialog, () =>
-			{
-				FormHost.ControlField<TextBox>(dialog, "txtName").Text = "Homemade";
-				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Health";
-			})).Check();
+			LearnSpell("tsCreateSpell_Click", "Homemade", "Title_CreateSpell",
+				dialog => DesignSpell(dialog, "Homemade")).Check();
 		}
 
 		private static Purchase LearnSpell(string handler, string name, string choice, Func<Form, bool> choose)

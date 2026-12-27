@@ -623,6 +623,16 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name));
 		}
 
+		// A health spell: a combat spell needs more choices.
+		internal static bool DesignSpell(Form dialog, string name)
+		{
+			return FormHost.Confirm<frmCreateSpell>(dialog, () =>
+			{
+				FormHost.ControlField<TextBox>(dialog, "txtName").Text = name;
+				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Health";
+			});
+		}
+
 		internal static void Pick(Form dialog, string tree, string tag)
 		{
 			FormHost.ControlField<TreeView>(dialog, tree).SelectedNode = Node(dialog, tree, tag);
