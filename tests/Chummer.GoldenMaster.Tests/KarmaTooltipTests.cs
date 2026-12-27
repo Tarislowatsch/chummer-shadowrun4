@@ -146,7 +146,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// A skill control's Load runs only once the user opens its tab.
-		private static string Tooltip(Control owner, string button)
+		internal static string Tooltip(Control owner, string button)
 		{
 			for (Control parent = owner; parent != null; parent = parent.Parent)
 			{
