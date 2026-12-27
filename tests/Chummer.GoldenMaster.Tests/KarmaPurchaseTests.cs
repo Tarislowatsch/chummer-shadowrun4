@@ -439,6 +439,29 @@ namespace Chummer.GoldenMaster.Tests
 			}.Check();
 		}
 
+		// Undoing an earned entry can leave the character with less than none.
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AFreeQualityNeedsNoKarma(bool swapped)
+		{
+			string id = null;
+			FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				if (swapped)
+					Swap(form, id);
+				else
+					FormHost.Click(form, "cmdAddQuality_Click");
+				Assert.Equal("Ambidextrous", QualityNames(character).Last());
+				Assert.Equal(-3, character.Karma);
+			}, dialog => PickQuality(dialog, "Ambidextrous", "Positive", !swapped), character =>
+			{
+				character.Options.ConfirmKarmaExpense = false;
+				character.Karma = -3;
+				id = OnlyQuality(character, "Toughness");
+			});
+		}
+
 		[Theory]
 		[InlineData("Ambidextrous", "Toughness", "Positive", "Beidhändigkeit", "Zähigkeit")]
 		[InlineData("Bad Luck", "Weak Immune System", "Negative", "Unglück", "Schwaches Immunsystem")]

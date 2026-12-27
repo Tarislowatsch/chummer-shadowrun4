@@ -19752,7 +19752,8 @@ namespace Chummer
 
 		private bool CanAfford(int intPrice)
 		{
-			if (intPrice <= _objCharacter.Karma)
+			// Undoing an entry can leave less than no Karma: what is free stays free.
+			if (intPrice <= 0 || intPrice <= _objCharacter.Karma)
 				return true;
 			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 			return false;

@@ -84,8 +84,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Log a purchase that an undo can take back.
+		/// Log a purchase.
 		/// </summary>
+		/// <param name="objUndo">Null: it cannot be undone.</param>
 		public static void Log(Character objCharacter, int intPrice, string strReason, ExpenseType objType, ExpenseUndo objUndo)
 		{
 			ExpenseLogEntry objExpense = new ExpenseLogEntry();
