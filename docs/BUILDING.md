@@ -544,7 +544,7 @@ job is not a required check.
   against the full suite a second time. A change to `Chummer/*.cs` without a
   changed test class is reported as having no tests.
 - **Parts.** Every mutant runs all the changed test classes, so a change next
-  to a large class took longer than the job's 90 minutes. Four `mutants` jobs
+  to a large class took longer than the job's 90 minutes. Eight `mutants` jobs
   share the changed lines, and `mutation tests` turns their reports into one
   summary. The matrix in `ci.yml` is the only source of the count. A run of
   changed lines is cut only after the closing brace of a member: a mutant that

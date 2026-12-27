@@ -11,26 +11,25 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class MagicKarmaTests
 	{
-		private const string Stacked = @"constructed\Thomas McAllister (stacked focus).chum";
-		// Different rates: a price read from the wrong option shows.
-		private const int GradeRate = 3;
-		private const int PowerFocusRate = 4;
-		private const int SustainingFocusRate = 5;
+		// None of these is a default or a rate of KarmaRaiseTests.
 		private const int MetamagicRate = 29;
 		private const int JoinRate = 31;
 		private const int LeaveRate = 37;
+		internal const int GradeRate = 41;
+		private const int PowerFocusRate = 43;
+		private const int SustainingFocusRate = 47;
 
 		// - a group and an ordeal take off 20 % each, rounded up
-		// - the tooltip names the price before and after the raise
+		// - the tooltip names the price before the raise, after it and after its undo
 		[Theory]
-		[InlineData(Magician, 0, false, false, 13, 16)]
-		[InlineData(Magician, 1, true, false, 13, 16)]
-		[InlineData(Magician, 1, false, true, 13, 16)]
-		[InlineData(Magician, 4, true, true, 15, 17)]
-		[InlineData(Technomancer, 0, false, false, 13, 16)]
-		[InlineData(Technomancer, 1, true, false, 13, 16)]
-		[InlineData(Technomancer, 1, false, true, 13, 16)]
-		[InlineData(Technomancer, 4, true, true, 15, 17)]
+		[InlineData(Magician, 0, false, false, 51, 92)]
+		[InlineData(Magician, 1, true, false, 74, 107)]
+		[InlineData(Magician, 1, false, true, 74, 107)]
+		[InlineData(Magician, 4, true, true, 129, 154)]
+		[InlineData(Technomancer, 0, false, false, 51, 92)]
+		[InlineData(Technomancer, 1, true, false, 74, 107)]
+		[InlineData(Technomancer, 1, false, true, 74, 107)]
+		[InlineData(Technomancer, 4, true, true, 129, 154)]
 		public void AGradeRaise(string fixture, int grade, bool group, bool ordeal, int price, int nextPrice)
 		{
 			string kind = fixture == Magician ? "InitiateGrade" : "SubmersionGrade";
@@ -48,21 +47,26 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Assert.Equal(grade + 1, KarmaUndoTests.Grade(character));
 					InitiationGrade added = character.InitiationGrades.Last();
-					Assert.Equal((grade + 1, group, ordeal, fixture == Technomancer), (added.Grade, added.Group, added.Ordeal, added.Technomancer));
+					Assert.Equal((grade + 1, group, ordeal, fixture == Technomancer),
+						(added.Grade, added.Group, added.Ordeal, added.Technomancer));
 					Assert.Equal(Title("String_Expense" + kind) + " " + grade + " -> " + (grade + 1), character.ExpenseEntries.Last().Reason);
 					Assert.Equal(Text("Tip_Improve" + kind, grade + 2, nextPrice), KarmaTooltipTests.Tooltip(form, "cmdImproveInitiation"));
-				}, character => Assert.Equal(grade, KarmaUndoTests.Grade(character)),
+				}, character =>
+				{
+					Assert.Equal(grade, KarmaUndoTests.Grade(character));
+					Assert.Equal(Text("Tip_Improve" + kind, grade + 1, price), KarmaTooltipTests.Tooltip(form, "cmdImproveInitiation"));
+				},
 				KarmaExpenseType.ImproveInitiateGrade, character => character.InitiationGrades.Last().InternalId);
 				if (outcome != Outcome.NotEnoughKarma)
-					Assert.Contains(Text("Message_ConfirmKarmaExpense", Title("String_" + kind), grade + 1, price), string.Join(" || ", result.DialogTexts));
+					AssertAsked(result, Text("Message_ConfirmKarmaExpense", Title("String_" + kind), grade + 1, price));
 			}
 		}
 
 		// With an attribute of 2, the second grade is the last.
 		[Theory]
-		[InlineData(Magician, "MessageTitle_CannotIncreaseInitiateGrade")]
-		[InlineData(Technomancer, "MessageTitle_CannotIncreaseSubmersionGrade")]
-		public void AGradeEndsAtTheAttribute(string fixture, string title)
+		[InlineData(Magician, "CannotIncreaseInitiateGrade")]
+		[InlineData(Technomancer, "CannotIncreaseSubmersionGrade")]
+		public void AGradeEndsAtTheAttribute(string fixture, string message)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
@@ -82,22 +86,8 @@ namespace Chummer.GoldenMaster.Tests
 				character.Karma = 100;
 			});
 
-			Assert.Equal(new[] { Title(title) }, result.DialogTitles);
-		}
-
-		// Creation adds up InitiationGrade.KarmaCost, the career rounds the discount first.
-		[Fact]
-		public void SomeGradesCostOneMoreInCreation()
-		{
-			Character character = new Character();
-			character.Options.KarmaInitiation = GradeRate;
-			var differing = from grade in Enumerable.Range(1, 20)
-				let created = new InitiationGrade(character) { Grade = grade, Group = true, Ordeal = true }.KarmaCost
-				let career = ((10 + grade * GradeRate) * 3 + 4) / 5
-				where created != career
-				select grade + ": " + created + " instead of " + career;
-
-			Assert.Equal(new[] { "5: 16 instead of 15", "10: 25 instead of 24", "15: 34 instead of 33", "20: 43 instead of 42" }, differing);
+			Assert.Equal(new[] { Title("MessageTitle_" + message) }, result.DialogTitles);
+			AssertAsked(result, Title("Message_" + message));
 		}
 
 		public enum Purchase { Free, NotEnoughKarma, Declined, Cancelled, Paid }
@@ -145,20 +135,22 @@ namespace Chummer.GoldenMaster.Tests
 					: purchase == Purchase.Declined ? new[] { question }
 					: purchase == Purchase.NotEnoughKarma ? new[] { question, Title("MessageTitle_NotEnoughKarma") }
 					: new[] { question, choice }, result.DialogTitles);
+				if (purchase != Purchase.Free)
+					AssertAsked(result, Text("Message_Additional" + kind, MetamagicRate));
 			}
 		}
 
-		// The paid one counts as the free one of grade 2: the next should cost nothing.
+		// Every grade brings a free one, whatever was paid for before.
 		[Theory]
 		[InlineData(Magician, "Quickening", "Masking")]
 		[InlineData(Technomancer, "System Upgrade", "Blur")]
-		public void APaidMetamagicUsesUpTheNextFreeOne(string fixture, string paid, string next)
+		public void APaidMetamagicLeavesTheNextFreeOne(string fixture, string paid, string next)
 		{
 			string name = paid;
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				FormHost.Click(form, "cmdAddMetamagic_Click");
-				Assert.False(character.Metamagics.Last().PaidWithKarma);
+				Assert.True(character.Metamagics.Last().PaidWithKarma);
 				FormHost.Click(form, "cmdImproveInitiation_Click");
 				Assert.Equal(2, KarmaUndoTests.Grade(character));
 				int karma = character.Karma;
@@ -167,7 +159,8 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddMetamagic_Click");
 
 				Assert.Equal(next, character.Metamagics.Last().Name);
-				Assert.Equal(karma - MetamagicRate, character.Karma);
+				Assert.False(character.Metamagics.Last().PaidWithKarma);
+				Assert.Equal(karma, character.Karma);
 			}, dialog => Learn(dialog, name), character =>
 			{
 				SetGrade(character, 1);
@@ -238,8 +231,8 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 			{
 				StackedFocus stack = null;
-				Bind(Stacked, outcome, 5 * SustainingFocusRate, () => Title("String_StackedFocus") + " " + stack.Name, character => stack = character.StackedFoci.Single(),
-					() => stack.InternalId, () => stack.Bonded);
+				Bind(KarmaUndoTests.Stacked, outcome, 5 * SustainingFocusRate, () => Title("String_StackedFocus") + " " + stack.Name,
+					character => stack = character.StackedFoci.Single(), () => stack.InternalId, () => stack.Bonded);
 			}
 		}
 
@@ -256,7 +249,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void MagLimitsTheBondedFoci(int[] forces, int stackAt, string refusal)
 		{
 			List<string> ids = null;
-			FormHost.Result result = FormHost.Shared.OpenChecked(Stacked, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaUndoTests.Stacked, (form, character) =>
 			{
 				foreach (string id in ids)
 					FocusNode(form, id).Checked = true;
@@ -279,6 +272,40 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Contains(Title(refusal), result.DialogTexts.Single());
 		}
 
+		// - using up a focus leaves its entry in the list
+		// - a bonded one must not stop the next, one never bonded stays unchecked
+		[Fact]
+		public void AFocusThatIsGone()
+		{
+			Gear bonded = null, unbonded = null, next = null;
+			FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				FocusNode(form, bonded.InternalId).Checked = true;
+				foreach (Gear focus in new[] { bonded, unbonded })
+				{
+					KarmaUndoTests.Pick(form, "treGear", focus.InternalId);
+					FormHost.Click(form, "cmdGearReduceQty_Click");
+					Assert.DoesNotContain(focus, character.Gear);
+				}
+
+				FocusNode(form, next.InternalId).Checked = true;
+				Assert.True(next.Bonded);
+				int karma = character.Karma;
+
+				FocusNode(form, unbonded.InternalId).Checked = true;
+				Assert.False(FocusNode(form, unbonded.InternalId).Checked);
+				Assert.Equal(karma, character.Karma);
+			}, dialog => false, character =>
+			{
+				ClearFoci(character);
+				character.Options.ConfirmKarmaExpense = false;
+				character.Karma = 1000;
+				bonded = KarmaUndoTests.AddFocus(character);
+				unbonded = KarmaUndoTests.AddFocus(character);
+				next = KarmaUndoTests.AddFocus(character);
+			}, new[] { FormHost.IDYES });
+		}
+
 		[Theory]
 		[InlineData(true, JoinRate, KarmaExpenseType.JoinGroup)]
 		[InlineData(false, LeaveRate, KarmaExpenseType.LeaveGroup)]
@@ -287,6 +314,7 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 			{
 				CheckBox member = null;
+				ToolStripStatusLabel karma = null;
 				FormHost.Result result = Spend(Magician, outcome, price, character =>
 				{
 					SetGroupRates(character);
@@ -294,18 +322,26 @@ namespace Chummer.GoldenMaster.Tests
 				}, form =>
 				{
 					member = FormHost.ControlField<CheckBox>(form, "chkJoinGroup");
+					karma = FormHost.ControlField<ToolStripStatusLabel>(form, "tssKarma");
 					member.Checked = join;
 				}, character =>
 				{
 					Assert.Equal(join, character.GroupMember);
+					Assert.Equal("0", karma.Text);
 					Assert.Equal(Title("String_Expense" + type), character.ExpenseEntries.Last().Reason);
 				}, character =>
 				{
 					Assert.Equal(!join, character.GroupMember);
 					Assert.Equal(!join, member.Checked);
+
+					// A refusal must not leave the box dead.
+					character.Options.ConfirmKarmaExpense = false;
+					character.Karma = price;
+					member.Checked = join;
+					Assert.Equal(join, character.GroupMember);
 				}, type, character => "");
 				if (outcome != Outcome.NotEnoughKarma)
-					Assert.Contains(Text("Message_ConfirmKarmaExpense" + type, price), string.Join(" || ", result.DialogTexts));
+					AssertAsked(result, Text("Message_ConfirmKarmaExpense" + type, price));
 			}
 		}
 
@@ -355,7 +391,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.False(FocusNode(form, id()).Checked);
 			}, KarmaExpenseType.BindFocus, character => id());
 			if (outcome != Outcome.NotEnoughKarma)
-				Assert.Contains(Text("Message_ConfirmKarmaExpenseFocus", price, shown()), string.Join(" || ", result.DialogTexts));
+				AssertAsked(result, Text("Message_ConfirmKarmaExpenseFocus", price, shown()));
 		}
 
 		private static void SetGrade(Character character, int grade)
@@ -374,8 +410,9 @@ namespace Chummer.GoldenMaster.Tests
 			new ImprovementManager(character).FollowGrade(magic);
 		}
 
-		// An attribute of 2, by its value alone. Spirits would be reported on opening.
-		private static void Weaken(Character character)
+		// - MAG or RES of 2, by its value alone
+		// - spirits above the new limit would be reported on opening
+		internal static void Weaken(Character character)
 		{
 			character.Improvements.Clear();
 			character.Spirits.Clear();
@@ -385,11 +422,11 @@ namespace Chummer.GoldenMaster.Tests
 			attribute.Value = 2;
 		}
 
-		private static void AddMetamagics(Character character, int count)
+		internal static void AddMetamagics(Character character, int unmarked, int paid = 0)
 		{
 			character.Metamagics.Clear();
-			for (int i = 0; i < count; i++)
-				character.Metamagics.Add(new Metamagic(character));
+			for (int i = 0; i < unmarked + paid; i++)
+				character.Metamagics.Add(new Metamagic(character) { PaidWithKarma = i >= unmarked });
 		}
 
 		private static bool Learn(Form dialog, string name)

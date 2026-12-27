@@ -1476,14 +1476,6 @@
 			<text>Möchten Sie wirklich Karma ausgeben um diese Gruppe zu verlassen?</text>
 		</string>
 		<string>
-			<key>Message_ConfirmKarmaExpenseJoinNetwork</key>
-			<text>Möchten Sie wirklich Karma ausgeben um diesem Netzwerk beizutreten?</text>
-		</string>
-		<string>
-			<key>Message_ConfirmKarmaExpenseLeaveNetwork</key>
-			<text>Möchten Sie wirklich Karma ausgeben um das Netzwerk zu verlassen?</text>
-		</string>
-		<string>
 			<key>MessageTitle_ConfirmKarmaExpense</key>
 			<text>Karma ausgeben</text>
 		</string>
@@ -1922,14 +1914,6 @@
 		<string>
 			<key>String_ExpenseLeaveGroup</key>
 			<text>Gruppe verlassen</text>
-		</string>
-		<string>
-			<key>String_ExpenseJoinNetwork</key>
-			<text>Netzwerk betreten</text>
-		</string>
-		<string>
-			<key>String_ExpenseLeaveNetwork</key>
-			<text>Netzwerk verlassen</text>
 		</string>
 		<string>
 			<key>String_CloningMachineNumber</key>

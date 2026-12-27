@@ -146,7 +146,7 @@ namespace Chummer
 			{
 				int intCost = 0;
 				foreach (Gear objFocus in _lstGear)
-					intCost += objFocus.Rating * _objCharacter.Options.KarmaFocus(objFocus.Name);
+					intCost += KarmaCost.Focus(_objCharacter.Options, objFocus);
 				return intCost;
 			}
 		}

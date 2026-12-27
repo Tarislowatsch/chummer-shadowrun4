@@ -6057,48 +6057,10 @@ namespace Chummer
 
 		private void cmdImproveInitiation_Click(object sender, EventArgs e)
 		{
-			if (_objCharacter.MAGEnabled)
-			{
-				// Make sure that the Initiate Grade is not attempting to go above the character's MAG Attribute.
-				if (!new InitiationLimit(_objCharacter).CanRaiseGrade)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotIncreaseInitiateGrade"), LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseInitiateGrade"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
+			if (!_objController.ConfirmGradeLimit())
+				return;
 
-				// Create the Initiate Grade object.
-				InitiationGrade objGrade = new InitiationGrade(_objCharacter);
-				objGrade.Create(_objCharacter.InitiateGrade + 1, _objCharacter.RESEnabled, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
-				_objCharacter.InitiationGrades.Add(objGrade);
-
-				// Set the character's Initiate Grade.
-				_objCharacter.InitiateGrade += 1;
-
-				_objImprovementManager.FollowGrade(blnMagic: true);
-
-				lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
-			}
-			else if (_objCharacter.RESEnabled)
-			{
-				// Make sure that the Initiate Grade is not attempting to go above the character's RES Attribute.
-				if (!new InitiationLimit(_objCharacter).CanRaiseGrade)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotIncreaseSubmersionGrade"), LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseSubmersionGrade"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-
-				// Create the Initiate Grade object.
-				InitiationGrade objGrade = new InitiationGrade(_objCharacter);
-				objGrade.Create(_objCharacter.SubmersionGrade + 1, _objCharacter.RESEnabled, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
-				_objCharacter.InitiationGrades.Add(objGrade);
-
-				// Set the character's Submersion Grade.
-				_objCharacter.SubmersionGrade += 1;
-
-				_objImprovementManager.FollowGrade(blnMagic: false);
-
-				lblInitiateGrade.Text = _objCharacter.SubmersionGrade.ToString();
-			}
+			InitiationGrade.AddNext(_objCharacter, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
 
 			UpdateInitiationGradeList();
 			UpdateCharacterInfo();

@@ -94,6 +94,13 @@ namespace Chummer.GoldenMaster.Tests
 			return character;
 		}
 
+		internal static Character SaveAndLoad(Character character, string path)
+		{
+			character.FileName = path;
+			character.Save();
+			return LoadFile(path, new RecordingMugshotStore());
+		}
+
 		internal static string PrintLoaded(Character character)
 		{
 			return CharacterPrint.ToXml(new[] { character });

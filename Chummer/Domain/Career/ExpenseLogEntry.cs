@@ -84,6 +84,17 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Log a purchase that an undo can take back.
+		/// </summary>
+		public static void Log(Character objCharacter, int intPrice, string strReason, ExpenseType objType, ExpenseUndo objUndo)
+		{
+			ExpenseLogEntry objExpense = new ExpenseLogEntry();
+			objExpense.Create(intPrice * -1, strReason, objType, DateTime.Now);
+			objExpense.Undo = objUndo;
+			objCharacter.ExpenseEntries.Add(objExpense);
+		}
+
+		/// <summary>
 		/// Save the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>

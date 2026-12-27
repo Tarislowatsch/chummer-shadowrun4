@@ -1678,14 +1678,6 @@
 			<text>Êtes-vous sûr de vouloir dépenser du Karma pour quitter un Groupe ?</text>
 		</string>
 		<string>
-			<key>Message_ConfirmKarmaExpenseJoinNetwork</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour joindre un Réseau ?</text>
-		</string>
-		<string>
-			<key>Message_ConfirmKarmaExpenseLeaveNetwork</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour quitter un Réseau ?</text>
-		</string>
-		<string>
 			<key>Message_ConfirmKarmaExpenseQuickeningMetamagic</key>
 			<text>Êtes-vous sûr de vouloir dépenser {0} Karma pour l'Activation de {1}?</text>
 		</string>
@@ -2204,14 +2196,6 @@
 		<string>
 			<key>String_ExpenseLeaveGroup</key>
 			<text>Groupe quitté</text>
-		</string>
-		<string>
-			<key>String_ExpenseJoinNetwork</key>
-			<text>Réseau rejoint</text>
-		</string>
-		<string>
-			<key>String_ExpenseLeaveNetwork</key>
-			<text>Réseau quitté</text>
 		</string>
 		<string>
 			<key>String_CloningMachineNumber</key>

@@ -17,7 +17,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int Karma = 200;
 		private const string Ungrouped = "Perception";
 		private const string Exotic = "Exotic Melee Weapon";
-		private const string Stacked = @"constructed\Thomas McAllister (stacked focus).chum";
+		internal const string Stacked = @"constructed\Thomas McAllister (stacked focus).chum";
 
 		// Two exotic skills of one name: only the specialization tells them apart.
 		[Theory]

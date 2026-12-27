@@ -43,6 +43,23 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Raise the character by one Initiate or Submersion Grade.
+		/// </summary>
+		public static InitiationGrade AddNext(Character objCharacter, bool blnGroup, bool blnOrdeal)
+		{
+			InitiationGrade objGrade = new InitiationGrade(objCharacter);
+			objGrade.Create(new InitiationLimit(objCharacter).Grade + 1, objCharacter.RESEnabled, blnGroup, blnOrdeal);
+			objCharacter.InitiationGrades.Add(objGrade);
+
+			if (objCharacter.MAGEnabled)
+				objCharacter.InitiateGrade++;
+			else
+				objCharacter.SubmersionGrade++;
+			new ImprovementManager(objCharacter).FollowGrade(objCharacter.MAGEnabled);
+			return objGrade;
+		}
+
+		/// <summary>
 		/// Save the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
@@ -160,21 +177,7 @@ namespace Chummer
 		{
 			get
 			{
-				int intCost = 0;
-				double dblCost = 10.0 + (_intGrade * _objOptions.KarmaInitiation);
-				double dblMultiplier = 1.0;
-				
-				// Discount for Group.
-				if (_blnGroup)
-					dblMultiplier -= 0.2;
-
-				// Discount for Ordeal.
-				if (_blnOrdeal)
-					dblMultiplier -= 0.2;
-
-				intCost = Convert.ToInt32(Math.Ceiling(dblCost * dblMultiplier));
-
-				return intCost;
+				return Chummer.KarmaCost.Grade(_objOptions, _intGrade, _blnGroup, _blnOrdeal);
 			}
 		}
 

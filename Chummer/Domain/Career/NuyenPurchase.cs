@@ -37,10 +37,7 @@ namespace Chummer
 
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateNuyen(objType, strObjectId, intQty);
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intPrice * -1, strReason, ExpenseType.Nuyen, DateTime.Now);
-			objExpense.Undo = objUndo;
-			objCharacter.ExpenseEntries.Add(objExpense);
+			ExpenseLogEntry.Log(objCharacter, intPrice, strReason, ExpenseType.Nuyen, objUndo);
 			objCharacter.Nuyen -= intPrice;
 			return true;
 		}

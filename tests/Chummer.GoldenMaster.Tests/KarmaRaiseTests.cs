@@ -61,28 +61,9 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(AttributeRaises))]
 		public void AnAttributeRaise(string fixture, string name, Setup setup, int next, int price)
 		{
-			string shortName = Title("String_Attribute" + name + "Short");
-			string reason = Title("String_ExpenseAttribute") + " " + shortName + " " + (next - 1) + " -> " + next;
-			string question = Title("Message_ConfirmKarmaExpense").Replace("{0}", shortName)
-				.Replace("{1}", next.ToString()).Replace("{2}", price.ToString());
-			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
-			{
-				int before = 0;
-				FormHost.Result result = Spend(fixture, outcome, price, character =>
-				{
-					Prepare(character, setup);
-					before = character.GetAttribute(name).Value;
-				}, form => FormHost.Click(form, "cmdImprove" + name + "_Click"),
-				character =>
-				{
-					Assert.Equal(before + 1, character.GetAttribute(name).Value);
-					Assert.Equal(reason, character.ExpenseEntries.Last().Reason);
-				},
-				character => Assert.Equal(before, character.GetAttribute(name).Value),
-				KarmaExpenseType.ImproveAttribute, name);
-				if (outcome != Outcome.NotEnoughKarma)
-					Assert.Contains(question, string.Join(" || ", result.DialogTexts));
-			}
+			AssertRaise(fixture, "Attribute", Title("String_Attribute" + name + "Short"), next, price,
+				character => Prepare(character, setup), form => FormHost.Click(form, "cmdImprove" + name + "_Click"),
+				character => character.GetAttribute(name).Value, KarmaExpenseType.ImproveAttribute, name);
 		}
 
 		// The magician's share of a mystic adept's MAG may grow with it.
@@ -169,12 +150,9 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(ActiveSkillRaises))]
 		public void AnActiveSkillRaise(string fixture, string name, Trait trait, int rating, int price)
 		{
-			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
-				Spend(fixture, outcome, price, character => Prepare(character, trait, name),
-					form => FormHost.Click(Active(form, name), "cmdImproveSkill_Click"),
-					character => Assert.Equal(rating + 1, Skill(character, name).Rating),
-					character => Assert.Equal(rating, Skill(character, name).Rating),
-					KarmaExpenseType.ImproveSkill, name);
+			AssertRaise(fixture, "ActiveSkill", name, rating + 1, price, character => Prepare(character, trait, name),
+				form => FormHost.Click(Active(form, name), "cmdImproveSkill_Click"),
+				character => Skill(character, name).Rating, KarmaExpenseType.ImproveSkill, name);
 		}
 
 		// - a grouped skill asks to break its group first
@@ -394,7 +372,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, new[] { FormHost.IDYES });
 
 			string question = Title("Message_BreakSkillGroup").Replace("{0}", "Electronics").Split('\n')[0];
-			Assert.Contains(question, string.Join(" || ", result.DialogTexts));
+			AssertAsked(result, question);
 			Assert.Equal(expected, ratings);
 		}
 
@@ -476,12 +454,9 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(KnowledgeSkillRaises))]
 		public void AKnowledgeSkillRaise(string name, Trait trait, int rating, int price)
 		{
-			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
-				Spend(Magician, outcome, price, character => Prepare(character, trait, name),
-					form => FormHost.Click(Knowledge(form, name), "cmdImproveSkill_Click"),
-					character => Assert.Equal(rating + 1, Skill(character, name).Rating),
-					character => Assert.Equal(rating, Skill(character, name).Rating),
-					KarmaExpenseType.ImproveSkill, name);
+			AssertRaise(Magician, "KnowledgeSkill", name, rating + 1, price, character => Prepare(character, trait, name),
+				form => FormHost.Click(Knowledge(form, name), "cmdImproveSkill_Click"),
+				character => Skill(character, name).Rating, KarmaExpenseType.ImproveSkill, name);
 		}
 
 		// - Adept Linguistics makes a new language free, without a confirmation
@@ -517,12 +492,23 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(Specializations))]
 		public void ASpecialization(string name, string old, bool knowledge)
 		{
+			string question = Title("Message_ConfirmKarmaExpenseSpecialization").Replace("{0}", "Astral")
+				.Replace("{1}", SpecializationRate.ToString());
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
-				Spend(Magician, outcome, SpecializationRate, character => Prepare(character, Setup.None),
+			{
+				FormHost.Result result = Spend(Magician, outcome, SpecializationRate, character => Prepare(character, Setup.None),
 					form => Specialize(knowledge ? Knowledge(form, name) : Active(form, name), "Astral"),
-					character => Assert.Equal("Astral", Skill(character, name).Specialization),
+					character =>
+					{
+						Assert.Equal("Astral", Skill(character, name).Specialization);
+						Assert.Equal(name + " " + Title("String_ExpenseSpecialization") + " -> Astral",
+							character.ExpenseEntries.Last().Reason);
+					},
 					character => Assert.Equal(old, Skill(character, name).Specialization),
 					KarmaExpenseType.SkillSpec, name);
+				if (outcome != Outcome.NotEnoughKarma)
+					AssertAsked(result, question);
+			}
 		}
 
 		public static readonly TheoryData<string, string, int, int> SkillGroupRaises = new TheoryData<string, string, int, int>
@@ -535,12 +521,33 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(SkillGroupRaises))]
 		public void ASkillGroupRaise(string fixture, string name, int rating, int price)
 		{
+			AssertRaise(fixture, "SkillGroup", name, rating + 1, price, character => Prepare(character, Setup.None),
+				form => FormHost.Click(GroupControl(form, name), "cmdImproveSkill_Click"),
+				character => Group(character, name).Rating, KarmaExpenseType.ImproveSkillGroup, name);
+		}
+
+		// The question and the log entry name what is raised, the entry both values.
+		private static void AssertRaise(string fixture, string kind, string shown, int next, int price,
+			Action<Character> prepare, Action<Form> raise, Func<Character, int> value, KarmaExpenseType type, string objectId)
+		{
+			string reason = Title("String_Expense" + kind) + " " + shown + " " + (next - 1) + " -> " + next;
+			string question = Title("Message_ConfirmKarmaExpense").Replace("{0}", shown)
+				.Replace("{1}", next.ToString()).Replace("{2}", price.ToString());
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
-				Spend(fixture, outcome, price, character => Prepare(character, Setup.None),
-					form => FormHost.Click(GroupControl(form, name), "cmdImproveSkill_Click"),
-					character => Assert.Equal(rating + 1, Group(character, name).Rating),
-					character => Assert.Equal(rating, Group(character, name).Rating),
-					KarmaExpenseType.ImproveSkillGroup, name);
+			{
+				int before = 0;
+				FormHost.Result result = Spend(fixture, outcome, price, character =>
+				{
+					prepare(character);
+					before = value(character);
+				}, raise, character =>
+				{
+					Assert.Equal(before + 1, value(character));
+					Assert.Equal(reason, character.ExpenseEntries.Last().Reason);
+				}, character => Assert.Equal(before, value(character)), type, objectId);
+				if (outcome != Outcome.NotEnoughKarma)
+					AssertAsked(result, question);
+			}
 		}
 
 		// - Accepted: the purchase is booked, then undone from the karma list
@@ -592,6 +599,11 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Equal(Asked(outcome, price, alsoAsked), result.DialogTitles);
 			return result;
+		}
+
+		internal static void AssertAsked(FormHost.Result result, string question)
+		{
+			Assert.Contains(question, string.Join(" || ", result.DialogTexts));
 		}
 
 		internal static void SetRates(CharacterOptions options)

@@ -1,7 +1,9 @@
-﻿namespace Chummer
+﻿using System;
+
+namespace Chummer
 {
 	/// <summary>
-	/// What the next raise of an attribute, skill or skill group costs in career mode.
+	/// What raises, grades and bonded foci cost in Karma.
 	/// </summary>
 	public sealed class KarmaCost
 	{
@@ -58,6 +60,28 @@
 			if (intRating == 0)
 				return objOptions.KarmaNewSkillGroup;
 			return (intRating + 1) * objOptions.KarmaImproveSkillGroup;
+		}
+
+		/// <summary>
+		/// The price of an Initiate or Submersion Grade.
+		/// </summary>
+		public static int Grade(CharacterOptions objOptions, int intGrade, bool blnGroup, bool blnOrdeal)
+		{
+			// In whole percent: 1.0 - 0.2 - 0.2 is slightly more than 0.6 and rounds up too far.
+			int intPercent = 100;
+			if (blnGroup)
+				intPercent -= 20;
+			if (blnOrdeal)
+				intPercent -= 20;
+			return Convert.ToInt32(Math.Ceiling((10 + intGrade * objOptions.KarmaInitiation) * intPercent / 100.0));
+		}
+
+		/// <summary>
+		/// The price of bonding a Focus.
+		/// </summary>
+		public static int Focus(CharacterOptions objOptions, Gear objFocus)
+		{
+			return objFocus.Rating * objOptions.KarmaFocus(objFocus.Name);
 		}
 
 		// The shown-value option applies to MAG and RES only, the metatype rule to all others.

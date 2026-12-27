@@ -154,8 +154,6 @@ namespace Chummer
 					chkJoinGroup.Checked = _objCharacter.GroupMember;
 					txtGroupName.Text = _objCharacter.GroupName;
 					txtGroupNotes.Text = _objCharacter.GroupNotes;
-					string strInitTip = LanguageManager.Instance.GetString("Tip_ImproveInitiateGrade").Replace("{0}", (_objCharacter.InitiateGrade + 1).ToString()).Replace("{1}", (10 + ((_objCharacter.InitiateGrade + 1) * _objOptions.KarmaInitiation)).ToString());
-					tipTooltip.SetToolTip(cmdImproveInitiation, strInitTip);
 				}
 				else
 				{
@@ -168,9 +166,8 @@ namespace Chummer
 					chkJoinGroup.Checked = _objCharacter.GroupMember;
 					txtGroupName.Text = _objCharacter.GroupName;
 					txtGroupNotes.Text = _objCharacter.GroupNotes;
-					string strInitTip = LanguageManager.Instance.GetString("Tip_ImproveSubmersionGrade").Replace("{0}", (_objCharacter.SubmersionGrade + 1).ToString()).Replace("{1}", (10 + ((_objCharacter.SubmersionGrade + 1) * _objOptions.KarmaInitiation)).ToString());
-					tipTooltip.SetToolTip(cmdImproveInitiation, strInitTip);
 				}
+				ShowGradePrice();
 			}
 
 			// If the character has a mugshot, decode it and put it in the PictureBox.
@@ -3651,26 +3648,13 @@ namespace Chummer
 		{
 			KarmaCost objCost = new KarmaCost(_objCharacter);
 			int intKarmaCost = objCost.Attribute(strAttribute);
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
 
 			int intFromValue = objCost.AttributeValue(strAttribute);
 			string strName = LanguageManager.Instance.GetString("String_Attribute" + strAttribute + "Short");
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strName).Replace("{1}", (intFromValue + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strName).Replace("{1}", (intFromValue + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 				return;
 
-			// Create the Karma expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseAttribute") + " " + strName + " " + intFromValue.ToString() + " -> " + (intFromValue + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Karma -= intKarmaCost;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveAttribute, strAttribute);
-			objExpense.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAttribute") + " " + strName + " " + intFromValue.ToString() + " -> " + (intFromValue + 1).ToString(), KarmaExpenseType.ImproveAttribute, strAttribute);
 
 			_objCharacter.GetAttribute(strAttribute).Value += 1;
 			if (strAttribute == "MAG")
@@ -3737,30 +3721,16 @@ namespace Chummer
 			SkillControl objSkillControl = (SkillControl)sender;
 
 			int intKarmaCost = new KarmaCost(_objCharacter).Skill(objSkillControl.SkillObject);
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
 
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 				return;
 
 			if (!ConfirmBreakSkillGroup(objSkillControl))
 				return;
 			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
 
-			// Create the Karma Expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseActiveSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, KarmaUndo.SkillId(objSkillControl.SkillObject));
+			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseActiveSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), KarmaExpenseType.ImproveSkill, KarmaUndo.SkillId(objSkillControl.SkillObject));
 			objUndo.Knowledge = false;
-			objExpense.Undo = objUndo;
-
-			_objCharacter.Karma -= intKarmaCost;
 
 			objSkillControl.SkillRating += 1;
 
@@ -3802,11 +3772,8 @@ namespace Chummer
 			SkillControl objSkillControl = (SkillControl)sender;
 
 			int intKarmaCost = new KarmaCost(_objCharacter).Skill(objSkillControl.SkillObject);
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!CanAfford(intKarmaCost))
 				return;
-			}
 
 			if (intKarmaCost > 0)
 			{
@@ -3814,17 +3781,8 @@ namespace Chummer
 					return;
 			}
 
-			// Create the Karma Expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseKnowledgeSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, objSkillControl.SkillName);
+			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseKnowledgeSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), KarmaExpenseType.ImproveSkill, objSkillControl.SkillName);
 			objUndo.Knowledge = true;
-			objExpense.Undo = objUndo;
-
-			_objCharacter.Karma -= intKarmaCost;
 
 			objSkillControl.SkillRating += 1;
 
@@ -3844,22 +3802,7 @@ namespace Chummer
 
 			int intKarmaCost = KarmaCost.Specialization(_objOptions);
 
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				objSkillControl.SkillSpec = objSkillControl.OldSpecialization;
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				_blnSkipRefresh = false;
-				return;
-			}
-
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpecialization").Replace("{0}", objSkillControl.SkillSpec).Replace("{1}", intKarmaCost.ToString())))
-			{
-				objSkillControl.SkillSpec = objSkillControl.OldSpecialization;
-				_blnSkipRefresh = false;
-				return;
-			}
-
-			if (!ConfirmBreakSkillGroup(objSkillControl))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpecialization").Replace("{0}", objSkillControl.SkillSpec).Replace("{1}", intKarmaCost.ToString())) || !ConfirmBreakSkillGroup(objSkillControl))
 			{
 				objSkillControl.SkillSpec = objSkillControl.OldSpecialization;
 				_blnSkipRefresh = false;
@@ -3867,18 +3810,9 @@ namespace Chummer
 			}
 			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
 
-			// Create the Karma Expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, objSkillControl.SkillObject.DisplayName + " " + LanguageManager.Instance.GetString("String_ExpenseSpecialization") + " -> " + objSkillControl.SkillSpec, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
+			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, objSkillControl.SkillObject.DisplayName + " " + LanguageManager.Instance.GetString("String_ExpenseSpecialization") + " -> " + objSkillControl.SkillSpec, KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
 			objUndo.Extra = objSkillControl.OldSpecialization;
 			objUndo.Knowledge = objSkillControl.KnowledgeSkill;
-			objExpense.Undo = objUndo;
-
-			_objCharacter.Karma -= intKarmaCost;
 
 			SkillGroupRules.Regroup(_objCharacter);
 			ShowSkillGroups();
@@ -3926,25 +3860,10 @@ namespace Chummer
 
 			int intKarmaCost = KarmaCost.SkillGroup(_objOptions, objGroupControl.GroupRating);
 
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objGroupControl.SkillGroupObject.DisplayName).Replace("{1}", (objGroupControl.GroupRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objGroupControl.SkillGroupObject.DisplayName).Replace("{1}", (objGroupControl.GroupRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 				return;
 
-			// Create the Karma Expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseSkillGroup") + " " + objGroupControl.SkillGroupObject.DisplayName + " " + objGroupControl.GroupRating.ToString() + " -> " + (objGroupControl.GroupRating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveSkillGroup, objGroupControl.GroupName);
-			objExpense.Undo = objUndo;
-
-			_objCharacter.Karma -= intKarmaCost;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseSkillGroup") + " " + objGroupControl.SkillGroupObject.DisplayName + " " + objGroupControl.GroupRating.ToString() + " -> " + (objGroupControl.GroupRating + 1).ToString(), KarmaExpenseType.ImproveSkillGroup, objGroupControl.GroupName);
 
 			objGroupControl.GroupRating += 1;
 
@@ -5567,22 +5486,11 @@ namespace Chummer
 			if (objMetamagic.InternalId == Guid.Empty.ToString())
 				return;
 
+			objMetamagic.PaidWithKarma = blnPayWithKarma;
 			_objCharacter.Metamagics.Add(objMetamagic);
 
 			if (blnPayWithKarma)
-			{
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objEntry = new ExpenseLogEntry();
-				objEntry.Create(_objOptions.KarmaMetamagic * -1, strType + " " + frmPickMetamagic.SelectedMetamagic, ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objEntry);
-
-				ExpenseUndo objUndo = new ExpenseUndo();
-				objUndo.CreateKarma(KarmaExpenseType.AddMetamagic, objMetamagic.InternalId);
-				objEntry.Undo = objUndo;
-
-				// Adjust the character's Karma total.
-				_objCharacter.Karma -= _objOptions.KarmaMetamagic;
-			}
+				KarmaPurchase.Book(_objCharacter, _objOptions.KarmaMetamagic, strType + " " + strMetamagic, KarmaExpenseType.AddMetamagic, objMetamagic.InternalId);
 
 			treMetamagic.Nodes.Add(objNode);
 
@@ -10443,6 +10351,7 @@ namespace Chummer
 					break;
 				case KarmaExpenseType.ImproveInitiateGrade:
 					UpdateInitiationGradeList();
+					ShowGradePrice();
 					break;
 				case KarmaExpenseType.ImproveMartialArt:
 					MartialArt objMartialArt = _objFunctions.FindMartialArt(objUndo.ObjectId, _objCharacter.MartialArts);
@@ -14668,333 +14577,88 @@ namespace Chummer
 				return;
 			}
 
-			// Locate the Focus that is being touched.
-			Gear objSelectedFocus = new Gear(_objCharacter);
-			objSelectedFocus = _objFunctions.FindGear(e.Node.Tag.ToString(), _objCharacter.Gear);
+			e.Cancel = !BindFocus(e.Node);
+		}
 
-			// Set the Focus count to 1 and get its current Rating (Force). This number isn't used in the following loops because it isn't yet checked or unchecked.
-			int intFociCount = 1;
-			int intFociTotal = 0;
+		// False if the limits, the Karma or the user are against it.
+		private bool BindFocus(TreeNode objFocusNode)
+		{
+			if (!FindFocus(objFocusNode, out _, out int intPrice, out string strName))
+				return false;
 
-			if (objSelectedFocus != null)
-				intFociTotal = objSelectedFocus.Rating;
-			else
+			// The limits count this Focus along with the bonded ones.
+			List<TreeNode> lstBonded = treFoci.Nodes.Cast<TreeNode>().Where(objNode => objNode.Checked).ToList();
+			lstBonded.Add(objFocusNode);
+			string strLimit = "";
+			if (lstBonded.Sum(objNode => FindFocus(objNode, out int intForce, out _, out _) ? intForce : 0) > _objCharacter.MAG.TotalValue * 5)
+				strLimit = LanguageManager.Instance.GetString("Message_FocusMaximumForce");
+			else if (lstBonded.Count > _objCharacter.MAG.TotalValue)
+				strLimit = LanguageManager.Instance.GetString("Message_FocusMaximumNumber");
+			if (strLimit != "")
 			{
-				// This is a Stacked Focus.
-				StackedFocus objStack = new StackedFocus(_objCharacter);
-				foreach (StackedFocus objCharacterFocus in _objCharacter.StackedFoci)
-				{
-					if (e.Node.Tag.ToString() == objCharacterFocus.InternalId)
-					{
-						objStack = objCharacterFocus;
-						break;
-					}
-				}
-				intFociTotal = objStack.TotalForce;
+				MessageBox.Show(strLimit, LanguageManager.Instance.GetString("MessageTitle_FocusMaximum"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				return false;
 			}
 
-			// Run through the list of items. Count the number of Foci the character would have bonded including this one, plus the total Force of all checked Foci.
-			foreach (TreeNode objNode in treFoci.Nodes)
-			{
-				if (objNode.Checked)
-				{
-					intFociCount++;
-					foreach (Gear objCharacterFocus in _objCharacter.Gear)
-					{
-						if (objNode.Tag.ToString() == objCharacterFocus.InternalId)
-						{
-							intFociTotal += objCharacterFocus.Rating;
-							break;
-						}
-					}
+			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseFocus").Replace("{0}", intPrice.ToString()).Replace("{1}", strName)))
+				return false;
 
-					foreach (StackedFocus objStack in _objCharacter.StackedFoci)
-					{
-						if (objNode.Tag.ToString() == objStack.InternalId)
-						{
-							intFociTotal += objStack.TotalForce;
-							break;
-						}
-					}
-				}
-			}
-
-			if (intFociTotal > _objCharacter.MAG.TotalValue * 5)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_FocusMaximumForce"), LanguageManager.Instance.GetString("MessageTitle_FocusMaximum"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				e.Cancel = true;
-				return;
-			}
-
-			if (intFociCount > _objCharacter.MAG.TotalValue)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_FocusMaximumNumber"), LanguageManager.Instance.GetString("MessageTitle_FocusMaximum"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				e.Cancel = true;
-				return;
-			}
-
-			// If we've made it this far, everything is okay, so create a Karma Expense for the newly-bound Focus.
-			bool blnFound = false;
-			// Locate the Gear for the Focus.
-			Gear objFocus = new Gear(_objCharacter);
-			foreach (Gear objGear in _objCharacter.Gear)
-			{
-				if (objGear.InternalId == e.Node.Tag.ToString())
-				{
-					objFocus = objGear;
-					blnFound = true;
-					break;
-				}
-			}
-
-			if (blnFound)
-			{
-				// Determine how much Karma the Focus will cost to bind.
-				string strFocusName = objFocus.Name;
-				if (objFocus.Extra != "")
-					strFocusName += " (" + objFocus.Extra + ")";
-				int intPosition = strFocusName.IndexOf("(");
-				if (intPosition > -1)
-					strFocusName = strFocusName.Substring(0, intPosition - 1);
-				int intKarmaMultiplier = 0;
-				switch (strFocusName)
-				{
-					case "Symbolic Link Focus":
-						intKarmaMultiplier = _objOptions.KarmaSymbolicLinkFocus;
-						break;
-					case "Sustaining Focus":
-						intKarmaMultiplier = _objOptions.KarmaSustainingFocus;
-						break;
-					case "Counterspelling Focus":
-						intKarmaMultiplier = _objOptions.KarmaCounterspellingFocus;
-						break;
-					case "Banishing Focus":
-						intKarmaMultiplier = _objOptions.KarmaBanishingFocus;
-						break;
-					case "Binding Focus":
-						intKarmaMultiplier = _objOptions.KarmaBindingFocus;
-						break;
-					case "Weapon Focus":
-						intKarmaMultiplier = _objOptions.KarmaWeaponFocus;
-						break;
-					case "Spellcasting Focus":
-						intKarmaMultiplier = _objOptions.KarmaSpellcastingFocus;
-						break;
-					case "Summoning Focus":
-						intKarmaMultiplier = _objOptions.KarmaSummoningFocus;
-						break;
-					case "Anchoring Focus":
-						intKarmaMultiplier = _objOptions.KarmaAnchoringFocus;
-						break;
-					case "Centering Focus":
-						intKarmaMultiplier = _objOptions.KarmaCenteringFocus;
-						break;
-					case "Masking Focus":
-						intKarmaMultiplier = _objOptions.KarmaMaskingFocus;
-						break;
-					case "Shielding Focus":
-						intKarmaMultiplier = _objOptions.KarmaShieldingFocus;
-						break;
-					case "Power Focus":
-						intKarmaMultiplier = _objOptions.KarmaPowerFocus;
-						break;
-					case "Divining Focus":
-						intKarmaMultiplier = _objOptions.KarmaDiviningFocus;
-						break;
-					case "Dowsing Focus":
-						intKarmaMultiplier = _objOptions.KarmaDowsingFocus;
-						break;
-					case "Infusion Focus":
-						intKarmaMultiplier = _objOptions.KarmaInfusionFocus;
-						break;
-					default:
-						intKarmaMultiplier = 1;
-						break;
-				}
-
-				int intKarmaExpense = objFocus.Rating * intKarmaMultiplier;
-				if (intKarmaExpense > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					e.Cancel = true;
-					return;
-				}
-
-				if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseFocus").Replace("{0}", intKarmaExpense.ToString()).Replace("{1}", objFocus.DisplayNameShort)))
-				{
-					e.Cancel = true;
-					return;
-				}
-
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intKarmaExpense * -1, LanguageManager.Instance.GetString("String_ExpenseBound") + " " + objFocus.DisplayNameShort, ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Karma -= intKarmaExpense;
-
-				ExpenseUndo objUndo = new ExpenseUndo();
-				objUndo.CreateKarma(KarmaExpenseType.BindFocus, objFocus.InternalId);
-				objExpense.Undo = objUndo;
-			}
-			else
-			{
-				// The Focus was not found in Gear, so this is a Stacked Focus.
-				StackedFocus objStack = new StackedFocus(_objCharacter);
-				foreach (StackedFocus objCharacterStack in _objCharacter.StackedFoci)
-				{
-					if (objCharacterStack.InternalId == e.Node.Tag.ToString())
-					{
-						objStack = objCharacterStack;
-						break;
-					}
-				}
-
-				int intKarmaExpense = objStack.BindingCost;
-				if (intKarmaExpense > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					e.Cancel = true;
-					return;
-				}
-
-				if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseFocus").Replace("{0}", intKarmaExpense.ToString()).Replace("{1}", LanguageManager.Instance.GetString("String_StackedFocus") + " " + objStack.Name)))
-				{
-					e.Cancel = true;
-					return;
-				}
-
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intKarmaExpense * -1, LanguageManager.Instance.GetString("String_ExpenseBound") + " " + LanguageManager.Instance.GetString("String_StackedFocus") + " " + objStack.Name, ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Karma -= intKarmaExpense;
-
-				ExpenseUndo objUndo = new ExpenseUndo();
-				objUndo.CreateKarma(KarmaExpenseType.BindFocus, objStack.InternalId);
-				objExpense.Undo = objUndo;
-			}
-
+			KarmaPurchase.Book(_objCharacter, intPrice, LanguageManager.Instance.GetString("String_ExpenseBound") + " " + strName, KarmaExpenseType.BindFocus, objFocusNode.Tag.ToString());
 			UpdateCharacterInfo();
+			return true;
+		}
+
+		// False for an entry whose Focus is gone: not every change of the Gear renews the list.
+		private bool FindFocus(TreeNode objFocusNode, out int intForce, out int intPrice, out string strName)
+		{
+			string strId = objFocusNode.Tag.ToString();
+			Gear objFocus = _objCharacter.Gear.Find(objGear => objGear.InternalId == strId);
+			StackedFocus objStack = _objCharacter.StackedFoci.Find(objStacked => objStacked.InternalId == strId);
+			intForce = 0;
+			intPrice = 0;
+			strName = "";
+			if (objFocus != null)
+			{
+				intForce = objFocus.Rating;
+				intPrice = KarmaCost.Focus(_objOptions, objFocus);
+				strName = objFocus.DisplayNameShort;
+			}
+			else if (objStack != null)
+			{
+				intForce = objStack.TotalForce;
+				intPrice = objStack.BindingCost;
+				strName = LanguageManager.Instance.GetString("String_StackedFocus") + " " + objStack.Name;
+			}
+			return objFocus != null || objStack != null;
 		}
 
 		private void cmdImproveInitiation_Click(object sender, EventArgs e)
 		{
-			if (_objCharacter.MAGEnabled)
-			{
-				// Make sure that the Initiate Grade is not attempting to go above the character's MAG Attribute.
-				if (_objCharacter.InitiateGrade + 1 > _objCharacter.MAG.TotalValue)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotIncreaseInitiateGrade"), LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseInitiateGrade"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
+			if (!_objController.ConfirmGradeLimit())
+				return;
 
-				// Make sure the character has enough Karma.
-				double dblMultiplier = 1.0;
-				if (chkInitiationGroup.Checked)
-					dblMultiplier -= 0.2;
-				if (chkInitiationOrdeal.Checked)
-					dblMultiplier -= 0.2;
-				dblMultiplier = Math.Round(dblMultiplier, 2);
+			int intNext = new InitiationLimit(_objCharacter).Grade + 1;
+			int intPrice = KarmaCost.Grade(_objOptions, intNext, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
+			string strGrade = _objCharacter.MAGEnabled ? LanguageManager.Instance.GetString("String_InitiateGrade") : LanguageManager.Instance.GetString("String_SubmersionGrade");
+			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strGrade).Replace("{1}", intNext.ToString()).Replace("{2}", intPrice.ToString())))
+				return;
 
-				int intKarmaExpense = Convert.ToInt32(Math.Ceiling(Convert.ToDouble((10 + ((_objCharacter.InitiateGrade + 1) * _objOptions.KarmaInitiation)), GlobalOptions.Instance.CultureInfo) * dblMultiplier));
+			KarmaPurchase.RaiseGrade(_objCharacter, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
 
-				if (intKarmaExpense > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-
-				if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", LanguageManager.Instance.GetString("String_InitiateGrade")).Replace("{1}", (_objCharacter.InitiateGrade + 1).ToString()).Replace("{2}", intKarmaExpense.ToString())))
-					return;
-
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intKarmaExpense * -1, LanguageManager.Instance.GetString("String_ExpenseInitiateGrade") + " " + _objCharacter.InitiateGrade.ToString() + " -> " + (_objCharacter.InitiateGrade + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Karma -= intKarmaExpense;
-
-				// Create the Initiate Grade object.
-				InitiationGrade objGrade = new InitiationGrade(_objCharacter);
-				objGrade.Create(_objCharacter.InitiateGrade + 1, _objCharacter.RESEnabled, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
-				_objCharacter.InitiationGrades.Add(objGrade);
-
-				ExpenseUndo objUndo = new ExpenseUndo();
-				objUndo.CreateKarma(KarmaExpenseType.ImproveInitiateGrade, objGrade.InternalId);
-				objExpense.Undo = objUndo;
-
-				// Set the character's Initiate Grade.
-				_objCharacter.InitiateGrade += 1;
-
-				_objImprovementManager.FollowGrade(blnMagic: true);
-
-				lblInitiateGrade.Text = _objCharacter.InitiateGrade.ToString();
-
-				int intAmount = Convert.ToInt32(Math.Ceiling(Convert.ToDouble((10 + ((_objCharacter.InitiateGrade + 1) * _objOptions.KarmaInitiation)), GlobalOptions.Instance.CultureInfo) * dblMultiplier));
-
-				string strInitTip = LanguageManager.Instance.GetString("Tip_ImproveInitiateGrade").Replace("{0}", (_objCharacter.InitiateGrade + 1).ToString()).Replace("{1}", intAmount.ToString());
-				tipTooltip.SetToolTip(cmdImproveInitiation, strInitTip);
-			}
-			else if (_objCharacter.RESEnabled)
-			{
-				// Make sure that the Initiate Grade is not attempting to go above the character's RES Attribute.
-				if (_objCharacter.SubmersionGrade + 1 > _objCharacter.RES.TotalValue)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotIncreaseSubmersionGrade"), LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseSubmersionGrade"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-
-				// Make sure the character has enough Karma.
-				double dblMultiplier = 1.0;
-				if (chkInitiationGroup.Checked)
-					dblMultiplier -= 0.2;
-				if (chkInitiationOrdeal.Checked)
-					dblMultiplier -= 0.2;
-				dblMultiplier = Math.Round(dblMultiplier, 2);
-
-				int intKarmaExpense = Convert.ToInt32(Math.Ceiling(Convert.ToDouble((10 + ((_objCharacter.SubmersionGrade + 1) * _objOptions.KarmaInitiation)), GlobalOptions.Instance.CultureInfo) * dblMultiplier));
-
-				if (intKarmaExpense > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-
-				if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", LanguageManager.Instance.GetString("String_SubmersionGrade")).Replace("{1}", (_objCharacter.SubmersionGrade + 1).ToString()).Replace("{2}", intKarmaExpense.ToString())))
-					return;
-
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intKarmaExpense * -1, LanguageManager.Instance.GetString("String_ExpenseSubmersionGrade") + " " + _objCharacter.SubmersionGrade.ToString() + " -> " + (_objCharacter.SubmersionGrade + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Karma -= intKarmaExpense;
-
-				// Create the Initiate Grade object.
-				InitiationGrade objGrade = new InitiationGrade(_objCharacter);
-				objGrade.Create(_objCharacter.SubmersionGrade + 1, _objCharacter.RESEnabled, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
-				_objCharacter.InitiationGrades.Add(objGrade);
-
-				ExpenseUndo objUndo = new ExpenseUndo();
-				objUndo.CreateKarma(KarmaExpenseType.ImproveInitiateGrade, objGrade.InternalId);
-				objExpense.Undo = objUndo;
-
-				// Set the character's Submersion Grade.
-				_objCharacter.SubmersionGrade += 1;
-
-				_objImprovementManager.FollowGrade(blnMagic: false);
-
-				lblInitiateGrade.Text = _objCharacter.SubmersionGrade.ToString();
-
-				int intAmount = Convert.ToInt32(Math.Ceiling(Convert.ToDouble((10 + ((_objCharacter.SubmersionGrade + 1) * _objOptions.KarmaInitiation)), GlobalOptions.Instance.CultureInfo) * dblMultiplier));
-
-				string strInitTip = LanguageManager.Instance.GetString("Tip_ImproveSubmersionGrade").Replace("{0}", (_objCharacter.SubmersionGrade + 1).ToString()).Replace("{1}", intAmount.ToString());
-				tipTooltip.SetToolTip(cmdImproveInitiation, strInitTip);
-			}
-
+			ShowGradePrice();
 			UpdateInitiationGradeList();
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
+
+		private void ShowGradePrice()
+		{
+			int intNext = new InitiationLimit(_objCharacter).Grade + 1;
+			int intPrice = KarmaCost.Grade(_objOptions, intNext, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
+			string strTip = _objCharacter.MAGEnabled ? LanguageManager.Instance.GetString("Tip_ImproveInitiateGrade") : LanguageManager.Instance.GetString("Tip_ImproveSubmersionGrade");
+			tipTooltip.SetToolTip(cmdImproveInitiation, strTip.Replace("{0}", intNext.ToString()).Replace("{1}", intPrice.ToString()));
 		}
 
 		private void cboTradition_SelectedIndexChanged(object sender, EventArgs e)
@@ -15084,50 +14748,12 @@ namespace Chummer
 		#region Additional Initiation Tab Control Events
 		private void chkInitiationGroup_CheckedChanged(object sender, EventArgs e)
 		{
-			double dblMultiplier = 1.0;
-			if (chkInitiationGroup.Checked)
-				dblMultiplier -= 0.2;
-			if (chkInitiationOrdeal.Checked)
-				dblMultiplier -= 0.2;
-			dblMultiplier = Math.Round(dblMultiplier, 2);
-
-			int intAmount = 0;
-			if (_objCharacter.MAGEnabled)
-				intAmount = Convert.ToInt32(Math.Ceiling(Convert.ToDouble((10 + ((_objCharacter.InitiateGrade + 1) * _objOptions.KarmaInitiation)), GlobalOptions.Instance.CultureInfo) * dblMultiplier));
-			else
-				intAmount = Convert.ToInt32(Math.Ceiling(Convert.ToDouble((10 + ((_objCharacter.SubmersionGrade + 1) * _objOptions.KarmaInitiation)), GlobalOptions.Instance.CultureInfo) * dblMultiplier));
-
-			string strInitTip = "";
-			if (_objCharacter.MAGEnabled)
-				strInitTip = LanguageManager.Instance.GetString("Tip_ImproveInitiateGrade").Replace("{0}", (_objCharacter.InitiateGrade + 1).ToString()).Replace("{1}", intAmount.ToString());
-			else
-				strInitTip = LanguageManager.Instance.GetString("Tip_ImproveSubmersionGrade").Replace("{0}", (_objCharacter.SubmersionGrade + 1).ToString()).Replace("{1}", intAmount.ToString());
-
-			tipTooltip.SetToolTip(cmdImproveInitiation, strInitTip);
+			ShowGradePrice();
 		}
 
 		private void chkInitiationOrdeal_CheckedChanged(object sender, EventArgs e)
 		{
-			double dblMultiplier = 1.0;
-			if (chkInitiationGroup.Checked)
-				dblMultiplier -= 0.2;
-			if (chkInitiationOrdeal.Checked)
-				dblMultiplier -= 0.2;
-			dblMultiplier = Math.Round(dblMultiplier, 2);
-
-			int intAmount = 0;
-			if (_objCharacter.MAGEnabled)
-				intAmount = Convert.ToInt32(Math.Ceiling(Convert.ToDouble((10 + ((_objCharacter.InitiateGrade + 1) * _objOptions.KarmaInitiation)), GlobalOptions.Instance.CultureInfo) * dblMultiplier));
-			else
-				intAmount = Convert.ToInt32(Math.Ceiling(Convert.ToDouble((10 + ((_objCharacter.SubmersionGrade + 1) * _objOptions.KarmaInitiation)), GlobalOptions.Instance.CultureInfo) * dblMultiplier));
-
-			string strInitTip = "";
-			if (_objCharacter.MAGEnabled)
-				strInitTip = LanguageManager.Instance.GetString("Tip_ImproveInitiateGrade").Replace("{0}", (_objCharacter.InitiateGrade + 1).ToString()).Replace("{1}", intAmount.ToString());
-			else
-				strInitTip = LanguageManager.Instance.GetString("Tip_ImproveSubmersionGrade").Replace("{0}", (_objCharacter.SubmersionGrade + 1).ToString()).Replace("{1}", intAmount.ToString());
-
-			tipTooltip.SetToolTip(cmdImproveInitiation, strInitTip);
+			ShowGradePrice();
 		}
 
 		private void treMetamagic_AfterSelect(object sender, TreeViewEventArgs e)
@@ -15146,109 +14772,26 @@ namespace Chummer
 			if (_blnSkipRefresh || _blnLoading)
 				return;
 
+			bool blnJoin = chkJoinGroup.Checked;
 			// Joining a Network does not cost Karma for Technomancers, so this only applies to Magicians/Adepts.
 			if (_objCharacter.MAGEnabled)
 			{
-				if (chkJoinGroup.Checked)
+				int intPrice = blnJoin ? _objOptions.KarmaJoinGroup : _objOptions.KarmaLeaveGroup;
+				string strMessage = blnJoin ? LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseJoinGroup") : LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseLeaveGroup");
+				if (!ConfirmKarmaPrice(intPrice, strMessage.Replace("{0}", intPrice.ToString())))
 				{
-					int intKarmaExpense = _objOptions.KarmaJoinGroup;
-
-					if (intKarmaExpense > _objCharacter.Karma)
-					{
-						MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-						_blnSkipRefresh = true;
-						chkJoinGroup.Checked = false;
-						_blnSkipRefresh = false;
-						return;
-					}
-
-					string strMessage = "";
-					string strExpense = "";
-					if (_objCharacter.MAGEnabled)
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseJoinGroup");
-						strExpense = LanguageManager.Instance.GetString("String_ExpenseJoinGroup");
-					}
-					else
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseJoinNetwork");
-						strExpense = LanguageManager.Instance.GetString("String_ExpenseJoinNetwork");
-					}
-
-					if (!ConfirmKarmaExpense(strMessage.Replace("{0}", intKarmaExpense.ToString())))
-					{
-						_blnSkipRefresh = true;
-						chkJoinGroup.Checked = false;
-						_blnSkipRefresh = false;
-						return;
-					}
-
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intKarmaExpense * -1, strExpense, ExpenseType.Karma, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Karma -= intKarmaExpense;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateKarma(KarmaExpenseType.JoinGroup, "");
-					objExpense.Undo = objUndo;
-
-					_objCharacter.GroupMember = chkJoinGroup.Checked;
-					UpdateCharacterInfo();
+					_blnSkipRefresh = true;
+					chkJoinGroup.Checked = !blnJoin;
+					_blnSkipRefresh = false;
+					return;
 				}
-				else
-				{
-					int intKarmaExpense = _objOptions.KarmaLeaveGroup;
 
-					if (intKarmaExpense > _objCharacter.Karma)
-					{
-						MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-						_blnSkipRefresh = true;
-						chkJoinGroup.Checked = true;
-						_blnSkipRefresh = false;
-						return;
-					}
-
-					string strMessage = "";
-					string strExpense = "";
-					if (_objCharacter.MAGEnabled)
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseLeaveGroup");
-						strExpense = LanguageManager.Instance.GetString("String_ExpenseLeaveGroup");
-					}
-					else
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseLeaveNetwork");
-						strExpense = LanguageManager.Instance.GetString("String_ExpenseLeaveNetwork");
-					}
-
-					if (!ConfirmKarmaExpense(strMessage.Replace("{0}", intKarmaExpense.ToString())))
-					{
-						_blnSkipRefresh = true;
-						chkJoinGroup.Checked = true;
-						_blnSkipRefresh = false;
-						return;
-					}
-
-					// Create the Expense Log Entry.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intKarmaExpense * -1, strExpense, ExpenseType.Karma, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Karma -= intKarmaExpense;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateKarma(KarmaExpenseType.LeaveGroup, "");
-					objExpense.Undo = objUndo;
-
-					_objCharacter.GroupMember = chkJoinGroup.Checked;
-					UpdateCharacterInfo();
-				}
+				string strReason = blnJoin ? LanguageManager.Instance.GetString("String_ExpenseJoinGroup") : LanguageManager.Instance.GetString("String_ExpenseLeaveGroup");
+				KarmaPurchase.Book(_objCharacter, intPrice, strReason, blnJoin ? KarmaExpenseType.JoinGroup : KarmaExpenseType.LeaveGroup, "");
 			}
-			else
-			{
-				_objCharacter.GroupMember = chkJoinGroup.Checked;
-				UpdateCharacterInfo();
-			}
+
+			_objCharacter.GroupMember = blnJoin;
+			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
@@ -20506,6 +20049,20 @@ namespace Chummer
 				else
 					return true;
 			}
+		}
+
+		// False if the character cannot afford it or the user declines.
+		private bool ConfirmKarmaPrice(int intPrice, string strMessage)
+		{
+			return CanAfford(intPrice) && ConfirmKarmaExpense(strMessage);
+		}
+
+		private bool CanAfford(int intPrice)
+		{
+			if (intPrice <= _objCharacter.Karma)
+				return true;
+			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			return false;
 		}
 
 		/// <summary>

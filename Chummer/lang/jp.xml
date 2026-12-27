@@ -1684,14 +1684,6 @@
 			<text>結社から脱退するために {0} カルマ消費してもよろしいですか?</text>
 		</string>
 		<string>
-			<key>Message_ConfirmKarmaExpenseJoinNetwork</key>
-			<text>ネットワークに加入するために {0} カルマ消費してもよろしいですか?</text>
-		</string>
-		<string>
-			<key>Message_ConfirmKarmaExpenseLeaveNetwork</key>
-			<text>ネットワークから脱退するために {0} カルマ消費してもよろしいですか?</text>
-		</string>
-		<string>
 			<key>Message_ConfirmKarmaExpenseQuickeningMetamagic</key>
 			<text>{1} の固着のために {0} カルマ消費してもよろしいですか?</text>
 		</string>
@@ -2214,14 +2206,6 @@
 		<string>
 			<key>String_ExpenseLeaveGroup</key>
 			<text>魔法結社を脱退</text>
-		</string>
-		<string>
-			<key>String_ExpenseJoinNetwork</key>
-			<text>ネットワークに加入</text>
-		</string>
-		<string>
-			<key>String_ExpenseLeaveNetwork</key>
-			<text>ネットワークから脱退</text>
 		</string>
 		<string>
 			<key>String_CloningMachineNumber</key>

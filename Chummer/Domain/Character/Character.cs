@@ -1466,6 +1466,14 @@ namespace Chummer
 				_lstExpenseLog.Add(objExpenseLogEntry);
 			}
 
+			// An older save has no mark on a metamagic paid in the career, only its expense.
+			foreach (Metamagic objMetamagic in _lstMetamagics)
+			{
+				if (_lstExpenseLog.Exists(objEntry => objEntry.Undo != null && objEntry.Undo.KarmaType == KarmaExpenseType.AddMetamagic
+					&& objEntry.Undo.ObjectId == objMetamagic.InternalId))
+					objMetamagic.PaidWithKarma = true;
+			}
+
 			// Locations.
 			XmlNodeList objXmlLocationList = objXmlDocument.SelectNodes("/character/locations/location");
 			foreach (XmlNode objXmlLocation in objXmlLocationList)

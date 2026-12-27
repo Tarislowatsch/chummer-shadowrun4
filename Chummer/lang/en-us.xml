@@ -1682,14 +1682,6 @@
 			<text>Are you sure you want to spend {0} Karma on leaving a Group?</text>
 		</string>
 		<string>
-			<key>Message_ConfirmKarmaExpenseJoinNetwork</key>
-			<text>Are you sure you want to spend {0} Karma on joining a Network?</text>
-		</string>
-		<string>
-			<key>Message_ConfirmKarmaExpenseLeaveNetwork</key>
-			<text>Are you sure you want to spend {0} Karma on leaving a Network?</text>
-		</string>
-		<string>
 			<key>Message_ConfirmKarmaExpenseQuickeningMetamagic</key>
 			<text>Are you sure you want to spend {0} Karma on Quickening {1}?</text>
 		</string>
@@ -2212,14 +2204,6 @@
 		<string>
 			<key>String_ExpenseLeaveGroup</key>
 			<text>Left a Group</text>
-		</string>
-		<string>
-			<key>String_ExpenseJoinNetwork</key>
-			<text>Joined a Network</text>
-		</string>
-		<string>
-			<key>String_ExpenseLeaveNetwork</key>
-			<text>Left a Network</text>
 		</string>
 		<string>
 			<key>String_CloningMachineNumber</key>

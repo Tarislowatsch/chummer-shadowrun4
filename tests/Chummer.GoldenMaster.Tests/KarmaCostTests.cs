@@ -66,6 +66,25 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(price, KarmaCost.SkillGroup(character.Options, rating));
 		}
 
+		// - creation adds up the prices of the grades, the career asks for the next one
+		// - 60 % of the last four is a whole number: nothing to round up
+		[Theory]
+		[InlineData(1, false, false, 51)]
+		[InlineData(2, true, false, 74)]
+		[InlineData(2, false, true, 74)]
+		[InlineData(6, true, true, 154)]
+		[InlineData(5, true, true, 129)]
+		[InlineData(10, true, true, 252)]
+		[InlineData(15, true, true, 375)]
+		[InlineData(20, true, true, 498)]
+		public void AGrade(int grade, bool group, bool ordeal, int price)
+		{
+			Character character = new Character();
+			character.Options.KarmaInitiation = MagicKarmaTests.GradeRate;
+			Assert.Equal(price, KarmaCost.Grade(character.Options, grade, group, ordeal));
+			Assert.Equal(price, new InitiationGrade(character) { Grade = grade, Group = group, Ordeal = ordeal }.KarmaCost);
+		}
+
 		// Uneducated doubles a technical active skill's printed bp.
 		[Theory]
 		[InlineData("Chemistry", true)]
