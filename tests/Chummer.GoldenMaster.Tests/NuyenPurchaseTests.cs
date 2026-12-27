@@ -542,8 +542,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal(1000000, character.Nuyen);
 				Assert.DoesNotContain(gear, purchase.Items(character));
-				Assert.DoesNotContain(Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes)),
-					node => gear.InternalId.Equals(node.Tag));
+				Assert.DoesNotContain(FormHost.Nodes(form), node => gear.InternalId.Equals(node.Tag));
 			}, dialog => purchase.Step.Pick(dialog, new Choice { Quantity = 3 }));
 		}
 
@@ -766,8 +765,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static string NodeText(Form form, Gear gear)
 		{
-			return Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes))
-				.Single(node => gear.InternalId.Equals(node.Tag)).Text;
+			return FormHost.Nodes(form).Single(node => gear.InternalId.Equals(node.Tag)).Text;
 		}
 
 		// The nexus dialogs have no button for another item.
@@ -851,19 +849,6 @@ namespace Chummer.GoldenMaster.Tests
 			TreeView tree = FormHost.ControlField<TreeView>(form, step.Tree);
 			string id = step.Select(character);
 			tree.SelectedNode = FormHost.Nodes(tree.Nodes).Single(node => id.Equals(node.Tag));
-		}
-
-		// Every tree of the form, at any depth of its controls.
-		private static IEnumerable<TreeView> Trees(Control parent)
-		{
-			foreach (Control control in parent.Controls)
-			{
-				TreeView tree = control as TreeView;
-				if (tree != null)
-					yield return tree;
-				foreach (TreeView inner in Trees(control))
-					yield return inner;
-			}
 		}
 
 		private static IEnumerable<Weapon> VehicleWeapons(Character character)

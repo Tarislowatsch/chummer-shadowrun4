@@ -208,10 +208,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static KeyValuePair<string, string>[] CreateCyberware(XmlNode node, Character character,
 			List<Weapon> weapons, Improvement.ImprovementSource source)
 		{
-			Cyberware cyberware = new Cyberware(character);
-			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
-				LowestRating(node, anyRatingIsRated: true, readsMinRating: true),
-				new TreeNode(), weapons, new List<TreeNode>());
+			Cyberware cyberware = NewCyberware(node, character, source, new TreeNode(), weapons, new List<TreeNode>());
 			return new[]
 			{
 				Value("TotalCost", () => cyberware.TotalCost), Value("TotalAvail", () => cyberware.TotalAvail),
@@ -220,6 +217,15 @@ namespace Chummer.GoldenMaster.Tests
 				Value("CalculatedCapacity", () => cyberware.CalculatedCapacity),
 				Value("CalculatedESS", () => cyberware.CalculatedESS),
 			};
+		}
+
+		internal static Cyberware NewCyberware(XmlNode node, Character character,
+			Improvement.ImprovementSource source, TreeNode treeNode, List<Weapon> weapons, List<TreeNode> weaponNodes)
+		{
+			Cyberware cyberware = new Cyberware(character);
+			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
+				LowestRating(node, anyRatingIsRated: true, readsMinRating: true), treeNode, weapons, weaponNodes);
+			return cyberware;
 		}
 
 		// - cyberware counts any <rating> as rated, even 0: its dialog then clamps to 1

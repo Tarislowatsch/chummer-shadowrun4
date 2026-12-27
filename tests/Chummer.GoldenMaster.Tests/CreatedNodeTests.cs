@@ -99,7 +99,7 @@ namespace Chummer.GoldenMaster.Tests
 					differences = Compare(Kinds.Single(kind => kind.Name == name));
 					return null;
 				});
-				// An exception of the app is not serializable across domains.
+				// The exceptions of xunit are not serializable across domains.
 				if (result.Error != null)
 					throw new InvalidOperationException(result.Error.ToString());
 				return differences;
@@ -201,7 +201,8 @@ namespace Chummer.GoldenMaster.Tests
 					List<TreeNode> weaponNodes = new List<TreeNode>();
 					quality.Create(xml, character, source, node, weapons, weaponNodes);
 					TreeNode loaded = Leaf(quality.DisplayName, quality.InternalId);
-					if (source == QualitySource.Metatype || source == QualitySource.MetatypeRemovable)
+					if (quality.OriginSource == QualitySource.Metatype
+						|| quality.OriginSource == QualitySource.MetatypeRemovable)
 						loaded.ForeColor = SystemColors.GrayText;
 					compare(node, loaded);
 					CompareWeapons(weapons, weaponNodes, character, compare);
@@ -291,13 +292,10 @@ namespace Chummer.GoldenMaster.Tests
 		private static void Cyberware(XmlNode xml, Character character, Improvement.ImprovementSource source,
 			Action<TreeNode, TreeNode> compare)
 		{
-			Cyberware cyberware = new Cyberware(character);
 			TreeNode node = new TreeNode();
 			List<Weapon> weapons = new List<Weapon>();
 			List<TreeNode> weaponNodes = new List<TreeNode>();
-			cyberware.Create(xml, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
-				CreateBaseline.LowestRating(xml, anyRatingIsRated: true, readsMinRating: true),
-				node, weapons, weaponNodes);
+			Cyberware cyberware = CreateBaseline.NewCyberware(xml, character, source, node, weapons, weaponNodes);
 			TreeNode root = new TreeNode();
 			new FormFunctions(character).BuildCyberwareTree(cyberware, root, Menu("cyberware"), Menu("cyberware gear"));
 			compare(node, root.Nodes[0]);
@@ -310,7 +308,7 @@ namespace Chummer.GoldenMaster.Tests
 			List<Weapon> weapons = new List<Weapon>();
 			List<TreeNode> weaponNodes = new List<TreeNode>();
 			Gear gear = CreateBaseline.NewGear(xml, character, node, weapons, weaponNodes);
-			if (copy)
+			if (copy && gear.InternalId != Guid.Empty.ToString())
 			{
 				foreach (Gear part in new[] { gear }.Concat(gear.Children))
 					part.Notes = "note";
@@ -328,23 +326,9 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Gear Copy(Gear original, Character character, TreeNode node)
 		{
-			List<Weapon> weapons = new List<Weapon>();
-			List<TreeNode> weaponNodes = new List<TreeNode>();
-			if (original is Commlink)
-			{
-				Commlink commlink = new Commlink(character);
-				commlink.Copy(original, node, weapons, weaponNodes);
-				return commlink;
-			}
-			if (original is OperatingSystem)
-			{
-				OperatingSystem system = new OperatingSystem(character);
-				system.Copy(original, node, weapons, weaponNodes);
-				return system;
-			}
-			Gear gear = new Gear(character);
-			gear.Copy(original, node, weapons, weaponNodes);
-			return gear;
+			Gear copy = (Gear)Activator.CreateInstance(original.GetType(), character);
+			copy.Copy(original, node, new List<Weapon>(), new List<TreeNode>());
+			return copy;
 		}
 
 		private static void CompareWeapons(List<Weapon> weapons, List<TreeNode> nodes, Character character,
@@ -385,36 +369,29 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - the first choice of a list, a word for a typed one
-		// - OK without a choice leaves some windows open: they are cancelled
+		// - some windows ignore OK without a choice: they are cancelled
 		private static bool AnswerSelection(Form dialog)
 		{
-			dialog.BeginInvoke((Action)(() =>
-			{
-				try
-				{
-					foreach (Control control in All(dialog))
-					{
-						if (control is TextBox && control.Name == "txtValue")
-							control.Text = "Typed";
-						ListControl list = control as ListControl;
-						if (list != null && list.SelectedIndex < 0)
-							list.SelectedIndex = 0;
-					}
-					FormHost.Click(dialog, "cmdOK_Click");
-					if (dialog.DialogResult == DialogResult.None)
-						dialog.DialogResult = DialogResult.Cancel;
-				}
-				catch (Exception)
-				{
-					dialog.DialogResult = DialogResult.Cancel;
-				}
-			}));
-			return true;
+			FormHost.Confirm<Form>(dialog, () => PickFirst(dialog));
+			return FormHost.CancelIfLeftOpen(dialog);
 		}
 
-		private static IEnumerable<Control> All(Control control)
+		private static void PickFirst(Form dialog)
 		{
-			return control.Controls.Cast<Control>().SelectMany(child => new[] { child }.Concat(All(child)));
+			foreach (Control control in FormHost.Controls(dialog))
+			{
+				if (control.Name == "txtValue")
+					control.Text = "Typed";
+				ComboBox combo = control as ComboBox;
+				if (combo != null && combo.SelectedIndex < 0 && combo.Items.Count > 0)
+					combo.SelectedIndex = 0;
+				ListBox list = control as ListBox;
+				if (list != null && list.SelectedIndex < 0 && list.Items.Count > 0)
+					list.SelectedIndex = 0;
+				TreeView tree = control as TreeView;
+				if (tree != null)
+					tree.SelectedNode = FormHost.Nodes(tree.Nodes).First(node => node.Level > 0);
+			}
 		}
 
 		// One line per kind of difference: how often, and the first record that shows it.
@@ -422,24 +399,25 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			SortedDictionary<string, List<string>> found = new SortedDictionary<string,
 				List<string>>(StringComparer.Ordinal);
-			int compared = 0;
-			foreach (XmlNode xml in XmlManager.Instance.Load(kind.File).SelectNodes(kind.XPath))
+			XmlNodeList records = XmlManager.Instance.Load(kind.File).SelectNodes(kind.XPath);
+			Assert.NotEmpty(records);
+			foreach (XmlNode xml in records)
 			{
 				kind.Build(xml, new Character(), (created, loaded) =>
 				{
-					// Cancelled: the forms drop the object.
-					if (loaded.Tag.ToString() == Guid.Empty.ToString())
-						return;
-					compared++;
-					CompareNodes("", created, loaded, (difference, example) =>
+					Action<string, string> note = (difference, example) =>
 					{
 						if (!found.ContainsKey(difference))
 							found.Add(difference, new List<string>());
 						found[difference].Add(example);
-					});
+					};
+					// The forms drop a cancelled object: there is nothing to compare.
+					if (loaded.Tag.ToString() == Guid.Empty.ToString())
+						note("cancelled", loaded.Text);
+					else
+						CompareNodes("", created, loaded, note);
 				});
 			}
-			Assert.True(compared > 0, kind.Name + " compared nothing.");
 			return found.Select(pair => pair.Value.Count + "x " + pair.Key + ", first " + pair.Value[0]).ToArray();
 		}
 
@@ -454,6 +432,8 @@ namespace Chummer.GoldenMaster.Tests
 			if (created.Text != loaded.Text)
 				note(path + "text", "'" + created.Text + "' -> '" + loaded.Text + "'");
 			check("tag type", created.Tag?.GetType().Name, loaded.Tag.GetType().Name);
+			if (created.Tag?.ToString() != loaded.Tag.ToString())
+				note(path + "tag", loaded.Text);
 			check("colour", ColourName(created), ColourName(loaded));
 			check("tooltip", "'" + created.ToolTipText + "'", "'" + loaded.ToolTipText + "'");
 			check("expanded", created.IsExpanded, loaded.IsExpanded);

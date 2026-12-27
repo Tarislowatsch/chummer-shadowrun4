@@ -334,7 +334,7 @@ namespace Chummer.GoldenMaster.Tests
 				Control description = dialog.Controls.Find("lblDescription", true).SingleOrDefault();
 				offered = (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name
 					+ (description == null ? "" : " '" + description.Text + "'") + " [" + Offered(choice) + "]";
-				return answer != null ? FormHost.Confirm<Form>(dialog, () => Choose(choice, answer)) : CancelIfLeftOpen(dialog);
+				return answer != null ? FormHost.Confirm<Form>(dialog, () => Choose(choice, answer)) : FormHost.CancelIfLeftOpen(dialog);
 			}, () =>
 			{
 				// Gear in a vehicle belongs to no character.
@@ -371,7 +371,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void ACancelledPromptDropsTheForcedValue()
 		{
-			Run("forced", CancelIfLeftOpen, () =>
+			Run("forced", FormHost.CancelIfLeftOpen, () =>
 			{
 				ImprovementManager manager = new ImprovementManager(new Character()) { ForcedValue = "Dust" };
 				Assert.False(Create(manager, "<selectsprite />"));
@@ -395,7 +395,7 @@ namespace Chummer.GoldenMaster.Tests
 				dialog.BeginInvoke((Action)(() => spells = FormHost.Nodes(
 					FormHost.ControlField<TreeView>(dialog, "treSpells").Nodes)
 					.Select(node => (string)node.Tag).ToArray()));
-				return CancelIfLeftOpen(dialog);
+				return FormHost.CancelIfLeftOpen(dialog);
 			}, () =>
 			{
 				Character character = NewCharacter();
@@ -412,7 +412,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void ASingleRestrictedItemIsNotTakenUnasked()
 		{
-			Run("single", CancelIfLeftOpen, () =>
+			Run("single", FormHost.CancelIfLeftOpen, () =>
 			{
 				Character character = NewCharacter();
 				character.Weapons.Clear();
@@ -481,7 +481,7 @@ namespace Chummer.GoldenMaster.Tests
 					return FormHost.Confirm<Form>(dialog, () => ChooseMentor(dialog, mentor.Item2, mentor.Item3));
 				if (dialog is frmSelectSkill && mentor.Item4 != "")
 					return FormHost.Confirm<Form>(dialog, () => Choose(FormHost.ControlField<ComboBox>(dialog, "cboSkill"), mentor.Item4));
-				return CancelIfLeftOpen(dialog);
+				return FormHost.CancelIfLeftOpen(dialog);
 			}, () =>
 			{
 				Character character = NewCharacter();
@@ -512,18 +512,6 @@ namespace Chummer.GoldenMaster.Tests
 				if (secondChoices && list.Items.Count > 1)
 					list.SelectedIndex = 1;
 			}
-		}
-
-		// - a dialog with a given value accepts itself at the latest in Shown
-		// - posted twice: Shown is posted too
-		private static bool CancelIfLeftOpen(Form dialog)
-		{
-			dialog.BeginInvoke((Action)(() => dialog.BeginInvoke((Action)(() =>
-			{
-				if (dialog.DialogResult == DialogResult.None)
-					dialog.DialogResult = DialogResult.Cancel;
-			}))));
-			return true;
 		}
 
 		private static Character NewCharacter()
