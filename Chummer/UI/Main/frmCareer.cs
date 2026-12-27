@@ -1852,22 +1852,9 @@ namespace Chummer
 			_objCharacter.MAG.Value = 1;
 
 			// Add the Cyberzombie Lifestyle if it is not already taken.
-			bool blnHasLifestyle = false;
-			foreach (Lifestyle objLifestyle in _objCharacter.Lifestyles)
-			{
-				if (objLifestyle.Name == "Cyberzombie Lifestyle Addition")
-					blnHasLifestyle = true;
-			}
-			if (!blnHasLifestyle)
-			{
-				XmlDocument objXmlLifestyleDocument = XmlManager.Instance.Load("lifestyles.xml");
-				XmlNode objXmlLifestyle = objXmlLifestyleDocument.SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"Cyberzombie Lifestyle Addition\"]");
-
-				Lifestyle objLifestyle = new Lifestyle(_objCharacter);
-				objLifestyle.Create(objXmlLifestyle);
-				_objCharacter.Lifestyles.Add(objLifestyle);
-				_objFunctions.CreateLifestyleTreeNode(objLifestyle, treLifestyles, cmsLifestyleNotes, cmsAdvancedLifestyle);
-			}
+			Lifestyle objZombieLifestyle = Lifestyle.AddIfMissing(_objCharacter, "Cyberzombie Lifestyle Addition");
+			if (objZombieLifestyle != null)
+				_objFunctions.CreateLifestyleTreeNode(objZombieLifestyle, treLifestyles, cmsLifestyleNotes, cmsAdvancedLifestyle);
 
 			// Change the MetatypeCategory to Cyberzombie.
 			_objCharacter.MetatypeCategory = "Cyberzombie";

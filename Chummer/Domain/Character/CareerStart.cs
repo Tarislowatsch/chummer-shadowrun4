@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Xml;
 
 namespace Chummer
 {
@@ -55,14 +54,7 @@ namespace Chummer
 		/// <returns>The new Lifestyle, null if the character already has one.</returns>
 		public static Lifestyle AddStreetLifestyle(Character objCharacter)
 		{
-			if (objCharacter.Lifestyles.Count > 0)
-				return null;
-
-			XmlNode objXmlLifestyle = XmlManager.Instance.Load("lifestyles.xml").SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"Street\"]");
-			Lifestyle objStreet = new Lifestyle(objCharacter);
-			objStreet.Create(objXmlLifestyle);
-			objCharacter.Lifestyles.Add(objStreet);
-			return objStreet;
+			return objCharacter.Lifestyles.Count > 0 ? null : Lifestyle.AddIfMissing(objCharacter, "Street");
 		}
 
 		/// <summary>

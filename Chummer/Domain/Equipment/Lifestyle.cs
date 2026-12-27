@@ -68,6 +68,23 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Give a character a standard Lifestyle that it does not have yet.
+		/// </summary>
+		/// <param name="objCharacter">Character to give the Lifestyle to.</param>
+		/// <param name="strName">Name in lifestyles.xml.</param>
+		/// <returns>The new Lifestyle, null if the character already has it.</returns>
+		public static Lifestyle AddIfMissing(Character objCharacter, string strName)
+		{
+			if (objCharacter.Lifestyles.Any(objOwned => objOwned.Name == strName))
+				return null;
+
+			Lifestyle objLifestyle = new Lifestyle(objCharacter);
+			objLifestyle.Create(XmlManager.Instance.Load("lifestyles.xml").SelectSingleNode("/chummer/lifestyles/lifestyle[name = \"" + strName + "\"]"));
+			objCharacter.Lifestyles.Add(objLifestyle);
+			return objLifestyle;
+		}
+
+		/// <summary>
 		/// Save the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>

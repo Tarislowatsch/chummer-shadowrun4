@@ -341,8 +341,7 @@ namespace Chummer.GoldenMaster.Tests
 			string name = character.FileName;
 			try
 			{
-				character.FileName = path;
-				character.Save();
+				Fixtures.Save(character, path);
 				return File.ReadAllText(path);
 			}
 			finally

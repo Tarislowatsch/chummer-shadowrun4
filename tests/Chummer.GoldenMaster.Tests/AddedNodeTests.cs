@@ -86,7 +86,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal("Street", character.Lifestyles.Single().Name);
 				// The probe takes this one from the character only.
 				added = Lines(form).Where(line => !line.Contains("'Low'")).ToArray();
-				Save(character, path);
+				Fixtures.Save(character, path);
 			});
 
 			AssertReopened(added, path);
@@ -107,7 +107,7 @@ namespace Chummer.GoldenMaster.Tests
 					added = Lines(form);
 					Assert.True(added.Except(before).Any(), way + " added nothing.");
 				}
-				Save(character, path);
+				Fixtures.Save(character, path);
 			}, answer, Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
 
 			AssertReopened(added, path);
@@ -125,12 +125,6 @@ namespace Chummer.GoldenMaster.Tests
 		private static string NewFile()
 		{
 			return Path.Combine(Scratch.Fresh("AddedNodes"), "added.chum");
-		}
-
-		private static void Save(Character character, string path)
-		{
-			character.FileName = path;
-			character.Save();
 		}
 
 		// Karma, Nuyen and grade for every way, and what a cyberzombie needs.
@@ -152,20 +146,15 @@ namespace Chummer.GoldenMaster.Tests
 		private static bool Answer(Form dialog)
 		{
 			return KarmaUndoTests.PickSpell(dialog, "Manabolt")
-				|| Pick<frmSelectMartialArt>(dialog, "lstMartialArts", "Boxing")
-				|| Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch")
-				|| Pick<frmSelectMartialArtAdvantage>(dialog, "lstAdvantages", "+1 DV on Club attacks")
-				|| Pick<frmSelectMetamagic>(dialog, "lstMetamagic", "Quickening")
-				|| Pick<frmSelectLifestyle>(dialog, "lstLifestyles", "Low")
+				|| KarmaUndoTests.Pick<frmSelectMartialArt>(dialog, "lstMartialArts", "Boxing")
+				|| KarmaUndoTests.Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch")
+				|| KarmaUndoTests.Pick<frmSelectMartialArtAdvantage>(dialog, "lstAdvantages", "+1 DV on Club attacks")
+				|| KarmaUndoTests.Pick<frmSelectMetamagic>(dialog, "lstMetamagic", "Quickening")
+				|| KarmaUndoTests.Pick<frmSelectLifestyle>(dialog, "lstLifestyles", "Low")
 				|| FormHost.Confirm<frmSelectAdvancedLifestyle>(dialog,
 					() => FormHost.ControlField<TextBox>(dialog, "txtLifestyleName").Text = "Own")
 				|| KarmaUndoTests.DesignSpell(dialog, "Homemade")
 				|| FormHost.Confirm<frmDiceHits>(dialog, () => { });
-		}
-
-		private static bool Pick<T>(Form dialog, string list, string name) where T : Form
-		{
-			return FormHost.Confirm<T>(dialog, () => KarmaUndoTests.Choose(dialog, list, name));
 		}
 
 		// Sorted: adding an item sorts its tree, opening the character does not.

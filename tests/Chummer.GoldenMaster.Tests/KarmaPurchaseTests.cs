@@ -283,7 +283,7 @@ namespace Chummer.GoldenMaster.Tests
 					Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
 					FormHost.Click(form, "tsAddComplexFormOption_Click");
 				},
-				Choose = dialog => FormHost.Confirm<frmSelectProgramOption>(dialog, () => Choose(dialog, "lstOptions", "Optimization")),
+				Choose = dialog => Pick<frmSelectProgramOption>(dialog, "lstOptions", "Optimization"),
 				Choice = new[] { "Title_SelectProgramOption" },
 				Question = Text("Message_ConfirmKarmaExpenseComplexFormOption", price),
 				Reason = Title("String_ExpenseAddComplexFormOption") + " Optimization",
@@ -302,7 +302,7 @@ namespace Chummer.GoldenMaster.Tests
 				Price = 5 * QualityRate,
 				Prepare = character => character.MartialArts.Clear(),
 				Buy = form => FormHost.Click(form, "cmdAddMartialArt_Click"),
-				Choose = dialog => FormHost.Confirm<frmSelectMartialArt>(dialog, () => Choose(dialog, "lstMartialArts", "Arnis De Mano")),
+				Choose = dialog => Pick<frmSelectMartialArt>(dialog, "lstMartialArts", "Arnis De Mano"),
 				Choice = new[] { "Title_SelectMartialArt" },
 				KarmaFirst = true,
 				Reason = Title("String_ExpenseLearnMartialArt") + " Arnis De Mano",
@@ -353,7 +353,7 @@ namespace Chummer.GoldenMaster.Tests
 					character.MartialArtManeuvers.Clear();
 				},
 				Buy = form => FormHost.Click(form, "cmdAddManeuver_Click"),
-				Choose = dialog => FormHost.Confirm<frmSelectMartialArtManeuver>(dialog, () => Choose(dialog, "lstManeuvers", "Clinch")),
+				Choose = dialog => Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch"),
 				Choice = new[] { "Title_SelectMartialArtManeuver" },
 				KarmaFirst = true,
 				Reason = Title("String_ExpenseLearnManeuver") + " Clinch",

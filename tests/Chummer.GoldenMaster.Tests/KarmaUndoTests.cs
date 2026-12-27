@@ -100,8 +100,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, (form, character) =>
 			{
 				Assert.DoesNotContain(metamagic, character.Metamagics.Select(entry => entry.Name));
-			}, dialog => FormHost.Confirm<frmSelectMetamagic>(dialog,
-				() => Choose(dialog, "lstMetamagic", metamagic)));
+			}, dialog => Pick<frmSelectMetamagic>(dialog, "lstMetamagic", metamagic));
 		}
 
 		// Biowire grants its grade: the undone submersion lowers the bonus with it.
@@ -138,8 +137,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Assert.DoesNotContain("Goring Horns", QualityNames(character));
 					Assert.Equal(weapons, character.Weapons.Select(weapon => weapon.Name));
-				}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
-					() => Choose(dialog, "lstQualities", "Goring Horns")));
+				}, dialog => Pick<frmSelectQuality>(dialog, "lstQualities", "Goring Horns"));
 		}
 
 		[Fact]
@@ -153,8 +151,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == added.InternalId);
 			}, (form, character) =>
 				Assert.DoesNotContain("Toughness", QualityNames(character)),
-			dialog => FormHost.Confirm<frmSelectQuality>(dialog,
-				() => Choose(dialog, "lstQualities", "Toughness")));
+			dialog => Pick<frmSelectQuality>(dialog, "lstQualities", "Toughness"));
 		}
 
 		// Rituals hang on the last node of the tree.
@@ -188,8 +185,7 @@ namespace Chummer.GoldenMaster.Tests
 				if (advantage)
 					AddAdvantage(Of(form), art);
 			}, (form, character) => Assert.Empty(character.MartialArts),
-			dialog => FormHost.Confirm<frmSelectMartialArt>(dialog,
-				() => Choose(dialog, "lstMartialArts", "Arnis De Mano")));
+			dialog => Pick<frmSelectMartialArt>(dialog, "lstMartialArts", "Arnis De Mano"));
 		}
 
 		// The label shows the selected art only.
@@ -225,8 +221,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddManeuver_Click");
 				Assert.Equal("Clinch", Of(form).MartialArtManeuvers.Single().Name);
 			}, (form, character) => Assert.Empty(character.MartialArtManeuvers),
-			dialog => FormHost.Confirm<frmSelectMartialArtManeuver>(dialog,
-				() => Choose(dialog, "lstManeuvers", "Clinch")));
+			dialog => Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch"));
 		}
 
 		// Its bonus goes with it.
@@ -277,8 +272,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "tsAddComplexFormOption_Click");
 				Assert.Equal(name, Of(form).TechPrograms.Single().Options.Single().Name);
 			}, (form, character) => Assert.Empty(character.TechPrograms.Single().Options),
-			dialog => FormHost.Confirm<frmSelectProgramOption>(dialog,
-				() => Choose(dialog, "lstOptions", name))
+			dialog => Pick<frmSelectProgramOption>(dialog, "lstOptions", name)
 				|| EnterText(dialog));
 		}
 
@@ -416,9 +410,9 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(trees, Trees(form));
 			}, (form, character) => { }, dialog =>
 				PickSpell(dialog, name)
-				|| FormHost.Confirm<frmSelectMartialArt>(dialog, () => Choose(dialog, "lstMartialArts", name))
+				|| Pick<frmSelectMartialArt>(dialog, "lstMartialArts", name)
 				|| FormHost.Confirm<frmSelectProgram>(dialog, () => Pick(dialog, "trePrograms", name))
-				|| FormHost.Confirm<frmSelectMetamagic>(dialog, () => Choose(dialog, "lstMetamagic", name)));
+				|| Pick<frmSelectMetamagic>(dialog, "lstMetamagic", name));
 		}
 
 		// - an id nobody has: the purchase is gone since
@@ -610,6 +604,11 @@ namespace Chummer.GoldenMaster.Tests
 		internal static void Choose(Form dialog, string list, string name)
 		{
 			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = name;
+		}
+
+		internal static bool Pick<T>(Form dialog, string list, string name) where T : Form
+		{
+			return FormHost.Confirm<T>(dialog, () => Choose(dialog, list, name));
 		}
 
 		internal static bool EnterText(Form dialog)

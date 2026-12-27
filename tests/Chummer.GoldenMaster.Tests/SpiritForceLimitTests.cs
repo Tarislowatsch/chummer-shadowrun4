@@ -303,8 +303,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Shared.OpenChecked(fixture, (form, character) =>
 				{
 					change(form, character);
-					character.FileName = saved;
-					character.Save();
+					Fixtures.Save(character, saved);
 				});
 				Reloaded reloaded = new Reloaded { FileName = Path.GetFileName(saved) };
 				FormHost.Result reopened = FormHost.Shared.OpenChecked(saved, (form, character) =>

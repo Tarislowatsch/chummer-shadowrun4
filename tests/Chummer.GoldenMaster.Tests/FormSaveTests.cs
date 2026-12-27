@@ -45,8 +45,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				FormHost.Result result = FormHost.Shared.Open(relativePath, (form, character) =>
 				{
-					character.FileName = saved;
-					character.Save();
+					Fixtures.Save(character, saved);
 					return null;
 				});
 				if (result.Error != null)

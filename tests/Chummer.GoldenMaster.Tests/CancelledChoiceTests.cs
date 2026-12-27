@@ -206,8 +206,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static string[] AssertEveryIdIsItsOwn(Character character)
 		{
 			XmlDocument print = Print(character);
-			character.FileName = Path.Combine(Scratch.Fresh("CancelledChoice"), "saved.chum");
-			character.Save();
+			Fixtures.Save(character, Path.Combine(Scratch.Fresh("CancelledChoice"), "saved.chum"));
 			XmlDocument save = new XmlDocument();
 			save.Load(character.FileName);
 
