@@ -71,7 +71,7 @@ namespace Chummer.GoldenMaster.Tests
 			Cyberware part = AddWare("ware/part", ware.Children, character.Weapons);
 			part.Parent = ware;
 			AddGear("ware/part/chip", part.Gear, character.Weapons);
-			AddScope("ware/part/gun", character.Weapons.Find(weapon => weapon.InternalId == part.WeaponID), character.Weapons);
+			AddScope("ware/part/gun", character.Weapons.Find(weapon => part.WeaponIDs.Contains(weapon.InternalId)), character.Weapons);
 			AddGear("ware/chip/sub", AddGear("ware/chip", ware.Gear, character.Weapons));
 			return ware;
 		}
@@ -109,7 +109,7 @@ namespace Chummer.GoldenMaster.Tests
 			Weapon turret = AddArmedWeapon("van/mount/turret", mount.Weapons, van.Weapons);
 			AddGear("van/mount/turret/scope/gear/sub", turret.WeaponAccessories[0].Gear[0]);
 			Cyberware arm = AddWare("van/mount/arm", mount.Cyberware, van.Weapons);
-			AddScope("van/mount/arm/gun", van.Weapons.Find(weapon => weapon.InternalId == arm.WeaponID), van.Weapons);
+			AddScope("van/mount/arm/gun", van.Weapons.Find(weapon => arm.WeaponIDs.Contains(weapon.InternalId)), van.Weapons);
 		}
 
 		internal void AddRefused()
@@ -174,7 +174,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Cyberware cyberware = Add(name, new Cyberware(character) { Avail = "0", Capacity = "0", ESS = "0" }, holder,
 				InVehicle(name) ? (Improvement.ImprovementSource?)null : Improvement.ImprovementSource.Cyberware);
-			cyberware.WeaponID = AddWeapon(name + "/gun", weapons, "Cyberware Blades").InternalId;
+			cyberware.WeaponIDs.Add(AddWeapon(name + "/gun", weapons, "Cyberware Blades").InternalId);
 			return cyberware;
 		}
 
@@ -280,6 +280,13 @@ namespace Chummer.GoldenMaster.Tests
 			}
 			if (!FormHost.IsDirty(form))
 				yield return "not a change";
+		}
+
+		// By what is wrong: the last word of a fault is the item, "./" stands for the one the case is about.
+		internal static IEnumerable<string> Grouped(IEnumerable<string> faults, string about)
+		{
+			return faults.GroupBy(fault => fault.Substring(0, fault.LastIndexOf(' ')), fault => fault.Substring(fault.LastIndexOf(' ') + 1))
+				.Select(items => items.Key + " " + string.Join(", ", items.Select(item => item.Replace(about + "/", "./"))));
 		}
 
 		internal static bool IsIn(string holder, string item)

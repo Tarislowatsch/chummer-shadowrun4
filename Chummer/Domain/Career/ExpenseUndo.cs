@@ -121,6 +121,8 @@ namespace Chummer
 					return NuyenExpenseType.AddCyberwareGear;
 				case "AddWeaponGear":
 					return NuyenExpenseType.AddWeaponGear;
+				case "AddCyberwareSuite":
+					return NuyenExpenseType.AddCyberwareSuite;
 				default:
 					return NuyenExpenseType.ManualAdd;
 			}

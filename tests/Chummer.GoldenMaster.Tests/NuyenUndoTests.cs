@@ -32,12 +32,7 @@ namespace Chummer.GoldenMaster.Tests
 					return mod;
 				} },
 				{ "AddArmor", character => NewArmor(character) },
-				{ "AddArmorMod", character =>
-				{
-					ArmorMod mod = new ArmorMod(character);
-					NewArmor(character).ArmorMods.Add(mod);
-					return mod;
-				} },
+				{ "AddArmorMod", character => NewArmorMod(character, NewArmor(character)) },
 				{ "AddArmorGear", character => Nested(character, NewArmor(character).Gear, 0) },
 				{ "AddArmorGear, plugin", character => Nested(character, NewArmor(character).Gear, 1) },
 				{ "AddArmorGear, plugin of a plugin", character => Nested(character, NewArmor(character).Gear, 2) },
@@ -97,7 +92,11 @@ namespace Chummer.GoldenMaster.Tests
 				vehicle.Mods.Add(mod);
 				EquipmentOutfit.ImproveSensor(mod, sensor);
 				return mod;
-			}, form => { }, (form, character) => Assert.Equal("Large Drone Sensor", sensor.Name));
+			}, form => { }, (form, character) =>
+			{
+				Assert.Equal("Large Drone Sensor", sensor.Name);
+				Assert.Equal("Large Drone Sensor", Shown(form, sensor.InternalId).Single().Text);
+			});
 		}
 
 		// The entry goes and the nuyen come back, as for armor.
@@ -143,7 +142,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - booked by name, so the first one of that name loses the month
-		// - without a selected lifestyle the undo fails halfway: the month is gone, the nuyen are not back
+		// - selected: the form shows the months left
 		[Theory]
 		[InlineData(true)]
 		[InlineData(false)]
@@ -157,16 +156,12 @@ namespace Chummer.GoldenMaster.Tests
 				if (selected)
 					KarmaUndoTests.Pick(form, "treLifestyles", lifestyles[1].InternalId);
 
-				Exception failure = Record.Exception(() => KarmaUndoTests.UndoExpense(form, entry));
+				KarmaUndoTests.UndoExpense(form, entry);
 
 				Assert.Equal(new[] { 5, 4, 5 }, lifestyles.Select(lifestyle => lifestyle.Months));
-				Assert.Equal(selected, failure == null);
-				Assert.Equal(selected ? nuyen + Price : nuyen, character.Nuyen);
-				Assert.Equal(!selected, character.ExpenseEntries.Contains(entry));
-				if (selected)
-					Assert.Equal("4", FormHost.ControlField<Label>(form, "lblLifestyleMonths").Text);
-				else
-					Assert.Contains("RefreshSelectedLifestyle", failure.InnerException.StackTrace);
+				Assert.Equal(selected ? "4" : "", FormHost.ControlField<Label>(form, "lblLifestyleMonths").Text);
+				Assert.Equal(nuyen + Price, character.Nuyen);
+				Assert.DoesNotContain(entry, character.ExpenseEntries);
 			}, dialog => false, character =>
 			{
 				lifestyles = new[] { "Other", "Bought", "Bought" }
@@ -278,9 +273,9 @@ namespace Chummer.GoldenMaster.Tests
 				Cyberware second = NewCyberware(character);
 				Cyberware bought = NewPlugin(character, second);
 				others = new[] { NewPlugin(character, first), NewPlugin(character, second) }
-					.Select(plugin => Created(character, id => plugin.WeaponID = id)).ToArray();
+					.Select(plugin => Created(character, plugin.WeaponIDs.Add)).ToArray();
 				second.Children.Reverse();
-				own = Created(character, id => bought.WeaponID = id);
+				own = Created(character, bought.WeaponIDs.Add);
 				return bought;
 			}, form => { }, (form, character) =>
 			{
@@ -322,7 +317,7 @@ namespace Chummer.GoldenMaster.Tests
 				parts = new CatalogEntity[] { bought, plugin, gear };
 				weapons = new[]
 				{
-					Created(character, id => bought.WeaponID = id), Created(character, id => plugin.WeaponID = id),
+					Created(character, bought.WeaponIDs.Add), Created(character, plugin.WeaponIDs.Add),
 					Created(character, id => gear.WeaponID = id),
 				};
 				return bought;
@@ -341,8 +336,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo("AddArmor", character =>
 			{
 				Armor bought = NewArmor(character);
-				ArmorMod mod = new ArmorMod(character);
-				bought.ArmorMods.Add(mod);
+				ArmorMod mod = NewArmorMod(character, bought);
 				gear = WithBonus(character, new Gear(character), Improvement.ImprovementSource.Gear);
 				bought.Gear.Add(gear);
 				weapons = new[] { Created(character, id => mod.WeaponID = id), Created(character, id => gear.WeaponID = id) };
@@ -365,8 +359,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				if (type == "AddArmorMod")
 				{
-					ArmorMod mod = new ArmorMod(character);
-					NewArmor(character).ArmorMods.Add(mod);
+					ArmorMod mod = NewArmorMod(character, NewArmor(character));
 					weapon = Created(character, id => mod.WeaponID = id);
 					return mod;
 				}
@@ -375,6 +368,14 @@ namespace Chummer.GoldenMaster.Tests
 				return gear;
 			}, form => Assert.True(IsShown(form, weapon.InternalId)), (form, character) =>
 				AssertGone(form, character, weapon));
+		}
+
+		// An unknown type loads as a manual entry, which only refunds.
+		[Fact]
+		public void EveryTypeIsFoundAgainInASave()
+		{
+			foreach (NuyenExpenseType type in Enum.GetValues(typeof(NuyenExpenseType)))
+				Assert.Equal(type, new ExpenseUndo().ConvertToNuyenExpenseType(type.ToString()));
 		}
 
 		// Books the item the way the form does, then undoes that expense.
@@ -435,6 +436,13 @@ namespace Chummer.GoldenMaster.Tests
 			Armor armor = new Armor(character) { Location = Locker };
 			character.Armor.Add(armor);
 			return armor;
+		}
+
+		private static ArmorMod NewArmorMod(Character character, Armor armor)
+		{
+			ArmorMod mod = new ArmorMod(character) { Parent = armor };
+			armor.ArmorMods.Add(mod);
+			return mod;
 		}
 
 		private static Vehicle NewVehicle(Character character)

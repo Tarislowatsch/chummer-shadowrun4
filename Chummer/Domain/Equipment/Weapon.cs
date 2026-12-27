@@ -584,7 +584,7 @@ namespace Chummer
 			objWriter.WriteElementString("type", _strType);
 			objWriter.WriteElementString("reach", TotalReach.ToString());
 			objWriter.WriteElementString("damage", CalculatedDamage());
-			objWriter.WriteElementString("damage_english", CalculatedDamage(0, true));
+			objWriter.WriteElementString("damage_english", CalculatedDamage(true));
 			objWriter.WriteElementString("rawdamage", _strDamage);
 			objWriter.WriteTranslated("ap", TotalAP, CalculatedAP);
 			objWriter.WriteTranslated("mode", CalculatedMode, FiringModes(true));
@@ -1397,7 +1397,7 @@ namespace Chummer
 		/// <summary>
 		/// Weapon's Damage including all Accessories, Modifications, Attributes, and Ammunition.
 		/// </summary>
-		public string CalculatedDamage(int intUseSTR = 0, bool blnForceEnglish = false)
+		public string CalculatedDamage(bool blnForceEnglish = false)
 		{
 			string strReturn = "";
 
@@ -1417,31 +1417,9 @@ namespace Chummer
 
 				if (_strCategory.StartsWith("Cyberware"))
 				{
-					int intSTR = _objCharacter.STR.TotalValue;
-					// Look to see if this is attached to a Cyberlimb and use its STR instead.
-					foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-					{
-						if (objCyberware.LimbSlot != string.Empty)
-						{
-							if (objCyberware.WeaponID == InternalId)
-								intSTR = objCyberware.TotalStrength;
-							else
-							{
-								foreach (Cyberware objChild in objCyberware.Children)
-								{
-									if (objChild.WeaponID == InternalId)
-									{
-										intSTR = objCyberware.TotalStrength;
-										break;
-									}
-								}
-							}
-						}
-					}
-
-					// A STR value has been passed, so use that instead.
-					if (intUseSTR > 0)
-						intSTR = intUseSTR;
+					int intSTR = new CommonFunctions(_objCharacter).LimbStrengthFor(this);
+					if (intSTR == 0)
+						intSTR = _objCharacter.STR.TotalValue;
 
 					if (_strCategory == "Throwing Weapons" || _strUseSkill == "Throwing Weapons")
 						intSTR += objImprovementManager.ValueOf(Improvement.ImprovementType.ThrowSTR);
@@ -1454,17 +1432,13 @@ namespace Chummer
 					if (_strCategory == "Throwing Weapons" || _strUseSkill == "Throwing Weapons")
 						intThrowDV = objImprovementManager.ValueOf(Improvement.ImprovementType.ThrowSTR);
 
-					// A STR value has been passed, so use that instead.
-					if (intUseSTR > 0)
-						strDamage = strDamageExpression.Replace("STR", (intUseSTR + intThrowDV).ToString());
-					else
-						strDamage = strDamageExpression.Replace("STR", (_objCharacter.STR.TotalValue + intThrowDV).ToString());
+					strDamage = strDamageExpression.Replace("STR", (_objCharacter.STR.TotalValue + intThrowDV).ToString());
 				}
 			}
 			else
 			{
 				// If the character is null, this is a vehicle.
-				strDamage = strDamageExpression.Replace("STR", intUseSTR.ToString());
+				strDamage = strDamageExpression.Replace("STR", "0");
 			}
 
 			// Evaluate the min expression if there is one.

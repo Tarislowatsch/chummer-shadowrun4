@@ -2917,8 +2917,8 @@
 				<category_english>Cyberware Clubs</category_english>
 				<type>Melee</type>
 				<reach>1</reach>
-				<damage>8P</damage>
-				<damage_english>8P</damage_english>
+				<damage>7P</damage>
+				<damage_english>7P</damage_english>
 				<rawdamage>(STR/2+3)P</rawdamage>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
@@ -2981,8 +2981,8 @@
 				<category_english>Cyberware Clubs</category_english>
 				<type>Melee</type>
 				<reach>1</reach>
-				<damage>8P</damage>
-				<damage_english>8P</damage_english>
+				<damage>7P</damage>
+				<damage_english>7P</damage_english>
 				<rawdamage>(STR/2+3)P</rawdamage>
 				<ap>-</ap>
 				<ap_english>-</ap_english>

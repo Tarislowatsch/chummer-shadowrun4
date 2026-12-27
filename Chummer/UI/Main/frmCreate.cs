@@ -13392,23 +13392,6 @@ namespace Chummer
 				if (objWeapon == null)
 					return;
 
-				// If this is a Cyberweapon, grab the STR of the limb.
-				int intUseSTR = 0;
-				if (objWeapon.Category.StartsWith("Cyberware"))
-				{
-					foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-					{
-						foreach (Cyberware objPlugin in objCyberware.Children)
-						{
-							if (objPlugin.WeaponID == objWeapon.InternalId)
-							{
-								intUseSTR = objCyberware.TotalStrength;
-								break;
-							}
-						}
-					}
-				}
-
 				_blnSkipRefresh = true;
 				lblWeaponName.Text = objWeapon.DisplayNameShort;
 				lblWeaponCategory.Text = objWeapon.DisplayCategory;
@@ -13431,7 +13414,7 @@ namespace Chummer
 				lblWeaponAvail.Text = objWeapon.TotalAvail;
 				lblWeaponCost.Text = String.Format("{0:###,###,##0¥}", objWeapon.TotalCost);
 				lblWeaponConceal.Text = objWeapon.CalculatedConcealability();
-				lblWeaponDamage.Text = objWeapon.CalculatedDamage(intUseSTR);
+				lblWeaponDamage.Text = objWeapon.CalculatedDamage();
 				lblWeaponRC.Text = objWeapon.TotalRC;
 				lblWeaponAP.Text = objWeapon.TotalAP;
 				lblWeaponReach.Text = objWeapon.TotalReach.ToString();

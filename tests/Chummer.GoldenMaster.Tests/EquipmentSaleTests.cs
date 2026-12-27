@@ -300,11 +300,9 @@ namespace Chummer.GoldenMaster.Tests
 			IEnumerable<string> faults = outfit.Prices.Where(price => price.Value > 0 && IsIn(sold, price.Key) != ((paid * 4 & price.Value) != 0))
 				.Select(price => (IsIn(sold, price.Key) ? "does not pay " : "pays ") + price.Key)
 				.Concat(outfit.FaultsWithout(sold, form));
-			// Grouped by what is wrong: the last word is the item.
 			return string.Join("; ", booked.Select(entry => entry.Reason)
-				.Concat(asked.Count == 1 ? new string[0] : new[] { "asks " + asked.Count + " times" }).Concat(
-				faults.GroupBy(fault => fault.Substring(0, fault.LastIndexOf(' ')), fault => fault.Substring(fault.LastIndexOf(' ') + 1))
-					.Select(items => items.Key + " " + string.Join(", ", items.Select(item => item.Replace(sold + "/", "./"))))));
+				.Concat(asked.Count == 1 ? new string[0] : new[] { "asks " + asked.Count + " times" })
+				.Concat(Grouped(faults, sold)));
 		}
 	}
 }

@@ -298,7 +298,10 @@ namespace Chummer
 			objLocation.Remove();
 		}
 
-		private void RemoveNodes(IEnumerable<string> lstIds, TreeView treTree)
+		/// <summary>
+		/// Remove the Nodes of these items, where the TreeView shows them.
+		/// </summary>
+		public void RemoveNodes(IEnumerable<string> lstIds, TreeView treTree)
 		{
 			foreach (string strId in lstIds)
 				FindNode(strId, treTree)?.Remove();

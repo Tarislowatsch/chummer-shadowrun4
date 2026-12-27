@@ -134,9 +134,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Picker Nexus = (dialog, choice) => FormHost.Confirm<frmSelectNexus>(
 			dialog, () => EquipmentForm.SetMarkupAndFree(dialog, choice.Markup, choice.Free));
 		// No limb in it: a side to choose would ask after the purchase.
-		private static readonly Picker Signifier = (dialog, choice) =>
-			FormHost.Confirm<frmSelectCyberwareSuite>(dialog,
-				() => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem = Suite);
+		private static readonly Picker Signifier = (dialog, choice) => PickSuite(dialog, Suite);
 		private static readonly Picker Percent = (dialog, choice) => FormHost.Confirm<frmSelectNumber>(
 			dialog, () => FormHost.ControlField<NumericUpDown>(dialog, "nudNumber").Value = RetrofitPercent);
 
@@ -255,11 +253,12 @@ namespace Chummer.GoldenMaster.Tests
 			{ "ArmorGear", Buys(Armor, "tsAddArmorGear_Click", Smartlink, NuyenExpenseType.AddArmorGear,
 				"PurchaseArmorGear", 1650, c => c.Armor.SelectMany(a => a.Gear)) },
 			// - no factor, no free box
-			// - the suite and the retrofit book no undo
+			// - the retrofit books no undo: it would have to bring the removed mod back
 			{ "CyberwareSuite", new Purchase {
 				Setup = None, Step = Buy("mnuSpecialAddCyberwareSuite_Click", Signifier),
 				Outcomes = NoFreeBox, Price = 67500, Keys = c => Ids(c.Cyberware),
-				Booked = (c, added) => { Assert.NotEmpty(added); return null; },
+				Type = NuyenExpenseType.AddCyberwareSuite,
+				Booked = (c, added) => { Assert.True(added.Length > 1); return string.Join(",", added); },
 				Reason = (c, id) => Title("String_ExpensePurchaseCyberwareSuite") + " " + Suite } },
 			{ "VehicleRetrofit", new Purchase {
 				Setup = new[] { Buy("cmdAddVehicle_Click", Watcher), Select("treVehicles",
@@ -547,6 +546,46 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => purchase.Step.Pick(dialog, new Choice { Quantity = 3 }));
 		}
 
+		// - a piece deleted in between changes nothing about the rest
+		// - the arm of the Handyman holds implants that bring two weapons each
+		[Theory]
+		[InlineData(Suite, false)]
+		[InlineData(Suite, true)]
+		[InlineData("Spin-X Handyman", false)]
+		public void ASuiteIsUndone(string suite, bool deleted)
+		{
+			const int Nuyen = 1000000;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				string[] owned = Ids(character.Cyberware).ToArray();
+				string[] improvements = KarmaUndoTests.Improvements(character);
+				string[] weapons = Ids(character.Weapons).ToArray();
+				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
+				string[] pieces = Ids(character.Cyberware).Except(owned).ToArray();
+				Assert.True(pieces.Length > 1);
+				Assert.True(character.Nuyen < Nuyen);
+				if (deleted)
+				{
+					KarmaUndoTests.Pick(form, "treCyberware", pieces[0]);
+					FormHost.Click(form, "cmdDeleteCyberware_Click");
+					Assert.DoesNotContain(pieces[0], Ids(character.Cyberware));
+				}
+
+				KarmaUndoTests.UndoLastExpense(form, character);
+
+				Assert.Equal(owned, Ids(character.Cyberware));
+				Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
+				Assert.Equal(weapons, Ids(character.Weapons));
+				Assert.Equal(Nuyen, character.Nuyen);
+				Assert.DoesNotContain(FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treCyberware").Nodes),
+					node => pieces.Contains(node.Tag));
+			}, dialog => PickSuite(dialog, suite) || FormHost.Confirm<frmSelectSide>(dialog, () => { }), character =>
+			{
+				character.Nuyen = Nuyen;
+				character.Options.ConfirmDelete = false;
+			}, new[] { FormHost.IDYES });
+		}
+
 		// - joining a stack pays for the stack's plugins once per new item
 		// - a plugin for a stack is paid once per item in it
 		[Fact]
@@ -716,6 +755,12 @@ namespace Chummer.GoldenMaster.Tests
 			Gear found = make(name, category, rating, extra).FindStack(new[] { other, stack, later });
 
 			Assert.Same(joins ? stack : null, found);
+		}
+
+		private static bool PickSuite(Form dialog, string suite)
+		{
+			return FormHost.Confirm<frmSelectCyberwareSuite>(dialog,
+				() => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem = suite);
 		}
 
 		private static string NodeText(Form form, Gear gear)
