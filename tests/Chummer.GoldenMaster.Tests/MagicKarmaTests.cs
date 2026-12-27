@@ -135,17 +135,17 @@ namespace Chummer.GoldenMaster.Tests
 			}
 		}
 
-		// The paid one counts as the free one of grade 2: the next should cost nothing.
+		// Every grade brings a free one, whatever was paid for before.
 		[Theory]
 		[InlineData(Magician, "Quickening", "Masking")]
 		[InlineData(Technomancer, "System Upgrade", "Blur")]
-		public void APaidMetamagicUsesUpTheNextFreeOne(string fixture, string paid, string next)
+		public void APaidMetamagicLeavesTheNextFreeOne(string fixture, string paid, string next)
 		{
 			string name = paid;
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				FormHost.Click(form, "cmdAddMetamagic_Click");
-				Assert.False(character.Metamagics.Last().PaidWithKarma);
+				Assert.True(character.Metamagics.Last().PaidWithKarma);
 				FormHost.Click(form, "cmdImproveInitiation_Click");
 				Assert.Equal(2, KarmaUndoTests.Grade(character));
 				int karma = character.Karma;
@@ -154,7 +154,8 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddMetamagic_Click");
 
 				Assert.Equal(next, character.Metamagics.Last().Name);
-				Assert.Equal(karma - MetamagicRate, character.Karma);
+				Assert.False(character.Metamagics.Last().PaidWithKarma);
+				Assert.Equal(karma, character.Karma);
 			}, dialog => Learn(dialog, name), character =>
 			{
 				SetGrade(character, 1);

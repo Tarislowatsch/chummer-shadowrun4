@@ -25,9 +25,7 @@ namespace Chummer.GoldenMaster.Tests
 				string print = Fixtures.InCulture(Fixtures.Baseline, () =>
 				{
 					Character character = Fixtures.Load(relativePath, new RecordingMugshotStore());
-					character.FileName = saved;
-					character.Save();
-					Character reloaded = Fixtures.LoadFile(saved, new RecordingMugshotStore());
+					Character reloaded = Fixtures.SaveAndLoad(character, saved);
 					return Fixtures.WithoutNewIds(relativePath, Fixtures.PrintLoaded(reloaded));
 				});
 

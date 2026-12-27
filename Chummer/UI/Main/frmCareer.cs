@@ -5564,6 +5564,7 @@ namespace Chummer
 			if (objMetamagic.InternalId == Guid.Empty.ToString())
 				return;
 
+			objMetamagic.PaidWithKarma = blnPayWithKarma;
 			_objCharacter.Metamagics.Add(objMetamagic);
 
 			if (blnPayWithKarma)

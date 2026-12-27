@@ -6,7 +6,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class InitiationLimitTests
 	{
-		// - only a metamagic bought in creation is marked as paid
+		// - a metamagic marked as paid leaves the free ones alone
 		// - grade 2 and an attribute of 2: the fifth is one too many
 		[Theory]
 		[InlineData(KarmaRaiseTests.Magician, 1, 0, "Select a Metamagic")]
