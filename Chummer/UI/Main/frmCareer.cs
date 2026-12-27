@@ -4409,7 +4409,10 @@ namespace Chummer
 		private bool LearnSpell(Spell objSpell, TreeNode objNode)
 		{
 			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objSpell.DisplayName).Replace("{1}", _objOptions.KarmaSpell.ToString())))
+			{
+				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId);
 				return false;
+			}
 
 			_objCharacter.Spells.Add(objSpell);
 

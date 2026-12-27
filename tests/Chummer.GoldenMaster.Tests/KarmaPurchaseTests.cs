@@ -123,38 +123,16 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
-		// - the question names the text, the expense does not
-		// - declined, the text wrongly stays as an improvement
-		[Theory]
-		[InlineData(true)]
-		[InlineData(false)]
-		public void ASpellWithAText(bool bought)
+		// The question names the text, the expense does not.
+		[Fact]
+		public void ASpellWithAText()
 		{
 			const string name = "Corrode [Object]";
-			FormHost.Result result = FormHost.Shared.OpenChecked(Magician, (form, character) =>
-			{
-				int entries = character.ExpenseEntries.Count;
-				string[] before = Improvements(character);
-				FormHost.Click(form, "cmdAddSpell_Click");
-				Assert.Single(Improvements(character).Except(before), line => line.StartsWith("Spell|"));
-				if (bought)
-					Assert.Equal(Title("String_ExpenseLearnSpell") + " " + name, Expenses.Booked(character, entries,
-						ExpenseType.Karma, -SpellRate, character.Spells.Single().InternalId).Reason);
-				else
-				{
-					Assert.Empty(character.Spells);
-					Assert.Equal(entries, character.ExpenseEntries.Count);
-				}
-				Assert.Equal(bought ? 0 : SpellRate, character.Karma);
-			}, dialog => PickSpell(dialog, name) || EnterText(dialog), character =>
-			{
-				SetRates(character.Options);
-				character.Spells.Clear();
-				character.Options.ConfirmKarmaExpense = true;
-				character.Karma = SpellRate;
-			}, new[] { bought ? FormHost.IDYES : FormHost.IDNO });
-			Assert.Equal(Title("MessageTitle_ConfirmKarmaExpense"), result.DialogTitles.Last());
-			AssertAsked(result, Text("Message_ConfirmKarmaExpenseSpend", name + " (Test)", SpellRate));
+			Purchase purchase = LearnSpell("cmdAddSpell_Click", name, "Title_SelectSpell",
+				dialog => PickSpell(dialog, name) || EnterText(dialog));
+			purchase.Choice = new[] { "Title_SelectSpell", "Title_SelectText" };
+			purchase.Question = Text("Message_ConfirmKarmaExpenseSpend", name + " (Test)", SpellRate);
+			purchase.Check();
 		}
 
 		// The user names the price.
