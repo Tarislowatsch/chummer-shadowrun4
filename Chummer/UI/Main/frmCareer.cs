@@ -19579,7 +19579,7 @@ namespace Chummer
 				cmdDecreaseLifestyleMonths.Enabled = false;
 			}
 
-			if (treLifestyles.SelectedNode.Level > 0)
+			if (!blnClear)
 			{
 				_blnSkipRefresh = true;
 

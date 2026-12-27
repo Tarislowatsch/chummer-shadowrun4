@@ -1,4 +1,5 @@
 Unreleased
+- in career mode, undoing a month of a lifestyle no longer crashes when no lifestyle is selected; the month was lost without the Nuyen coming back
 - in career mode, selling an item also pays for the accessories and mods on the weapon it brought
 - in career mode, everything in a vehicle can be sold: gear in a location or in an accessory of a weapon, and accessories of a cyberweapon
 - in career mode, selling a vehicle or something in it also removes the weapons and bonuses of the gear inside, and sells nothing else along with it

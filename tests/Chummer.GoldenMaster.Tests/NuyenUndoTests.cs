@@ -143,7 +143,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - booked by name, so the first one of that name loses the month
-		// - without a selected lifestyle the undo fails halfway: the month is gone, the nuyen are not back
+		// - selected: the form shows the months left
 		[Theory]
 		[InlineData(true)]
 		[InlineData(false)]
@@ -157,16 +157,12 @@ namespace Chummer.GoldenMaster.Tests
 				if (selected)
 					KarmaUndoTests.Pick(form, "treLifestyles", lifestyles[1].InternalId);
 
-				Exception failure = Record.Exception(() => KarmaUndoTests.UndoExpense(form, entry));
+				KarmaUndoTests.UndoExpense(form, entry);
 
 				Assert.Equal(new[] { 5, 4, 5 }, lifestyles.Select(lifestyle => lifestyle.Months));
-				Assert.Equal(selected, failure == null);
-				Assert.Equal(selected ? nuyen + Price : nuyen, character.Nuyen);
-				Assert.Equal(!selected, character.ExpenseEntries.Contains(entry));
-				if (selected)
-					Assert.Equal("4", FormHost.ControlField<Label>(form, "lblLifestyleMonths").Text);
-				else
-					Assert.Contains("RefreshSelectedLifestyle", failure.InnerException.StackTrace);
+				Assert.Equal(selected ? "4" : "", FormHost.ControlField<Label>(form, "lblLifestyleMonths").Text);
+				Assert.Equal(nuyen + Price, character.Nuyen);
+				Assert.DoesNotContain(entry, character.ExpenseEntries);
 			}, dialog => false, character =>
 			{
 				lifestyles = new[] { "Other", "Bought", "Bought" }
