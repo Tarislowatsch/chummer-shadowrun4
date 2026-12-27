@@ -520,6 +520,28 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { Title("Title_SelectQuality") }, result.DialogTitles);
 		}
 
+		[Fact]
+		public void AManualExpense()
+		{
+			new Purchase
+			{
+				Price = 7,
+				Prepare = character => { },
+				Buy = form => FormHost.Click(form, "cmdKarmaSpent_Click"),
+				Choose = dialog => FormHost.Confirm<frmExpense>(dialog, () =>
+				{
+					FormHost.ControlField<NumericUpDown>(dialog, "nudAmount").Value = 7;
+					FormHost.ControlField<TextBox>(dialog, "txtDescription").Text = "Bribe";
+				}),
+				Choice = new[] { "Title_Expense_Karma" },
+				Reason = "Bribe",
+				Type = KarmaExpenseType.ManualSubtract,
+				Id = character => "",
+				State = character => "",
+				After = "",
+			}.Check();
+		}
+
 		// - No removes the enemy without paying, only Yes needs the karma
 		// - the enemy has 7 points
 		// - the removal has no undo

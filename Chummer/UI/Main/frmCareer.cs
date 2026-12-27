@@ -5482,12 +5482,8 @@ namespace Chummer
 			if (frmNewExpense.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Make sure the Karma expense would not put the character's remaining Karma amount below 0.
-			if (_objCharacter.Karma - frmNewExpense.Amount < 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!CanAfford(frmNewExpense.Amount))
 				return;
-			}
 
 			// Create the Expense Log Entry.
 			ExpenseLogEntry objEntry = new ExpenseLogEntry();
