@@ -10429,6 +10429,7 @@ namespace Chummer
 					break;
 				case KarmaExpenseType.ImproveInitiateGrade:
 					UpdateInitiationGradeList();
+					ShowGradePrice();
 					break;
 				case KarmaExpenseType.ImproveMartialArt:
 					MartialArt objMartialArt = _objFunctions.FindMartialArt(objUndo.ObjectId, _objCharacter.MartialArts);

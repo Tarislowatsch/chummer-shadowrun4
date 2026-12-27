@@ -1,4 +1,5 @@
 Unreleased
+- in career mode, undoing an initiate or submersion grade also corrects the grade and price shown on the button for the next one
 - in career mode, a metamagic or echo paid with Karma no longer uses up the free one of the next grade; saved characters are corrected when they are loaded
 - in creation, an initiate or submersion grade with both a group and an ordeal no longer costs 1 Karma too much at grades 5, 10, 15 and 20
 - the printed sheet uses the strength of the limb for a weapon in a cyberhand, cyberfoot, lower arm or lower leg, as the forms do; it used that of the body

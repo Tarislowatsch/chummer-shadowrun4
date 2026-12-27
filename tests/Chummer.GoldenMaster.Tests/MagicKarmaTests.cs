@@ -20,7 +20,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int SustainingFocusRate = 47;
 
 		// - a group and an ordeal take off 20 % each, rounded up
-		// - the tooltip names the price before and after the raise
+		// - the tooltip names the price before the raise, after it and after its undo
 		[Theory]
 		[InlineData(Magician, 0, false, false, 51, 92)]
 		[InlineData(Magician, 1, true, false, 74, 107)]
@@ -51,7 +51,11 @@ namespace Chummer.GoldenMaster.Tests
 						(added.Grade, added.Group, added.Ordeal, added.Technomancer));
 					Assert.Equal(Title("String_Expense" + kind) + " " + grade + " -> " + (grade + 1), character.ExpenseEntries.Last().Reason);
 					Assert.Equal(Text("Tip_Improve" + kind, grade + 2, nextPrice), KarmaTooltipTests.Tooltip(form, "cmdImproveInitiation"));
-				}, character => Assert.Equal(grade, KarmaUndoTests.Grade(character)),
+				}, character =>
+				{
+					Assert.Equal(grade, KarmaUndoTests.Grade(character));
+					Assert.Equal(Text("Tip_Improve" + kind, grade + 1, price), KarmaTooltipTests.Tooltip(form, "cmdImproveInitiation"));
+				},
 				KarmaExpenseType.ImproveInitiateGrade, character => character.InitiationGrades.Last().InternalId);
 				if (outcome != Outcome.NotEnoughKarma)
 					AssertAsked(result, Text("Message_ConfirmKarmaExpense", Title("String_" + kind), grade + 1, price));
