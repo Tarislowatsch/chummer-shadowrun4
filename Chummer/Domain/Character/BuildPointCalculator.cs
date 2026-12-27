@@ -142,7 +142,7 @@ namespace Chummer
 					}
 					else
 					{
-						intPointsUsed += (objQuality.BP * _objOptions.KarmaQuality);
+						intPointsUsed += KarmaCost.Quality(_objOptions, objQuality.BP);
 					}
 				}
 			}
@@ -184,8 +184,8 @@ namespace Chummer
 					}
 					else
 					{
-						intPointsUsed += (objQuality.BP * _objOptions.KarmaQuality);
-						intNegativePoints += (objQuality.BP * _objOptions.KarmaQuality);
+						intPointsUsed += KarmaCost.Quality(_objOptions, objQuality.BP);
+						intNegativePoints += KarmaCost.Quality(_objOptions, objQuality.BP);
 					}
 				}
 			}
