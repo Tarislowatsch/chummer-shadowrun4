@@ -271,6 +271,40 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Contains(Title(refusal), result.DialogTexts.Single());
 		}
 
+		// - using up a focus leaves its entry in the list
+		// - a bonded one must not stop the next, one never bonded stays unchecked
+		[Fact]
+		public void AFocusThatIsGone()
+		{
+			Gear bonded = null, unbonded = null, next = null;
+			FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				FocusNode(form, bonded.InternalId).Checked = true;
+				foreach (Gear focus in new[] { bonded, unbonded })
+				{
+					FormHost.ControlField<TreeView>(form, "treGear").SelectedNode = KarmaUndoTests.Node(form, "treGear", focus.InternalId);
+					FormHost.Click(form, "cmdGearReduceQty_Click");
+					Assert.DoesNotContain(focus, character.Gear);
+				}
+
+				FocusNode(form, next.InternalId).Checked = true;
+				Assert.True(next.Bonded);
+				int karma = character.Karma;
+
+				FocusNode(form, unbonded.InternalId).Checked = true;
+				Assert.False(FocusNode(form, unbonded.InternalId).Checked);
+				Assert.Equal(karma, character.Karma);
+			}, dialog => false, character =>
+			{
+				ClearFoci(character);
+				character.Options.ConfirmKarmaExpense = false;
+				character.Karma = 1000;
+				bonded = KarmaUndoTests.AddFocus(character);
+				unbonded = KarmaUndoTests.AddFocus(character);
+				next = KarmaUndoTests.AddFocus(character);
+			}, new[] { FormHost.IDYES });
+		}
+
 		[Theory]
 		[InlineData(true, JoinRate, KarmaExpenseType.JoinGroup)]
 		[InlineData(false, LeaveRate, KarmaExpenseType.LeaveGroup)]

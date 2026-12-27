@@ -76,6 +76,9 @@ namespace Chummer
 			return Convert.ToInt32(Math.Ceiling((10 + intGrade * objOptions.KarmaInitiation) * intPercent / 100.0));
 		}
 
+		/// <summary>
+		/// The price of bonding a Focus.
+		/// </summary>
 		public static int Focus(CharacterOptions objOptions, Gear objFocus)
 		{
 			return objFocus.Rating * objOptions.KarmaFocus(objFocus.Name);

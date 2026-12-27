@@ -14661,11 +14661,14 @@ namespace Chummer
 		// False if the limits, the Karma or the user are against it.
 		private bool BindFocus(TreeNode objFocusNode)
 		{
+			if (!FindFocus(objFocusNode, out _, out int intPrice, out string strName))
+				return false;
+
 			// The limits count this Focus along with the bonded ones.
 			List<TreeNode> lstBonded = treFoci.Nodes.Cast<TreeNode>().Where(objNode => objNode.Checked).ToList();
 			lstBonded.Add(objFocusNode);
 			string strLimit = "";
-			if (lstBonded.Sum(objNode => FocusForce(objNode.Tag.ToString())) > _objCharacter.MAG.TotalValue * 5)
+			if (lstBonded.Sum(objNode => FindFocus(objNode, out int intForce, out _, out _) ? intForce : 0) > _objCharacter.MAG.TotalValue * 5)
 				strLimit = LanguageManager.Instance.GetString("Message_FocusMaximumForce");
 			else if (lstBonded.Count > _objCharacter.MAG.TotalValue)
 				strLimit = LanguageManager.Instance.GetString("Message_FocusMaximumNumber");
@@ -14675,34 +14678,36 @@ namespace Chummer
 				return false;
 			}
 
-			string strId = objFocusNode.Tag.ToString();
-			Gear objFocus = _objCharacter.Gear.Find(objGear => objGear.InternalId == strId);
-			int intPrice;
-			string strName;
-			if (objFocus != null)
-			{
-				intPrice = KarmaCost.Focus(_objOptions, objFocus);
-				strName = objFocus.DisplayNameShort;
-			}
-			else
-			{
-				StackedFocus objStack = _objCharacter.StackedFoci.Find(objStacked => objStacked.InternalId == strId);
-				intPrice = objStack.BindingCost;
-				strName = LanguageManager.Instance.GetString("String_StackedFocus") + " " + objStack.Name;
-			}
-
 			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseFocus").Replace("{0}", intPrice.ToString()).Replace("{1}", strName)))
 				return false;
 
-			KarmaPurchase.Book(_objCharacter, intPrice, LanguageManager.Instance.GetString("String_ExpenseBound") + " " + strName, KarmaExpenseType.BindFocus, strId);
+			KarmaPurchase.Book(_objCharacter, intPrice, LanguageManager.Instance.GetString("String_ExpenseBound") + " " + strName, KarmaExpenseType.BindFocus, objFocusNode.Tag.ToString());
 			UpdateCharacterInfo();
 			return true;
 		}
 
-		private int FocusForce(string strId)
+		// False for an entry whose Focus is gone: not every change of the Gear renews the list.
+		private bool FindFocus(TreeNode objFocusNode, out int intForce, out int intPrice, out string strName)
 		{
+			string strId = objFocusNode.Tag.ToString();
 			Gear objFocus = _objCharacter.Gear.Find(objGear => objGear.InternalId == strId);
-			return objFocus != null ? objFocus.Rating : _objCharacter.StackedFoci.Find(objStack => objStack.InternalId == strId).TotalForce;
+			StackedFocus objStack = _objCharacter.StackedFoci.Find(objStacked => objStacked.InternalId == strId);
+			intForce = 0;
+			intPrice = 0;
+			strName = "";
+			if (objFocus != null)
+			{
+				intForce = objFocus.Rating;
+				intPrice = KarmaCost.Focus(_objOptions, objFocus);
+				strName = objFocus.DisplayNameShort;
+			}
+			else if (objStack != null)
+			{
+				intForce = objStack.TotalForce;
+				intPrice = objStack.BindingCost;
+				strName = LanguageManager.Instance.GetString("String_StackedFocus") + " " + objStack.Name;
+			}
+			return objFocus != null || objStack != null;
 		}
 
 		private void cmdImproveInitiation_Click(object sender, EventArgs e)

@@ -23,7 +23,7 @@
 		public static void RaiseGrade(Character objCharacter, bool blnGroup, bool blnOrdeal)
 		{
 			bool blnMagic = objCharacter.MAGEnabled;
-			int intGrade = blnMagic ? objCharacter.InitiateGrade : objCharacter.SubmersionGrade;
+			int intGrade = new InitiationLimit(objCharacter).Grade;
 			InitiationGrade objGrade = new InitiationGrade(objCharacter);
 			objGrade.Create(intGrade + 1, objCharacter.RESEnabled, blnGroup, blnOrdeal);
 			objCharacter.InitiationGrades.Add(objGrade);
