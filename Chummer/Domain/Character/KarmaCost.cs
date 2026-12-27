@@ -124,9 +124,12 @@ namespace Chummer
 			return intBP * objOptions.KarmaQuality;
 		}
 
+		/// <summary>
+		/// The difference between two Qualities. A cheaper one gives no Karma back.
+		/// </summary>
 		public static int QualitySwap(CharacterOptions objOptions, Quality objOld, Quality objNew)
 		{
-			return Quality(objOptions, objNew.BP - objOld.BP);
+			return Math.Max(0, Quality(objOptions, objNew.BP - objOld.BP));
 		}
 
 		private static bool IsSkillsoft(TechProgram objProgram)

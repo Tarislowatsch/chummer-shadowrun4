@@ -109,7 +109,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		[Theory]
 		[InlineData(5, 10, 5)]
-		[InlineData(10, 5, -5)]
+		[InlineData(10, 5, 0)]
 		[InlineData(-20, -5, 15)]
 		public void AQualitySwap(int old, int bought, int points)
 		{

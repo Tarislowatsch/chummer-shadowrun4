@@ -50,7 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 				{
-					if (outcome == Outcome.Declined && Question == null || outcome == Outcome.NotEnoughKarma && Price <= 0)
+					if (outcome == Outcome.Declined && Question == null || outcome == Outcome.NotEnoughKarma && Price == 0)
 						continue;
 					string before = null;
 					bool undone = false;
@@ -415,11 +415,11 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - a swap has no undo
-		// - the price is the difference in BP: a cheaper positive quality pays out karma
+		// - the price is the difference in BP, a cheaper positive quality is free
 		// - the last row: the dialog wrongly offers the other kind too
 		[Theory]
 		[InlineData("Ambidextrous", "Toughness", "Positive", 5)]
-		[InlineData("Toughness", "Ambidextrous", "Positive", -5)]
+		[InlineData("Toughness", "Ambidextrous", "Positive", 0)]
 		[InlineData("Bad Luck", "Weak Immune System", "Negative", 15)]
 		[InlineData("Bad Luck", "Ambidextrous", "Positive", 25)]
 		public void AQualitySwap(string old, string name, string kind, int points)

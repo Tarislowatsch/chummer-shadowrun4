@@ -570,12 +570,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - the caller checks the dialogs: a purchase may open one of its own
 		// - a null object id means the purchase cannot be undone
-		// - a negative price is paid out
 		internal static FormHost.Result Purchase(string fixture, Outcome outcome, int price, Action<Character> prepare,
 			Action<Form> raise, Action<Character> raised, Action<Character> unchanged,
 			KarmaExpenseType type, Func<Character, string> objectId, Func<Form, bool> answer)
 		{
-			int karma = outcome == Outcome.NotEnoughKarma ? price - 1 : Math.Max(price, 0);
+			int karma = outcome == Outcome.NotEnoughKarma ? price - 1 : price;
 			return FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				int entries = character.ExpenseEntries.Count;
@@ -590,7 +589,7 @@ namespace Chummer.GoldenMaster.Tests
 					unchanged(character);
 					return;
 				}
-				Assert.Equal(karma - price, character.Karma);
+				Assert.Equal(0, character.Karma);
 				string id = objectId(character);
 				ExpenseLogEntry entry = Expenses.Booked(character, entries, ExpenseType.Karma, -price, id);
 				raised(character);
