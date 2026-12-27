@@ -1,4 +1,7 @@
 Unreleased
+- in career mode, undoing the purchase of an underbarrel weapon, or of an accessory or mod on one, now removes it; the Nuyen came back and the item stayed
+- in career mode, undoing the purchase of an accessory for a cyberweapon in a vehicle now removes it
+- in career mode, undoing the purchase of a weapon, an accessory, cyberware or anything in a vehicle also removes the weapons and bonuses of the gear inside it
 - in career mode, undoing a month of a lifestyle no longer crashes when no lifestyle is selected; the month was lost without the Nuyen coming back
 - in career mode, selling an item also pays for the accessories and mods on the weapon it brought
 - in career mode, everything in a vehicle can be sold: gear in a location or in an accessory of a weapon, and accessories of a cyberweapon

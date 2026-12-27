@@ -12,12 +12,15 @@ namespace Chummer
 		private readonly Character _objCharacter;
 		private readonly ImprovementManager _objImprovementManager;
 		private readonly CommonFunctions _objFunctions;
+		private readonly bool _blnRefuses;
 
-		public EquipmentRemover(Character objCharacter, ImprovementManager objImprovementManager)
+		/// <param name="blnRefuses">Whether items that belong to another one stay.</param>
+		public EquipmentRemover(Character objCharacter, ImprovementManager objImprovementManager, bool blnRefuses = true)
 		{
 			_objCharacter = objCharacter;
 			_objImprovementManager = objImprovementManager;
 			_objFunctions = new CommonFunctions(objCharacter);
+			_blnRefuses = blnRefuses;
 		}
 
 		/// <summary>
@@ -25,6 +28,9 @@ namespace Chummer
 		/// </summary>
 		public RemovalRefusal RefusalFor(string strId)
 		{
+			if (!_blnRefuses)
+				return RemovalRefusal.None;
+
 			Cyberware objCyberware = _objFunctions.FindCyberware(strId, _objCharacter.Cyberware);
 			if (objCyberware != null)
 				return IsBuiltIn(objCyberware) ? RemovalRefusal.BuiltInCyberware : RemovalRefusal.None;
@@ -52,7 +58,7 @@ namespace Chummer
 				if (objCyberware == null)
 				{
 					Gear objGear = _objFunctions.FindCyberwareGear(strId, _objCharacter.Cyberware, out objCyberware);
-					return RemoveGear(objGear, objCyberware.Gear);
+					return RemoveGear(objGear, objCyberware?.Gear);
 				}
 
 				(objCyberware.Parent == null ? _objCharacter.Cyberware : objCyberware.Parent.Children).Remove(objCyberware);
@@ -85,7 +91,7 @@ namespace Chummer
 				}
 
 				Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out objArmor);
-				return RemoveGear(objGear, objArmor.Gear);
+				return RemoveGear(objGear, objArmor?.Gear);
 			});
 		}
 
@@ -109,7 +115,7 @@ namespace Chummer
 
 				WeaponAccessory objAccessory;
 				Gear objGear = _objFunctions.FindWeaponGear(strId, _objCharacter.Weapons, out objAccessory);
-				return RemoveGear(objGear, objAccessory.Gear);
+				return RemoveGear(objGear, objAccessory?.Gear);
 			});
 		}
 
@@ -258,8 +264,12 @@ namespace Chummer
 				objChangedSensor);
 		}
 
+		// The Find methods can return an empty Gear when they find nothing, but then no holder.
 		private IEnumerable<string> RemoveGear(Gear objGear, List<Gear> lstHolder)
 		{
+			if (objGear == null || lstHolder == null)
+				return new string[0];
+
 			(objGear.Parent == null ? lstHolder : objGear.Parent.Children).Remove(objGear);
 			return Delete(objGear);
 		}

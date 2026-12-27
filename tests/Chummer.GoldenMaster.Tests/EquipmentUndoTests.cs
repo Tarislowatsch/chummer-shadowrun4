@@ -16,78 +16,49 @@ namespace Chummer.GoldenMaster.Tests
 		// An undo without a fault is only its type: everything inside is gone, "./" is the undone item.
 		private static readonly Dictionary<string, string> PinnedUndos = new Dictionary<string, string>
 		{
-			{ "ware", "AddCyberware; leaves the bonus of ./part/gun/scope/gear; leaves ./part/gun/scope/gear/gun" },
+			{ "ware", "AddCyberware" },
 			{ "ware/chip", "AddCyberwareGear" },
 			{ "ware/chip/sub", "AddCyberwareGear" },
-			{ "ware/part", "AddCyberware; leaves the bonus of ./gun/scope/gear; leaves ./gun/scope/gear/gun" },
+			{ "ware/part", "AddCyberware" },
 			{ "ware/part/chip", "AddCyberwareGear" },
-			{ "ware/part/gun/scope", "AddWeaponAccessory; leaves the bonus of ./gear; leaves ./gear/gun" },
+			{ "ware/part/gun/scope", "AddWeaponAccessory" },
 			{ "ware/part/gun/scope/gear", "AddWeaponGear" },
 			{ "armor", "AddArmor" },
 			{ "armor/gear", "AddArmorGear" },
 			{ "armor/gear/sub", "AddArmorGear" },
 			{ "armor/mod", "AddArmorMod" },
-			{ "rifle", "AddWeapon"
-				+ "; leaves the bonus of ./scope/gear, ./under/scope/gear, ./scope/gear/sub"
-				+ "; leaves ./scope/gear/gun, ./under/scope/gear/gun, ./scope/gear/sub/gun" },
-			{ "rifle/scope", "AddWeaponAccessory"
-				+ "; leaves the bonus of ./gear, ./gear/sub"
-				+ "; leaves ./gear/gun, ./gear/sub/gun" },
+			{ "rifle", "AddWeapon" },
+			{ "rifle/scope", "AddWeaponAccessory" },
 			{ "rifle/scope/gear", "AddWeaponGear" },
 			{ "rifle/scope/gear/sub", "AddWeaponGear" },
 			{ "rifle/stock", "AddWeaponMod" },
-			{ "rifle/under", "AddWeapon"
-				+ "; leaves rifle/under, ./scope, ./scope/gear, ./scope/gear/gun, ./stock"
-				+ "; leaves the bonus of ./scope/gear" },
-			{ "rifle/under/scope", "AddWeaponAccessory"
-				+ "; leaves rifle/under/scope, ./gear, ./gear/gun"
-				+ "; leaves the bonus of ./gear" },
+			{ "rifle/under", "AddWeapon" },
+			{ "rifle/under/scope", "AddWeaponAccessory" },
 			{ "rifle/under/scope/gear", "AddWeaponGear" },
-			{ "rifle/under/stock", "AddWeaponMod; leaves rifle/under/stock" },
+			{ "rifle/under/stock", "AddWeaponMod" },
 			{ "pack", "AddGear" },
 			{ "pack/box", "AddGear" },
 			{ "pack/box/bag", "AddGear" },
-			{ "van", "AddVehicle"
-				+ "; leaves the bonus of ./gear, ./gear/box, ./gear/box/bag, ./stored, ./stored/box, ./stored/box/bag, "
-				+ "./mount/turret/scope/gear, ./mount/turret/under/scope/gear, ./mount/turret/scope/gear/sub, ./mount/arm/gun/scope/gear" },
-			{ "van/gear", "AddVehicleGear"
-				+ "; leaves the bonus of van/gear, ./box, ./box/bag"
-				+ "; leaves ./gun, ./box/gun, ./box/bag/gun" },
-			{ "van/gear/box", "AddVehicleGear; leaves the bonus of van/gear/box, ./bag; leaves ./gun, ./bag/gun" },
-			{ "van/gear/box/bag", "AddVehicleGear; leaves the bonus of van/gear/box/bag; leaves ./gun" },
-			{ "van/mount", "AddVehicleMod"
-				+ "; leaves the bonus of ./turret/scope/gear, ./turret/under/scope/gear, ./turret/scope/gear/sub, ./arm/gun/scope/gear"
-				+ "; leaves ./turret/scope/gear/gun, ./turret/under/scope/gear/gun, ./turret/scope/gear/sub/gun, "
-				+ "./arm/gun, ./arm/gun/scope, ./arm/gun/scope/gear, ./arm/gun/scope/gear/gun" },
-			{ "van/mount/arm", "AddVehicleModCyberware"
-				+ "; leaves ./gun, ./gun/scope, ./gun/scope/gear, ./gun/scope/gear/gun"
-				+ "; leaves the bonus of ./gun/scope/gear" },
-			{ "van/mount/arm/gun/scope", "AddVehicleWeaponAccessory"
-				+ "; leaves van/mount/arm/gun/scope, ./gear, ./gear/gun"
-				+ "; leaves the bonus of ./gear" },
-			{ "van/mount/arm/gun/scope/gear", "AddWeaponGear; leaves ./gun" },
-			{ "van/mount/turret", "AddVehicleWeapon"
-				+ "; leaves the bonus of ./scope/gear, ./under/scope/gear, ./scope/gear/sub"
-				+ "; leaves ./scope/gear/gun, ./under/scope/gear/gun, ./scope/gear/sub/gun" },
-			{ "van/mount/turret/scope", "AddVehicleWeaponAccessory"
-				+ "; leaves the bonus of ./gear, ./gear/sub"
-				+ "; leaves ./gear/gun, ./gear/sub/gun" },
-			{ "van/mount/turret/scope/gear", "AddWeaponGear; leaves ./gun, ./sub/gun" },
-			{ "van/mount/turret/scope/gear/sub", "AddWeaponGear; leaves ./gun" },
+			{ "van", "AddVehicle" },
+			{ "van/gear", "AddVehicleGear" },
+			{ "van/gear/box", "AddVehicleGear" },
+			{ "van/gear/box/bag", "AddVehicleGear" },
+			{ "van/mount", "AddVehicleMod" },
+			{ "van/mount/arm", "AddVehicleModCyberware" },
+			{ "van/mount/arm/gun/scope", "AddVehicleWeaponAccessory" },
+			{ "van/mount/arm/gun/scope/gear", "AddWeaponGear" },
+			{ "van/mount/turret", "AddVehicleWeapon" },
+			{ "van/mount/turret/scope", "AddVehicleWeaponAccessory" },
+			{ "van/mount/turret/scope/gear", "AddWeaponGear" },
+			{ "van/mount/turret/scope/gear/sub", "AddWeaponGear" },
 			{ "van/mount/turret/stock", "AddVehicleWeaponMod" },
-			{ "van/mount/turret/under", "AddVehicleWeapon"
-				+ "; leaves the bonus of ./scope/gear"
-				+ "; leaves ./scope/gear/gun" },
-			{ "van/mount/turret/under/scope", "AddVehicleWeaponAccessory"
-				+ "; leaves the bonus of ./gear"
-				+ "; leaves ./gear/gun" },
-			{ "van/mount/turret/under/scope/gear", "AddWeaponGear; leaves ./gun" },
+			{ "van/mount/turret/under", "AddVehicleWeapon" },
+			{ "van/mount/turret/under/scope", "AddVehicleWeaponAccessory" },
+			{ "van/mount/turret/under/scope/gear", "AddWeaponGear" },
 			{ "van/mount/turret/under/stock", "AddVehicleWeaponMod" },
-			{ "van/stored", "AddVehicleGear"
-				+ "; leaves the bonus of van/stored, ./box, ./box/bag"
-				+ "; leaves ./gun, ./box/gun, ./box/bag/gun" },
-			{ "van/stored/box", "AddVehicleGear; leaves the bonus of van/stored/box, ./bag; leaves ./gun, ./bag/gun" },
-			{ "van/stored/box/bag", "AddVehicleGear; leaves the bonus of van/stored/box/bag; leaves ./gun" },
+			{ "van/stored", "AddVehicleGear" },
+			{ "van/stored/box", "AddVehicleGear" },
+			{ "van/stored/box/bag", "AddVehicleGear" },
 		};
 
 		[Theory]

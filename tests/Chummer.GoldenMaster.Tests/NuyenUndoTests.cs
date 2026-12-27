@@ -32,12 +32,7 @@ namespace Chummer.GoldenMaster.Tests
 					return mod;
 				} },
 				{ "AddArmor", character => NewArmor(character) },
-				{ "AddArmorMod", character =>
-				{
-					ArmorMod mod = new ArmorMod(character);
-					NewArmor(character).ArmorMods.Add(mod);
-					return mod;
-				} },
+				{ "AddArmorMod", character => NewArmorMod(character, NewArmor(character)) },
 				{ "AddArmorGear", character => Nested(character, NewArmor(character).Gear, 0) },
 				{ "AddArmorGear, plugin", character => Nested(character, NewArmor(character).Gear, 1) },
 				{ "AddArmorGear, plugin of a plugin", character => Nested(character, NewArmor(character).Gear, 2) },
@@ -337,8 +332,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo("AddArmor", character =>
 			{
 				Armor bought = NewArmor(character);
-				ArmorMod mod = new ArmorMod(character);
-				bought.ArmorMods.Add(mod);
+				ArmorMod mod = NewArmorMod(character, bought);
 				gear = WithBonus(character, new Gear(character), Improvement.ImprovementSource.Gear);
 				bought.Gear.Add(gear);
 				weapons = new[] { Created(character, id => mod.WeaponID = id), Created(character, id => gear.WeaponID = id) };
@@ -361,8 +355,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				if (type == "AddArmorMod")
 				{
-					ArmorMod mod = new ArmorMod(character);
-					NewArmor(character).ArmorMods.Add(mod);
+					ArmorMod mod = NewArmorMod(character, NewArmor(character));
 					weapon = Created(character, id => mod.WeaponID = id);
 					return mod;
 				}
@@ -431,6 +424,13 @@ namespace Chummer.GoldenMaster.Tests
 			Armor armor = new Armor(character) { Location = Locker };
 			character.Armor.Add(armor);
 			return armor;
+		}
+
+		private static ArmorMod NewArmorMod(Character character, Armor armor)
+		{
+			ArmorMod mod = new ArmorMod(character) { Parent = armor };
+			armor.ArmorMods.Add(mod);
+			return mod;
 		}
 
 		private static Vehicle NewVehicle(Character character)
