@@ -5360,12 +5360,8 @@ namespace Chummer
 					blnPayWithKarma = true;
 			}
 
-			if (blnPayWithKarma && _objCharacter.Karma < _objOptions.KarmaMetamagic)
-			{
-				// Make sure the Karma expense would not put them over the limit.
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (blnPayWithKarma && !CanAfford(_objOptions.KarmaMetamagic))
 				return;
-			}
 
 			frmSelectMetamagic frmPickMetamagic = new frmSelectMetamagic(_objCharacter);
 			if (_objCharacter.RESEnabled)

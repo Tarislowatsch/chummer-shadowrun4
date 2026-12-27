@@ -85,20 +85,31 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(price, new InitiationGrade(character) { Grade = grade, Group = group, Ordeal = ordeal }.KarmaCost);
 		}
 
-		// The house rule changes the price of a new form only.
 		[Theory]
-		[InlineData("Common Use", false, KarmaPurchaseTests.NewFormRate, 5 * KarmaPurchaseTests.FormRate, KarmaPurchaseTests.OptionRate)]
-		[InlineData(KarmaPurchaseTests.Skillsofts, false, KarmaPurchaseTests.SkillsoftRate, KarmaPurchaseTests.SkillsoftRate, KarmaPurchaseTests.SkillsoftRate)]
-		[InlineData("Common Use", true, KarmaPurchaseTests.SpellRate, 5 * KarmaPurchaseTests.FormRate, KarmaPurchaseTests.OptionRate)]
-		[InlineData(KarmaPurchaseTests.Skillsofts, true, KarmaPurchaseTests.SpellRate, KarmaPurchaseTests.SkillsoftRate, KarmaPurchaseTests.SkillsoftRate)]
-		public void AComplexForm(string category, bool likeSpells, int learned, int raised, int option)
+		[MemberData(nameof(KarmaPurchaseTests.NewComplexForms), MemberType = typeof(KarmaPurchaseTests))]
+		public void ANewComplexForm(string name, bool likeSpells, int price)
 		{
 			CharacterOptions options = PurchaseRates();
 			options.AlternateComplexFormCost = likeSpells;
-			TechProgram program = new TechProgram(new Character()) { Category = category, Rating = 4 };
-			Assert.Equal(learned, KarmaCost.NewComplexForm(options, program));
-			Assert.Equal(raised, KarmaCost.ComplexForm(options, program));
-			Assert.Equal(option, KarmaCost.ComplexFormOption(options, program));
+			string category = KarmaUndoTests.Data("programs.xml", "/chummer/programs/program", name)["category"].InnerText;
+			Assert.Equal(price, KarmaCost.NewComplexForm(options, new TechProgram(new Character()) { Category = category }));
+		}
+
+		// The house rule changes the price of a new form only.
+		[Theory]
+		[MemberData(nameof(KarmaPurchaseTests.ComplexFormRaises), MemberType = typeof(KarmaPurchaseTests))]
+		public void AComplexFormRaise(string category, bool option, int price, int nextPrice)
+		{
+			CharacterOptions options = PurchaseRates();
+			options.AlternateComplexFormCost = true;
+			TechProgram program = new TechProgram(new Character()) { Category = category };
+			Func<int, int> priceFrom = rating =>
+			{
+				program.Rating = rating;
+				return option ? KarmaCost.ComplexFormOption(options, program) : KarmaCost.ComplexForm(options, program);
+			};
+			Assert.Equal(price, priceFrom(4));
+			Assert.Equal(nextPrice, priceFrom(5));
 		}
 
 		[Fact]

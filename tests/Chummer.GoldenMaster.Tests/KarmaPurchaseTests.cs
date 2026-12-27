@@ -13,14 +13,14 @@ namespace Chummer.GoldenMaster.Tests
 	public class KarmaPurchaseTests
 	{
 		// None of these is a default or a rate of the other karma tests.
-		internal const int SpellRate = 53;
-		internal const int NewFormRate = 59;
-		internal const int FormRate = 61;
-		internal const int OptionRate = 67;
-		internal const int SkillsoftRate = 71;
-		internal const int ManeuverRate = 73;
+		private const int SpellRate = 53;
+		private const int NewFormRate = 59;
+		private const int FormRate = 61;
+		private const int OptionRate = 67;
+		private const int SkillsoftRate = 71;
+		private const int ManeuverRate = 73;
 		internal const int QualityRate = 79;
-		internal const string Skillsofts = "Skillsofts";
+		private const string Skillsofts = "Skillsofts";
 
 		// One purchase, run once per outcome.
 		private sealed class Purchase
@@ -167,11 +167,16 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// The option prices every complex form like a spell, a skillsoft too.
+		public static readonly TheoryData<string, bool, int> NewComplexForms = new TheoryData<string, bool, int>
+		{
+			{ "Analyze", false, NewFormRate },
+			{ "Knowsoft", false, SkillsoftRate },
+			{ "Analyze", true, SpellRate },
+			{ "Knowsoft", true, SpellRate },
+		};
+
 		[Theory]
-		[InlineData("Analyze", false, NewFormRate)]
-		[InlineData("Knowsoft", false, SkillsoftRate)]
-		[InlineData("Analyze", true, SpellRate)]
-		[InlineData("Knowsoft", true, SpellRate)]
+		[MemberData(nameof(NewComplexForms))]
 		public void AComplexForm(string name, bool likeSpells, int price)
 		{
 			bool asksForText = name == "Knowsoft";
@@ -196,11 +201,17 @@ namespace Chummer.GoldenMaster.Tests
 			}.Check();
 		}
 
+		// A form is raised from 4, an option from 1.
+		public static readonly TheoryData<string, bool, int, int> ComplexFormRaises = new TheoryData<string, bool, int, int>
+		{
+			{ "Common Use", false, 5 * FormRate, 6 * FormRate },
+			{ Skillsofts, false, SkillsoftRate, SkillsoftRate },
+			{ "Common Use", true, OptionRate, OptionRate },
+			{ Skillsofts, true, SkillsoftRate, SkillsoftRate },
+		};
+
 		[Theory]
-		[InlineData("Common Use", false, 5 * FormRate, 6 * FormRate)]
-		[InlineData(Skillsofts, false, SkillsoftRate, SkillsoftRate)]
-		[InlineData("Common Use", true, OptionRate, OptionRate)]
-		[InlineData(Skillsofts, true, SkillsoftRate, SkillsoftRate)]
+		[MemberData(nameof(ComplexFormRaises))]
 		public void AComplexFormRaise(string category, bool option, int price, int nextPrice)
 		{
 			int rating = option ? 1 : 4;
@@ -588,7 +599,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// A tree on a tab nobody opened raises no AfterSelect.
-		private static void OpenAndPick(Form form, string tree, string tag)
+		internal static void OpenAndPick(Form form, string tree, string tag)
 		{
 			KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, tree));
 			Pick(form, tree, tag);
