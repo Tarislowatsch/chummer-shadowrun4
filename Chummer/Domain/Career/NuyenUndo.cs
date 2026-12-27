@@ -91,8 +91,7 @@ namespace Chummer
 					return _objFunctions.FindGear(objUndo.ObjectId, _objCharacter.Gear);
 				case NuyenExpenseType.AddArmorGear:
 					Armor objArmor;
-					Gear objGear = _objFunctions.FindArmorGear(objUndo.ObjectId, _objCharacter.Armor, out objArmor);
-					return objArmor == null ? null : objGear;
+					return _objFunctions.FindArmorGear(objUndo.ObjectId, _objCharacter.Armor, out objArmor);
 				case NuyenExpenseType.AddVehicleGear:
 					Vehicle objVehicle;
 					return _objFunctions.FindVehicleGear(objUndo.ObjectId, _objCharacter.Vehicles, out objVehicle);

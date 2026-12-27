@@ -92,7 +92,11 @@ namespace Chummer.GoldenMaster.Tests
 				vehicle.Mods.Add(mod);
 				EquipmentOutfit.ImproveSensor(mod, sensor);
 				return mod;
-			}, form => { }, (form, character) => Assert.Equal("Large Drone Sensor", sensor.Name));
+			}, form => { }, (form, character) =>
+			{
+				Assert.Equal("Large Drone Sensor", sensor.Name);
+				Assert.Equal("Large Drone Sensor", Shown(form, sensor.InternalId).Single().Text);
+			});
 		}
 
 		// The entry goes and the nuyen come back, as for armor.
