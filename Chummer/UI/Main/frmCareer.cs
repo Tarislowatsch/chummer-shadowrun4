@@ -14634,19 +14634,13 @@ namespace Chummer
 
 		private void cmdImproveInitiation_Click(object sender, EventArgs e)
 		{
-			bool blnMagic = _objCharacter.MAGEnabled;
-			InitiationLimit objLimit = new InitiationLimit(_objCharacter);
-			if (!objLimit.CanRaiseGrade)
-			{
-				string strMessage = blnMagic ? LanguageManager.Instance.GetString("Message_CannotIncreaseInitiateGrade") : LanguageManager.Instance.GetString("Message_CannotIncreaseSubmersionGrade");
-				string strTitle = blnMagic ? LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseInitiateGrade") : LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseSubmersionGrade");
-				MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!_objController.ConfirmGradeLimit())
 				return;
-			}
 
-			int intPrice = KarmaCost.Grade(_objOptions, objLimit.Grade + 1, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
-			string strGrade = blnMagic ? LanguageManager.Instance.GetString("String_InitiateGrade") : LanguageManager.Instance.GetString("String_SubmersionGrade");
-			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strGrade).Replace("{1}", (objLimit.Grade + 1).ToString()).Replace("{2}", intPrice.ToString())))
+			int intNext = new InitiationLimit(_objCharacter).Grade + 1;
+			int intPrice = KarmaCost.Grade(_objOptions, intNext, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
+			string strGrade = _objCharacter.MAGEnabled ? LanguageManager.Instance.GetString("String_InitiateGrade") : LanguageManager.Instance.GetString("String_SubmersionGrade");
+			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strGrade).Replace("{1}", intNext.ToString()).Replace("{2}", intPrice.ToString())))
 				return;
 
 			KarmaPurchase.RaiseGrade(_objCharacter, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);

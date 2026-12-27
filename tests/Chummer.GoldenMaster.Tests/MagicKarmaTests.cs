@@ -282,7 +282,7 @@ namespace Chummer.GoldenMaster.Tests
 				FocusNode(form, bonded.InternalId).Checked = true;
 				foreach (Gear focus in new[] { bonded, unbonded })
 				{
-					FormHost.ControlField<TreeView>(form, "treGear").SelectedNode = KarmaUndoTests.Node(form, "treGear", focus.InternalId);
+					KarmaUndoTests.Pick(form, "treGear", focus.InternalId);
 					FormHost.Click(form, "cmdGearReduceQty_Click");
 					Assert.DoesNotContain(focus, character.Gear);
 				}

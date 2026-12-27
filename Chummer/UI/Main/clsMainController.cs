@@ -720,6 +720,21 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Say so and return false if MAG or RES allows no further Initiate or Submersion Grade.
+		/// </summary>
+		public bool ConfirmGradeLimit()
+		{
+			if (new InitiationLimit(_objCharacter).CanRaiseGrade)
+				return true;
+
+			bool blnMagic = _objCharacter.MAGEnabled;
+			string strMessage = blnMagic ? LanguageManager.Instance.GetString("Message_CannotIncreaseInitiateGrade") : LanguageManager.Instance.GetString("Message_CannotIncreaseSubmersionGrade");
+			string strTitle = blnMagic ? LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseInitiateGrade") : LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseSubmersionGrade");
+			MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			return false;
+		}
+
+		/// <summary>
 		/// Populate the list of Bonded Foci.
 		/// </summary>
 		public void PopulateFocusList(TreeView treFoci)

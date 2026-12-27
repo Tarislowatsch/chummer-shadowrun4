@@ -6057,14 +6057,8 @@ namespace Chummer
 
 		private void cmdImproveInitiation_Click(object sender, EventArgs e)
 		{
-			if (!new InitiationLimit(_objCharacter).CanRaiseGrade)
-			{
-				bool blnMagic = _objCharacter.MAGEnabled;
-				string strMessage = blnMagic ? LanguageManager.Instance.GetString("Message_CannotIncreaseInitiateGrade") : LanguageManager.Instance.GetString("Message_CannotIncreaseSubmersionGrade");
-				string strTitle = blnMagic ? LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseInitiateGrade") : LanguageManager.Instance.GetString("MessageTitle_CannotIncreaseSubmersionGrade");
-				MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!_objController.ConfirmGradeLimit())
 				return;
-			}
 
 			InitiationGrade.AddNext(_objCharacter, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
 
