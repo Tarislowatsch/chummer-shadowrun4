@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
 using static Chummer.GoldenMaster.Tests.KarmaUndoTests;
 
 namespace Chummer.GoldenMaster.Tests
@@ -176,11 +177,6 @@ namespace Chummer.GoldenMaster.Tests
 				: outcome == Outcome.ChoiceCancelled ? "Title_SelectSkill"
 				: "MessageTitle_ConfirmKarmaExpense";
 			Assert.Single(result.DialogTitles, Title(key));
-		}
-
-		private static string Title(string key)
-		{
-			return LanguageManager.Instance.GetString(key);
 		}
 
 		private static IEnumerable<TreeNode> ComplexFormNodes(Form form)

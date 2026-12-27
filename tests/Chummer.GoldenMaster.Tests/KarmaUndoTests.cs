@@ -70,7 +70,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.Improvements.RemoveAll(improvement => IsGradeBonus(improvement));
 			}, form =>
 			{
-				Character character = FormHost.ControlField<Character>(form, "_objCharacter");
+				Character character = Of(form);
 				grade = Grade(character);
 				maximum = Maximum(character);
 				grades = Grades(form);
@@ -95,7 +95,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(fixture, character => { }, form =>
 			{
 				FormHost.Click(form, "cmdAddMetamagic_Click");
-				Character character = FormHost.ControlField<Character>(form, "_objCharacter");
+				Character character = Of(form);
 				Assert.Contains(metamagic, character.Metamagics.Select(entry => entry.Name));
 			}, (form, character) =>
 			{

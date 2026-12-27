@@ -199,8 +199,7 @@ namespace Chummer.GoldenMaster.Tests
 		// The control's Load runs only once the user opens its tab.
 		private static bool ForceEnabled(SpiritControl control)
 		{
-			TabPage page = (TabPage)control.Parent.Parent;
-			((TabControl)page.Parent).SelectedTab = page;
+			KarmaTooltipTests.OpenTab(control);
 			return FormHost.ControlField<NumericUpDown>(control, "nudForce").Enabled;
 		}
 
