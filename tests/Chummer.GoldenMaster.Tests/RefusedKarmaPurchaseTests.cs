@@ -2,8 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using System.Xml;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
+using static Chummer.GoldenMaster.Tests.KarmaUndoTests;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -122,20 +123,9 @@ namespace Chummer.GoldenMaster.Tests
 			Outcome outcome, Action<Form, Character, Before> check)
 		{
 			Quality old = null;
-			return Purchase(outcome, character =>
+			return Purchase(outcome, character => old = AddQuality(character, OldQuality), (form, character) =>
 			{
-				XmlNode data = XmlManager.Instance.Load("qualities.xml")
-					.SelectSingleNode("/chummer/qualities/quality[name = \"" + OldQuality + "\"]");
-				old = new Quality(character);
-				old.Create(data, character, QualitySource.Selected,
-					new TreeNode(), new List<Weapon>(), new List<TreeNode>());
-				character.Qualities.Add(old);
-			}, (form, character) =>
-			{
-				TreeView qualities = FormHost.ControlField<TreeView>(form, "treQualities");
-				qualities.SelectedNode = qualities.Nodes.Cast<TreeNode>()
-					.SelectMany(type => type.Nodes.Cast<TreeNode>())
-					.Single(node => node.Tag.ToString() == old.InternalId);
+				Pick(form, "treQualities", old.InternalId);
 				Before before = new Before
 				{
 					Improvements = QualityImprovements(character),
@@ -189,11 +179,6 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Single(result.DialogTitles, Title(key));
 		}
 
-		private static string Title(string key)
-		{
-			return LanguageManager.Instance.GetString(key);
-		}
-
 		private static IEnumerable<TreeNode> ComplexFormNodes(Form form)
 		{
 			return FormHost.ControlField<TreeView>(form, "treComplexForms").Nodes.Cast<TreeNode>()
@@ -223,11 +208,6 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return character.Improvements.Count(improvement
 				=> improvement.ImproveSource == Improvement.ImprovementSource.Quality);
-		}
-
-		private static string[] QualityNames(Character character)
-		{
-			return character.Qualities.Select(quality => quality.Name).ToArray();
 		}
 
 		private static int DamageResistance(Form form)

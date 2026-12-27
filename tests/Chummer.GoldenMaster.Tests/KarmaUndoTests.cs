@@ -70,7 +70,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.Improvements.RemoveAll(improvement => IsGradeBonus(improvement));
 			}, form =>
 			{
-				Character character = FormHost.ControlField<Character>(form, "_objCharacter");
+				Character character = Of(form);
 				grade = Grade(character);
 				maximum = Maximum(character);
 				grades = Grades(form);
@@ -95,7 +95,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(fixture, character => { }, form =>
 			{
 				FormHost.Click(form, "cmdAddMetamagic_Click");
-				Character character = FormHost.ControlField<Character>(form, "_objCharacter");
+				Character character = Of(form);
 				Assert.Contains(metamagic, character.Metamagics.Select(entry => entry.Name));
 			}, (form, character) =>
 			{
@@ -136,7 +136,7 @@ namespace Chummer.GoldenMaster.Tests
 					Assert.Contains("Goring Horns", Of(form).Weapons.Select(weapon => weapon.Name));
 				}, (form, character) =>
 				{
-					Assert.DoesNotContain("Goring Horns", character.Qualities.Select(quality => quality.Name));
+					Assert.DoesNotContain("Goring Horns", QualityNames(character));
 					Assert.Equal(weapons, character.Weapons.Select(weapon => weapon.Name));
 				}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
 					() => Choose(dialog, "lstQualities", "Goring Horns")));
@@ -152,7 +152,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal("Toughness", added.Name);
 				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == added.InternalId);
 			}, (form, character) =>
-				Assert.DoesNotContain("Toughness", character.Qualities.Select(quality => quality.Name)),
+				Assert.DoesNotContain("Toughness", QualityNames(character)),
 			dialog => FormHost.Confirm<frmSelectQuality>(dialog,
 				() => Choose(dialog, "lstQualities", "Toughness")));
 		}
@@ -168,7 +168,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddSpell_Click");
 				Assert.Equal(name, Of(form).Spells.Single().Name);
 			}, (form, character) => Assert.Empty(character.Spells),
-			dialog => FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name)));
+			dialog => PickSpell(dialog, name));
 		}
 
 		// - a translated tree shows another text than the name the undo entry holds
@@ -279,8 +279,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, (form, character) => Assert.Empty(character.TechPrograms.Single().Options),
 			dialog => FormHost.Confirm<frmSelectProgramOption>(dialog,
 				() => Choose(dialog, "lstOptions", name))
-				|| FormHost.Confirm<frmSelectText>(dialog,
-					() => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test"));
+				|| EnterText(dialog));
 		}
 
 		// Without a form: there, unchecking the node unbinds as well.
@@ -416,7 +415,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(before, Improvements(Of(form)));
 				Assert.Equal(trees, Trees(form));
 			}, (form, character) => { }, dialog =>
-				FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name))
+				PickSpell(dialog, name)
 				|| FormHost.Confirm<frmSelectMartialArt>(dialog, () => Choose(dialog, "lstMartialArts", name))
 				|| FormHost.Confirm<frmSelectProgram>(dialog, () => Pick(dialog, "trePrograms", name))
 				|| FormHost.Confirm<frmSelectMetamagic>(dialog, () => Choose(dialog, "lstMetamagic", name)));
@@ -506,7 +505,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(undo, result.DialogTitles.Last());
 		}
 
-		private static Character Of(Form form)
+		internal static Character Of(Form form)
 		{
 			return FormHost.ControlField<Character>(form, "_objCharacter");
 		}
@@ -556,6 +555,25 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.ControlField<ListBox>(form, "lstInitiation").Items.Cast<string>().ToArray();
 		}
 
+		internal static Quality AddQuality(Character character, string name,
+			QualitySource source = QualitySource.Selected, string text = "")
+		{
+			Quality quality = new Quality(character);
+			quality.Create(Data("qualities.xml", "/chummer/qualities/quality", name), character, source,
+				new TreeNode(), new List<Weapon>(), new List<TreeNode>(), text);
+			character.Qualities.Add(quality);
+			return quality;
+		}
+
+		internal static Spell AddSpell(Character character)
+		{
+			Spell spell = new Spell(character);
+			spell.Create(Data("spells.xml", "/chummer/spells/spell", "Manabolt"), character, new TreeNode(), "", false, false);
+			character.Spells.Clear();
+			character.Spells.Add(spell);
+			return spell;
+		}
+
 		internal static void AddMartialArt(Character character, int rating)
 		{
 			MartialArt art = new MartialArt(character);
@@ -593,6 +611,16 @@ namespace Chummer.GoldenMaster.Tests
 		internal static void Choose(Form dialog, string list, string name)
 		{
 			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = name;
+		}
+
+		internal static bool EnterText(Form dialog)
+		{
+			return FormHost.Confirm<frmSelectText>(dialog, () => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test");
+		}
+
+		internal static bool PickSpell(Form dialog, string name)
+		{
+			return FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name));
 		}
 
 		internal static void Pick(Form dialog, string tree, string tag)
@@ -639,6 +667,11 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return Skills(form).Single(skill => skill.SkillName == name
 				&& (specialization == "" || skill.SkillSpec == specialization)).SkillRating;
+		}
+
+		internal static string[] QualityNames(Character character)
+		{
+			return character.Qualities.Select(quality => quality.Name).ToArray();
 		}
 
 		internal static bool IsGradeBonus(Improvement improvement)

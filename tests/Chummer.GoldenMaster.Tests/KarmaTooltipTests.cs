@@ -78,9 +78,9 @@ namespace Chummer.GoldenMaster.Tests
 					"", "", 1, Improvement.ImprovementSource.Power, "linguistics", false));
 		}
 
-		private static string Improve(int next, int price)
+		internal static string Improve(int next, int price)
 		{
-			return KarmaRaiseTests.Title("Tip_ImproveItem").Replace("{0}", next.ToString()).Replace("{1}", price.ToString());
+			return KarmaRaiseTests.Text("Tip_ImproveItem", next, price);
 		}
 
 		// A skill at its maximum offers no raise: its button names no price.
@@ -129,8 +129,7 @@ namespace Chummer.GoldenMaster.Tests
 			string[] shown = new string[2];
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
-				expected = KarmaRaiseTests.Title("Tip_ImproveItem").Replace("{0}", next(character).ToString())
-					.Replace("{1}", price.ToString());
+				expected = Improve(next(character), price);
 				shown[0] = Tooltip(owner(form), button);
 				raise(form);
 				KarmaUndoTests.UndoLastExpense(form, character);
@@ -148,14 +147,19 @@ namespace Chummer.GoldenMaster.Tests
 		// A skill control's Load runs only once the user opens its tab.
 		internal static string Tooltip(Control owner, string button)
 		{
-			for (Control parent = owner; parent != null; parent = parent.Parent)
+			OpenTab(owner);
+			return FormHost.ControlField<ToolTip>(owner, "tipTooltip")
+				.GetToolTip(FormHost.ControlField<Button>(owner, button));
+		}
+
+		internal static void OpenTab(Control control)
+		{
+			for (Control parent = control; parent != null; parent = parent.Parent)
 			{
 				TabPage page = parent as TabPage;
 				if (page != null)
 					((TabControl)page.Parent).SelectedTab = page;
 			}
-			return FormHost.ControlField<ToolTip>(owner, "tipTooltip")
-				.GetToolTip(FormHost.ControlField<Button>(owner, button));
 		}
 	}
 }

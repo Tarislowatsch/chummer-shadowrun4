@@ -78,18 +78,14 @@ namespace Chummer.GoldenMaster.Tests
 			string seen = After(method, enemies, 0, form =>
 			{
 				Call(form, "cmdAddQuality_Click", form, EventArgs.Empty);
-				added = FormHost.ControlField<Character>(form, "_objCharacter").Qualities.Any(quality => quality.Name == "Combat Paralysis")
+				added = KarmaUndoTests.Of(form).Qualities.Any(quality => quality.Name == "Combat Paralysis")
 					? " added" : "";
 			}, character =>
 			{
 				character.Qualities.Clear();
 				character.Options.BPContact = contactCost;
 				character.Options.KarmaContact = contactCost;
-			}, dialog => FormHost.Confirm<frmSelectQuality>(dialog, () =>
-			{
-				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Negative";
-				FormHost.ControlField<ListBox>(dialog, "lstQualities").SelectedValue = "Combat Paralysis";
-			}));
+			}, dialog => KarmaPurchaseTests.PickQuality(dialog, "Combat Paralysis", "Negative"));
 
 			Assert.Equal(expected, seen + added);
 		}

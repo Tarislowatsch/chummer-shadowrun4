@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -878,11 +879,6 @@ namespace Chummer.GoldenMaster.Tests
 		private static IEnumerable<string> Ids(IEnumerable<CatalogEntity> items)
 		{
 			return items.Select(item => item.InternalId);
-		}
-
-		private static string Title(string key)
-		{
-			return KarmaRaiseTests.Title(key);
 		}
 
 		// Every equipment class has its own DisplayNameShort, the base class none.

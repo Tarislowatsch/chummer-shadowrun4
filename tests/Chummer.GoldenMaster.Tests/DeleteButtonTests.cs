@@ -146,12 +146,7 @@ namespace Chummer.GoldenMaster.Tests
 			switch (kind)
 			{
 				case "Spell":
-					Spell spell = new Spell(character);
-					spell.Create(KarmaUndoTests.Data("spells.xml", "/chummer/spells/spell", "Manabolt"),
-						character, new TreeNode(), "", false, false);
-					character.Spells.Clear();
-					character.Spells.Add(spell);
-					return Mark(character, Improvement.ImprovementSource.Spell, spell.InternalId);
+					return Mark(character, Improvement.ImprovementSource.Spell, KarmaUndoTests.AddSpell(character).InternalId);
 				case "MartialArt":
 					KarmaUndoTests.AddMartialArt(character, 1);
 					character.MartialArtManeuvers.Clear();

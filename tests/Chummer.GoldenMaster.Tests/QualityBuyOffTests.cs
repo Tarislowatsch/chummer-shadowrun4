@@ -1,7 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Windows.Forms;
-using System.Xml;
+﻿using System.Linq;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -44,7 +41,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			BuyOff();
 
-			Assert.NotNull(QualityNode()["bonus"]["notoriety"]);
+			Assert.NotNull(KarmaUndoTests.Data("qualities.xml", "/chummer/qualities/quality", Removable)["bonus"]["notoriety"]);
 		}
 
 		private static Outcome BuyOff()
@@ -53,10 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			Quality original = null;
 			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
-				TreeView qualities = FormHost.ControlField<TreeView>(form, "treQualities");
-				qualities.SelectedNode = qualities.Nodes.Cast<TreeNode>()
-					.SelectMany(parent => parent.Nodes.Cast<TreeNode>())
-					.Single(node => node.Tag.ToString() == original.InternalId);
+				KarmaUndoTests.Pick(form, "treQualities", original.InternalId);
 				outcome.OriginalBonuses = BonusesOf(character, original);
 				FormHost.Click(form, "cmdDeleteQuality_Click");
 
@@ -65,10 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, loaded: character =>
 			{
 				character.Options.ConfirmDelete = false;
-				original = new Quality(character);
-				original.Create(QualityNode(), character, QualitySource.MetatypeRemovable,
-					new TreeNode(), new List<Weapon>(), new List<TreeNode>());
-				character.Qualities.Add(original);
+				original = KarmaUndoTests.AddQuality(character, Removable, QualitySource.MetatypeRemovable);
 			});
 
 			Assert.NotSame(original, outcome.Replacement);
@@ -80,12 +71,6 @@ namespace Chummer.GoldenMaster.Tests
 			return character.Improvements.Count(improvement =>
 				improvement.ImproveSource == Improvement.ImprovementSource.Quality
 				&& improvement.SourceName == quality.InternalId);
-		}
-
-		private static XmlNode QualityNode()
-		{
-			return XmlManager.Instance.Load("qualities.xml")
-				.SelectSingleNode("/chummer/qualities/quality[name = \"" + Removable + "\"]");
 		}
 	}
 }

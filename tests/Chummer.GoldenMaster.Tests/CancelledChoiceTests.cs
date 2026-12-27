@@ -100,7 +100,7 @@ namespace Chummer.GoldenMaster.Tests
 				ExpenseUndo undo = new ExpenseUndo();
 				undo.CreateKarma(KarmaExpenseType.RemoveQuality, "Allergy (Uncommon, Mild)");
 				ExpenseLogEntry removal = new ExpenseLogEntry { Type = ExpenseType.Karma, Undo = undo };
-				FormHost.ControlField<Character>(form, "_objCharacter").ExpenseEntries.Add(removal);
+				KarmaUndoTests.Of(form).ExpenseEntries.Add(removal);
 				((frmCareer)form).PopulateExpenseList();
 				// Without its handle the list on the hidden tab reports no selection.
 				ListView list = FormHost.ControlField<ListView>(form, "lstKarma");

@@ -245,7 +245,7 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 				FinishProbe.SetRemainingPoints(character, 6);
 			}, form =>
 			{
-				Character character = FormHost.ControlField<Character>(form, "_objCharacter");
+				Character character = KarmaUndoTests.Of(form);
 				FormHost.ControlField<CheckBox>(form, "chkCharacterCreated").Checked = true;
 				Assert.True(((frmCreate)form).ConfirmSaveCreatedCharacter(() =>
 				{

@@ -457,10 +457,5 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return KarmaUndoTests.Node(form, "treFoci", id);
 		}
-
-		private static string Text(string key, params object[] values)
-		{
-			return string.Format(Title(key), values);
-		}
 	}
 }
