@@ -76,11 +76,14 @@ namespace Chummer.GoldenMaster.Tests
 				character.Options.KarmaContact = 3;
 				character.Karma = 100;
 				character.Contacts.Clear();
-				character.Contacts.Add(new Contact(character)
-				{
-					Name = "A", EntityType = ContactType.Enemy, Connection = 3, Loyalty = 2, Membership = 2,
-				});
+				character.Contacts.Add(Enemy(character));
 			});
+		}
+
+		// 7 points.
+		internal static Contact Enemy(Character character)
+		{
+			return new Contact(character) { Name = "A", EntityType = ContactType.Enemy, Connection = 3, Loyalty = 2, Membership = 2 };
 		}
 
 		private static void Add(Character character, string panel, string name)

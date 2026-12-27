@@ -563,8 +563,19 @@ namespace Chummer.GoldenMaster.Tests
 			Action<Form> raise, Action<Character> raised, Action<Character> unchanged,
 			KarmaExpenseType type, Func<Character, string> objectId, params string[] alsoAsked)
 		{
+			FormHost.Result result = Purchase(fixture, outcome, price, prepare, raise, raised, unchanged, type, objectId, dialog => false);
+			Assert.Equal(Asked(outcome, price, alsoAsked), result.DialogTitles);
+			return result;
+		}
+
+		// - the caller checks the dialogs: a purchase may open one of its own
+		// - a null object id means the purchase cannot be undone
+		internal static FormHost.Result Purchase(string fixture, Outcome outcome, int price, Action<Character> prepare,
+			Action<Form> raise, Action<Character> raised, Action<Character> unchanged,
+			KarmaExpenseType type, Func<Character, string> objectId, Func<Form, bool> answer)
+		{
 			int karma = outcome == Outcome.NotEnoughKarma ? price - 1 : price;
-			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			return FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				int entries = character.ExpenseEntries.Count;
 				string[] improvements = KarmaUndoTests.Improvements(character);
@@ -574,13 +585,17 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Assert.Equal(karma, character.Karma);
 					Assert.Equal(entries, character.ExpenseEntries.Count);
+					Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
 					unchanged(character);
 					return;
 				}
 				Assert.Equal(0, character.Karma);
-				ExpenseLogEntry entry = Expenses.Booked(character, entries, ExpenseType.Karma, -price, objectId(character));
-				Assert.Equal(type, entry.Undo.KarmaType);
+				string id = objectId(character);
+				ExpenseLogEntry entry = Expenses.Booked(character, entries, ExpenseType.Karma, -price, id);
 				raised(character);
+				if (id == null)
+					return;
+				Assert.Equal(type, entry.Undo.KarmaType);
 
 				KarmaUndoTests.UndoLastExpense(form, character);
 
@@ -588,7 +603,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(entries, character.ExpenseEntries.Count);
 				Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
 				unchanged(character);
-			}, dialog => false, character =>
+			}, answer, character =>
 			{
 				character.Options.ConfirmKarmaExpense = true;
 				character.Options.AllowSkillRegrouping = false;
@@ -596,9 +611,6 @@ namespace Chummer.GoldenMaster.Tests
 				character.Karma = karma;
 				prepare(character);
 			}, outcome == Outcome.Accepted ? new[] { FormHost.IDYES } : null);
-
-			Assert.Equal(Asked(outcome, price, alsoAsked), result.DialogTitles);
-			return result;
 		}
 
 		internal static void AssertAsked(FormHost.Result result, string question)
@@ -681,6 +693,11 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Click(skill, "cmdChangeSpec_Click");
 			FormHost.ControlField<ComboBox>(skill, "cboSpec").Text = specialization;
 			FormHost.Click(skill, "cboSpec_Leave");
+		}
+
+		internal static string Text(string key, params object[] values)
+		{
+			return string.Format(Title(key), values);
 		}
 
 		internal static string Title(string key)
