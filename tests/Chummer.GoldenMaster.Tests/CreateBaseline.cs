@@ -40,8 +40,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Of("armor", "armor.xml", "/chummer/armors/armor", (node, character, weapons, run) =>
 			{
-				Armor armor = new Armor(character);
-				armor.Create(node, new TreeNode(), null);
+				Armor armor = NewArmor(node, character, new TreeNode());
 				return new[]
 				{
 					Value("TotalCost", () => armor.TotalCost), Value("TotalBallistic", () => armor.TotalBallistic),
@@ -51,8 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("armor-mods", "armor.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
-				ArmorMod mod = new ArmorMod(character);
-				mod.Create(node, new TreeNode(), 1, weapons, new List<TreeNode>());
+				ArmorMod mod = NewArmorMod(node, character, new TreeNode(), weapons, new List<TreeNode>());
 				mod.Parent = ParentArmor(character);
 				return new[]
 				{
@@ -67,14 +65,13 @@ namespace Chummer.GoldenMaster.Tests
 			Of("gear", "gear.xml", "/chummer/gears/gear", CreateGear),
 			Of("qualities", "qualities.xml", "/chummer/qualities/quality", (node, character, weapons, run) =>
 			{
-				Quality quality = new Quality(character);
-				quality.Create(node, character, QualitySource.Selected, new TreeNode(), weapons, new List<TreeNode>());
+				Quality quality = NewQuality(node, character, QualitySource.Selected, new TreeNode(), weapons,
+					new List<TreeNode>());
 				return new[] { Value("BP", () => quality.BP), Value("Extra", () => quality.Extra) };
 			}),
 			Of("vehicles", "vehicles.xml", "/chummer/vehicles/vehicle", (node, character, weapons, run) =>
 			{
-				Vehicle vehicle = new Vehicle(character);
-				vehicle.Create(node, new TreeNode(), null, null, null, null, null);
+				Vehicle vehicle = NewVehicle(node, character, new TreeNode());
 				return new[]
 				{
 					Value("TotalCost", () => vehicle.TotalCost), Value("TotalAccel", () => vehicle.TotalAccel),
@@ -85,8 +82,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("vehicle-mods", "vehicles.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
-				VehicleMod mod = new VehicleMod(character);
-				mod.Create(node, new TreeNode(), LowestRating(node, anyRatingIsRated: false, readsMinRating: false));
+				VehicleMod mod = NewVehicleMod(node, character, new TreeNode());
 				return new[]
 				{
 					Value("TotalCost", () => mod.TotalCost), Value("TotalAvail", () => mod.TotalAvail),
@@ -95,8 +91,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("weapons", "weapons.xml", "/chummer/weapons/weapon", (node, character, weapons, run) =>
 			{
-				Weapon weapon = new Weapon(character);
-				weapon.Create(node, character, new TreeNode(), null, null, null);
+				Weapon weapon = NewWeapon(node, character, new TreeNode());
 				return new[]
 				{
 					Value("TotalCost", () => weapon.TotalCost), Value("TotalAP", () => weapon.TotalAP),
@@ -109,8 +104,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("weapon-accessories", "weapons.xml", "/chummer/accessories/accessory", (node, character, weapons, run) =>
 			{
-				WeaponAccessory accessory = new WeaponAccessory(character);
-				accessory.Create(node, new TreeNode(), "");
+				WeaponAccessory accessory = NewWeaponAccessory(node, character, new TreeNode());
 				accessory.Parent = ParentWeapon(character);
 				return new[]
 				{
@@ -119,8 +113,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("weapon-mods", "weapons.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
-				WeaponMod mod = new WeaponMod(character);
-				mod.Create(node, new TreeNode());
+				WeaponMod mod = NewWeaponMod(node, character, new TreeNode());
 				mod.Parent = ParentWeapon(character);
 				return new[] { Value("TotalCost", () => mod.TotalCost), Value("TotalAvail", () => mod.TotalAvail) };
 			}),
@@ -186,32 +179,95 @@ namespace Chummer.GoldenMaster.Tests
 		// - one fixed, ordinary carrier of each kind
 		private static Weapon ParentWeapon(Character character)
 		{
-			Weapon weapon = new Weapon(character);
-			weapon.Create(Record("weapons.xml", "/chummer/weapons/weapon", "Ares Predator IV"), character,
-				new TreeNode(), null, null, null);
-			return weapon;
+			return NewWeapon(Record("weapons", "Ares Predator IV"), character, new TreeNode());
 		}
 
 		private static Armor ParentArmor(Character character)
 		{
+			return NewArmor(Record("armor", "Armor Jacket"), character, new TreeNode());
+		}
+
+		private static XmlNode Record(string list, string name)
+		{
+			return Records(Named(list)).Cast<XmlNode>().Single(node => node["name"].InnerText == name);
+		}
+
+		internal static List Named(string name)
+		{
+			return Lists.Single(list => list.Name == name);
+		}
+
+		private static XmlNodeList Records(List list)
+		{
+			return XmlManager.Instance.Load(list.File).SelectNodes(list.XPath);
+		}
+
+		internal static Armor NewArmor(XmlNode node, Character character, TreeNode treeNode,
+			ContextMenuStrip modMenu = null)
+		{
 			Armor armor = new Armor(character);
-			armor.Create(Record("armor.xml", "/chummer/armors/armor", "Armor Jacket"), new TreeNode(), null);
+			armor.Create(node, treeNode, modMenu);
 			return armor;
 		}
 
-		private static XmlNode Record(string file, string xpath, string name)
+		internal static ArmorMod NewArmorMod(XmlNode node, Character character, TreeNode treeNode,
+			List<Weapon> weapons, List<TreeNode> weaponNodes)
 		{
-			return XmlManager.Instance.Load(file).SelectNodes(xpath).Cast<XmlNode>()
-				.Single(node => node["name"].InnerText == name);
+			ArmorMod mod = new ArmorMod(character);
+			mod.Create(node, treeNode, 1, weapons, weaponNodes);
+			return mod;
+		}
+
+		internal static Quality NewQuality(XmlNode node, Character character, QualitySource source,
+			TreeNode treeNode, List<Weapon> weapons, List<TreeNode> weaponNodes)
+		{
+			Quality quality = new Quality(character);
+			quality.Create(node, character, source, treeNode, weapons, weaponNodes);
+			return quality;
+		}
+
+		internal static Vehicle NewVehicle(XmlNode node, Character character, TreeNode treeNode,
+			ContextMenuStrip menu = null, ContextMenuStrip gearMenu = null, ContextMenuStrip weaponMenu = null,
+			ContextMenuStrip accessoryMenu = null, ContextMenuStrip weaponModMenu = null)
+		{
+			Vehicle vehicle = new Vehicle(character);
+			vehicle.Create(node, treeNode, menu, gearMenu, weaponMenu, accessoryMenu, weaponModMenu);
+			return vehicle;
+		}
+
+		internal static VehicleMod NewVehicleMod(XmlNode node, Character character, TreeNode treeNode)
+		{
+			VehicleMod mod = new VehicleMod(character);
+			mod.Create(node, treeNode, LowestRating(node, anyRatingIsRated: false, readsMinRating: false));
+			return mod;
+		}
+
+		internal static Weapon NewWeapon(XmlNode node, Character character, TreeNode treeNode,
+			ContextMenuStrip menu = null, ContextMenuStrip accessoryMenu = null, ContextMenuStrip modMenu = null)
+		{
+			Weapon weapon = new Weapon(character);
+			weapon.Create(node, character, treeNode, menu, accessoryMenu, modMenu);
+			return weapon;
+		}
+
+		internal static WeaponAccessory NewWeaponAccessory(XmlNode node, Character character, TreeNode treeNode)
+		{
+			WeaponAccessory accessory = new WeaponAccessory(character);
+			accessory.Create(node, treeNode, "");
+			return accessory;
+		}
+
+		internal static WeaponMod NewWeaponMod(XmlNode node, Character character, TreeNode treeNode)
+		{
+			WeaponMod mod = new WeaponMod(character);
+			mod.Create(node, treeNode);
+			return mod;
 		}
 
 		private static KeyValuePair<string, string>[] CreateCyberware(XmlNode node, Character character,
 			List<Weapon> weapons, Improvement.ImprovementSource source)
 		{
-			Cyberware cyberware = new Cyberware(character);
-			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
-				LowestRating(node, anyRatingIsRated: true, readsMinRating: true),
-				new TreeNode(), weapons, new List<TreeNode>());
+			Cyberware cyberware = NewCyberware(node, character, source, new TreeNode(), weapons, new List<TreeNode>());
 			return new[]
 			{
 				Value("TotalCost", () => cyberware.TotalCost), Value("TotalAvail", () => cyberware.TotalAvail),
@@ -220,6 +276,15 @@ namespace Chummer.GoldenMaster.Tests
 				Value("CalculatedCapacity", () => cyberware.CalculatedCapacity),
 				Value("CalculatedESS", () => cyberware.CalculatedESS),
 			};
+		}
+
+		internal static Cyberware NewCyberware(XmlNode node, Character character,
+			Improvement.ImprovementSource source, TreeNode treeNode, List<Weapon> weapons, List<TreeNode> weaponNodes)
+		{
+			Cyberware cyberware = new Cyberware(character);
+			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
+				LowestRating(node, anyRatingIsRated: true, readsMinRating: true), treeNode, weapons, weaponNodes);
+			return cyberware;
 		}
 
 		// - cyberware counts any <rating> as rated, even 0: its dialog then clamps to 1
@@ -236,31 +301,10 @@ namespace Chummer.GoldenMaster.Tests
 			return minimum == null ? 1 : Convert.ToInt32(minimum.InnerText);
 		}
 
-		// The class follows the category, as in frmCreate's gear selection.
 		private static KeyValuePair<string, string>[] CreateGear(XmlNode node, Character character,
 			List<Weapon> weapons, FormHost.Result run)
 		{
-			Gear gear;
-			int rating = LowestRating(node, anyRatingIsRated: false, readsMinRating: true);
-			switch (node["category"].InnerText)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink commlink = new Commlink(character);
-					commlink.Create(node, character, new TreeNode(), rating);
-					gear = commlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem system = new OperatingSystem(character);
-					system.Create(node, character, new TreeNode(), rating);
-					gear = system;
-					break;
-				default:
-					gear = new Gear(character);
-					gear.Create(node, character, new TreeNode(), rating, weapons, new List<TreeNode>(), "Blades");
-					break;
-			}
+			Gear gear = NewGear(node, character, new TreeNode(), weapons, new List<TreeNode>());
 			return new[]
 			{
 				Value("Class", () => gear.GetType().Name), Value("TotalCost", () => gear.TotalCost),
@@ -269,6 +313,30 @@ namespace Chummer.GoldenMaster.Tests
 				Value("CalculatedArmorCapacity", () => gear.CalculatedArmorCapacity),
 				Value("CalculatedCost", () => gear.CalculatedCost),
 			};
+		}
+
+		// The class follows the category, as in frmCreate's gear selection.
+		internal static Gear NewGear(XmlNode node, Character character, TreeNode treeNode,
+			List<Weapon> weapons, List<TreeNode> weaponNodes)
+		{
+			int rating = LowestRating(node, anyRatingIsRated: false, readsMinRating: true);
+			switch (node["category"].InnerText)
+			{
+				case "Commlink":
+				case "Commlink Upgrade":
+					Commlink commlink = new Commlink(character);
+					commlink.Create(node, character, treeNode, rating);
+					return commlink;
+				case "Commlink Operating System":
+				case "Commlink Operating System Upgrade":
+					OperatingSystem system = new OperatingSystem(character);
+					system.Create(node, character, treeNode, rating);
+					return system;
+				default:
+					Gear gear = new Gear(character);
+					gear.Create(node, character, treeNode, rating, weapons, weaponNodes, "Blades");
+					return gear;
+			}
 		}
 
 		// - runs on the FormHost thread: the dialogs of a record are read off its result
@@ -281,7 +349,7 @@ namespace Chummer.GoldenMaster.Tests
 				writer.WriteStartDocument();
 				writer.WriteStartElement("create");
 				writer.WriteAttributeString("list", list.File + " " + list.XPath);
-				foreach (XmlNode node in XmlManager.Instance.Load(list.File).SelectNodes(list.XPath))
+				foreach (XmlNode node in Records(list))
 					Write(writer, list, node, result);
 				writer.WriteEndElement();
 				writer.WriteEndDocument();

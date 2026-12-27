@@ -203,7 +203,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				// The form takes the tab of this tree out for anyone but a technomancer.
 				TreeView complexForms = FormHost.ControlField<TreeView>(form, "treComplexForms");
-				string[] tags = Trees(form).Concat(new[] { complexForms })
+				string[] tags = FormHost.Controls(form).OfType<TreeView>().Concat(new[] { complexForms })
 					.SelectMany(tree => Tags(tree.Nodes)).ToArray();
 				Assert.True(added.Length >= cancelled);
 				Assert.Empty(added.Except(tags));
@@ -244,12 +244,6 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return document.SelectNodes("//*[not(self::expense)]/guid").Cast<XmlNode>()
 				.Select(id => id.InnerText).ToArray();
-		}
-
-		private static IEnumerable<TreeView> Trees(Control control)
-		{
-			return control.Controls.Cast<Control>().SelectMany(Trees)
-				.Concat(control.Controls.OfType<TreeView>());
 		}
 
 		private static IEnumerable<string> Tags(TreeNodeCollection nodes)

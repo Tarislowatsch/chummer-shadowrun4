@@ -24,7 +24,7 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(Lists))]
 		public void EveryRecordMatchesItsBaseline(string name)
 		{
-			CreateBaseline.List list = CreateBaseline.Lists.Single(candidate => candidate.Name == name);
+			CreateBaseline.List list = CreateBaseline.Named(name);
 
 			FormHost.Result result = Host.Run(name, run => CreateBaseline.Of(list, run));
 

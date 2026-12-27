@@ -318,6 +318,18 @@ namespace Chummer.GoldenMaster.Tests
 			return nodes.Cast<TreeNode>().SelectMany(node => new[] { node }.Concat(Nodes(node.Nodes)));
 		}
 
+		// Every node of every tree below a parent.
+		internal static IEnumerable<TreeNode> Nodes(Control parent)
+		{
+			return Controls(parent).OfType<TreeView>().SelectMany(tree => Nodes(tree.Nodes));
+		}
+
+		// Every control below a parent, at any depth.
+		internal static IEnumerable<Control> Controls(Control parent)
+		{
+			return parent.Controls.Cast<Control>().SelectMany(control => new[] { control }.Concat(Controls(control)));
+		}
+
 		// A private event handler, called as its control would call it.
 		internal static void Click(Control control, string handler, EventArgs e = null)
 		{
@@ -346,6 +358,18 @@ namespace Chummer.GoldenMaster.Tests
 					throw;
 				}
 			}));
+			return true;
+		}
+
+		// - a dialog with a given value accepts itself at the latest in Shown
+		// - posted twice: Shown is posted too
+		internal static bool CancelIfLeftOpen(Form dialog)
+		{
+			dialog.BeginInvoke((Action)(() => dialog.BeginInvoke((Action)(() =>
+			{
+				if (dialog.DialogResult == DialogResult.None)
+					dialog.DialogResult = DialogResult.Cancel;
+			}))));
 			return true;
 		}
 

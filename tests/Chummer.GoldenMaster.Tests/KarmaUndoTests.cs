@@ -637,10 +637,8 @@ namespace Chummer.GoldenMaster.Tests
 		// Sorted: a purchase sorts its tree.
 		private static string[] Trees(Control control)
 		{
-			TreeView tree = control as TreeView;
-			IEnumerable<string> own = tree == null ? new string[0] : FormHost.Nodes(tree.Nodes)
-				.Select(node => string.Join("|", tree.Name, node.Level, node.Tag, node.Text, node.Checked));
-			return own.Concat(control.Controls.Cast<Control>().SelectMany(Trees))
+			return FormHost.Nodes(control)
+				.Select(node => string.Join("|", node.TreeView.Name, node.Level, node.Tag, node.Text, node.Checked))
 				.OrderBy(line => line, StringComparer.Ordinal).ToArray();
 		}
 
