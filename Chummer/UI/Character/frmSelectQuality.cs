@@ -107,7 +107,7 @@ namespace Chummer
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma || _objCharacter.Created)
 			{
 				int intBP = Convert.ToInt32(objXmlQuality["bp"].InnerText);
-				lblBP.Text = (intBP * _objCharacter.Options.KarmaQuality).ToString();
+				lblBP.Text = KarmaCost.Quality(_objCharacter.Options, intBP).ToString();
 			}
 			else
 				lblBP.Text = objXmlQuality["bp"].InnerText;

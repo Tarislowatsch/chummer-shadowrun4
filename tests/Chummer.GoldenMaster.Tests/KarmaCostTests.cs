@@ -6,7 +6,7 @@ using Xunit;
 namespace Chummer.GoldenMaster.Tests
 {
 	// - no form here: the mutation job runs this class once per mutant
-	// - the prices are those of KarmaRaiseTests
+	// - the prices are those of KarmaRaiseTests and KarmaPurchaseTests
 	[Collection(AppHost.Collection)]
 	public class KarmaCostTests
 	{
@@ -85,6 +85,50 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(price, new InitiationGrade(character) { Grade = grade, Group = group, Ordeal = ordeal }.KarmaCost);
 		}
 
+		[Theory]
+		[MemberData(nameof(KarmaPurchaseTests.NewComplexForms), MemberType = typeof(KarmaPurchaseTests))]
+		public void ANewComplexForm(string name, bool likeSpells, int price)
+		{
+			CharacterOptions options = PurchaseRates();
+			options.AlternateComplexFormCost = likeSpells;
+			string category = KarmaUndoTests.Data("programs.xml", "/chummer/programs/program", name)["category"].InnerText;
+			Assert.Equal(price, KarmaCost.NewComplexForm(options, new TechProgram(new Character()) { Category = category }));
+		}
+
+		// The house rule changes the price of a new form only.
+		[Theory]
+		[MemberData(nameof(KarmaPurchaseTests.ComplexFormRaises), MemberType = typeof(KarmaPurchaseTests))]
+		public void AComplexFormRaise(string category, bool option, int price, int nextPrice)
+		{
+			CharacterOptions options = PurchaseRates();
+			options.AlternateComplexFormCost = true;
+			TechProgram program = new TechProgram(new Character()) { Category = category };
+			Func<int, int> priceFrom = rating =>
+			{
+				program.Rating = rating;
+				return option ? KarmaCost.ComplexFormOption(options, program) : KarmaCost.ComplexForm(options, program);
+			};
+			Assert.Equal(price, priceFrom(4));
+			Assert.Equal(nextPrice, priceFrom(5));
+		}
+
+		[Fact]
+		public void AMartialArt()
+		{
+			Assert.Equal(5 * KarmaPurchaseTests.QualityRate, KarmaCost.MartialArt(PurchaseRates()));
+		}
+
+		[Theory]
+		[InlineData(5, 10, 5)]
+		[InlineData(10, 5, 0)]
+		[InlineData(-20, -5, 15)]
+		public void AQualitySwap(int old, int bought, int points)
+		{
+			Character character = new Character();
+			Assert.Equal(points * KarmaPurchaseTests.QualityRate, KarmaCost.QualitySwap(PurchaseRates(),
+				new Quality(character) { BP = old }, new Quality(character) { BP = bought }));
+		}
+
 		// Uneducated doubles a technical active skill's printed bp.
 		[Theory]
 		[InlineData("Chemistry", true)]
@@ -95,6 +139,13 @@ namespace Chummer.GoldenMaster.Tests
 			int uneducated = PrintedBp(Load(KarmaRaiseTests.Magician, c => c.Uneducated = true), name);
 			Assert.True(plain > 0);
 			Assert.Equal(doubled ? 2 * plain : plain, uneducated);
+		}
+
+		private static CharacterOptions PurchaseRates()
+		{
+			CharacterOptions options = new Character().Options;
+			KarmaPurchaseTests.SetRates(options);
+			return options;
 		}
 
 		private static int PrintedBp(Character character, string name)

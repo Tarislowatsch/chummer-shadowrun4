@@ -142,7 +142,7 @@ namespace Chummer
 					}
 					else
 					{
-						intPointsUsed += (objQuality.BP * _objOptions.KarmaQuality);
+						intPointsUsed += KarmaCost.Quality(_objOptions, objQuality.BP);
 					}
 				}
 			}
@@ -166,7 +166,7 @@ namespace Chummer
 				}
 				else
 				{
-					intPointsUsed += (objMartialArt.Rating * 5) * _objOptions.KarmaQuality;
+					intPointsUsed += objMartialArt.Rating * KarmaCost.MartialArt(_objOptions);
 				}
 			}
 			objPoints.PositiveQualities = intPointsUsed;
@@ -184,8 +184,8 @@ namespace Chummer
 					}
 					else
 					{
-						intPointsUsed += (objQuality.BP * _objOptions.KarmaQuality);
-						intNegativePoints += (objQuality.BP * _objOptions.KarmaQuality);
+						intPointsUsed += KarmaCost.Quality(_objOptions, objQuality.BP);
+						intNegativePoints += KarmaCost.Quality(_objOptions, objQuality.BP);
 					}
 				}
 			}
@@ -681,29 +681,7 @@ namespace Chummer
 					}
 					else
 					{
-						if (objOption.Rating == 0)
-						{
-							// Skillsofts Options only cost KarmaImproveComplexForm Karma.
-							if (objProgram.Category == "Skillsofts")
-							{
-								intPointsUsed += _objOptions.KarmaComplexFormSkillsoft;
-							}
-							else
-							{
-								intPointsUsed += _objOptions.KarmaComplexFormOption;
-							}
-						}
-						else
-						{
-							if (objProgram.Category == "Skillsofts")
-							{
-								intPointsUsed += (_objOptions.KarmaComplexFormSkillsoft * objOption.Rating);
-							}
-							else
-							{
-								intPointsUsed += (_objOptions.KarmaComplexFormOption * objOption.Rating);
-							}
-						}
+						intPointsUsed += Math.Max(1, objOption.Rating) * KarmaCost.ComplexFormOption(_objOptions, objProgram);
 					}
 				}
 			}

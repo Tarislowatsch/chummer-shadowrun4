@@ -1,4 +1,9 @@
 Unreleased
+- in career mode, swapping a positive quality for a cheaper one is free; it paid out Karma
+- in career mode, the question before swapping negative qualities shows their translated names; they were in English
+- in career mode, declining the Karma for a new spell also removes its bonus; it stayed on the character
+- in career mode, the button for raising a skillsoft complex form or its options shows the price it really costs; it showed that of an ordinary complex form
+- in career mode, a quality or quality swap that costs nothing is possible with negative Karma as well; it was refused
 - in career mode, undoing an initiate or submersion grade also corrects the grade and price shown on the button for the next one
 - in career mode, a metamagic or echo paid with Karma no longer uses up the free one of the next grade; saved characters are corrected when they are loaded
 - in creation, an initiate or submersion grade with both a group and an ordeal no longer costs 1 Karma too much at grades 5, 10, 15 and 20

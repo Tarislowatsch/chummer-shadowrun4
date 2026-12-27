@@ -5754,7 +5754,7 @@ namespace Chummer
 					if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 						intBP += objMartialArt.Rating * 5;
 					else
-						intBP += objMartialArt.Rating * 5 * _objOptions.KarmaQuality;
+						intBP += objMartialArt.Rating * KarmaCost.MartialArt(_objOptions);
 				}
 
 				// Include the amount from Free Negative Quality BP cost Improvements.
@@ -9963,7 +9963,7 @@ namespace Chummer
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
 				lblQualityBP.Text = objQuality.BP.ToString() + " " + LanguageManager.Instance.GetString("String_BP");
 			else
-				lblQualityBP.Text = (objQuality.BP * _objOptions.KarmaQuality).ToString() + " " + LanguageManager.Instance.GetString("String_Karma");
+				lblQualityBP.Text = KarmaCost.Quality(_objOptions, objQuality.BP).ToString() + " " + LanguageManager.Instance.GetString("String_Karma");
 		}
 		#endregion
 
