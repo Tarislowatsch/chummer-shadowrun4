@@ -17579,23 +17579,6 @@ namespace Chummer
 					cboWeaponAmmo.Enabled = false;
 				}
 
-				// If this is a Cyberweapon, grab the STR of the limb.
-				int intUseSTR = 0;
-				if (objWeapon.Category.StartsWith("Cyberware"))
-				{
-					foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-					{
-						foreach (Cyberware objPlugin in objCyberware.Children)
-						{
-							if (objPlugin.WeaponID == objWeapon.InternalId)
-							{
-								intUseSTR = objCyberware.TotalStrength;
-								break;
-							}
-						}
-					}
-				}
-
 				// Show the Weapon Ranges.
 				lblWeaponRangeShort.Text = objWeapon.RangeShort;
 				lblWeaponRangeMedium.Text = objWeapon.RangeMedium;
@@ -17607,7 +17590,7 @@ namespace Chummer
 				lblWeaponAvail.Text = objWeapon.TotalAvail;
 				lblWeaponCost.Text = String.Format("{0:###,###,##0¥}", objWeapon.TotalCost);
 				lblWeaponConceal.Text = objWeapon.CalculatedConcealability();
-				lblWeaponDamage.Text = objWeapon.CalculatedDamage(intUseSTR);
+				lblWeaponDamage.Text = objWeapon.CalculatedDamage(_objFunctions.LimbStrengthFor(objWeapon));
 				lblWeaponRC.Text = objWeapon.TotalRC;
 				lblWeaponAP.Text = objWeapon.TotalAP;
 				lblWeaponReach.Text = objWeapon.TotalReach.ToString();

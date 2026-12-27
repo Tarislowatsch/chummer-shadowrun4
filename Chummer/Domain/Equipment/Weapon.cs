@@ -1423,13 +1423,13 @@ namespace Chummer
 					{
 						if (objCyberware.LimbSlot != string.Empty)
 						{
-							if (objCyberware.WeaponID == InternalId)
+							if (objCyberware.WeaponIDs.Contains(InternalId))
 								intSTR = objCyberware.TotalStrength;
 							else
 							{
 								foreach (Cyberware objChild in objCyberware.Children)
 								{
-									if (objChild.WeaponID == InternalId)
+									if (objChild.WeaponIDs.Contains(InternalId))
 									{
 										intSTR = objCyberware.TotalStrength;
 										break;

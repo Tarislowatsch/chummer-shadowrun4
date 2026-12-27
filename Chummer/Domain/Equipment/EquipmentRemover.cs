@@ -249,7 +249,7 @@ namespace Chummer
 		private static IEnumerable<string> Empty(Cyberware objCyberware, List<Weapon> lstWeapons, Func<Gear, IEnumerable<string>> funcDeleteGear)
 		{
 			return WithParts(objCyberware).SelectMany(objPart => objPart.Gear.SelectMany(funcDeleteGear)
-				.Concat(CommonFunctions.RemoveBroughtWeapon(objPart.WeaponID, lstWeapons, funcDeleteGear)));
+				.Concat(objPart.WeaponIDs.SelectMany(strWeaponId => CommonFunctions.RemoveBroughtWeapon(strWeaponId, lstWeapons, funcDeleteGear))));
 		}
 
 		private static IEnumerable<Cyberware> WithParts(Cyberware objCyberware)

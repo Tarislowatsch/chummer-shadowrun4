@@ -273,9 +273,9 @@ namespace Chummer.GoldenMaster.Tests
 				Cyberware second = NewCyberware(character);
 				Cyberware bought = NewPlugin(character, second);
 				others = new[] { NewPlugin(character, first), NewPlugin(character, second) }
-					.Select(plugin => Created(character, id => plugin.WeaponID = id)).ToArray();
+					.Select(plugin => Created(character, plugin.WeaponIDs.Add)).ToArray();
 				second.Children.Reverse();
-				own = Created(character, id => bought.WeaponID = id);
+				own = Created(character, bought.WeaponIDs.Add);
 				return bought;
 			}, form => { }, (form, character) =>
 			{
@@ -317,7 +317,7 @@ namespace Chummer.GoldenMaster.Tests
 				parts = new CatalogEntity[] { bought, plugin, gear };
 				weapons = new[]
 				{
-					Created(character, id => bought.WeaponID = id), Created(character, id => plugin.WeaponID = id),
+					Created(character, bought.WeaponIDs.Add), Created(character, plugin.WeaponIDs.Add),
 					Created(character, id => gear.WeaponID = id),
 				};
 				return bought;

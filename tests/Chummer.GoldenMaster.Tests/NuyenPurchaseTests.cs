@@ -134,9 +134,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Picker Nexus = (dialog, choice) => FormHost.Confirm<frmSelectNexus>(
 			dialog, () => EquipmentForm.SetMarkupAndFree(dialog, choice.Markup, choice.Free));
 		// No limb in it: a side to choose would ask after the purchase.
-		private static readonly Picker Signifier = (dialog, choice) =>
-			FormHost.Confirm<frmSelectCyberwareSuite>(dialog,
-				() => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem = Suite);
+		private static readonly Picker Signifier = (dialog, choice) => PickSuite(dialog, Suite);
 		private static readonly Picker Percent = (dialog, choice) => FormHost.Confirm<frmSelectNumber>(
 			dialog, () => FormHost.ControlField<NumericUpDown>(dialog, "nudNumber").Value = RetrofitPercent);
 
@@ -548,18 +546,20 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => purchase.Step.Pick(dialog, new Choice { Quantity = 3 }));
 		}
 
-		// A piece deleted in between changes nothing about the rest.
+		// - a piece deleted in between changes nothing about the rest
+		// - the arm of the Handyman holds implants that bring two weapons each
 		[Theory]
-		[InlineData(false)]
-		[InlineData(true)]
-		public void ASuiteIsUndone(bool deleted)
+		[InlineData(Suite, false)]
+		[InlineData(Suite, true)]
+		[InlineData("Spin-X Handyman", false)]
+		public void ASuiteIsUndone(string suite, bool deleted)
 		{
-			const int Nuyen = 100000;
+			const int Nuyen = 1000000;
 			FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
 				string[] owned = Ids(character.Cyberware).ToArray();
 				string[] improvements = KarmaUndoTests.Improvements(character);
-				int weapons = character.Weapons.Count;
+				string[] weapons = Ids(character.Weapons).ToArray();
 				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
 				string[] pieces = Ids(character.Cyberware).Except(owned).ToArray();
 				Assert.True(pieces.Length > 1);
@@ -575,11 +575,11 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal(owned, Ids(character.Cyberware));
 				Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
-				Assert.Equal(weapons, character.Weapons.Count);
+				Assert.Equal(weapons, Ids(character.Weapons));
 				Assert.Equal(Nuyen, character.Nuyen);
 				Assert.DoesNotContain(FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treCyberware").Nodes),
 					node => pieces.Contains(node.Tag));
-			}, dialog => Signifier(dialog, null), character =>
+			}, dialog => PickSuite(dialog, suite) || FormHost.Confirm<frmSelectSide>(dialog, () => { }), character =>
 			{
 				character.Nuyen = Nuyen;
 				character.Options.ConfirmDelete = false;
@@ -755,6 +755,12 @@ namespace Chummer.GoldenMaster.Tests
 			Gear found = make(name, category, rating, extra).FindStack(new[] { other, stack, later });
 
 			Assert.Same(joins ? stack : null, found);
+		}
+
+		private static bool PickSuite(Form dialog, string suite)
+		{
+			return FormHost.Confirm<frmSelectCyberwareSuite>(dialog,
+				() => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem = suite);
 		}
 
 		private static string NodeText(Form form, Gear gear)

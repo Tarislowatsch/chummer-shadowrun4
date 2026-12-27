@@ -26,7 +26,6 @@ namespace Chummer
 		private string _strSubsystems = "";
 		private bool _blnSuite = false;
 		private string _strLocation = "";
-		private Guid _guiWeaponID = new Guid();
 		private Grade _objGrade = new Grade();
 		private List<Cyberware> _objChildren = new List<Cyberware>();
 		private List<Gear> _lstGear = new List<Gear>();
@@ -221,7 +220,7 @@ namespace Chummer
 					objWeaponNodes.Add(objGearWeaponNode);
 					objWeapons.Add(objGearWeapon);
 
-					_guiWeaponID = Guid.Parse(objGearWeapon.InternalId);
+					WeaponIDs.Add(objGearWeapon.InternalId);
 				}
 			}
 
@@ -340,8 +339,8 @@ namespace Chummer
 			if (_nodAllowGear != null)
 				objWriter.WriteRaw(_nodAllowGear.OuterXml);
 			objWriter.WriteElementString("improvementsource", _objImprovementSource.ToString());
-			if (_guiWeaponID != Guid.Empty)
-				objWriter.WriteElementString("weaponguid", _guiWeaponID.ToString());
+			foreach (string strWeaponId in WeaponIDs)
+				objWriter.WriteElementString("weaponguid", strWeaponId);
 			objWriter.WriteStartElement("children");
 			foreach (Cyberware objChild in _objChildren)
 			{
@@ -456,13 +455,8 @@ namespace Chummer
 			{
 			}
 			_objImprovementSource = objImprovement.ConvertToImprovementSource(objNode["improvementsource"].InnerText);
-			try
-			{
-				_guiWeaponID = Guid.Parse(objNode["weaponguid"].InnerText);
-			}
-			catch
-			{
-			}
+			foreach (XmlNode objWeaponId in objNode.SelectNodes("weaponguid"))
+				WeaponIDs.Add(objWeaponId.InnerText);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -642,19 +636,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Guid of a Cyberware Weapon.
+		/// InternalIds of the Weapons it brought. Saves from before it could be more than one name only the last.
 		/// </summary>
-		public string WeaponID
-		{
-			get
-			{
-				return _guiWeaponID.ToString();
-			}
-			set
-			{
-				_guiWeaponID = Guid.Parse(value);
-			}
-		}
+		public List<string> WeaponIDs { get; } = new List<string>();
 
 		/// <summary>
 		/// Bonus node from the XML file.

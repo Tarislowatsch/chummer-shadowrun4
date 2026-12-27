@@ -905,6 +905,15 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Strength of the cyberlimb that holds the implant a Weapon came with, 0 if there is none.
+		/// </summary>
+		public int LimbStrengthFor(Weapon objWeapon)
+		{
+			return _objCharacter.Cyberware.Where(objLimb => objLimb.Children.Any(objPlugin => objPlugin.WeaponIDs.Contains(objWeapon.InternalId)))
+				.Select(objLimb => objLimb.TotalStrength).FirstOrDefault();
+		}
+
+		/// <summary>
 		/// Remove the Weapon an item brought along, and the Gear in its accessories.
 		/// </summary>
 		/// <returns>The InternalId as given and those of the Gear's Weapons, nothing if the item brought no Weapon.</returns>
