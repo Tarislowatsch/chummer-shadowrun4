@@ -549,6 +549,13 @@ namespace Chummer.GoldenMaster.Tests
 			Action<Form> raise, Action<Character> raised, Action<Character> unchanged,
 			KarmaExpenseType type, string objectId, params string[] alsoAsked)
 		{
+			return Spend(fixture, outcome, price, prepare, raise, raised, unchanged, type, character => objectId, alsoAsked);
+		}
+
+		internal static FormHost.Result Spend(string fixture, Outcome outcome, int price, Action<Character> prepare,
+			Action<Form> raise, Action<Character> raised, Action<Character> unchanged,
+			KarmaExpenseType type, Func<Character, string> objectId, params string[] alsoAsked)
+		{
 			int karma = outcome == Outcome.NotEnoughKarma ? price - 1 : price;
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
@@ -564,7 +571,7 @@ namespace Chummer.GoldenMaster.Tests
 					return;
 				}
 				Assert.Equal(0, character.Karma);
-				ExpenseLogEntry entry = Expenses.Booked(character, entries, ExpenseType.Karma, -price, objectId);
+				ExpenseLogEntry entry = Expenses.Booked(character, entries, ExpenseType.Karma, -price, objectId(character));
 				Assert.Equal(type, entry.Undo.KarmaType);
 				raised(character);
 

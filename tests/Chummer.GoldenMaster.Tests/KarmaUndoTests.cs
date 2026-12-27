@@ -542,11 +542,11 @@ namespace Chummer.GoldenMaster.Tests
 			return echo;
 		}
 
-		private static Gear AddFocus(Character character)
+		internal static Gear AddFocus(Character character, int force = 1)
 		{
 			Gear focus = new Gear(character);
 			focus.Create(Data("gear.xml", "/chummer/gears/gear", "Power Focus"), character,
-				new TreeNode(), 1, new List<Weapon>(), new List<TreeNode>(), "", false, false, false);
+				new TreeNode(), force, new List<Weapon>(), new List<TreeNode>(), "", false, false, false);
 			character.Gear.Add(focus);
 			return focus;
 		}
@@ -590,7 +590,7 @@ namespace Chummer.GoldenMaster.Tests
 			program.Options.Add(option);
 		}
 
-		private static void Choose(Form dialog, string list, string name)
+		internal static void Choose(Form dialog, string list, string name)
 		{
 			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = name;
 		}
