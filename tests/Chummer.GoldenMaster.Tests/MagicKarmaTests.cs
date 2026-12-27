@@ -64,9 +64,9 @@ namespace Chummer.GoldenMaster.Tests
 
 		// With an attribute of 2, the second grade is the last.
 		[Theory]
-		[InlineData(Magician, "MessageTitle_CannotIncreaseInitiateGrade")]
-		[InlineData(Technomancer, "MessageTitle_CannotIncreaseSubmersionGrade")]
-		public void AGradeEndsAtTheAttribute(string fixture, string title)
+		[InlineData(Magician, "CannotIncreaseInitiateGrade")]
+		[InlineData(Technomancer, "CannotIncreaseSubmersionGrade")]
+		public void AGradeEndsAtTheAttribute(string fixture, string message)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
@@ -86,7 +86,8 @@ namespace Chummer.GoldenMaster.Tests
 				character.Karma = 100;
 			});
 
-			Assert.Equal(new[] { Title(title) }, result.DialogTitles);
+			Assert.Equal(new[] { Title("MessageTitle_" + message) }, result.DialogTitles);
+			AssertAsked(result, Title("Message_" + message));
 		}
 
 		public enum Purchase { Free, NotEnoughKarma, Declined, Cancelled, Paid }
