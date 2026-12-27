@@ -13,14 +13,14 @@ namespace Chummer.GoldenMaster.Tests
 	public class KarmaPurchaseTests
 	{
 		// None of these is a default or a rate of the other karma tests.
-		private const int SpellRate = 53;
-		private const int NewFormRate = 59;
-		private const int FormRate = 61;
-		private const int OptionRate = 67;
-		private const int SkillsoftRate = 71;
-		private const int ManeuverRate = 73;
-		private const int QualityRate = 79;
-		private const string Skillsofts = "Skillsofts";
+		internal const int SpellRate = 53;
+		internal const int NewFormRate = 59;
+		internal const int FormRate = 61;
+		internal const int OptionRate = 67;
+		internal const int SkillsoftRate = 71;
+		internal const int ManeuverRate = 73;
+		internal const int QualityRate = 79;
+		internal const string Skillsofts = "Skillsofts";
 
 		// One purchase, run once per outcome.
 		private sealed class Purchase
@@ -520,7 +520,7 @@ namespace Chummer.GoldenMaster.Tests
 			AssertAsked(result, Text("Message_ConfirmKarmaExpenseEnemy", 7 * QualityRate));
 		}
 
-		private static void SetRates(CharacterOptions options)
+		internal static void SetRates(CharacterOptions options)
 		{
 			options.KarmaSpell = SpellRate;
 			options.KarmaNewComplexForm = NewFormRate;

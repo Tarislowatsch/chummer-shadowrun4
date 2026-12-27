@@ -3641,7 +3641,12 @@ namespace Chummer
 
 		private void SetImproveTooltip(Button cmdImprove, string strAttribute, KarmaCost objCost)
 		{
-			tipTooltip.SetToolTip(cmdImprove, LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (objCost.AttributeValue(strAttribute) + 1).ToString()).Replace("{1}", objCost.Attribute(strAttribute).ToString()));
+			SetImproveTooltip(cmdImprove, objCost.AttributeValue(strAttribute) + 1, objCost.Attribute(strAttribute));
+		}
+
+		private void SetImproveTooltip(Button cmdImprove, int intNext, int intPrice)
+		{
+			tipTooltip.SetToolTip(cmdImprove, LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", intNext.ToString()).Replace("{1}", intPrice.ToString()));
 		}
 
 		private void ImproveAttribute(string strAttribute)
@@ -3985,24 +3990,16 @@ namespace Chummer
 
 			// Determine the Karam cost to remove the Enemy.
 			ContactControl objSender = (ContactControl)sender;
-			int intKarmaCost = objSender.ContactObject.Points * _objOptions.KarmaQuality;
+			int intKarmaCost = KarmaCost.Quality(_objOptions, objSender.ContactObject.Points);
 
 			bool blnKarmaExpense = ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseEnemy").Replace("{0}", intKarmaCost.ToString()));
 
 			if (blnKarmaExpense)
 			{
-				// Make sure the character has enough Karma.
-				if (intKarmaCost > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				if (!CanAfford(intKarmaCost))
 					return;
-				}
 
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseRemoveEnemy") + " " + objSender.ContactName, ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Karma -= intKarmaCost;
+				KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseRemoveEnemy") + " " + objSender.ContactName);
 			}
 
 			_objCharacter.Contacts.Remove(objSender.ContactObject);
@@ -4218,8 +4215,7 @@ namespace Chummer
 					_blnSkipRefresh = true;
 					if (objMartialArt.Rating < 4)
 					{
-						string strTip = LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (objMartialArt.Rating + 1).ToString()).Replace("{1}", (((objMartialArt.Rating + 1) * 5 * _objOptions.KarmaQuality) - ((objMartialArt.Rating) * 5 * _objOptions.KarmaQuality)).ToString());
-						tipTooltip.SetToolTip(cmdImproveMartialArtsRating, strTip);
+						SetImproveTooltip(cmdImproveMartialArtsRating, objMartialArt.Rating + 1, KarmaCost.MartialArt(_objOptions));
 						cmdImproveMartialArtsRating.Enabled = true;
 					}
 					else
@@ -4268,35 +4264,19 @@ namespace Chummer
 			// Locate the selected Martial Art.
 			MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
-			// Make sure the character has enough Karma.
-			int intKarmaCost = ((objMartialArt.Rating + 1) * 5 * _objOptions.KarmaQuality) - ((objMartialArt.Rating) * 5 * _objOptions.KarmaQuality);
+			int intKarmaCost = KarmaCost.MartialArt(_objOptions);
 
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objMartialArt.DisplayNameShort).Replace("{1}", (objMartialArt.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objMartialArt.DisplayNameShort).Replace("{1}", (objMartialArt.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 				return;
 
-			// Create the Expense Log Entry.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseMartialArt") + " " + objMartialArt.DisplayNameShort + " " + objMartialArt.Rating + " -> " + (objMartialArt.Rating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Karma -= intKarmaCost;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveMartialArt, objMartialArt.Name);
-			objExpense.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseMartialArt") + " " + objMartialArt.DisplayNameShort + " " + objMartialArt.Rating + " -> " + (objMartialArt.Rating + 1).ToString(), KarmaExpenseType.ImproveMartialArt, objMartialArt.Name);
 
 			objMartialArt.Rating += 1;
 			lblMartialArtsRating.Text = objMartialArt.Rating.ToString();
 
 			if (objMartialArt.Rating < 4)
 			{
-				string strTip = LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (objMartialArt.Rating + 1).ToString()).Replace("{1}", (((objMartialArt.Rating + 1) * 5 * _objOptions.KarmaQuality) - ((objMartialArt.Rating) * 5 * _objOptions.KarmaQuality)).ToString());
-				tipTooltip.SetToolTip(cmdImproveMartialArtsRating, strTip);
+				SetImproveTooltip(cmdImproveMartialArtsRating, objMartialArt.Rating + 1, KarmaCost.MartialArt(_objOptions));
 				cmdImproveMartialArtsRating.Enabled = true;
 			}
 			else
@@ -4400,19 +4380,8 @@ namespace Chummer
 		private void cmdAddSpell_Click(object sender, EventArgs e)
 		{
 			// Make sure the character has enough Karma before letting them select a Spell.
-			if (_objCharacter.Karma < _objOptions.KarmaSpell)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!CanAfford(_objOptions.KarmaSpell))
 				return;
-			}
-
-			// Run through the list of Active Skills and pick out the two applicable ones.
-			int intSkillValue = 0;
-			foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-			{
-				if ((objSkillControl.SkillName == "Spellcasting" || objSkillControl.SkillName == "Ritual Spellcasting") && objSkillControl.SkillRating > intSkillValue)
-					intSkillValue = objSkillControl.SkillRating;
-			}
 
 			frmSelectSpell frmPickSpell = new frmSelectSpell(_objCharacter);
 			frmPickSpell.ShowDialog(this);
@@ -4432,8 +4401,15 @@ namespace Chummer
 			if (objSpell.InternalId == Guid.Empty.ToString())
 				return;
 
+			if (LearnSpell(objSpell, objNode) && frmPickSpell.AddAgain)
+				cmdAddSpell_Click(sender, e);
+		}
+
+		// False if the user declines.
+		private bool LearnSpell(Spell objSpell, TreeNode objNode)
+		{
 			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objSpell.DisplayName).Replace("{1}", _objOptions.KarmaSpell.ToString())))
-				return;
+				return false;
 
 			_objCharacter.Spells.Add(objSpell);
 
@@ -4467,24 +4443,14 @@ namespace Chummer
 
 			treSpells.SelectedNode = objNode;
 
-			// Create the Expense Log Entry.
-			ExpenseLogEntry objEntry = new ExpenseLogEntry();
-			objEntry.Create(_objOptions.KarmaSpell * -1, LanguageManager.Instance.GetString("String_ExpenseLearnSpell") + " " + objSpell.Name, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objEntry);
-			_objCharacter.Karma -= _objOptions.KarmaSpell;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.AddSpell, objSpell.InternalId);
-			objEntry.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, _objOptions.KarmaSpell, LanguageManager.Instance.GetString("String_ExpenseLearnSpell") + " " + objSpell.Name, KarmaExpenseType.AddSpell, objSpell.InternalId);
 
 			_objFunctions.SortTree(treSpells);
 			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
-
-			if (frmPickSpell.AddAgain)
-				cmdAddSpell_Click(sender, e);
+			return true;
 		}
 
 		private void cmdDeleteSpell_Click(object sender, EventArgs e)
@@ -4705,8 +4671,6 @@ namespace Chummer
 			if (frmPickProgram.DialogResult == DialogResult.Cancel)
 				return;
 
-			int intKarmaCost = _objOptions.KarmaNewComplexForm;
-
 			XmlDocument objXmlDocument = XmlManager.Instance.Load("programs.xml");
 
 			XmlNode objXmlProgram = objXmlDocument.SelectSingleNode("/chummer/programs/program[name = \"" + frmPickProgram.SelectedProgram + "\"]");
@@ -4717,24 +4681,8 @@ namespace Chummer
 			if (objProgram.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Skillsofts only cost KarmaComplexFormSkillsoft Karma.
-			if (objProgram.Category == "Skillsofts")
-				intKarmaCost = _objOptions.KarmaComplexFormSkillsoft;
-
-			// If using the optional rule for costing the same as Spells, change the Karma cost.
-			if (_objOptions.AlternateComplexFormCost)
-				intKarmaCost = _objOptions.KarmaSpell;
-
-			// Make sure the character has enough Karma before letting them select a Complex Form.
-			if (_objCharacter.Karma < intKarmaCost)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				// Remove the Improvements created by the Complex Form.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
-				return;
-			}
-
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objProgram.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
+			int intKarmaCost = KarmaCost.NewComplexForm(_objOptions, objProgram);
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objProgram.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
 			{
 				// Remove the Improvements created by the Complex Form.
 				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
@@ -4786,15 +4734,7 @@ namespace Chummer
 					break;
 			}
 
-			// Create the Expense Log Entry.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseLearnComplexForm") + " " + objProgram.DisplayNameShort, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Karma -= intKarmaCost;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.AddComplexForm, objProgram.InternalId);
-			objExpense.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseLearnComplexForm") + " " + objProgram.DisplayNameShort, KarmaExpenseType.AddComplexForm, objProgram.InternalId);
 
 			_objFunctions.SortTree(treComplexForms);
 			UpdateCharacterInfo();
@@ -5224,12 +5164,9 @@ namespace Chummer
 
 		private void cmdAddMartialArt_Click(object sender, EventArgs e)
 		{
-			int intKarmaCost = 5 * _objOptions.KarmaQuality;
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			int intKarmaCost = KarmaCost.MartialArt(_objOptions);
+			if (!CanAfford(intKarmaCost))
 				return;
-			}
 
 			frmSelectMartialArt frmPickMartialArt = new frmSelectMartialArt(_objCharacter);
 			frmPickMartialArt.ShowDialog(this);
@@ -5249,15 +5186,7 @@ namespace Chummer
 
 			objNode.ContextMenuStrip = cmsMartialArts;
 
-			// Create the Expense Log Entry.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseLearnMartialArt") + " " + frmPickMartialArt.SelectedMartialArt, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Karma -= intKarmaCost;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.AddMartialArt, objMartialArt.Name);
-			objExpense.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseLearnMartialArt") + " " + frmPickMartialArt.SelectedMartialArt, KarmaExpenseType.AddMartialArt, objMartialArt.Name);
 
 			treMartialArts.Nodes[0].Nodes.Add(objNode);
 			treMartialArts.Nodes[0].Expand();
@@ -5301,15 +5230,8 @@ namespace Chummer
 				return;
 			}
 
-			// Make sure the character has enough Karma.
-			int intKarmaCost = _objOptions.KarmaManeuver;
-
-
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!CanAfford(_objOptions.KarmaManeuver))
 				return;
-			}
 
 			frmSelectMartialArtManeuver frmPickMartialArtManeuver = new frmSelectMartialArtManeuver(_objCharacter);
 			frmPickMartialArtManeuver.ShowDialog(this);
@@ -5333,15 +5255,7 @@ namespace Chummer
 
 			treMartialArts.SelectedNode = objNode;
 
-			// Create the Expense Log Entry.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseLearnManeuver") + " " + objManeuver.DisplayNameShort, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Karma -= intKarmaCost;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.AddMartialArtManeuver, objManeuver.InternalId);
-			objExpense.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, _objOptions.KarmaManeuver, LanguageManager.Instance.GetString("String_ExpenseLearnManeuver") + " " + objManeuver.DisplayNameShort, KarmaExpenseType.AddMartialArtManeuver, objManeuver.InternalId);
 
 			_objFunctions.SortTree(treMartialArts);
 			UpdateCharacterInfo();
@@ -5939,30 +5853,11 @@ namespace Chummer
 				// Locate the Program that is selected in the tree.
 				TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-				// Make sure the character has enough Karma.
-				int intKarmaCost = (objProgram.Rating + 1) * _objOptions.KarmaImproveComplexForm;
-				// Skillsofts only cost KarmaComplexFormSkillsoft to Improve.
-				if (objProgram.Category == "Skillsofts")
-					intKarmaCost = _objOptions.KarmaComplexFormSkillsoft;
-
-				if (intKarmaCost > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-
-				if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objProgram.DisplayNameShort).Replace("{1}", (objProgram.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+				int intKarmaCost = KarmaCost.ComplexForm(_objOptions, objProgram);
+				if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objProgram.DisplayNameShort).Replace("{1}", (objProgram.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 					return;
 
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseComplexForm") + " " + objProgram.DisplayNameShort + " " + objProgram.Rating + " -> " + (objProgram.Rating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Karma -= intKarmaCost;
-
-				ExpenseUndo objUndo = new ExpenseUndo();
-				objUndo.CreateKarma(KarmaExpenseType.ImproveComplexForm, objProgram.InternalId);
-				objExpense.Undo = objUndo;
+				KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseComplexForm") + " " + objProgram.DisplayNameShort + " " + objProgram.Rating + " -> " + (objProgram.Rating + 1).ToString(), KarmaExpenseType.ImproveComplexForm, objProgram.InternalId);
 
 				objProgram.Rating += 1;
 				treComplexForms.SelectedNode.Text = objProgram.DisplayName;
@@ -5974,8 +5869,7 @@ namespace Chummer
 
 				if (objProgram.Rating < _objCharacter.RES.TotalValue && objProgram.Rating < intMaxRating)
 				{
-					string strTip = LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (objProgram.Rating + 1).ToString()).Replace("{1}", ((objProgram.Rating + 1) * _objOptions.KarmaImproveComplexForm).ToString());
-					tipTooltip.SetToolTip(cmdImproveComplexForm, strTip);
+					SetImproveTooltip(cmdImproveComplexForm, objProgram.Rating + 1, (objProgram.Rating + 1) * _objOptions.KarmaImproveComplexForm);
 					cmdImproveComplexForm.Enabled = true;
 				}
 				else
@@ -5999,30 +5893,11 @@ namespace Chummer
 					}
 				}
 
-				// Make sure the character has enough Karma.
-				int intKarmaCost = _objOptions.KarmaComplexFormOption;
-				// Skillsofts Options only cost KarmaComplexFormSkillsoft Karma.
-				if (objProgram.Category == "Skillsofts")
-					intKarmaCost = _objOptions.KarmaComplexFormSkillsoft;
-
-				if (intKarmaCost > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-
-				if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objProgramOption.DisplayNameShort).Replace("{1}", (objProgramOption.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+				int intKarmaCost = KarmaCost.ComplexFormOption(_objOptions, objProgram);
+				if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objProgramOption.DisplayNameShort).Replace("{1}", (objProgramOption.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 					return;
 
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseComplexFormOption") + " " + objProgramOption.DisplayNameShort + " " + objProgramOption.Rating + " -> " + (objProgramOption.Rating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Karma -= intKarmaCost;
-
-				ExpenseUndo objUndo = new ExpenseUndo();
-				objUndo.CreateKarma(KarmaExpenseType.ImproveComplexFormOption, objProgramOption.InternalId);
-				objExpense.Undo = objUndo;
+				KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseComplexFormOption") + " " + objProgramOption.DisplayNameShort + " " + objProgramOption.Rating + " -> " + (objProgramOption.Rating + 1).ToString(), KarmaExpenseType.ImproveComplexFormOption, objProgramOption.InternalId);
 
 				objProgramOption.Rating += 1;
 				treComplexForms.SelectedNode.Text = objProgramOption.DisplayName;
@@ -6030,8 +5905,7 @@ namespace Chummer
 
 				if (objProgramOption.Rating < objProgramOption.MaxRating)
 				{
-					string strTip = LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (objProgramOption.Rating + 1).ToString()).Replace("{1}", _objOptions.KarmaComplexFormOption.ToString());
-					tipTooltip.SetToolTip(cmdImproveComplexForm, strTip);
+					SetImproveTooltip(cmdImproveComplexForm, objProgramOption.Rating + 1, _objOptions.KarmaComplexFormOption);
 					cmdImproveComplexForm.Enabled = true;
 				}
 				else
@@ -6673,53 +6547,20 @@ namespace Chummer
 			if (frmPickQuality.FreeCost)
 				objQuality.BP = 0;
 
-			bool blnAddItem = true;
-			int intKarmaCost = objQuality.BP * _objOptions.KarmaQuality;
+			bool blnAddItem;
+			int intKarmaCost = KarmaCost.Quality(_objOptions, objQuality.BP);
 
-			// Make sure the character has enough Karma to pay for the Quality.
 			if (objQuality.Type == QualityType.Positive)
 			{
-				if (intKarmaCost > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					blnAddItem = false;
-				}
-
-				if (blnAddItem && !frmPickQuality.FreeCost)
-				{
-					if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
-						blnAddItem = false;
-				}
-
+				blnAddItem = CanAfford(intKarmaCost) && (frmPickQuality.FreeCost || ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())));
 				if (blnAddItem)
-				{
-					// Create the Karma expense.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseAddPositiveQuality") + " " + objQuality.DisplayNameShort, ExpenseType.Karma, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Karma -= intKarmaCost;
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateKarma(KarmaExpenseType.AddQuality, objQuality.InternalId);
-					objExpense.Undo = objUndo;
-				}
+					KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAddPositiveQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.AddQuality, objQuality.InternalId);
 			}
 			else
 			{
-				if (MessageBox.Show(LanguageManager.Instance.GetString("Message_AddNegativeQuality"), LanguageManager.Instance.GetString("MessageTitle_AddNegativeQuality"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
-					blnAddItem = false;
-
+				blnAddItem = MessageBox.Show(LanguageManager.Instance.GetString("Message_AddNegativeQuality"), LanguageManager.Instance.GetString("MessageTitle_AddNegativeQuality"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.No;
 				if (blnAddItem)
-				{
-					// Create a Karma Expense for the Negative Quality.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(0, LanguageManager.Instance.GetString("String_ExpenseAddNegativeQuality") + " " + objQuality.DisplayNameShort, ExpenseType.Karma, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-
-					ExpenseUndo objUndo = new ExpenseUndo();
-					objUndo.CreateKarma(KarmaExpenseType.AddQuality, objQuality.InternalId);
-					objExpense.Undo = objUndo;
-				}
+					KarmaPurchase.Book(_objCharacter, 0, LanguageManager.Instance.GetString("String_ExpenseAddNegativeQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.AddQuality, objQuality.InternalId);
 			}
 
 			if (blnAddItem)
@@ -6885,7 +6726,7 @@ namespace Chummer
 				// Look up the cost of the Quality.
 				XmlNode objXmlMetatypeQuality = objXmlDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objQuality.Name + "\"]");
 				int intBP = Convert.ToInt32(objXmlMetatypeQuality["bp"].InnerText) * -1;
-				int intShowBP = intBP * _objOptions.KarmaQuality;
+				int intShowBP = KarmaCost.Quality(_objOptions, intBP);
 				string strBP = intShowBP.ToString() + " " + LanguageManager.Instance.GetString("String_Karma");
 
 				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteMetatypeQuality").Replace("{0}", strBP)))
@@ -6911,29 +6752,15 @@ namespace Chummer
 			else
 			{
 				// Make sure the character has enough Karma to buy off the Quality.
-				int intKarmaCost = (objQuality.BP * _objOptions.KarmaQuality) * -1;
-				if (intKarmaCost > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				int intKarmaCost = KarmaCost.Quality(_objOptions, -objQuality.BP);
+				if (!CanAfford(intKarmaCost))
 					return;
-				}
 
-				if (!blnMetatypeQuality)
-				{
-					if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseRemove").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
-						return;
-				}
+				if (!blnMetatypeQuality && !ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseRemove").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
+					return;
 
-				// Create the Karma expense.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseRemoveNegativeQuality") + " " + objQuality.DisplayNameShort, ExpenseType.Karma, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Karma -= intKarmaCost;
-
-				ExpenseUndo objUndo = new ExpenseUndo();
-				objUndo.CreateKarma(KarmaExpenseType.RemoveQuality, objQuality.Name);
+				ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseRemoveNegativeQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.RemoveQuality, objQuality.Name);
 				objUndo.Extra = objQuality.Extra;
-				objExpense.Undo = objUndo;
 
 				// Remove the Improvements that were created by the Quality.
 				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Quality, objQuality.InternalId);
@@ -7061,58 +6888,20 @@ namespace Chummer
 				return;
 
 			bool blnAddItem = true;
-			int intKarmaCost = (objNewQuality.BP - objQuality.BP) * _objOptions.KarmaQuality;
+			int intKarmaCost = KarmaCost.QualitySwap(_objOptions, objQuality, objNewQuality);
 
-			// Make sure the character has enough Karma to pay for the Quality.
 			if (objNewQuality.Type == QualityType.Positive)
 			{
-				if (intKarmaCost > _objCharacter.Karma)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					blnAddItem = false;
-				}
-
+				blnAddItem = ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
 				if (blnAddItem)
-				{
-					if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort)))
-						blnAddItem = false;
-				}
-
-				if (blnAddItem)
-				{
-					// Create the Karma expense.
-					ExpenseLogEntry objExpense = new ExpenseLogEntry();
-					objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseSwapPositiveQuality").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort), ExpenseType.Karma, DateTime.Now);
-					_objCharacter.ExpenseEntries.Add(objExpense);
-					_objCharacter.Karma -= intKarmaCost;
-				}
+					KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseSwapPositiveQuality").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
 			}
-			else
+			// This should only happen when a character is trading up to a less-costly Quality.
+			else if (intKarmaCost > 0)
 			{
-				// This should only happen when a character is trading up to a less-costly Quality.
-				if (intKarmaCost > 0)
-				{
-					if (intKarmaCost > _objCharacter.Karma)
-					{
-						MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-						blnAddItem = false;
-					}
-
-					if (blnAddItem)
-					{
-						if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objQuality.Name).Replace("{1}", objNewQuality.Name)))
-							blnAddItem = false;
-					}
-
-					if (blnAddItem)
-					{
-						// Create the Karma expense.
-						ExpenseLogEntry objExpense = new ExpenseLogEntry();
-						objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseSwapNegativeQuality").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort), ExpenseType.Karma, DateTime.Now);
-						_objCharacter.ExpenseEntries.Add(objExpense);
-						_objCharacter.Karma -= intKarmaCost;
-					}
-				}
+				blnAddItem = ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objQuality.Name).Replace("{1}", objNewQuality.Name));
+				if (blnAddItem)
+					KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseSwapNegativeQuality").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
 			}
 
 			if (blnAddItem)
@@ -7937,26 +7726,11 @@ namespace Chummer
 			if (frmPickNumber.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Make sure the character has enough Karma to improve the Attribute.
 			int intKarmaCost = frmPickNumber.SelectedValue;
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseQuickeningMetamagic").Replace("{0}", intKarmaCost.ToString()).Replace("{1}", treSpells.SelectedNode.Text)))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseQuickeningMetamagic").Replace("{0}", intKarmaCost.ToString()).Replace("{1}", treSpells.SelectedNode.Text)))
 				return;
 
-			// Create the Karma expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseQuickenMetamagic") + " " + treSpells.SelectedNode.Text, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Karma -= intKarmaCost;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.QuickeningMetamagic, "");
-			objExpense.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseQuickenMetamagic") + " " + treSpells.SelectedNode.Text, KarmaExpenseType.QuickeningMetamagic, "");
 
 			UpdateCharacterInfo();
 
@@ -10071,18 +9845,8 @@ namespace Chummer
 			if (frmPickProgramOption.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Make sure the character has enough Karma to improve the Attribute.
-			int intKarmaCost = _objOptions.KarmaComplexFormOption;
-			// Skillsofts Options only cost KarmaComplexFormSkillsoft Karma.
-			if (objProgram.Category == "Skillsofts")
-				intKarmaCost = _objOptions.KarmaComplexFormSkillsoft;
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseComplexFormOption").Replace("{0}", intKarmaCost.ToString())))
+			int intKarmaCost = KarmaCost.ComplexFormOption(_objOptions, objProgram);
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseComplexFormOption").Replace("{0}", intKarmaCost.ToString())))
 				return;
 
 			XmlDocument objXmlDocument = XmlManager.Instance.Load("programs.xml");
@@ -10096,15 +9860,7 @@ namespace Chummer
 			if (objOption.InternalId == Guid.Empty.ToString())
 				return;
 
-			// Create the Karma expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseAddComplexFormOption") + " " + frmPickProgramOption.SelectedOption, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Karma -= intKarmaCost;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.AddComplexFormOption, objOption.InternalId);
-			objExpense.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAddComplexFormOption") + " " + frmPickProgramOption.SelectedOption, KarmaExpenseType.AddComplexFormOption, objOption.InternalId);
 
 			objProgram.Options.Add(objOption);
 
@@ -11610,19 +11366,8 @@ namespace Chummer
 		private void tsCreateSpell_Click(object sender, EventArgs e)
 		{
 			// Make sure the character has enough Karma before letting them select a Spell.
-			if (_objCharacter.Karma < _objOptions.KarmaSpell)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!CanAfford(_objOptions.KarmaSpell))
 				return;
-			}
-
-			// Run through the list of Active Skills and pick out the two applicable ones.
-			int intSkillValue = 0;
-			foreach (SkillControl objSkillControl in panActiveSkills.Controls)
-			{
-				if ((objSkillControl.SkillName == "Spellcasting" || objSkillControl.SkillName == "Ritual Spellcasting") && objSkillControl.SkillRating > intSkillValue)
-					intSkillValue = objSkillControl.SkillRating;
-			}
 
 			// The character is still allowed to add Spells, so show the Create Spell window.
 			frmCreateSpell frmSpell = new frmCreateSpell(_objCharacter);
@@ -11637,57 +11382,7 @@ namespace Chummer
 			objNode.Tag = objSpell.InternalId;
 			objNode.ContextMenuStrip = cmsSpell;
 
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objSpell.DisplayName).Replace("{1}", _objOptions.KarmaSpell.ToString())))
-				return;
-
-			_objCharacter.Spells.Add(objSpell);
-
-			switch (objSpell.Category)
-			{
-				case "Combat":
-					treSpells.Nodes[0].Nodes.Add(objNode);
-					treSpells.Nodes[0].Expand();
-					break;
-				case "Detection":
-					treSpells.Nodes[1].Nodes.Add(objNode);
-					treSpells.Nodes[1].Expand();
-					break;
-				case "Health":
-					treSpells.Nodes[2].Nodes.Add(objNode);
-					treSpells.Nodes[2].Expand();
-					break;
-				case "Illusion":
-					treSpells.Nodes[3].Nodes.Add(objNode);
-					treSpells.Nodes[3].Expand();
-					break;
-				case "Manipulation":
-					treSpells.Nodes[4].Nodes.Add(objNode);
-					treSpells.Nodes[4].Expand();
-					break;
-				case "Geomancy Ritual":
-					treSpells.Nodes[5].Nodes.Add(objNode);
-					treSpells.Nodes[5].Expand();
-					break;
-			}
-
-			treSpells.SelectedNode = objNode;
-
-			// Create the Expense Log Entry.
-			ExpenseLogEntry objEntry = new ExpenseLogEntry();
-			objEntry.Create(_objOptions.KarmaSpell * -1, LanguageManager.Instance.GetString("String_ExpenseLearnSpell") + " " + objSpell.Name, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objEntry);
-			_objCharacter.Karma -= _objOptions.KarmaSpell;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.AddSpell, objSpell.InternalId);
-			objEntry.Undo = objUndo;
-
-
-			_objFunctions.SortTree(treSpells);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			LearnSpell(objSpell, objNode);
 		}
 
 		private void tsImprovementNotes_Click(object sender, EventArgs e)
@@ -12694,7 +12389,7 @@ namespace Chummer
 			string strPage = objQuality.Page;
 			lblQualitySource.Text = strBook + " " + strPage;
 			tipTooltip.SetToolTip(lblQualitySource, _objOptions.LanguageBookLong(objQuality.Source) + " " + LanguageManager.Instance.GetString("String_Page") + " " + objQuality.Page);
-			lblQualityBP.Text = (objQuality.BP * _objOptions.KarmaQuality).ToString() + " " + LanguageManager.Instance.GetString("String_Karma");
+			lblQualityBP.Text = KarmaCost.Quality(_objOptions, objQuality.BP).ToString() + " " + LanguageManager.Instance.GetString("String_Karma");
 		}
 		#endregion
 
@@ -21005,8 +20700,7 @@ namespace Chummer
 
 					if (objProgram.Rating < _objCharacter.RES.TotalValue && objProgram.Rating < intMaxRating)
 					{
-						string strTooltip = LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (objProgram.Rating + 1).ToString()).Replace("{1}", ((objProgram.Rating + 1) * _objOptions.KarmaImproveComplexForm).ToString());
-						tipTooltip.SetToolTip(cmdImproveComplexForm, strTooltip);
+						SetImproveTooltip(cmdImproveComplexForm, objProgram.Rating + 1, (objProgram.Rating + 1) * _objOptions.KarmaImproveComplexForm);
 						cmdImproveComplexForm.Enabled = true;
 					}
 					else
@@ -21046,8 +20740,7 @@ namespace Chummer
 
 					if (objOption.Rating < objOption.MaxRating)
 					{
-						string strTooltip = LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", (objOption.Rating + 1).ToString()).Replace("{1}", _objOptions.KarmaComplexFormOption.ToString());
-						tipTooltip.SetToolTip(cmdImproveComplexForm, strTooltip);
+						SetImproveTooltip(cmdImproveComplexForm, objOption.Rating + 1, _objOptions.KarmaComplexFormOption);
 						cmdImproveComplexForm.Enabled = true;
 					}
 					else

@@ -14,9 +14,16 @@
 		{
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateKarma(objType, strObjectId);
-			ExpenseLogEntry.Log(objCharacter, intPrice, strReason, ExpenseType.Karma, objUndo);
-			objCharacter.Karma -= intPrice;
+			Book(objCharacter, intPrice, strReason, objUndo);
 			return objUndo;
+		}
+
+		/// <summary>
+		/// The same for a purchase that cannot be undone.
+		/// </summary>
+		public static void Book(Character objCharacter, int intPrice, string strReason)
+		{
+			Book(objCharacter, intPrice, strReason, null);
 		}
 
 		/// <summary>
@@ -28,6 +35,12 @@
 			string strReason = objCharacter.MAGEnabled ? LanguageManager.Instance.GetString("String_ExpenseInitiateGrade") : LanguageManager.Instance.GetString("String_ExpenseSubmersionGrade");
 			Book(objCharacter, objGrade.KarmaCost, strReason + " " + (objGrade.Grade - 1) + " -> " + objGrade.Grade,
 				KarmaExpenseType.ImproveInitiateGrade, objGrade.InternalId);
+		}
+
+		private static void Book(Character objCharacter, int intPrice, string strReason, ExpenseUndo objUndo)
+		{
+			ExpenseLogEntry.Log(objCharacter, intPrice, strReason, ExpenseType.Karma, objUndo);
+			objCharacter.Karma -= intPrice;
 		}
 	}
 }
