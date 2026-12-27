@@ -225,7 +225,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - cyberware counts any <rating> as rated, even 0: its dialog then clamps to 1
 		// - frmSelectVehicleMod ignores minrating
 		// - armor mods stay at 1: their dialog's minimum is fixed in the designer
-		private static int LowestRating(XmlNode node, bool anyRatingIsRated, bool readsMinRating)
+		internal static int LowestRating(XmlNode node, bool anyRatingIsRated, bool readsMinRating)
 		{
 			XmlNode rating = node["rating"];
 			bool rated = rating != null
@@ -236,31 +236,10 @@ namespace Chummer.GoldenMaster.Tests
 			return minimum == null ? 1 : Convert.ToInt32(minimum.InnerText);
 		}
 
-		// The class follows the category, as in frmCreate's gear selection.
 		private static KeyValuePair<string, string>[] CreateGear(XmlNode node, Character character,
 			List<Weapon> weapons, FormHost.Result run)
 		{
-			Gear gear;
-			int rating = LowestRating(node, anyRatingIsRated: false, readsMinRating: true);
-			switch (node["category"].InnerText)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink commlink = new Commlink(character);
-					commlink.Create(node, character, new TreeNode(), rating);
-					gear = commlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem system = new OperatingSystem(character);
-					system.Create(node, character, new TreeNode(), rating);
-					gear = system;
-					break;
-				default:
-					gear = new Gear(character);
-					gear.Create(node, character, new TreeNode(), rating, weapons, new List<TreeNode>(), "Blades");
-					break;
-			}
+			Gear gear = NewGear(node, character, new TreeNode(), weapons, new List<TreeNode>());
 			return new[]
 			{
 				Value("Class", () => gear.GetType().Name), Value("TotalCost", () => gear.TotalCost),
@@ -269,6 +248,30 @@ namespace Chummer.GoldenMaster.Tests
 				Value("CalculatedArmorCapacity", () => gear.CalculatedArmorCapacity),
 				Value("CalculatedCost", () => gear.CalculatedCost),
 			};
+		}
+
+		// The class follows the category, as in frmCreate's gear selection.
+		internal static Gear NewGear(XmlNode node, Character character, TreeNode treeNode,
+			List<Weapon> weapons, List<TreeNode> weaponNodes)
+		{
+			int rating = LowestRating(node, anyRatingIsRated: false, readsMinRating: true);
+			switch (node["category"].InnerText)
+			{
+				case "Commlink":
+				case "Commlink Upgrade":
+					Commlink commlink = new Commlink(character);
+					commlink.Create(node, character, treeNode, rating);
+					return commlink;
+				case "Commlink Operating System":
+				case "Commlink Operating System Upgrade":
+					OperatingSystem system = new OperatingSystem(character);
+					system.Create(node, character, treeNode, rating);
+					return system;
+				default:
+					Gear gear = new Gear(character);
+					gear.Create(node, character, treeNode, rating, weapons, weaponNodes, "Blades");
+					return gear;
+			}
 		}
 
 		// - runs on the FormHost thread: the dialogs of a record are read off its result

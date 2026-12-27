@@ -335,7 +335,7 @@ namespace Chummer.GoldenMaster.Tests
 			return Lines(tree);
 		}
 
-		private static TreeView NewTree()
+		internal static TreeView NewTree()
 		{
 			TreeView tree = new TreeView();
 			tree.Nodes.Add(NewGroup("root"));
@@ -348,7 +348,7 @@ namespace Chummer.GoldenMaster.Tests
 			return new TreeNode(name, children.Select(child => new TreeNode(child)).ToArray());
 		}
 
-		private static ContextMenuStrip Menu(string name)
+		internal static ContextMenuStrip Menu(string name)
 		{
 			return new ContextMenuStrip { Name = name };
 		}
