@@ -535,12 +535,18 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(SkillGroupRaises))]
 		public void ASkillGroupRaise(string fixture, string name, int rating, int price)
 		{
+			string question = Title("Message_ConfirmKarmaExpense").Replace("{0}", name)
+				.Replace("{1}", (rating + 1).ToString()).Replace("{2}", price.ToString());
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
-				Spend(fixture, outcome, price, character => Prepare(character, Setup.None),
+			{
+				FormHost.Result result = Spend(fixture, outcome, price, character => Prepare(character, Setup.None),
 					form => FormHost.Click(GroupControl(form, name), "cmdImproveSkill_Click"),
 					character => Assert.Equal(rating + 1, Group(character, name).Rating),
 					character => Assert.Equal(rating, Group(character, name).Rating),
 					KarmaExpenseType.ImproveSkillGroup, name);
+				if (outcome != Outcome.NotEnoughKarma)
+					AssertAsked(result, question);
+			}
 		}
 
 		// - Accepted: the purchase is booked, then undone from the karma list

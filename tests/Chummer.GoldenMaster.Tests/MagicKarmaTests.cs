@@ -329,6 +329,12 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Assert.Equal(!join, character.GroupMember);
 					Assert.Equal(!join, member.Checked);
+
+					// A refusal must not leave the box dead.
+					character.Options.ConfirmKarmaExpense = false;
+					character.Karma = price;
+					member.Checked = join;
+					Assert.Equal(join, character.GroupMember);
 				}, type, character => "");
 				if (outcome != Outcome.NotEnoughKarma)
 					AssertAsked(result, Text("Message_ConfirmKarmaExpense" + type, price));
