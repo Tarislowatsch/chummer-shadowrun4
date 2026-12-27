@@ -366,6 +366,14 @@ namespace Chummer.GoldenMaster.Tests
 				AssertGone(form, character, weapon));
 		}
 
+		// An unknown type loads as a manual entry, which only refunds.
+		[Fact]
+		public void EveryTypeIsFoundAgainInASave()
+		{
+			foreach (NuyenExpenseType type in Enum.GetValues(typeof(NuyenExpenseType)))
+				Assert.Equal(type, new ExpenseUndo().ConvertToNuyenExpenseType(type.ToString()));
+		}
+
 		// Books the item the way the form does, then undoes that expense.
 		private static void Undo(string type, Func<Character, CatalogEntity> buy, Action<Form> before,
 			Action<Form, Character> after, bool remains = false)

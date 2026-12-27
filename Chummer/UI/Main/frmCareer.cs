@@ -21810,14 +21810,6 @@ namespace Chummer
 				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				return;
 			}
-			else
-			{
-				// Create the Expense Log Entry.
-				ExpenseLogEntry objExpense = new ExpenseLogEntry();
-				objExpense.Create(intCost * -1, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwareSuite") + " " + frmPickCyberwareSuite.SelectedSuite, ExpenseType.Nuyen, DateTime.Now);
-				_objCharacter.ExpenseEntries.Add(objExpense);
-				_objCharacter.Nuyen -= intCost;
-			}
 
 			string strType = "";
 			int intParentNode = 0;
@@ -21839,6 +21831,7 @@ namespace Chummer
 			objGrade = objTemp.ConvertToCyberwareGrade(objXmlSuite["grade"].InnerText, objSource);
 
 			// Run through each of the items in the Suite and add them to the character.
+			int intOwned = _objCharacter.Cyberware.Count;
 			foreach (XmlNode objXmlItem in objXmlSuite.SelectNodes(strType + "s/" + strType))
 			{
 				XmlNode objXmlCyberware = objXmlDocument.SelectSingleNode("/chummer/" + strType + "s/" + strType + "[name = \"" + objXmlItem["name"].InnerText + "\"]");
@@ -21854,6 +21847,9 @@ namespace Chummer
 				treCyberware.Nodes[intParentNode].Nodes.Add(objNode);
 				treCyberware.Nodes[intParentNode].Expand();
 			}
+
+			string strPieces = string.Join(",", _objCharacter.Cyberware.Skip(intOwned).Select(objPiece => objPiece.InternalId));
+			NuyenPurchase.TryBook(_objCharacter, intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwareSuite") + " " + frmPickCyberwareSuite.SelectedSuite, NuyenExpenseType.AddCyberwareSuite, strPieces);
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();

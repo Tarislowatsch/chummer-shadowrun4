@@ -255,11 +255,12 @@ namespace Chummer.GoldenMaster.Tests
 			{ "ArmorGear", Buys(Armor, "tsAddArmorGear_Click", Smartlink, NuyenExpenseType.AddArmorGear,
 				"PurchaseArmorGear", 1650, c => c.Armor.SelectMany(a => a.Gear)) },
 			// - no factor, no free box
-			// - the suite and the retrofit book no undo
+			// - the retrofit books no undo: it would have to bring the removed mod back
 			{ "CyberwareSuite", new Purchase {
 				Setup = None, Step = Buy("mnuSpecialAddCyberwareSuite_Click", Signifier),
 				Outcomes = NoFreeBox, Price = 67500, Keys = c => Ids(c.Cyberware),
-				Booked = (c, added) => { Assert.NotEmpty(added); return null; },
+				Type = NuyenExpenseType.AddCyberwareSuite,
+				Booked = (c, added) => { Assert.True(added.Length > 1); return string.Join(",", added); },
 				Reason = (c, id) => Title("String_ExpensePurchaseCyberwareSuite") + " " + Suite } },
 			{ "VehicleRetrofit", new Purchase {
 				Setup = new[] { Buy("cmdAddVehicle_Click", Watcher), Select("treVehicles",
@@ -545,6 +546,44 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.DoesNotContain(Trees(form).SelectMany(tree => FormHost.Nodes(tree.Nodes)),
 					node => gear.InternalId.Equals(node.Tag));
 			}, dialog => purchase.Step.Pick(dialog, new Choice { Quantity = 3 }));
+		}
+
+		// A piece deleted in between changes nothing about the rest.
+		[Theory]
+		[InlineData(false)]
+		[InlineData(true)]
+		public void ASuiteIsUndone(bool deleted)
+		{
+			const int Nuyen = 100000;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				string[] owned = Ids(character.Cyberware).ToArray();
+				string[] improvements = KarmaUndoTests.Improvements(character);
+				int weapons = character.Weapons.Count;
+				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
+				string[] pieces = Ids(character.Cyberware).Except(owned).ToArray();
+				Assert.True(pieces.Length > 1);
+				Assert.True(character.Nuyen < Nuyen);
+				if (deleted)
+				{
+					KarmaUndoTests.Pick(form, "treCyberware", pieces[0]);
+					FormHost.Click(form, "cmdDeleteCyberware_Click");
+					Assert.DoesNotContain(pieces[0], Ids(character.Cyberware));
+				}
+
+				KarmaUndoTests.UndoLastExpense(form, character);
+
+				Assert.Equal(owned, Ids(character.Cyberware));
+				Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
+				Assert.Equal(weapons, character.Weapons.Count);
+				Assert.Equal(Nuyen, character.Nuyen);
+				Assert.DoesNotContain(FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treCyberware").Nodes),
+					node => pieces.Contains(node.Tag));
+			}, dialog => Signifier(dialog, null), character =>
+			{
+				character.Nuyen = Nuyen;
+				character.Options.ConfirmDelete = false;
+			}, new[] { FormHost.IDYES });
 		}
 
 		// - joining a stack pays for the stack's plugins once per new item

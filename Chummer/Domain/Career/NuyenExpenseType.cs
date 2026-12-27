@@ -25,5 +25,7 @@ namespace Chummer
 		AddVehicleModCyberware = 17,
 		AddCyberwareGear = 18,
 		AddWeaponGear = 19,
+		// The object id lists every piece, separated by commas.
+		AddCyberwareSuite = 20,
 	}
 }

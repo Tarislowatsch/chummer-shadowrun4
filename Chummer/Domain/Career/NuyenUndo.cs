@@ -46,20 +46,23 @@ namespace Chummer
 			{
 				case NuyenExpenseType.AddCyberware:
 				case NuyenExpenseType.AddCyberwareGear:
-					return Removed(strId, _objRemover.RemoveCyberware(strId));
+					return Removed(new[] { strId }, _objRemover.RemoveCyberware(strId));
+				case NuyenExpenseType.AddCyberwareSuite:
+					string[] strPieces = strId.Split(',');
+					return Removed(strPieces, strPieces.Select(_objRemover.RemoveCyberware).ToArray());
 				case NuyenExpenseType.AddArmor:
 				case NuyenExpenseType.AddArmorMod:
 				case NuyenExpenseType.AddArmorGear:
-					return Removed(strId, _objRemover.RemoveArmor(strId));
+					return Removed(new[] { strId }, _objRemover.RemoveArmor(strId));
 				case NuyenExpenseType.AddWeapon:
 				case NuyenExpenseType.AddWeaponAccessory:
 				case NuyenExpenseType.AddWeaponMod:
-					return Removed(strId, _objRemover.RemoveWeapon(strId));
+					return Removed(new[] { strId }, _objRemover.RemoveWeapon(strId));
 				case NuyenExpenseType.AddWeaponGear:
 					// Booked alike for the Weapons of the character and those of Vehicles.
-					return Removed(strId, _objRemover.RemoveWeapon(strId), _objRemover.RemoveVehicle(strId));
+					return Removed(new[] { strId }, _objRemover.RemoveWeapon(strId), _objRemover.RemoveVehicle(strId));
 				case NuyenExpenseType.AddGear:
-					return Removed(strId, _objRemover.RemoveGear(strId));
+					return Removed(new[] { strId }, _objRemover.RemoveGear(strId));
 				case NuyenExpenseType.AddVehicle:
 				case NuyenExpenseType.AddVehicleMod:
 				case NuyenExpenseType.AddVehicleGear:
@@ -67,7 +70,7 @@ namespace Chummer
 				case NuyenExpenseType.AddVehicleWeaponAccessory:
 				case NuyenExpenseType.AddVehicleWeaponMod:
 				case NuyenExpenseType.AddVehicleModCyberware:
-					return Removed(strId, _objRemover.RemoveVehicle(strId));
+					return Removed(new[] { strId }, _objRemover.RemoveVehicle(strId));
 				case NuyenExpenseType.IncreaseLifestyle:
 					Lifestyle objLifestyle = _objCharacter.Lifestyles.Find(objFind => objFind.Name == strId);
 					if (objLifestyle != null)
@@ -98,9 +101,9 @@ namespace Chummer
 			}
 		}
 
-		private static NuyenUndoResult Removed(string strId, params EquipmentRemoval[] lstRemovals)
+		private static NuyenUndoResult Removed(string[] strIds, params EquipmentRemoval[] lstRemovals)
 		{
-			return new NuyenUndoResult(lstRemovals.SelectMany(objRemoval => objRemoval.WeaponIds).Concat(new[] { strId }).ToList(),
+			return new NuyenUndoResult(lstRemovals.SelectMany(objRemoval => objRemoval.WeaponIds).Concat(strIds).ToList(),
 				lstRemovals.Select(objRemoval => objRemoval.ChangedSensor).FirstOrDefault(objSensor => objSensor != null));
 		}
 	}
