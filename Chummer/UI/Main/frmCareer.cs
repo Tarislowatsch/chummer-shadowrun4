@@ -6893,18 +6893,13 @@ namespace Chummer
 			bool blnAddItem = true;
 			int intKarmaCost = KarmaCost.QualitySwap(_objOptions, objQuality, objNewQuality);
 
-			if (objNewQuality.Type == QualityType.Positive)
+			// Trading down to a worse Negative Quality is neither asked nor booked.
+			bool blnPositive = objNewQuality.Type == QualityType.Positive;
+			if (blnPositive || intKarmaCost > 0)
 			{
 				blnAddItem = ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
 				if (blnAddItem)
-					KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseSwapPositiveQuality").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
-			}
-			// This should only happen when a character is trading up to a less-costly Quality.
-			else if (intKarmaCost > 0)
-			{
-				blnAddItem = ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objQuality.Name).Replace("{1}", objNewQuality.Name));
-				if (blnAddItem)
-					KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseSwapNegativeQuality").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
+					KarmaPurchase.Book(_objCharacter, intKarmaCost, (blnPositive ? LanguageManager.Instance.GetString("String_ExpenseSwapPositiveQuality") : LanguageManager.Instance.GetString("String_ExpenseSwapNegativeQuality")).Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
 			}
 
 			if (blnAddItem)

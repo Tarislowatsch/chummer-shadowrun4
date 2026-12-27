@@ -439,6 +439,31 @@ namespace Chummer.GoldenMaster.Tests
 			}.Check();
 		}
 
+		[Theory]
+		[InlineData("Ambidextrous", "Toughness", "Positive", "Beidhändigkeit", "Zähigkeit")]
+		[InlineData("Bad Luck", "Weak Immune System", "Negative", "Unglück", "Schwaches Immunsystem")]
+		public void ASwapAsksWithTheTranslatedNames(string old, string name, string kind, string shownOld, string shownNew)
+		{
+			string question = TranslatedLoad.InLanguage<GermanForm>("de", worker => worker.AskedForSwap(old, name, kind)).Single();
+			Assert.Contains(shownOld, question);
+			Assert.Contains(shownNew, question);
+		}
+
+		public sealed class GermanForm : LanguageWorker
+		{
+			public string[] AskedForSwap(string old, string name, string kind)
+			{
+				string id = null;
+				return FormHost.Shared.OpenChecked(Magician, (form, character) => Swap(form, id),
+					dialog => PickQuality(dialog, name, kind), character =>
+					{
+						character.Options.ConfirmKarmaExpense = true;
+						character.Karma = 1000;
+						id = OnlyQuality(character, old);
+					}).DialogTexts.Skip(1).ToArray();
+			}
+		}
+
 		// Trading down is neither asked nor booked.
 		[Fact]
 		public void ASwapForAWorseNegativeQuality()
