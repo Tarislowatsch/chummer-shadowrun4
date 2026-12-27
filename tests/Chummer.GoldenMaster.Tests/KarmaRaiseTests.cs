@@ -81,7 +81,7 @@ namespace Chummer.GoldenMaster.Tests
 				character => Assert.Equal(before, character.GetAttribute(name).Value),
 				KarmaExpenseType.ImproveAttribute, name);
 				if (outcome != Outcome.NotEnoughKarma)
-					Assert.Contains(question, string.Join(" || ", result.DialogTexts));
+					AssertAsked(result, question);
 			}
 		}
 
@@ -394,7 +394,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, new[] { FormHost.IDYES });
 
 			string question = Title("Message_BreakSkillGroup").Replace("{0}", "Electronics").Split('\n')[0];
-			Assert.Contains(question, string.Join(" || ", result.DialogTexts));
+			AssertAsked(result, question);
 			Assert.Equal(expected, ratings);
 		}
 
@@ -592,6 +592,11 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Equal(Asked(outcome, price, alsoAsked), result.DialogTitles);
 			return result;
+		}
+
+		internal static void AssertAsked(FormHost.Result result, string question)
+		{
+			Assert.Contains(question, string.Join(" || ", result.DialogTexts));
 		}
 
 		internal static void SetRates(CharacterOptions options)

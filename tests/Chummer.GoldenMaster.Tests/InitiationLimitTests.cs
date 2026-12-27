@@ -25,20 +25,12 @@ namespace Chummer.GoldenMaster.Tests
 				(form, character) => FormHost.Click(form, "cmdAddMetamagic_Click"), dialog => false, character =>
 				{
 					bool magic = character.MAGEnabled;
-					character.Improvements.Clear();
-					Attribute attribute = character.GetAttribute(magic ? "MAG" : "RES");
-					attribute.MetatypeMinimum = 1;
-					attribute.MetatypeMaximum = 6;
-					attribute.Value = 2;
+					MagicKarmaTests.Weaken(character);
 					character.InitiationEnabled = true;
 					character.InitiateGrade = magic ? 2 : 0;
 					character.SubmersionGrade = magic ? 0 : 2;
 					character.Karma = 100;
-					// Their force depends on RES, which would be reported on opening.
-					character.Spirits.Clear();
-					character.Metamagics.Clear();
-					for (int i = 0; i < unmarked + paid; i++)
-						character.Metamagics.Add(new Metamagic(character) { PaidWithKarma = i >= unmarked });
+					MagicKarmaTests.AddMetamagics(character, unmarked, paid);
 				}, new[] { FormHost.IDYES, FormHost.IDCANCEL, FormHost.IDOK });
 
 			Assert.Equal(dialogs, string.Join(", ", result.DialogTitles));
