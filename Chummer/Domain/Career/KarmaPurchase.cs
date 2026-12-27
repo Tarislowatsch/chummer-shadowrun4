@@ -9,12 +9,14 @@
 		/// Take the price from the character's Karma and log it.
 		/// </summary>
 		/// <param name="strObjectId">What an undo looks for.</param>
-		public static void Book(Character objCharacter, int intPrice, string strReason, KarmaExpenseType objType, string strObjectId)
+		/// <returns>For what else the undo has to know.</returns>
+		public static ExpenseUndo Book(Character objCharacter, int intPrice, string strReason, KarmaExpenseType objType, string strObjectId)
 		{
 			ExpenseUndo objUndo = new ExpenseUndo();
 			objUndo.CreateKarma(objType, strObjectId);
 			ExpenseLogEntry.Log(objCharacter, intPrice, strReason, ExpenseType.Karma, objUndo);
 			objCharacter.Karma -= intPrice;
+			return objUndo;
 		}
 
 		/// <summary>

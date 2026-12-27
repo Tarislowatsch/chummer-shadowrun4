@@ -3648,26 +3648,13 @@ namespace Chummer
 		{
 			KarmaCost objCost = new KarmaCost(_objCharacter);
 			int intKarmaCost = objCost.Attribute(strAttribute);
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
 
 			int intFromValue = objCost.AttributeValue(strAttribute);
 			string strName = LanguageManager.Instance.GetString("String_Attribute" + strAttribute + "Short");
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strName).Replace("{1}", (intFromValue + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strName).Replace("{1}", (intFromValue + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 				return;
 
-			// Create the Karma expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseAttribute") + " " + strName + " " + intFromValue.ToString() + " -> " + (intFromValue + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-			_objCharacter.Karma -= intKarmaCost;
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveAttribute, strAttribute);
-			objExpense.Undo = objUndo;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAttribute") + " " + strName + " " + intFromValue.ToString() + " -> " + (intFromValue + 1).ToString(), KarmaExpenseType.ImproveAttribute, strAttribute);
 
 			_objCharacter.GetAttribute(strAttribute).Value += 1;
 			if (strAttribute == "MAG")
@@ -3734,30 +3721,16 @@ namespace Chummer
 			SkillControl objSkillControl = (SkillControl)sender;
 
 			int intKarmaCost = new KarmaCost(_objCharacter).Skill(objSkillControl.SkillObject);
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
 
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 				return;
 
 			if (!ConfirmBreakSkillGroup(objSkillControl))
 				return;
 			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
 
-			// Create the Karma Expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseActiveSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, KarmaUndo.SkillId(objSkillControl.SkillObject));
+			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseActiveSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), KarmaExpenseType.ImproveSkill, KarmaUndo.SkillId(objSkillControl.SkillObject));
 			objUndo.Knowledge = false;
-			objExpense.Undo = objUndo;
-
-			_objCharacter.Karma -= intKarmaCost;
 
 			objSkillControl.SkillRating += 1;
 
@@ -3799,11 +3772,8 @@ namespace Chummer
 			SkillControl objSkillControl = (SkillControl)sender;
 
 			int intKarmaCost = new KarmaCost(_objCharacter).Skill(objSkillControl.SkillObject);
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!CanAfford(intKarmaCost))
 				return;
-			}
 
 			if (intKarmaCost > 0)
 			{
@@ -3811,17 +3781,8 @@ namespace Chummer
 					return;
 			}
 
-			// Create the Karma Expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseKnowledgeSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveSkill, objSkillControl.SkillName);
+			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseKnowledgeSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), KarmaExpenseType.ImproveSkill, objSkillControl.SkillName);
 			objUndo.Knowledge = true;
-			objExpense.Undo = objUndo;
-
-			_objCharacter.Karma -= intKarmaCost;
 
 			objSkillControl.SkillRating += 1;
 
@@ -3841,22 +3802,7 @@ namespace Chummer
 
 			int intKarmaCost = KarmaCost.Specialization(_objOptions);
 
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				objSkillControl.SkillSpec = objSkillControl.OldSpecialization;
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				_blnSkipRefresh = false;
-				return;
-			}
-
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpecialization").Replace("{0}", objSkillControl.SkillSpec).Replace("{1}", intKarmaCost.ToString())))
-			{
-				objSkillControl.SkillSpec = objSkillControl.OldSpecialization;
-				_blnSkipRefresh = false;
-				return;
-			}
-
-			if (!ConfirmBreakSkillGroup(objSkillControl))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpecialization").Replace("{0}", objSkillControl.SkillSpec).Replace("{1}", intKarmaCost.ToString())) || !ConfirmBreakSkillGroup(objSkillControl))
 			{
 				objSkillControl.SkillSpec = objSkillControl.OldSpecialization;
 				_blnSkipRefresh = false;
@@ -3864,18 +3810,9 @@ namespace Chummer
 			}
 			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
 
-			// Create the Karma Expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, objSkillControl.SkillObject.DisplayName + " " + LanguageManager.Instance.GetString("String_ExpenseSpecialization") + " -> " + objSkillControl.SkillSpec, ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
+			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, objSkillControl.SkillObject.DisplayName + " " + LanguageManager.Instance.GetString("String_ExpenseSpecialization") + " -> " + objSkillControl.SkillSpec, KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
 			objUndo.Extra = objSkillControl.OldSpecialization;
 			objUndo.Knowledge = objSkillControl.KnowledgeSkill;
-			objExpense.Undo = objUndo;
-
-			_objCharacter.Karma -= intKarmaCost;
 
 			SkillGroupRules.Regroup(_objCharacter);
 			ShowSkillGroups();
@@ -3923,25 +3860,10 @@ namespace Chummer
 
 			int intKarmaCost = KarmaCost.SkillGroup(_objOptions, objGroupControl.GroupRating);
 
-			if (intKarmaCost > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objGroupControl.SkillGroupObject.DisplayName).Replace("{1}", (objGroupControl.GroupRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objGroupControl.SkillGroupObject.DisplayName).Replace("{1}", (objGroupControl.GroupRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
 				return;
 
-			// Create the Karma Expense.
-			ExpenseLogEntry objExpense = new ExpenseLogEntry();
-			objExpense.Create(intKarmaCost * -1, LanguageManager.Instance.GetString("String_ExpenseSkillGroup") + " " + objGroupControl.SkillGroupObject.DisplayName + " " + objGroupControl.GroupRating.ToString() + " -> " + (objGroupControl.GroupRating + 1).ToString(), ExpenseType.Karma, DateTime.Now);
-			_objCharacter.ExpenseEntries.Add(objExpense);
-
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateKarma(KarmaExpenseType.ImproveSkillGroup, objGroupControl.GroupName);
-			objExpense.Undo = objUndo;
-
-			_objCharacter.Karma -= intKarmaCost;
+			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseSkillGroup") + " " + objGroupControl.SkillGroupObject.DisplayName + " " + objGroupControl.GroupRating.ToString() + " -> " + (objGroupControl.GroupRating + 1).ToString(), KarmaExpenseType.ImproveSkillGroup, objGroupControl.GroupName);
 
 			objGroupControl.GroupRating += 1;
 
@@ -20138,12 +20060,15 @@ namespace Chummer
 		// False if the character cannot afford it or the user declines.
 		private bool ConfirmKarmaPrice(int intPrice, string strMessage)
 		{
-			if (intPrice > _objCharacter.Karma)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return false;
-			}
-			return ConfirmKarmaExpense(strMessage);
+			return CanAfford(intPrice) && ConfirmKarmaExpense(strMessage);
+		}
+
+		private bool CanAfford(int intPrice)
+		{
+			if (intPrice <= _objCharacter.Karma)
+				return true;
+			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			return false;
 		}
 
 		/// <summary>
