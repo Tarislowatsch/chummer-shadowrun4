@@ -905,11 +905,11 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Strength of the cyberlimb that holds the implant a Weapon came with, 0 if there is none.
+		/// Strength of the cyberlimb a Weapon came with, itself or by an implant in it, 0 if there is none.
 		/// </summary>
 		public int LimbStrengthFor(Weapon objWeapon)
 		{
-			return _objCharacter.Cyberware.Where(objLimb => objLimb.Children.Any(objPlugin => objPlugin.WeaponIDs.Contains(objWeapon.InternalId)))
+			return _objCharacter.Cyberware.Where(objLimb => objLimb.Children.Prepend(objLimb).Any(objPart => objPart.WeaponIDs.Contains(objWeapon.InternalId)))
 				.Select(objLimb => objLimb.TotalStrength).FirstOrDefault();
 		}
 

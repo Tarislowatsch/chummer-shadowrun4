@@ -13414,7 +13414,7 @@ namespace Chummer
 				lblWeaponAvail.Text = objWeapon.TotalAvail;
 				lblWeaponCost.Text = String.Format("{0:###,###,##0¥}", objWeapon.TotalCost);
 				lblWeaponConceal.Text = objWeapon.CalculatedConcealability();
-				lblWeaponDamage.Text = objWeapon.CalculatedDamage(_objFunctions.LimbStrengthFor(objWeapon));
+				lblWeaponDamage.Text = objWeapon.CalculatedDamage();
 				lblWeaponRC.Text = objWeapon.TotalRC;
 				lblWeaponAP.Text = objWeapon.TotalAP;
 				lblWeaponReach.Text = objWeapon.TotalReach.ToString();

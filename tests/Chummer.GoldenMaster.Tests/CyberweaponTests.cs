@@ -53,27 +53,48 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(first, Assert.Single(character.Weapons).InternalId);
 		}
 
-		// Both ways to the damage: the forms pass the strength, the sheet looks it up itself.
-		[Fact]
-		public void EveryWeaponOfAnImplantUsesTheStrengthOfItsLimb()
+		// A hand or a lower leg has no limb slot in the data, unlike a full arm.
+		[Theory]
+		[InlineData("Obvious Full Arm")]
+		[InlineData("Obvious Hand")]
+		[InlineData("Synthetic Lower Leg")]
+		public void EveryWeaponOfAnImplantUsesTheStrengthOfItsLimb(string name)
 		{
 			Character character = new Character();
-			CommonFunctions functions = new CommonFunctions(character);
-			Cyberware arm = Create(character, "Obvious Full Arm");
-			arm.Children.Add(new Cyberware(character) { Name = "Customized Strength", Rating = 5 });
+			Cyberware limb = Create(character, name);
+			limb.Children.Add(new Cyberware(character) { Name = "Customized Strength", Rating = 5 });
 			Cyberware press = Create(character, "Hydraulic Press");
-			foreach (Weapon weapon in character.Weapons)
-			{
-				weapon.Damage = "STRP";
-				Assert.Equal(0, functions.LimbStrengthFor(weapon));
-				Assert.NotEqual(weapon.CalculatedDamage(5), weapon.CalculatedDamage());
-			}
+			string[] body = Damages(character, character.STR.TotalValue + "P");
+			string[] strong = Damages(character, "5P");
+			Assert.NotEqual(body, strong);
+			Assert.Equal(body, Damages(character, "STRP"));
 
 			character.Cyberware.Remove(press);
-			arm.Children.Add(press);
+			limb.Children.Add(press);
 
-			Assert.Equal(new[] { 5, 5 }, character.Weapons.Select(functions.LimbStrengthFor));
-			Assert.Equal(character.Weapons.Select(weapon => weapon.CalculatedDamage(5)), character.Weapons.Select(weapon => weapon.CalculatedDamage()));
+			Assert.Equal(strong, Damages(character, "STRP"));
+		}
+
+		// No limb in the data brings a weapon, custom data may.
+		[Fact]
+		public void TheWeaponOfALimbUsesItsStrength()
+		{
+			Character character = new Character();
+			Cyberware limb = Create(character, "Obvious Full Arm");
+			limb.Children.Add(new Cyberware(character) { Name = "Customized Strength", Rating = 5 });
+			Create(character, "Hydraulic Press");
+			limb.WeaponIDs.AddRange(character.Weapons.Select(weapon => weapon.InternalId));
+
+			Assert.Equal(Damages(character, "5P"), Damages(character, "STRP"));
+		}
+
+		private static string[] Damages(Character character, string damage)
+		{
+			return character.Weapons.Select(weapon =>
+			{
+				weapon.Damage = damage;
+				return weapon.CalculatedDamage();
+			}).ToArray();
 		}
 
 		// Without improvements: an arm would ask for its side.
