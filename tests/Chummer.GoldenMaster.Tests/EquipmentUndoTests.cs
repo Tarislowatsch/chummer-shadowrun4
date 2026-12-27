@@ -141,10 +141,7 @@ namespace Chummer.GoldenMaster.Tests
 				faults.Add("pays back " + (character.Nuyen - nuyen));
 			if (character.ExpenseEntries.Contains(entry))
 				faults.Add("keeps the entry");
-			// Grouped by what is wrong: the last word is the item.
-			return string.Join("; ", new[] { type }.Concat(
-				faults.GroupBy(fault => fault.Substring(0, fault.LastIndexOf(' ')), fault => fault.Substring(fault.LastIndexOf(' ') + 1))
-					.Select(items => items.Key + " " + string.Join(", ", items.Select(item => item.Replace(undone + "/", "./"))))));
+			return string.Join("; ", new[] { type }.Concat(Grouped(faults, undone)));
 		}
 	}
 }

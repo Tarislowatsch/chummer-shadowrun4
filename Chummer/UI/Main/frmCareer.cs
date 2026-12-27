@@ -10431,10 +10431,7 @@ namespace Chummer
 		private void ShowKarmaUndo(ExpenseUndo objUndo, List<string> lstRemoved)
 		{
 			foreach (TreeView treTree in new[] { treQualities, treWeapons, treSpells, treMetamagic, treMartialArts, treComplexForms })
-			{
-				foreach (string strId in lstRemoved)
-					_objFunctions.FindNode(strId, treTree)?.Remove();
-			}
+				_objFunctions.RemoveNodes(lstRemoved, treTree);
 
 			switch (objUndo.KarmaType)
 			{
@@ -10541,8 +10538,7 @@ namespace Chummer
 		{
 			foreach (TreeView treTree in new[] { treCyberware, treArmor, treWeapons, treGear, treVehicles })
 			{
-				foreach (string strId in objResult.RemovedIds)
-					_objFunctions.FindNode(strId, treTree)?.Remove();
+				_objFunctions.RemoveNodes(objResult.RemovedIds, treTree);
 				if (objResult.ReducedStack != null)
 				{
 					TreeNode objStackNode = _objFunctions.FindNode(objResult.ReducedStack.InternalId, treTree);

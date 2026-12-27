@@ -282,6 +282,13 @@ namespace Chummer.GoldenMaster.Tests
 				yield return "not a change";
 		}
 
+		// By what is wrong: the last word of a fault is the item, "./" stands for the one the case is about.
+		internal static IEnumerable<string> Grouped(IEnumerable<string> faults, string about)
+		{
+			return faults.GroupBy(fault => fault.Substring(0, fault.LastIndexOf(' ')), fault => fault.Substring(fault.LastIndexOf(' ') + 1))
+				.Select(items => items.Key + " " + string.Join(", ", items.Select(item => item.Replace(about + "/", "./"))));
+		}
+
 		internal static bool IsIn(string holder, string item)
 		{
 			return item == holder || item.StartsWith(holder + "/");
