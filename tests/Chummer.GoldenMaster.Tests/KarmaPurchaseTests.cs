@@ -135,6 +135,28 @@ namespace Chummer.GoldenMaster.Tests
 			purchase.Check();
 		}
 
+		// Only a spell that was bought brings the choice back.
+		[Theory]
+		[InlineData(FormHost.IDYES, "Manabolt", 2)]
+		[InlineData(FormHost.IDNO, "", 1)]
+		public void ASpellAndAnother(int button, string learned, int choices)
+		{
+			bool chosen = false;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddSpell_Click");
+				Assert.Equal(learned, Names(character.Spells.Select(spell => spell.Name)));
+			}, dialog => !chosen && (chosen = FormHost.Confirm<frmSelectSpell>(dialog,
+				() => Pick(dialog, "treSpells", "Manabolt"), "cmdOKAdd_Click")), character =>
+			{
+				SetRates(character.Options);
+				character.Options.ConfirmKarmaExpense = true;
+				character.Karma = 2 * SpellRate;
+				character.Spells.Clear();
+			}, new[] { button });
+			Assert.Equal(choices, result.DialogTitles.Count(title => title == Title("Title_SelectSpell")));
+		}
+
 		// The user names the price.
 		[Fact]
 		public void AQuickenedSpell()
