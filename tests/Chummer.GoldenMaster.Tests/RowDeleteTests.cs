@@ -125,9 +125,7 @@ namespace Chummer.GoldenMaster.Tests
 			string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".chum");
 			try
 			{
-				character.FileName = path;
-				character.Save();
-				return Fixtures.LoadFile(path, new RecordingMugshotStore());
+				return Fixtures.SaveAndLoad(character, path);
 			}
 			finally
 			{

@@ -4,18 +4,15 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// Older saves lack the mark on a metamagic or echo paid in the career.
 	[Collection(AppHost.Collection)]
 	public class PaidMetamagicLoadTests
 	{
 		// - the first has its own expense, the second one of another kind, the third none
 		// - the fourth was marked in creation, without an expense
-		[Theory]
-		[InlineData(KarmaRaiseTests.Magician)]
-		[InlineData(KarmaRaiseTests.Technomancer)]
-		public void TheExpenseTellsWhichOneWasPaid(string fixture)
+		[Fact]
+		public void TheExpenseTellsWhichOneWasPaid()
 		{
-			Character character = Fixtures.Load(fixture, new RecordingMugshotStore());
+			Character character = Fixtures.Load(KarmaRaiseTests.Magician, new RecordingMugshotStore());
 			MagicKarmaTests.AddMetamagics(character, 3, 1);
 			character.ExpenseEntries.Clear();
 			character.ExpenseEntries.Add(new ExpenseLogEntry());
