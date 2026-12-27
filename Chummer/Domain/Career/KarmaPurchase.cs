@@ -24,21 +24,10 @@
 		/// </summary>
 		public static void RaiseGrade(Character objCharacter, bool blnGroup, bool blnOrdeal)
 		{
-			bool blnMagic = objCharacter.MAGEnabled;
-			int intGrade = new InitiationLimit(objCharacter).Grade;
-			InitiationGrade objGrade = new InitiationGrade(objCharacter);
-			objGrade.Create(intGrade + 1, objCharacter.RESEnabled, blnGroup, blnOrdeal);
-			objCharacter.InitiationGrades.Add(objGrade);
-
-			string strReason = blnMagic ? LanguageManager.Instance.GetString("String_ExpenseInitiateGrade") : LanguageManager.Instance.GetString("String_ExpenseSubmersionGrade");
-			Book(objCharacter, KarmaCost.Grade(objCharacter.Options, intGrade + 1, blnGroup, blnOrdeal),
-				strReason + " " + intGrade + " -> " + (intGrade + 1), KarmaExpenseType.ImproveInitiateGrade, objGrade.InternalId);
-
-			if (blnMagic)
-				objCharacter.InitiateGrade++;
-			else
-				objCharacter.SubmersionGrade++;
-			new ImprovementManager(objCharacter).FollowGrade(blnMagic);
+			InitiationGrade objGrade = InitiationGrade.AddNext(objCharacter, blnGroup, blnOrdeal);
+			string strReason = objCharacter.MAGEnabled ? LanguageManager.Instance.GetString("String_ExpenseInitiateGrade") : LanguageManager.Instance.GetString("String_ExpenseSubmersionGrade");
+			Book(objCharacter, objGrade.KarmaCost, strReason + " " + (objGrade.Grade - 1) + " -> " + objGrade.Grade,
+				KarmaExpenseType.ImproveInitiateGrade, objGrade.InternalId);
 		}
 	}
 }
