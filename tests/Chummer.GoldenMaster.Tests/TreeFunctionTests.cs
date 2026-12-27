@@ -84,13 +84,13 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"root +",
 				"  A #A <armor> SaddleBrown 'note' +",
-				"    A-Mod #A-Mod <mod> SaddleBrown 'mod note'",
-				"    A-Mod2 #A-Mod2 <mod>",
-				"    A-G #A-G <gear> SaddleBrown 'gear note' +",
-				"      A-G-a #A-G-a <gear>",
-				"    A-G2 #A-G2 <gear>",
+				"    A-Mod #A-Mod <armor mod> SaddleBrown 'mod note'",
+				"    A-Mod2 #A-Mod2 <armor mod>",
+				"    A-G #A-G <armor gear> SaddleBrown 'gear note' +",
+				"      A-G-a #A-G-a <armor gear>",
+				"    A-G2 #A-G2 <armor gear>",
 				"Locker",
-			}, ArmorTree(armor));
+			}, Lines(ArmorTree(_character, armor)));
 		}
 
 		// An unknown location falls back to the first node, as for a weapon.
@@ -105,7 +105,7 @@ namespace Chummer.GoldenMaster.Tests
 				"Locker +",
 				"  A1 #A1 <armor>",
 			},
-				ArmorTree(NewArmor("A1", "Locker"), NewArmor("A2", "Gone"), NewArmor("A3", "")));
+				Lines(ArmorTree(_character, NewArmor("A1", "Locker"), NewArmor("A2", "Gone"), NewArmor("A3", ""))));
 		}
 
 		[Fact]
@@ -130,14 +130,14 @@ namespace Chummer.GoldenMaster.Tests
 				"root +",
 				"  W #W <weapon> SaddleBrown 'note' +",
 				"    W-Acc #W-Acc <accessory> SaddleBrown 'accessory note' +",
-				"      W-Acc-G #W-Acc-G <gear> SaddleBrown 'gear note' +",
-				"        W-Acc-G-a #W-Acc-G-a <gear>",
+				"      W-Acc-G #W-Acc-G <accessory gear> SaddleBrown 'gear note' +",
+				"        W-Acc-G-a #W-Acc-G-a <accessory gear>",
 				"    W-Acc2 #W-Acc2 <accessory>",
-				"    W-Mod #W-Mod <mod> SaddleBrown 'mod note'",
-				"    W-Mod2 #W-Mod2 <mod>",
+				"    W-Mod #W-Mod <weapon mod> SaddleBrown 'mod note'",
+				"    W-Mod2 #W-Mod2 <weapon mod>",
 				"    W-UB #W-UB <weapon>",
 				"Locker",
-			}, WeaponTree(weapon));
+			}, Lines(WeaponTree(_character, weapon)));
 		}
 
 		[Fact]
@@ -152,12 +152,12 @@ namespace Chummer.GoldenMaster.Tests
 				"  noted gear #noted gear <weapon> SaddleBrown 'note'",
 				"  blade #blade <weapon>",
 				"Locker",
-			}, WeaponTree(
+			}, Lines(WeaponTree(_character,
 				NewWeapon("implant", "Cyberware Blades"),
 				NewWeapon("gear", "Gear"),
 				NewWeapon("quality", "Quality Claws"),
 				NewWeapon("noted gear", "Gear", notes: "note"),
-				NewWeapon("blade", "Blades")));
+				NewWeapon("blade", "Blades"))));
 		}
 
 		// - a weapon with an unknown location stays below the first node
@@ -171,8 +171,8 @@ namespace Chummer.GoldenMaster.Tests
 				"  W3 #W3 <weapon>",
 				"Locker +",
 				"  W1 #W1 <weapon>",
-			}, WeaponTree(
-				NewWeapon("W1", location: "Locker"), NewWeapon("W2", location: "Gone"), NewWeapon("W3")));
+			}, Lines(WeaponTree(_character,
+				NewWeapon("W1", location: "Locker"), NewWeapon("W2", location: "Gone"), NewWeapon("W3"))));
 		}
 
 		[Fact]
@@ -201,17 +201,13 @@ namespace Chummer.GoldenMaster.Tests
 			vehicle.Gear.Add(NewGear("V-G2", location: "Roof"));
 			vehicle.Gear.Add(NewGear("V-G3", location: "Gone"));
 
-			TreeView tree = NewTree();
-			_functions.CreateVehicleTreeNode(vehicle, tree, Menu("vehicle"), Menu("location"), Menu("weapon"),
-				Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"), Menu("gear"));
-
 			PinnedLines.AssertEqual("vehicle", new[]
 			{
 				"root +",
 				"  V #V <vehicle> SaddleBrown 'note' +",
 				"    Trunk #Trunk <location>",
 				"    Roof #Roof <location> +",
-				"      V-G2 #V-G2 <gear>",
+				"      V-G2 #V-G2 <vehicle gear>",
 				"    V-Mod #V-Mod <vehicle> SaddleBrown 'mod note' +",
 				"      V-Mod-C #V-Mod-C SaddleBrown 'cyberware note'",
 				"      V-Mod-C2 #V-Mod-C2",
@@ -222,11 +218,11 @@ namespace Chummer.GoldenMaster.Tests
 				"      V-W-Acc #V-W-Acc <accessory> +",
 				"        V-W-Acc-G #V-W-Acc-G <accessory gear>",
 				"      V-W-Mod #V-W-Mod <weapon mod>",
-				"    V-G #V-G <gear> SaddleBrown 'gear note' +",
-				"      V-G-a #V-G-a <gear>",
-				"    V-G3 #V-G3 <gear>",
+				"    V-G #V-G <vehicle gear> SaddleBrown 'gear note' +",
+				"      V-G-a #V-G-a <vehicle gear>",
+				"    V-G3 #V-G3 <vehicle gear>",
 				"Locker",
-			}, Lines(tree));
+			}, Lines(VehicleTree(_character, vehicle)));
 		}
 
 		// - brackets do not count for the order
@@ -318,24 +314,33 @@ namespace Chummer.GoldenMaster.Tests
 			return string.Join(", ", FormHost.Nodes(tree.Nodes).Except(cleared).Select(node => node.Text));
 		}
 
-		private IEnumerable<string> ArmorTree(params Armor[] armors)
+		internal static TreeView ArmorTree(Character character, params Armor[] armors)
 		{
 			TreeView tree = NewTree();
 			foreach (Armor armor in armors)
-				_functions.CreateArmorTreeNode(armor, tree, Menu("armor"), Menu("mod"), Menu("gear"));
-			return Lines(tree);
+				new FormFunctions(character).CreateArmorTreeNode(armor, tree, Menu("armor"), Menu("armor mod"),
+					Menu("armor gear"));
+			return tree;
 		}
 
-		private IEnumerable<string> WeaponTree(params Weapon[] weapons)
+		internal static TreeView WeaponTree(Character character, params Weapon[] weapons)
 		{
 			TreeView tree = NewTree();
 			foreach (Weapon weapon in weapons)
-				_functions.CreateWeaponTreeNode(weapon, tree.Nodes[0],
-					Menu("weapon"), Menu("mod"), Menu("accessory"), Menu("gear"));
-			return Lines(tree);
+				new FormFunctions(character).CreateWeaponTreeNode(weapon, tree.Nodes[0], Menu("weapon"),
+					Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"));
+			return tree;
 		}
 
-		internal static TreeView NewTree()
+		internal static TreeView VehicleTree(Character character, Vehicle vehicle)
+		{
+			TreeView tree = NewTree();
+			new FormFunctions(character).CreateVehicleTreeNode(vehicle, tree, Menu("vehicle"), Menu("location"),
+				Menu("weapon"), Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"), Menu("vehicle gear"));
+			return tree;
+		}
+
+		private static TreeView NewTree()
 		{
 			TreeView tree = new TreeView();
 			tree.Nodes.Add(NewGroup("root"));

@@ -31,7 +31,14 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"1x text, first 'Limitierung (Typed) (Typed)' -> 'Limitierung (Typed) ()'",
 			} },
-			{ "critter power", new[] { "177x text, first 'Sinnesverbindung' -> 'Sinnesverbindung (2)'" } },
+			{ "critter power", new[]
+			{
+				"2x text, first 'Attributverbesserung (BOD)' -> 'Attributverbesserung (KON)'",
+			} },
+			{ "rated critter power", new[]
+			{
+				"4x text, first 'Panzer (Ballistisch)' -> 'Panzer (Ballistisch) (2)'",
+			} },
 			{ "cyberware", new[]
 			{
 				"12x <cyberware> colour GrayText -> none, first Eye Recording Unit",
@@ -120,86 +127,85 @@ namespace Chummer.GoldenMaster.Tests
 			return new Kind { Name = name, File = file, XPath = xpath, Build = build };
 		}
 
+		private static Kind Of(string name, string list, Action<XmlNode, Character, Action<TreeNode, TreeNode>> build)
+		{
+			CreateBaseline.List records = CreateBaseline.Named(list);
+			return Of(name, records.File, records.XPath, build);
+		}
+
 		private static Kind[] Kinds => new[]
 		{
-			Of("armor", "armor.xml", "/chummer/armors/armor", (xml, character, compare) =>
+			Of("armor", "armor", (xml, character, compare) =>
 			{
-				Armor armor = new Armor(character);
 				TreeNode node = new TreeNode();
-				armor.Create(xml, node, Menu("armor mod"));
-				compare(node, ArmorNode(armor, character));
+				Armor armor = CreateBaseline.NewArmor(xml, character, node, Menu("armor mod"));
+				compare(node, Loaded(ArmorTree(character, armor)));
 			}),
-			Of("armor mod", "armor.xml", "/chummer/mods/mod", (xml, character, compare) =>
+			Of("armor mod", "armor-mods", (xml, character, compare) =>
 			{
 				Armor armor = new Armor(character);
-				ArmorMod mod = new ArmorMod(character);
 				TreeNode node = new TreeNode();
 				List<Weapon> weapons = new List<Weapon>();
 				List<TreeNode> weaponNodes = new List<TreeNode>();
-				mod.Create(xml, node, 1, weapons, weaponNodes);
+				ArmorMod mod = CreateBaseline.NewArmorMod(xml, character, node, weapons, weaponNodes);
 				armor.ArmorMods.Add(mod);
-				compare(node, ArmorNode(armor, character).Nodes[0]);
+				compare(node, Loaded(ArmorTree(character, armor)).Nodes[0]);
 				CompareWeapons(weapons, weaponNodes, character, compare);
 			}),
-			Of("cyberware", "cyberware.xml", "/chummer/cyberwares/cyberware", (xml, character, compare) =>
+			Of("cyberware", "cyberware", (xml, character, compare) =>
 				Cyberware(xml, character, Improvement.ImprovementSource.Cyberware, compare)),
-			Of("bioware", "bioware.xml", "/chummer/biowares/bioware", (xml, character, compare) =>
+			Of("bioware", "bioware", (xml, character, compare) =>
 				Cyberware(xml, character, Improvement.ImprovementSource.Bioware, compare)),
-			Of("gear", "gear.xml", "/chummer/gears/gear", (xml, character, compare) =>
+			Of("gear", "gear", (xml, character, compare) =>
 				Gear(xml, character, false, compare)),
-			Of("gear copy", "gear.xml", "/chummer/gears/gear", (xml, character, compare) =>
+			Of("gear copy", "gear", (xml, character, compare) =>
 				Gear(xml, character, true, compare)),
-			Of("vehicle", "vehicles.xml", "/chummer/vehicles/vehicle", (xml, character, compare) =>
+			Of("vehicle", "vehicles", (xml, character, compare) =>
 			{
-				Vehicle vehicle = new Vehicle(character);
 				TreeNode node = new TreeNode();
-				vehicle.Create(xml, node, Menu("vehicle"), Menu("vehicle gear"), Menu("weapon"), Menu("accessory"),
-					Menu("weapon mod"));
-				compare(node, VehicleNode(vehicle, character));
+				Vehicle vehicle = CreateBaseline.NewVehicle(xml, character, node, Menu("vehicle"), Menu("vehicle gear"),
+					Menu("weapon"), Menu("accessory"), Menu("weapon mod"));
+				compare(node, Loaded(VehicleTree(character, vehicle)));
 			}),
-			Of("vehicle mod", "vehicles.xml", "/chummer/mods/mod", (xml, character, compare) =>
+			Of("vehicle mod", "vehicle-mods", (xml, character, compare) =>
 			{
 				Vehicle vehicle = new Vehicle(character);
-				VehicleMod mod = new VehicleMod(character);
 				TreeNode node = new TreeNode();
-				mod.Create(xml, node, CreateBaseline.LowestRating(xml, anyRatingIsRated: false, readsMinRating: false));
+				VehicleMod mod = CreateBaseline.NewVehicleMod(xml, character, node);
 				vehicle.Mods.Add(mod);
-				compare(node, VehicleNode(vehicle, character).Nodes[0]);
+				compare(node, Loaded(VehicleTree(character, vehicle)).Nodes[0]);
 			}),
-			Of("weapon", "weapons.xml", "/chummer/weapons/weapon", (xml, character, compare) =>
+			Of("weapon", "weapons", (xml, character, compare) =>
+			{
+				TreeNode node = new TreeNode();
+				Weapon weapon = CreateBaseline.NewWeapon(xml, character, node, Menu("weapon"), Menu("accessory"),
+					Menu("weapon mod"));
+				compare(node, Loaded(WeaponTree(character, weapon)));
+			}),
+			Of("weapon accessory", "weapon-accessories", (xml, character, compare) =>
 			{
 				Weapon weapon = new Weapon(character);
 				TreeNode node = new TreeNode();
-				weapon.Create(xml, character, node, Menu("weapon"), Menu("accessory"), Menu("weapon mod"));
-				compare(node, WeaponNode(weapon, character));
-			}),
-			Of("weapon accessory", "weapons.xml", "/chummer/accessories/accessory", (xml, character, compare) =>
-			{
-				Weapon weapon = new Weapon(character);
-				WeaponAccessory accessory = new WeaponAccessory(character);
-				TreeNode node = new TreeNode();
-				accessory.Create(xml, node, "");
+				WeaponAccessory accessory = CreateBaseline.NewWeaponAccessory(xml, character, node);
 				weapon.WeaponAccessories.Add(accessory);
-				compare(node, WeaponNode(weapon, character).Nodes[0]);
+				compare(node, Loaded(WeaponTree(character, weapon)).Nodes[0]);
 			}),
-			Of("weapon mod", "weapons.xml", "/chummer/mods/mod", (xml, character, compare) =>
+			Of("weapon mod", "weapon-mods", (xml, character, compare) =>
 			{
 				Weapon weapon = new Weapon(character);
-				WeaponMod mod = new WeaponMod(character);
 				TreeNode node = new TreeNode();
-				mod.Create(xml, node);
+				WeaponMod mod = CreateBaseline.NewWeaponMod(xml, character, node);
 				weapon.WeaponMods.Add(mod);
-				compare(node, WeaponNode(weapon, character).Nodes[0]);
+				compare(node, Loaded(WeaponTree(character, weapon)).Nodes[0]);
 			}),
-			Of("quality", "qualities.xml", "/chummer/qualities/quality", (xml, character, compare) =>
+			Of("quality", "qualities", (xml, character, compare) =>
 			{
 				foreach (QualitySource source in Enum.GetValues(typeof(QualitySource)))
 				{
-					Quality quality = new Quality(character);
 					TreeNode node = new TreeNode();
 					List<Weapon> weapons = new List<Weapon>();
 					List<TreeNode> weaponNodes = new List<TreeNode>();
-					quality.Create(xml, character, source, node, weapons, weaponNodes);
+					Quality quality = CreateBaseline.NewQuality(xml, character, source, node, weapons, weaponNodes);
 					TreeNode loaded = Leaf(quality.DisplayName, quality.InternalId);
 					if (quality.OriginSource == QualitySource.Metatype
 						|| quality.OriginSource == QualitySource.MetatypeRemovable)
@@ -268,17 +274,21 @@ namespace Chummer.GoldenMaster.Tests
 				Metamagic(xml, character, Improvement.ImprovementSource.Metamagic, compare)),
 			Of("echo", "echoes.xml", "/chummer/echoes/echo", (xml, character, compare) =>
 				Metamagic(xml, character, Improvement.ImprovementSource.Echo, compare)),
-			Of("critter power", "critterpowers.xml", "/chummer/powers/power", (xml, character, compare) =>
-			{
-				foreach (int rating in new[] { 0, 2 })
-				{
-					CritterPower power = new CritterPower(character);
-					TreeNode node = new TreeNode();
-					power.Create(xml, character, node, rating);
-					compare(node, Leaf(power.DisplayName, power.InternalId));
-				}
-			}),
+			// The selection dialog offers a rating only for a power with <rating>.
+			Of("critter power", "critterpowers.xml", "/chummer/powers/power[not(rating)]", (xml, character, compare) =>
+				CritterPower(xml, character, 0, compare)),
+			Of("rated critter power", "critterpowers.xml", "/chummer/powers/power[rating]", (xml, character, compare) =>
+				CritterPower(xml, character, 2, compare)),
 		};
+
+		private static void CritterPower(XmlNode xml, Character character, int rating,
+			Action<TreeNode, TreeNode> compare)
+		{
+			CritterPower power = new CritterPower(character);
+			TreeNode node = new TreeNode();
+			power.Create(xml, character, node, rating);
+			compare(node, Leaf(power.DisplayName, power.InternalId));
+		}
 
 		private static void Metamagic(XmlNode xml, Character character, Improvement.ImprovementSource source,
 			Action<TreeNode, TreeNode> compare)
@@ -336,30 +346,11 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.Equal(weapons.Count, nodes.Count);
 			for (int i = 0; i < weapons.Count; i++)
-				compare(nodes[i], WeaponNode(weapons[i], character));
+				compare(nodes[i], Loaded(WeaponTree(character, weapons[i])));
 		}
 
-		private static TreeNode ArmorNode(Armor armor, Character character)
+		private static TreeNode Loaded(TreeView tree)
 		{
-			TreeView tree = NewTree();
-			new FormFunctions(character).CreateArmorTreeNode(armor, tree, Menu("armor"), Menu("armor mod"),
-				Menu("armor gear"));
-			return tree.Nodes[0].Nodes[0];
-		}
-
-		private static TreeNode WeaponNode(Weapon weapon, Character character)
-		{
-			TreeView tree = NewTree();
-			new FormFunctions(character).CreateWeaponTreeNode(weapon, tree.Nodes[0], Menu("weapon"),
-				Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"));
-			return tree.Nodes[0].Nodes[0];
-		}
-
-		private static TreeNode VehicleNode(Vehicle vehicle, Character character)
-		{
-			TreeView tree = NewTree();
-			new FormFunctions(character).CreateVehicleTreeNode(vehicle, tree, Menu("vehicle"), Menu("location"),
-				Menu("weapon"), Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"), Menu("vehicle gear"));
 			return tree.Nodes[0].Nodes[0];
 		}
 
