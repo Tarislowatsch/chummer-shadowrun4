@@ -3,7 +3,7 @@
 namespace Chummer
 {
 	/// <summary>
-	/// What raises, grades and bonded foci cost in Karma.
+	/// What a character pays in Karma.
 	/// </summary>
 	public sealed class KarmaCost
 	{
@@ -82,6 +82,59 @@ namespace Chummer
 		public static int Focus(CharacterOptions objOptions, Gear objFocus)
 		{
 			return objFocus.Rating * objOptions.KarmaFocus(objFocus.Name);
+		}
+
+		public static int NewComplexForm(CharacterOptions objOptions, TechProgram objProgram)
+		{
+			// The house rule prices every new Complex Form like a Spell.
+			if (objOptions.AlternateComplexFormCost)
+				return objOptions.KarmaSpell;
+			return IsSkillsoft(objProgram) ? objOptions.KarmaComplexFormSkillsoft : objOptions.KarmaNewComplexForm;
+		}
+
+		/// <summary>
+		/// The price of raising a Complex Form by one.
+		/// </summary>
+		public static int ComplexForm(CharacterOptions objOptions, TechProgram objProgram)
+		{
+			return IsSkillsoft(objProgram) ? objOptions.KarmaComplexFormSkillsoft : (objProgram.Rating + 1) * objOptions.KarmaImproveComplexForm;
+		}
+
+		/// <summary>
+		/// The price of a new option for a Complex Form and of raising one.
+		/// </summary>
+		public static int ComplexFormOption(CharacterOptions objOptions, TechProgram objProgram)
+		{
+			return IsSkillsoft(objProgram) ? objOptions.KarmaComplexFormSkillsoft : objOptions.KarmaComplexFormOption;
+		}
+
+		/// <summary>
+		/// The price of a new Martial Art and of raising one: a Quality of 5 BP.
+		/// </summary>
+		public static int MartialArt(CharacterOptions objOptions)
+		{
+			return Quality(objOptions, 5);
+		}
+
+		/// <summary>
+		/// The price of a Quality or an Enemy worth this many BP.
+		/// </summary>
+		public static int Quality(CharacterOptions objOptions, int intBP)
+		{
+			return intBP * objOptions.KarmaQuality;
+		}
+
+		/// <summary>
+		/// The difference between two Qualities. A cheaper one gives no Karma back.
+		/// </summary>
+		public static int QualitySwap(CharacterOptions objOptions, Quality objOld, Quality objNew)
+		{
+			return Math.Max(0, Quality(objOptions, objNew.BP - objOld.BP));
+		}
+
+		private static bool IsSkillsoft(TechProgram objProgram)
+		{
+			return objProgram.Category == "Skillsofts";
 		}
 
 		// The shown-value option applies to MAG and RES only, the metatype rule to all others.

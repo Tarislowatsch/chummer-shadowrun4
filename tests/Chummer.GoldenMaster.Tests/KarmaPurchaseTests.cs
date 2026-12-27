@@ -19,7 +19,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int OptionRate = 67;
 		private const int SkillsoftRate = 71;
 		private const int ManeuverRate = 73;
-		private const int QualityRate = 79;
+		internal const int QualityRate = 79;
 		private const string Skillsofts = "Skillsofts";
 
 		// One purchase, run once per outcome.
@@ -50,7 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 				{
-					if (outcome == Outcome.Declined && Question == null || outcome == Outcome.NotEnoughKarma && Price <= 0)
+					if (outcome == Outcome.Declined && Question == null || outcome == Outcome.NotEnoughKarma && Price == 0)
 						continue;
 					string before = null;
 					bool undone = false;
@@ -123,38 +123,38 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
-		// - the question names the text, the expense does not
-		// - declined, the text wrongly stays as an improvement
-		[Theory]
-		[InlineData(true)]
-		[InlineData(false)]
-		public void ASpellWithAText(bool bought)
+		// The question names the text, the expense does not.
+		[Fact]
+		public void ASpellWithAText()
 		{
 			const string name = "Corrode [Object]";
+			Purchase purchase = LearnSpell("cmdAddSpell_Click", name, "Title_SelectSpell",
+				dialog => PickSpell(dialog, name) || EnterText(dialog));
+			purchase.Choice = new[] { "Title_SelectSpell", "Title_SelectText" };
+			purchase.Question = Text("Message_ConfirmKarmaExpenseSpend", name + " (Test)", SpellRate);
+			purchase.Check();
+		}
+
+		// Only a spell that was bought brings the choice back.
+		[Theory]
+		[InlineData(FormHost.IDYES, "Manabolt", 2)]
+		[InlineData(FormHost.IDNO, "", 1)]
+		public void ASpellAndAnother(int button, string learned, int choices)
+		{
+			bool chosen = false;
 			FormHost.Result result = FormHost.Shared.OpenChecked(Magician, (form, character) =>
 			{
-				int entries = character.ExpenseEntries.Count;
-				string[] before = Improvements(character);
 				FormHost.Click(form, "cmdAddSpell_Click");
-				Assert.Single(Improvements(character).Except(before), line => line.StartsWith("Spell|"));
-				if (bought)
-					Assert.Equal(Title("String_ExpenseLearnSpell") + " " + name, Expenses.Booked(character, entries,
-						ExpenseType.Karma, -SpellRate, character.Spells.Single().InternalId).Reason);
-				else
-				{
-					Assert.Empty(character.Spells);
-					Assert.Equal(entries, character.ExpenseEntries.Count);
-				}
-				Assert.Equal(bought ? 0 : SpellRate, character.Karma);
-			}, dialog => PickSpell(dialog, name) || EnterText(dialog), character =>
+				Assert.Equal(learned, Names(character.Spells.Select(spell => spell.Name)));
+			}, dialog => !chosen && (chosen = FormHost.Confirm<frmSelectSpell>(dialog,
+				() => Pick(dialog, "treSpells", "Manabolt"), "cmdOKAdd_Click")), character =>
 			{
 				SetRates(character.Options);
-				character.Spells.Clear();
 				character.Options.ConfirmKarmaExpense = true;
-				character.Karma = SpellRate;
-			}, new[] { bought ? FormHost.IDYES : FormHost.IDNO });
-			Assert.Equal(Title("MessageTitle_ConfirmKarmaExpense"), result.DialogTitles.Last());
-			AssertAsked(result, Text("Message_ConfirmKarmaExpenseSpend", name + " (Test)", SpellRate));
+				character.Karma = 2 * SpellRate;
+				character.Spells.Clear();
+			}, new[] { button });
+			Assert.Equal(choices, result.DialogTitles.Count(title => title == Title("Title_SelectSpell")));
 		}
 
 		// The user names the price.
@@ -189,11 +189,16 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// The option prices every complex form like a spell, a skillsoft too.
+		public static readonly TheoryData<string, bool, int> NewComplexForms = new TheoryData<string, bool, int>
+		{
+			{ "Analyze", false, NewFormRate },
+			{ "Knowsoft", false, SkillsoftRate },
+			{ "Analyze", true, SpellRate },
+			{ "Knowsoft", true, SpellRate },
+		};
+
 		[Theory]
-		[InlineData("Analyze", false, NewFormRate)]
-		[InlineData("Knowsoft", false, SkillsoftRate)]
-		[InlineData("Analyze", true, SpellRate)]
-		[InlineData("Knowsoft", true, SpellRate)]
+		[MemberData(nameof(NewComplexForms))]
 		public void AComplexForm(string name, bool likeSpells, int price)
 		{
 			bool asksForText = name == "Knowsoft";
@@ -218,13 +223,18 @@ namespace Chummer.GoldenMaster.Tests
 			}.Check();
 		}
 
-		// The tooltip of a skillsoft names the price of an ordinary form, the raise costs the skillsoft's.
+		// A form is raised from 4, an option from 1.
+		public static readonly TheoryData<string, bool, int, int> ComplexFormRaises = new TheoryData<string, bool, int, int>
+		{
+			{ "Common Use", false, 5 * FormRate, 6 * FormRate },
+			{ Skillsofts, false, SkillsoftRate, SkillsoftRate },
+			{ "Common Use", true, OptionRate, OptionRate },
+			{ Skillsofts, true, SkillsoftRate, SkillsoftRate },
+		};
+
 		[Theory]
-		[InlineData("Common Use", false, 5 * FormRate, 5 * FormRate, 6 * FormRate)]
-		[InlineData(Skillsofts, false, SkillsoftRate, 5 * FormRate, 6 * FormRate)]
-		[InlineData("Common Use", true, OptionRate, OptionRate, OptionRate)]
-		[InlineData(Skillsofts, true, SkillsoftRate, OptionRate, OptionRate)]
-		public void AComplexFormRaise(string category, bool option, int price, int tooltip, int nextTooltip)
+		[MemberData(nameof(ComplexFormRaises))]
+		public void AComplexFormRaise(string category, bool option, int price, int nextPrice)
 		{
 			int rating = option ? 1 : 4;
 			string name = option ? "Armor Piercing" : "Attack";
@@ -243,7 +253,7 @@ namespace Chummer.GoldenMaster.Tests
 					form = opened;
 					TechProgram program = Of(form).TechPrograms.Single();
 					OpenAndPick(form, "treComplexForms", option ? program.Options.Single().InternalId : program.InternalId);
-					AssertTooltip(form, "cmdImproveComplexForm", rating + 1, tooltip);
+					AssertTooltip(form, "cmdImproveComplexForm", rating + 1, price);
 					FormHost.Click(form, "cmdImproveComplexForm_Click");
 				},
 				Question = Text("Message_ConfirmKarmaExpense", name, rating + 1, price),
@@ -251,7 +261,7 @@ namespace Chummer.GoldenMaster.Tests
 				Type = option ? KarmaExpenseType.ImproveComplexFormOption : KarmaExpenseType.ImproveComplexForm,
 				Id = character => option ? character.TechPrograms.Single().Options.Single().InternalId
 					: character.TechPrograms.Single().InternalId,
-				Bought = character => AssertTooltip(form, "cmdImproveComplexForm", rating + 2, nextTooltip),
+				Bought = character => AssertTooltip(form, "cmdImproveComplexForm", rating + 2, nextPrice),
 				State = character => character.TechPrograms.Single().Rating + "/" + character.TechPrograms.Single().Options.Single().Rating,
 				After = option ? "4/2" : "5/1",
 			}.Check();
@@ -438,11 +448,11 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - a swap has no undo
-		// - the price is the difference in BP: a cheaper positive quality pays out karma
+		// - the price is the difference in BP, a cheaper positive quality is free
 		// - the last row: the dialog wrongly offers the other kind too
 		[Theory]
 		[InlineData("Ambidextrous", "Toughness", "Positive", 5)]
-		[InlineData("Toughness", "Ambidextrous", "Positive", -5)]
+		[InlineData("Toughness", "Ambidextrous", "Positive", 0)]
 		[InlineData("Bad Luck", "Weak Immune System", "Negative", 15)]
 		[InlineData("Bad Luck", "Ambidextrous", "Positive", 25)]
 		public void AQualitySwap(string old, string name, string kind, int points)
@@ -460,6 +470,54 @@ namespace Chummer.GoldenMaster.Tests
 				State = character => Names(QualityNames(character)),
 				After = name,
 			}.Check();
+		}
+
+		// Undoing an earned entry can leave the character with less than none.
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AFreeQualityNeedsNoKarma(bool swapped)
+		{
+			string id = null;
+			FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				if (swapped)
+					Swap(form, id);
+				else
+					FormHost.Click(form, "cmdAddQuality_Click");
+				Assert.Equal("Ambidextrous", QualityNames(character).Last());
+				Assert.Equal(-3, character.Karma);
+			}, dialog => PickQuality(dialog, "Ambidextrous", "Positive", !swapped), character =>
+			{
+				character.Options.ConfirmKarmaExpense = false;
+				character.Karma = -3;
+				id = OnlyQuality(character, "Toughness");
+			});
+		}
+
+		[Theory]
+		[InlineData("Ambidextrous", "Toughness", "Positive", "Beidhändigkeit", "Zähigkeit")]
+		[InlineData("Bad Luck", "Weak Immune System", "Negative", "Unglück", "Schwaches Immunsystem")]
+		public void ASwapAsksWithTheTranslatedNames(string old, string name, string kind, string shownOld, string shownNew)
+		{
+			string question = TranslatedLoad.InLanguage<GermanForm>("de", worker => worker.AskedForSwap(old, name, kind)).Single();
+			Assert.Contains(shownOld, question);
+			Assert.Contains(shownNew, question);
+		}
+
+		public sealed class GermanForm : LanguageWorker
+		{
+			public string[] AskedForSwap(string old, string name, string kind)
+			{
+				string id = null;
+				return FormHost.Shared.OpenChecked(Magician, (form, character) => Swap(form, id),
+					dialog => PickQuality(dialog, name, kind), character =>
+					{
+						character.Options.ConfirmKarmaExpense = true;
+						character.Karma = 1000;
+						id = OnlyQuality(character, old);
+					}).DialogTexts.Skip(1).ToArray();
+			}
 		}
 
 		// Trading down is neither asked nor booked.
@@ -482,6 +540,28 @@ namespace Chummer.GoldenMaster.Tests
 				id = OnlyQuality(character, "Weak Immune System");
 			});
 			Assert.Equal(new[] { Title("Title_SelectQuality") }, result.DialogTitles);
+		}
+
+		[Fact]
+		public void AManualExpense()
+		{
+			new Purchase
+			{
+				Price = 7,
+				Prepare = character => { },
+				Buy = form => FormHost.Click(form, "cmdKarmaSpent_Click"),
+				Choose = dialog => FormHost.Confirm<frmExpense>(dialog, () =>
+				{
+					FormHost.ControlField<NumericUpDown>(dialog, "nudAmount").Value = 7;
+					FormHost.ControlField<TextBox>(dialog, "txtDescription").Text = "Bribe";
+				}),
+				Choice = new[] { "Title_Expense_Karma" },
+				Reason = "Bribe",
+				Type = KarmaExpenseType.ManualSubtract,
+				Id = character => "",
+				State = character => "",
+				After = "",
+			}.Check();
 		}
 
 		// - No removes the enemy without paying, only Yes needs the karma
@@ -520,7 +600,7 @@ namespace Chummer.GoldenMaster.Tests
 			AssertAsked(result, Text("Message_ConfirmKarmaExpenseEnemy", 7 * QualityRate));
 		}
 
-		private static void SetRates(CharacterOptions options)
+		internal static void SetRates(CharacterOptions options)
 		{
 			options.KarmaSpell = SpellRate;
 			options.KarmaNewComplexForm = NewFormRate;
@@ -563,7 +643,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// A tree on a tab nobody opened raises no AfterSelect.
-		private static void OpenAndPick(Form form, string tree, string tag)
+		internal static void OpenAndPick(Form form, string tree, string tag)
 		{
 			KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, tree));
 			Pick(form, tree, tag);
