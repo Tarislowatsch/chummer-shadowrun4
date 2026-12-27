@@ -29,6 +29,8 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(steps, steps.Select(step => VehicleSensor.Improve(vehicle, character).Name));
 			Assert.Null(VehicleSensor.Improve(vehicle, character));
 			int best = sensor.Signal;
+			Assert.Null(VehicleSensor.TakeBack(new VehicleMod(character), vehicle, character));
+			Assert.Equal(steps.Last(), sensor.Name);
 			Assert.Equal(steps.Reverse().Skip(1).Concat(new[] { "Microdrone Sensor" }),
 				steps.Select(step => VehicleSensor.TakeBack(mod, vehicle, character).Name));
 			Assert.True(sensor.Signal < best);

@@ -122,6 +122,113 @@ namespace Chummer.GoldenMaster.Tests
 			}, form => { }, (form, character) => { });
 		}
 
+		// The Delete button refuses both, an undo does not.
+		[Theory]
+		[InlineData("AddCyberware")]
+		[InlineData("AddWeapon")]
+		public void AnItemThatCannotBeDeletedIsUndone(string type)
+		{
+			Undo(type, character =>
+			{
+				if (type == "AddWeapon")
+				{
+					Weapon weapon = NewWeapon(character, Locker);
+					weapon.Category = "Quality";
+					return weapon;
+				}
+				Cyberware plugin = NewPlugin(character, NewCyberware(character));
+				plugin.Capacity = "[*]";
+				return plugin;
+			}, form => { }, (form, character) => { });
+		}
+
+		// - booked by name, so the first one of that name loses the month
+		// - without a selected lifestyle the undo fails halfway: the month is gone, the nuyen are not back
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AMonthOfALifestyleIsTakenBack(bool selected)
+		{
+			Lifestyle[] lifestyles = null;
+			ExpenseLogEntry entry = null;
+			int nuyen = 0;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				if (selected)
+					KarmaUndoTests.Pick(form, "treLifestyles", lifestyles[1].InternalId);
+
+				Exception failure = Record.Exception(() => KarmaUndoTests.UndoExpense(form, entry));
+
+				Assert.Equal(new[] { 5, 4, 5 }, lifestyles.Select(lifestyle => lifestyle.Months));
+				Assert.Equal(selected, failure == null);
+				Assert.Equal(selected ? nuyen + Price : nuyen, character.Nuyen);
+				Assert.Equal(!selected, character.ExpenseEntries.Contains(entry));
+				if (selected)
+					Assert.Equal("4", FormHost.ControlField<Label>(form, "lblLifestyleMonths").Text);
+				else
+					Assert.Contains("RefreshSelectedLifestyle", failure.InnerException.StackTrace);
+			}, dialog => false, character =>
+			{
+				lifestyles = new[] { "Other", "Bought", "Bought" }
+					.Select(name => new Lifestyle(character) { Name = name, Months = 5 }).ToArray();
+				character.Lifestyles.AddRange(lifestyles);
+				entry = Book(character, "IncreaseLifestyle", "Bought");
+				nuyen = character.Nuyen;
+			}, new[] { FormHost.IDYES });
+		}
+
+		[Theory]
+		[InlineData("ManualAdd", Price)]
+		[InlineData("ManualSubtract", -Price)]
+		public void AManualEntryOnlyChangesTheNuyen(string type, int amount)
+		{
+			ExpenseLogEntry entry = null;
+			int nuyen = 0;
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				string[] items = Owned(character).Select(item => item.InternalId).ToArray();
+
+				KarmaUndoTests.UndoExpense(form, entry);
+
+				Assert.Equal(nuyen - amount, character.Nuyen);
+				Assert.DoesNotContain(entry, character.ExpenseEntries);
+				Assert.Equal(items, Owned(character).Select(item => item.InternalId));
+			}, dialog => false, character =>
+			{
+				entry = Book(character, type, "", amount);
+				nuyen = character.Nuyen;
+			}, new[] { FormHost.IDYES });
+		}
+
+		[Theory]
+		[InlineData(true, "Message_UndoExpense")]
+		[InlineData(false, "Message_UndoNoHistory")]
+		public void AnUndoThatDoesNotHappenChangesNothing(bool declined, string message)
+		{
+			Weapon weapon = null;
+			ExpenseLogEntry entry = null;
+			int nuyen = 0;
+			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				FormHost.SetClean(form);
+
+				KarmaUndoTests.UndoExpense(form, entry);
+
+				Assert.Equal(nuyen, character.Nuyen);
+				Assert.Contains(entry, character.ExpenseEntries);
+				Assert.Contains(weapon, character.Weapons);
+				Assert.False(FormHost.IsDirty(form));
+			}, dialog => false, character =>
+			{
+				weapon = NewWeapon(character, "");
+				entry = Book(character, "AddWeapon", weapon.InternalId);
+				if (!declined)
+					entry.Undo = null;
+				nuyen = character.Nuyen;
+			}, new[] { FormHost.IDNO, FormHost.IDOK, FormHost.IDCANCEL });
+			Assert.Contains(KarmaRaiseTests.Title(message), Assert.Single(result.DialogTexts));
+		}
+
 		// Three in the stack, one of them bought last.
 		[Theory]
 		[InlineData("AddGear")]
@@ -274,7 +381,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void Undo(string type, Func<Character, CatalogEntity> buy, Action<Form> before,
 			Action<Form, Character> after, bool remains = false)
 		{
-			ExpenseLogEntry entry = new ExpenseLogEntry();
+			ExpenseLogEntry entry = null;
 			CatalogEntity bought = null;
 			int nuyen = 0;
 			FormHost.Result result = FormHost.Shared.OpenChecked(Career, (form, character) =>
@@ -292,13 +399,20 @@ namespace Chummer.GoldenMaster.Tests
 				character.ArmorBundles.Add(Locker);
 				character.WeaponLocations.Add(Locker);
 				bought = buy(character);
-				entry.Create(-Price, "bought", ExpenseType.Nuyen, DateTime.Now);
-				entry.Undo = new ExpenseUndo();
-				entry.Undo.CreateNuyen((NuyenExpenseType)Enum.Parse(typeof(NuyenExpenseType), type), bought.InternalId, 1);
-				character.ExpenseEntries.Add(entry);
+				entry = Book(character, type, bought.InternalId);
 				nuyen = character.Nuyen;
 			}, new[] { FormHost.IDYES });
 			Assert.Contains(KarmaRaiseTests.Title("Message_UndoExpense"), Assert.Single(result.DialogTexts));
+		}
+
+		internal static ExpenseLogEntry Book(Character character, string type, string id, int amount = -Price)
+		{
+			ExpenseLogEntry entry = new ExpenseLogEntry();
+			entry.Create(amount, "bought", ExpenseType.Nuyen, DateTime.Now);
+			entry.Undo = new ExpenseUndo();
+			entry.Undo.CreateNuyen((NuyenExpenseType)Enum.Parse(typeof(NuyenExpenseType), type), id, 1);
+			character.ExpenseEntries.Add(entry);
+			return entry;
 		}
 
 		private static Weapon NewWeapon(Character character, string location)
