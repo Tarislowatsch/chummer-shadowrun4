@@ -4399,7 +4399,7 @@ namespace Chummer
 			XmlNode objXmlSpell = objXmlDocument.SelectSingleNode("/chummer/spells/spell[name = \"" + frmPickSpell.SelectedSpell + "\"]");
 
 			Spell objSpell = new Spell(_objCharacter);
-			objSpell.Create(objXmlSpell, _objCharacter, "", frmPickSpell.Limited, frmPickSpell.Extended);
+			objSpell.Create(objXmlSpell, _objCharacter, blnLimited: frmPickSpell.Limited, blnExtended: frmPickSpell.Extended);
 			if (objSpell.InternalId == Guid.Empty.ToString())
 				return;
 

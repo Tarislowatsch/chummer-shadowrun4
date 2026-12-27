@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Xunit;
 
@@ -38,13 +39,37 @@ namespace Chummer.GoldenMaster.Tests
 			{ "cyberzombie", form => FormHost.Click(form, "mnuSpecialCyberzombie_Click") },
 		};
 
+		private static readonly Dictionary<string, string> Names = new Dictionary<string, string>
+		{
+			{ "spell", "Manabolt" },
+			{ "designed spell", "Homemade" },
+			{ "martial art", "Boxing" },
+			{ "maneuver", "Clinch" },
+			{ "advantage", "+1 DV on Club attacks" },
+			{ "metamagic", "Quickening" },
+			{ "lifestyle", "Low" },
+			{ "advanced lifestyle", "Own" },
+			{ "bolt hole", "Own" },
+			{ "safehouse", "Own" },
+			{ "cyberzombie", "Cyberzombie Lifestyle Addition" },
+		};
+
 		// One open form for all ways: opening it takes most of the time.
 		[Theory]
 		[InlineData(Creation)]
 		[InlineData(Career)]
 		public void AnAddedItemLooksAsAfterReopening(string fixture)
 		{
-			AssertAdded(fixture, Ways, Answer);
+			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>(Ways);
+			Dictionary<string, string> pinned = new Dictionary<string, string>(Names);
+			// The career form has no paste for a lifestyle.
+			if (fixture == Creation)
+			{
+				ways.Add("pasted lifestyle", CopyAndPaste);
+				pinned.Add("pasted lifestyle", "Low");
+			}
+
+			AssertAdded(fixture, pinned, ways, Answer);
 		}
 
 		// The preview throws on some of these entries: the kit gets them once it is selected.
@@ -66,7 +91,12 @@ namespace Chummer.GoldenMaster.Tests
 				{ "kit", form => ((frmCreate)form).AddPACKSKit() },
 			};
 
-			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, ways,
+			Dictionary<string, string> pinned = new Dictionary<string, string>
+			{
+				{ "kit", "Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout" },
+			};
+
+			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, pinned, ways,
 				dialog => Answer(dialog) || FormHost.Confirm<frmSelectPACKSKit>(dialog, () =>
 				{
 					KitForm.Select(dialog, KitCategory, Kit);
@@ -92,8 +122,21 @@ namespace Chummer.GoldenMaster.Tests
 			AssertReopened(added, path);
 		}
 
-		private static void AssertAdded(string fixture, Dictionary<string, Action<Form>> ways, Func<Form, bool> answer)
+		private static void CopyAndPaste(Form form)
 		{
+			FormHost.ControlField<TabControl>(form, "tabCharacterTabs").SelectedTab = FormHost.ControlField<TabPage>(form, "tabStreetGear");
+			FormHost.ControlField<TabControl>(form, "tabStreetGearTabs").SelectedTab = FormHost.ControlField<TabPage>(form, "tabLifestyle");
+			TreeView tree = FormHost.ControlField<TreeView>(form, "treLifestyles");
+			tree.SelectedNode = FormHost.Nodes(tree.Nodes).First(node => node.Text == "Low");
+			FormHost.Click(form, "mnuEditCopy_Click");
+			FormHost.Click(form, "mnuEditPaste_Click");
+		}
+
+		// The names are pinned: a nameless item looks the same before and after.
+		private static void AssertAdded(string fixture, Dictionary<string, string> pinned,
+			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer)
+		{
+			Dictionary<string, string> names = new Dictionary<string, string>();
 			string[] added = null;
 			string path = NewFile();
 
@@ -105,11 +148,12 @@ namespace Chummer.GoldenMaster.Tests
 					string[] before = added;
 					ways[way](form);
 					added = Lines(form);
-					Assert.True(added.Except(before).Any(), way + " added nothing.");
+					names.Add(way, string.Join(", ", added.Except(before).Select(line => Regex.Match(line, "'(.*?)'").Groups[1].Value)));
 				}
 				Fixtures.Save(character, path);
 			}, answer, Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
 
+			PinnedLines.AssertEqual("names", pinned, names);
 			AssertReopened(added, path);
 		}
 
