@@ -187,7 +187,7 @@ namespace Chummer.GoldenMaster.Tests
 			return NewArmor(Record("armor", "Armor Jacket"), character, new TreeNode());
 		}
 
-		private static XmlNode Record(string list, string name)
+		internal static XmlNode Record(string list, string name)
 		{
 			return Records(Named(list)).Cast<XmlNode>().Single(node => node["name"].InnerText == name);
 		}

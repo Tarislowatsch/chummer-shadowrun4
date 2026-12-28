@@ -331,9 +331,7 @@ namespace Chummer.GoldenMaster.Tests
 			string output = Run(prompt.Bonus, dialog =>
 			{
 				Control choice = FormHost.ControlField<Control>(dialog, prompt.Control);
-				Control description = dialog.Controls.Find("lblDescription", true).SingleOrDefault();
-				offered = (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name
-					+ (description == null ? "" : " '" + description.Text + "'") + " [" + Offered(choice) + "]";
+				offered = Question(dialog) + " [" + Offered(choice) + "]";
 				return answer != null ? FormHost.Confirm<Form>(dialog, () => Choose(choice, answer)) : FormHost.CancelIfLeftOpen(dialog);
 			}, () =>
 			{
@@ -350,7 +348,14 @@ namespace Chummer.GoldenMaster.Tests
 			return offered + " -> " + output;
 		}
 
-		private static string Run(string label, Func<Form, bool> answer, Func<string> body)
+		internal static string Question(Form dialog)
+		{
+			Control description = dialog.Controls.Find("lblDescription", true).SingleOrDefault();
+			return (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name
+				+ (description == null ? "" : " '" + description.Text + "'");
+		}
+
+		internal static string Run(string label, Func<Form, bool> answer, Func<string> body)
 		{
 			FormHost.Result result = FormHost.Shared.Run(label, run =>
 			{
