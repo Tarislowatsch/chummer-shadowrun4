@@ -85,6 +85,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "weapon gear unknown", "null / null" },
 				// - a bare underbarrel last: the final return hands back the nameless Gear
 				{ "weapon gear unknown, last underbarrel bare", "empty / null" },
+				{ "weapon gear unknown, no accessories", "empty / null" },
 				{ "weapon gear empty list", "empty / null" },
 				{ "lifestyle", "L2" },
 				{ "lifestyle unknown", "null" },
@@ -185,6 +186,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "weapon gear underbarrel", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(t.Id("W1-UB-Acc-G"), t.Weapons, out a), a); } },
 				{ "weapon gear unknown", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(Unknown, t.Weapons, out a), a); } },
 				{ "weapon gear unknown, last underbarrel bare", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(Unknown, t.Weapons.Take(2).ToList(), out a), a); } },
+				{ "weapon gear unknown, no accessories", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(Unknown, new List<Weapon> { new Weapon(new Character()) }, out a), a); } },
 				{ "weapon gear empty list", t => { WeaponAccessory a; return Pair(t.Find.FindWeaponGear(Unknown, new List<Weapon>(), out a), a); } },
 
 				{ "lifestyle", t => Label(t.Find.FindLifestyle(t.Id("L2"), t.Lifestyles)) },

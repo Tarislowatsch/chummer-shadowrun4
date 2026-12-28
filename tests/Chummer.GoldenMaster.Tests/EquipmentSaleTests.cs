@@ -183,6 +183,23 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(0, character.Nuyen);
 		}
 
+		[Fact]
+		public void AnUnknownItemIsNotSold()
+		{
+			Character character = new Character();
+			new EquipmentOutfit(character);
+			EquipmentSeller seller = new EquipmentSeller(character, new EquipmentRemover(character, new ImprovementManager(character)));
+
+			foreach (Func<string, double, EquipmentRemoval> sell in new Func<string, double, EquipmentRemoval>[]
+				{ seller.SellCyberware, seller.SellArmor, seller.SellWeapon, seller.SellGear, seller.SellVehicle })
+			{
+				Assert.Throws<NullReferenceException>(() => sell("unknown", 1));
+			}
+
+			Assert.Empty(character.ExpenseEntries);
+			Assert.Equal(0, character.Nuyen);
+		}
+
 		[Theory]
 		[InlineData(5, 50, 2)]
 		[InlineData(7, 50, 4)]
