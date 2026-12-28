@@ -4539,18 +4539,14 @@ namespace Chummer
 
 			XmlNode objXmlArmor = objXmlDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + frmPickArmor.SelectedArmor + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			Armor objArmor = new Armor(_objCharacter);
-			objArmor.Create(objXmlArmor, objNode, cmsArmorMod);
+			objArmor.Create(objXmlArmor);
 			if (objArmor.InternalId == Guid.Empty.ToString())
 				return;
 
 			_objCharacter.Armor.Add(objArmor);
 
-			objNode.ContextMenuStrip = cmsArmor;
-			treArmor.Nodes[0].Nodes.Add(objNode);
-			treArmor.Nodes[0].Expand();
-			treArmor.SelectedNode = objNode;
+			treArmor.SelectedNode = _objFunctions.CreateArmorTreeNode(objArmor, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
 
 			UpdateCharacterInfo();
 
@@ -6313,36 +6309,23 @@ namespace Chummer
 			// Locate the selected piece.
 			objXmlArmor = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickArmorMod.SelectedArmorMod + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			ArmorMod objMod = new ArmorMod(_objCharacter);
 			List<Weapon> lstWeapons = new List<Weapon>();
-			List<TreeNode> lstWeaponNodes = new List<TreeNode>();
 			int intRating = 0;
 			if (Convert.ToInt32(objXmlArmor["maxrating"].InnerText) > 1)
 				intRating = frmPickArmorMod.SelectedRating;
 			
-			objMod.Create(objXmlArmor, objNode, intRating, lstWeapons, lstWeaponNodes);
+			objMod.Create(objXmlArmor, intRating, lstWeapons);
 			objMod.Parent = objArmor;
-			objNode.ContextMenuStrip = cmsArmorMod;
 			if (objMod.InternalId == Guid.Empty.ToString())
 				return;
 
 			objArmor.ArmorMods.Add(objMod);
 
-			treArmor.SelectedNode.Nodes.Add(objNode);
-			treArmor.SelectedNode.Expand();
-			treArmor.SelectedNode = objNode;
+			treArmor.SelectedNode = _objFunctions.CreateArmorModTreeNode(objMod, treArmor.SelectedNode, cmsArmorMod);
 
 			// Add any Weapons created by the Mod.
-			foreach (Weapon objWeapon in lstWeapons)
-				_objCharacter.Weapons.Add(objWeapon);
-
-			foreach (TreeNode objWeaponNode in lstWeaponNodes)
-			{
-				objWeaponNode.ContextMenuStrip = cmsWeapon;
-				treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-				treWeapons.Nodes[0].Expand();
-			}
+			_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 
 			UpdateCharacterInfo();
 			RefreshSelectedArmor();
@@ -16139,8 +16122,7 @@ namespace Chummer
 					XmlNode objXmlArmorNode = objXmlArmorDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + objXmlArmor["name"].InnerText + "\"]");
 
 					Armor objArmor = new Armor(_objCharacter);
-					TreeNode objNode = new TreeNode();
-					objArmor.Create(objXmlArmorNode, objNode, cmsArmorMod, false, blnCreateChildren);
+					objArmor.Create(objXmlArmorNode, false, blnCreateChildren);
 					_objCharacter.Armor.Add(objArmor);
 
 					// Look for Armor Mods.
@@ -16149,43 +16131,27 @@ namespace Chummer
 						foreach (XmlNode objXmlMod in objXmlArmor.SelectNodes("mods/mod"))
 						{
 							List<Weapon> lstWeapons = new List<Weapon>();
-							List<TreeNode> lstWeaponNodes = new List<TreeNode>();
 							XmlNode objXmlModNode = objXmlArmorDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + objXmlMod["name"].InnerText + "\"]");
 							ArmorMod objMod = new ArmorMod(_objCharacter);
-							TreeNode objModNode = new TreeNode();
 							int intRating = 0;
 							if (objXmlMod["rating"] != null)
 								intRating = Convert.ToInt32(objXmlMod["rating"].InnerText);
-							objMod.Create(objXmlModNode, objModNode, intRating, lstWeapons, lstWeaponNodes);
-							objMod.KeepWithoutChoice(objModNode);
-							objModNode.ContextMenuStrip = cmsArmorMod;
+							objMod.Create(objXmlModNode, intRating, lstWeapons);
+							objMod.KeepWithoutChoice();
 							objMod.Parent = objArmor;
 
 							objArmor.ArmorMods.Add(objMod);
 
-							objNode.Nodes.Add(objModNode);
-							objNode.Expand();
-
 							// Add any Weapons created by the Mod.
-							foreach (Weapon objWeapon in lstWeapons)
-								_objCharacter.Weapons.Add(objWeapon);
-
-							foreach (TreeNode objWeaponNode in lstWeaponNodes)
-							{
-								objWeaponNode.ContextMenuStrip = cmsWeapon;
-								treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-								treWeapons.Nodes[0].Expand();
-							}
+							_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 						}
 					}
 
+					// AddPACKSGear adds the Nodes of its Gear itself.
+					TreeNode objNode = _objFunctions.CreateArmorTreeNode(objArmor, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
 					XmlDocument objXmlGearDocument = XmlManager.Instance.Load("gear.xml");
 					foreach (XmlNode objXmlGear in objXmlArmor.SelectNodes("gears/gear"))
 						AddPACKSGear(objXmlGearDocument, objXmlGear, objNode, objArmor, cmsArmorGear, blnCreateChildren);
-
-					objNode.ContextMenuStrip = cmsArmor;
-					treArmor.Nodes[0].Nodes.Add(objNode);
-					treArmor.Nodes[0].Expand();
 				}
 			}
 

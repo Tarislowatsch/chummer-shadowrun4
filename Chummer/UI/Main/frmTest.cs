@@ -350,9 +350,8 @@ namespace Chummer
 				Application.DoEvents();
 				try
 				{
-					TreeNode objTempNode = new TreeNode();
 					Armor objTemp = new Armor(objCharacter);
-					objTemp.Create(objXmlGear, objTempNode, null);
+					objTemp.Create(objXmlGear);
 					try
 					{
 						int objValue = objTemp.TotalCost;
@@ -407,11 +406,9 @@ namespace Chummer
 				Application.DoEvents();
 				try
 				{
-					TreeNode objTempNode = new TreeNode();
 					ArmorMod objTemp = new ArmorMod(objCharacter);
 					List<Weapon> lstWeaopns = new List<Weapon>();
-					List<TreeNode> lstNodes = new List<TreeNode>();
-					objTemp.Create(objXmlGear, objTempNode, 1, lstWeaopns, lstNodes);
+					objTemp.Create(objXmlGear, 1, lstWeaopns);
 					try
 					{
 						string objValue = objTemp.TotalAvail;

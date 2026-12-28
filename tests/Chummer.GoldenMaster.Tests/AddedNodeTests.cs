@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Xunit;
@@ -18,7 +19,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const string KitCategory = "Gear Kits";
 
 		private static readonly string[] Trees = { "treSpells", "treMartialArts", "treMetamagic", "treLifestyles",
-			"treComplexForms", "treCritterPowers" };
+			"treComplexForms", "treCritterPowers", "treArmor", "treWeapons" };
 
 		private static readonly Dictionary<string, Action<Form>> Ways = new Dictionary<string, Action<Form>>
 		{
@@ -126,6 +127,47 @@ namespace Chummer.GoldenMaster.Tests
 				|| KarmaUndoTests.EnterText(dialog));
 		}
 
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnAddedArmorOrModLooksAsAfterReopening(string fixture)
+		{
+			string category = null, item = null;
+			Action<Form, string, string> addArmor = (form, newCategory, name) =>
+			{
+				category = newCategory;
+				item = name;
+				FormHost.Click(form, "cmdAddArmor_Click");
+			};
+			Action<Form, string> addMod = (form, name) =>
+			{
+				item = name;
+				FormHost.Click(form, "tsAddArmorMod_Click");
+			};
+			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
+			{
+				{ "helmet with mods and gear", form => addArmor(form, "Helmets and Shields", "Bunker Gear Helmet") },
+				{ "armor", form => addArmor(form, "Military Grade Armor", "Light Military Armor") },
+				{ "mod with a weapon", form => addMod(form, "Integrated Weapon: Light Pistol") },
+				{ "mod with a choice", form => addMod(form, "Feywear (Inspired)") },
+			};
+			Dictionary<string, string> pinned = new Dictionary<string, string>
+			{
+				{ "helmet with mods and gear", "Bunker Gear Helmet, Chemical Protection (Rating 4), "
+					+ "Fire Resistance (Rating 6), Flare Compensation, Gas Mask, Low Light, Thermographic" },
+				{ "armor", "Light Military Armor, Biomonitor" },
+				{ "mod with a weapon", "Integrated Weapon: Light Pistol, Light Pistol, Smartgun System" },
+				{ "mod with a choice", "Feywear (Inspired) (Test)" },
+			};
+
+			AssertAdded(fixture, pinned, ways, dialog =>
+				FormHost.Confirm<frmSelectArmor>(dialog,
+					() => EquipmentForm.Pick(dialog, "lstArmor", category, item, 0, true))
+				|| FormHost.Confirm<frmSelectArmorMod>(dialog,
+					() => EquipmentForm.Pick(dialog, "lstMod", null, item, 0, true))
+				|| KarmaUndoTests.EnterText(dialog));
+		}
+
 		private static void PickPower(Form dialog, string name)
 		{
 			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = name == "Allergy" ? "Weakness" : "Mundane";
@@ -146,6 +188,9 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<programs><program select=\"Music\"><name>Knowsoft</name><rating>4</rating><options>"
 				+ "<option select=\"Weekends\"><name>Limitation</name></option>"
 				+ "<option><name>Armor Piercing</name><rating>2</rating></option></options></program></programs>"
+				+ "<armors><armor><name>Light Military Armor</name>"
+				+ "<mods><mod><name>Integrated Weapon: Light Pistol</name></mod></mods>"
+				+ "<gears><gear><name>Low Light</name></gear></gears></armor></armors>"
 				+ "<lifestyles><lifestyle><name>Low</name><months>1</months></lifestyle>"
 				+ "<lifestyle><name>Den</name><months>1</months><cost>1000</cost><dice>3</dice><multiplier>50</multiplier>"
 				+ "<comforts>Low</comforts><entertainment>Low</entertainment><necessities>Low</necessities>"
@@ -157,8 +202,9 @@ namespace Chummer.GoldenMaster.Tests
 
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{
-				{ "kit", "Knowsoft (Rating 4) (Music), Armor Piercing (Rating 2), "
-					+ "Limitation (Weekends), Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout" },
+				{ "kit", "Light Military Armor, Biomonitor, Integrated Weapon: Light Pistol, Low Light, "
+					+ "Knowsoft (Rating 4) (Music), Armor Piercing (Rating 2), Limitation (Weekends), Den, Low, "
+					+ "Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout, Light Pistol, Smartgun System" },
 			};
 
 			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, pinned, ways,
@@ -179,8 +225,9 @@ namespace Chummer.GoldenMaster.Tests
 			FinishProbe.Finish(character => { }, after: (form, character) =>
 			{
 				Assert.Equal("Street", character.Lifestyles.Single().Name);
-				// The probe takes this one from the character only.
-				added = Lines(form).Where(line => !line.Contains("'Low'")).ToArray();
+				// The probe takes these from the character only.
+				added = Lines(form).Where(line => !line.Contains("'Low'")
+					&& !Regex.IsMatch(line, "^tre(Armor|Weapons) [1-9]")).ToArray();
 				Fixtures.Save(character, path);
 			});
 
@@ -261,12 +308,19 @@ namespace Chummer.GoldenMaster.Tests
 				|| FormHost.Confirm<frmDiceHits>(dialog, () => { });
 		}
 
-		// Sorted: adding an item sorts its tree, opening the character does not.
+		// - sorted: adding an item sorts its tree, opening the character does not
+		// - a menu goes by its field: three of them are named cmsWeapon in the designer
 		private static string[] Lines(Form form)
 		{
+			// The host opens a subclass, which does not see the private fields.
+			Dictionary<ContextMenuStrip, string> menus = form.GetType().BaseType
+				.GetFields(BindingFlags.Instance | BindingFlags.NonPublic)
+				.Where(field => field.FieldType == typeof(ContextMenuStrip))
+				.ToDictionary(field => (ContextMenuStrip)field.GetValue(form), field => field.Name);
 			return Trees.SelectMany(tree => FormHost.Nodes(FormHost.ControlField<TreeView>(form, tree).Nodes)
 				.Select(node => string.Join(" ", tree, node.Level, "'" + node.Text + "'",
-					node.Tag == null ? "no tag" : "#" + node.Tag, "<" + node.ContextMenuStrip?.Name + ">", node.ForeColor.Name,
+					node.Tag == null ? "no tag" : "#" + node.Tag,
+					"<" + (node.ContextMenuStrip == null ? "" : menus[node.ContextMenuStrip]) + ">", node.ForeColor.Name,
 					"'" + node.ToolTipText + "'", node.Nodes.Count > 0 && !node.IsExpanded ? "closed" : "").TrimEnd()))
 				.OrderBy(line => line, StringComparer.Ordinal).ToArray();
 		}

@@ -114,21 +114,10 @@ namespace Chummer
 		{
 			foreach (Gear objChild in objGear.Children)
 			{
-				TreeNode objChildNode = new TreeNode();
-				objChildNode.Text = objChild.DisplayName;
-				objChildNode.Tag = objChild.InternalId;
-				objChildNode.ContextMenuStrip = objMenu;
-				if (objChild.Notes != string.Empty)
-					objChildNode.ForeColor = Color.SaddleBrown;
-				objChildNode.ToolTipText = objChild.Notes;
-
-				objNode.Nodes.Add(objChildNode);
-				objNode.Expand();
-
 				// Set the Gear's Parent.
 				objChild.Parent = objGear;
 
-				BuildGearTree(objChild, objChildNode, objMenu);
+				CreateGearTreeNode(objChild, objNode, objMenu);
 			}
 		}
 
@@ -491,6 +480,29 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Add a piece of Gear and everything in it to the Node of the item that holds it.
+		/// </summary>
+		/// <param name="objGear">Gear to add.</param>
+		/// <param name="objParentNode">Node of the item that holds the Gear.</param>
+		/// <param name="cmsGear">ContextMenuStrip for the Gear Nodes.</param>
+		private void CreateGearTreeNode(Gear objGear, TreeNode objParentNode, ContextMenuStrip cmsGear)
+		{
+			TreeNode objNode = AddBelow(objParentNode, NewNode(objGear.DisplayName, objGear.InternalId, objGear.Notes, cmsGear));
+			BuildGearTree(objGear, objNode, cmsGear);
+		}
+
+		/// <summary>
+		/// Add an Armor Mod to the Node of its Armor.
+		/// </summary>
+		/// <param name="objMod">Armor Mod to add.</param>
+		/// <param name="objArmorNode">Node of the Armor.</param>
+		/// <param name="cmsArmorMod">ContextMenuStrip for the Armor Mod Node.</param>
+		public TreeNode CreateArmorModTreeNode(ArmorMod objMod, TreeNode objArmorNode, ContextMenuStrip cmsArmorMod)
+		{
+			return AddBelow(objArmorNode, NewNode(objMod.DisplayName, objMod.InternalId, objMod.Notes, cmsArmorMod));
+		}
+
+		/// <summary>
 		/// Add a piece of Armor to the Armor TreeView.
 		/// </summary>
 		/// <param name="objArmor">Armor to add.</param>
@@ -498,43 +510,15 @@ namespace Chummer
 		/// <param name="cmsArmor">ContextMenuStrip for the Armor Node.</param>
 		/// <param name="cmsArmorMod">ContextMenuStrip for Armor Mod Nodes.</param>
 		/// <param name="cmsArmorGear">ContextMenuStrip for Armor Gear Nodes.</param>
-		public void CreateArmorTreeNode(Armor objArmor, TreeView treArmor, ContextMenuStrip cmsArmor, ContextMenuStrip cmsArmorMod, ContextMenuStrip cmsArmorGear)
+		public TreeNode CreateArmorTreeNode(Armor objArmor, TreeView treArmor, ContextMenuStrip cmsArmor, ContextMenuStrip cmsArmorMod, ContextMenuStrip cmsArmorGear)
 		{
-			TreeNode objNode = new TreeNode();
-			objNode.Text = objArmor.DisplayName;
-			objNode.Tag = objArmor.InternalId;
-			if (objArmor.Notes != string.Empty)
-				objNode.ForeColor = Color.SaddleBrown;
-			objNode.ToolTipText = objArmor.Notes;
+			TreeNode objNode = NewNode(objArmor.DisplayName, objArmor.InternalId, objArmor.Notes, cmsArmor);
 
 			foreach (ArmorMod objMod in objArmor.ArmorMods)
-			{
-				TreeNode objChild = new TreeNode();
-				objChild.Text = objMod.DisplayName;
-				objChild.Tag = objMod.InternalId;
-				objChild.ContextMenuStrip = cmsArmorMod;
-				if (objMod.Notes != string.Empty)
-					objChild.ForeColor = Color.SaddleBrown;
-				objChild.ToolTipText = objMod.Notes;
-				objNode.Nodes.Add(objChild);
-				objNode.Expand();
-			}
+				CreateArmorModTreeNode(objMod, objNode, cmsArmorMod);
 
 			foreach (Gear objGear in objArmor.Gear)
-			{
-				TreeNode objChild = new TreeNode();
-				objChild.Text = objGear.DisplayName;
-				objChild.Tag = objGear.InternalId;
-				if (objGear.Notes != string.Empty)
-					objChild.ForeColor = Color.SaddleBrown;
-				objChild.ToolTipText = objGear.Notes;
-
-				BuildGearTree(objGear, objChild, cmsArmorGear);
-
-				objChild.ContextMenuStrip = cmsArmorGear;
-				objNode.Nodes.Add(objChild);
-				objNode.Expand();
-			}
+				CreateGearTreeNode(objGear, objNode, cmsArmorGear);
 
 			// An unknown Location falls back to the first Node: the Armor would not be shown at all.
 			TreeNode objParent = treArmor.Nodes[0];
@@ -550,9 +534,7 @@ namespace Chummer
 				}
 			}
 
-			objNode.ContextMenuStrip = cmsArmor;
-			objParent.Nodes.Add(objNode);
-			objParent.Expand();
+			return AddBelow(objParent, objNode);
 		}
 
 		/// <summary>
@@ -660,6 +642,24 @@ namespace Chummer
 			objNode.ContextMenuStrip = cmsVehicle;
 			treVehicles.Nodes[0].Nodes.Add(objNode);
 			treVehicles.Nodes[0].Expand();
+		}
+
+		/// <summary>
+		/// Give the character the Weapons that came with an item, and show them.
+		/// </summary>
+		/// <param name="lstWeapons">Weapons the item created.</param>
+		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
+		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
+		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
+		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
+		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		public void AddWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		{
+			foreach (Weapon objWeapon in lstWeapons)
+			{
+				_objCharacter.Weapons.Add(objWeapon);
+				CreateWeaponTreeNode(objWeapon, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			}
 		}
 
 		/// <summary>

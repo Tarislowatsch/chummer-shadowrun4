@@ -98,8 +98,7 @@ namespace Chummer
 			XmlNode objXmlArmor = _objXmlDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + lstArmor.SelectedValue + "\"]");
 			// Create the Armor so we can show its Total Avail (some Armor includes Chemical Seal which adds +6 which wouldn't be factored in properly otherwise).
 			Armor objArmor = new Armor(_objCharacter);
-			TreeNode objNode = new TreeNode();
-			objArmor.Create(objXmlArmor, objNode, null, true);
+			objArmor.Create(objXmlArmor, true);
 
 			lblBallistic.Text = objXmlArmor["b"].InnerText;
 			lblImpact.Text = objXmlArmor["i"].InnerText;
