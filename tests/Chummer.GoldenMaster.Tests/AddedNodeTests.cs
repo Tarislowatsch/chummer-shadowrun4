@@ -9,6 +9,7 @@ using Xunit;
 namespace Chummer.GoldenMaster.Tests
 {
 	// - each way to add a simple item, then the same character opened again: both trees must agree
+	// - a pinned line shows only until ("before") or only after the character is opened again ("after")
 	[Collection(AppHost.Collection)]
 	public class AddedNodeTests
 	{
@@ -17,7 +18,8 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Kit = "Probe Kit";
 		private const string KitCategory = "Gear Kits";
 
-		private static readonly string[] Trees = { "treSpells", "treMartialArts", "treMetamagic", "treLifestyles" };
+		private static readonly string[] Trees = { "treSpells", "treMartialArts", "treMetamagic", "treLifestyles",
+			"treComplexForms", "treCritterPowers" };
 
 		private static readonly Dictionary<string, Action<Form>> Ways = new Dictionary<string, Action<Form>>
 		{
@@ -36,7 +38,16 @@ namespace Chummer.GoldenMaster.Tests
 			{ "bolt hole", form => FormHost.Click(form, "tsBoltHole_Click") },
 			{ "safehouse", form => FormHost.Click(form, "tsSafehouse_Click") },
 			// Last: it leaves the character with MAG 1.
-			{ "cyberzombie", form => FormHost.Click(form, "mnuSpecialCyberzombie_Click") },
+			{ "cyberzombie", form =>
+			{
+				Character character = KarmaUndoTests.Of(form);
+				character.Cyberware.Add(new Cyberware(character)
+				{
+					Name = "Invoked Memory Stimulator", ESS = "7", Capacity = "0", Cost = "0", Avail = "0",
+					Grade = GlobalOptions.CyberwareGrades.GetGrade("Standard"),
+				});
+				FormHost.Click(form, "mnuSpecialCyberzombie_Click");
+			} },
 		};
 
 		private static readonly Dictionary<string, string> Names = new Dictionary<string, string>
@@ -51,7 +62,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "advanced lifestyle", "Own" },
 			{ "bolt hole", "Own" },
 			{ "safehouse", "Own" },
-			{ "cyberzombie", "Cyberzombie Lifestyle Addition" },
+			{ "cyberzombie", "Dual Natured, Immunity (Normal Weapons), Cyberzombie Lifestyle Addition" },
 		};
 
 		// One open form for all ways: opening it takes most of the time.
@@ -69,7 +80,86 @@ namespace Chummer.GoldenMaster.Tests
 				pinned.Add("pasted lifestyle", "Low");
 			}
 
-			AssertAdded(fixture, pinned, ways, Answer);
+			AssertAdded(fixture, pinned, ways, Answer,
+				"before: treCritterPowers 1 'Dual Natured' #id <> 0 ''",
+				"before: treCritterPowers 1 'Immunity (Normal Weapons)' #id <> 0 ''",
+				"after: treCritterPowers 1 'Dual Natured' #id <cmsCritterPowers> 0 ''",
+				"after: treCritterPowers 1 'Immunity (Normal Weapons)' #id <cmsCritterPowers> 0 ''");
+		}
+
+		[Theory]
+		[InlineData(DeleteButtonTests.TechnomancerInCreation)]
+		[InlineData(KarmaRaiseTests.Technomancer)]
+		public void AnAddedComplexFormOrPowerLooksAsAfterReopening(string fixture)
+		{
+			string power = null;
+			Action<Form, string> addPower = (form, name) =>
+			{
+				power = name;
+				FormHost.Click(form, "cmdAddCritterPower_Click");
+			};
+			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
+			{
+				{ "complex form", form => FormHost.Click(form, "cmdAddComplexForm_Click") },
+				{ "option", form =>
+				{
+					KarmaPurchaseTests.OpenAndPick(form, "treComplexForms",
+						KarmaUndoTests.Of(form).TechPrograms.Single(program => program.Name == "Knowsoft").InternalId);
+					FormHost.Click(form, "tsAddComplexFormOption_Click");
+				} },
+				{ "rated power", form => addPower(form, "Armor (Ballistic)") },
+				{ "weakness", form => addPower(form, "Allergy") },
+				{ "infected", form => FormHost.Click(form, "cmdAddQuality_Click") },
+				{ "free sprite", form => FormHost.Click(form, "mnuSpecialConvertToFreeSprite_Click") },
+			};
+			Dictionary<string, string> pinned = new Dictionary<string, string>
+			{
+				{ "complex form", "Knowsoft (Rating 1) (Test)" },
+				{ "option", "Limitation (Test) (Test)" },
+				{ "rated power", "Armor (Ballistic)" },
+				{ "weakness", "Allergy (Test)" },
+				{ "infected", "Allergy (Sunlight, Mild), Dietary Requirement (Metahuman Flesh), Dual Natured, "
+					+ "Enhanced Senses (Hearing, Smell), Natural Weapon (Claws: (STR/2+1)P, AP 0), Reduced Senses (Blind)" },
+				{ "free sprite", "Denial" },
+			};
+
+			AssertAdded(fixture, pinned, ways, dialog =>
+				FormHost.Confirm<frmSelectProgram>(dialog, () => KarmaUndoTests.Pick(dialog, "trePrograms", "Knowsoft"))
+				|| KarmaUndoTests.Pick<frmSelectProgramOption>(dialog, "lstOptions", "Limitation")
+				|| FormHost.Confirm<frmSelectCritterPower>(dialog, () => PickPower(dialog, power))
+				|| KarmaPurchaseTests.PickQuality(dialog, "Infected: Ghoul", "Positive")
+				|| FormHost.Confirm<frmSelectText>(dialog, () => TypeIfEmpty(dialog)),
+				"before: treComplexForms 1 'Knowsoft (Rating 1) (Test)' #id <cmsComplexForm> 0 ''",
+				"before: treCritterPowers 1 'Allergy (Sunlight, Mild)' #id <> 0 ''",
+				"before: treCritterPowers 1 'Armor (Ballistic)' #id <cmsCritterPowers> 0 ''",
+				"before: treCritterPowers 1 'Dietary Requirement (Metahuman Flesh)' #id <> 0 ''",
+				"before: treCritterPowers 1 'Dual Natured' #id <> 0 ''",
+				"before: treCritterPowers 1 'Enhanced Senses (Hearing, Smell)' #id <> 0 ''",
+				"before: treCritterPowers 1 'Natural Weapon (Claws: (STR/2+1)P, AP 0)' #id <> 0 ''",
+				"before: treCritterPowers 1 'Reduced Senses (Blind)' #id <> 0 ''",
+				"after: treComplexForms 1 'Knowsoft (Rating 1) (Test) (Test)' #id <cmsComplexForm> 0 ''",
+				"after: treCritterPowers 1 'Allergy (Sunlight, Mild)' #id <cmsCritterPowers> 0 ''",
+				"after: treCritterPowers 1 'Armor (Ballistic) (2)' #id <cmsCritterPowers> 0 ''",
+				"after: treCritterPowers 1 'Dietary Requirement (Metahuman Flesh)' #id <cmsCritterPowers> 0 ''",
+				"after: treCritterPowers 1 'Dual Natured' #id <cmsCritterPowers> 0 ''",
+				"after: treCritterPowers 1 'Enhanced Senses (Hearing, Smell)' #id <cmsCritterPowers> 0 ''",
+				"after: treCritterPowers 1 'Natural Weapon (Claws: (STR/2+1)P, AP 0)' #id <cmsCritterPowers> 0 ''",
+				"after: treCritterPowers 1 'Reduced Senses (Blind)' #id <cmsCritterPowers> 0 ''");
+		}
+
+		// A power of a quality brings its text along.
+		private static void TypeIfEmpty(Form dialog)
+		{
+			TextBox text = FormHost.ControlField<TextBox>(dialog, "txtValue");
+			if (text.Text == "")
+				text.Text = "Test";
+		}
+
+		private static void PickPower(Form dialog, string name)
+		{
+			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = name == "Allergy" ? "Weakness" : "Mundane";
+			KarmaUndoTests.Pick(dialog, "trePowers", name);
+			FormHost.ControlField<NumericUpDown>(dialog, "nudCritterPowerRating").Value = 2;
 		}
 
 		// The preview throws on some of these entries: the kit gets them once it is selected.
@@ -82,6 +172,9 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<advantages><advantage>+1 die for Full Dodge</advantage></advantages></martialart>"
 				+ "<maneuver>Clinch</maneuver></martialarts>"
 				+ "<spells><spell>Clout</spell></spells>"
+				+ "<programs><program select=\"Music\"><name>Knowsoft</name><rating>4</rating><options>"
+				+ "<option select=\"Weekends\"><name>Limitation</name></option>"
+				+ "<option><name>Armor Piercing</name><rating>2</rating></option></options></program></programs>"
 				+ "<lifestyles><lifestyle><name>Low</name><months>1</months></lifestyle>"
 				+ "<lifestyle><name>Den</name><months>1</months><cost>1000</cost><dice>3</dice><multiplier>50</multiplier>"
 				+ "<comforts>Low</comforts><entertainment>Low</entertainment><necessities>Low</necessities>"
@@ -93,7 +186,8 @@ namespace Chummer.GoldenMaster.Tests
 
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{
-				{ "kit", "Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout" },
+				{ "kit", "Knowsoft (Rating 1) (Music), Armor Piercing (Rating 1), "
+					+ "Limitation (Weekends) (Weekends), Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout" },
 			};
 
 			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, pinned, ways,
@@ -101,7 +195,13 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					KitForm.Select(dialog, KitCategory, Kit);
 					kit.InnerXml = head + entries;
-				})));
+				}),
+				"before: treComplexForms 1 'Knowsoft (Rating 1) (Music)' #id <> 0 ''",
+				"before: treComplexForms 2 'Armor Piercing (Rating 1)' #id <cmsComplexFormPlugin> 0 ''",
+				"before: treComplexForms 2 'Limitation (Weekends) (Weekends)' #id <cmsComplexFormPlugin> 0 ''",
+				"after: treComplexForms 1 'Knowsoft (Rating 4) (Music) (Music)' #id <cmsComplexForm> 0 ''",
+				"after: treComplexForms 2 'Armor Piercing (Rating 2)' #id <cmsComplexFormPlugin> 0 ''",
+				"after: treComplexForms 2 'Limitation (Weekends) (Music)' #id <cmsComplexFormPlugin> 0 ''"));
 		}
 
 		// Finishing the creation without a lifestyle.
@@ -134,7 +234,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// The names are pinned: a nameless item looks the same before and after.
 		private static void AssertAdded(string fixture, Dictionary<string, string> pinned,
-			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer)
+			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer, params string[] differences)
 		{
 			Dictionary<string, string> names = new Dictionary<string, string>();
 			string[] added = null;
@@ -154,16 +254,17 @@ namespace Chummer.GoldenMaster.Tests
 			}, answer, Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
 
 			PinnedLines.AssertEqual("names", pinned, names);
-			AssertReopened(added, path);
+			AssertReopened(added, path, differences);
 		}
 
-		private static void AssertReopened(string[] added, string path)
+		private static void AssertReopened(string[] added, string path, params string[] differences)
 		{
 			string[] reopened = null;
 			FormHost.Shared.OpenChecked(path, (form, character) => reopened = Lines(form));
 
-			Assert.Empty(added.Except(reopened).Select(line => "only before: " + line)
-				.Concat(reopened.Except(added).Select(line => "only after: " + line)));
+			PinnedLines.AssertEqual("nodes", differences, added.Except(reopened).Select(line => "before: " + line)
+				.Concat(reopened.Except(added).Select(line => "after: " + line))
+				.Select(line => Regex.Replace(line, "#[0-9a-f-]{36}", "#id")));
 		}
 
 		private static string NewFile()
@@ -171,7 +272,7 @@ namespace Chummer.GoldenMaster.Tests
 			return Path.Combine(Scratch.Fresh("AddedNodes"), "added.chum");
 		}
 
-		// Karma, Nuyen and grade for every way, and what a cyberzombie needs.
+		// Karma, Nuyen and grade for every way.
 		private static void Prepare(Character character)
 		{
 			character.Karma = 1000;
@@ -180,11 +281,6 @@ namespace Chummer.GoldenMaster.Tests
 			character.Spells.Clear();
 			character.InitiateGrade = 3;
 			KarmaUndoTests.AddMartialArt(character, 2);
-			character.Cyberware.Add(new Cyberware(character)
-			{
-				Name = "Invoked Memory Stimulator", ESS = "7", Capacity = "0", Cost = "0", Avail = "0",
-				Grade = GlobalOptions.CyberwareGrades.GetGrade("Standard"),
-			});
 		}
 
 		private static bool Answer(Form dialog)
