@@ -784,7 +784,7 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 		}
 
 		// The text of a message box is the last one of its children.
-		private static string Message(string text)
+		internal static string Message(string text)
 		{
 			int start = text.LastIndexOf('[') + 1;
 			return text.Substring(start, text.LastIndexOf(']') - start);
