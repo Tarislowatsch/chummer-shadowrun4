@@ -1,5 +1,7 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Windows.Forms;
+using System.Xml;
 using Xunit;
 using static Chummer.GoldenMaster.Tests.KarmaPurchaseTests;
 
@@ -34,6 +36,27 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Null(result.Error);
 			Assert.Equal(new[] { added, "" }, results);
 			Assert.Equal(added, Names(character.CritterPowers.Skip(owned == "" ? 0 : 1).Select(power => power.DisplayName)));
+		}
+
+		// Both prompts are cancelled: nothing may answer them for the user.
+		[Fact]
+		public void AGrantedPowerStaysWithoutItsChoice()
+		{
+			Character character = new Character();
+			XmlDocument owner = new XmlDocument();
+			owner.LoadXml("<quality><powers><power>Natural Weapon</power><power>Natural Weapon</power></powers></quality>");
+
+			FormHost.Result result = FormHost.Shared.Run("granted powers", run =>
+			{
+				CritterPower.AddGranted(character, owner.DocumentElement);
+				return null;
+			});
+
+			Assert.Null(result.Error);
+			Assert.Equal(new[] { "", "" }, character.CritterPowers.Select(power => power.Extra));
+			string[] ids = character.CritterPowers.Select(power => power.InternalId).ToArray();
+			Assert.DoesNotContain(Guid.Empty.ToString(), ids);
+			Assert.Equal(ids.Distinct(), ids);
 		}
 
 		[Theory]
