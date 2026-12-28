@@ -18,7 +18,7 @@ namespace Chummer
 		/// <param name="strCategory">Category that decides between entries of the same name.</param>
 		public static string Of(string strFileName, string strPath, string strName, string strCategory = "")
 		{
-			XmlNodeList objNamesakes = XmlManager.Instance.Load(strFileName).SelectNodes("/chummer/" + strPath + "[name = " + XPathLiteral.Of(strName) + "]");
+			XmlNodeList objNamesakes = CatalogLookup.FindAll(strFileName, strPath, strName);
 			foreach (XmlNode objEntry in objNamesakes)
 			{
 				if (CategoryOf(objEntry) == strCategory)

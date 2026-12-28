@@ -911,6 +911,19 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Categories of the Armor Mods that fit, separated by commas.
+		/// </summary>
+		public string AllowedModCategories
+		{
+			get
+			{
+				XmlNode objXmlArmor = CatalogLookup.Find("armor.xml", "armors/armor", _strName);
+				string strCategories = _strCategory + "," + _strName;
+				return objXmlArmor?["addmodcategory"] == null ? strCategories : strCategories + "," + objXmlArmor["addmodcategory"].InnerText;
+			}
+		}
+
+		/// <summary>
 		/// The amount of Capacity remaining in the Gear.
 		/// </summary>
 		public int CapacityRemaining

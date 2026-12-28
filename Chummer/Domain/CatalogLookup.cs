@@ -1,0 +1,32 @@
+﻿using System.Xml;
+
+namespace Chummer
+{
+	/// <summary>
+	/// Finds the entries of a data file by their English name.
+	/// </summary>
+	public static class CatalogLookup
+	{
+		/// <summary>
+		/// The first entry with this name, null if the data has none.
+		/// </summary>
+		/// <param name="strFileName">Data file, such as gear.xml.</param>
+		/// <param name="strPath">Collection and tag of the entry, such as gears/gear.</param>
+		/// <param name="strName">English name of the entry.</param>
+		public static XmlNode Find(string strFileName, string strPath, string strName)
+		{
+			return FindAll(strFileName, strPath, strName)[0];
+		}
+
+		/// <summary>
+		/// All entries with this name: some differ only in their category.
+		/// </summary>
+		/// <param name="strFileName">Data file, such as gear.xml.</param>
+		/// <param name="strPath">Collection and tag of the entry, such as gears/gear.</param>
+		/// <param name="strName">English name of the entry.</param>
+		public static XmlNodeList FindAll(string strFileName, string strPath, string strName)
+		{
+			return XmlManager.Instance.Load(strFileName).SelectNodes("/chummer/" + strPath + "[name = " + XPathLiteral.Of(strName) + "]");
+		}
+	}
+}

@@ -24,6 +24,7 @@ namespace Chummer
 		private CharacterOptions _objOptions;
 		private FormFunctions _objFunctions;
 		private readonly EquipmentRemover _objRemover;
+		private readonly EquipmentAdder _objAdder;
 		private readonly EquipmentSeller _objSeller;
 		private readonly NuyenUndo _objNuyenUndo;
 		private readonly PrintWindow _objPrintWindow;
@@ -55,6 +56,7 @@ namespace Chummer
 			_objPrintWindow = new PrintWindow(_objCharacter);
 			_objImprovementManager = new ImprovementManager(_objCharacter);
 			_objRemover = new EquipmentRemover(_objCharacter, _objImprovementManager);
+			_objAdder = new EquipmentAdder(_objCharacter, _objRemover);
 			_objSeller = new EquipmentSeller(_objCharacter, _objRemover);
 			_objNuyenUndo = new NuyenUndo(_objCharacter, _objImprovementManager);
 			_objController = new MainController(_objCharacter);
@@ -4401,43 +4403,12 @@ namespace Chummer
 			frmSelectArmor frmPickArmor = new frmSelectArmor(_objCharacter, true);
 			frmPickArmor.ShowDialog(this);
 
-			// Make sure the dialogue window was not canceled.
-			if (frmPickArmor.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Open the Armor XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("armor.xml");
-
-			XmlNode objXmlArmor = objXmlDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + frmPickArmor.SelectedArmor + "\"]");
-
-			Armor objArmor = new Armor(_objCharacter);
-			objArmor.Create(objXmlArmor);
-			if (objArmor.InternalId == Guid.Empty.ToString())
-				return;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objArmor.TotalCost, objArmor.TotalAvail, frmPickArmor.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickArmor.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseArmor") + " " + objArmor.DisplayNameShort,
-				NuyenExpenseType.AddArmor, objArmor.InternalId))
+			if (_objFunctions.AddArmor(_objAdder, frmPickArmor, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear, () =>
 			{
-				// Remove the Improvements created by the Armor.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
-				if (frmPickArmor.AddAgain)
-					cmdAddArmor_Click(sender, e);
-				return;
-			}
-
-			_objCharacter.Armor.Add(objArmor);
-
-			treArmor.SelectedNode = _objFunctions.CreateArmorTreeNode(objArmor, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickArmor.AddAgain)
+				UpdateCharacterInfo();
+				_blnIsDirty = true;
+				UpdateWindowTitle();
+			}))
 				cmdAddArmor_Click(sender, e);
 		}
 
@@ -7564,76 +7535,20 @@ namespace Chummer
 			// Locate the Armor that is selected in the tree.
 			Armor objArmor = _objFunctions.FindArmor(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
 
-			// Open the Armor XML file and locate the selected Armor.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("armor.xml");
-
-			XmlNode objXmlArmor = objXmlDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + objArmor.Name + "\"]");
-
 			frmSelectArmorMod frmPickArmorMod = new frmSelectArmorMod(_objCharacter, true);
 			frmPickArmorMod.ArmorCost = objArmor.Cost;
-			frmPickArmorMod.AllowedCategories = objArmor.Category + "," + objArmor.Name;
+			frmPickArmorMod.AllowedCategories = objArmor.AllowedModCategories;
 			frmPickArmorMod.CapacityDisplayStyle = objArmor.CapacityDisplayStyle;
-			if (objXmlArmor.InnerXml.Contains("<addmodcategory>"))
-				frmPickArmorMod.AllowedCategories += "," + objXmlArmor["addmodcategory"].InnerText;
 
 			frmPickArmorMod.ShowDialog(this);
 
-			if (frmPickArmorMod.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Locate the selected piece.
-			objXmlArmor = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickArmorMod.SelectedArmorMod + "\"]");
-
-			ArmorMod objMod = new ArmorMod(_objCharacter);
-			List<Weapon> lstWeapons = new List<Weapon>();
-			int intRating = 0;
-			if (Convert.ToInt32(objXmlArmor["maxrating"].InnerText) > 1)
-				intRating = frmPickArmorMod.SelectedRating;
-
-			objMod.Create(objXmlArmor, intRating, lstWeapons);
-			objMod.Parent = objArmor;
-			if (objMod.InternalId == Guid.Empty.ToString())
-				return;
-
-			// Check the item's Cost and make sure the character can afford it.
-			int intOriginalCost = objArmor.TotalCost;
-			objArmor.ArmorMods.Add(objMod);
-
-			// Do not allow the user to add a new piece of Armor if its Capacity has been reached.
-			if (_objOptions.EnforceCapacity && objArmor.CapacityRemaining < 0)
+			if (_objFunctions.AddArmorMod(_objAdder, objArmor, frmPickArmorMod, treArmor, cmsArmorMod, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear, () =>
 			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				objArmor.ArmorMods.Remove(objMod);
-				if (frmPickArmorMod.AddAgain)
-					tsAddArmorMod_Click(sender, e);
-				return;
-			}
-
-			int intCost = NuyenPurchase.Price(_objOptions, objArmor.TotalCost - intOriginalCost, objMod.TotalAvail, frmPickArmorMod.Markup);
-
-			if (!frmPickArmorMod.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorMod") + " " + objMod.DisplayNameShort,
-				NuyenExpenseType.AddArmorMod, objMod.InternalId))
-			{
-				objArmor.ArmorMods.Remove(objMod);
-				// Remove the Improvements created by the Armor Mod.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-				if (frmPickArmorMod.AddAgain)
-					tsAddArmorMod_Click(sender, e);
-				return;
-			}
-
-			treArmor.SelectedNode = _objFunctions.CreateArmorModTreeNode(objMod, treArmor.SelectedNode, cmsArmorMod);
-
-			// Add any Weapons created by the Mod.
-			_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-
-			UpdateCharacterInfo();
-			RefreshSelectedArmor();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickArmorMod.AddAgain)
+				UpdateCharacterInfo();
+				RefreshSelectedArmor();
+				_blnIsDirty = true;
+				UpdateWindowTitle();
+			}))
 				tsAddArmorMod_Click(sender, e);
 		}
 
@@ -17506,7 +17421,7 @@ namespace Chummer
 			if (NuyenPurchase.TryBook(_objCharacter, intCost, strReason, objType, strObjectId, intQty))
 				return true;
 
-			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			_objFunctions.ShowRefusal(AdditionRefusal.NotEnoughNuyen);
 			return false;
 		}
 
