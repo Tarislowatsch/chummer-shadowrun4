@@ -15,6 +15,16 @@ namespace Chummer.GoldenMaster.Tests
 			SetMarkupAndFree(dialog, markup, free);
 		}
 
+		internal static bool PickArmor(Form dialog, string category, string item, bool free)
+		{
+			return FormHost.Confirm<frmSelectArmor>(dialog, () => Pick(dialog, "lstArmor", category, item, 0, free));
+		}
+
+		internal static bool PickArmorMod(Form dialog, string item, bool free)
+		{
+			return FormHost.Confirm<frmSelectArmorMod>(dialog, () => Pick(dialog, "lstMod", null, item, 0, free));
+		}
+
 		// - the cyberware dialog has no markup
 		// - its free box has another name
 		internal static void SetMarkupAndFree(Form dialog, int markup, bool free)

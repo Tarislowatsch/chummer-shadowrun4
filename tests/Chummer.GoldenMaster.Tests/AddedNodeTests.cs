@@ -161,10 +161,8 @@ namespace Chummer.GoldenMaster.Tests
 			};
 
 			AssertAdded(fixture, pinned, ways, dialog =>
-				FormHost.Confirm<frmSelectArmor>(dialog,
-					() => EquipmentForm.Pick(dialog, "lstArmor", category, item, 0, true))
-				|| FormHost.Confirm<frmSelectArmorMod>(dialog,
-					() => EquipmentForm.Pick(dialog, "lstMod", null, item, 0, true))
+				EquipmentForm.PickArmor(dialog, category, item, true)
+				|| EquipmentForm.PickArmorMod(dialog, item, true)
 				|| KarmaUndoTests.EnterText(dialog));
 		}
 
