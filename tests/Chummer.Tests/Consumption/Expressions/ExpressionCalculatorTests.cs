@@ -30,7 +30,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "Gear.OwnCost", "E94D0D5FE3BD36BA" },
 				{ "Gear.TotalCost", "A0ECC92BDBA85AA1" },
 				{ "Vehicle.OwnCost", "80DC6B9BB909D09A" },
-				{ "VariableCost.Of", "F32E7DF76AAEFFDE" },
+				{ "VariableCost.Of", "88AACF37FF20B92B" },
 				{ "VariableCost.Resolve", "3F28A945D7550F72" },
 				{ "VariableCost.TryPick", "A930DCA5F334E94B" },
 				{ "Vehicle.TotalCost", "783760ED2244C048" },

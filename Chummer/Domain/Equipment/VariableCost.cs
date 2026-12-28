@@ -41,7 +41,7 @@ namespace Chummer
 				return null;
 
 			string[] strValues = strCost.Replace("Variable(", string.Empty).Replace(")", string.Empty).Split('-');
-			int intMinimum = Convert.ToInt32(strValues.Length > 1 ? strValues[0] : strValues[0].Replace("+", string.Empty));
+			int intMinimum = Convert.ToInt32(strValues[0].Replace("+", string.Empty));
 			int intMaximum = strValues.Length > 1 ? Convert.ToInt32(strValues[1]) : 0;
 			bool blnOpen = intMaximum == 0;
 			return new VariableCost(intMinimum, blnOpen ? Unlimited : intMaximum, blnOpen);

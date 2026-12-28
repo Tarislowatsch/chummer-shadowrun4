@@ -101,7 +101,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Theory]
 		[InlineData("Blades", null, "'Blades' 10 Ammo: Regular Ammo (Blades)")]
 		[InlineData("Cyberware", null, "'Cyberware' 10 Ammo: Regular Ammo (Cyberware)")]
-		[InlineData("Gear", "Heavy Pistols", "'Heavy Pistols' 10 Ammo: Regular Ammo (Heavy Pistols)")]
+		[InlineData("Gear", "Cyberware", "'Cyberware' 10 Ammo: Regular Ammo (Cyberware)")]
 		[InlineData("", "Heavy Pistols", "'Heavy Pistols' 10 Ammo: Regular Ammo (Heavy Pistols)")]
 		[InlineData("", null, "'' 10 Ammo: Regular Ammo")]
 		public void AmmunitionIsForACategory(string forced, string answer, string expected)
