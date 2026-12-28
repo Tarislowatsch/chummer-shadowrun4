@@ -14,18 +14,17 @@ namespace Chummer.GoldenMaster.Tests
 		private const string AddArmor = "cmdAddArmor_Click";
 		private const string AddMod = "tsAddArmorMod_Click";
 
-		// - the case ends with what it adds: a bought item, or what a refused one leaves
+		// - the case ends with what it changes: a bought item, or what a refused one leaves
 		private static readonly Dictionary<string, string> Pinned = new Dictionary<string, string>
 		{
 			{
 				"career | armor",
 				"Red Samurai Armor, mod Biomonitor, mod Mobility Upgrade, bonus ArmorMod Skill Running, "
-				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI, bonus "
-				+ "ArmorEncumbrance Attribute AGI (2), bonus ArmorEncumbrance Attribute REA, bonus "
-				+ "ArmorEncumbrance Attribute REA (2), Nuyen 985000, entries 1; dirty"
+				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI -3, bonus "
+				+ "ArmorEncumbrance Attribute REA -3, bonus ArmorEncumbrance Attribute AGI -2, bonus "
+				+ "ArmorEncumbrance Attribute REA -2, Nuyen 985000, entries 1; dirty"
 			},
 			{ "career | armor, dialog cancelled", "; clean" },
-			{ "career | mod, dialog cancelled", "; clean" },
 			{
 				"career | armor, no Nuyen",
 				"; clean; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
@@ -36,15 +35,11 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | mod",
-				"mod Strength Upgrade, bonus ArmorMod Attribute STR, Nuyen 998500, entries 1; dirty"
-			},
-			{
-				"career | mod, fills the armor",
-				"mod Strength Upgrade, bonus ArmorMod Attribute STR, Nuyen 998500, entries 1; dirty"
+				"mod Strength Upgrade, bonus ArmorMod Attribute STR 1, Nuyen 998500, entries 1; dirty"
 			},
 			{
 				"career | mod, armor not in the data",
-				"mod Strength Upgrade, bonus ArmorMod Attribute STR, Nuyen 998500, entries 1; dirty"
+				"mod Strength Upgrade, bonus ArmorMod Attribute STR 1, Nuyen 998500, entries 1; dirty"
 			},
 			{
 				"career | mod, choice cancelled",
@@ -52,13 +47,27 @@ namespace Chummer.GoldenMaster.Tests
 				+ "WM_CLOSE"
 			},
 			{
-				"career | mod, no Nuyen",
-				"; clean; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
-			},
-			{
 				"career | mod, choice cancelled, add more",
 				"; clean; 'Select a Value' [Cancel] [Enter a value for Feywear (Inspired).] [OK] -> "
 				+ "WM_CLOSE"
+			},
+			{ "career | mod, dialog cancelled", "; clean" },
+			{
+				"career | mod, fills the armor",
+				"mod Strength Upgrade, bonus ArmorMod Attribute STR 1, Nuyen 998500, entries 1; dirty"
+			},
+			{
+				"career | mod, lighter armor",
+				"mod Mobility Upgrade, bonus ArmorMod Skill Running, bonus ArmorMod "
+				+ "ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI -4, bonus "
+				+ "ArmorEncumbrance Attribute REA -4, bonus ArmorEncumbrance Attribute AGI -2, bonus "
+				+ "ArmorEncumbrance Attribute REA -2, Nuyen 997500, entries 1, lost bonus ArmorEncumbrance "
+				+ "Attribute AGI -5, lost bonus ArmorEncumbrance Attribute REA -5, lost bonus "
+				+ "ArmorEncumbrance Attribute AGI -3, lost bonus ArmorEncumbrance Attribute REA -3; dirty"
+			},
+			{
+				"career | mod, no Nuyen",
+				"; clean; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
 			},
 			{
 				"career | mod, no room",
@@ -75,44 +84,63 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | armor",
 				"Red Samurai Armor, mod Biomonitor, mod Mobility Upgrade, bonus ArmorMod Skill Running, "
-				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI, bonus "
-				+ "ArmorEncumbrance Attribute AGI (2), bonus ArmorEncumbrance Attribute REA, bonus "
-				+ "ArmorEncumbrance Attribute REA (2); dirty"
+				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI -3, bonus "
+				+ "ArmorEncumbrance Attribute REA -3, bonus ArmorEncumbrance Attribute AGI -2, bonus "
+				+ "ArmorEncumbrance Attribute REA -2; dirty"
 			},
 			{ "creation | armor, dialog cancelled", "; clean" },
-			{ "creation | mod, dialog cancelled", "; clean" },
 			{
 				"creation | armor, no Nuyen",
 				"Red Samurai Armor, mod Biomonitor, mod Mobility Upgrade, bonus ArmorMod Skill Running, "
-				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI, bonus "
-				+ "ArmorEncumbrance Attribute AGI (2), bonus ArmorEncumbrance Attribute REA, bonus "
-				+ "ArmorEncumbrance Attribute REA (2); dirty"
+				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI -3, bonus "
+				+ "ArmorEncumbrance Attribute REA -3, bonus ArmorEncumbrance Attribute AGI -2, bonus "
+				+ "ArmorEncumbrance Attribute REA -2; dirty"
 			},
 			{
 				"creation | helmet with gear, no Nuyen",
 				"Military Helmet (Rating 4), gear Camera, gear Flare Compensation, gear Image Link, gear "
 				+ "Smartlink, gear Custom Commlink, gear Firewall 4, gear Response 4, gear Signal 4, gear "
-				+ "System 4, gear Encrypt, bonus Gear Smartlink, bonus "
-				+ "ArmorEncumbrance Attribute AGI, bonus ArmorEncumbrance Attribute REA; dirty"
+				+ "System 4, gear Encrypt, bonus Gear Smartlink, bonus ArmorEncumbrance Attribute AGI -1, "
+				+ "bonus ArmorEncumbrance Attribute REA -1; dirty"
 			},
-			{ "creation | mod", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
-			{ "creation | mod, fills the armor", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
-			{ "creation | mod, armor not in the data", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
+			{ "creation | mod", "mod Strength Upgrade, bonus ArmorMod Attribute STR 1; dirty" },
+			{
+				"creation | mod, armor not in the data",
+				"mod Strength Upgrade, bonus ArmorMod Attribute STR 1; dirty"
+			},
 			{
 				"creation | mod, choice cancelled",
 				"; clean; 'Select a Value' [Cancel] [Enter a value for Feywear (Inspired).] [OK] -> "
 				+ "WM_CLOSE"
 			},
-			{ "creation | mod, no Nuyen", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
 			{
 				"creation | mod, choice cancelled, add more",
 				"; clean; 'Select a Value' [Cancel] [Enter a value for Feywear (Inspired).] [OK] -> "
 				+ "WM_CLOSE"
 			},
+			{ "creation | mod, dialog cancelled", "; clean" },
+			{
+				"creation | mod, fills the armor",
+				"mod Strength Upgrade, bonus ArmorMod Attribute STR 1; dirty"
+			},
+			{
+				"creation | mod, lighter armor",
+				"mod Mobility Upgrade, bonus ArmorMod Skill Running, bonus ArmorMod "
+				+ "ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI -4, bonus "
+				+ "ArmorEncumbrance Attribute REA -4, bonus ArmorEncumbrance Attribute AGI -2, bonus "
+				+ "ArmorEncumbrance Attribute REA -2, lost bonus ArmorEncumbrance Attribute AGI -5, lost "
+				+ "bonus ArmorEncumbrance Attribute REA -5, lost bonus ArmorEncumbrance Attribute AGI -3, "
+				+ "lost bonus ArmorEncumbrance Attribute REA -3; dirty"
+			},
+			{ "creation | mod, no Nuyen", "mod Strength Upgrade, bonus ArmorMod Attribute STR 1; dirty" },
 			{
 				"creation | mod, no room",
 				"mod Mobility Upgrade, bonus ArmorMod Skill Running, bonus ArmorMod "
-				+ "ArmorEncumbrancePenalty; dirty"
+				+ "ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI -4, bonus "
+				+ "ArmorEncumbrance Attribute REA -4, bonus ArmorEncumbrance Attribute AGI -2, bonus "
+				+ "ArmorEncumbrance Attribute REA -2, lost bonus ArmorEncumbrance Attribute AGI -5, lost "
+				+ "bonus ArmorEncumbrance Attribute REA -5, lost bonus ArmorEncumbrance Attribute AGI -3, "
+				+ "lost bonus ArmorEncumbrance Attribute REA -3; dirty"
 			},
 			{ "creation | weapon mod", "mod Integrated Weapon: Light Pistol, weapon Light Pistol; dirty" },
 			{
@@ -145,6 +173,7 @@ namespace Chummer.GoldenMaster.Tests
 				Item = "Military Helmet (Rating 4)" } },
 			{ "mod", new Case { Item = "Strength Upgrade", Nuyen = 1000000 } },
 			{ "mod, no Nuyen", new Case { Item = "Strength Upgrade" } },
+			{ "mod, lighter armor", new Case { Item = "Mobility Upgrade", Nuyen = 1000000 } },
 			{ "mod, no room", new Case { Item = "Mobility Upgrade", Nuyen = 1000000, Full = true } },
 			{ "mod, fills the armor", new Case { Item = "Strength Upgrade", Nuyen = 1000000, Full = true } },
 			{ "mod, armor not in the data", new Case { Item = "Strength Upgrade", Nuyen = 1000000, UnknownArmor = true } },
@@ -206,7 +235,9 @@ namespace Chummer.GoldenMaster.Tests
 
 				FormHost.Click(form, addition.Handler);
 
-				added = string.Join(", ", Contents(character).Except(before))
+				string[] after = Contents(character);
+				added = string.Join(", ", after.Except(before)
+						.Concat(before.Except(after).Where(line => line.StartsWith("bonus ")).Select(line => "lost " + line)))
 					+ (FormHost.IsDirty(form) ? "; dirty" : "; clean");
 			}, dialog => !setUp && EquipmentForm.PickArmor(dialog, "Military Grade Armor", "Light Military Armor", true)
 				|| setUp && asked < addition.Buttons.Length
@@ -230,7 +261,8 @@ namespace Chummer.GoldenMaster.Tests
 				.Concat(character.Armor.SelectMany(armor => armor.ArmorMods).Select(mod => "mod " + mod.Name))
 				.Concat(character.Armor.SelectMany(armor => armor.Gear).Select(gear => "gear " + gear.Name))
 				.Concat(character.Weapons.Select(weapon => "weapon " + weapon.Name))
-				.Concat(character.Improvements.Select(improvement => "bonus " + improvement.ImproveSource + " " + improvement.ImproveType + " " + improvement.ImprovedName))
+				.Concat(character.Improvements.Select(improvement => "bonus " + improvement.ImproveSource + " " + improvement.ImproveType + " " + improvement.ImprovedName
+						+ (improvement.Augmented == 0 ? "" : " " + improvement.Augmented)))
 				.Concat(new[] { "Nuyen " + character.Nuyen, "entries " + character.ExpenseEntries.Count })
 				.GroupBy(line => line.Trim())
 				.SelectMany(group => group.Select((line, i) => i == 0 ? group.Key : group.Key + " (" + (i + 1) + ")"))
