@@ -37,6 +37,7 @@ Unreleased
 - in career mode, undoing the purchase of gear that is already gone no longer crashes
 - in career mode, undoing the purchase of armor or cyberware also removes the weapons and bonuses of its parts; a cyberware plugin no longer takes the weapon of another implant along
 - in career mode, undoing the purchase of a mod for a vehicle weapon now removes the mod
+- in creation, the message about too many advantages of a martial art shows its translated name; it was in English
 - a martial art above rating 1 can no longer be deleted while maneuvers depend on its rating; more maneuvers than allowed were left
 - deleting an underbarrel weapon or an armor location now counts as a change: closing the character asks to save
 - deleting an underbarrel weapon, cyberware or anything in a vehicle also removes the weapons and bonuses of all gear inside it, at any depth

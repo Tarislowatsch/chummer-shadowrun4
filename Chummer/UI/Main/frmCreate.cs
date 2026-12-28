@@ -4075,7 +4075,7 @@ namespace Chummer
 						{
 							// Raises this event again, which updates the points.
 							nudMartialArtsRating.Value = objMartialArt.Rating;
-							ShowLimit(enmLimit, objLimits, objMartialArt.Name);
+							ShowLimit(enmLimit, objLimits, objMartialArt.DisplayNameShort);
 							return;
 						}
 					}
@@ -6733,7 +6733,7 @@ namespace Chummer
 				MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
 				CreationLimits objLimits = new CreationLimits(_objCharacter);
-				if (!ShowLimit(objLimits.ForNewAdvantage(objMartialArt), objLimits, objMartialArt.Name))
+				if (!ShowLimit(objLimits.ForNewAdvantage(objMartialArt), objLimits, objMartialArt.DisplayNameShort))
 					return;
 
 				frmSelectMartialArtAdvantage frmPickMartialArtAdvantage = new frmSelectMartialArtAdvantage(_objCharacter);

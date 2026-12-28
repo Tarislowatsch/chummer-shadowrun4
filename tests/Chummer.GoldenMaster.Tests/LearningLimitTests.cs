@@ -44,15 +44,14 @@ namespace Chummer.GoldenMaster.Tests
 				"MartialArtAdvantageLimit", "Arnis De Mano");
 		}
 
-		// Creation names the art in English.
 		[Theory]
-		[InlineData(Magician, false, "Boxen")]
-		[InlineData(MagicianInCreation, false, "Boxing")]
-		[InlineData(MagicianInCreation, true, "Boxing")]
-		public void TheAdvantageLimitNamesTheArt(string fixture, bool lowersRating, string shown)
+		[InlineData(Magician, false)]
+		[InlineData(MagicianInCreation, false)]
+		[InlineData(MagicianInCreation, true)]
+		public void TheAdvantageLimitShowsTheTranslatedArt(string fixture, bool lowersRating)
 		{
 			string text = TranslatedLoad.InLanguage<GermanForm>("de", worker => worker.AdvantageLimit(fixture, lowersRating)).Single();
-			Assert.Contains(" " + shown + " ", " " + CreationLimitTests.Message(text).Replace(".", " ") + " ");
+			Assert.Contains(" Boxen ", " " + CreationLimitTests.Message(text).Replace(".", " ") + " ");
 		}
 
 		public sealed class GermanForm : LanguageWorker
