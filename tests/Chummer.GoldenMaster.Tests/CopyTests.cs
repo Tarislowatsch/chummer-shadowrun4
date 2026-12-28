@@ -9,7 +9,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class CopyTests
 	{
-		// No weapon of the character has an accessory: only there the search for gear came back with an empty one.
+		// No weapon of the character has an accessory: the search for gear has nothing to look through.
 		[Theory]
 		[InlineData(DeleteButtonTests.MagicianInCreation)]
 		[InlineData(KarmaRaiseTests.Magician)]
@@ -26,7 +26,7 @@ namespace Chummer.GoldenMaster.Tests
 					KarmaPurchaseTests.OpenAndPick(form, "treWeapons", character.Weapons.Single().WeaponMods.First().InternalId);
 
 					// The career form never disables it.
-					Assert.True(FormHost.ControlField<ToolStripMenuItem>(form, "mnuEditCopy").Enabled);
+					Assert.Equal(form is frmCareer, FormHost.ControlField<ToolStripMenuItem>(form, "mnuEditCopy").Enabled);
 					FormHost.Click(form, "mnuEditCopy_Click");
 				}, null, character =>
 				{
@@ -35,7 +35,7 @@ namespace Chummer.GoldenMaster.Tests
 						CreateBaseline.Record("weapons", "Ares Predator IV"), character, new TreeNode()));
 				});
 
-				Assert.Equal("", GlobalOptions.Instance.Clipboard.SelectSingleNode("/character/gear/name").InnerText);
+				Assert.Same(before, GlobalOptions.Instance.Clipboard);
 			}
 			finally
 			{

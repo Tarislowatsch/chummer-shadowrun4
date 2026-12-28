@@ -264,10 +264,9 @@ namespace Chummer
 				objChangedSensor);
 		}
 
-		// The Find methods can return an empty Gear when they find nothing, but then no holder.
 		private IEnumerable<string> RemoveGear(Gear objGear, List<Gear> lstHolder)
 		{
-			if (objGear == null || lstHolder == null)
+			if (objGear == null)
 				return new string[0];
 
 			(objGear.Parent == null ? lstHolder : objGear.Parent.Children).Remove(objGear);

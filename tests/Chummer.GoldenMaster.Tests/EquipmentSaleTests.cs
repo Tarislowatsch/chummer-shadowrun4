@@ -193,7 +193,9 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (Func<string, double, EquipmentRemoval> sell in new Func<string, double, EquipmentRemoval>[]
 				{ seller.SellCyberware, seller.SellArmor, seller.SellWeapon, seller.SellGear, seller.SellVehicle })
 			{
-				Assert.Throws<NullReferenceException>(() => sell("unknown", 1));
+				EquipmentRemoval removal = sell("unknown", 1);
+				Assert.Equal(RemovalRefusal.None, removal.Refusal);
+				Assert.Empty(removal.WeaponIds);
 			}
 
 			Assert.Empty(character.ExpenseEntries);
