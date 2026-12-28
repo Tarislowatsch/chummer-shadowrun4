@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+﻿using System;
+using System.Windows.Forms;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -27,9 +28,15 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<frmSelectArmorMod>(dialog, () => Pick(dialog, "lstMod", null, item, 0, free), button);
 		}
 
-		internal static bool PickCyberware(Form dialog, string category, string item, bool free)
+		// Then sets what else the case needs, once the item is selected.
+		internal static bool PickCyberware(Form dialog, string category, string item, bool free,
+			string button = "cmdOK_Click", Action then = null)
 		{
-			return FormHost.Confirm<frmSelectCyberware>(dialog, () => Pick(dialog, "lstCyberware", category, item, 0, free));
+			return FormHost.Confirm<frmSelectCyberware>(dialog, () =>
+			{
+				Pick(dialog, "lstCyberware", category, item, 0, free);
+				then?.Invoke();
+			}, button);
 		}
 
 		// - the cyberware dialog has no markup
