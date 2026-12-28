@@ -11,11 +11,11 @@ namespace Chummer
 
 		private readonly bool _blnOpen;
 
-		private VariableCost(int intMinimum, int intMaximum)
+		private VariableCost(int intMinimum, int intMaximum, bool blnOpen)
 		{
 			Minimum = intMinimum;
-			_blnOpen = intMaximum == 0;
-			Maximum = _blnOpen ? Unlimited : intMaximum;
+			Maximum = intMaximum;
+			_blnOpen = blnOpen;
 		}
 
 		public int Minimum { get; }
@@ -41,8 +41,10 @@ namespace Chummer
 				return null;
 
 			string[] strValues = strCost.Replace("Variable(", string.Empty).Replace(")", string.Empty).Split('-');
-			return strValues.Length > 1 ? new VariableCost(Convert.ToInt32(strValues[0]), Convert.ToInt32(strValues[1]))
-				: new VariableCost(Convert.ToInt32(strValues[0].Replace("+", string.Empty)), 0);
+			int intMinimum = Convert.ToInt32(strValues.Length > 1 ? strValues[0] : strValues[0].Replace("+", string.Empty));
+			int intMaximum = strValues.Length > 1 ? Convert.ToInt32(strValues[1]) : 0;
+			bool blnOpen = intMaximum == 0;
+			return new VariableCost(intMinimum, blnOpen ? Unlimited : intMaximum, blnOpen);
 		}
 
 		/// <returns>What the user picked for a variable cost, any other cost as it is.</returns>

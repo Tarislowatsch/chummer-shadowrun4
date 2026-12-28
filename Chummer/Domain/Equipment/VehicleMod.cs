@@ -124,14 +124,7 @@ namespace Chummer
 			
 			// Check for a Variable Cost.
 			if (objXmlMod["cost"] != null)
-			{
-				VariableCost objVariableCost = VariableCost.Of(objXmlMod["cost"].InnerText);
-				int intCost;
-				if (objVariableCost == null)
-					_strCost = objXmlMod["cost"].InnerText;
-				else if (objVariableCost.TryPick(DisplayNameShort, out intCost))
-					_strCost = intCost.ToString();
-			}
+				_strCost = VariableCost.Resolve(objXmlMod["cost"].InnerText, DisplayNameShort);
 
 			_strSource = objXmlMod["source"].InnerText;
 			_strPage = objXmlMod["page"].InnerText;

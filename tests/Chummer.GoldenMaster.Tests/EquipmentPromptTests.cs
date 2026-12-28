@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.PromptHost;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -35,7 +36,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "cyberware", new Kind("cyberware", "Fiberoptic Hair", node =>
 				CreateBaseline.NewCyberware(node, new Character(), Improvement.ImprovementSource.Cyberware, new TreeNode(),
 					new List<Weapon>(), new List<TreeNode>()).Cost) },
-			{ "gear", new Kind("gear", "Sim Recording", node => NewGear(node).Cost) },
+			{ "gear", new Kind("gear", "Sim Recording", node => ProbeObjects.NewGear(new Character(), node).Cost) },
 			{ "vehicle mod", new Kind("vehicle-mods", "Generic Mod", node =>
 				CreateBaseline.NewVehicleMod(node, new Character(), new TreeNode()).Cost) },
 		};
@@ -63,7 +64,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "gear | Variable(20-100)", "frmSelectNumber 'Select a Cost for Sim Recording.' 20 to 100 -> 27" },
 			{ "gear | closed", "frmSelectNumber 'Select a Cost for Sim Recording.' 20 to 100 -> 0" },
 			{ "vehicle mod | 70", "nothing asked -> 70" },
-			{ "vehicle mod | Variable(0+)", "nothing asked -> " },
+			{ "vehicle mod | Variable(0+)", "nothing asked -> Variable(0+)" },
 			{ "vehicle mod | Variable(0-50)", "frmSelectNumber 'Select a Cost for Generic Mod.' 0 to 50 -> 7" },
 			{ "vehicle mod | Variable(20+)", "frmSelectNumber 'Select a Cost for Generic Mod.' 20 to 1000000 -> 27" },
 			{ "vehicle mod | Variable(20-100)", "frmSelectNumber 'Select a Cost for Generic Mod.' 20 to 100 -> 27" },
@@ -88,16 +89,11 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			XmlNode node = CreateBaseline.Record(kind.List, kind.Record).CloneNode(true);
 			node["cost"].InnerText = cost;
-			string asked = "nothing asked";
-			string kept = SelectionPromptTests.Run(kind.Record, dialog =>
-			{
-				NumericUpDown number = FormHost.ControlField<NumericUpDown>(dialog, "nudNumber");
-				asked = SelectionPromptTests.Question(dialog) + " " + number.Minimum + " to " + number.Maximum
-					+ (FormHost.ControlField<Button>(dialog, "cmdCancel").Enabled || dialog.ControlBox ? ", can be cancelled" : "");
-				return answered ? FormHost.Confirm<frmSelectNumber>(dialog, () => number.Value = number.Minimum + 7)
-					: FormHost.CancelIfLeftOpen(dialog);
-			}, () => Convert.ToString(kind.Create(node)));
-			return asked + " -> " + kept;
+			Func<Form, NumericUpDown> number = dialog => FormHost.ControlField<NumericUpDown>(dialog, "nudNumber");
+			Action<Form> choose = dialog => number(dialog).Value = number(dialog).Minimum + 7;
+			return Asked(kind.Record, dialog => Question(dialog) + " " + number(dialog).Minimum + " to " + number(dialog).Maximum
+				+ (FormHost.ControlField<Button>(dialog, "cmdCancel").Enabled || dialog.ControlBox ? ", can be cancelled" : ""),
+				answered ? choose : null, () => Convert.ToString(kind.Create(node)));
 		}
 
 		// - a category given by the caller is taken without the user
@@ -110,22 +106,16 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("", null, "'' 10 Ammo: Regular Ammo")]
 		public void AmmunitionIsForACategory(string forced, string answer, string expected)
 		{
-			string asked = "nothing asked";
-			string kept = SelectionPromptTests.Run("ammunition", dialog =>
-			{
-				asked = SelectionPromptTests.Question(dialog);
-				return answer == null ? FormHost.CancelIfLeftOpen(dialog) : FormHost.Confirm<frmSelectWeaponCategory>(dialog,
-					() => ChooseCategory(dialog, answer));
-			}, () =>
+			Action<Form> choose = dialog => ChooseCategory(dialog, answer);
+			string outcome = Asked("ammunition", Question, answer == null ? null : choose, () =>
 			{
 				TreeNode node = new TreeNode();
-				Gear gear = new Gear(new Character());
-				gear.Create(CreateBaseline.Record("gear", "Ammo: Regular Ammo"), new Character(), node, 0, new List<Weapon>(), new List<TreeNode>(), forced);
+				Gear gear = ProbeObjects.NewGear(new Character(), CreateBaseline.Record("gear", "Ammo: Regular Ammo"), node, forced);
 				return "'" + gear.Extra + "' " + node.Text;
 			});
 
-			Assert.Equal((answer != null || forced == "" ? "" : "hidden ") + "frmSelectWeaponCategory '" + LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo") + "'", asked);
-			Assert.Equal(expected, kept);
+			Assert.Equal((answer != null || forced == "" ? "" : "hidden ") + "frmSelectWeaponCategory '"
+				+ LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo") + "' -> " + expected, outcome);
 		}
 
 		// A grenade is a weapon of the category Gear, which the window does not offer.
@@ -153,11 +143,6 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = category;
 		}
 
-		private static Gear NewGear(XmlNode node)
-		{
-			return CreateBaseline.NewGear(node, new Character(), new TreeNode(), new List<Weapon>(), new List<TreeNode>());
-		}
-
 		[Theory]
 		[InlineData("frmSelectArmor", "lstArmor", "Clothing", "Clothing", "20-100,000¥")]
 		[InlineData("frmSelectCyberware", "lstCyberware", "Cosmetic Implant", "Fiberoptic Hair", "450¥+")]
@@ -166,21 +151,16 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("frmSelectVehicleMod", "lstMod", null, "Generic Mod", "0-999,999¥")]
 		public void AShopWindowShowsTheRange(string window, string list, string category, string item, string expected)
 		{
-			string shown = null;
-			FormHost.Result result = FormHost.Shared.Run(window, run =>
+			string shown = Run(window, run =>
 			{
 				using (Form form = NewWindow(window))
 				{
 					FormHost.ShowQuietly(form, run);
-					if (category != null)
-						FormHost.ControlField<ComboBox>(form, "cboCategory").SelectedValue = category;
-					FormHost.ControlField<ListBox>(form, list).SelectedValue = item;
-					shown = FormHost.ControlField<Label>(form, "lblCost").Text;
+					EquipmentForm.Pick(form, list, category, item, 0, false);
+					return FormHost.ControlField<Label>(form, "lblCost").Text;
 				}
-				return null;
 			});
 
-			Assert.Null(result.Error);
 			Assert.Equal(expected, shown);
 		}
 
