@@ -155,9 +155,9 @@ namespace Chummer
 		/// <summary>
 		/// The limit that keeps the character from giving up a Martial Art, also after creation.
 		/// </summary>
-		public CreationLimit ForLosingMartialArt()
+		public CreationLimit ForLosingMartialArt(MartialArt objMartialArt)
 		{
-			return AreManeuversLimited && _objCharacter.MartialArtManeuvers.Count > ManeuverMaximum - ManeuversPerRating
+			return AreManeuversLimited && _objCharacter.MartialArtManeuvers.Count > ManeuverMaximum - objMartialArt.Rating * ManeuversPerRating
 				? CreationLimit.MartialArtManeuvers : CreationLimit.None;
 		}
 

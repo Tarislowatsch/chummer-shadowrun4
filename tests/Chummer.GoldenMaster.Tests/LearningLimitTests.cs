@@ -47,7 +47,8 @@ namespace Chummer.GoldenMaster.Tests
 				AddMartialArt(character, rating);
 				character.MartialArts.Single().Advantages.AddRange(
 					Enumerable.Range(0, advantages).Select(i => new MartialArtAdvantage(character)));
-			}, "Title_SelectMartialArtAdvantage", refused ? "MartialArtAdvantageLimit" : null, "MartialArtAdvantageLimit", "Arnis De Mano");
+			}, "Title_SelectMartialArtAdvantage", refused ? "MartialArtAdvantageLimit" : null,
+				"MartialArtAdvantageLimit", "Arnis De Mano");
 		}
 
 		// Ignored rules do not help a complex form that takes no options at all.

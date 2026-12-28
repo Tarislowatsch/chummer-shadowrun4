@@ -356,6 +356,22 @@ Aikido 1 = 1", steps =>
 			Assert.Equal(expected, art.Rating + " " + limit);
 		}
 
+		// The other art has a rating of 2.
+		[Theory]
+		[InlineData(1, 4, "None")]
+		[InlineData(1, 5, "MartialArtManeuvers")]
+		[InlineData(3, 4, "None")]
+		[InlineData(3, 5, "MartialArtManeuvers")]
+		public void LosingOneOfTwoMartialArts(int rating, int maneuvers, string expected)
+		{
+			Character character = new Character { BuildMethod = BP };
+			MartialArt art = new MartialArt(character) { Rating = rating };
+			character.MartialArts.AddRange(new[] { new MartialArt(character) { Rating = 2 }, art });
+			character.MartialArtManeuvers.AddRange(Enumerable.Range(0, maneuvers).Select(i => new MartialArtManeuver(character)));
+
+			Assert.Equal(expected, new CreationLimits(character).ForLosingMartialArt(art).ToString());
+		}
+
 		[Fact]
 		public void ResonanceBoundsTheSelectedComplexForm()
 		{

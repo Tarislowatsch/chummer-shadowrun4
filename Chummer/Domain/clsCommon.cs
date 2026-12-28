@@ -777,7 +777,7 @@ namespace Chummer
 			MartialArt objMartialArt = FindMartialArt(strId, _objCharacter.MartialArts);
 			if (objMartialArt != null)
 			{
-				CreationLimit enmLimit = new CreationLimits(_objCharacter).ForLosingMartialArt();
+				CreationLimit enmLimit = new CreationLimits(_objCharacter).ForLosingMartialArt(objMartialArt);
 				if (enmLimit == CreationLimit.None)
 					DeleteMartialArt(objMartialArt, objImprovementManager);
 				return enmLimit;
