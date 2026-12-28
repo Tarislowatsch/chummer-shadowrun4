@@ -44,6 +44,39 @@ namespace Chummer.GoldenMaster.Tests
 				"MartialArtAdvantageLimit", "Arnis De Mano");
 		}
 
+		// Creation names the art in English.
+		[Theory]
+		[InlineData(Magician, false, "Boxen")]
+		[InlineData(MagicianInCreation, false, "Boxing")]
+		[InlineData(MagicianInCreation, true, "Boxing")]
+		public void TheAdvantageLimitNamesTheArt(string fixture, bool lowersRating, string shown)
+		{
+			string text = TranslatedLoad.InLanguage<GermanForm>("de", worker => worker.AdvantageLimit(fixture, lowersRating)).Single();
+			Assert.Contains(" " + shown + " ", " " + CreationLimitTests.Message(text).Replace(".", " ") + " ");
+		}
+
+		public sealed class GermanForm : LanguageWorker
+		{
+			public string[] AdvantageLimit(string fixture, bool lowersRating)
+			{
+				return FormHost.Shared.OpenChecked(fixture, (form, character) =>
+				{
+					if (lowersRating)
+					{
+						KarmaPurchaseTests.OpenAndPick(form, "treMartialArts", "Boxing");
+						FormHost.ControlField<NumericUpDown>(form, "nudMartialArtsRating").Value = 1;
+					}
+					else
+						ClickAddAdvantage(form);
+				}, dialog => false, character =>
+				{
+					character.IgnoreRules = false;
+					AddMartialArt(character, 2, "Boxing");
+					SetAdvantages(character, character.MartialArts.Single(), 2);
+				}).DialogTexts;
+			}
+		}
+
 		// Ignored rules do not help a complex form that takes no options at all.
 		[Theory]
 		[InlineData(TechnomancerInCreation, "2", 1, false, null)]
