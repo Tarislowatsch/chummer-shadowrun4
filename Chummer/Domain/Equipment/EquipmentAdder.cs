@@ -86,17 +86,31 @@ namespace Chummer
 		/// <param name="lstWeapons">Receives the Weapons the character got with the pieces.</param>
 		public IReadOnlyList<Cyberware> AddSuite(string strName, Improvement.ImprovementSource objSource, List<Weapon> lstWeapons)
 		{
-			string strType = objSource == Improvement.ImprovementSource.Bioware ? "bioware" : "cyberware";
-			XmlNode objXmlSuite = CatalogLookup.Find(strType + ".xml", "suites/suite", strName);
-			Grade objGrade = new Cyberware(_objCharacter).ConvertToCyberwareGrade(objXmlSuite["grade"].InnerText, objSource);
-
-			List<Cyberware> lstPieces = CreateSuitePieces(objXmlSuite, strType, objGrade, objSource, lstWeapons);
+			List<Cyberware> lstPieces = CreateSuite(strName, objSource, lstWeapons, true);
 			_objCharacter.Cyberware.AddRange(lstPieces);
 			_objCharacter.Weapons.AddRange(lstWeapons);
 			return lstPieces;
 		}
 
-		private List<Cyberware> CreateSuitePieces(XmlNode objXmlParent, string strType, Grade objGrade, Improvement.ImprovementSource objSource, List<Weapon> lstWeapons)
+		/// <summary>
+		/// The listed pieces of a Suite, without their bonuses and built-in parts. The character does not get them.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="objSource">Whether it is a Cyberware or a Bioware Suite.</param>
+		public IReadOnlyList<Cyberware> PreviewSuite(string strName, Improvement.ImprovementSource objSource)
+		{
+			return CreateSuite(strName, objSource, new List<Weapon>(), false);
+		}
+
+		private List<Cyberware> CreateSuite(string strName, Improvement.ImprovementSource objSource, List<Weapon> lstWeapons, bool blnComplete)
+		{
+			string strType = objSource == Improvement.ImprovementSource.Bioware ? "bioware" : "cyberware";
+			XmlNode objXmlSuite = CatalogLookup.Find(strType + ".xml", "suites/suite", strName);
+			Grade objGrade = new Cyberware(_objCharacter).ConvertToCyberwareGrade(objXmlSuite["grade"].InnerText, objSource);
+			return CreateSuitePieces(objXmlSuite, strType, objGrade, objSource, lstWeapons, blnComplete, null);
+		}
+
+		private List<Cyberware> CreateSuitePieces(XmlNode objXmlParent, string strType, Grade objGrade, Improvement.ImprovementSource objSource, List<Weapon> lstWeapons, bool blnComplete, Cyberware objParent)
 		{
 			List<Cyberware> lstPieces = new List<Cyberware>();
 			foreach (XmlNode objXmlItem in objXmlParent.SelectNodes(strType + "s/" + strType))
@@ -106,10 +120,11 @@ namespace Chummer
 				string strForced = objXmlItem["name"].GetAttribute("select");
 
 				Cyberware objPiece = new Cyberware(_objCharacter);
-				objPiece.Create(objXmlPiece, _objCharacter, objGrade, objSource, intRating, lstWeapons, true, true, strForced);
+				objPiece.Create(objXmlPiece, _objCharacter, objGrade, objSource, intRating, lstWeapons, blnComplete, blnComplete, strForced);
 				objPiece.KeepWithoutChoice();
 				objPiece.Suite = true;
-				objPiece.Children.AddRange(CreateSuitePieces(objXmlItem, strType, objGrade, objSource, lstWeapons));
+				objPiece.Parent = objParent;
+				objPiece.Children.AddRange(CreateSuitePieces(objXmlItem, strType, objGrade, objSource, lstWeapons, blnComplete, objPiece));
 				lstPieces.Add(objPiece);
 			}
 			return lstPieces;

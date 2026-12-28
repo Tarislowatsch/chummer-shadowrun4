@@ -132,9 +132,7 @@ namespace Chummer
 		public TreeNode BuildCyberwareTree(Cyberware objCyberware, TreeNode objParentNode, ContextMenuStrip objMenu, ContextMenuStrip objGearMenu)
 		{
 			TreeNode objNode = AddBelow(objParentNode, NewNode(objCyberware.DisplayName, objCyberware.InternalId, objCyberware.Notes, objMenu));
-			// Built into its parent.
-			if (objCyberware.Notes == "" && objCyberware.Capacity == "[*]")
-				objNode.ForeColor = SystemColors.GrayText;
+			ShowNotes(objCyberware, objNode);
 
 			foreach (Cyberware objChild in objCyberware.Children)
 				BuildCyberwareTree(objChild, objNode, objMenu, objGearMenu);
@@ -143,6 +141,18 @@ namespace Chummer
 				CreateGearTreeNode(objGear, objNode, objGearMenu);
 
 			return objNode;
+		}
+
+		/// <summary>
+		/// Show the notes of a piece of Cyberware in the tool tip and the colour of its Node.
+		/// </summary>
+		public void ShowNotes(Cyberware objCyberware, TreeNode objNode)
+		{
+			objNode.ToolTipText = objCyberware.Notes;
+			if (objCyberware.Notes != "")
+				objNode.ForeColor = Color.SaddleBrown;
+			else
+				objNode.ForeColor = objCyberware.IsBuiltIn ? SystemColors.GrayText : Color.Empty;
 		}
 
 		/// <summary>
@@ -701,7 +711,7 @@ namespace Chummer
 			{
 				objSelected.Children.Add(objCyberware);
 				objCyberware.Parent = objSelected;
-				return BuildCyberwareTree(objCyberware, treCyberware.SelectedNode, objCyberware.SourceType == Improvement.ImprovementSource.Bioware ? cmsBioware : cmsCyberware, cmsCyberwareGear);
+				return ShowCyberware(objCyberware, treCyberware.SelectedNode, cmsCyberware, cmsBioware, cmsCyberwareGear);
 			}
 
 			_objCharacter.Cyberware.Add(objCyberware);
@@ -744,9 +754,14 @@ namespace Chummer
 		/// <param name="cmsCyberwareGear">ContextMenuStrip for Gear Nodes.</param>
 		public TreeNode ShowCyberware(Cyberware objCyberware, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear)
 		{
-			return objCyberware.SourceType == Improvement.ImprovementSource.Bioware
-				? BuildCyberwareTree(objCyberware, treCyberware.Nodes[1], cmsBioware, cmsCyberwareGear)
-				: BuildCyberwareTree(objCyberware, treCyberware.Nodes[0], cmsCyberware, cmsCyberwareGear);
+			TreeNode objRoot = treCyberware.Nodes[objCyberware.SourceType == Improvement.ImprovementSource.Bioware ? 1 : 0];
+			return ShowCyberware(objCyberware, objRoot, cmsCyberware, cmsBioware, cmsCyberwareGear);
+		}
+
+		private TreeNode ShowCyberware(Cyberware objCyberware, TreeNode objParentNode, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear)
+		{
+			ContextMenuStrip cmsMenu = objCyberware.SourceType == Improvement.ImprovementSource.Bioware ? cmsBioware : cmsCyberware;
+			return BuildCyberwareTree(objCyberware, objParentNode, cmsMenu, cmsCyberwareGear);
 		}
 
 		/// <summary>

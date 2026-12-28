@@ -1,9 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
-using System.Xml.XPath;
 
 namespace Chummer
 {
@@ -14,14 +12,13 @@ namespace Chummer
 		private Improvement.ImprovementSource _objSource = Improvement.ImprovementSource.Cyberware;
 		private string _strType = "cyberware";
 		private Character _objCharacter;
+		private readonly EquipmentAdder _objAdder;
 		private int _intCost = 0;
-
-		List<Cyberware> _lstCyberware = new List<Cyberware>();
 
 		private XmlDocument _objXmlDocument = new XmlDocument();
 
 		#region Control events
-		public frmSelectCyberwareSuite(Improvement.ImprovementSource objSource, Character objCharacter)
+		public frmSelectCyberwareSuite(Improvement.ImprovementSource objSource, Character objCharacter, EquipmentAdder objAdder)
 		{
 			InitializeComponent();
 			_objSource = objSource;
@@ -37,6 +34,7 @@ namespace Chummer
 			}
 
 			_objCharacter = objCharacter;
+			_objAdder = objAdder;
 		}
 
 		private void cmdOK_Click(object sender, EventArgs e)
@@ -79,23 +77,15 @@ namespace Chummer
 			if (lstCyberware.Text == "")
 				return;
 
-			_lstCyberware.Clear();
-
 			XmlNode objXmlSuite = _objXmlDocument.SelectSingleNode("/chummer/suites/suite[name = " + XPathLiteral.Of(lstCyberware.Text) + "]");
 			lblGrade.Text = objXmlSuite["grade"].InnerText;
 
 			decimal decTotalESS = 0.0m;
 			int intTotalCost = 0;
 
-			// Retrieve the information for the selected Grade.
-			XmlNode objXmlGrade = _objXmlDocument.SelectSingleNode("/chummer/grades/grade[name = \"" + CyberwareGradeName(objXmlSuite["grade"].InnerText) + "\"]");
-
-			XPathNavigator nav = _objXmlDocument.CreateNavigator();
 			lblCyberware.Text = "";
 
-			Grade objGrade = new Cyberware(_objCharacter).ConvertToCyberwareGrade(objXmlGrade["name"].InnerText, _objSource);
-			ParseNode(objXmlSuite, objGrade, null);
-			foreach (Cyberware objCyberware in _lstCyberware)
+			foreach (Cyberware objCyberware in _objAdder.PreviewSuite(lstCyberware.Text, _objSource))
 			{
 				WriteList(objCyberware, 0);
 				intTotalCost += objCyberware.TotalCost;
@@ -151,78 +141,6 @@ namespace Chummer
 		{
 			_strSelectedSuite = lstCyberware.Text;
 			this.DialogResult = DialogResult.OK;
-		}
-
-		/// <summary>
-		/// Convert the grade string found in the file to the name of the Grade found in the Cyberware.xml file.
-		/// </summary>
-		/// <param name="strValue">Grade from the Cyberware Suite.</param>
-		private string CyberwareGradeName(string strValue)
-		{
-			switch (strValue)
-			{
-				case "Alphaware":
-					return "Alphaware";
-				case "Betaware":
-					return "Betaware";
-				case "Deltaware":
-					return "Deltaware";
-				case "Standard (Second-Hand)":
-				case "StandardSecondHand":
-					return "Standard (Second-Hand)";
-				case "Alphaware (Second-Hand)":
-				case "AlphawareSecondHand":
-					return "Alphaware (Second-Hand)";
-				case "StandardAdapsin":
-					return "Standard (Adapsin)";
-				case "AlphawareAdapsin":
-					return "Alphaware (Adapsin)";
-				case "BetawareAdapsin":
-					return "Betaware (Adapsin)";
-				case "DeltawareAdapsin":
-					return "Deltaware (Adapsin)";
-				case "Standard (Second-Hand) (Adapsin)":
-				case "StandardSecondHandAdapsin":
-					return "Standard (Second-Hand) (Adapsin)";
-				case "Alphaware (Second-Hand) (Adapsin)":
-				case "AlphawareSecondHandAdapsin":
-					return "Alphaware (Second-Hand) (Adapsin)";
-				default:
-					return "Standard";
-			}
-		}
-
-		/// <summary>
-		/// Parse an XmlNode and create the Cyberware for it and its children, adding them to the list of Cyberware in the suite.
-		/// </summary>
-		/// <param name="objXmlSuite">XmlNode to parse.</param>
-		/// <param name="objGrade">Grade that the Cyberware should be created with.</param>
-		/// <param name="objParent">Parent that child items should be assigned to.</param>
-		private void ParseNode(XmlNode objXmlSuite, Grade objGrade, Cyberware objParent)
-		{
-			// Run through all of the items in the Suite list.
-			foreach (XmlNode objXmlItem in objXmlSuite.SelectNodes(_strType + "s/" + _strType))
-			{
-				int intRating = 0;
-				if (objXmlItem["rating"] != null)
-				{
-					intRating = Convert.ToInt32(objXmlItem["rating"].InnerText);
-				}
-
-				// Retrieve the information for the current piece of Cyberware and add it to the ESS and Cost totals.
-				XmlNode objXmlCyberware = _objXmlDocument.SelectSingleNode("/chummer/" + _strType + "s/" + _strType + "[name = \"" + objXmlItem["name"].InnerText + "\"]");
-
-				Cyberware objCyberware = new Cyberware(_objCharacter);
-				objCyberware.Create(objXmlCyberware, _objCharacter, objGrade, _objSource, intRating, new List<Weapon>(), false, false);
-				objCyberware.Suite = true;
-
-				if (objParent == null)
-					_lstCyberware.Add(objCyberware);
-				else
-					objParent.Children.Add(objCyberware);
-
-				ParseNode(objXmlItem, objGrade, objCyberware);
-			}
 		}
 
 		/// <summary>

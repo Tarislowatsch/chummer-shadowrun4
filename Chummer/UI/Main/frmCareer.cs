@@ -9938,16 +9938,7 @@ namespace Chummer
 						}
 					}
 
-					if (objCyberware.Notes != string.Empty)
-						treCyberware.SelectedNode.ForeColor = Color.SaddleBrown;
-					else
-					{
-						if (objCyberware.Capacity == "[*]")
-							treCyberware.SelectedNode.ForeColor = SystemColors.GrayText;
-						else
-							treCyberware.SelectedNode.ForeColor = SystemColors.WindowText;
-					}
-					treCyberware.SelectedNode.ToolTipText = objCyberware.Notes;
+					_objFunctions.ShowNotes(objCyberware, treCyberware.SelectedNode);
 				}
 			}
 			catch
@@ -20299,7 +20290,7 @@ namespace Chummer
 
 		private void AddCyberwareSuite(Improvement.ImprovementSource objSource)
 		{
-			frmSelectCyberwareSuite frmPickCyberwareSuite = new frmSelectCyberwareSuite(objSource, _objCharacter);
+			frmSelectCyberwareSuite frmPickCyberwareSuite = new frmSelectCyberwareSuite(objSource, _objCharacter, _objAdder);
 			frmPickCyberwareSuite.ShowDialog(this);
 
 			if (frmPickCyberwareSuite.DialogResult == DialogResult.Cancel)

@@ -33,7 +33,7 @@ namespace Chummer
 
 			Cyberware objCyberware = _objFunctions.FindCyberware(strId, _objCharacter.Cyberware);
 			if (objCyberware != null)
-				return IsBuiltIn(objCyberware) ? RemovalRefusal.BuiltInCyberware : RemovalRefusal.None;
+				return IsFixed(objCyberware) ? RemovalRefusal.BuiltInCyberware : RemovalRefusal.None;
 			if (_objCharacter.Vehicles.Any(objVehicle => objVehicle.Weapons.Any(objWeapon => objWeapon.InternalId == strId)))
 				return RemovalRefusal.VehicleGearWeapon;
 
@@ -290,9 +290,9 @@ namespace Chummer
 		}
 
 		// - in creation an ignored rule set lets it go, in career it never did
-		private bool IsBuiltIn(Cyberware objCyberware)
+		private bool IsFixed(Cyberware objCyberware)
 		{
-			return objCyberware.Capacity == "[*]" && objCyberware.Parent != null && objCyberware.Parent.Parent == null
+			return objCyberware.IsBuiltIn && objCyberware.Parent.Parent == null
 				&& (_objCharacter.Created || !_objCharacter.IgnoreRules);
 		}
 	}

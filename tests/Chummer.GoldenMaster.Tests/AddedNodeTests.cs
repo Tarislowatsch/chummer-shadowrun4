@@ -218,6 +218,69 @@ namespace Chummer.GoldenMaster.Tests
 				|| FormHost.Confirm<frmSelectSide>(dialog, () => { }), "treCyberware", "treVehicles");
 		}
 
+		// - an Image Link can also be bought alone: nothing holds it, so it is not grey
+		// - the first suite has one of its own, the second one only parts inside other parts
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void OnlyAPartInsideAnotherOneIsGrey(string fixture)
+		{
+			string suite = null, notes = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				Func<string, string[]> colours = name => FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treCyberware").Nodes)
+					.Where(node => node.Text == name).Select(node => node.Level + " " + node.ForeColor.Name).ToArray();
+				Action<string> note = text =>
+				{
+					notes = text;
+					FormHost.Click(form, "tsCyberwareNotes_Click");
+				};
+
+				suite = "Evo Aquanaut Basic";
+				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
+				string alone = character.Cyberware.Last(ware => ware.Name == "Image Link").InternalId;
+				Assert.Equal(new[] { "1 0" }, colours("Image Link"));
+
+				KarmaUndoTests.Pick(form, "treCyberware", alone);
+				note("mine");
+				Assert.Equal(new[] { "1 SaddleBrown" }, colours("Image Link"));
+				Assert.Equal("mine", KarmaUndoTests.Node(form, "treCyberware", alone).ToolTipText);
+				note("");
+				Assert.Equal(new[] { "1 0" }, colours("Image Link"));
+
+				suite = "Urban Kshatriya Alpha";
+				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
+				Cyberware eyes = character.Cyberware.Last(ware => ware.Name == "Cybereyes Basic System");
+				Assert.Contains("2 GrayText", colours("Image Link"));
+				KarmaUndoTests.Pick(form, "treCyberware", eyes.Children.First(ware => ware.Name == "Image Link").InternalId);
+				note("mine");
+				Assert.Contains("2 SaddleBrown", colours("Image Link"));
+				note("");
+				Assert.DoesNotContain("2 SaddleBrown", colours("Image Link"));
+				Assert.Contains("2 GrayText", colours("Image Link"));
+
+				// Removed from the eyes as well, not only from the tree.
+				KarmaUndoTests.Pick(form, "treCyberware", eyes.Children.Single(ware => ware.Name == "Flare Compensation").InternalId);
+				FormHost.Click(form, "cmdDeleteCyberware_Click");
+				Assert.Empty(colours("Flare Compensation"));
+				Assert.DoesNotContain(eyes.Children, ware => ware.Name == "Flare Compensation");
+			}, dialog => NuyenPurchaseTests.PickSuite(dialog, suite) || Annotate(dialog, () => notes) || Answer(dialog),
+				Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
+		}
+
+		// Closing this dialog accepts it.
+		private static bool Annotate(Form dialog, Func<string> notes)
+		{
+			if (!(dialog is frmNotes))
+				return false;
+			dialog.BeginInvoke((Action)(() =>
+			{
+				((frmNotes)dialog).Notes = notes();
+				dialog.Close();
+			}));
+			return true;
+		}
+
 		private static void PickPower(Form dialog, string name)
 		{
 			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = name == "Allergy" ? "Weakness" : "Mundane";
@@ -251,7 +314,12 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<neighborhood>Low</neighborhood><security>Low</security></lifestyle></lifestyles>";
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
-				{ "kit", form => ((frmCreate)form).AddPACKSKit() },
+				{ "kit", form =>
+				{
+					((frmCreate)form).AddPACKSKit();
+					Cyberware eyes = KarmaUndoTests.Of(form).Cyberware.Single(ware => ware.Name == "Cybereyes Basic System");
+					Assert.All(eyes.Children, part => Assert.Same(eyes, part.Parent));
+				} },
 			};
 
 			Dictionary<string, string> pinned = new Dictionary<string, string>

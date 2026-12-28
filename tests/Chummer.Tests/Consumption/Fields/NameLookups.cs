@@ -296,7 +296,6 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "XmlManager {objType.Name}/{objChild.Name}", 1 },
 				// cyberware or bioware
 				{ "frmSelectCyberware /chummer/{_strNode}s/{_strNode}", 4 },
-				{ "frmSelectCyberwareSuite /chummer/{_strType}s/{_strType}", 1 },
 				// metamagics/metamagic or echoes/echo
 				{ "frmSelectMetamagic /chummer/{_strRoot}/{_strNode}", 1 },
 				{ "frmSelectMetamagic /chummer/{strParent}/{strChild}", 2 },

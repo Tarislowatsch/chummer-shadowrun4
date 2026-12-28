@@ -945,6 +945,17 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether the piece came with the Cyberware that holds it. Such a piece can also be bought alone.
+		/// </summary>
+		public bool IsBuiltIn
+		{
+			get
+			{
+				return Capacity == "[*]" && Parent != null;
+			}
+		}
+
+		/// <summary>
 		/// Parent Cyberware.
 		/// </summary>
 		public Cyberware Parent

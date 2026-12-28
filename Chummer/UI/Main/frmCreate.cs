@@ -7674,16 +7674,7 @@ namespace Chummer
 						}
 					}
 
-					if (objCyberware.Notes != string.Empty)
-						treCyberware.SelectedNode.ForeColor = Color.SaddleBrown;
-					else
-					{
-						if (objCyberware.Capacity == "[*]")
-							treCyberware.SelectedNode.ForeColor = SystemColors.GrayText;
-						else
-							treCyberware.SelectedNode.ForeColor = SystemColors.WindowText;
-					}
-					treCyberware.SelectedNode.ToolTipText = objCyberware.Notes;
+					_objFunctions.ShowNotes(objCyberware, treCyberware.SelectedNode);
 				}
 			}
 			catch
@@ -16136,6 +16127,7 @@ namespace Chummer
 							XmlNode objXmlChildNode = objXmlCyberwareDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + objXmlChild["name"].InnerText + "\"]");
 							objChildCyberware.Create(objXmlChildNode, _objCharacter, objGrade, Improvement.ImprovementSource.Cyberware, intChildRating, objWeapons, true, blnCreateChildren);
 							objChildCyberware.KeepWithoutChoice();
+							objChildCyberware.Parent = objCyberware;
 							objCyberware.Children.Add(objChildCyberware);
 							TreeNode objChildNode = _objFunctions.BuildCyberwareTree(objChildCyberware, objNode, cmsCyberware, cmsCyberwareGear);
 
@@ -17619,7 +17611,7 @@ namespace Chummer
 
 		private void AddCyberwareSuite(Improvement.ImprovementSource objSource)
 		{
-			frmSelectCyberwareSuite frmPickCyberwareSuite = new frmSelectCyberwareSuite(objSource, _objCharacter);
+			frmSelectCyberwareSuite frmPickCyberwareSuite = new frmSelectCyberwareSuite(objSource, _objCharacter, _objAdder);
 			frmPickCyberwareSuite.ShowDialog(this);
 
 			if (frmPickCyberwareSuite.DialogResult == DialogResult.Cancel)
