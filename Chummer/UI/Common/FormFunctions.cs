@@ -276,8 +276,11 @@ namespace Chummer
 		/// <returns>Whether the item was removed.</returns>
 		public bool ShowRemoval(EquipmentRemoval objRemoval, TreeView treItems, TreeView treWeapons)
 		{
-			if (ShowRefusal(objRemoval.Refusal))
+			if (objRemoval.Refusal != RemovalRefusal.None)
+			{
+				ShowRefusal(objRemoval.Refusal);
 				return false;
+			}
 
 			TreeNode objNode = treItems.SelectedNode;
 			RemoveNodes(objRemoval.WeaponIds, treWeapons);

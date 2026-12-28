@@ -169,7 +169,7 @@ namespace Chummer
 			return objGear == null ? NothingSold() : Sell(funcRemove, strId, dblShare, strText + " " + objGear.DisplayNameShort, objGear.TotalCost);
 		}
 
-		private static EquipmentRemoval NothingSold(RemovalRefusal enmRefusal = RemovalRefusal.None)
+		private static EquipmentRemoval NothingSold(RemovalRefusal enmRefusal = RemovalRefusal.NotFound)
 		{
 			return new EquipmentRemoval(enmRefusal, new string[0]);
 		}
