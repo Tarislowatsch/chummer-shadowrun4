@@ -131,8 +131,7 @@ namespace Chummer
 		/// <returns>Node of the Cyberware.</returns>
 		public TreeNode BuildCyberwareTree(Cyberware objCyberware, TreeNode objParentNode, ContextMenuStrip objMenu, ContextMenuStrip objGearMenu)
 		{
-			TreeNode objNode = AddBelow(objParentNode, NewNode(objCyberware.DisplayName, objCyberware.InternalId, objCyberware.Notes, objMenu));
-			ShowNotes(objCyberware, objNode);
+			TreeNode objNode = AddBelow(objParentNode, NewNode(objCyberware.DisplayName, objCyberware.InternalId, objCyberware.Notes, objMenu, ColourWithoutNotes(objCyberware)));
 
 			foreach (Cyberware objChild in objCyberware.Children)
 				BuildCyberwareTree(objChild, objNode, objMenu, objGearMenu);
@@ -148,11 +147,18 @@ namespace Chummer
 		/// </summary>
 		public void ShowNotes(Cyberware objCyberware, TreeNode objNode)
 		{
-			objNode.ToolTipText = objCyberware.Notes;
-			if (objCyberware.Notes != "")
-				objNode.ForeColor = Color.SaddleBrown;
-			else
-				objNode.ForeColor = objCyberware.IsBuiltIn ? SystemColors.GrayText : Color.Empty;
+			ShowNotes(objNode, objCyberware.Notes, ColourWithoutNotes(objCyberware));
+		}
+
+		private static void ShowNotes(TreeNode objNode, string strNotes, Color objWithoutNotes)
+		{
+			objNode.ToolTipText = strNotes;
+			objNode.ForeColor = strNotes != "" ? Color.SaddleBrown : objWithoutNotes;
+		}
+
+		private static Color ColourWithoutNotes(Cyberware objCyberware)
+		{
+			return objCyberware.IsBuiltIn ? SystemColors.GrayText : Color.Empty;
 		}
 
 		/// <summary>
@@ -464,11 +470,10 @@ namespace Chummer
 			return AddBelow(treLifestyles.Nodes[0], NewNode(objLifestyle.DisplayName, objLifestyle.InternalId, objLifestyle.Notes, cmsMenu));
 		}
 
-		private static TreeNode NewNode(string strText, string strTag, string strNotes, ContextMenuStrip cmsMenu)
+		private static TreeNode NewNode(string strText, string strTag, string strNotes, ContextMenuStrip cmsMenu, Color objWithoutNotes = default(Color))
 		{
-			TreeNode objNode = new TreeNode(strText) { Tag = strTag, ToolTipText = strNotes, ContextMenuStrip = cmsMenu };
-			if (strNotes != "")
-				objNode.ForeColor = Color.SaddleBrown;
+			TreeNode objNode = new TreeNode(strText) { Tag = strTag, ContextMenuStrip = cmsMenu };
+			ShowNotes(objNode, strNotes, objWithoutNotes);
 			return objNode;
 		}
 
