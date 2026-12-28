@@ -79,8 +79,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => false, character =>
 			{
 				character.IgnoreRules = ignoreRules;
-				KarmaUndoTests.AddMartialArt(character, rating);
-				KarmaUndoTests.SetManeuvers(character, maneuvers);
+				KarmaUndoTests.AddMartialArtWithManeuvers(character, rating, maneuvers);
 			}, new[] { FormHost.IDYES, FormHost.IDOK });
 		}
 
@@ -149,8 +148,7 @@ namespace Chummer.GoldenMaster.Tests
 				case "Spell":
 					return Mark(character, Improvement.ImprovementSource.Spell, KarmaUndoTests.AddSpell(character).InternalId);
 				case "MartialArt":
-					KarmaUndoTests.AddMartialArt(character, 1);
-					character.MartialArtManeuvers.Clear();
+					KarmaUndoTests.AddMartialArtWithManeuvers(character, 1, 0);
 					MartialArtAdvantage advantage = new MartialArtAdvantage(character);
 					character.MartialArts.Single().Advantages.Add(advantage);
 					Mark(character, Improvement.ImprovementSource.MartialArtAdvantage, advantage.InternalId);

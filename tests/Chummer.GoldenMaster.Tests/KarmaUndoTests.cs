@@ -214,8 +214,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Undo(Magician, character =>
 			{
-				AddMartialArt(character, 1);
-				character.MartialArtManeuvers.Clear();
+				AddMartialArtWithManeuvers(character, 1, 0);
 			}, form =>
 			{
 				FormHost.Click(form, "cmdAddManeuver_Click");
@@ -566,13 +565,19 @@ namespace Chummer.GoldenMaster.Tests
 			return spell;
 		}
 
-		internal static void AddMartialArt(Character character, int rating)
+		internal static void AddMartialArt(Character character, int rating, string name = "Arnis De Mano")
 		{
 			MartialArt art = new MartialArt(character);
-			art.Create(Data("martialarts.xml", "/chummer/martialarts/martialart", "Arnis De Mano"), character);
+			art.Create(Data("martialarts.xml", "/chummer/martialarts/martialart", name), character);
 			art.Rating = rating;
 			character.MartialArts.Clear();
 			character.MartialArts.Add(art);
+		}
+
+		internal static void AddMartialArtWithManeuvers(Character character, int rating, int maneuvers)
+		{
+			AddMartialArt(character, rating);
+			SetManeuvers(character, maneuvers);
 		}
 
 		internal static void SetManeuvers(Character character, int count)
@@ -587,10 +592,10 @@ namespace Chummer.GoldenMaster.Tests
 			art.Advantages.AddRange(Enumerable.Range(0, count).Select(i => new MartialArtAdvantage(character)));
 		}
 
-		// To the art of AddMartialArt.
+		// To the art of AddMartialArt, always the first one.
 		internal static void ClickAddAdvantage(Form form)
 		{
-			Pick(form, "treMartialArts", "Arnis De Mano");
+			Pick(form, "treMartialArts", Of(form).MartialArts.First().Name);
 			FormHost.Click(form, "tsMartialArtsAddAdvantage_Click");
 		}
 

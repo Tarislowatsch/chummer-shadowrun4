@@ -343,11 +343,7 @@ namespace Chummer.GoldenMaster.Tests
 			new Purchase
 			{
 				Price = ManeuverRate,
-				Prepare = character =>
-				{
-					AddMartialArt(character, 1);
-					character.MartialArtManeuvers.Clear();
-				},
+				Prepare = character => AddMartialArtWithManeuvers(character, 1, 0),
 				Buy = form => FormHost.Click(form, "cmdAddManeuver_Click"),
 				Choose = dialog => Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch"),
 				Choice = new[] { "Title_SelectMartialArtManeuver" },

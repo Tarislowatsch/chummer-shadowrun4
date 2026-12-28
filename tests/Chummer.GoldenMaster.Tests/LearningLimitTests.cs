@@ -25,8 +25,7 @@ namespace Chummer.GoldenMaster.Tests
 			AssertAdding(Magician, form => FormHost.Click(form, "cmdAddManeuver_Click"), character =>
 			{
 				character.IgnoreRules = ignoreRules;
-				AddMartialArt(character, rating);
-				SetManeuvers(character, maneuvers);
+				AddMartialArtWithManeuvers(character, rating, maneuvers);
 			}, "Title_SelectMartialArtManeuver", refused ? "MartialArtManeuverLimit" : null, "MartialArtManeuverLimit");
 		}
 
