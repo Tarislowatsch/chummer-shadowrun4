@@ -8303,17 +8303,14 @@ namespace Chummer
 			// Create the Cyberware object.
 			Cyberware objCyberware = new Cyberware(_objCharacter);
 			List<Weapon> objWeapons = new List<Weapon>();
-			TreeNode objNode = new TreeNode();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
-			objCyberware.Create(objXmlCyberware, _objCharacter, frmPickCyberware.SelectedGrade, Improvement.ImprovementSource.Cyberware, frmPickCyberware.SelectedRating, objNode, objWeapons, objWeaponNodes, false);
+			objCyberware.Create(objXmlCyberware, _objCharacter, frmPickCyberware.SelectedGrade, Improvement.ImprovementSource.Cyberware, frmPickCyberware.SelectedRating, objWeapons, false);
 			if (objCyberware.InternalId == Guid.Empty.ToString())
 				return;
 
 			if (frmPickCyberware.FreeCost)
 				objCyberware.Cost = "0";
 
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			_objFunctions.BuildCyberwareTree(objCyberware, treVehicles.SelectedNode, null, null);
 			objMod.Cyberware.Add(objCyberware);
 
 			foreach (Weapon objWeapon in objWeapons)
@@ -8322,13 +8319,7 @@ namespace Chummer
 				objVehicle.Weapons.Add(objWeapon);
 			}
 
-			// Create the Weapon Node if one exists.
-			foreach (TreeNode objWeaponNode in objWeaponNodes)
-			{
-				objWeaponNode.ContextMenuStrip = cmsVehicleWeapon;
-				treVehicles.SelectedNode.Parent.Nodes.Add(objWeaponNode);
-				treVehicles.SelectedNode.Parent.Expand();
-			}
+			_objFunctions.ShowWeapons(objWeapons, treVehicles.SelectedNode.Parent, cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear);
 
 			UpdateCharacterInfo();
 
@@ -13615,9 +13606,6 @@ namespace Chummer
 		private bool PickCyberware(Improvement.ImprovementSource objSource = Improvement.ImprovementSource.Cyberware)
 		{
 			Cyberware objSelectedCyberware = new Cyberware(_objCharacter);
-			int intNode = 0;
-			if (objSource == Improvement.ImprovementSource.Bioware)
-				intNode = 1;
 
 			// Attempt to locate the selected piece of Cyberware.
 			try
@@ -13735,9 +13723,7 @@ namespace Chummer
 			// Create the Cyberware object.
 			Cyberware objCyberware = new Cyberware(_objCharacter);
 			List<Weapon> objWeapons = new List<Weapon>();
-			TreeNode objNode = new TreeNode();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
-			objCyberware.Create(objXmlCyberware, _objCharacter, frmPickCyberware.SelectedGrade, objSource, frmPickCyberware.SelectedRating, objNode, objWeapons, objWeaponNodes);
+			objCyberware.Create(objXmlCyberware, _objCharacter, frmPickCyberware.SelectedGrade, objSource, frmPickCyberware.SelectedRating, objWeapons);
 			if (objCyberware.InternalId == Guid.Empty.ToString())
 				return false;
 
@@ -13752,48 +13738,11 @@ namespace Chummer
 			if (frmPickCyberware.FreeCost)
 				objCyberware.Cost = "0";
 
-			try
-			{
-				if (treCyberware.SelectedNode.Level > 0)
-				{
-					treCyberware.SelectedNode.Nodes.Add(objNode);
-					treCyberware.SelectedNode.Expand();
-					objSelectedCyberware.Children.Add(objCyberware);
-					objCyberware.Parent = objSelectedCyberware;
-				}
-				else
-				{
-					treCyberware.Nodes[intNode].Nodes.Add(objNode);
-					treCyberware.Nodes[intNode].Expand();
-					_objCharacter.Cyberware.Add(objCyberware);
-				}
-			}
-			catch
-			{
-				treCyberware.Nodes[intNode].Nodes.Add(objNode);
-				treCyberware.Nodes[intNode].Expand();
-				_objCharacter.Cyberware.Add(objCyberware);
-			}
+			TreeNode objNode = _objFunctions.AddCyberware(objCyberware, objSelectedCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
+			_objFunctions.AddWeapons(objWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 
 			// Select the node that was just added.
 			_blnSkipRefresh = true;
-			if (objSource == Improvement.ImprovementSource.Cyberware)
-				objNode.ContextMenuStrip = cmsCyberware;
-			else if (objSource == Improvement.ImprovementSource.Bioware)
-				objNode.ContextMenuStrip = cmsBioware;
-			_blnSkipRefresh = true;
-
-			foreach (Weapon objWeapon in objWeapons)
-				_objCharacter.Weapons.Add(objWeapon);
-
-			// Create the Weapon Node if one exists.
-			foreach (TreeNode objWeaponNode in objWeaponNodes)
-			{
-				objWeaponNode.ContextMenuStrip = cmsWeapon;
-				treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-				treWeapons.Nodes[0].Expand();
-			}
-
 			_objFunctions.SortTree(treCyberware);
 			treCyberware.SelectedNode = objNode;
 			_blnSkipRefresh = true;
@@ -15436,62 +15385,6 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Create Cyberware from a Cyberware Suite.
-		/// </summary>
-		/// <param name="objXmlNode">XmlNode for the Cyberware to add.</param>
-		/// <param name="objGrade">CyberwareGrade to add the item as.</param>
-		/// <param name="intRating">Rating of the Cyberware.</param>
-		/// <param name="blnAddToCharacter">Whether or not the Cyberware should be added directly to the character.</param>
-		/// <param name="objParent">Parent Cyberware if the item is not being added directly to the character.</param>
-		private TreeNode CreateSuiteCyberware(XmlNode objXmlItem, XmlNode objXmlNode, Grade objGrade, int intRating, bool blnAddToCharacter, Improvement.ImprovementSource objSource, string strType, Cyberware objParent = null)
-		{
-			// Create the Cyberware object.
-			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
-			TreeNode objNode = new TreeNode();
-			Cyberware objCyberware = new Cyberware(_objCharacter);
-			string strForced = "";
-
-			if (objXmlItem["name"].Attributes["select"] != null)
-				strForced = objXmlItem["name"].Attributes["select"].InnerText;
-
-			objCyberware.Create(objXmlNode, _objCharacter, objGrade, objSource, intRating, objNode, objWeapons, objWeaponNodes, true, true, strForced);
-			objCyberware.KeepWithoutChoice(objNode);
-			objCyberware.Suite = true;
-
-			foreach (Weapon objWeapon in objWeapons)
-				_objCharacter.Weapons.Add(objWeapon);
-
-			foreach (TreeNode objWeaponNode in objWeaponNodes)
-			{
-				treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-				treWeapons.Nodes[0].Expand();
-			}
-
-			if (blnAddToCharacter)
-				_objCharacter.Cyberware.Add(objCyberware);
-			else
-				objParent.Children.Add(objCyberware);
-
-			foreach (XmlNode objXmlChild in objXmlItem.SelectNodes(strType + "s/" + strType))
-			{
-				XmlDocument objXmlDocument = XmlManager.Instance.Load(strType + ".xml");
-				XmlNode objXmlChildCyberware = objXmlDocument.SelectSingleNode("/chummer/" + strType + "s/" + strType + "[name = \"" + objXmlChild["name"].InnerText + "\"]");
-				TreeNode objChildNode = new TreeNode();
-				int intChildRating = 0;
-
-				if (objXmlChild["rating"] != null)
-					intChildRating = Convert.ToInt32(objXmlChild["rating"].InnerText);
-
-				objChildNode = CreateSuiteCyberware(objXmlChild, objXmlChildCyberware, objGrade, intChildRating, false, objSource, strType, objCyberware);
-				objNode.Nodes.Add(objChildNode);
-				objNode.Expand();
-			}
-
-			return objNode;
-		}
-
-		/// <summary>
 		/// Add a PACKS Kit to the character.
 		/// </summary>
 		public void AddPACKSKit()
@@ -16099,8 +15992,7 @@ namespace Chummer
 							objArmor.ArmorMods.Add(objMod);
 
 							// Add any Weapons created by the Mod.
-							_objCharacter.Weapons.AddRange(lstWeapons);
-							_objFunctions.ShowWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+							_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 						}
 					}
 
@@ -16217,8 +16109,6 @@ namespace Chummer
 					Application.DoEvents();
 
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
-					TreeNode objNode = new TreeNode();
 					Cyberware objCyberware = new Cyberware(_objCharacter);
 					Grade objGrade = objCyberware.ConvertToCyberwareGrade(objXmlCyberware["grade"].InnerText, Improvement.ImprovementSource.Cyberware);
 
@@ -16227,16 +16117,16 @@ namespace Chummer
 						intRating = Convert.ToInt32(objXmlCyberware["rating"].InnerText);
 
 					XmlNode objXmlCyberwareNode = objXmlCyberwareDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + objXmlCyberware["name"].InnerText + "\"]");
-					objCyberware.Create(objXmlCyberwareNode, _objCharacter, objGrade, Improvement.ImprovementSource.Cyberware, intRating, objNode, objWeapons, objWeaponNodes, true, blnCreateChildren);
-					objCyberware.KeepWithoutChoice(objNode);
+					objCyberware.Create(objXmlCyberwareNode, _objCharacter, objGrade, Improvement.ImprovementSource.Cyberware, intRating, objWeapons, true, blnCreateChildren);
+					objCyberware.KeepWithoutChoice();
 					_objCharacter.Cyberware.Add(objCyberware);
+					TreeNode objNode = _objFunctions.ShowCyberware(objCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
 
 					// Add any children.
 					if (objXmlCyberware["cyberwares"] != null)
 					{
 						foreach (XmlNode objXmlChild in objXmlCyberware.SelectNodes("cyberwares/cyberware"))
 						{
-							TreeNode objChildNode = new TreeNode();
 							Cyberware objChildCyberware = new Cyberware(_objCharacter);
 
 							int intChildRating = 0;
@@ -16244,36 +16134,21 @@ namespace Chummer
 								intChildRating = Convert.ToInt32(objXmlChild["rating"].InnerText);
 
 							XmlNode objXmlChildNode = objXmlCyberwareDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + objXmlChild["name"].InnerText + "\"]");
-							objChildCyberware.Create(objXmlChildNode, _objCharacter, objGrade, Improvement.ImprovementSource.Cyberware, intChildRating, objChildNode, objWeapons, objWeaponNodes, true, blnCreateChildren);
-							objChildCyberware.KeepWithoutChoice(objChildNode);
+							objChildCyberware.Create(objXmlChildNode, _objCharacter, objGrade, Improvement.ImprovementSource.Cyberware, intChildRating, objWeapons, true, blnCreateChildren);
+							objChildCyberware.KeepWithoutChoice();
 							objCyberware.Children.Add(objChildCyberware);
-							objChildNode.ContextMenuStrip = cmsCyberware;
+							TreeNode objChildNode = _objFunctions.BuildCyberwareTree(objChildCyberware, objNode, cmsCyberware, cmsCyberwareGear);
 
 							foreach (XmlNode objXmlGear in objXmlChild.SelectNodes("gears/gear"))
 								AddPACKSGear(objXmlGearDocument, objXmlGear, objChildNode, objChildCyberware, cmsCyberwareGear, blnCreateChildren);
-
-							objNode.Nodes.Add(objChildNode);
-							objNode.Expand();
 						}
 					}
 
 					foreach (XmlNode objXmlGear in objXmlCyberware.SelectNodes("gears/gear"))
 						AddPACKSGear(objXmlGearDocument, objXmlGear, objNode, objCyberware, cmsCyberwareGear, blnCreateChildren);
 
-					objNode.ContextMenuStrip = cmsCyberware;
-					treCyberware.Nodes[0].Nodes.Add(objNode);
-					treCyberware.Nodes[0].Expand();
-
 					// Add any Weapons created by the Gear.
-					foreach (Weapon objWeapon in objWeapons)
-						_objCharacter.Weapons.Add(objWeapon);
-
-					foreach (TreeNode objWeaponNode in objWeaponNodes)
-					{
-						objWeaponNode.ContextMenuStrip = cmsWeapon;
-						treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-						treWeapons.Nodes[0].Expand();
-					}
+					_objFunctions.AddWeapons(objWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 
 					Application.DoEvents();
 				}
@@ -16298,8 +16173,6 @@ namespace Chummer
 					Application.DoEvents();
 
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
-					TreeNode objNode = new TreeNode();
 					Cyberware objCyberware = new Cyberware(_objCharacter);
 					Grade objGrade = objCyberware.ConvertToCyberwareGrade(objXmlBioware["grade"].InnerText, Improvement.ImprovementSource.Bioware);
 
@@ -16308,24 +16181,13 @@ namespace Chummer
 						intRating = Convert.ToInt32(objXmlBioware["rating"].InnerText);
 
 					XmlNode objXmlBiowareNode = objXmlBiowareDocument.SelectSingleNode("/chummer/biowares/bioware[name = \"" + objXmlBioware["name"].InnerText + "\"]");
-					objCyberware.Create(objXmlBiowareNode, _objCharacter, objGrade, Improvement.ImprovementSource.Bioware, intRating, objNode, objWeapons, objWeaponNodes, true, blnCreateChildren);
-					objCyberware.KeepWithoutChoice(objNode);
+					objCyberware.Create(objXmlBiowareNode, _objCharacter, objGrade, Improvement.ImprovementSource.Bioware, intRating, objWeapons, true, blnCreateChildren);
+					objCyberware.KeepWithoutChoice();
 					_objCharacter.Cyberware.Add(objCyberware);
-
-					objNode.ContextMenuStrip = cmsBioware;
-					treCyberware.Nodes[1].Nodes.Add(objNode);
-					treCyberware.Nodes[1].Expand();
+					_objFunctions.ShowCyberware(objCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
 
 					// Add any Weapons created by the Gear.
-					foreach (Weapon objWeapon in objWeapons)
-						_objCharacter.Weapons.Add(objWeapon);
-
-					foreach (TreeNode objWeaponNode in objWeaponNodes)
-					{
-						objWeaponNode.ContextMenuStrip = cmsWeapon;
-						treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-						treWeapons.Nodes[0].Expand();
-					}
+					_objFunctions.AddWeapons(objWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 					
 					Application.DoEvents();
 				}
@@ -17763,41 +17625,7 @@ namespace Chummer
 			if (frmPickCyberwareSuite.DialogResult == DialogResult.Cancel)
 				return;
 
-			string strType = "";
-			int intParentNode = 0;
-			if (objSource == Improvement.ImprovementSource.Cyberware)
-			{
-				strType = "cyberware";
-				intParentNode = 0;
-			}
-			else
-			{
-				strType = "bioware";
-				intParentNode = 1;
-			}
-			XmlDocument objXmlDocument = XmlManager.Instance.Load(strType + ".xml");
-
-			XmlNode objXmlSuite = objXmlDocument.SelectSingleNode("/chummer/suites/suite[name = \"" + frmPickCyberwareSuite.SelectedSuite + "\"]");
-			Cyberware objTemp = new Cyberware(_objCharacter);
-			Grade objGrade = new Grade();
-			objGrade = objTemp.ConvertToCyberwareGrade(objXmlSuite["grade"].InnerText, objSource);
-
-			// Run through each of the items in the Suite and add them to the character.
-			foreach (XmlNode objXmlItem in objXmlSuite.SelectNodes(strType + "s/" + strType))
-			{
-				XmlNode objXmlCyberware = objXmlDocument.SelectSingleNode("/chummer/" + strType + "s/" + strType + "[name = \"" + objXmlItem["name"].InnerText + "\"]");
-				TreeNode objNode = new TreeNode();
-				int intRating = 0;
-
-				if (objXmlItem["rating"] != null)
-					intRating = Convert.ToInt32(objXmlItem["rating"].InnerText);
-
-				objNode = CreateSuiteCyberware(objXmlItem, objXmlCyberware, objGrade, intRating, true, objSource, strType, null);
-
-				objNode.Expand();
-				treCyberware.Nodes[intParentNode].Nodes.Add(objNode);
-				treCyberware.Nodes[intParentNode].Expand();
-			}
+			_objFunctions.AddSuite(_objAdder, frmPickCyberwareSuite.SelectedSuite, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
@@ -18041,23 +17869,8 @@ namespace Chummer
 		/// </summary>
 		private void PopulateCyberwareList()
 		{
-			// Populate Cyberware.
 			foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-			{
-				if (objCyberware.SourceType == Improvement.ImprovementSource.Cyberware)
-				{
-					_objFunctions.BuildCyberwareTree(objCyberware, treCyberware.Nodes[0], cmsCyberware, cmsCyberwareGear);
-				}
-			}
-
-			// Populate Bioware.
-			foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-			{
-				if (objCyberware.SourceType == Improvement.ImprovementSource.Bioware)
-				{
-					_objFunctions.BuildCyberwareTree(objCyberware, treCyberware.Nodes[1], cmsBioware, cmsCyberwareGear);
-				}
-			}
+				_objFunctions.ShowCyberware(objCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
 		}
 
 		/// <summary>

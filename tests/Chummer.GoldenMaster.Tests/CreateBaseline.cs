@@ -265,7 +265,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static KeyValuePair<string, string>[] CreateCyberware(XmlNode node, Character character,
 			List<Weapon> weapons, Improvement.ImprovementSource source)
 		{
-			Cyberware cyberware = NewCyberware(node, character, source, new TreeNode(), weapons, new List<TreeNode>());
+			Cyberware cyberware = NewCyberware(node, character, source, weapons);
 			return new[]
 			{
 				Value("TotalCost", () => cyberware.TotalCost), Value("TotalAvail", () => cyberware.TotalAvail),
@@ -277,11 +277,11 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		internal static Cyberware NewCyberware(XmlNode node, Character character,
-			Improvement.ImprovementSource source, TreeNode treeNode, List<Weapon> weapons, List<TreeNode> weaponNodes)
+			Improvement.ImprovementSource source, List<Weapon> weapons)
 		{
 			Cyberware cyberware = new Cyberware(character);
 			cyberware.Create(node, character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), source,
-				LowestRating(node, anyRatingIsRated: true, readsMinRating: true), treeNode, weapons, weaponNodes);
+				LowestRating(node, anyRatingIsRated: true, readsMinRating: true), weapons);
 			return cyberware;
 		}
 

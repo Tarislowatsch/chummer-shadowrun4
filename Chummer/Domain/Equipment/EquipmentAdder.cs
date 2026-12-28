@@ -78,6 +78,43 @@ namespace Chummer
 			return Added(objMod, lstWeapons);
 		}
 
+		/// <summary>
+		/// Add all pieces of a Cyberware or Bioware Suite. Its price is up to the caller.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="objSource">Whether it is a Cyberware or a Bioware Suite.</param>
+		/// <param name="lstWeapons">Receives the Weapons the character got with the pieces.</param>
+		public IReadOnlyList<Cyberware> AddSuite(string strName, Improvement.ImprovementSource objSource, List<Weapon> lstWeapons)
+		{
+			string strType = objSource == Improvement.ImprovementSource.Bioware ? "bioware" : "cyberware";
+			XmlNode objXmlSuite = CatalogLookup.Find(strType + ".xml", "suites/suite", strName);
+			Grade objGrade = new Cyberware(_objCharacter).ConvertToCyberwareGrade(objXmlSuite["grade"].InnerText, objSource);
+
+			List<Cyberware> lstPieces = CreateSuitePieces(objXmlSuite, strType, objGrade, objSource, lstWeapons);
+			_objCharacter.Cyberware.AddRange(lstPieces);
+			_objCharacter.Weapons.AddRange(lstWeapons);
+			return lstPieces;
+		}
+
+		private List<Cyberware> CreateSuitePieces(XmlNode objXmlParent, string strType, Grade objGrade, Improvement.ImprovementSource objSource, List<Weapon> lstWeapons)
+		{
+			List<Cyberware> lstPieces = new List<Cyberware>();
+			foreach (XmlNode objXmlItem in objXmlParent.SelectNodes(strType + "s/" + strType))
+			{
+				XmlNode objXmlPiece = CatalogLookup.Find(strType + ".xml", strType + "s/" + strType, objXmlItem["name"].InnerText);
+				int intRating = objXmlItem["rating"] == null ? 0 : Convert.ToInt32(objXmlItem["rating"].InnerText);
+				string strForced = objXmlItem["name"].GetAttribute("select");
+
+				Cyberware objPiece = new Cyberware(_objCharacter);
+				objPiece.Create(objXmlPiece, _objCharacter, objGrade, objSource, intRating, lstWeapons, true, true, strForced);
+				objPiece.KeepWithoutChoice();
+				objPiece.Suite = true;
+				objPiece.Children.AddRange(CreateSuitePieces(objXmlItem, strType, objGrade, objSource, lstWeapons));
+				lstPieces.Add(objPiece);
+			}
+			return lstPieces;
+		}
+
 		private static bool IsCancelled(CatalogEntity objItem)
 		{
 			return objItem.InternalId == Guid.Empty.ToString();

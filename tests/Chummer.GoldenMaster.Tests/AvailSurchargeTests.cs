@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using Xunit;
 
@@ -183,7 +182,7 @@ namespace Chummer.GoldenMaster.Tests
 				modification.Create(XmlManager.Instance.Load("cyberware.xml")
 						.SelectSingleNode("/chummer/cyberwares/cyberware[name = '" + Modification + "']"),
 					character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), Improvement.ImprovementSource.Cyberware,
-					0, new TreeNode(), new List<Weapon>(), new List<TreeNode>());
+					0, new List<Weapon>());
 				return modification;
 			}
 		}

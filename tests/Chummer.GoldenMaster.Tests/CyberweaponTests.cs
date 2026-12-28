@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using Xunit;
 
@@ -104,7 +103,7 @@ namespace Chummer.GoldenMaster.Tests
 			Cyberware implant = new Cyberware(character);
 			List<Weapon> weapons = new List<Weapon>();
 			Grade grade = implant.ConvertToCyberwareGrade("Standard", Improvement.ImprovementSource.Cyberware);
-			implant.Create(node, character, grade, Improvement.ImprovementSource.Cyberware, 0, new TreeNode(), weapons, new List<TreeNode>(), false);
+			implant.Create(node, character, grade, Improvement.ImprovementSource.Cyberware, 0, weapons, false);
 			character.Cyberware.Add(implant);
 			character.Weapons.AddRange(weapons);
 			return implant;

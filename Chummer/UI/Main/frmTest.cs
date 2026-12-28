@@ -531,11 +531,8 @@ namespace Chummer
 				Application.DoEvents();
 				try
 				{
-					TreeNode objTempNode = new TreeNode();
 					Cyberware objTemp = new Cyberware(objCharacter);
-					List<Weapon> lstWeapons = new List<Weapon>();
-					List<TreeNode> lstNodes = new List<TreeNode>();
-					objTemp.Create(objXmlGear, objCharacter, GlobalOptions.CyberwareGrades.GetGrade("Standard"), objSource, 1, objTempNode, lstWeapons, lstNodes);
+					objTemp.Create(objXmlGear, objCharacter, GlobalOptions.CyberwareGrades.GetGrade("Standard"), objSource, 1, new List<Weapon>());
 					try
 					{
 						int objValue = objTemp.TotalCost;

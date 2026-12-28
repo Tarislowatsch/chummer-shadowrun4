@@ -114,7 +114,7 @@ namespace Chummer.Tests.Presentation
 				{ "CharacterOptions: MessageBoxButtons", 3 },
 				{ "CharacterOptions: MessageBoxIcon", 3 },
 				{ "Commlink: TreeNode", 15 },
-				{ "Cyberware: TreeNode", 6 },
+				{ "Cyberware: TreeNode", 1 },
 				{ "Gear: TreeNode", 23 },
 				{ "OperatingSystem: TreeNode", 5 },
 				{ "Quality: TreeNode", 4 },

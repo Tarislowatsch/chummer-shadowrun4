@@ -757,7 +757,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Same(joins ? stack : null, found);
 		}
 
-		private static bool PickSuite(Form dialog, string suite)
+		internal static bool PickSuite(Form dialog, string suite)
 		{
 			return FormHost.Confirm<frmSelectCyberwareSuite>(dialog,
 				() => FormHost.ControlField<ListBox>(dialog, "lstCyberware").SelectedItem = suite);

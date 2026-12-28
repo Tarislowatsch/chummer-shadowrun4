@@ -34,8 +34,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "armor", new Kind("armor", "Clothing", node =>
 				CreateBaseline.NewArmor(node, new Character()).Cost) },
 			{ "cyberware", new Kind("cyberware", "Fiberoptic Hair", node =>
-				CreateBaseline.NewCyberware(node, new Character(), Improvement.ImprovementSource.Cyberware, new TreeNode(),
-					new List<Weapon>(), new List<TreeNode>()).Cost) },
+				CreateBaseline.NewCyberware(node, new Character(), Improvement.ImprovementSource.Cyberware,
+					new List<Weapon>()).Cost) },
 			{ "gear", new Kind("gear", "Sim Recording", node => ProbeObjects.NewGear(new Character(), node).Cost) },
 			{ "vehicle mod", new Kind("vehicle-mods", "Generic Mod", node =>
 				CreateBaseline.NewVehicleMod(node, new Character(), new TreeNode()).Cost) },
