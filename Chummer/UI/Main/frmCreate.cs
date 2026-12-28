@@ -3481,10 +3481,7 @@ namespace Chummer
 						// Locate the Program that is selected in the tree.
 						TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-						if (objProgram.MaxRating == 0)
-							nudComplexFormRating.Maximum = _objCharacter.RES.TotalValue;
-						else
-							nudComplexFormRating.Maximum = Math.Min(objProgram.MaxRating, _objCharacter.RES.TotalValue);
+						nudComplexFormRating.Maximum = new CreationLimits(_objCharacter).RatingMaximum(objProgram);
 					}
 				}
 				catch
@@ -7320,19 +7317,8 @@ namespace Chummer
 			// Locate the Program that is selected in the tree.
 			TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-			if (objProgram.CalculatedCapacity == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotAddComplexFormOption"), LanguageManager.Instance.GetString("MessageTitle_CannotAddComplexFormOption"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!_objFunctions.ShowLimit(new CreationLimits(_objCharacter).ForNewOption(objProgram), objProgram.CalculatedCapacity.ToString()))
 				return;
-			}
-			else
-			{
-				if (objProgram.Options.Count >= objProgram.CalculatedCapacity && !_objCharacter.IgnoreRules)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_ConntAddComplexFormOptionLimit").Replace("{0}", objProgram.CalculatedCapacity.ToString()), LanguageManager.Instance.GetString("MessageTitle_CannotAddComplexFormOption"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
 
 			frmSelectProgramOption frmPickProgramOption = new frmSelectProgramOption(_objCharacter);
 			frmPickProgramOption.ProgramName = objProgram.Name;
@@ -11157,10 +11143,7 @@ namespace Chummer
 
 					_blnSkipRefresh = true;
 					nudComplexFormRating.Enabled = true;
-					if (objProgram.MaxRating == 0)
-						nudComplexFormRating.Maximum = _objCharacter.RES.TotalValue;
-					else
-						nudComplexFormRating.Maximum = Math.Min(objProgram.MaxRating, _objCharacter.RES.TotalValue);
+					nudComplexFormRating.Maximum = new CreationLimits(_objCharacter).RatingMaximum(objProgram);
 					nudComplexFormRating.Value = objProgram.Rating;
 					_blnSkipRefresh = false;
 					lblComplexFormSkill.Text = objProgram.DisplaySkill;
@@ -11947,14 +11930,10 @@ namespace Chummer
 				case CreationLimit.PositiveQualities:
 					ShowRule(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", objLimits.PositiveQualityMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"));
 					break;
-				case CreationLimit.MartialArtAdvantages:
-					ShowRule(LanguageManager.Instance.GetString("Message_MartialArtAdvantageLimit").Replace("{0}", strMartialArt), LanguageManager.Instance.GetString("MessageTitle_MartialArtAdvantageLimit"));
-					break;
-				case CreationLimit.MartialArtManeuvers:
-					ShowRule(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"));
-					break;
+				default:
+					return _objFunctions.ShowLimit(enmLimit, strMartialArt);
 			}
-			return enmLimit == CreationLimit.None;
+			return false;
 		}
 
 		private static void ShowRule(string strMessage, string strTitle)

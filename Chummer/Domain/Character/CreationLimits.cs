@@ -4,7 +4,7 @@ using System.Linq;
 namespace Chummer
 {
 	/// <summary>
-	/// The limits for a character in creation that hold while the user changes a value.
+	/// The limits that hold while the user changes a value, some of them also after creation.
 	/// </summary>
 	public sealed class CreationLimits
 	{
@@ -145,11 +145,11 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// The limit that keeps the character from learning another Maneuver.
+		/// The limit that keeps the character from learning another Maneuver, also after creation.
 		/// </summary>
 		public CreationLimit ForNewManeuver()
 		{
-			return !_objCharacter.IgnoreRules && _objCharacter.MartialArtManeuvers.Count >= ManeuverMaximum ? CreationLimit.MartialArtManeuvers : CreationLimit.None;
+			return AreManeuversLimited && _objCharacter.MartialArtManeuvers.Count >= ManeuverMaximum ? CreationLimit.MartialArtManeuvers : CreationLimit.None;
 		}
 
 		/// <summary>
@@ -157,18 +157,42 @@ namespace Chummer
 		/// </summary>
 		public CreationLimit ForLosingMartialArt()
 		{
-			// Only creation lets an ignored rule set give it up.
-			bool blnLimited = _objCharacter.Created || !_objCharacter.IgnoreRules;
-			return blnLimited && _objCharacter.MartialArtManeuvers.Count > ManeuverMaximum - ManeuversPerRating
+			return AreManeuversLimited && _objCharacter.MartialArtManeuvers.Count > ManeuverMaximum - ManeuversPerRating
 				? CreationLimit.MartialArtManeuvers : CreationLimit.None;
 		}
 
 		/// <summary>
-		/// The limit that keeps the character from learning another Advantage of a Martial Art.
+		/// The limit that keeps the character from learning another Advantage of a Martial Art, also after creation.
 		/// </summary>
 		public CreationLimit ForNewAdvantage(MartialArt objMartialArt)
 		{
 			return !_objCharacter.IgnoreRules && objMartialArt.Advantages.Count >= objMartialArt.Rating ? CreationLimit.MartialArtAdvantages : CreationLimit.None;
+		}
+
+		/// <summary>
+		/// The limit that keeps a Complex Form from getting another Option, also after creation.
+		/// </summary>
+		public CreationLimit ForNewOption(TechProgram objProgram)
+		{
+			int intCapacity = objProgram.CalculatedCapacity;
+			if (intCapacity == 0)
+				return CreationLimit.NoComplexFormOptions;
+			return !_objCharacter.IgnoreRules && objProgram.Options.Count >= intCapacity ? CreationLimit.ComplexFormCapacity : CreationLimit.None;
+		}
+
+		/// <summary>
+		/// The highest rating a Complex Form can have, also after creation.
+		/// </summary>
+		public int RatingMaximum(TechProgram objProgram)
+		{
+			int intResonance = _objCharacter.RES.TotalValue;
+			return objProgram.MaxRating == 0 ? intResonance : Math.Min(objProgram.MaxRating, intResonance);
+		}
+
+		// Only creation lets the user ignore this rule.
+		private bool AreManeuversLimited
+		{
+			get { return _objCharacter.Created || !_objCharacter.IgnoreRules; }
 		}
 
 		private int ManeuverMaximum
