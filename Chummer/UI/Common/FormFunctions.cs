@@ -232,6 +232,24 @@ namespace Chummer
 			}
 		}
 
+		/// <summary>
+		/// Tell the user why an item was not added, then let them pick again. A choice they cancelled ends it without a word.
+		/// </summary>
+		/// <param name="enmRefusal">Why the item was not added.</param>
+		/// <param name="blnAddAgain">Whether the user wants to add another item.</param>
+		/// <param name="actAddAgain">Starts adding another item.</param>
+		/// <returns>Whether it was refused.</returns>
+		public bool ShowRefusal(AdditionRefusal enmRefusal, bool blnAddAgain, Action actAddAgain)
+		{
+			if (enmRefusal == AdditionRefusal.CapacityReached)
+				ShowRefusal(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"));
+			if (enmRefusal == AdditionRefusal.NotEnoughNuyen)
+				ShowRefusal(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"));
+			if (blnAddAgain && enmRefusal != AdditionRefusal.None && enmRefusal != AdditionRefusal.ChoiceCancelled)
+				actAddAgain();
+			return enmRefusal != AdditionRefusal.None;
+		}
+
 		internal static void ShowRefusal(string strMessage, string strTitle)
 		{
 			MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -645,21 +663,18 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Give the character the Weapons that came with an item, and show them.
+		/// Show the Weapons the character got with an item.
 		/// </summary>
-		/// <param name="lstWeapons">Weapons the item created.</param>
+		/// <param name="lstWeapons">Weapons to show.</param>
 		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
 		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
 		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
 		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
 		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
-		public void AddWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		public void ShowWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
 		{
 			foreach (Weapon objWeapon in lstWeapons)
-			{
-				_objCharacter.Weapons.Add(objWeapon);
 				CreateWeaponTreeNode(objWeapon, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-			}
 		}
 
 		/// <summary>

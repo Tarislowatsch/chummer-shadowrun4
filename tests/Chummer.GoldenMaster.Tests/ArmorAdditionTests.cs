@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
@@ -25,16 +24,18 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | armor, no Nuyen",
-				"bonus ArmorMod Skill Running, bonus ArmorMod ArmorEncumbrancePenalty; clean; 'Not "
-				+ "Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
+				"; clean; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
 			},
 			{
 				"career | helmet with gear, no Nuyen",
-				"bonus Gear Smartlink (2); clean; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen "
-				+ "for this expense.] -> OK"
+				"; clean; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
 			},
 			{
 				"career | mod",
+				"mod Strength Upgrade, bonus ArmorMod Attribute STR, Nuyen 998500, entries 1; dirty"
+			},
+			{
+				"career | mod, armor not in the data",
 				"mod Strength Upgrade, bonus ArmorMod Attribute STR, Nuyen 998500, entries 1; dirty"
 			},
 			{
@@ -48,8 +49,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | mod, no room",
-				"bonus ArmorMod Skill Running, bonus ArmorMod ArmorEncumbrancePenalty; clean; 'Capacity "
-				+ "Reached' [OK] [This item has reached its Capacity limit.] -> OK"
+				"; clean; 'Capacity Reached' [OK] [This item has reached its Capacity limit.] -> OK"
 			},
 			{
 				"career | weapon mod",
@@ -75,22 +75,23 @@ namespace Chummer.GoldenMaster.Tests
 				+ "Smartlink, gear Custom Commlink, gear Firewall 4, gear Response 4, gear Signal 4, gear "
 				+ "System 4, gear Encrypt, bonus Gear Smartlink; dirty"
 			},
-			{ "creation | mod", "mod Strength Upgrade, bonus ArmorMod Attribute STR; clean" },
+			{ "creation | mod", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
+			{ "creation | mod, armor not in the data", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
 			{
 				"creation | mod, choice cancelled",
 				"; clean; 'Select a Value' [Cancel] [Enter a value for Feywear (Inspired).] [OK] -> "
 				+ "WM_CLOSE"
 			},
-			{ "creation | mod, no Nuyen", "mod Strength Upgrade, bonus ArmorMod Attribute STR; clean" },
+			{ "creation | mod, no Nuyen", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
 			{
 				"creation | mod, no room",
 				"mod Mobility Upgrade, bonus ArmorMod Skill Running, bonus ArmorMod "
-				+ "ArmorEncumbrancePenalty; clean"
+				+ "ArmorEncumbrancePenalty; dirty"
 			},
-			{ "creation | weapon mod", "mod Integrated Weapon: Light Pistol, weapon Light Pistol; clean" },
+			{ "creation | weapon mod", "mod Integrated Weapon: Light Pistol, weapon Light Pistol; dirty" },
 			{
 				"creation | weapon mod, no room",
-				"mod Integrated Weapon: Light Pistol, weapon Light Pistol; clean"
+				"mod Integrated Weapon: Light Pistol, weapon Light Pistol; dirty"
 			},
 		};
 
@@ -101,6 +102,7 @@ namespace Chummer.GoldenMaster.Tests
 			internal string Item;
 			internal int Nuyen;
 			internal bool Full;
+			internal bool UnknownArmor;
 			internal bool CancelsChoice;
 		}
 
@@ -113,6 +115,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mod", new Case { Item = "Strength Upgrade", Nuyen = 1000000 } },
 			{ "mod, no Nuyen", new Case { Item = "Strength Upgrade" } },
 			{ "mod, no room", new Case { Item = "Mobility Upgrade", Nuyen = 1000000, Full = true } },
+			{ "mod, armor not in the data", new Case { Item = "Strength Upgrade", Nuyen = 1000000, UnknownArmor = true } },
 			{ "weapon mod", new Case { Item = "Integrated Weapon: Light Pistol", Nuyen = 1000000 } },
 			{ "weapon mod, no room", new Case { Item = "Integrated Weapon: Light Pistol", Nuyen = 1000000, Full = true } },
 			{ "mod, choice cancelled", new Case { Item = "Feywear (Inspired)", Nuyen = 1000000, CancelsChoice = true } },
@@ -131,6 +134,17 @@ namespace Chummer.GoldenMaster.Tests
 				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
 		}
 
+		[Theory]
+		[InlineData("Victory: Globetrotter Camouflage Vest", "Test Category,Victory: Globetrotter Camouflage Vest,Victory Liners")]
+		[InlineData("Armor Jacket", "Test Category,Armor Jacket")]
+		[InlineData("Removed Custom Armor", "Test Category,Removed Custom Armor")]
+		public void ModCategoriesOfAnArmor(string name, string expected)
+		{
+			Armor armor = new Armor(new Character()) { Name = name, Category = "Test Category" };
+
+			Assert.Equal(expected, armor.AllowedModCategories);
+		}
+
 		private static string Add(string fixture, Case addition)
 		{
 			string added = null;
@@ -144,6 +158,8 @@ namespace Chummer.GoldenMaster.Tests
 					FormHost.Click(form, AddArmor);
 					if (addition.Full)
 						character.Armor.Last().ArmorCapacity = "1";
+					if (addition.UnknownArmor)
+						character.Armor.Last().Name = "Removed Custom Armor";
 				}
 				setUp = true;
 				character.Nuyen = addition.Nuyen;

@@ -8,6 +8,10 @@ Unreleased
 - the Street lifestyle given at the end of creation and the lifestyle of a new Cyberzombie have their context menu at once; it was missing until the character was opened again
 - the gear that comes with an armor and the parts of a weapon integrated into an armor have their context menu at once; it was missing until the character was opened again
 - in another language than English, adding a custom armor whose category is not in the data no longer crashes
+- in career mode, an armor that is not bought for lack of Nuyen no longer leaves the bonuses of its mods and gear on the character
+- in career mode, an armor mod that is refused for lack of capacity no longer leaves its bonus on the character
+- in creation, closing the character after adding an armor mod asks whether to save; the mod was lost without a question
+- adding a mod to an armor that is no longer in the data, such as a removed custom armor, no longer crashes
 - in creation, a martial art from a PACKS kit has its context menu at once; it was missing until the character was opened again
 - in creation, an advanced lifestyle from a PACKS kit can be selected and deleted at once; selecting it crashed until the character was opened again
 - in career mode, swapping a positive quality for a cheaper one is free; it paid out Karma

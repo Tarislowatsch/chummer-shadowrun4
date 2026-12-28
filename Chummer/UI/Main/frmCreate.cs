@@ -19,6 +19,7 @@ namespace Chummer
 		private CharacterOptions _objOptions;
 		private FormFunctions _objFunctions;
 		private readonly EquipmentRemover _objRemover;
+		private readonly EquipmentAdder _objAdder;
 		private readonly PrintWindow _objPrintWindow;
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
@@ -46,6 +47,7 @@ namespace Chummer
 			_objPrintWindow = new PrintWindow(_objCharacter);
 			_objImprovementManager = new ImprovementManager(_objCharacter);
 			_objRemover = new EquipmentRemover(_objCharacter, _objImprovementManager);
+			_objAdder = new EquipmentAdder(_objCharacter, _objRemover);
 			_objBuildPoints = new BuildPointCalculator(_objCharacter);
 			_objController = new MainController(_objCharacter);
 			InitializeComponent();
@@ -4534,19 +4536,11 @@ namespace Chummer
 			if (frmPickArmor.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Open the Armor XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("armor.xml");
-
-			XmlNode objXmlArmor = objXmlDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + frmPickArmor.SelectedArmor + "\"]");
-
-			Armor objArmor = new Armor(_objCharacter);
-			objArmor.Create(objXmlArmor);
-			if (objArmor.InternalId == Guid.Empty.ToString())
+			EquipmentAddition<Armor> objAddition = _objAdder.AddArmor(frmPickArmor.SelectedArmor, frmPickArmor.Markup, frmPickArmor.FreeCost);
+			if (_objFunctions.ShowRefusal(objAddition.Refusal, frmPickArmor.AddAgain, () => cmdAddArmor_Click(sender, e)))
 				return;
 
-			_objCharacter.Armor.Add(objArmor);
-
-			treArmor.SelectedNode = _objFunctions.CreateArmorTreeNode(objArmor, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
+			treArmor.SelectedNode = _objFunctions.CreateArmorTreeNode(objAddition.Item, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
 
 			UpdateCharacterInfo();
 
@@ -6289,46 +6283,28 @@ namespace Chummer
 			// Locate the Armor that is selected in the tree.
 			Armor objArmor = _objFunctions.FindArmor(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
 
-			// Open the Armor XML file and locate the selected Armor.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("armor.xml");
-
-			XmlNode objXmlArmor = objXmlDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + objArmor.Name + "\"]");
-
 			frmSelectArmorMod frmPickArmorMod = new frmSelectArmorMod(_objCharacter);
 			frmPickArmorMod.ArmorCost = objArmor.Cost;
-			frmPickArmorMod.AllowedCategories = objArmor.Category + "," + objArmor.Name;
+			frmPickArmorMod.AllowedCategories = objArmor.AllowedModCategories;
 			frmPickArmorMod.CapacityDisplayStyle = objArmor.CapacityDisplayStyle;
-			if (objXmlArmor.InnerXml.Contains("<addmodcategory>"))
-				frmPickArmorMod.AllowedCategories += "," + objXmlArmor["addmodcategory"].InnerText;
 
 			frmPickArmorMod.ShowDialog(this);
 
 			if (frmPickArmorMod.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Locate the selected piece.
-			objXmlArmor = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickArmorMod.SelectedArmorMod + "\"]");
-
-			ArmorMod objMod = new ArmorMod(_objCharacter);
-			List<Weapon> lstWeapons = new List<Weapon>();
-			int intRating = 0;
-			if (Convert.ToInt32(objXmlArmor["maxrating"].InnerText) > 1)
-				intRating = frmPickArmorMod.SelectedRating;
-			
-			objMod.Create(objXmlArmor, intRating, lstWeapons);
-			objMod.Parent = objArmor;
-			if (objMod.InternalId == Guid.Empty.ToString())
+			EquipmentAddition<ArmorMod> objAddition = _objAdder.AddArmorMod(objArmor, frmPickArmorMod.SelectedArmorMod, frmPickArmorMod.SelectedRating, frmPickArmorMod.Markup, frmPickArmorMod.FreeCost);
+			if (_objFunctions.ShowRefusal(objAddition.Refusal, frmPickArmorMod.AddAgain, () => tsAddArmorMod_Click(sender, e)))
 				return;
 
-			objArmor.ArmorMods.Add(objMod);
-
-			treArmor.SelectedNode = _objFunctions.CreateArmorModTreeNode(objMod, treArmor.SelectedNode, cmsArmorMod);
-
-			// Add any Weapons created by the Mod.
-			_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			treArmor.SelectedNode = _objFunctions.CreateArmorModTreeNode(objAddition.Item, treArmor.SelectedNode, cmsArmorMod);
+			_objFunctions.ShowWeapons(objAddition.Weapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 
 			UpdateCharacterInfo();
 			RefreshSelectedArmor();
+
+			_blnIsDirty = true;
+			UpdateWindowTitle();
 
 			if (frmPickArmorMod.AddAgain)
 				tsAddArmorMod_Click(sender, e);
@@ -16143,7 +16119,8 @@ namespace Chummer
 							objArmor.ArmorMods.Add(objMod);
 
 							// Add any Weapons created by the Mod.
-							_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+							_objCharacter.Weapons.AddRange(lstWeapons);
+							_objFunctions.ShowWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 						}
 					}
 
