@@ -101,32 +101,11 @@ namespace Chummer
 			_nodBonus = objXmlCyberware["bonus"];
 			_nodAllowGear = objXmlCyberware["allowgear"];
 			_objImprovementSource = objSource;
-			try
-			{
-				_intMaxRating = Convert.ToInt32(objXmlCyberware["rating"].InnerText);
-			}
-			catch
-			{
-				_intMaxRating = 0;
-			}
-			try
-			{
-				_intMinRating = Convert.ToInt32(objXmlCyberware["minrating"].InnerText);
-			}
-			catch
-			{
-				if (_intMaxRating > 0)
-					_intMinRating = 1;
-				else
-					_intMinRating = 0;
-			}
-			try
-			{
+			int.TryParse(objXmlCyberware["rating"]?.InnerText, out _intMaxRating);
+			if (!int.TryParse(objXmlCyberware["minrating"]?.InnerText, out _intMinRating))
+				_intMinRating = _intMaxRating > 0 ? 1 : 0;
+			if (objXmlCyberware["forcegrade"] != null)
 				_strForceGrade = objXmlCyberware["forcegrade"].InnerText;
-			}
-			catch
-			{
-			}
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -236,14 +215,7 @@ namespace Chummer
 					objSubsystem.Source = objXmlSubsystem["source"].InnerText;
 					objSubsystem.Page = objXmlSubsystem["page"].InnerText;
 					objSubsystem.Bonus = objXmlSubsystem["bonus"];
-					try
-					{
-						objSubsystem.MaxRating = Convert.ToInt32(objXmlCyberware["rating"].InnerText);
-					}
-					catch
-					{
-						objSubsystem.MaxRating = 0;
-					}
+					objSubsystem.MaxRating = _intMaxRating;
 
 					// If there are any bonuses, create the Improvements for them.
 					if (objXmlSubsystem["bonus"] != null)

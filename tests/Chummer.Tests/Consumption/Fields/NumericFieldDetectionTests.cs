@@ -207,6 +207,22 @@ namespace Chummer.Tests.Consumption.Fields
 					"}")));
 		}
 
+		// - a tolerant read turns a broken value into 0: the data check must still see the field
+		[Fact]
+		public void ATolerantConversionIsCollected()
+		{
+			Assert.Equal(new[] { "minrating:Int32", "rating:Int32" },
+				FieldsOf("Gear", ConvertedFieldsIn(
+					"public class Gear",
+					"{",
+					"	public void Create(XmlNode objXmlGear)",
+					"	{",
+					"		int.TryParse(objXmlGear[\"rating\"].InnerText, out _intMaxRating);",
+					"		int.TryParse(objXmlGear[\"minrating\"]?.InnerText, out _intMinRating);",
+					"	}",
+					"}")));
+		}
+
 		// - an unknown shape must stop the run, not shrink the field list
 		[Fact]
 		public void UnrecognisedConversionShapeThrows()
@@ -216,7 +232,7 @@ namespace Chummer.Tests.Consumption.Fields
 				"{",
 				"	public void Create(XmlNode objXmlGear)",
 				"	{",
-				"		int.TryParse(objXmlGear[\"rating\"].InnerText, out _intMaxRating);",
+				"		long.TryParse(objXmlGear[\"rating\"].InnerText, out _lngMaxRating);",
 				"	}",
 				"}"));
 		}
