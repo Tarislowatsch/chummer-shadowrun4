@@ -229,8 +229,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void SpellGoesBelowItsCategory()
 		{
 			string[] categories = { "Combat", "Detection", "Health", "Illusion", "Manipulation", "Geomancy Ritual" };
-			TreeView tree = new TreeView();
-			tree.Nodes.AddRange(categories.Select(category => NewGroup(category)).ToArray());
+			TreeView tree = NewTree(categories);
 
 			foreach (string category in categories.Reverse())
 				_functions.CreateSpellTreeNode(NewSpell("in " + category, category), tree, Menu("spell"));
@@ -266,8 +265,7 @@ namespace Chummer.GoldenMaster.Tests
 				"Advanced", "ARE Programs", "Autosoft", "Common Use", "Hacking", "Malware", "Sensor Software", "Skillsofts",
 				"Tactical AR Software",
 			};
-			TreeView tree = new TreeView();
-			tree.Nodes.AddRange(categories.Select(category => NewGroup(category)).ToArray());
+			TreeView tree = NewTree(categories);
 			TechProgram full = NewProgram("full", "Hacking", "1", "note");
 			full.Extra = "E";
 			full.Options.Add(Named(
@@ -488,9 +486,13 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static TreeView NewTree()
 		{
+			return NewTree("root", "Locker");
+		}
+
+		private static TreeView NewTree(params string[] groups)
+		{
 			TreeView tree = new TreeView();
-			tree.Nodes.Add(NewGroup("root"));
-			tree.Nodes.Add(NewGroup("Locker"));
+			tree.Nodes.AddRange(groups.Select(group => NewGroup(group)).ToArray());
 			return tree;
 		}
 

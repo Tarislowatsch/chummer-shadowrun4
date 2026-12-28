@@ -105,7 +105,11 @@ namespace Chummer.GoldenMaster.Tests
 				{ "rated power", form => addPower(form, "Armor (Ballistic)") },
 				{ "weakness", form => addPower(form, "Allergy") },
 				{ "infected", form => FormHost.Click(form, "cmdAddQuality_Click") },
-				{ "free sprite", form => FormHost.Click(form, "mnuSpecialConvertToFreeSprite_Click") },
+				{ "free sprite", form =>
+				{
+					FormHost.Click(form, "mnuSpecialConvertToFreeSprite_Click");
+					Assert.False(KarmaUndoTests.Of(form).CritterPowers.Single(entry => entry.Name == "Denial").CountTowardsLimit);
+				} },
 			};
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{

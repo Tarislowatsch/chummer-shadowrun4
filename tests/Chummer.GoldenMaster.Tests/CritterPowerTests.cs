@@ -64,16 +64,18 @@ namespace Chummer.GoldenMaster.Tests
 			"Animal Control, Astral Form, Enhanced Senses (Smell, Thermographic Vision), Hive Mind, Inhabitation, Movement, "
 				+ "Sapience, Search, Allergy (insecticides, Severe), Evanescence, Pestilence, Immunity (Disease)", "")]
 		[InlineData("Entropic Sprites", "Blight Sprite", "None", "", "Datavore, Resonance Drain",
-			"Attack (Rating 1) + Shredder, Corrupt (Rating 1), Edit (Rating 1), Exploit (Rating 1)")]
+			"Attack (Rating 6) + Shredder, Corrupt (Rating 6), Edit (Rating 6), Exploit (Rating 6)")]
 		[InlineData("Spirits", "Spirit of Air", "None", "chkBloodSpirit",
 			"Accident, Astral Form, Concealment, Confusion, Engulf, Materialization, Movement, Sapience, Search, Energy Drain, Fear, "
-				+ "Natural Weapon (DV 1P, AP 0), Evanescence", "")]
+				+ "Natural Weapon (DV 6P, AP 0), Evanescence", "")]
 		[InlineData("Insect Spirits", "Soldier Spirit", "None", "chkBloodSpirit",
 			"Animal Control, Astral Form, Fear, Hive Mind, Inhabitation, Natural Weapon (DV Force+2P, AP -1), Sapience, "
-				+ "Allergy (Insecticides, Light), Evanescence, Energy Drain, Natural Weapon (DV 1P, AP 0)", "")]
+				+ "Allergy (Insecticides, Light), Evanescence, Energy Drain, Natural Weapon (DV 6P, AP 0)", "")]
 		[InlineData("Shadow Spirits", "Nightmare", "None", "chkBloodSpirit",
 			"Astral Form, Banishing Resistance, Influence, Energy Drain, Magical Guard, Materialization, Sapience, Spirit Pact, "
-				+ "Engulf, Fear, Mind Link, Shadow Cloak, Natural Weapon (DV 1P, AP 0), Evanescence", "")]
+				+ "Engulf, Fear, Mind Link, Shadow Cloak, Natural Weapon (DV 6P, AP 0), Evanescence", "")]
+		[InlineData("Protosapients", "Cyberwerewolf", "None", "", "",
+			"Analyze (Rating 6), Armor (Rating 6), Attack (Rating 8), Cascading (Rating 3), Homeground (Rating 6) (Home), Medic (Rating 3)")]
 		[InlineData("Mundane Critters", "Rabbit", "None", "", "Fragile (2)", "")]
 		[InlineData("Spirits", "Spirit of Air", "None", "chkPossessionBased",
 			"Accident, Astral Form, Concealment, Confusion, Engulf, Movement, Sapience, Search, Possession", "")]
@@ -84,6 +86,8 @@ namespace Chummer.GoldenMaster.Tests
 
 			FormHost.Result result = MetatypeForm.Choose(character, "critters.xml", category, metatype, metavariant, form =>
 			{
+				// Above 1: the lowest rating of a complex form is 1 as well.
+				FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = 6;
 				if (option != "")
 					FormHost.ControlField<CheckBox>(form, option).Checked = true;
 			});
