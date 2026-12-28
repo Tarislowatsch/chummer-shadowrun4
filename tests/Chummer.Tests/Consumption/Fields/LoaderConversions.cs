@@ -107,8 +107,11 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "objXmlMetavariant", new Root(Critters, "metavariants/metavariant") },
 			};
 
-		private static readonly IReadOnlyDictionary<string, Root> QualityRoots =
-			new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlQuality", new Root(Qualities, "") } };
+		private static Scope GrantedPowers(Corpus corpus, string prefix)
+		{
+			return new Scope("CritterPower", "AddGranted",
+				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlOwner", new Root(corpus, prefix) } });
+		}
 
 		// - read off the code by hand: the loop guard finds a missing loader only by its loops
 		// - one reading only root fields, like objSelected["bodmin"], stays invisible
@@ -119,8 +122,12 @@ namespace Chummer.Tests.Consumption.Fields
 			new Scope("frmTest", null, CritterRoots),
 			new Scope("frmCareer", "mnuSpecialPossessInanimate_Click",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objSelected", new Root(Vessels, "") } }),
-			new Scope("frmCareer", "cmdAddQuality_Click", QualityRoots),
-			new Scope("frmCreate", "cmdAddQuality_Click", QualityRoots),
+
+			// - one scope per kind of node its callers pass
+			GrantedPowers(Critters, ""),
+			GrantedPowers(Critters, "metavariants/metavariant"),
+			GrantedPowers(Vessels, ""),
+			GrantedPowers(Qualities, ""),
 			new Scope("frmCreate", "AddPACKSKit",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlKit", new Root(Kits, "") } },
 				foreign: new[] { "objXmlPowerNode" }),

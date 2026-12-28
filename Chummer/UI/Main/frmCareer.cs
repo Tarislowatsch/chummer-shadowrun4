@@ -2621,25 +2621,7 @@ namespace Chummer
 				objMerge.Movement = objSelected["movement"].InnerText;
 
 			// Add any additional Critter Powers the Vessel grants.
-			if (objSelected["powers"] != null)
-			{
-				XmlDocument objXmlPowerDoc = XmlManager.Instance.Load("critterpowers.xml");
-				foreach (XmlNode objXmlPower in objSelected.SelectNodes("powers/power"))
-				{
-					XmlNode objXmlCritterPower = objXmlPowerDoc.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-					CritterPower objPower = new CritterPower(objMerge);
-					string strSelect = "";
-					int intRating = 0;
-					if (objXmlPower.Attributes["select"] != null)
-						strSelect = objXmlPower.Attributes["select"].InnerText;
-					if (objXmlPower.Attributes["rating"] != null)
-						intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
-
-					objPower.Create(objXmlCritterPower, objMerge, intRating, strSelect);
-
-					objMerge.CritterPowers.Add(objPower);
-				}
-			}
+			CritterPower.AddGranted(objMerge, objSelected);
 
 			// Give the Critter the Immunity to Normal Weapons Power if they don't already have it.
 			CritterPower.AddIfMissing(objMerge, "Immunity", "Normal Weapons");
@@ -3250,15 +3232,8 @@ namespace Chummer
 
 		private void mnuSpecialConvertToFreeSprite_Click(object sender, EventArgs e)
 		{
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
-			XmlNode objXmlPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Denial\"]");
-			CritterPower objPower = new CritterPower(_objCharacter);
-			objPower.Create(objXmlPower, _objCharacter);
+			CritterPower objPower = CritterPower.Add(_objCharacter, "Denial");
 			objPower.CountTowardsLimit = false;
-			if (objPower.InternalId == Guid.Empty.ToString())
-				return;
-
-			_objCharacter.CritterPowers.Add(objPower);
 			_objFunctions.CreateCritterPowerTreeNode(objPower, treCritterPowers, cmsCritterPowers);
 
 			_objCharacter.MetatypeCategory = "Free Sprite";
@@ -6266,26 +6241,8 @@ namespace Chummer
 				}
 
 				// Add any Critter Powers that are gained through the Quality (Infected).
-				if (objXmlQuality.SelectNodes("powers/power").Count > 0)
-				{
-					objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
-					foreach (XmlNode objXmlPower in objXmlQuality.SelectNodes("powers/power"))
-					{
-						XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-						CritterPower objPower = new CritterPower(_objCharacter);
-						string strForcedValue = "";
-						int intRating = 0;
-
-						if (objXmlPower.Attributes["rating"] != null)
-							intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
-						if (objXmlPower.Attributes["select"] != null)
-							strForcedValue = objXmlPower.Attributes["select"].InnerText;
-
-						objPower.Create(objXmlCritterPower, _objCharacter, intRating, strForcedValue);
-						_objCharacter.CritterPowers.Add(objPower);
-						_objFunctions.CreateCritterPowerTreeNode(objPower, treCritterPowers, cmsCritterPowers);
-					}
-				}
+				foreach (CritterPower objPower in CritterPower.AddGranted(_objCharacter, objXmlQuality))
+					_objFunctions.CreateCritterPowerTreeNode(objPower, treCritterPowers, cmsCritterPowers);
 			}
 			else
 			{

@@ -683,24 +683,7 @@ namespace Chummer
 
 			// Add any Critter Powers the Metatype/Critter should have.
 			XmlNode objXmlCritter = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + objCharacter.Metatype + "\"]");
-
-			objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
-			foreach (XmlNode objXmlPower in objXmlCritter.SelectNodes("powers/power"))
-			{
-				XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-				CritterPower objPower = new CritterPower(objCharacter);
-				string strForcedValue = "";
-				int intRating = 0;
-
-				if (objXmlPower.Attributes["rating"] != null)
-					intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
-				if (objXmlPower.Attributes["select"] != null)
-					strForcedValue = objXmlPower.Attributes["select"].InnerText;
-
-				objPower.Create(objXmlCritterPower, objCharacter, intRating, strForcedValue);
-				objPower.KeepWithoutChoice();
-				objCharacter.CritterPowers.Add(objPower);
-			}
+			CritterPower.AddGranted(objCharacter, objXmlCritter);
 
 			// Set the Skill Ratings for the Critter.
 			foreach (XmlNode objXmlSkill in objXmlCritter.SelectNodes("skills/skill"))

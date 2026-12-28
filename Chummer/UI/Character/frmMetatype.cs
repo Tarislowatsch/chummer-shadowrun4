@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
@@ -636,116 +637,19 @@ namespace Chummer
 				// Add any Critter Powers the Metatype/Critter should have.
 				XmlNode objXmlCritter = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
 
-				objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
-				foreach (XmlNode objXmlPower in objXmlCritter.SelectNodes("powers/power"))
-				{
-					XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-					CritterPower objPower = new CritterPower(_objCharacter);
-					string strForcedValue = "";
-					int intRating = 0;
-
-					if (objXmlPower.Attributes["rating"] != null)
-						intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
-					if (objXmlPower.Attributes["select"] != null)
-						strForcedValue = objXmlPower.Attributes["select"].InnerText;
-
-					objPower.Create(objXmlCritterPower, _objCharacter, intRating, strForcedValue);
-					objPower.KeepWithoutChoice();
-					objPower.CountTowardsLimit = false;
-					_objCharacter.CritterPowers.Add(objPower);
-				}
+				List<CritterPower> lstPowers = CritterPower.AddGranted(_objCharacter, objXmlCritter);
 
 				// Add any Critter Powers the Metavariant should have.
 				if (objXmlMetavariant != null)
-				{
-					foreach (XmlNode objXmlPower in objXmlMetavariant.SelectNodes("powers/power"))
-					{
-						XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-						CritterPower objPower = new CritterPower(_objCharacter);
-						string strForcedValue = "";
-						int intRating = 0;
-
-						if (objXmlPower.Attributes["rating"] != null)
-							intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
-						if (objXmlPower.Attributes["select"] != null)
-							strForcedValue = objXmlPower.Attributes["select"].InnerText;
-
-						objPower.Create(objXmlCritterPower, _objCharacter, intRating, strForcedValue);
-						objPower.KeepWithoutChoice();
-						objPower.CountTowardsLimit = false;
-						_objCharacter.CritterPowers.Add(objPower);
-					}
-				}
+					lstPowers.AddRange(CritterPower.AddGranted(_objCharacter, objXmlMetavariant));
 
 				// If this is a Blood Spirit, add their free Critter Powers.
 				if (chkBloodSpirit.Checked)
 				{
-					XmlNode objXmlCritterPower;
-					CritterPower objPower;
-					bool blnAddPower = true;
-
-					// Energy Drain.
-					foreach (CritterPower objFindPower in _objCharacter.CritterPowers)
-					{
-						if (objFindPower.Name == "Energy Drain")
-						{
-							blnAddPower = false;
-							break;
-						}
-					}
-					if (blnAddPower)
-					{
-						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Energy Drain\"]");
-						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter);
-						objPower.CountTowardsLimit = false;
-						_objCharacter.CritterPowers.Add(objPower);
-					}
-
-					// Fear.
-					blnAddPower = true;
-					foreach (CritterPower objFindPower in _objCharacter.CritterPowers)
-					{
-						if (objFindPower.Name == "Fear")
-						{
-							blnAddPower = false;
-							break;
-						}
-					}
-					if (blnAddPower)
-					{
-						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Fear\"]");
-						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter);
-						objPower.CountTowardsLimit = false;
-						_objCharacter.CritterPowers.Add(objPower);
-					}
-
-					// Natural Weapon.
-					objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Natural Weapon\"]");
-					objPower = new CritterPower(_objCharacter);
-					objPower.Create(objXmlCritterPower, _objCharacter, strForcedValue: "DV " + intForce.ToString() + "P, AP 0");
-					objPower.CountTowardsLimit = false;
-					_objCharacter.CritterPowers.Add(objPower);
-
-					// Evanescence.
-					blnAddPower = true;
-					foreach (CritterPower objFindPower in _objCharacter.CritterPowers)
-					{
-						if (objFindPower.Name == "Evanescence")
-						{
-							blnAddPower = false;
-							break;
-						}
-					}
-					if (blnAddPower)
-					{
-						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Evanescence\"]");
-						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter);
-						objPower.CountTowardsLimit = false;
-						_objCharacter.CritterPowers.Add(objPower);
-					}
+					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Energy Drain"));
+					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Fear"));
+					lstPowers.Add(CritterPower.Add(_objCharacter, "Natural Weapon", strExtra: "DV " + intForce.ToString() + "P, AP 0"));
+					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Evanescence"));
 				}
 
 				// Remove the Critter's Materialization Power if they have it. Add the Possession or Inhabitation Power if the Possession-based Tradition checkbox is checked.
@@ -761,12 +665,12 @@ namespace Chummer
 					}
 
 					// Add the selected Power.
-					XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + cboPossessionMethod.SelectedValue.ToString() + "\"]");
-					CritterPower objPower = new CritterPower(_objCharacter);
-					objPower.Create(objXmlCritterPower, _objCharacter);
-					objPower.CountTowardsLimit = false;
-					_objCharacter.CritterPowers.Add(objPower);
+					lstPowers.Add(CritterPower.Add(_objCharacter, cboPossessionMethod.SelectedValue.ToString()));
 				}
+
+				// AddIfMissing returns null for a Power the Critter already has.
+				foreach (CritterPower objPower in lstPowers.Where(objAdded => objAdded != null))
+					objPower.CountTowardsLimit = false;
 
 				// Set the Skill Ratings for the Critter.
 				foreach (XmlNode objXmlSkill in objXmlCritter.SelectNodes("skills/skill"))

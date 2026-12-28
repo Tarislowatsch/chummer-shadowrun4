@@ -63,6 +63,43 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Give a character a Critter Power, even if it already has it.
+		/// </summary>
+		/// <param name="objCharacter">Character to give the Power to.</param>
+		/// <param name="strName">Name in critterpowers.xml.</param>
+		/// <param name="intRating">Rating of the Power.</param>
+		/// <param name="strExtra">Choice the Power must have, empty to ask for it.</param>
+		public static CritterPower Add(Character objCharacter, string strName, int intRating = 0, string strExtra = "")
+		{
+			XmlNode objXmlPower = XmlManager.Instance.Load("critterpowers.xml").SelectSingleNode("/chummer/powers/power[name = \"" + strName + "\"]");
+			CritterPower objPower = new CritterPower(objCharacter);
+			objPower.Create(objXmlPower, objCharacter, intRating, strExtra);
+			objPower.KeepWithoutChoice();
+			objCharacter.CritterPowers.Add(objPower);
+			return objPower;
+		}
+
+		/// <summary>
+		/// Give a character the Critter Powers that a Metatype, Quality or Vessel comes with.
+		/// </summary>
+		/// <param name="objCharacter">Character to give the Powers to.</param>
+		/// <param name="objXmlOwner">XmlNode that lists the Powers.</param>
+		/// <returns>The new Powers.</returns>
+		public static List<CritterPower> AddGranted(Character objCharacter, XmlNode objXmlOwner)
+		{
+			List<CritterPower> lstPowers = new List<CritterPower>();
+			foreach (XmlNode objXmlPower in objXmlOwner.SelectNodes("powers/power"))
+			{
+				int intRating = 0;
+				if (objXmlPower.Attributes["rating"] != null)
+					intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
+				string strExtra = objXmlPower.Attributes["select"]?.InnerText ?? "";
+				lstPowers.Add(Add(objCharacter, objXmlPower.InnerText, intRating, strExtra));
+			}
+			return lstPowers;
+		}
+
+		/// <summary>
 		/// Give a character a Critter Power that it does not have yet.
 		/// </summary>
 		/// <param name="objCharacter">Character to give the Power to.</param>
@@ -74,11 +111,7 @@ namespace Chummer
 			if (objCharacter.CritterPowers.Any(objOwned => objOwned.Name == strName && (strExtra == "" || objOwned.Extra == strExtra)))
 				return null;
 
-			XmlNode objXmlPower = XmlManager.Instance.Load("critterpowers.xml").SelectSingleNode("/chummer/powers/power[name = \"" + strName + "\"]");
-			CritterPower objPower = new CritterPower(objCharacter);
-			objPower.Create(objXmlPower, objCharacter, strForcedValue: strExtra);
-			objCharacter.CritterPowers.Add(objPower);
-			return objPower;
+			return Add(objCharacter, strName, strExtra: strExtra);
 		}
 
 		/// <summary>
