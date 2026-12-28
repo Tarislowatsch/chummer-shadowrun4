@@ -2,6 +2,7 @@
 
 namespace Chummer.GoldenMaster.Tests
 {
+	[Collection(AppHost.Collection)]
 	public class CritterFormulaTests
 	{
 		// - a form that is no whole number becomes 1
