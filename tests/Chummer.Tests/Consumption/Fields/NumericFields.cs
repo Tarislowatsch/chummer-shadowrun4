@@ -167,9 +167,9 @@ namespace Chummer.Tests.Consumption.Fields
 
 			foreach (KeyValuePair<string, string> node in NodeVariablesIn(className, body, parameter))
 			{
-				Regex conversion = new Regex(@"\bConvert\.To(Int32|Boolean|Double)\(\s*" + Regex.Escape(node.Key)
+				Regex conversion = new Regex(@"\b(?:Convert\.To(Int32|Boolean|Double)|int\.TryParse)\(\s*" + Regex.Escape(node.Key)
 					+ @"(?:\s*\[\s*""(\w+)""\s*\])?(?:\s*\.\s*Attributes\s*\[\s*""(\w+)""\s*\])?"
-					+ @"\s*\.\s*InnerText\b");
+					+ @"\s*\??\s*\.\s*InnerText\b");
 
 				foreach (Match match in conversion.Matches(body))
 				{
@@ -177,7 +177,9 @@ namespace Chummer.Tests.Consumption.Fields
 					fields.Add(new ConvertedField(node.Value,
 						match.Groups[2].Success ? match.Groups[2].Value : null,
 						match.Groups[3].Success ? match.Groups[3].Value : null,
-						(Conversion)Enum.Parse(typeof(Conversion), match.Groups[1].Value)));
+						match.Groups[1].Success
+							? (Conversion)Enum.Parse(typeof(Conversion), match.Groups[1].Value)
+							: Conversion.Int32));
 				}
 			}
 

@@ -295,10 +295,7 @@ namespace Chummer.Tests.Consumption.Fields
 				// XmlManager.Verify, relative to the language root
 				{ "XmlManager {objType.Name}/{objChild.Name}", 1 },
 				// cyberware or bioware
-				{ "frmCareer /chummer/{strType}s/{strType}", 2 },
-				{ "frmCreate /chummer/{strType}s/{strType}", 2 },
 				{ "frmSelectCyberware /chummer/{_strNode}s/{_strNode}", 4 },
-				{ "frmSelectCyberwareSuite /chummer/{_strType}s/{_strType}", 1 },
 				// metamagics/metamagic or echoes/echo
 				{ "frmSelectMetamagic /chummer/{_strRoot}/{_strNode}", 1 },
 				{ "frmSelectMetamagic /chummer/{strParent}/{strChild}", 2 },

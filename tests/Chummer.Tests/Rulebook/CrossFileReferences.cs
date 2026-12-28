@@ -530,12 +530,12 @@ namespace Chummer.Tests.Rulebook
 			Rule("bioware forcegrade", At("frmSelectCyberware.lstCyberware_SelectedIndexChanged",
 				"cboGrade.SelectedValue = objXmlCyberware[\"forcegrade\"]"),
 				"bioware.xml", "/chummer/biowares/bioware/forcegrade", BiowareGrades),
-			Rule("cyberware suite grade", At("frmCreate.AddCyberwareSuite",
+			Rule("cyberware suite grade", At("EquipmentAdder.CreateSuite",
 				"ConvertToCyberwareGrade(objXmlSuite[\"grade\"]"),
 				"cyberware.xml", "/chummer/suites/suite/grade", CyberwareGrades),
-			// - CreateSuiteCyberware recurses into the children
-			Rule("cyberware suite items", At("frmCreate.AddCyberwareSuite",
-				"\"/chummer/\" + strType + \"s/\" + strType"),
+			// - recurses into the children
+			Rule("cyberware suite items", At("EquipmentAdder.CreateSuitePieces",
+				"CatalogLookup.Find(strType + \".xml\", strType + \"s/\" + strType"),
 				"cyberware.xml", "/chummer/suites/suite/cyberwares//cyberware", Cyberware, ByNameChild),
 
 			Rule("critter powers", At("frmMetatype.cboCategory_SelectedIndexChanged",

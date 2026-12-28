@@ -12,6 +12,9 @@ Unreleased
 - in career mode, an armor mod that is refused for lack of capacity no longer leaves its bonus on the character
 - in creation, closing the character after adding an armor mod asks whether to save; the mod was lost without a question
 - adding a mod to an armor that is no longer in the data, such as a removed custom armor, no longer crashes
+- the pieces of a cyberware or bioware suite and the parts built into cyberware have their context menu at once; it was missing until the character was opened again
+- the parts built into cyberware stay grey after opening the character; they turned black
+- deleting a part inside cyberware from a suite or a PACKS kit also removes it from the character; it was only gone from the list until the character was opened again
 - in creation, a martial art from a PACKS kit has its context menu at once; it was missing until the character was opened again
 - in creation, an advanced lifestyle from a PACKS kit can be selected and deleted at once; selecting it crashed until the character was opened again
 - in career mode, swapping a positive quality for a cheaper one is free; it paid out Karma

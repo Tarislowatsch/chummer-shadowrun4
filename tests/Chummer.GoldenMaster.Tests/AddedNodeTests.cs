@@ -166,6 +166,174 @@ namespace Chummer.GoldenMaster.Tests
 				|| KarmaUndoTests.EnterText(dialog));
 		}
 
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnAddedImplantLooksAsAfterReopening(string fixture)
+		{
+			string category = null, item = null;
+			Action<Form, string, string, string> add = (form, handler, newCategory, name) =>
+			{
+				category = newCategory;
+				item = name;
+				FormHost.Click(form, handler);
+			};
+			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
+			{
+				{ "eyes with a built-in part", form => add(form, "cmdAddCyberware_Click", "Eyeware", "Cybereyes Basic System") },
+				{ "plugin", form => add(form, "tsCyberwareAddAsPlugin_Click", "Eyeware", "Eye Laser Designator") },
+				{ "implant with a weapon", form => add(form, "cmdAddCyberware_Click", "Bodyware", "Bone Lacing (Aluminum)") },
+				{ "implant with a choice", form => add(form, "cmdAddCyberware_Click", "Cyberlimb", "Obvious Full Arm") },
+				{ "bioware", form => add(form, "cmdAddBioware_Click", "Basic", "Orthoskin") },
+				{ "suite", form => FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click") },
+				{ "drone", form => FormHost.Click(form, "cmdAddVehicle_Click") },
+				{ "weapon in its arm", form =>
+				{
+					KarmaUndoTests.Pick(form, "treVehicles", KarmaUndoTests.Of(form).Vehicles.Last().Mods
+						.First(mod => mod.Name == "Mechanical Arm").InternalId);
+					add(form, "tsVehicleAddCyberware_Click", "Cyberweapon", "Spur");
+				} },
+			};
+			Dictionary<string, string> pinned = new Dictionary<string, string>
+			{
+				{ "eyes with a built-in part", "Cybereyes Basic System (Rating 1), Eye Recording Unit, Image Link" },
+				{ "plugin", "Eye Laser Designator" },
+				{ "implant with a weapon", "Bone Lacing (Aluminum), Aluminum Bone Lacing" },
+				{ "implant with a choice", "Obvious Full Arm (Left)" },
+				{ "bioware", "Orthoskin (Rating 1)" },
+				{ "suite", "Auto-Injector (Reusable) (Rating 6), Biomonitor, Cybereyes Basic System (Rating 3), "
+					+ "Muscle Replacement (Rating 1), Reaction Enhancers (Rating 1), Spur, Spur, Eye Recording Unit, "
+					+ "Flare Compensation, Image Link, Low-Light Vision, Smartlink, Thermographic Vision, "
+					+ "Vision Enhancement (Rating 2), Vision Magnification, Spur, Spur" },
+				{ "drone", "Ford LEBD-1 (Medium), Improved Takeoff and Landing Level 2, Mechanical Arm, "
+					+ "Medium Drone Sensor, Weapon Mount (Normal, External, Fixed, Remote)" },
+				{ "weapon in its arm", "Spur, Spur" },
+			};
+
+			AssertAdded(fixture, pinned, ways, dialog =>
+				EquipmentForm.PickCyberware(dialog, category, item, true)
+				|| FormHost.Confirm<frmSelectVehicle>(dialog, () =>
+					EquipmentForm.Pick(dialog, "lstVehicle", "Drones: Medium", "Ford LEBD-1 (Medium)", 0, true))
+				|| NuyenPurchaseTests.PickSuite(dialog, "Urban Kshatriya Alpha")
+				|| FormHost.Confirm<frmSelectSide>(dialog, () => { }), "treCyberware", "treVehicles");
+		}
+
+		// - an Image Link can also be bought alone: nothing holds it, so it is not grey
+		// - the first suite has one of its own, the second one only parts inside other parts
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void OnlyAPartInsideAnotherOneIsGrey(string fixture)
+		{
+			string suite = null, notes = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				Func<string, string[]> colours = name => FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treCyberware").Nodes)
+					.Where(node => node.Text == name).Select(node => node.Level + " " + node.ForeColor.Name).ToArray();
+				Action<string> note = text =>
+				{
+					notes = text;
+					FormHost.Click(form, "tsCyberwareNotes_Click");
+				};
+
+				suite = "Evo Aquanaut Basic";
+				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
+				string alone = character.Cyberware.Last(ware => ware.Name == "Image Link").InternalId;
+				Assert.Equal(new[] { "1 0" }, colours("Image Link"));
+
+				KarmaUndoTests.Pick(form, "treCyberware", alone);
+				note("mine");
+				Assert.Equal(new[] { "1 SaddleBrown" }, colours("Image Link"));
+				Assert.Equal("mine", KarmaUndoTests.Node(form, "treCyberware", alone).ToolTipText);
+				note("");
+				Assert.Equal(new[] { "1 0" }, colours("Image Link"));
+
+				suite = "Urban Kshatriya Alpha";
+				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
+				Cyberware eyes = character.Cyberware.Last(ware => ware.Name == "Cybereyes Basic System");
+				Assert.Contains("2 GrayText", colours("Image Link"));
+				KarmaUndoTests.Pick(form, "treCyberware", eyes.Children.First(ware => ware.Name == "Image Link").InternalId);
+				note("mine");
+				Assert.Contains("2 SaddleBrown", colours("Image Link"));
+				note("");
+				Assert.DoesNotContain("2 SaddleBrown", colours("Image Link"));
+				Assert.Contains("2 GrayText", colours("Image Link"));
+
+				// Removed from the eyes as well, not only from the tree.
+				KarmaUndoTests.Pick(form, "treCyberware", eyes.Children.Single(ware => ware.Name == "Flare Compensation").InternalId);
+				FormHost.Click(form, "cmdDeleteCyberware_Click");
+				Assert.Empty(colours("Flare Compensation"));
+				Assert.DoesNotContain(eyes.Children, ware => ware.Name == "Flare Compensation");
+			}, dialog => NuyenPurchaseTests.PickSuite(dialog, suite) || Annotate(dialog, () => notes) || Answer(dialog),
+				Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
+		}
+
+		// - reopening uses the same builder: only the place itself shows a wrong list or menu
+		// - no bioware suite is in the data, a user can write one
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnImplantIsShownInItsList(string fixture)
+		{
+			string category = null, item = null, suite = "Probe Suite";
+			KitForm.With("<suites><suite><name>" + suite + "</name><grade>Standard</grade><biowares><bioware>"
+				+ "<name>Synthacardium</name><rating>1</rating></bioware></biowares></suite></suites>", bioware =>
+				FormHost.Shared.OpenChecked(fixture, (form, character) =>
+				{
+					Func<string, string> place = name =>
+					{
+						TreeNode node = KarmaUndoTests.Node(form, "treCyberware",
+							AllOf(character.Cyberware).Last(ware => ware.Name == name).InternalId);
+						string menu = new[] { "cmsCyberware", "cmsBioware" }.Single(field =>
+							FormHost.ControlField<ContextMenuStrip>(form, field) == node.ContextMenuStrip);
+						return (node.Level == 1 ? "list " + node.Parent.Index : "in " + node.Parent.Text) + " " + menu;
+					};
+
+					category = "Eyeware";
+					item = "Cybereyes Basic System";
+					FormHost.Click(form, "cmdAddCyberware_Click");
+					Assert.Equal("list 0 cmsCyberware", place(item));
+
+					item = "Eye Laser Designator";
+					FormHost.Click(form, "tsCyberwareAddAsPlugin_Click");
+					Assert.Equal("in Cybereyes Basic System (Rating 1) cmsCyberware", place(item));
+
+					category = "Basic";
+					item = "Orthoskin";
+					FormHost.Click(form, "cmdAddBioware_Click");
+					Assert.Equal("list 1 cmsBioware", place(item));
+
+					FormHost.Click(form, "mnuSpecialAddBiowareSuite_Click");
+					Assert.Equal("list 1 cmsBioware", place("Synthacardium"));
+
+					suite = "Saeder-Krupp Höllensturm Artillery Suite";
+					int before = character.Cyberware.Count;
+					FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
+					Assert.Equal(new[] { "Left", "Right" }, character.Cyberware.Skip(before)
+						.Where(ware => ware.Name == "Obvious Full Arm").Select(ware => ware.Location));
+				}, dialog => EquipmentForm.PickCyberware(dialog, category, item, true)
+					|| NuyenPurchaseTests.PickSuite(dialog, suite) || Answer(dialog),
+					Prepare, new[] { FormHost.IDYES, FormHost.IDOK }), "bioware.xml", "/chummer");
+		}
+
+		private static IEnumerable<Cyberware> AllOf(IEnumerable<Cyberware> ware)
+		{
+			return ware.SelectMany(piece => AllOf(piece.Children).Prepend(piece));
+		}
+
+		// Closing this dialog accepts it.
+		private static bool Annotate(Form dialog, Func<string> notes)
+		{
+			if (!(dialog is frmNotes))
+				return false;
+			dialog.BeginInvoke((Action)(() =>
+			{
+				((frmNotes)dialog).Notes = notes();
+				dialog.Close();
+			}));
+			return true;
+		}
+
 		private static void PickPower(Form dialog, string name)
 		{
 			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = name == "Allergy" ? "Weakness" : "Mundane";
@@ -189,20 +357,36 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<armors><armor><name>Light Military Armor</name>"
 				+ "<mods><mod><name>Integrated Weapon: Light Pistol</name></mod></mods>"
 				+ "<gears><gear><name>Low Light</name></gear></gears></armor></armors>"
+				+ "<cyberwares><cyberware><name>Cybereyes Basic System</name><rating>2</rating><grade>Standard</grade>"
+				+ "<cyberwares><cyberware><name>Eye Laser Designator</name></cyberware></cyberwares></cyberware>"
+				+ "<cyberware><name>Bone Lacing (Aluminum)</name><grade>Standard</grade></cyberware></cyberwares>"
+				+ "<biowares><bioware><name>Orthoskin</name><rating>1</rating><grade>Standard</grade></bioware></biowares>"
 				+ "<lifestyles><lifestyle><name>Low</name><months>1</months></lifestyle>"
 				+ "<lifestyle><name>Den</name><months>1</months><cost>1000</cost><dice>3</dice><multiplier>50</multiplier>"
 				+ "<comforts>Low</comforts><entertainment>Low</entertainment><necessities>Low</necessities>"
 				+ "<neighborhood>Low</neighborhood><security>Low</security></lifestyle></lifestyles>";
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
-				{ "kit", form => ((frmCreate)form).AddPACKSKit() },
+				{ "kit", form =>
+				{
+					((frmCreate)form).AddPACKSKit();
+					Cyberware eyes = KarmaUndoTests.Of(form).Cyberware.Single(ware => ware.Name == "Cybereyes Basic System");
+					Assert.All(eyes.Children, part => Assert.Same(eyes, part.Parent));
+					Assert.All(new[] { "Bone Lacing (Aluminum)", "Orthoskin" }, name =>
+					{
+						Cyberware ware = KarmaUndoTests.Of(form).Cyberware.Single(piece => piece.Name == name);
+						Assert.Contains(KarmaUndoTests.Of(form).Improvements, bonus => bonus.SourceName == ware.InternalId);
+					});
+				} },
 			};
 
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{
 				{ "kit", "Light Military Armor, Biomonitor, Integrated Weapon: Light Pistol, Low Light, "
-					+ "Knowsoft (Rating 4) (Music), Armor Piercing (Rating 2), Limitation (Weekends), Den, Low, "
-					+ "Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout, Light Pistol, Smartgun System" },
+					+ "Knowsoft (Rating 4) (Music), Armor Piercing (Rating 2), Limitation (Weekends), "
+					+ "Bone Lacing (Aluminum), Cybereyes Basic System (Rating 2), Orthoskin (Rating 1), Eye Laser Designator, "
+					+ "Eye Recording Unit, Image Link, Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout, "
+					+ "Aluminum Bone Lacing, Light Pistol, Smartgun System" },
 			};
 
 			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, pinned, ways,
@@ -210,7 +394,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					KitForm.Select(dialog, KitCategory, Kit);
 					kit.InnerXml = head + entries;
-				})));
+				}), "treCyberware"));
 		}
 
 		// Finishing the creation without a lifestyle.
@@ -244,7 +428,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// The names are pinned: a nameless item looks the same before and after.
 		private static void AssertAdded(string fixture, Dictionary<string, string> pinned,
-			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer)
+			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer, params string[] moreTrees)
 		{
 			Dictionary<string, string> names = new Dictionary<string, string>();
 			string[] added = null;
@@ -252,27 +436,27 @@ namespace Chummer.GoldenMaster.Tests
 
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
-				added = Lines(form);
+				added = Lines(form, moreTrees);
 				foreach (string way in ways.Keys)
 				{
 					string[] before = added;
 					ways[way](form);
-					added = Lines(form);
+					added = Lines(form, moreTrees);
 					names.Add(way, string.Join(", ", added.Except(before).Select(line => Regex.Match(line, "'(.*?)'").Groups[1].Value)));
 				}
 				Fixtures.Save(character, path);
 			}, answer, Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
 
 			PinnedLines.AssertEqual("names", pinned, names);
-			AssertReopened(added, path);
+			AssertReopened(added, path, moreTrees);
 		}
 
-		private static void AssertReopened(string[] added, string path)
+		private static void AssertReopened(string[] added, string path, params string[] moreTrees)
 		{
 			string[] reopened = null;
-			FormHost.Shared.OpenChecked(path, (form, character) => reopened = Lines(form));
+			FormHost.Shared.OpenChecked(path, (form, character) => reopened = Lines(form, moreTrees));
 
-			Assert.Empty(added.Except(reopened).Select(line => "only before: " + line)
+			PinnedLines.AssertEqual("differences", new string[0], added.Except(reopened).Select(line => "only before: " + line)
 				.Concat(reopened.Except(added).Select(line => "only after: " + line)));
 		}
 
@@ -285,6 +469,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void Prepare(Character character)
 		{
 			character.Karma = 1000;
+			character.Nuyen = 1000000;
 			character.Options.ConfirmKarmaExpense = false;
 			character.IgnoreRules = true;
 			character.Spells.Clear();
@@ -308,14 +493,14 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - sorted: adding an item sorts its tree, opening the character does not
 		// - a menu goes by its field: three of them are named cmsWeapon in the designer
-		private static string[] Lines(Form form)
+		private static string[] Lines(Form form, params string[] moreTrees)
 		{
 			// The host opens a subclass, which does not see the private fields.
 			Dictionary<ContextMenuStrip, string> menus = form.GetType().BaseType
 				.GetFields(BindingFlags.Instance | BindingFlags.NonPublic)
 				.Where(field => field.FieldType == typeof(ContextMenuStrip))
 				.ToDictionary(field => (ContextMenuStrip)field.GetValue(form), field => field.Name);
-			return Trees.SelectMany(tree => FormHost.Nodes(FormHost.ControlField<TreeView>(form, tree).Nodes)
+			return Trees.Concat(moreTrees).SelectMany(tree => FormHost.Nodes(FormHost.ControlField<TreeView>(form, tree).Nodes)
 				.Select(node => string.Join(" ", tree, node.Level, "'" + node.Text + "'",
 					node.Tag == null ? "no tag" : "#" + node.Tag,
 					"<" + (node.ContextMenuStrip == null ? "" : menus[node.ContextMenuStrip]) + ">", node.ForeColor.Name,

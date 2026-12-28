@@ -128,38 +128,37 @@ namespace Chummer
 		/// <param name="objParentNode">TreeNode to append to.</param>
 		/// <param name="objMenu">ContextMenuStrip that the new Cyberware TreeNodes should use.</param>
 		/// <param name="objGearMenu">ContextMenuStrip that the new Gear TreeNodes should use.</param>
-		public void BuildCyberwareTree(Cyberware objCyberware, TreeNode objParentNode, ContextMenuStrip objMenu, ContextMenuStrip objGearMenu)
+		/// <returns>Node of the Cyberware.</returns>
+		public TreeNode BuildCyberwareTree(Cyberware objCyberware, TreeNode objParentNode, ContextMenuStrip objMenu, ContextMenuStrip objGearMenu)
 		{
-				TreeNode objNode = new TreeNode();
-				objNode.Text = objCyberware.DisplayName;
-				objNode.Tag = objCyberware.InternalId;
-				if (objCyberware.Notes != string.Empty)
-					objNode.ForeColor = Color.SaddleBrown;
-				objNode.ToolTipText = objCyberware.Notes;
-				objNode.ContextMenuStrip = objMenu;
+			TreeNode objNode = AddBelow(objParentNode, NewNode(objCyberware.DisplayName, objCyberware.InternalId, objCyberware.Notes, objMenu, ColourWithoutNotes(objCyberware)));
 
-				objParentNode.Nodes.Add(objNode);
-				objParentNode.Expand();
+			foreach (Cyberware objChild in objCyberware.Children)
+				BuildCyberwareTree(objChild, objNode, objMenu, objGearMenu);
 
-				foreach (Cyberware objChild in objCyberware.Children)
-					BuildCyberwareTree(objChild, objNode, objMenu, objGearMenu);
+			foreach (Gear objGear in objCyberware.Gear)
+				CreateGearTreeNode(objGear, objNode, objGearMenu);
 
-				foreach (Gear objGear in objCyberware.Gear)
-				{
-					TreeNode objGearNode = new TreeNode();
-					objGearNode.Text = objGear.DisplayName;
-					objGearNode.Tag = objGear.InternalId;
-					if (objGear.Notes != string.Empty)
-						objGearNode.ForeColor = Color.SaddleBrown;
-					objGearNode.ToolTipText = objGear.Notes;
-					objGearNode.ContextMenuStrip = objGearMenu;
+			return objNode;
+		}
 
-					BuildGearTree(objGear, objGearNode, objGearMenu);
+		/// <summary>
+		/// Show the notes of a piece of Cyberware in the tool tip and the colour of its Node.
+		/// </summary>
+		public void ShowNotes(Cyberware objCyberware, TreeNode objNode)
+		{
+			ShowNotes(objNode, objCyberware.Notes, ColourWithoutNotes(objCyberware));
+		}
 
-					objNode.Nodes.Add(objGearNode);
-					objNode.Expand();
-				}
+		private static void ShowNotes(TreeNode objNode, string strNotes, Color objWithoutNotes)
+		{
+			objNode.ToolTipText = strNotes;
+			objNode.ForeColor = strNotes != "" ? Color.SaddleBrown : objWithoutNotes;
+		}
 
+		private static Color ColourWithoutNotes(Cyberware objCyberware)
+		{
+			return objCyberware.IsBuiltIn ? SystemColors.GrayText : Color.Empty;
 		}
 
 		/// <summary>
@@ -471,11 +470,10 @@ namespace Chummer
 			return AddBelow(treLifestyles.Nodes[0], NewNode(objLifestyle.DisplayName, objLifestyle.InternalId, objLifestyle.Notes, cmsMenu));
 		}
 
-		private static TreeNode NewNode(string strText, string strTag, string strNotes, ContextMenuStrip cmsMenu)
+		private static TreeNode NewNode(string strText, string strTag, string strNotes, ContextMenuStrip cmsMenu, Color objWithoutNotes = default(Color))
 		{
-			TreeNode objNode = new TreeNode(strText) { Tag = strTag, ToolTipText = strNotes, ContextMenuStrip = cmsMenu };
-			if (strNotes != "")
-				objNode.ForeColor = Color.SaddleBrown;
+			TreeNode objNode = new TreeNode(strText) { Tag = strTag, ContextMenuStrip = cmsMenu };
+			ShowNotes(objNode, strNotes, objWithoutNotes);
 			return objNode;
 		}
 
@@ -595,16 +593,7 @@ namespace Chummer
 
 				// Cyberware.
 				foreach (Cyberware objCyberware in objMod.Cyberware)
-				{
-					TreeNode objCyberwareNode = new TreeNode();
-					objCyberwareNode.Text = objCyberware.DisplayName;
-					objCyberwareNode.Tag = objCyberware.InternalId;
-					if (objCyberware.Notes != string.Empty)
-						objCyberwareNode.ForeColor = Color.SaddleBrown;
-					objCyberwareNode.ToolTipText = objCyberware.Notes;
-					objChildNode.Nodes.Add(objCyberwareNode);
-					objChildNode.Expand();
-				}
+					BuildCyberwareTree(objCyberware, objChildNode, null, null);
 
 				// VehicleWeapons.
 				foreach (Weapon objWeapon in objMod.Weapons)
@@ -710,6 +699,89 @@ namespace Chummer
 				actAdded();
 			}
 			return frmPickArmorMod.AddAgain && objAddition.Refusal != AdditionRefusal.ChoiceCancelled;
+		}
+
+		/// <summary>
+		/// Give the character a new piece of Cyberware, inside the selected one if there is any, and show it.
+		/// </summary>
+		/// <param name="objCyberware">Cyberware to add.</param>
+		/// <param name="objSelected">The selected Cyberware.</param>
+		/// <param name="treCyberware">TreeView that holds the list of Cyberware.</param>
+		/// <param name="cmsCyberware">ContextMenuStrip for Cyberware Nodes.</param>
+		/// <param name="cmsBioware">ContextMenuStrip for Bioware Nodes.</param>
+		/// <param name="cmsCyberwareGear">ContextMenuStrip for Gear Nodes.</param>
+		public TreeNode AddCyberware(Cyberware objCyberware, Cyberware objSelected, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear)
+		{
+			if (treCyberware.SelectedNode != null && treCyberware.SelectedNode.Level > 0)
+			{
+				objSelected.Children.Add(objCyberware);
+				objCyberware.Parent = objSelected;
+				return ShowCyberware(objCyberware, treCyberware.SelectedNode, cmsCyberware, cmsBioware, cmsCyberwareGear);
+			}
+
+			_objCharacter.Cyberware.Add(objCyberware);
+			return ShowCyberware(objCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
+		}
+
+		/// <summary>
+		/// Add a Cyberware or Bioware Suite to the character and show its pieces.
+		/// </summary>
+		/// <param name="objAdder">Adds the Suite to the character.</param>
+		/// <param name="strSuite">Name in the data.</param>
+		/// <param name="objSource">Whether it is a Cyberware or a Bioware Suite.</param>
+		/// <param name="treCyberware">TreeView that holds the list of Cyberware.</param>
+		/// <param name="cmsCyberware">ContextMenuStrip for Cyberware Nodes.</param>
+		/// <param name="cmsBioware">ContextMenuStrip for Bioware Nodes.</param>
+		/// <param name="cmsCyberwareGear">ContextMenuStrip for Gear Nodes.</param>
+		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
+		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
+		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
+		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
+		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		/// <returns>The pieces of the Suite.</returns>
+		public IReadOnlyList<Cyberware> AddSuite(EquipmentAdder objAdder, string strSuite, Improvement.ImprovementSource objSource, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		{
+			List<Weapon> lstWeapons = new List<Weapon>();
+			IReadOnlyList<Cyberware> lstPieces = objAdder.AddSuite(strSuite, objSource, lstWeapons);
+			foreach (Cyberware objPiece in lstPieces)
+				ShowCyberware(objPiece, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
+			ShowWeapons(lstWeapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			return lstPieces;
+		}
+
+		/// <summary>
+		/// Show a piece of Cyberware or Bioware that is not inside another one.
+		/// </summary>
+		/// <param name="objCyberware">Cyberware to show.</param>
+		/// <param name="treCyberware">TreeView that holds the list of Cyberware.</param>
+		/// <param name="cmsCyberware">ContextMenuStrip for Cyberware Nodes.</param>
+		/// <param name="cmsBioware">ContextMenuStrip for Bioware Nodes.</param>
+		/// <param name="cmsCyberwareGear">ContextMenuStrip for Gear Nodes.</param>
+		public TreeNode ShowCyberware(Cyberware objCyberware, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear)
+		{
+			TreeNode objRoot = treCyberware.Nodes[objCyberware.SourceType == Improvement.ImprovementSource.Bioware ? 1 : 0];
+			return ShowCyberware(objCyberware, objRoot, cmsCyberware, cmsBioware, cmsCyberwareGear);
+		}
+
+		private TreeNode ShowCyberware(Cyberware objCyberware, TreeNode objParentNode, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear)
+		{
+			ContextMenuStrip cmsMenu = objCyberware.SourceType == Improvement.ImprovementSource.Bioware ? cmsBioware : cmsCyberware;
+			return BuildCyberwareTree(objCyberware, objParentNode, cmsMenu, cmsCyberwareGear);
+		}
+
+		/// <summary>
+		/// Give the character the Weapons that came with an item, and show them.
+		/// </summary>
+		/// <param name="lstWeapons">Weapons the item created.</param>
+		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
+		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
+		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
+		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
+		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		public void AddWeapons(IReadOnlyCollection<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		{
+			_objCharacter.Weapons.AddRange(lstWeapons);
+			ShowWeapons(lstWeapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 		}
 
 		/// <summary>

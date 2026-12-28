@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -75,19 +74,17 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Cyberware from an XmlNode and return the TreeNodes for it.
+		/// Create a Cyberware from an XmlNode.
 		/// <param name="objXmlCyberware">XmlNode to create the object from.</param>
 		/// <param name="objCharacter">Character object the Cyberware will be added to.</param>
 		/// <param name="objGrade">Grade of the selected piece.</param>
 		/// <param name="objSource">Source of the piece.</param>
 		/// <param name="intRating">Selected Rating of the piece of Cyberware.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="objWeapons">List of Weapons that should be added to the Character.</param>
-		/// <param name="objWeaponNodes">List of TreeNode to represent the Weapons added.</param>
 		/// <param name="blnCreateImprovements">Whether or not Improvements should be created.</param>
 		/// <param name="blnCreateChildren">Whether or not child items should be created.</param>
 		/// <param name="strForced">Force a particular value to be selected by an Improvement prompts.</param>
-		public void Create(XmlNode objXmlCyberware, Character objCharacter, Grade objGrade, Improvement.ImprovementSource objSource, int intRating, TreeNode objNode, List<Weapon> objWeapons, List<TreeNode> objWeaponNodes, bool blnCreateImprovements = true, bool blnCreateChildren = true, string strForced = "")
+		public void Create(XmlNode objXmlCyberware, Character objCharacter, Grade objGrade, Improvement.ImprovementSource objSource, int intRating, List<Weapon> objWeapons, bool blnCreateImprovements = true, bool blnCreateChildren = true, string strForced = "")
 		{
 			_strName = objXmlCyberware["name"].InnerText;
 			_strCategory = objXmlCyberware["category"].InnerText;
@@ -104,32 +101,11 @@ namespace Chummer
 			_nodBonus = objXmlCyberware["bonus"];
 			_nodAllowGear = objXmlCyberware["allowgear"];
 			_objImprovementSource = objSource;
-			try
-			{
-				_intMaxRating = Convert.ToInt32(objXmlCyberware["rating"].InnerText);
-			}
-			catch
-			{
-				_intMaxRating = 0;
-			}
-			try
-			{
-				_intMinRating = Convert.ToInt32(objXmlCyberware["minrating"].InnerText);
-			}
-			catch
-			{
-				if (_intMaxRating > 0)
-					_intMinRating = 1;
-				else
-					_intMinRating = 0;
-			}
-			try
-			{
+			int.TryParse(objXmlCyberware["rating"]?.InnerText, out _intMaxRating);
+			if (!int.TryParse(objXmlCyberware["minrating"]?.InnerText, out _intMinRating))
+				_intMinRating = _intMaxRating > 0 ? 1 : 0;
+			if (objXmlCyberware["forcegrade"] != null)
 				_strForceGrade = objXmlCyberware["forcegrade"].InnerText;
-			}
-			catch
-			{
-			}
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -187,11 +163,8 @@ namespace Chummer
 				{
 					XmlNode objXmlWeapon = objXmlWeaponDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objXmlAddWeapon.InnerText + "\" and starts-with(category, \"Cyberware\")]");
 
-					TreeNode objGearWeaponNode = new TreeNode();
 					Weapon objGearWeapon = new Weapon(objCharacter);
-					objGearWeapon.Create(objXmlWeapon, objCharacter, objGearWeaponNode, null, null, null);
-					objGearWeaponNode.ForeColor = SystemColors.GrayText;
-					objWeaponNodes.Add(objGearWeaponNode);
+					objGearWeapon.Create(objXmlWeapon, objCharacter, new TreeNode(), null, null, null);
 					objWeapons.Add(objGearWeapon);
 
 					WeaponIDs.Add(objGearWeapon.InternalId);
@@ -213,10 +186,6 @@ namespace Chummer
 				if (objImprovementManager.SelectedValue != "")
 					_strLocation = objImprovementManager.SelectedValue;
 			}
-
-			// Create the TreeNode for the new item.
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 
 			// If we've just added a new base item, see if there are any subsystems that should automatically be added.
 			if (objXmlCyberware.InnerXml.Contains("subsystems") && blnCreateChildren)
@@ -246,14 +215,7 @@ namespace Chummer
 					objSubsystem.Source = objXmlSubsystem["source"].InnerText;
 					objSubsystem.Page = objXmlSubsystem["page"].InnerText;
 					objSubsystem.Bonus = objXmlSubsystem["bonus"];
-					try
-					{
-						objSubsystem.MaxRating = Convert.ToInt32(objXmlCyberware["rating"].InnerText);
-					}
-					catch
-					{
-						objSubsystem.MaxRating = 0;
-					}
+					objSubsystem.MaxRating = _intMaxRating;
 
 					// If there are any bonuses, create the Improvements for them.
 					if (objXmlSubsystem["bonus"] != null)
@@ -269,13 +231,6 @@ namespace Chummer
 					objSubsystem.Parent = this;
 
 					_objChildren.Add(objSubsystem);
-
-					TreeNode objSubsystemNode = new TreeNode();
-					objSubsystemNode.Text = objSubsystem.DisplayName;
-					objSubsystemNode.Tag = objSubsystem.InternalId;
-					objSubsystemNode.ForeColor = SystemColors.GrayText;
-					objNode.Nodes.Add(objSubsystemNode);
-					objNode.Expand();
 				}
 			}
 		}
@@ -986,6 +941,17 @@ namespace Chummer
 			set
 			{
 				_blnDiscountCost = value;
+			}
+		}
+
+		/// <summary>
+		/// Whether the piece came with the Cyberware that holds it. Such a piece can also be bought alone.
+		/// </summary>
+		public bool IsBuiltIn
+		{
+			get
+			{
+				return Capacity == "[*]" && Parent != null;
 			}
 		}
 

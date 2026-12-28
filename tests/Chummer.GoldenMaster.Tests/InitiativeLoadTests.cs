@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using Xunit;
 
@@ -57,7 +56,7 @@ namespace Chummer.GoldenMaster.Tests
 				.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"Boosted Reflexes\"]");
 			ware.Create(node, scratch, GlobalOptions.CyberwareGrades.GetGrade("Standard"),
 				Improvement.ImprovementSource.Cyberware, 2,
-				new TreeNode(), new List<Weapon>(), new List<TreeNode>());
+				new List<Weapon>());
 			Improvement boosted = scratch.Improvements
 				.Single(improvement => improvement.ImproveType == Improvement.ImprovementType.Initiative);
 			boosted.UniqueName = savedGroup;

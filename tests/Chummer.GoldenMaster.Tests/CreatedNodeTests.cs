@@ -17,12 +17,6 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		private static readonly Dictionary<string, string[]> Pinned = new Dictionary<string, string[]>
 		{
-			{ "cyberware", new[]
-			{
-				"12x <cyberware> colour GrayText -> none, first Eye Recording Unit",
-				"12x <cyberware> menu <> -> <cyberware>, first Eye Recording Unit",
-				"24x <weapon mod> menu <> -> <weapon mod>, first Smartgunsystem",
-			} },
 			{ "gear", new[]
 			{
 				"12x <gear> <gear> <gear> menu <> -> <gear>, first Kopierschutz (Stufe 3)",
@@ -112,10 +106,6 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Kind[] Kinds => new[]
 		{
-			Of("cyberware", "cyberware", (xml, character, compare) =>
-				Cyberware(xml, character, Improvement.ImprovementSource.Cyberware, compare)),
-			Of("bioware", "bioware", (xml, character, compare) =>
-				Cyberware(xml, character, Improvement.ImprovementSource.Bioware, compare)),
 			Of("gear", "gear", (xml, character, compare) =>
 				Gear(xml, character, false, compare)),
 			Of("gear copy", "gear", (xml, character, compare) =>
@@ -175,19 +165,6 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}),
 		};
-
-		private static void Cyberware(XmlNode xml, Character character, Improvement.ImprovementSource source,
-			Action<TreeNode, TreeNode> compare)
-		{
-			TreeNode node = new TreeNode();
-			List<Weapon> weapons = new List<Weapon>();
-			List<TreeNode> weaponNodes = new List<TreeNode>();
-			Cyberware cyberware = CreateBaseline.NewCyberware(xml, character, source, node, weapons, weaponNodes);
-			TreeNode root = new TreeNode();
-			new FormFunctions(character).BuildCyberwareTree(cyberware, root, Menu("cyberware"), Menu("cyberware gear"));
-			compare(node, root.Nodes[0]);
-			CompareWeapons(weapons, weaponNodes, character, compare);
-		}
 
 		private static void Gear(XmlNode xml, Character character, bool copy, Action<TreeNode, TreeNode> compare)
 		{
