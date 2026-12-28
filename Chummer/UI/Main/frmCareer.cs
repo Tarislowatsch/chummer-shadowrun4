@@ -3353,6 +3353,23 @@ namespace Chummer
 			tipTooltip.SetToolTip(cmdImprove, LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", intNext.ToString()).Replace("{1}", intPrice.ToString()));
 		}
 
+		private void ShowComplexFormRaise(TechProgram objProgram)
+		{
+			ShowComplexFormRaise(objProgram.Rating, new CreationLimits(_objCharacter).RatingMaximum(objProgram), KarmaCost.ComplexForm(_objOptions, objProgram));
+		}
+
+		private void ShowComplexFormRaise(TechProgram objProgram, TechProgramOption objOption)
+		{
+			ShowComplexFormRaise(objOption.Rating, objOption.MaxRating, KarmaCost.ComplexFormOption(_objOptions, objProgram));
+		}
+
+		private void ShowComplexFormRaise(int intRating, int intMaximum, int intPrice)
+		{
+			cmdImproveComplexForm.Enabled = intRating < intMaximum;
+			if (cmdImproveComplexForm.Enabled)
+				SetImproveTooltip(cmdImproveComplexForm, intRating + 1, intPrice);
+		}
+
 		private void ImproveAttribute(string strAttribute)
 		{
 			KarmaCost objCost = new KarmaCost(_objCharacter);
@@ -4840,16 +4857,8 @@ namespace Chummer
 
 		private void cmdAddManeuver_Click(object sender, EventArgs e)
 		{
-			// Characters may only have 2 Maneuvers per Martial Art Rating.
-			int intTotalRating = 0;
-			foreach (MartialArt objMartialArt in _objCharacter.MartialArts)
-				intTotalRating += objMartialArt.Rating * 2;
-
-			if (treMartialArts.Nodes[1].Nodes.Count >= intTotalRating)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!_objFunctions.ShowLimit(new CreationLimits(_objCharacter).ForNewManeuver()))
 				return;
-			}
 
 			if (!CanAfford(_objOptions.KarmaManeuver))
 				return;
@@ -5457,17 +5466,7 @@ namespace Chummer
 				treComplexForms.SelectedNode.Text = objProgram.DisplayName;
 				lblComplexFormRating.Text = objProgram.Rating.ToString();
 
-				int intMaxRating = objProgram.MaxRating;
-				if (intMaxRating == 0)
-					intMaxRating = _objCharacter.RES.TotalValue;
-
-				if (objProgram.Rating < _objCharacter.RES.TotalValue && objProgram.Rating < intMaxRating)
-				{
-					SetImproveTooltip(cmdImproveComplexForm, objProgram.Rating + 1, KarmaCost.ComplexForm(_objOptions, objProgram));
-					cmdImproveComplexForm.Enabled = true;
-				}
-				else
-					cmdImproveComplexForm.Enabled = false;
+				ShowComplexFormRaise(objProgram);
 			}
 			else
 			{
@@ -5497,13 +5496,7 @@ namespace Chummer
 				treComplexForms.SelectedNode.Text = objProgramOption.DisplayName;
 				lblComplexFormRating.Text = objProgramOption.Rating.ToString();
 
-				if (objProgramOption.Rating < objProgramOption.MaxRating)
-				{
-					SetImproveTooltip(cmdImproveComplexForm, objProgramOption.Rating + 1, KarmaCost.ComplexFormOption(_objOptions, objProgram));
-					cmdImproveComplexForm.Enabled = true;
-				}
-				else
-					cmdImproveComplexForm.Enabled = false;
+				ShowComplexFormRaise(objProgram, objProgramOption);
 			}
 
 			UpdateCharacterInfo();
@@ -8135,12 +8128,8 @@ namespace Chummer
 
 				MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
-				// Make sure the user is not trying to add more Advantages than they are allowed (1 per Rating for the selected Martial Art).
-				if (objMartialArt.Advantages.Count >= objMartialArt.Rating && !_objCharacter.IgnoreRules)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_MartialArtAdvantageLimit").Replace("{0}", objMartialArt.DisplayNameShort), LanguageManager.Instance.GetString("MessageTitle_MartialArtAdvantageLimit"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+				if (!_objFunctions.ShowLimit(new CreationLimits(_objCharacter).ForNewAdvantage(objMartialArt), objMartialArt.DisplayNameShort))
 					return;
-				}
 
 				frmSelectMartialArtAdvantage frmPickMartialArtAdvantage = new frmSelectMartialArtAdvantage(_objCharacter);
 				frmPickMartialArtAdvantage.MartialArt = objMartialArt.Name;
@@ -9364,19 +9353,8 @@ namespace Chummer
 			// Locate the Program that is selected in the tree.
 			TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-			if (objProgram.CalculatedCapacity == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotAddComplexFormOption"), LanguageManager.Instance.GetString("MessageTitle_CannotAddComplexFormOption"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!_objFunctions.CanAddOption(objProgram))
 				return;
-			}
-			else
-			{
-				if (objProgram.Options.Count >= objProgram.CalculatedCapacity && !_objCharacter.IgnoreRules)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_ConntAddComplexFormOptionLimit").Replace("{0}", objProgram.CalculatedCapacity.ToString()), LanguageManager.Instance.GetString("MessageTitle_CannotAddComplexFormOption"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
 
 			frmSelectProgramOption frmPickProgramOption = new frmSelectProgramOption(_objCharacter);
 			frmPickProgramOption.ProgramName = objProgram.Name;
@@ -20227,17 +20205,7 @@ namespace Chummer
 					// Locate the Program that is selected in the tree.
 					TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-					int intMaxRating = objProgram.MaxRating;
-					if (intMaxRating == 0)
-						intMaxRating = _objCharacter.RES.TotalValue;
-
-					if (objProgram.Rating < _objCharacter.RES.TotalValue && objProgram.Rating < intMaxRating)
-					{
-						SetImproveTooltip(cmdImproveComplexForm, objProgram.Rating + 1, KarmaCost.ComplexForm(_objOptions, objProgram));
-						cmdImproveComplexForm.Enabled = true;
-					}
-					else
-						cmdImproveComplexForm.Enabled = false;
+					ShowComplexFormRaise(objProgram);
 
 					lblComplexFormSkill.Text = objProgram.DisplaySkill;
 					lblComplexFormRating.Text = objProgram.Rating.ToString();
@@ -20271,13 +20239,7 @@ namespace Chummer
 					TechProgram objProgram = new TechProgram(_objCharacter);
 					TechProgramOption objOption = _objFunctions.FindTechProgramOption(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms, out objProgram);
 
-					if (objOption.Rating < objOption.MaxRating)
-					{
-						SetImproveTooltip(cmdImproveComplexForm, objOption.Rating + 1, KarmaCost.ComplexFormOption(_objOptions, objProgram));
-						cmdImproveComplexForm.Enabled = true;
-					}
-					else
-						cmdImproveComplexForm.Enabled = false;
+					ShowComplexFormRaise(objProgram, objOption);
 
 					lblComplexFormRating.Text = objOption.Rating.ToString();
 					lblComplexFormSource.Text = objOption.Source + " " + objOption.Page;

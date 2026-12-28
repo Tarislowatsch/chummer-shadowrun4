@@ -3481,10 +3481,7 @@ namespace Chummer
 						// Locate the Program that is selected in the tree.
 						TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-						if (objProgram.MaxRating == 0)
-							nudComplexFormRating.Maximum = _objCharacter.RES.TotalValue;
-						else
-							nudComplexFormRating.Maximum = Math.Min(objProgram.MaxRating, _objCharacter.RES.TotalValue);
+						nudComplexFormRating.Maximum = new CreationLimits(_objCharacter).RatingMaximum(objProgram);
 					}
 				}
 				catch
@@ -4078,7 +4075,7 @@ namespace Chummer
 						{
 							// Raises this event again, which updates the points.
 							nudMartialArtsRating.Value = objMartialArt.Rating;
-							ShowLimit(enmLimit, objLimits, objMartialArt.Name);
+							ShowLimit(enmLimit, objLimits, objMartialArt.DisplayNameShort);
 							return;
 						}
 					}
@@ -6736,7 +6733,7 @@ namespace Chummer
 				MartialArt objMartialArt = _objFunctions.FindMartialArt(treMartialArts.SelectedNode.Tag.ToString(), _objCharacter.MartialArts);
 
 				CreationLimits objLimits = new CreationLimits(_objCharacter);
-				if (!ShowLimit(objLimits.ForNewAdvantage(objMartialArt), objLimits, objMartialArt.Name))
+				if (!ShowLimit(objLimits.ForNewAdvantage(objMartialArt), objLimits, objMartialArt.DisplayNameShort))
 					return;
 
 				frmSelectMartialArtAdvantage frmPickMartialArtAdvantage = new frmSelectMartialArtAdvantage(_objCharacter);
@@ -7320,19 +7317,8 @@ namespace Chummer
 			// Locate the Program that is selected in the tree.
 			TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-			if (objProgram.CalculatedCapacity == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotAddComplexFormOption"), LanguageManager.Instance.GetString("MessageTitle_CannotAddComplexFormOption"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			if (!_objFunctions.CanAddOption(objProgram))
 				return;
-			}
-			else
-			{
-				if (objProgram.Options.Count >= objProgram.CalculatedCapacity && !_objCharacter.IgnoreRules)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_ConntAddComplexFormOptionLimit").Replace("{0}", objProgram.CalculatedCapacity.ToString()), LanguageManager.Instance.GetString("MessageTitle_CannotAddComplexFormOption"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
 
 			frmSelectProgramOption frmPickProgramOption = new frmSelectProgramOption(_objCharacter);
 			frmPickProgramOption.ProgramName = objProgram.Name;
@@ -11157,10 +11143,7 @@ namespace Chummer
 
 					_blnSkipRefresh = true;
 					nudComplexFormRating.Enabled = true;
-					if (objProgram.MaxRating == 0)
-						nudComplexFormRating.Maximum = _objCharacter.RES.TotalValue;
-					else
-						nudComplexFormRating.Maximum = Math.Min(objProgram.MaxRating, _objCharacter.RES.TotalValue);
+					nudComplexFormRating.Maximum = new CreationLimits(_objCharacter).RatingMaximum(objProgram);
 					nudComplexFormRating.Value = objProgram.Rating;
 					_blnSkipRefresh = false;
 					lblComplexFormSkill.Text = objProgram.DisplaySkill;
@@ -11939,27 +11922,18 @@ namespace Chummer
 			switch (enmLimit)
 			{
 				case CreationLimit.OneAttributeAtMaximum:
-					ShowRule(LanguageManager.Instance.GetString("Message_AttributeMaximum"), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
+					FormFunctions.ShowRefusal(LanguageManager.Instance.GetString("Message_AttributeMaximum"), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
 					break;
 				case CreationLimit.AttributePoints:
-					ShowRule(LanguageManager.Instance.GetString("Message_AttributeBuildPoints").Replace("{0}", objLimits.AttributePointMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
+					FormFunctions.ShowRefusal(LanguageManager.Instance.GetString("Message_AttributeBuildPoints").Replace("{0}", objLimits.AttributePointMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
 					break;
 				case CreationLimit.PositiveQualities:
-					ShowRule(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", objLimits.PositiveQualityMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"));
+					FormFunctions.ShowRefusal(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", objLimits.PositiveQualityMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"));
 					break;
-				case CreationLimit.MartialArtAdvantages:
-					ShowRule(LanguageManager.Instance.GetString("Message_MartialArtAdvantageLimit").Replace("{0}", strMartialArt), LanguageManager.Instance.GetString("MessageTitle_MartialArtAdvantageLimit"));
-					break;
-				case CreationLimit.MartialArtManeuvers:
-					ShowRule(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"));
-					break;
+				default:
+					return _objFunctions.ShowLimit(enmLimit, strMartialArt);
 			}
-			return enmLimit == CreationLimit.None;
-		}
-
-		private static void ShowRule(string strMessage, string strTitle)
-		{
-			MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			return false;
 		}
 
 		/// <summary>

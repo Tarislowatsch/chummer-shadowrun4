@@ -243,9 +243,43 @@ namespace Chummer
 			}
 		}
 
-		private static void ShowRefusal(string strMessage, string strTitle)
+		internal static void ShowRefusal(string strMessage, string strTitle)
 		{
 			MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+		}
+
+		/// <summary>
+		/// Tell the user which limit of learning was reached.
+		/// </summary>
+		/// <param name="enmLimit">Limit that was reached.</param>
+		/// <param name="strValue">Name of the Martial Art, or capacity of the Complex Form.</param>
+		/// <returns>Whether there was no limit.</returns>
+		public bool ShowLimit(CreationLimit enmLimit, string strValue = "")
+		{
+			switch (enmLimit)
+			{
+				case CreationLimit.MartialArtAdvantages:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_MartialArtAdvantageLimit").Replace("{0}", strValue), LanguageManager.Instance.GetString("MessageTitle_MartialArtAdvantageLimit"));
+					break;
+				case CreationLimit.MartialArtManeuvers:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"));
+					break;
+				case CreationLimit.NoComplexFormOptions:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotAddComplexFormOption"), LanguageManager.Instance.GetString("MessageTitle_CannotAddComplexFormOption"));
+					break;
+				case CreationLimit.ComplexFormCapacity:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_ConntAddComplexFormOptionLimit").Replace("{0}", strValue), LanguageManager.Instance.GetString("MessageTitle_CannotAddComplexFormOption"));
+					break;
+			}
+			return enmLimit == CreationLimit.None;
+		}
+
+		/// <summary>
+		/// Whether a Complex Form can get another Option. The user is told if not.
+		/// </summary>
+		public bool CanAddOption(TechProgram objProgram)
+		{
+			return ShowLimit(new CreationLimits(_objCharacter).ForNewOption(objProgram), objProgram.CalculatedCapacity.ToString());
 		}
 
 		/// <summary>
@@ -258,11 +292,8 @@ namespace Chummer
 			if (objSelected.Level == 0 || !ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteMartialArt")))
 				return false;
 
-			if (DeleteMartialArt(objSelected.Tag.ToString(), objImprovementManager) != CreationLimit.None)
-			{
-				ShowRefusal(LanguageManager.Instance.GetString("Message_MartialArtManeuverLimit"), LanguageManager.Instance.GetString("MessageTitle_MartialArtManeuverLimit"));
+			if (!ShowLimit(DeleteMartialArt(objSelected.Tag.ToString(), objImprovementManager)))
 				return false;
-			}
 			objSelected.Remove();
 			return true;
 		}
