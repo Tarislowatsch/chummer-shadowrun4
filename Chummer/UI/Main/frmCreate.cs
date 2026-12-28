@@ -4532,22 +4532,12 @@ namespace Chummer
 			frmSelectArmor frmPickArmor = new frmSelectArmor(_objCharacter);
 			frmPickArmor.ShowDialog(this);
 
-			// Make sure the dialogue window was not canceled.
-			if (frmPickArmor.DialogResult == DialogResult.Cancel)
-				return;
-
-			EquipmentAddition<Armor> objAddition = _objAdder.AddArmor(frmPickArmor.SelectedArmor, frmPickArmor.Markup, frmPickArmor.FreeCost);
-			if (_objFunctions.ShowRefusal(objAddition.Refusal, frmPickArmor.AddAgain, () => cmdAddArmor_Click(sender, e)))
-				return;
-
-			treArmor.SelectedNode = _objFunctions.CreateArmorTreeNode(objAddition.Item, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickArmor.AddAgain)
+			if (_objFunctions.AddArmor(_objAdder, frmPickArmor, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear, () =>
+			{
+				UpdateCharacterInfo();
+				_blnIsDirty = true;
+				UpdateWindowTitle();
+			}))
 				cmdAddArmor_Click(sender, e);
 		}
 
@@ -6290,23 +6280,13 @@ namespace Chummer
 
 			frmPickArmorMod.ShowDialog(this);
 
-			if (frmPickArmorMod.DialogResult == DialogResult.Cancel)
-				return;
-
-			EquipmentAddition<ArmorMod> objAddition = _objAdder.AddArmorMod(objArmor, frmPickArmorMod.SelectedArmorMod, frmPickArmorMod.SelectedRating, frmPickArmorMod.Markup, frmPickArmorMod.FreeCost);
-			if (_objFunctions.ShowRefusal(objAddition.Refusal, frmPickArmorMod.AddAgain, () => tsAddArmorMod_Click(sender, e)))
-				return;
-
-			treArmor.SelectedNode = _objFunctions.CreateArmorModTreeNode(objAddition.Item, treArmor.SelectedNode, cmsArmorMod);
-			_objFunctions.ShowWeapons(objAddition.Weapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-
-			UpdateCharacterInfo();
-			RefreshSelectedArmor();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickArmorMod.AddAgain)
+			if (_objFunctions.AddArmorMod(_objAdder, objArmor, frmPickArmorMod, treArmor, cmsArmorMod, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear, () =>
+			{
+				UpdateCharacterInfo();
+				RefreshSelectedArmor();
+				_blnIsDirty = true;
+				UpdateWindowTitle();
+			}))
 				tsAddArmorMod_Click(sender, e);
 		}
 

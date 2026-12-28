@@ -233,20 +233,15 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Tell the user why an item was not added, then let them pick again. A choice they cancelled ends it without a word.
+		/// Tell the user why an item was not added. A choice they cancelled needs no word.
 		/// </summary>
-		/// <param name="enmRefusal">Why the item was not added.</param>
-		/// <param name="blnAddAgain">Whether the user wants to add another item.</param>
-		/// <param name="actAddAgain">Starts adding another item.</param>
 		/// <returns>Whether it was refused.</returns>
-		public bool ShowRefusal(AdditionRefusal enmRefusal, bool blnAddAgain, Action actAddAgain)
+		public bool ShowRefusal(AdditionRefusal enmRefusal)
 		{
 			if (enmRefusal == AdditionRefusal.CapacityReached)
 				ShowRefusal(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"));
 			if (enmRefusal == AdditionRefusal.NotEnoughNuyen)
 				ShowRefusal(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"));
-			if (blnAddAgain && enmRefusal != AdditionRefusal.None && enmRefusal != AdditionRefusal.ChoiceCancelled)
-				actAddAgain();
 			return enmRefusal != AdditionRefusal.None;
 		}
 
@@ -660,6 +655,61 @@ namespace Chummer
 			objNode.ContextMenuStrip = cmsVehicle;
 			treVehicles.Nodes[0].Nodes.Add(objNode);
 			treVehicles.Nodes[0].Expand();
+		}
+
+		/// <summary>
+		/// Add the Armor picked in a dialog and show it, or tell the user why not.
+		/// </summary>
+		/// <param name="objAdder">Adds the Armor to the character.</param>
+		/// <param name="frmPickArmor">Dialog the user has closed.</param>
+		/// <param name="treArmor">TreeView that holds the list of Armor.</param>
+		/// <param name="cmsArmor">ContextMenuStrip for the Armor Node.</param>
+		/// <param name="cmsArmorMod">ContextMenuStrip for Armor Mod Nodes.</param>
+		/// <param name="cmsArmorGear">ContextMenuStrip for Armor Gear Nodes.</param>
+		/// <param name="actAdded">Updates the form after the Armor was added.</param>
+		/// <returns>Whether the user wants to pick another one.</returns>
+		public bool AddArmor(EquipmentAdder objAdder, frmSelectArmor frmPickArmor, TreeView treArmor, ContextMenuStrip cmsArmor, ContextMenuStrip cmsArmorMod, ContextMenuStrip cmsArmorGear, Action actAdded)
+		{
+			if (frmPickArmor.DialogResult == DialogResult.Cancel)
+				return false;
+
+			EquipmentAddition<Armor> objAddition = objAdder.AddArmor(frmPickArmor.SelectedArmor, frmPickArmor.Markup, frmPickArmor.FreeCost);
+			if (!ShowRefusal(objAddition.Refusal))
+			{
+				treArmor.SelectedNode = CreateArmorTreeNode(objAddition.Item, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
+				actAdded();
+			}
+			return frmPickArmor.AddAgain && objAddition.Refusal != AdditionRefusal.ChoiceCancelled;
+		}
+
+		/// <summary>
+		/// Add the Armor Mod picked in a dialog to the selected Armor and show it, or tell the user why not.
+		/// </summary>
+		/// <param name="objAdder">Adds the Armor Mod to the character.</param>
+		/// <param name="objArmor">The selected Armor.</param>
+		/// <param name="frmPickArmorMod">Dialog the user has closed.</param>
+		/// <param name="treArmor">TreeView that holds the list of Armor.</param>
+		/// <param name="cmsArmorMod">ContextMenuStrip for the Armor Mod Node.</param>
+		/// <param name="objWeaponsNode">Node to append the Nodes of new Weapons to.</param>
+		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
+		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
+		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
+		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		/// <param name="actAdded">Updates the form after the Armor Mod was added.</param>
+		/// <returns>Whether the user wants to pick another one.</returns>
+		public bool AddArmorMod(EquipmentAdder objAdder, Armor objArmor, frmSelectArmorMod frmPickArmorMod, TreeView treArmor, ContextMenuStrip cmsArmorMod, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear, Action actAdded)
+		{
+			if (frmPickArmorMod.DialogResult == DialogResult.Cancel)
+				return false;
+
+			EquipmentAddition<ArmorMod> objAddition = objAdder.AddArmorMod(objArmor, frmPickArmorMod.SelectedArmorMod, frmPickArmorMod.SelectedRating, frmPickArmorMod.Markup, frmPickArmorMod.FreeCost);
+			if (!ShowRefusal(objAddition.Refusal))
+			{
+				treArmor.SelectedNode = CreateArmorModTreeNode(objAddition.Item, treArmor.SelectedNode, cmsArmorMod);
+				ShowWeapons(objAddition.Weapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+				actAdded();
+			}
+			return frmPickArmorMod.AddAgain && objAddition.Refusal != AdditionRefusal.ChoiceCancelled;
 		}
 
 		/// <summary>

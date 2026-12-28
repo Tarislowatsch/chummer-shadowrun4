@@ -7,6 +7,7 @@ namespace Chummer
 	/// <summary>
 	/// Adds equipment from the data to a character. After creation the character pays for it.
 	/// </summary>
+	/// <remarks>The caller runs DependentValues: its Update returns Skills that the user has to see.</remarks>
 	public sealed class EquipmentAdder
 	{
 		private readonly Character _objCharacter;
@@ -27,7 +28,7 @@ namespace Chummer
 		public EquipmentAddition<Armor> AddArmor(string strName, int intMarkup, bool blnFree)
 		{
 			Armor objArmor = new Armor(_objCharacter);
-			objArmor.Create(XmlManager.Instance.Load("armor.xml").SelectSingleNode("/chummer/armors/armor[name = " + XPathLiteral.Of(strName) + "]"));
+			objArmor.Create(CatalogLookup.Find("armor.xml", "armors/armor", strName));
 			if (IsCancelled(objArmor))
 				return new EquipmentAddition<Armor>(AdditionRefusal.ChoiceCancelled);
 
@@ -51,7 +52,7 @@ namespace Chummer
 		/// <param name="blnFree">Whether the character gets it without paying.</param>
 		public EquipmentAddition<ArmorMod> AddArmorMod(Armor objArmor, string strName, int intRating, int intMarkup, bool blnFree)
 		{
-			XmlNode objXmlMod = XmlManager.Instance.Load("armor.xml").SelectSingleNode("/chummer/mods/mod[name = " + XPathLiteral.Of(strName) + "]");
+			XmlNode objXmlMod = CatalogLookup.Find("armor.xml", "mods/mod", strName);
 			ArmorMod objMod = new ArmorMod(_objCharacter);
 			List<Weapon> lstWeapons = new List<Weapon>();
 			objMod.Create(objXmlMod, Convert.ToInt32(objXmlMod["maxrating"].InnerText) > 1 ? intRating : 0, lstWeapons);
@@ -91,7 +92,6 @@ namespace Chummer
 		private EquipmentAddition<T> Added<T>(T objItem, IReadOnlyList<Weapon> lstWeapons) where T : CatalogEntity
 		{
 			_objCharacter.Weapons.AddRange(lstWeapons);
-			new DependentValues(_objCharacter).Update();
 			return new EquipmentAddition<T>(objItem, lstWeapons);
 		}
 	}

@@ -20,9 +20,9 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<frmSelectArmor>(dialog, () => Pick(dialog, "lstArmor", category, item, 0, free));
 		}
 
-		internal static bool PickArmorMod(Form dialog, string item, bool free)
+		internal static bool PickArmorMod(Form dialog, string item, bool free, string ok = "cmdOK_Click")
 		{
-			return FormHost.Confirm<frmSelectArmorMod>(dialog, () => Pick(dialog, "lstMod", null, item, 0, free));
+			return FormHost.Confirm<frmSelectArmorMod>(dialog, () => Pick(dialog, "lstMod", null, item, 0, free), ok);
 		}
 
 		// - the cyberware dialog has no markup

@@ -20,7 +20,9 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | armor",
 				"Red Samurai Armor, mod Biomonitor, mod Mobility Upgrade, bonus ArmorMod Skill Running, "
-				+ "bonus ArmorMod ArmorEncumbrancePenalty, Nuyen 985000, entries 1; dirty"
+				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI, bonus "
+				+ "ArmorEncumbrance Attribute AGI (2), bonus ArmorEncumbrance Attribute REA, bonus "
+				+ "ArmorEncumbrance Attribute REA (2), Nuyen 985000, entries 1; dirty"
 			},
 			{
 				"career | armor, no Nuyen",
@@ -52,6 +54,11 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
 			},
 			{
+				"career | mod, choice cancelled, add more",
+				"; clean; 'Select a Value' [Cancel] [Enter a value for Feywear (Inspired).] [OK] -> "
+				+ "WM_CLOSE"
+			},
+			{
 				"career | mod, no room",
 				"; clean; 'Capacity Reached' [OK] [This item has reached its Capacity limit.] -> OK"
 			},
@@ -66,18 +73,23 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | armor",
 				"Red Samurai Armor, mod Biomonitor, mod Mobility Upgrade, bonus ArmorMod Skill Running, "
-				+ "bonus ArmorMod ArmorEncumbrancePenalty; dirty"
+				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI, bonus "
+				+ "ArmorEncumbrance Attribute AGI (2), bonus ArmorEncumbrance Attribute REA, bonus "
+				+ "ArmorEncumbrance Attribute REA (2); dirty"
 			},
 			{
 				"creation | armor, no Nuyen",
 				"Red Samurai Armor, mod Biomonitor, mod Mobility Upgrade, bonus ArmorMod Skill Running, "
-				+ "bonus ArmorMod ArmorEncumbrancePenalty; dirty"
+				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI, bonus "
+				+ "ArmorEncumbrance Attribute AGI (2), bonus ArmorEncumbrance Attribute REA, bonus "
+				+ "ArmorEncumbrance Attribute REA (2); dirty"
 			},
 			{
 				"creation | helmet with gear, no Nuyen",
 				"Military Helmet (Rating 4), gear Camera, gear Flare Compensation, gear Image Link, gear "
 				+ "Smartlink, gear Custom Commlink, gear Firewall 4, gear Response 4, gear Signal 4, gear "
-				+ "System 4, gear Encrypt, bonus Gear Smartlink; dirty"
+				+ "System 4, gear Encrypt, bonus Gear Smartlink, bonus "
+				+ "ArmorEncumbrance Attribute AGI, bonus ArmorEncumbrance Attribute REA; dirty"
 			},
 			{ "creation | mod", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
 			{ "creation | mod, fills the armor", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
@@ -88,6 +100,11 @@ namespace Chummer.GoldenMaster.Tests
 				+ "WM_CLOSE"
 			},
 			{ "creation | mod, no Nuyen", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
+			{
+				"creation | mod, choice cancelled, add more",
+				"; clean; 'Select a Value' [Cancel] [Enter a value for Feywear (Inspired).] [OK] -> "
+				+ "WM_CLOSE"
+			},
 			{
 				"creation | mod, no room",
 				"mod Mobility Upgrade, bonus ArmorMod Skill Running, bonus ArmorMod "
@@ -109,6 +126,7 @@ namespace Chummer.GoldenMaster.Tests
 			internal bool Full;
 			internal bool UnknownArmor;
 			internal bool CancelsChoice;
+			internal bool AddAgain;
 		}
 
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>
@@ -125,6 +143,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "weapon mod", new Case { Item = "Integrated Weapon: Light Pistol", Nuyen = 1000000 } },
 			{ "weapon mod, no room", new Case { Item = "Integrated Weapon: Light Pistol", Nuyen = 1000000, Full = true } },
 			{ "mod, choice cancelled", new Case { Item = "Feywear (Inspired)", Nuyen = 1000000, CancelsChoice = true } },
+			{ "mod, choice cancelled, add more", new Case { Item = "Feywear (Inspired)", Nuyen = 1000000, CancelsChoice = true, AddAgain = true } },
 		};
 
 		[Theory]
@@ -155,6 +174,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			string added = null;
 			bool setUp = false;
+			bool modPicked = false;
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				// Selecting an item refreshes the form only on an open tab.
@@ -178,7 +198,9 @@ namespace Chummer.GoldenMaster.Tests
 					+ (FormHost.IsDirty(form) ? "; dirty" : "; clean");
 			}, dialog => EquipmentForm.PickArmor(dialog, setUp ? addition.Category : "Military Grade Armor",
 					setUp ? addition.Item : "Light Military Armor", !setUp)
-				|| EquipmentForm.PickArmorMod(dialog, addition.Item, false)
+				// Once: a dialog that comes back is left open and reported.
+				|| !modPicked && (modPicked = EquipmentForm.PickArmorMod(dialog, addition.Item, false,
+					addition.AddAgain ? "cmdOKAdd_Click" : "cmdOK_Click"))
 				|| !addition.CancelsChoice && KarmaUndoTests.EnterText(dialog),
 			character =>
 			{
@@ -196,8 +218,7 @@ namespace Chummer.GoldenMaster.Tests
 				.Concat(character.Armor.SelectMany(armor => armor.ArmorMods).Select(mod => "mod " + mod.Name))
 				.Concat(character.Armor.SelectMany(armor => armor.Gear).Select(gear => "gear " + gear.Name))
 				.Concat(character.Weapons.Select(weapon => "weapon " + weapon.Name))
-				.Concat(character.Improvements.Where(improvement => improvement.ImproveSource != Improvement.ImprovementSource.ArmorEncumbrance)
-					.Select(improvement => "bonus " + improvement.ImproveSource + " " + improvement.ImproveType + " " + improvement.ImprovedName))
+				.Concat(character.Improvements.Select(improvement => "bonus " + improvement.ImproveSource + " " + improvement.ImproveType + " " + improvement.ImprovedName))
 				.Concat(new[] { "Nuyen " + character.Nuyen, "entries " + character.ExpenseEntries.Count })
 				.GroupBy(line => line.Trim())
 				.SelectMany(group => group.Select((line, i) => i == 0 ? group.Key : group.Key + " (" + (i + 1) + ")"))

@@ -917,9 +917,9 @@ namespace Chummer
 		{
 			get
 			{
-				XmlNode objXmlAdded = XmlManager.Instance.Load("armor.xml").SelectSingleNode("/chummer/armors/armor[name = " + XPathLiteral.Of(_strName) + "]/addmodcategory");
+				XmlNode objXmlArmor = CatalogLookup.Find("armor.xml", "armors/armor", _strName);
 				string strCategories = _strCategory + "," + _strName;
-				return objXmlAdded == null ? strCategories : strCategories + "," + objXmlAdded.InnerText;
+				return objXmlArmor?["addmodcategory"] == null ? strCategories : strCategories + "," + objXmlArmor["addmodcategory"].InnerText;
 			}
 		}
 
