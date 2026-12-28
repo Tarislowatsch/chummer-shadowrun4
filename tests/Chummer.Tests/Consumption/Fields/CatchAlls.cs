@@ -69,7 +69,8 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "SkillGroup", 1 },
 				{ "Spell", 7 },
 				{ "Spirit", 6 },
-				{ "SpiritControl", 2 },
+				{ "SpiritControl", 1 },
+				{ "CritterFormula", 1 },
 				{ "TechProgram", 11 },
 				{ "TechProgramOption", 7 },
 				{ "Vehicle", 9 },
@@ -81,7 +82,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmCreate", 139 },
 				{ "frmHistory", 1 },
 				{ "frmMain", 4 },
-				{ "frmMetatype", 4 },
+				{ "frmMetatype", 3 },
 				{ "frmOptions", 71 },
 				{ "frmPrintMultiple", 1 },
 				{ "frmSelectAdvancedLifestyle", 1 },
@@ -100,7 +101,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmSelectVehicle", 5 },
 				{ "frmSelectVehicleMod", 6 },
 				{ "frmSelectWeapon", 6 },
-				{ "frmTest", 53 },
+				{ "frmTest", 52 },
 				{ "frmViewer", 4 },
 			};
 

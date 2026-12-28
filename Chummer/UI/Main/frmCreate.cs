@@ -702,73 +702,7 @@ namespace Chummer
 
 			// Populate Technomancer Complex Forms/Programs.
 			foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-			{
-				TreeNode objNode = new TreeNode();
-				objNode.Text = objProgram.DisplayName;
-				if (objProgram.Extra != "")
-					objNode.Text += " (" + objProgram.Extra + ")";
-				objNode.Tag = objProgram.InternalId;
-				if (Convert.ToInt32(objProgram.CalculatedCapacity) > 0)
-					objNode.ContextMenuStrip = cmsComplexForm;
-				if (objProgram.Notes != string.Empty)
-					objNode.ForeColor = Color.SaddleBrown;
-				objNode.ToolTipText = objProgram.Notes;
-
-				foreach (TechProgramOption objOption in objProgram.Options)
-				{
-					TreeNode objChild = new TreeNode();
-					objChild.Text = objOption.DisplayName;
-					objChild.ContextMenuStrip = cmsComplexFormPlugin;
-					if (objOption.Extra != "")
-						objChild.Text += " (" + objProgram.Extra + ")";
-					objChild.Tag = objOption.InternalId;
-					if (objOption.Notes != string.Empty)
-						objChild.ForeColor = Color.SaddleBrown;
-					objChild.ToolTipText = objOption.Notes;
-					objNode.Nodes.Add(objChild);
-					objNode.Expand();
-				}
-
-				switch (objProgram.Category)
-				{
-					case "Advanced":
-						treComplexForms.Nodes[0].Nodes.Add(objNode);
-						treComplexForms.Nodes[0].Expand();
-						break;
-					case "ARE Programs":
-						treComplexForms.Nodes[1].Nodes.Add(objNode);
-						treComplexForms.Nodes[1].Expand();
-						break;
-					case "Autosoft":
-						treComplexForms.Nodes[2].Nodes.Add(objNode);
-						treComplexForms.Nodes[2].Expand();
-						break;
-					case "Common Use":
-						treComplexForms.Nodes[3].Nodes.Add(objNode);
-						treComplexForms.Nodes[3].Expand();
-						break;
-					case "Hacking":
-						treComplexForms.Nodes[4].Nodes.Add(objNode);
-						treComplexForms.Nodes[4].Expand();
-						break;
-					case "Malware":
-						treComplexForms.Nodes[5].Nodes.Add(objNode);
-						treComplexForms.Nodes[5].Expand();
-						break;
-					case "Sensor Software":
-						treComplexForms.Nodes[6].Nodes.Add(objNode);
-						treComplexForms.Nodes[6].Expand();
-						break;
-					case "Skillsofts":
-						treComplexForms.Nodes[7].Nodes.Add(objNode);
-						treComplexForms.Nodes[7].Expand();
-						break;
-					case "Tactical AR Software":
-						treComplexForms.Nodes[8].Nodes.Add(objNode);
-						treComplexForms.Nodes[8].Expand();
-						break;
-				}
-			}
+				_objFunctions.CreateTechProgramTreeNode(objProgram, treComplexForms, cmsComplexForm, cmsComplexFormPlugin);
 
 			// Populate Martial Arts.
 			foreach (MartialArt objMartialArt in _objCharacter.MartialArts)
@@ -807,26 +741,7 @@ namespace Chummer
 
 			// Populate Critter Powers.
 			foreach (CritterPower objPower in _objCharacter.CritterPowers)
-			{
-				TreeNode objNode = new TreeNode();
-				objNode.Text = objPower.DisplayName;
-				objNode.Tag = objPower.InternalId;
-				objNode.ContextMenuStrip = cmsCritterPowers;
-				if (objPower.Notes != string.Empty)
-					objNode.ForeColor = Color.SaddleBrown;
-				objNode.ToolTipText = objPower.Notes;
-
-				if (objPower.Category != "Weakness")
-				{
-					treCritterPowers.Nodes[0].Nodes.Add(objNode);
-					treCritterPowers.Nodes[0].Expand();
-				}
-				else
-				{
-					treCritterPowers.Nodes[1].Nodes.Add(objNode);
-					treCritterPowers.Nodes[1].Expand();
-				}
-			}
+				_objFunctions.CreateCritterPowerTreeNode(objPower, treCritterPowers, cmsCritterPowers);
 
 			// Load the Cyberware information.
 			objXmlDocument = XmlManager.Instance.Load("cyberware.xml");
@@ -1889,47 +1804,9 @@ namespace Chummer
 			// Gain access to Critter Powers.
 			_objCharacter.CritterEnabled = true;
 
-			// Gain the Dual Natured Critter Power if it does not yet exist.
-			bool blnHasPower = false;
-			foreach (CritterPower objPower in _objCharacter.CritterPowers)
-			{
-				if (objPower.Name == "Dual Natured")
-					blnHasPower = true;
-			}
-			if (!blnHasPower)
-			{
-				XmlDocument objXmlPowerDocument = XmlManager.Instance.Load("critterpowers.xml");
-				XmlNode objXmlPowerNode = objXmlPowerDocument.SelectSingleNode("/chummer/powers/power[name = \"Dual Natured\"]");
-
-				TreeNode objNode = new TreeNode();
-				CritterPower objCritterPower = new CritterPower(_objCharacter);
-				objCritterPower.Create(objXmlPowerNode, _objCharacter, objNode);
-				_objCharacter.CritterPowers.Add(objCritterPower);
-
-				treCritterPowers.Nodes[0].Nodes.Add(objNode);
-				treCritterPowers.Nodes[0].Expand();
-			}
-
-			// Gain the Immunity (Normal Weapons) Critter Power if it does not yet exist.
-			blnHasPower = false;
-			foreach (CritterPower objPower in _objCharacter.CritterPowers)
-			{
-				if (objPower.Name == "Immunity" && objPower.Extra == "Normal Weapons")
-					blnHasPower = true;
-			}
-			if (!blnHasPower)
-			{
-				XmlDocument objXmlPowerDocument = XmlManager.Instance.Load("critterpowers.xml");
-				XmlNode objXmlPowerNode = objXmlPowerDocument.SelectSingleNode("/chummer/powers/power[name = \"Immunity\"]");
-
-				TreeNode objNode = new TreeNode();
-				CritterPower objCritterPower = new CritterPower(_objCharacter);
-				objCritterPower.Create(objXmlPowerNode, _objCharacter, objNode, 0, "Normal Weapons");
-				_objCharacter.CritterPowers.Add(objCritterPower);
-
-				treCritterPowers.Nodes[0].Nodes.Add(objNode);
-				treCritterPowers.Nodes[0].Expand();
-			}
+			// Gain the Dual Natured and Immunity (Normal Weapons) Critter Powers if they do not yet exist.
+			foreach (CritterPower objPower in CritterPower.AddCyberzombiePowers(_objCharacter))
+				_objFunctions.CreateCritterPowerTreeNode(objPower, treCritterPowers, cmsCritterPowers);
 
 			mnuSpecialCyberzombie.Visible = false;
 
@@ -3523,20 +3400,9 @@ namespace Chummer
 
 		private void mnuSpecialConvertToFreeSprite_Click(object sender, EventArgs e)
 		{
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
-			XmlNode objXmlPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Denial\"]");
-			TreeNode objNode = new TreeNode();
-			CritterPower objPower = new CritterPower(_objCharacter);
-			objPower.Create(objXmlPower, _objCharacter, objNode);
+			CritterPower objPower = CritterPower.Add(_objCharacter, "Denial");
 			objPower.CountTowardsLimit = false;
-			objNode.ContextMenuStrip = cmsCritterPowers;
-			if (objPower.InternalId == Guid.Empty.ToString())
-				return;
-
-			_objCharacter.CritterPowers.Add(objPower);
-
-			treCritterPowers.Nodes[0].Nodes.Add(objNode);
-			treCritterPowers.Nodes[0].Expand();
+			_objFunctions.CreateCritterPowerTreeNode(objPower, treCritterPowers, cmsCritterPowers);
 
 			_objCharacter.MetatypeCategory = "Free Sprite";
 			mnuSpecialConvertToFreeSprite.Visible = false;
@@ -4644,56 +4510,13 @@ namespace Chummer
 
 			XmlNode objXmlProgram = objXmlDocument.SelectSingleNode("/chummer/programs/program[name = \"" + frmPickProgram.SelectedProgram + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			TechProgram objProgram = new TechProgram(_objCharacter);
-			objProgram.Create(objXmlProgram, _objCharacter, objNode);
+			objProgram.Create(objXmlProgram, _objCharacter);
 			if (objProgram.InternalId == Guid.Empty.ToString())
 				return;
 
 			_objCharacter.TechPrograms.Add(objProgram);
-
-			if (objProgram.CalculatedCapacity > 0)
-				objNode.ContextMenuStrip = cmsComplexForm;
-
-			switch (objProgram.Category)
-			{
-				case "Advanced":
-					treComplexForms.Nodes[0].Nodes.Add(objNode);
-					treComplexForms.Nodes[0].Expand();
-					break;
-				case "ARE Programs":
-					treComplexForms.Nodes[1].Nodes.Add(objNode);
-					treComplexForms.Nodes[1].Expand();
-					break;
-				case "Autosoft":
-					treComplexForms.Nodes[2].Nodes.Add(objNode);
-					treComplexForms.Nodes[2].Expand();
-					break;
-				case "Common Use":
-					treComplexForms.Nodes[3].Nodes.Add(objNode);
-					treComplexForms.Nodes[3].Expand();
-					break;
-				case "Hacking":
-					treComplexForms.Nodes[4].Nodes.Add(objNode);
-					treComplexForms.Nodes[4].Expand();
-					break;
-				case "Malware":
-					treComplexForms.Nodes[5].Nodes.Add(objNode);
-					treComplexForms.Nodes[5].Expand();
-					break;
-				case "Sensor Software":
-					treComplexForms.Nodes[6].Nodes.Add(objNode);
-					treComplexForms.Nodes[6].Expand();
-					break;
-				case "Skillsofts":
-					treComplexForms.Nodes[7].Nodes.Add(objNode);
-					treComplexForms.Nodes[7].Expand();
-					break;
-				case "Tactical AR Software":
-					treComplexForms.Nodes[8].Nodes.Add(objNode);
-					treComplexForms.Nodes[8].Expand();
-					break;
-			}
+			_objFunctions.CreateTechProgramTreeNode(objProgram, treComplexForms, cmsComplexForm, cmsComplexFormPlugin);
 
 			_objFunctions.SortTree(treComplexForms);
 			UpdateCharacterInfo();
@@ -5396,26 +5219,14 @@ namespace Chummer
 			
 			objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
 			XmlNode objXmlPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + frmPickCritterPower.SelectedPower + "\"]");
-			TreeNode objNode = new TreeNode();
 			CritterPower objPower = new CritterPower(_objCharacter);
-			objPower.Create(objXmlPower, _objCharacter, objNode, frmPickCritterPower.SelectedRating);
+			objPower.Create(objXmlPower, _objCharacter, frmPickCritterPower.SelectedRating);
 			objPower.PowerPoints = frmPickCritterPower.PowerPoints;
-			objNode.ContextMenuStrip = cmsCritterPowers;
 			if (objPower.InternalId == Guid.Empty.ToString())
 				return;
 
 			_objCharacter.CritterPowers.Add(objPower);
-
-			if (objPower.Category != "Weakness")
-			{
-				treCritterPowers.Nodes[0].Nodes.Add(objNode);
-				treCritterPowers.Nodes[0].Expand();
-			}
-			else
-			{
-				treCritterPowers.Nodes[1].Nodes.Add(objNode);
-				treCritterPowers.Nodes[1].Expand();
-			}
+			_objFunctions.CreateCritterPowerTreeNode(objPower, treCritterPowers, cmsCritterPowers);
 
 			_objFunctions.SortTree(treCritterPowers);
 			UpdateCharacterInfo();
@@ -5693,37 +5504,8 @@ namespace Chummer
 				}
 
 				// Add any Critter Powers that are gained through the Quality (Infected).
-				if (objXmlQuality.SelectNodes("powers/power").Count > 0)
-				{
-					objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
-					foreach (XmlNode objXmlPower in objXmlQuality.SelectNodes("powers/power"))
-					{
-						XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-						TreeNode objPowerNode = new TreeNode();
-						CritterPower objPower = new CritterPower(_objCharacter);
-						string strForcedValue = "";
-						int intRating = 0;
-
-						if (objXmlPower.Attributes["rating"] != null)
-							intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
-						if (objXmlPower.Attributes["select"] != null)
-							strForcedValue = objXmlPower.Attributes["select"].InnerText;
-
-						objPower.Create(objXmlCritterPower, _objCharacter, objPowerNode, intRating, strForcedValue);
-						_objCharacter.CritterPowers.Add(objPower);
-
-						if (objPower.Category != "Weakness")
-						{
-							treCritterPowers.Nodes[0].Nodes.Add(objPowerNode);
-							treCritterPowers.Nodes[0].Expand();
-						}
-						else
-						{
-							treCritterPowers.Nodes[1].Nodes.Add(objPowerNode);
-							treCritterPowers.Nodes[1].Expand();
-						}
-					}
-				}
+				foreach (CritterPower objPower in CritterPower.AddGranted(_objCharacter, objXmlQuality))
+					_objFunctions.CreateCritterPowerTreeNode(objPower, treCritterPowers, cmsCritterPowers);
 			}
 			else
 			{
@@ -7565,17 +7347,13 @@ namespace Chummer
 
 			XmlNode objXmlOption = objXmlDocument.SelectSingleNode("/chummer/options/option[name = \"" + frmPickProgramOption.SelectedOption + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			TechProgramOption objOption = new TechProgramOption(_objCharacter);
-			objOption.Create(objXmlOption, _objCharacter, objNode);
-			objNode.ContextMenuStrip = cmsComplexFormPlugin;
+			objOption.Create(objXmlOption, _objCharacter);
 			if (objOption.InternalId == Guid.Empty.ToString())
 				return;
 
 			objProgram.Options.Add(objOption);
-
-			treComplexForms.SelectedNode.Nodes.Add(objNode);
-			treComplexForms.SelectedNode.Expand();
+			_objFunctions.CreateTechProgramOptionTreeNode(objOption, treComplexForms.SelectedNode, cmsComplexFormPlugin);
 
 			UpdateCharacterInfo();
 		}
@@ -16214,10 +15992,9 @@ namespace Chummer
 					if (objXmlProgram.Attributes["select"] != null)
 						strForceValue = objXmlProgram.Attributes["select"].InnerText;
 
-					TreeNode objNode = new TreeNode();
 					TechProgram objProgram = new TechProgram(_objCharacter);
-					objProgram.Create(objXmlProgramNode, _objCharacter, objNode, strForceValue);
-					objProgram.KeepWithoutChoice(objNode);
+					objProgram.Create(objXmlProgramNode, _objCharacter, strForceValue);
+					objProgram.KeepWithoutChoice();
 
 					// Set the Rating of the Power if applicable.
 					if (objXmlProgram["rating"] != null)
@@ -16232,62 +16009,19 @@ namespace Chummer
 
 						XmlNode objXmlOptionNode = objXmlProgramDocument.SelectSingleNode("/chummer/options/option[name = \"" + objXmlOption["name"].InnerText + "\"]");
 
-						TreeNode objChildNode = new TreeNode();
 						TechProgramOption objOption = new TechProgramOption(_objCharacter);
-						objOption.Create(objXmlOptionNode, _objCharacter, objChildNode, strChildForceValue);
-						objOption.KeepWithoutChoice(objChildNode);
-						objChildNode.ContextMenuStrip = cmsComplexFormPlugin;
+						objOption.Create(objXmlOptionNode, _objCharacter, strChildForceValue);
+						objOption.KeepWithoutChoice();
 
 						// Set the Rating of the Option if applicable.
 						if (objXmlOption["rating"] != null)
 							objOption.Rating = Convert.ToInt32(objXmlOption["rating"].InnerText);
 
 						objProgram.Options.Add(objOption);
-						objNode.Nodes.Add(objChildNode);
-						objNode.Expand();
-					}
-
-					switch (objProgram.Category)
-					{
-						case "Advanced":
-							treComplexForms.Nodes[0].Nodes.Add(objNode);
-							treComplexForms.Nodes[0].Expand();
-							break;
-						case "ARE Programs":
-							treComplexForms.Nodes[1].Nodes.Add(objNode);
-							treComplexForms.Nodes[1].Expand();
-							break;
-						case "Autosoft":
-							treComplexForms.Nodes[2].Nodes.Add(objNode);
-							treComplexForms.Nodes[2].Expand();
-							break;
-						case "Common Use":
-							treComplexForms.Nodes[3].Nodes.Add(objNode);
-							treComplexForms.Nodes[3].Expand();
-							break;
-						case "Hacking":
-							treComplexForms.Nodes[4].Nodes.Add(objNode);
-							treComplexForms.Nodes[4].Expand();
-							break;
-						case "Malware":
-							treComplexForms.Nodes[5].Nodes.Add(objNode);
-							treComplexForms.Nodes[5].Expand();
-							break;
-						case "Sensor Software":
-							treComplexForms.Nodes[6].Nodes.Add(objNode);
-							treComplexForms.Nodes[6].Expand();
-							break;
-						case "Skillsofts":
-							treComplexForms.Nodes[7].Nodes.Add(objNode);
-							treComplexForms.Nodes[7].Expand();
-							break;
-						case "Tactical AR Software":
-							treComplexForms.Nodes[8].Nodes.Add(objNode);
-							treComplexForms.Nodes[8].Expand();
-							break;
 					}
 
 					_objCharacter.TechPrograms.Add(objProgram);
+					_objFunctions.CreateTechProgramTreeNode(objProgram, treComplexForms, cmsComplexForm, cmsComplexFormPlugin);
 
 					_objFunctions.SortTree(treComplexForms);
 				}

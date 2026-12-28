@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
-using System.Xml.XPath;
+using static Chummer.CritterFormula;
 
 namespace Chummer
 {
@@ -636,123 +637,19 @@ namespace Chummer
 				// Add any Critter Powers the Metatype/Critter should have.
 				XmlNode objXmlCritter = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
 
-				objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
-				foreach (XmlNode objXmlPower in objXmlCritter.SelectNodes("powers/power"))
-				{
-					XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-					TreeNode objNode = new TreeNode();
-					CritterPower objPower = new CritterPower(_objCharacter);
-					string strForcedValue = "";
-					int intRating = 0;
-
-					if (objXmlPower.Attributes["rating"] != null)
-						intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
-					if (objXmlPower.Attributes["select"] != null)
-						strForcedValue = objXmlPower.Attributes["select"].InnerText;
-
-					objPower.Create(objXmlCritterPower, _objCharacter, objNode, intRating, strForcedValue);
-					objPower.KeepWithoutChoice(objNode);
-					objPower.CountTowardsLimit = false;
-					_objCharacter.CritterPowers.Add(objPower);
-				}
+				List<CritterPower> lstPowers = CritterPower.AddGranted(_objCharacter, objXmlCritter);
 
 				// Add any Critter Powers the Metavariant should have.
 				if (objXmlMetavariant != null)
-				{
-					foreach (XmlNode objXmlPower in objXmlMetavariant.SelectNodes("powers/power"))
-					{
-						XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
-						CritterPower objPower = new CritterPower(_objCharacter);
-						string strForcedValue = "";
-						int intRating = 0;
-
-						if (objXmlPower.Attributes["rating"] != null)
-							intRating = Convert.ToInt32(objXmlPower.Attributes["rating"].InnerText);
-						if (objXmlPower.Attributes["select"] != null)
-							strForcedValue = objXmlPower.Attributes["select"].InnerText;
-
-						objPower.Create(objXmlCritterPower, _objCharacter, objNode, intRating, strForcedValue);
-						objPower.KeepWithoutChoice(objNode);
-						objPower.CountTowardsLimit = false;
-						_objCharacter.CritterPowers.Add(objPower);
-					}
-				}
+					lstPowers.AddRange(CritterPower.AddGranted(_objCharacter, objXmlMetavariant));
 
 				// If this is a Blood Spirit, add their free Critter Powers.
 				if (chkBloodSpirit.Checked)
 				{
-					XmlNode objXmlCritterPower;
-					TreeNode objNode;
-					CritterPower objPower;
-					bool blnAddPower = true;
-
-					// Energy Drain.
-					foreach (CritterPower objFindPower in _objCharacter.CritterPowers)
-					{
-						if (objFindPower.Name == "Energy Drain")
-						{
-							blnAddPower = false;
-							break;
-						}
-					}
-					if (blnAddPower)
-					{
-						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Energy Drain\"]");
-						objNode = new TreeNode();
-						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "");
-						objPower.CountTowardsLimit = false;
-						_objCharacter.CritterPowers.Add(objPower);
-					}
-
-					// Fear.
-					blnAddPower = true;
-					foreach (CritterPower objFindPower in _objCharacter.CritterPowers)
-					{
-						if (objFindPower.Name == "Fear")
-						{
-							blnAddPower = false;
-							break;
-						}
-					}
-					if (blnAddPower)
-					{
-						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Fear\"]");
-						objNode = new TreeNode();
-						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "");
-						objPower.CountTowardsLimit = false;
-						_objCharacter.CritterPowers.Add(objPower);
-					}
-
-					// Natural Weapon.
-					objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Natural Weapon\"]");
-					objNode = new TreeNode();
-					objPower = new CritterPower(_objCharacter);
-					objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "DV " + intForce.ToString() + "P, AP 0");
-					objPower.CountTowardsLimit = false;
-					_objCharacter.CritterPowers.Add(objPower);
-
-					// Evanescence.
-					blnAddPower = true;
-					foreach (CritterPower objFindPower in _objCharacter.CritterPowers)
-					{
-						if (objFindPower.Name == "Evanescence")
-						{
-							blnAddPower = false;
-							break;
-						}
-					}
-					if (blnAddPower)
-					{
-						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Evanescence\"]");
-						objNode = new TreeNode();
-						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "");
-						objPower.CountTowardsLimit = false;
-						_objCharacter.CritterPowers.Add(objPower);
-					}
+					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Energy Drain"));
+					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Fear"));
+					lstPowers.Add(CritterPower.Add(_objCharacter, "Natural Weapon", strExtra: "DV " + intForce.ToString() + "P, AP 0"));
+					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Evanescence"));
 				}
 
 				// Remove the Critter's Materialization Power if they have it. Add the Possession or Inhabitation Power if the Possession-based Tradition checkbox is checked.
@@ -768,13 +665,12 @@ namespace Chummer
 					}
 
 					// Add the selected Power.
-					XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + cboPossessionMethod.SelectedValue.ToString() + "\"]");
-					TreeNode objNode = new TreeNode();
-					CritterPower objPower = new CritterPower(_objCharacter);
-					objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "");
-					objPower.CountTowardsLimit = false;
-					_objCharacter.CritterPowers.Add(objPower);
+					lstPowers.Add(CritterPower.Add(_objCharacter, cboPossessionMethod.SelectedValue.ToString()));
 				}
+
+				// AddIfMissing returns null for a Power the Critter already has.
+				foreach (CritterPower objPower in lstPowers.Where(objAdded => objAdded != null))
+					objPower.CountTowardsLimit = false;
 
 				// Set the Skill Ratings for the Critter.
 				foreach (XmlNode objXmlSkill in objXmlCritter.SelectNodes("skills/skill"))
@@ -860,39 +756,7 @@ namespace Chummer
 				}
 
             	// Add any Complex Forms the Critter comes with (typically Sprites)
-				XmlDocument objXmlProgramDocument = XmlManager.Instance.Load("programs.xml");
-				foreach (XmlNode objXmlComplexForm in objXmlCritter.SelectNodes("complexforms/complexform"))
-				{
-					int intRating = 0;
-					if (objXmlComplexForm.Attributes["rating"] != null)
-						intRating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-					string strForceValue = "";
-					if (objXmlComplexForm.Attributes["select"] != null)
-						strForceValue = objXmlComplexForm.Attributes["select"].InnerText;
-					XmlNode objXmlProgram = objXmlProgramDocument.SelectSingleNode("/chummer/programs/program[name = \"" + objXmlComplexForm.InnerText + "\"]");
-					TreeNode objNode = new TreeNode();
-					TechProgram objProgram = new TechProgram(_objCharacter);
-					objProgram.Create(objXmlProgram, _objCharacter, objNode, strForceValue);
-					objProgram.Rating = intRating;
-					_objCharacter.TechPrograms.Add(objProgram);
-
-					// Add the Program Option if applicable.
-					if (objXmlComplexForm.Attributes["option"] != null)
-					{
-						int intOptRating = 0;
-						if (objXmlComplexForm.Attributes["optionrating"] != null)
-							intOptRating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["optionrating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-						string strOptForceValue = "";
-						if (objXmlComplexForm.Attributes["optionselect"] != null)
-							strOptForceValue = objXmlComplexForm.Attributes["optionselect"].InnerText;
-						XmlNode objXmlOption = objXmlProgramDocument.SelectSingleNode("/chummer/options/option[name = \"" + objXmlComplexForm.Attributes["option"].InnerText + "\"]");
-						TreeNode objNodeOpt = new TreeNode();
-						TechProgramOption objOption = new TechProgramOption(_objCharacter);
-						objOption.Create(objXmlOption, _objCharacter, objNodeOpt, strOptForceValue);
-						objOption.Rating = intOptRating;
-						objProgram.Options.Add(objOption);
-					}
-				}
+				TechProgram.AddGranted(_objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value));
 
 				// Add any Gear the Critter comes with (typically Programs for A.I.s)
 				XmlDocument objXmlGearDocument = XmlManager.Instance.Load("gear.xml");
@@ -932,42 +796,6 @@ namespace Chummer
                 MessageBox.Show(LanguageManager.Instance.GetString("Message_Metatype_SelectMetatype"), LanguageManager.Instance.GetString("MessageTitle_Metatype_SelectMetatype"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
-		/// <summary>
-		/// Convert Force, 1D6, or 2D6 into a usable value.
-		/// </summary>
-		/// <param name="strIn">Expression to convert.</param>
-		/// <param name="intForce">Force value to use.</param>
-		/// <param name="intOffset">Dice offset.</param>
-		/// <returns></returns>
-		public string ExpressionToString(string strIn, int intForce, int intOffset)
-		{
-			int intValue = 0;
-			XmlDocument objXmlDocument = new XmlDocument();
-			XPathNavigator nav = objXmlDocument.CreateNavigator();
-			XPathExpression xprAttribute = nav.Compile(strIn.Replace("/", " div ").Replace("F", intForce.ToString()).Replace("1D6", intForce.ToString()).Replace("2D6", intForce.ToString()));
-			// This statement is wrapped in a try/catch since trying 1 div 2 results in an error with XSLT.
-			try
-			{
-				intValue = Convert.ToInt32(nav.Evaluate(xprAttribute).ToString());
-			}
-			catch
-			{
-				intValue = 1;
-			}
-			intValue += intOffset;
-			if (intForce > 0)
-			{
-				if (intValue < 1)
-					intValue = 1;
-			}
-			else
-			{
-				if (intValue < 0)
-					intValue = 0;
-			}
-			return intValue.ToString();
-		}
 
         /// <summary>
         /// Populate the list of Metatypes.

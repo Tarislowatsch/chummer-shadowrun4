@@ -1,4 +1,8 @@
 Unreleased
+- a complex form or complex form option with a choice shows it once in the list; after opening the character it was there twice, or the option showed the choice of the complex form
+- a new critter power shows its rating in the list at once, and its choice in the selected language; both were missing until the character was opened again
+- the critter powers of a new Cyberzombie or an Infected quality have their context menu at once; it was missing until the character was opened again
+- in creation, a complex form from a PACKS kit shows its rating and has its context menu at once; it showed rating 1 until the character was opened again
 - the Street lifestyle given at the end of creation and the lifestyle of a new Cyberzombie have their context menu at once; it was missing until the character was opened again
 - in creation, a martial art from a PACKS kit has its context menu at once; it was missing until the character was opened again
 - in creation, an advanced lifestyle from a PACKS kit can be selected and deleted at once; selecting it crashed until the character was opened again

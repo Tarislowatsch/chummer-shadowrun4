@@ -110,13 +110,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddComplexForm_Click");
 				AssertUnpaidUnlessAccepted(character, outcome);
 				check(form, character);
-			}, dialog => FormHost.Confirm<frmSelectProgram>(dialog, () =>
-			{
-				TreeView programs = FormHost.ControlField<TreeView>(dialog, "trePrograms");
-				programs.SelectedNode = programs.Nodes.Cast<TreeNode>()
-					.SelectMany(category => category.Nodes.Cast<TreeNode>())
-					.Single(node => node.Tag.ToString() == Program);
-			}));
+			}, dialog => PickProgram(dialog, Program));
 		}
 
 		private static FormHost.Result SwapQuality(

@@ -64,22 +64,15 @@ namespace Chummer.Tests.Consumption.Expressions
 			Assert.Empty(expected.Except(fields, StringComparer.Ordinal));
 		}
 
-		// - updating the hash is only correct after re-reading all three and fixing the port
-		private const string PinnedFingerprint = "D99127C4BBF57F09";
+		// - updating the hash is only correct after re-reading the original and fixing the port
+		private const string PinnedFingerprint = "F78E1EBBFFCC3A91";
 
 		[Fact]
 		public void ExpressionToStringUnchangedSinceItsPortWasWritten()
 		{
-			IReadOnlyDictionary<string, string> actual = SourceMembers.Fingerprints(CritterExpressions.Calculators);
-
-			string[] drifted = actual
-				.Where(entry => !string.Equals(entry.Value, PinnedFingerprint, StringComparison.Ordinal))
-				.Select(entry => entry.Key + " now hashes to " + entry.Value)
-				.ToArray();
-
-			FailureReport.AssertNoneInFull(
-				"Pinned as " + PinnedFingerprint + ". Re-read each copy, fix CritterExpressions, then update the hash",
-				drifted);
+			PinReport.AssertEqual("Re-read the original, fix CritterExpressions, then update the hash. Hashes",
+				new Dictionary<string, string> { { CritterExpressions.Calculator, PinnedFingerprint } },
+				SourceMembers.Fingerprints(new[] { CritterExpressions.Calculator }));
 		}
 	}
 }

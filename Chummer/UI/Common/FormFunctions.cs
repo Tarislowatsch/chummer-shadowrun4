@@ -16,6 +16,13 @@ namespace Chummer
 		// In the order of the nodes of the Spell TreeView.
 		private static readonly string[] SpellCategories = { "Combat", "Detection", "Health", "Illusion", "Manipulation", "Geomancy Ritual" };
 
+		// In the order of the nodes of the Complex Form TreeView.
+		private static readonly string[] ProgramCategories =
+		{
+			"Advanced", "ARE Programs", "Autosoft", "Common Use", "Hacking", "Malware",
+			"Sensor Software", "Skillsofts", "Tactical AR Software",
+		};
+
 		public FormFunctions(Character objCharacter) : base(objCharacter)
 		{
 			_objCharacter = objCharacter;
@@ -322,9 +329,48 @@ namespace Chummer
 		/// <returns>The new Node, outside the TreeView if the category is unknown.</returns>
 		public TreeNode CreateSpellTreeNode(Spell objSpell, TreeView treSpells, ContextMenuStrip cmsSpell)
 		{
-			TreeNode objNode = NewNode(objSpell.DisplayName, objSpell.InternalId, objSpell.Notes, cmsSpell);
-			int intCategory = Array.IndexOf(SpellCategories, objSpell.Category);
-			return intCategory < 0 ? objNode : AddBelow(treSpells.Nodes[intCategory], objNode);
+			return AddBelowCategory(treSpells, SpellCategories, objSpell.Category,
+				NewNode(objSpell.DisplayName, objSpell.InternalId, objSpell.Notes, cmsSpell));
+		}
+
+		/// <summary>
+		/// Add a Complex Form and its Options to the Node of its category.
+		/// </summary>
+		/// <param name="objProgram">Complex Form to add.</param>
+		/// <param name="treComplexForms">Complex Form TreeView.</param>
+		/// <param name="cmsComplexForm">ContextMenuStrip for the Node of a Complex Form that takes Options.</param>
+		/// <param name="cmsOption">ContextMenuStrip for the Option Nodes.</param>
+		/// <returns>The new Node, outside the TreeView if the category is unknown.</returns>
+		public TreeNode CreateTechProgramTreeNode(TechProgram objProgram, TreeView treComplexForms, ContextMenuStrip cmsComplexForm, ContextMenuStrip cmsOption)
+		{
+			ContextMenuStrip cmsMenu = objProgram.CalculatedCapacity > 0 ? cmsComplexForm : null;
+			TreeNode objNode = NewNode(objProgram.DisplayName, objProgram.InternalId, objProgram.Notes, cmsMenu);
+			foreach (TechProgramOption objOption in objProgram.Options)
+				CreateTechProgramOptionTreeNode(objOption, objNode, cmsOption);
+			return AddBelowCategory(treComplexForms, ProgramCategories, objProgram.Category, objNode);
+		}
+
+		/// <summary>
+		/// Add a Complex Form Option to the Node of its Complex Form.
+		/// </summary>
+		/// <param name="objOption">Option to add.</param>
+		/// <param name="objProgramNode">Node of the Complex Form.</param>
+		/// <param name="cmsOption">ContextMenuStrip for the Option Node.</param>
+		public TreeNode CreateTechProgramOptionTreeNode(TechProgramOption objOption, TreeNode objProgramNode, ContextMenuStrip cmsOption)
+		{
+			return AddBelow(objProgramNode, NewNode(objOption.DisplayName, objOption.InternalId, objOption.Notes, cmsOption));
+		}
+
+		/// <summary>
+		/// Add a Critter Power to the Critter Power TreeView, a Weakness below its own Node.
+		/// </summary>
+		/// <param name="objPower">Critter Power to add.</param>
+		/// <param name="treCritterPowers">Critter Power TreeView.</param>
+		/// <param name="cmsCritterPower">ContextMenuStrip for the Critter Power Node.</param>
+		public TreeNode CreateCritterPowerTreeNode(CritterPower objPower, TreeView treCritterPowers, ContextMenuStrip cmsCritterPower)
+		{
+			return AddBelow(treCritterPowers.Nodes[objPower.Category != "Weakness" ? 0 : 1],
+				NewNode(objPower.DisplayName, objPower.InternalId, objPower.Notes, cmsCritterPower));
 		}
 
 		/// <summary>
@@ -395,6 +441,12 @@ namespace Chummer
 			if (strNotes != "")
 				objNode.ForeColor = Color.SaddleBrown;
 			return objNode;
+		}
+
+		private static TreeNode AddBelowCategory(TreeView treTree, string[] strCategories, string strCategory, TreeNode objNode)
+		{
+			int intCategory = Array.IndexOf(strCategories, strCategory);
+			return intCategory < 0 ? objNode : AddBelow(treTree.Nodes[intCategory], objNode);
 		}
 
 		private static TreeNode AddBelow(TreeNode objParent, TreeNode objNode)
