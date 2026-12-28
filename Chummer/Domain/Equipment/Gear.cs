@@ -230,36 +230,7 @@ namespace Chummer
 			}
 
 			// Check for a Variable Cost.
-			if (objXmlGear["cost"] != null)
-			{
-				if (objXmlGear["cost"].InnerText.StartsWith("Variable"))
-				{
-					int intMin = 0;
-					int intMax = 0;
-					string strCost = objXmlGear["cost"].InnerText.Replace("Variable(", string.Empty).Replace(")", string.Empty);
-					if (strCost.Contains("-"))
-					{
-						string[] strValues = strCost.Split('-');
-						intMin = Convert.ToInt32(strValues[0]);
-						intMax = Convert.ToInt32(strValues[1]);
-					}
-					else
-						intMin = Convert.ToInt32(strCost.Replace("+", string.Empty));
-
-					if (intMin != 0 || intMax != 0)
-					{
-						frmSelectNumber frmPickNumber = new frmSelectNumber();
-						if (intMax == 0)
-							intMax = 1000000;
-						frmPickNumber.Minimum = intMin;
-						frmPickNumber.Maximum = intMax;
-						frmPickNumber.Description = LanguageManager.Instance.GetString("String_SelectVariableCost").Replace("{0}", DisplayNameShort);
-						frmPickNumber.AllowCancel = false;
-						frmPickNumber.ShowDialog();
-						_strCost = frmPickNumber.SelectedValue.ToString();
-					}
-				}
-			}
+			_strCost = VariableCost.Resolve(_strCost, DisplayNameShort);
 
 			string strSource = _guiID.ToString();
 
@@ -269,13 +240,9 @@ namespace Chummer
 			// If the Gear is Ammunition, ask the user to select a Weapon Category for it to be limited to.
 			if (_strCategory == "Ammunition" && _strName.StartsWith("Ammo:"))
 			{
-				frmSelectWeaponCategory frmPickWeaponCategory = new frmSelectWeaponCategory();
-				frmPickWeaponCategory.Description = LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo");
-				if (strForceValue != "")
-					frmPickWeaponCategory.OnlyCategory = strForceValue;
-				frmPickWeaponCategory.ShowDialog();
-
-				_strExtra = frmPickWeaponCategory.SelectedCategory;
+				string strWeaponCategory;
+				SelectionPrompt.Default.TryPickWeaponCategory(LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo"), strForceValue, out strWeaponCategory);
+				_strExtra = strWeaponCategory ?? "";
 				objNode.Text += " (" + _strExtra + ")";
 			}
 

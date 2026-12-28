@@ -23,7 +23,7 @@ namespace Chummer.Tests.Presentation
 		[Fact]
 		public void TheAppAnswersPromptsWithItsForms()
 		{
-			Assert.Contains("ImprovementManager.DefaultPrompt = new FormSelectionPrompt();",
+			Assert.Contains("SelectionPrompt.Default = new FormSelectionPrompt();",
 				SourceCorpus.Declaring("Program").Source.JoinedCode);
 		}
 

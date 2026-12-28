@@ -1,4 +1,6 @@
 Unreleased
+- in career mode, buying ammunition for a grenade, rocket or missile in the weapon list asks for the weapon category; it crashed
+- ammunition for a given weapon category no longer flashes a window: in career mode for a weapon or a larger quantity, in creation from a PACKS kit
 - a complex form or complex form option with a choice shows it once in the list; after opening the character it was there twice, or the option showed the choice of the complex form
 - a new critter power shows its rating in the list at once, and its choice in the selected language; both were missing until the character was opened again
 - the critter powers of a new Cyberzombie or an Infected quality have their context menu at once; it was missing until the character was opened again

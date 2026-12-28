@@ -18,7 +18,7 @@ namespace Chummer
 		private string _strForcedValue = "";
 		private readonly List<Improvement> _lstTransaction = new List<Improvement>();
 
-		/// <param name="objPrompt">Who answers what a bonus asks. Default: DefaultPrompt.</param>
+		/// <param name="objPrompt">Who answers what a bonus asks. Default: SelectionPrompt.Default.</param>
 		public ImprovementManager(Character objCharacter, ISelectionPrompt objPrompt = null)
 		{
 			LanguageManager.Instance.Load(GlobalOptions.Instance.Language, null);
@@ -27,17 +27,11 @@ namespace Chummer
 		}
 
 		#region Properties
-		/// <summary>
-		/// Answers for every manager without a prompt of its own. The user interface sets it when it starts.
-		/// </summary>
-		public static ISelectionPrompt DefaultPrompt { get; set; }
-
 		private ISelectionPrompt Prompt
 		{
 			get
 			{
-				return _objPrompt ?? DefaultPrompt
-					?? throw new InvalidOperationException("A bonus asks for a selection, but ImprovementManager.DefaultPrompt is not set.");
+				return _objPrompt ?? SelectionPrompt.Default;
 			}
 		}
 

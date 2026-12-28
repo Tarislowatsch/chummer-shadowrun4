@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using Xunit;
 
@@ -120,21 +119,18 @@ namespace Chummer.GoldenMaster.Tests
 		private static string[] Offered(Character character)
 		{
 			string[] offered = null;
-			FormHost.Result result = FormHost.Shared.Run("license", run =>
+			PromptHost.Run("license", dialog =>
 			{
-				run.Answer = dialog =>
-				{
-					offered = FormHost.ControlField<ComboBox>(dialog, "cboAmmo").Items.Cast<ListItem>()
-						.Select(item => item.Name).ToArray();
-					// Left to the host, which cancels it.
-					return false;
-				};
+				offered = FormHost.ControlField<ComboBox>(dialog, "cboAmmo").Items.Cast<ListItem>()
+					.Select(item => item.Name).ToArray();
+				// Left to the host, which cancels it.
+				return false;
+			}, () =>
+			{
 				string picked;
 				new FormSelectionPrompt().TryPickRestrictedItem(character, "", out picked);
 				return picked;
 			});
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
 			return offered;
 		}
 	}

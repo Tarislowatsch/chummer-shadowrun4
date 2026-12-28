@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.PromptHost;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -274,6 +274,16 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				throw new NotSupportedException();
 			}
+
+			public bool TryPickNumber(string description, int minimum, int maximum, out int number)
+			{
+				throw new NotSupportedException();
+			}
+
+			public bool TryPickWeaponCategory(string description, string forced, out string category)
+			{
+				throw new NotSupportedException();
+			}
 		}
 
 		[Fact]
@@ -310,32 +320,26 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AMissingDefaultIsNamed()
 		{
-			ISelectionPrompt installed = ImprovementManager.DefaultPrompt;
-			ImprovementManager.DefaultPrompt = null;
+			ISelectionPrompt installed = SelectionPrompt.Default;
+			SelectionPrompt.Default = null;
 			try
 			{
 				InvalidOperationException error = Assert.Throws<InvalidOperationException>(
 					() => Create(new ImprovementManager(new Character()), "<selecttext />"));
-				Assert.Contains("DefaultPrompt", error.Message);
+				Assert.Contains("SelectionPrompt.Default", error.Message);
 			}
 			finally
 			{
-				ImprovementManager.DefaultPrompt = installed;
+				SelectionPrompt.Default = installed;
 			}
 		}
 
 		private static string Outcome(Prompt prompt, string answer, bool concat = true, string forced = "", string limit = "",
 			bool vehicle = false, string name = "pin", string friendlyName = "Friendly")
 		{
-			string offered = "nothing asked";
-			string output = Run(prompt.Bonus, dialog =>
-			{
-				Control choice = FormHost.ControlField<Control>(dialog, prompt.Control);
-				Control description = dialog.Controls.Find("lblDescription", true).SingleOrDefault();
-				offered = (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name
-					+ (description == null ? "" : " '" + description.Text + "'") + " [" + Offered(choice) + "]";
-				return answer != null ? FormHost.Confirm<Form>(dialog, () => Choose(choice, answer)) : FormHost.CancelIfLeftOpen(dialog);
-			}, () =>
+			Func<Form, Control> choice = dialog => FormHost.ControlField<Control>(dialog, prompt.Control);
+			Action<Form> choose = dialog => Choose(choice(dialog), answer);
+			return Asked(prompt.Bonus, dialog => Question(dialog) + " [" + Offered(choice(dialog)) + "]", answer == null ? null : choose, () =>
 			{
 				// Gear in a vehicle belongs to no character.
 				Character character = vehicle ? null : NewCharacter();
@@ -347,19 +351,6 @@ namespace Chummer.GoldenMaster.Tests
 					+ (character == null || character.InitiationEnabled ? "" : ", no tab")
 					+ string.Concat(character?.Improvements.Select(Describe) ?? new string[0]);
 			});
-			return offered + " -> " + output;
-		}
-
-		private static string Run(string label, Func<Form, bool> answer, Func<string> body)
-		{
-			FormHost.Result result = FormHost.Shared.Run(label, run =>
-			{
-				run.Answer = answer;
-				return body();
-			});
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
-			return result.Output;
 		}
 
 		private static bool Create(ImprovementManager manager, string bonus)
@@ -476,7 +467,7 @@ namespace Chummer.GoldenMaster.Tests
 			List<string> asked = new List<string>();
 			string output = Run(mentor.Item2, dialog =>
 			{
-				asked.Add((dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name + " '" + dialog.Text + "'");
+				asked.Add(Window(dialog) + " '" + dialog.Text + "'");
 				if (dialog is frmSelectMentorSpirit && mentor.Item2 != "")
 					return FormHost.Confirm<Form>(dialog, () => ChooseMentor(dialog, mentor.Item2, mentor.Item3));
 				if (dialog is frmSelectSkill && mentor.Item4 != "")

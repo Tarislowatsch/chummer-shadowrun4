@@ -11,6 +11,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("F+2", 6, 0, "8")]
 		[InlineData("floor(F/2)", 6, 0, "3")]
 		[InlineData("F/2", 3, 0, "1")]
+		[InlineData("F/2", 3, 2, "3")]
 		[InlineData("6+1D6", 5, 0, "11")]
 		[InlineData("2D6-1", 12, 0, "11")]
 		[InlineData("F", 2, 3, "5")]
