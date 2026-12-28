@@ -125,7 +125,8 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
 			{
 				FormHost.Click(form, "cmdAddGear_Click");
-				KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().InternalId);
+				KarmaPurchaseTests.OpenAndPick(form, "treWeapons", character.Weapons.Last().InternalId);
+				Assert.True(FormHost.ControlField<Button>(form, "cmdWeaponBuyAmmo").Enabled);
 
 				FormHost.Click(form, "cmdWeaponBuyAmmo_Click");
 
