@@ -175,33 +175,7 @@ namespace Chummer
 			}
 
 			// Check for a Variable Cost.
-			if (objXmlCyberware["cost"].InnerText.StartsWith("Variable"))
-			{
-				int intMin = 0;
-				int intMax = 0;
-				string strCost = objXmlCyberware["cost"].InnerText.Replace("Variable(", string.Empty).Replace(")", string.Empty);
-				if (strCost.Contains("-"))
-				{
-					string[] strValues = strCost.Split('-');
-					intMin = Convert.ToInt32(strValues[0]);
-					intMax = Convert.ToInt32(strValues[1]);
-				}
-				else
-					intMin = Convert.ToInt32(strCost.Replace("+", string.Empty));
-
-				if (intMin != 0 || intMax != 0)
-				{
-					frmSelectNumber frmPickNumber = new frmSelectNumber();
-					if (intMax == 0)
-						intMax = 1000000;
-					frmPickNumber.Minimum = intMin;
-					frmPickNumber.Maximum = intMax;
-					frmPickNumber.Description = LanguageManager.Instance.GetString("String_SelectVariableCost").Replace("{0}", DisplayNameShort);
-					frmPickNumber.AllowCancel = false;
-					frmPickNumber.ShowDialog();
-					_strCost = frmPickNumber.SelectedValue.ToString();
-				}
-			}
+			_strCost = VariableCost.Resolve(_strCost, DisplayNameShort);
 
 			// Add Cyberweapons if applicable.
 			if (objXmlCyberware.InnerXml.Contains("<addweapon>"))

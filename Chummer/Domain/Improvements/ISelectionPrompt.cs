@@ -3,7 +3,7 @@
 namespace Chummer
 {
 	/// <summary>
-	/// What the rules ask the user while they evaluate a bonus. Every question returns false if the user cancels it.
+	/// What the rules ask the user, for a bonus or for new equipment. Every question returns false if the user cancels it.
 	/// </summary>
 	public interface ISelectionPrompt
 	{
@@ -41,5 +41,13 @@ namespace Chummer
 
 		/// <param name="strXmlFile">Data file of the mentors: mentors.xml or paragons.xml.</param>
 		bool TryPickMentor(Character objCharacter, string strXmlFile, out MentorChoice objMentor);
+
+		/// <summary>
+		/// Not meant to be cancelled: the caller takes false as 0.
+		/// </summary>
+		bool TryPickNumber(string strDescription, int intMinimum, int intMaximum, out int intNumber);
+
+		/// <param name="strForced">Answers the question without the user, unless it is empty.</param>
+		bool TryPickWeaponCategory(string strDescription, string strForced, out string strCategory);
 	}
 }

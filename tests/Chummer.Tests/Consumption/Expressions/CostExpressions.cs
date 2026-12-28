@@ -5,12 +5,11 @@ using Chummer.Tests.Kernel;
 
 namespace Chummer.Tests.Consumption.Expressions
 {
-	// - each port replays the Create's Variable(...) handling, then the cost calculators
+	// - each port replays VariableCost where its Create uses it, then the cost calculators
 	// - Weapon and Lifestyle are absent: their Create converts <cost> and NumericFields pins it
 	// - parent cost, Body, Speed and Accel are runtime state, replaced by a round stand-in
 	public static class CostExpressions
 	{
-		// - the selection dialogs parse the raw XML on their own and are not replayed here
 		public static readonly IReadOnlyList<ExpressionChecks.ExpressionRule> Rules = new[]
 		{
 			// ArmorMod.TotalCost
@@ -51,6 +50,9 @@ namespace Chummer.Tests.Consumption.Expressions
 			"VehicleMod.OwnCost",
 			"Vehicle.TotalCost",
 			"Vehicle.OwnCost",
+			"VariableCost.Of",
+			"VariableCost.TryPick",
+			"VariableCost.Resolve",
 		};
 
 		private static readonly string StandIn = ExpressionChecks.RuntimeStandIn.ToString();
@@ -200,7 +202,7 @@ namespace Chummer.Tests.Consumption.Expressions
 			Convert.ToInt32(Math.Ceiling(Convert.ToDouble(evaluated, Cultures.Application)));
 		}
 
-		// - the Variable(min-max) / Variable(min+) parse four Creates repeat verbatim
+		// - VariableCost.Of, then what its caller makes of TryPick
 		// - the dialog then replaces the text with a number in range, unless both bounds are 0
 		public static string ResolveVariable(string cost)
 		{

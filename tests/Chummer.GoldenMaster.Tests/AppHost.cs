@@ -34,7 +34,7 @@ namespace Chummer.GoldenMaster.Tests
 			IsolateCurrentUserRegistry();
 			RedirectStartupPath();
 			// Program.Main does this in the app.
-			ImprovementManager.DefaultPrompt = new FormSelectionPrompt();
+			SelectionPrompt.Default = new FormSelectionPrompt();
 		}
 
 		// xUnit reports a throw here as a cleanup failure of the collection.

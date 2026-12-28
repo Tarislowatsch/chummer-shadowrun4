@@ -78,40 +78,13 @@ namespace Chummer
 			}
 
 			// Check for a Variable Cost.
-			if (objXmlArmorNode["cost"].InnerText.StartsWith("Variable"))
-			{
-				if (blnSkipCost)
-					_intCost = 0;
-				else
-				{
-					int intMin = 0;
-					int intMax = 0;
-					string strCost = objXmlArmorNode["cost"].InnerText.Replace("Variable(", string.Empty).Replace(")", string.Empty);
-					if (strCost.Contains("-"))
-					{
-						string[] strValues = strCost.Split('-');
-						intMin = Convert.ToInt32(strValues[0]);
-						intMax = Convert.ToInt32(strValues[1]);
-					}
-					else
-						intMin = Convert.ToInt32(strCost.Replace("+", string.Empty));
-
-					if (intMin != 0 || intMax != 0)
-					{
-						frmSelectNumber frmPickNumber = new frmSelectNumber();
-						if (intMax == 0)
-							intMax = 1000000;
-						frmPickNumber.Minimum = intMin;
-						frmPickNumber.Maximum = intMax;
-						frmPickNumber.Description = LanguageManager.Instance.GetString("String_SelectVariableCost").Replace("{0}", DisplayNameShort);
-						frmPickNumber.AllowCancel = false;
-						frmPickNumber.ShowDialog();
-						_intCost = frmPickNumber.SelectedValue;
-					}
-				}
-			}
-			else
+			VariableCost objVariableCost = VariableCost.Of(objXmlArmorNode["cost"].InnerText);
+			if (objVariableCost == null)
 				_intCost = Convert.ToInt32(objXmlArmorNode["cost"].InnerText);
+			else if (blnSkipCost)
+				_intCost = 0;
+			else
+				objVariableCost.TryPick(DisplayNameShort, out _intCost);
 
 			if (objXmlArmorNode["bonus"] != null && !blnSkipCost)
 			{

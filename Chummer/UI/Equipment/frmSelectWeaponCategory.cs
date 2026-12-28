@@ -24,14 +24,15 @@ namespace Chummer
 			_objXmlDocument = XmlManager.Instance.Load("weapons.xml");
 
 			// Build a list of Weapon Categories found in the Weapons file.
-			XmlNodeList objXmlCategoryList;
+			XmlNodeList objXmlCategoryList = _objXmlDocument.SelectNodes("/chummer/categories/category[. = \"" + _strForceCategory + "\"]");
 			List<ListItem> lstCategory = new List<ListItem>();
-			if (_strForceCategory != "")
+
+			// - an unknown category is the user's to replace, e.g. Gear, the one of a grenade
+			// - a window with a forced value starts hidden
+			if (objXmlCategoryList.Count == 0 && _strForceCategory != "Cyberware")
 			{
-				objXmlCategoryList = _objXmlDocument.SelectNodes("/chummer/categories/category[. = \"" + _strForceCategory + "\"]");
-			}
-			else
-			{
+				_strForceCategory = "";
+				Opacity = 1;
 				objXmlCategoryList = _objXmlDocument.SelectNodes("/chummer/categories/category");
 			}
 
