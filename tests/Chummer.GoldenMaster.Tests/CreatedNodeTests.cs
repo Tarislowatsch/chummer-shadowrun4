@@ -23,22 +23,6 @@ namespace Chummer.GoldenMaster.Tests
 				"48x <armor gear> menu <> -> <armor gear>, first Tarnholster",
 			} },
 			{ "armor mod", new[] { "10x <weapon mod> menu <> -> <weapon mod>, first Smartgunsystem" } },
-			{ "complex form", new[]
-			{
-				"5x text, first 'Aktionssoft (Stufe 1) (Abrichten)' -> 'Aktionssoft (Stufe 1) (Abrichten) (Animal Training)'",
-			} },
-			{ "complex form option", new[]
-			{
-				"1x text, first 'Limitierung (Typed) (Typed)' -> 'Limitierung (Typed) ()'",
-			} },
-			{ "critter power", new[]
-			{
-				"2x text, first 'Attributverbesserung (BOD)' -> 'Attributverbesserung (KON)'",
-			} },
-			{ "rated critter power", new[]
-			{
-				"4x text, first 'Panzer (Ballistisch)' -> 'Panzer (Ballistisch) (2)'",
-			} },
 			{ "cyberware", new[]
 			{
 				"12x <cyberware> colour GrayText -> none, first Eye Recording Unit",
@@ -213,38 +197,7 @@ namespace Chummer.GoldenMaster.Tests
 					CompareWeapons(weapons, weaponNodes, character, compare);
 				}
 			}),
-			Of("complex form", "programs.xml", "/chummer/programs/program", (xml, character, compare) =>
-			{
-				TechProgram program = new TechProgram(character);
-				TreeNode node = new TreeNode();
-				program.Create(xml, character, node);
-				string choice = program.Extra != "" ? " (" + program.Extra + ")" : "";
-				compare(node, Leaf(program.DisplayName + choice, program.InternalId));
-			}),
-			Of("complex form option", "programs.xml", "/chummer/options/option", (xml, character, compare) =>
-			{
-				// The loading loop shows the choice of the program here, not the option's.
-				TechProgramOption option = new TechProgramOption(character);
-				TreeNode node = new TreeNode();
-				option.Create(xml, character, node);
-				string choice = option.Extra != "" ? " (" + new TechProgram(character).Extra + ")" : "";
-				compare(node, Leaf(option.DisplayName + choice, option.InternalId));
-			}),
-			// The selection dialog offers a rating only for a power with <rating>.
-			Of("critter power", "critterpowers.xml", "/chummer/powers/power[not(rating)]", (xml, character, compare) =>
-				CritterPower(xml, character, 0, compare)),
-			Of("rated critter power", "critterpowers.xml", "/chummer/powers/power[rating]", (xml, character, compare) =>
-				CritterPower(xml, character, 2, compare)),
 		};
-
-		private static void CritterPower(XmlNode xml, Character character, int rating,
-			Action<TreeNode, TreeNode> compare)
-		{
-			CritterPower power = new CritterPower(character);
-			TreeNode node = new TreeNode();
-			power.Create(xml, character, node, rating);
-			compare(node, Leaf(power.DisplayName, power.InternalId));
-		}
 
 		private static void Cyberware(XmlNode xml, Character character, Improvement.ImprovementSource source,
 			Action<TreeNode, TreeNode> compare)

@@ -640,7 +640,6 @@ namespace Chummer
 				foreach (XmlNode objXmlPower in objXmlCritter.SelectNodes("powers/power"))
 				{
 					XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-					TreeNode objNode = new TreeNode();
 					CritterPower objPower = new CritterPower(_objCharacter);
 					string strForcedValue = "";
 					int intRating = 0;
@@ -650,8 +649,8 @@ namespace Chummer
 					if (objXmlPower.Attributes["select"] != null)
 						strForcedValue = objXmlPower.Attributes["select"].InnerText;
 
-					objPower.Create(objXmlCritterPower, _objCharacter, objNode, intRating, strForcedValue);
-					objPower.KeepWithoutChoice(objNode);
+					objPower.Create(objXmlCritterPower, _objCharacter, intRating, strForcedValue);
+					objPower.KeepWithoutChoice();
 					objPower.CountTowardsLimit = false;
 					_objCharacter.CritterPowers.Add(objPower);
 				}
@@ -662,7 +661,6 @@ namespace Chummer
 					foreach (XmlNode objXmlPower in objXmlMetavariant.SelectNodes("powers/power"))
 					{
 						XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
 						CritterPower objPower = new CritterPower(_objCharacter);
 						string strForcedValue = "";
 						int intRating = 0;
@@ -672,8 +670,8 @@ namespace Chummer
 						if (objXmlPower.Attributes["select"] != null)
 							strForcedValue = objXmlPower.Attributes["select"].InnerText;
 
-						objPower.Create(objXmlCritterPower, _objCharacter, objNode, intRating, strForcedValue);
-						objPower.KeepWithoutChoice(objNode);
+						objPower.Create(objXmlCritterPower, _objCharacter, intRating, strForcedValue);
+						objPower.KeepWithoutChoice();
 						objPower.CountTowardsLimit = false;
 						_objCharacter.CritterPowers.Add(objPower);
 					}
@@ -683,7 +681,6 @@ namespace Chummer
 				if (chkBloodSpirit.Checked)
 				{
 					XmlNode objXmlCritterPower;
-					TreeNode objNode;
 					CritterPower objPower;
 					bool blnAddPower = true;
 
@@ -699,9 +696,8 @@ namespace Chummer
 					if (blnAddPower)
 					{
 						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Energy Drain\"]");
-						objNode = new TreeNode();
 						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "");
+						objPower.Create(objXmlCritterPower, _objCharacter);
 						objPower.CountTowardsLimit = false;
 						_objCharacter.CritterPowers.Add(objPower);
 					}
@@ -719,18 +715,16 @@ namespace Chummer
 					if (blnAddPower)
 					{
 						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Fear\"]");
-						objNode = new TreeNode();
 						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "");
+						objPower.Create(objXmlCritterPower, _objCharacter);
 						objPower.CountTowardsLimit = false;
 						_objCharacter.CritterPowers.Add(objPower);
 					}
 
 					// Natural Weapon.
 					objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Natural Weapon\"]");
-					objNode = new TreeNode();
 					objPower = new CritterPower(_objCharacter);
-					objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "DV " + intForce.ToString() + "P, AP 0");
+					objPower.Create(objXmlCritterPower, _objCharacter, strForcedValue: "DV " + intForce.ToString() + "P, AP 0");
 					objPower.CountTowardsLimit = false;
 					_objCharacter.CritterPowers.Add(objPower);
 
@@ -747,9 +741,8 @@ namespace Chummer
 					if (blnAddPower)
 					{
 						objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Evanescence\"]");
-						objNode = new TreeNode();
 						objPower = new CritterPower(_objCharacter);
-						objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "");
+						objPower.Create(objXmlCritterPower, _objCharacter);
 						objPower.CountTowardsLimit = false;
 						_objCharacter.CritterPowers.Add(objPower);
 					}
@@ -769,9 +762,8 @@ namespace Chummer
 
 					// Add the selected Power.
 					XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + cboPossessionMethod.SelectedValue.ToString() + "\"]");
-					TreeNode objNode = new TreeNode();
 					CritterPower objPower = new CritterPower(_objCharacter);
-					objPower.Create(objXmlCritterPower, _objCharacter, objNode, 0, "");
+					objPower.Create(objXmlCritterPower, _objCharacter);
 					objPower.CountTowardsLimit = false;
 					_objCharacter.CritterPowers.Add(objPower);
 				}
@@ -870,9 +862,8 @@ namespace Chummer
 					if (objXmlComplexForm.Attributes["select"] != null)
 						strForceValue = objXmlComplexForm.Attributes["select"].InnerText;
 					XmlNode objXmlProgram = objXmlProgramDocument.SelectSingleNode("/chummer/programs/program[name = \"" + objXmlComplexForm.InnerText + "\"]");
-					TreeNode objNode = new TreeNode();
 					TechProgram objProgram = new TechProgram(_objCharacter);
-					objProgram.Create(objXmlProgram, _objCharacter, objNode, strForceValue);
+					objProgram.Create(objXmlProgram, _objCharacter, strForceValue);
 					objProgram.Rating = intRating;
 					_objCharacter.TechPrograms.Add(objProgram);
 
@@ -886,9 +877,8 @@ namespace Chummer
 						if (objXmlComplexForm.Attributes["optionselect"] != null)
 							strOptForceValue = objXmlComplexForm.Attributes["optionselect"].InnerText;
 						XmlNode objXmlOption = objXmlProgramDocument.SelectSingleNode("/chummer/options/option[name = \"" + objXmlComplexForm.Attributes["option"].InnerText + "\"]");
-						TreeNode objNodeOpt = new TreeNode();
 						TechProgramOption objOption = new TechProgramOption(_objCharacter);
-						objOption.Create(objXmlOption, _objCharacter, objNodeOpt, strOptForceValue);
+						objOption.Create(objXmlOption, _objCharacter, strOptForceValue);
 						objOption.Rating = intOptRating;
 						objProgram.Options.Add(objOption);
 					}

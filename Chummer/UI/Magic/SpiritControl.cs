@@ -688,7 +688,6 @@ namespace Chummer
 			foreach (XmlNode objXmlPower in objXmlCritter.SelectNodes("powers/power"))
 			{
 				XmlNode objXmlCritterPower = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlPower.InnerText + "\"]");
-				TreeNode objNode = new TreeNode();
 				CritterPower objPower = new CritterPower(objCharacter);
 				string strForcedValue = "";
 				int intRating = 0;
@@ -698,8 +697,8 @@ namespace Chummer
 				if (objXmlPower.Attributes["select"] != null)
 					strForcedValue = objXmlPower.Attributes["select"].InnerText;
 
-				objPower.Create(objXmlCritterPower, objCharacter, objNode, intRating, strForcedValue);
-				objPower.KeepWithoutChoice(objNode);
+				objPower.Create(objXmlCritterPower, objCharacter, intRating, strForcedValue);
+				objPower.KeepWithoutChoice();
 				objCharacter.CritterPowers.Add(objPower);
 			}
 
@@ -797,9 +796,8 @@ namespace Chummer
 				if (objXmlComplexForm.Attributes["select"] != null)
 					strForceValue = objXmlComplexForm.Attributes["select"].InnerText;
 				XmlNode objXmlProgram = objXmlProgramDocument.SelectSingleNode("/chummer/programs/program[name = \"" + objXmlComplexForm.InnerText + "\"]");
-				TreeNode objNode = new TreeNode();
 				TechProgram objProgram = new TechProgram(objCharacter);
-				objProgram.Create(objXmlProgram, objCharacter, objNode, strForceValue);
+				objProgram.Create(objXmlProgram, objCharacter, strForceValue);
 				objProgram.Rating = intRating;
 				objCharacter.TechPrograms.Add(objProgram);
 
@@ -813,9 +811,8 @@ namespace Chummer
 					if (objXmlComplexForm.Attributes["optionselect"] != null)
 						strOptForceValue = objXmlComplexForm.Attributes["optionselect"].InnerText;
 					XmlNode objXmlOption = objXmlProgramDocument.SelectSingleNode("/chummer/options/option[name = \"" + objXmlComplexForm.Attributes["option"].InnerText + "\"]");
-					TreeNode objNodeOpt = new TreeNode();
 					TechProgramOption objOption = new TechProgramOption(objCharacter);
-					objOption.Create(objXmlOption, objCharacter, objNodeOpt, strOptForceValue);
+					objOption.Create(objXmlOption, objCharacter, strOptForceValue);
 					objOption.Rating = intOptRating;
 					objProgram.Options.Add(objOption);
 				}

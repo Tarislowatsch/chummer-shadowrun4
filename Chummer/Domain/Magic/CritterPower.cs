@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -28,13 +27,12 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Critter Power from an XmlNode and return the TreeNodes for it.
+		/// Create a Critter Power from an XmlNode.
 		/// <param name="objXmlPowerNode">XmlNode to create the object from.</param>
 		/// <param name="objCharacter">Character the Gear is being added to.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="intRating">Selected Rating for the Gear.</param>
 		/// <param name="strForcedValue">Value to forcefully select for any ImprovementManager prompts.</param>
-		public void Create(XmlNode objXmlPowerNode, Character objCharacter, TreeNode objNode, int intRating = 0, string strForcedValue = "")
+		public void Create(XmlNode objXmlPowerNode, Character objCharacter, int intRating = 0, string strForcedValue = "")
 		{
 			_strName = objXmlPowerNode["name"].InnerText;
 			_strCategory = objXmlPowerNode["category"].InnerText;
@@ -45,10 +43,6 @@ namespace Chummer
 			_strSource = objXmlPowerNode["source"].InnerText;
 			_strPage = objXmlPowerNode["page"].InnerText;
 			_nodBonus = objXmlPowerNode["bonus"];
-
-			// Create the TreeNode for the new item.
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 
 			if (intRating != 0)
 				_strExtra = intRating.ToString();
@@ -64,11 +58,37 @@ namespace Chummer
 					return;
 				}
 				if (objImprovementManager.SelectedValue != "")
-				{
 					_strExtra = objImprovementManager.SelectedValue;
-					objNode.Text += " (" + objImprovementManager.SelectedValue + ")";
-				}
 			}
+		}
+
+		/// <summary>
+		/// Give a character a Critter Power that it does not have yet.
+		/// </summary>
+		/// <param name="objCharacter">Character to give the Power to.</param>
+		/// <param name="strName">Name in critterpowers.xml.</param>
+		/// <param name="strExtra">Choice the Power must have, empty if any will do.</param>
+		/// <returns>The new Power, null if the character already has it.</returns>
+		public static CritterPower AddIfMissing(Character objCharacter, string strName, string strExtra = "")
+		{
+			if (objCharacter.CritterPowers.Any(objOwned => objOwned.Name == strName && (strExtra == "" || objOwned.Extra == strExtra)))
+				return null;
+
+			XmlNode objXmlPower = XmlManager.Instance.Load("critterpowers.xml").SelectSingleNode("/chummer/powers/power[name = \"" + strName + "\"]");
+			CritterPower objPower = new CritterPower(objCharacter);
+			objPower.Create(objXmlPower, objCharacter, strForcedValue: strExtra);
+			objCharacter.CritterPowers.Add(objPower);
+			return objPower;
+		}
+
+		/// <summary>
+		/// Give a new Cyberzombie the Critter Powers that it does not have yet.
+		/// </summary>
+		/// <returns>The new Powers.</returns>
+		public static List<CritterPower> AddCyberzombiePowers(Character objCharacter)
+		{
+			return new[] { AddIfMissing(objCharacter, "Dual Natured"), AddIfMissing(objCharacter, "Immunity", "Normal Weapons") }
+				.Where(objPower => objPower != null).ToList();
 		}
 
 		/// <summary>

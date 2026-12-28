@@ -589,14 +589,14 @@ namespace Chummer.GoldenMaster.Tests
 		internal static void AddComplexForm(Character character, bool withOption)
 		{
 			TechProgram program = new TechProgram(character);
-			program.Create(Data("programs.xml", "/chummer/programs/program", "Attack"), character, new TreeNode());
+			program.Create(Data("programs.xml", "/chummer/programs/program", "Attack"), character);
 			program.Rating = 4;
 			character.TechPrograms.Clear();
 			character.TechPrograms.Add(program);
 			if (!withOption)
 				return;
 			TechProgramOption option = new TechProgramOption(character);
-			option.Create(Data("programs.xml", "/chummer/options/option", "Armor Piercing"), character, new TreeNode());
+			option.Create(Data("programs.xml", "/chummer/options/option", "Armor Piercing"), character);
 			option.Rating = 1;
 			program.Options.Add(option);
 		}

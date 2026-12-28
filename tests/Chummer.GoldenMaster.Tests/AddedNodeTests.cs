@@ -9,7 +9,6 @@ using Xunit;
 namespace Chummer.GoldenMaster.Tests
 {
 	// - each way to add a simple item, then the same character opened again: both trees must agree
-	// - a pinned line shows only until ("before") or only after the character is opened again ("after")
 	[Collection(AppHost.Collection)]
 	public class AddedNodeTests
 	{
@@ -80,11 +79,7 @@ namespace Chummer.GoldenMaster.Tests
 				pinned.Add("pasted lifestyle", "Low");
 			}
 
-			AssertAdded(fixture, pinned, ways, Answer,
-				"before: treCritterPowers 1 'Dual Natured' #id <> 0 ''",
-				"before: treCritterPowers 1 'Immunity (Normal Weapons)' #id <> 0 ''",
-				"after: treCritterPowers 1 'Dual Natured' #id <cmsCritterPowers> 0 ''",
-				"after: treCritterPowers 1 'Immunity (Normal Weapons)' #id <cmsCritterPowers> 0 ''");
+			AssertAdded(fixture, pinned, ways, Answer);
 		}
 
 		[Theory]
@@ -115,8 +110,8 @@ namespace Chummer.GoldenMaster.Tests
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{
 				{ "complex form", "Knowsoft (Rating 1) (Test)" },
-				{ "option", "Limitation (Test) (Test)" },
-				{ "rated power", "Armor (Ballistic)" },
+				{ "option", "Limitation (Test)" },
+				{ "rated power", "Armor (Ballistic) (2)" },
 				{ "weakness", "Allergy (Test)" },
 				{ "infected", "Allergy (Sunlight, Mild), Dietary Requirement (Metahuman Flesh), Dual Natured, "
 					+ "Enhanced Senses (Hearing, Smell), Natural Weapon (Claws: (STR/2+1)P, AP 0), Reduced Senses (Blind)" },
@@ -128,23 +123,7 @@ namespace Chummer.GoldenMaster.Tests
 				|| KarmaUndoTests.Pick<frmSelectProgramOption>(dialog, "lstOptions", "Limitation")
 				|| FormHost.Confirm<frmSelectCritterPower>(dialog, () => PickPower(dialog, power))
 				|| KarmaPurchaseTests.PickQuality(dialog, "Infected: Ghoul", "Positive")
-				|| FormHost.Confirm<frmSelectText>(dialog, () => TypeIfEmpty(dialog)),
-				"before: treComplexForms 1 'Knowsoft (Rating 1) (Test)' #id <cmsComplexForm> 0 ''",
-				"before: treCritterPowers 1 'Allergy (Sunlight, Mild)' #id <> 0 ''",
-				"before: treCritterPowers 1 'Armor (Ballistic)' #id <cmsCritterPowers> 0 ''",
-				"before: treCritterPowers 1 'Dietary Requirement (Metahuman Flesh)' #id <> 0 ''",
-				"before: treCritterPowers 1 'Dual Natured' #id <> 0 ''",
-				"before: treCritterPowers 1 'Enhanced Senses (Hearing, Smell)' #id <> 0 ''",
-				"before: treCritterPowers 1 'Natural Weapon (Claws: (STR/2+1)P, AP 0)' #id <> 0 ''",
-				"before: treCritterPowers 1 'Reduced Senses (Blind)' #id <> 0 ''",
-				"after: treComplexForms 1 'Knowsoft (Rating 1) (Test) (Test)' #id <cmsComplexForm> 0 ''",
-				"after: treCritterPowers 1 'Allergy (Sunlight, Mild)' #id <cmsCritterPowers> 0 ''",
-				"after: treCritterPowers 1 'Armor (Ballistic) (2)' #id <cmsCritterPowers> 0 ''",
-				"after: treCritterPowers 1 'Dietary Requirement (Metahuman Flesh)' #id <cmsCritterPowers> 0 ''",
-				"after: treCritterPowers 1 'Dual Natured' #id <cmsCritterPowers> 0 ''",
-				"after: treCritterPowers 1 'Enhanced Senses (Hearing, Smell)' #id <cmsCritterPowers> 0 ''",
-				"after: treCritterPowers 1 'Natural Weapon (Claws: (STR/2+1)P, AP 0)' #id <cmsCritterPowers> 0 ''",
-				"after: treCritterPowers 1 'Reduced Senses (Blind)' #id <cmsCritterPowers> 0 ''");
+				|| FormHost.Confirm<frmSelectText>(dialog, () => TypeIfEmpty(dialog)));
 		}
 
 		// A power of a quality brings its text along.
@@ -186,8 +165,8 @@ namespace Chummer.GoldenMaster.Tests
 
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{
-				{ "kit", "Knowsoft (Rating 1) (Music), Armor Piercing (Rating 1), "
-					+ "Limitation (Weekends) (Weekends), Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout" },
+				{ "kit", "Knowsoft (Rating 4) (Music), Armor Piercing (Rating 2), "
+					+ "Limitation (Weekends), Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout" },
 			};
 
 			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, pinned, ways,
@@ -195,13 +174,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					KitForm.Select(dialog, KitCategory, Kit);
 					kit.InnerXml = head + entries;
-				}),
-				"before: treComplexForms 1 'Knowsoft (Rating 1) (Music)' #id <> 0 ''",
-				"before: treComplexForms 2 'Armor Piercing (Rating 1)' #id <cmsComplexFormPlugin> 0 ''",
-				"before: treComplexForms 2 'Limitation (Weekends) (Weekends)' #id <cmsComplexFormPlugin> 0 ''",
-				"after: treComplexForms 1 'Knowsoft (Rating 4) (Music) (Music)' #id <cmsComplexForm> 0 ''",
-				"after: treComplexForms 2 'Armor Piercing (Rating 2)' #id <cmsComplexFormPlugin> 0 ''",
-				"after: treComplexForms 2 'Limitation (Weekends) (Music)' #id <cmsComplexFormPlugin> 0 ''"));
+				})));
 		}
 
 		// Finishing the creation without a lifestyle.
@@ -234,7 +207,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// The names are pinned: a nameless item looks the same before and after.
 		private static void AssertAdded(string fixture, Dictionary<string, string> pinned,
-			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer, params string[] differences)
+			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer)
 		{
 			Dictionary<string, string> names = new Dictionary<string, string>();
 			string[] added = null;
@@ -254,17 +227,16 @@ namespace Chummer.GoldenMaster.Tests
 			}, answer, Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
 
 			PinnedLines.AssertEqual("names", pinned, names);
-			AssertReopened(added, path, differences);
+			AssertReopened(added, path);
 		}
 
-		private static void AssertReopened(string[] added, string path, params string[] differences)
+		private static void AssertReopened(string[] added, string path)
 		{
 			string[] reopened = null;
 			FormHost.Shared.OpenChecked(path, (form, character) => reopened = Lines(form));
 
-			PinnedLines.AssertEqual("nodes", differences, added.Except(reopened).Select(line => "before: " + line)
-				.Concat(reopened.Except(added).Select(line => "after: " + line))
-				.Select(line => Regex.Replace(line, "#[0-9a-f-]{36}", "#id")));
+			Assert.Empty(added.Except(reopened).Select(line => "only before: " + line)
+				.Concat(reopened.Except(added).Select(line => "only after: " + line)));
 		}
 
 		private static string NewFile()

@@ -1,0 +1,75 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using Xunit;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// The powers and complex forms a character gets without picking them one by one.
+	[Collection(AppHost.Collection)]
+	public class CritterPowerTests
+	{
+		// Another immunity does not count, the choice of Dual Natured does not matter.
+		[Theory]
+		[InlineData("", "Dual Natured, Immunity (Normal Weapons)")]
+		[InlineData("Dual Natured/", "Immunity (Normal Weapons)")]
+		[InlineData("Dual Natured/Any", "Immunity (Normal Weapons)")]
+		[InlineData("Immunity/Fire", "Dual Natured, Immunity (Normal Weapons)")]
+		[InlineData("Immunity/Normal Weapons", "Dual Natured")]
+		public void ACyberzombieGetsItsPowersOnce(string owned, string added)
+		{
+			Character character = new Character();
+			if (owned != "")
+				character.CritterPowers.Add(new CritterPower(character) { Name = owned.Split('/')[0], Extra = owned.Split('/')[1] });
+			string[] results = null;
+
+			FormHost.Result result = FormHost.Shared.Run("cyberzombie", run =>
+			{
+				results = Enumerable.Range(0, 2)
+					.Select(i => Names(CritterPower.AddCyberzombiePowers(character).Select(power => power.DisplayName))).ToArray();
+				return null;
+			});
+
+			Assert.Null(result.Error);
+			Assert.Equal(new[] { added, "" }, results);
+			Assert.Equal(added, Names(character.CritterPowers.Skip(owned == "" ? 0 : 1).Select(power => power.DisplayName)));
+		}
+
+		[Theory]
+		[InlineData("Insect Spirits", "Worker Spirit", "Fly", "",
+			"Animal Control, Astral Form, Enhanced Senses (Smell, Thermographic Vision), Hive Mind, Inhabitation, Movement, "
+				+ "Sapience, Search, Allergy (insecticides, Severe), Evanescence, Pestilence, Immunity (Disease)", "")]
+		[InlineData("Entropic Sprites", "Blight Sprite", "None", "", "Datavore, Resonance Drain",
+			"Attack (Rating 1) + Shredder, Corrupt (Rating 1), Edit (Rating 1), Exploit (Rating 1)")]
+		[InlineData("Spirits", "Spirit of Air", "None", "chkBloodSpirit",
+			"Accident, Astral Form, Concealment, Confusion, Engulf, Materialization, Movement, Sapience, Search, Energy Drain, Fear, "
+				+ "Natural Weapon (DV 1P, AP 0), Evanescence", "")]
+		[InlineData("Spirits", "Spirit of Air", "None", "chkPossessionBased",
+			"Accident, Astral Form, Concealment, Confusion, Engulf, Movement, Sapience, Search, Possession", "")]
+		public void ACritterComesWithPowersAndComplexForms(string category, string metatype, string metavariant, string option,
+			string powers, string forms)
+		{
+			Character character = new Character();
+
+			FormHost.Result result = MetatypeForm.Choose(character, "critters.xml", category, metatype, metavariant, form =>
+			{
+				if (option != "")
+					FormHost.ControlField<CheckBox>(form, option).Checked = true;
+			});
+
+			Assert.Null(result.Error);
+			PinnedLines.AssertEqual(metatype, new[] { powers, forms }, new[]
+			{
+				Names(character.CritterPowers.Select(power => power.DisplayName)),
+				Names(character.TechPrograms.Select(program =>
+					program.DisplayName + string.Concat(program.Options.Select(entry => " + " + entry.DisplayName)))),
+			});
+			Assert.All(character.CritterPowers, power => Assert.False(power.CountTowardsLimit));
+		}
+
+		private static string Names(IEnumerable<string> names)
+		{
+			return string.Join(", ", names);
+		}
+	}
+}

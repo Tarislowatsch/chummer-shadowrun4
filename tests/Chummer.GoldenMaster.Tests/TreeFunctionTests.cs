@@ -257,6 +257,61 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Null(unknown.Parent);
 		}
 
+		// Only a form with a capacity has a menu: the others take no options.
+		[Fact]
+		public void ComplexFormGoesBelowItsCategoryWithItsOptions()
+		{
+			string[] categories =
+			{
+				"Advanced", "ARE Programs", "Autosoft", "Common Use", "Hacking", "Malware", "Sensor Software", "Skillsofts",
+				"Tactical AR Software",
+			};
+			TreeView tree = new TreeView();
+			tree.Nodes.AddRange(categories.Select(category => NewGroup(category)).ToArray());
+			TechProgram full = NewProgram("full", "Hacking", "1", "note");
+			full.Extra = "E";
+			full.Options.Add(Named(
+				new TechProgramOption(_character) { Name = "O", Extra = "OE", Rating = 2, Notes = "option note" }, "O"));
+
+			foreach (string category in categories.Reverse())
+				AddProgram(NewProgram("in " + category, category, "0"), tree);
+			TreeNode added = AddProgram(full, tree);
+			TreeNode unknown = AddProgram(NewProgram("lost", "Gone", "0"), tree);
+
+			PinnedLines.AssertEqual("complex forms", categories.SelectMany(category => new[]
+			{
+				category + " +",
+				"  in " + category + " (Rating 1) #in " + category,
+			}.Concat(category != "Hacking" ? new string[0] : new[]
+			{
+				"  full (Rating 1) (E) #full <form> SaddleBrown 'note' +",
+				"    O (Rating 2) (OE) #O <option> SaddleBrown 'option note'",
+			})), Lines(tree));
+			Assert.Same(tree.Nodes[4].Nodes[1], added);
+			Assert.Null(unknown.Parent);
+		}
+
+		[Fact]
+		public void WeaknessHasItsOwnNode()
+		{
+			TreeView tree = NewTree();
+
+			foreach (CritterPower power in new[]
+			{
+				Named(new CritterPower(_character) { Name = "Power", Category = "Mundane", Extra = "2" }, "P"),
+				Named(new CritterPower(_character) { Name = "Weak", Category = "Weakness", Notes = "note" }, "W"),
+			})
+				_functions.CreateCritterPowerTreeNode(power, tree, Menu("power"));
+
+			PinnedLines.AssertEqual("critter powers", new[]
+			{
+				"root +",
+				"  Power (2) #P <power>",
+				"Locker +",
+				"  Weak #W <power> SaddleBrown 'note'",
+			}, Lines(tree));
+		}
+
 		// An art goes by its name, its advantages have neither a menu nor notes.
 		[Fact]
 		public void MartialArtBringsItsAdvantages()
@@ -473,6 +528,17 @@ namespace Chummer.GoldenMaster.Tests
 		private WeaponAccessory NewAccessory(string name, string notes = "")
 		{
 			return Named(new WeaponAccessory(_character) { Name = name, Notes = notes }, name);
+		}
+
+		private TreeNode AddProgram(TechProgram program, TreeView tree)
+		{
+			return _functions.CreateTechProgramTreeNode(program, tree, Menu("form"), Menu("option"));
+		}
+
+		private TechProgram NewProgram(string name, string category, string capacity, string notes = "")
+		{
+			return Named(
+				new TechProgram(_character) { Name = name, Category = category, Capacity = capacity, Notes = notes }, name);
 		}
 
 		private Spell NewSpell(string name, string category, string notes = "")

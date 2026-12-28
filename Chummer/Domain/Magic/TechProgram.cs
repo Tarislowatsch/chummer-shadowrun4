@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -30,9 +29,8 @@ namespace Chummer
 		/// Create a Complex Form from an XmlNode.
 		/// <param name="objXmlProgramNode">XmlNode to create the object from.</param>
 		/// <param name="objCharacter">Character the Gear is being added to.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="strForcedValue">Value to forcefully select for any ImprovementManager prompts.</param>
-		public void Create(XmlNode objXmlProgramNode, Character objCharacter, TreeNode objNode, string strForcedValue = "")
+		public void Create(XmlNode objXmlProgramNode, Character objCharacter, string strForcedValue = "")
 		{
 			_strName = objXmlProgramNode["name"].InnerText;
 			_strCategory = objXmlProgramNode["category"].InnerText;
@@ -65,9 +63,6 @@ namespace Chummer
 					_strExtra = objImprovementManager.SelectedValue;
 				}
 			}
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 		}
 
 		/// <summary>
