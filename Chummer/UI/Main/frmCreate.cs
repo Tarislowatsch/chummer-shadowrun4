@@ -6325,11 +6325,7 @@ namespace Chummer
 			treArmor.SelectedNode = _objFunctions.CreateArmorModTreeNode(objMod, treArmor.SelectedNode, cmsArmorMod);
 
 			// Add any Weapons created by the Mod.
-			foreach (Weapon objWeapon in lstWeapons)
-			{
-				_objCharacter.Weapons.Add(objWeapon);
-				_objFunctions.CreateWeaponTreeNode(objWeapon, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-			}
+			_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 
 			UpdateCharacterInfo();
 			RefreshSelectedArmor();
@@ -16147,11 +16143,7 @@ namespace Chummer
 							objArmor.ArmorMods.Add(objMod);
 
 							// Add any Weapons created by the Mod.
-							foreach (Weapon objWeapon in lstWeapons)
-							{
-								_objCharacter.Weapons.Add(objWeapon);
-								_objFunctions.CreateWeaponTreeNode(objWeapon, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-							}
+							_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 						}
 					}
 

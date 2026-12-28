@@ -645,6 +645,24 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Give the character the Weapons that came with an item, and show them.
+		/// </summary>
+		/// <param name="lstWeapons">Weapons the item created.</param>
+		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
+		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
+		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
+		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
+		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		public void AddWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		{
+			foreach (Weapon objWeapon in lstWeapons)
+			{
+				_objCharacter.Weapons.Add(objWeapon);
+				CreateWeaponTreeNode(objWeapon, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			}
+		}
+
+		/// <summary>
 		/// Add a Weapon to the TreeView.
 		/// </summary>
 		/// <param name="objWeapon">Weapon to add.</param>
