@@ -554,7 +554,7 @@ namespace Chummer.Tests.Rulebook
 				"objXmlMetatype.SelectNodes(\"qualities/negative/quality\")"),
 				"critters.xml", "/chummer/metatypes/metatype/qualities/negative/quality", Qualities),
 			Rule("critter complex forms", At("frmMetatype.cboCategory_SelectedIndexChanged",
-				"objXmlCritter.SelectNodes(\"complexforms/complexform\")"),
+				"TechProgram.AddGranted(_objCharacter, objXmlCritter, "),
 				"critters.xml", "/chummer/metatypes/metatype/complexforms/complexform", Programs),
 			// - an empty entry is allowed by its category attribute alone
 			Rule("critter optional complex forms", At("frmSelectProgram.frmSelectProgram_Load",

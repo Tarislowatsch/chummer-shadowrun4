@@ -78,6 +78,31 @@ namespace Chummer.Tests.Consumption.Fields
 					.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal));
 		}
 
+		// - a caller with another kind of node needs a scope in LoaderConversions and a rule in CrossFileReferences
+		private static readonly IReadOnlyDictionary<string, int> PinnedGrantCalls =
+			new Dictionary<string, int>(StringComparer.Ordinal)
+			{
+				{ "SpiritControl.CreateCritter: CritterPower.AddGranted(objCharacter, objXmlCritter)", 1 },
+				{ "SpiritControl.CreateCritter: TechProgram.AddGranted(objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value))", 1 },
+				{ "frmCareer.cmdAddQuality_Click: CritterPower.AddGranted(_objCharacter, objXmlQuality)", 1 },
+				{ "frmCareer.mnuSpecialPossessInanimate_Click: CritterPower.AddGranted(objMerge, objSelected)", 1 },
+				{ "frmCreate.cmdAddQuality_Click: CritterPower.AddGranted(_objCharacter, objXmlQuality)", 1 },
+				{ "frmMetatype.cboCategory_SelectedIndexChanged: CritterPower.AddGranted(_objCharacter, objXmlCritter)", 1 },
+				{ "frmMetatype.cboCategory_SelectedIndexChanged: CritterPower.AddGranted(_objCharacter, objXmlMetavariant)", 1 },
+				{ "frmMetatype.cboCategory_SelectedIndexChanged: TechProgram.AddGranted(_objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value))", 1 },
+				{ "frmTest.TestQuality: CritterPower.AddGranted(_objCharacter, objXmlCritter)", 1 },
+				{ "frmTest.TestQuality: TechProgram.AddGranted(_objCharacter, objXmlCritter, intForce)", 1 },
+			};
+
+		[Fact]
+		public void EveryCallerOfAddGrantedIsKnown()
+		{
+			PinReport.AssertEqual("Callers of AddGranted", PinnedGrantCalls,
+				SourceCorpus.Files.SelectMany(file => LoaderConversions.GrantCalls(file.Source))
+					.GroupBy(call => call, StringComparer.Ordinal)
+					.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal));
+		}
+
 		// - summed over base files and packs: an empty path would make the check vacuous
 		// - a 0 marks a path the code converts but no data sets: the first value becomes visible
 		private static readonly IReadOnlyDictionary<string, int> PinnedValueCounts =

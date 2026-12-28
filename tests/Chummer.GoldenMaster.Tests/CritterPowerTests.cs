@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -42,19 +43,47 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AGrantedPowerStaysWithoutItsChoice()
 		{
+			Character character = Grant("<powers><power>Natural Weapon</power><power>Natural Weapon</power></powers>",
+				(added, owner) => CritterPower.AddGranted(added, owner));
+
+			Assert.Equal(new[] { "", "" }, character.CritterPowers.Select(power => power.Extra));
+			AssertOwnIds(character.CritterPowers.Select(power => power.InternalId));
+		}
+
+		// No critter in the data has an option with a rating or a choice.
+		[Fact]
+		public void AGrantedComplexFormStaysWithoutItsChoice()
+		{
+			Character character = Grant("<complexforms>"
+				+ "<complexform rating=\"F\" select=\"Music\" option=\"Limitation\" optionrating=\"floor(F/2)\""
+				+ " optionselect=\"Weekends\">Knowsoft</complexform>"
+				+ "<complexform option=\"Limitation\">Knowsoft</complexform></complexforms>",
+				(added, owner) => TechProgram.AddGranted(added, owner, 6));
+
+			Assert.Equal(new[] { "6 Music, 3 Weekends", "0 , 0 " }, character.TechPrograms.Select(program =>
+				program.Rating + " " + program.Extra + ", " + program.Options.Single().Rating + " " + program.Options.Single().Extra));
+			AssertOwnIds(character.TechPrograms.SelectMany(program =>
+				new[] { program.InternalId, program.Options.Single().InternalId }));
+		}
+
+		private static Character Grant(string entries, Action<Character, XmlNode> grant)
+		{
 			Character character = new Character();
 			XmlDocument owner = new XmlDocument();
-			owner.LoadXml("<quality><powers><power>Natural Weapon</power><power>Natural Weapon</power></powers></quality>");
+			owner.LoadXml("<owner>" + entries + "</owner>");
 
-			FormHost.Result result = FormHost.Shared.Run("granted powers", run =>
+			FormHost.Result result = FormHost.Shared.Run("granted entries", run =>
 			{
-				CritterPower.AddGranted(character, owner.DocumentElement);
+				grant(character, owner.DocumentElement);
 				return null;
 			});
 
 			Assert.Null(result.Error);
-			Assert.Equal(new[] { "", "" }, character.CritterPowers.Select(power => power.Extra));
-			string[] ids = character.CritterPowers.Select(power => power.InternalId).ToArray();
+			return character;
+		}
+
+		private static void AssertOwnIds(IEnumerable<string> ids)
+		{
 			Assert.DoesNotContain(Guid.Empty.ToString(), ids);
 			Assert.Equal(ids.Distinct(), ids);
 		}

@@ -316,6 +316,33 @@ namespace Chummer.Tests.Consumption.Fields
 			Assert.Throws<InvalidOperationException>(() => Scan(CaseScope("gone"), SwitchSource));
 		}
 
+		[Fact]
+		public void EveryCallOfAddGrantedIsNamedWithItsMember()
+		{
+			string[] source =
+			{
+				"public class A",
+				"{",
+				"	public static void AddGranted(Character objCharacter, XmlNode objXmlOwner) { }",
+				"	private void Load()",
+				"	{",
+				"		foreach (B objB in B.AddGranted(_objCharacter, objXml.SelectSingleNode(\"b\"))) { }",
+				"		// B.AddGranted(_objCharacter, objXmlOld);",
+				"		B.AddGranted(_objCharacter,",
+				"			objXmlLate);",
+				"		lstOwners.ForEach(AddGranted);",
+				"	}",
+				"}",
+			};
+
+			Assert.Equal(new[]
+			{
+				"A.Load: B.AddGranted(_objCharacter, objXml.SelectSingleNode(\"b\"))",
+				"A.Load: B.AddGranted(?)",
+				"A.Load: AddGranted(?)",
+			}, LoaderConversions.GrantCalls(SourceLines.Of(source)));
+		}
+
 		// - counted only outside the scanned lines, for a read of its own loop variable
 		[Fact]
 		public void AnUnscannedLoopIsOneThatConvertsItsOwnVariable()

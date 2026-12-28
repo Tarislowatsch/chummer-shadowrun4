@@ -123,7 +123,7 @@ namespace Chummer.Tests.Consumption.Fields
 			new Scope("frmCareer", "mnuSpecialPossessInanimate_Click",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objSelected", new Root(Vessels, "") } }),
 
-			// - one scope per kind of node its callers pass
+			// - one scope per kind of node its callers pass, the callers are pinned
 			GrantedPowers(Critters, ""),
 			GrantedPowers(Critters, "metavariants/metavariant"),
 			GrantedPowers(Vessels, ""),
@@ -460,6 +460,22 @@ namespace Chummer.Tests.Consumption.Fields
 					return UnscannedLoops(fileName, file.Source, paths, scanned);
 				})
 				.ToArray();
+		}
+
+		private static readonly Regex GrantCall = new Regex(@"\b(?:\w+\.)?AddGranted\b", RegexOptions.Compiled);
+
+		// - "Class.Member: call": the scopes of an AddGranted are listed by hand, its callers are not
+		// - a call broken across lines shows up cut off rather than not at all
+		public static IEnumerable<string> GrantCalls(SourceLines source)
+		{
+			string[] members = SourceMembers.EnclosingMembers(source);
+			return source.Code.SelectMany((line, at) => GrantCall.Matches(line).Cast<Match>()
+				.Where(call => members[at] == null || !members[at].EndsWith(".AddGranted", StringComparison.Ordinal))
+				.Select(call =>
+				{
+					string argument = ArgumentAt(line.Substring(Math.Min(call.Index + call.Length + 1, line.Length)));
+					return members[at] + ": " + call.Value + "(" + (argument ?? "?") + ")";
+				}));
 		}
 
 		private static (int First, int Last) RangeOf(Scope scope, SourceLines source)

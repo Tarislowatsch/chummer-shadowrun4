@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Linq;
 using System.Xml;
 using System.Xml.XPath;
+using static Chummer.CritterFormula;
 
 namespace Chummer
 {
@@ -61,6 +62,41 @@ namespace Chummer
 				if (objImprovementManager.SelectedValue != "")
 				{
 					_strExtra = objImprovementManager.SelectedValue;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Give a Critter the Complex Forms that it comes with.
+		/// </summary>
+		/// <param name="objCharacter">Character to give the Complex Forms to.</param>
+		/// <param name="objXmlCritter">XmlNode that lists the Complex Forms.</param>
+		/// <param name="intForce">Force of the Critter.</param>
+		public static void AddGranted(Character objCharacter, XmlNode objXmlCritter, int intForce)
+		{
+			XmlDocument objXmlDocument = XmlManager.Instance.Load("programs.xml");
+			foreach (XmlNode objXmlComplexForm in objXmlCritter.SelectNodes("complexforms/complexform"))
+			{
+				XmlNode objXmlProgram = objXmlDocument.SelectSingleNode("/chummer/programs/program[name = \"" + objXmlComplexForm.InnerText + "\"]");
+				TechProgram objProgram = new TechProgram(objCharacter);
+				objProgram.Create(objXmlProgram, objCharacter, objXmlComplexForm.Attributes["select"]?.InnerText ?? "");
+				objProgram.KeepWithoutChoice();
+				objProgram.Rating = 0;
+				if (objXmlComplexForm.Attributes["rating"] != null)
+					objProgram.Rating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["rating"].InnerText, intForce, 0));
+				objCharacter.TechPrograms.Add(objProgram);
+
+				// Add the Program Option if applicable.
+				if (objXmlComplexForm.Attributes["option"] != null)
+				{
+					XmlNode objXmlOption = objXmlDocument.SelectSingleNode("/chummer/options/option[name = \"" + objXmlComplexForm.Attributes["option"].InnerText + "\"]");
+					TechProgramOption objOption = new TechProgramOption(objCharacter);
+					objOption.Create(objXmlOption, objCharacter, objXmlComplexForm.Attributes["optionselect"]?.InnerText ?? "");
+					objOption.KeepWithoutChoice();
+					objOption.Rating = 0;
+					if (objXmlComplexForm.Attributes["optionrating"] != null)
+						objOption.Rating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["optionrating"].InnerText, intForce, 0));
+					objProgram.Options.Add(objOption);
 				}
 			}
 		}

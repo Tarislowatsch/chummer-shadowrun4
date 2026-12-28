@@ -13,13 +13,7 @@ namespace Chummer.Tests.Consumption.Expressions
 	// - a non-integral result lands in the catch and silently becomes 1
 	public static class CritterExpressions
 	{
-		// - three identical copies: one port, three pins
-		public static readonly IReadOnlyList<string> Calculators = new[]
-		{
-			"SpiritControl.ExpressionToString",
-			"frmMetatype.ExpressionToString",
-			"frmTest.ExpressionToString",
-		};
+		public const string Calculator = "CritterFormula.ExpressionToString";
 
 		// - every caller binds these to loops below /chummer/metatypes/metatype
 		// - skills/knowledge is missing on purpose: LoaderConversions checks its direct Convert.ToInt32
@@ -165,7 +159,7 @@ namespace Chummer.Tests.Consumption.Expressions
 			}
 		}
 
-		// - SpiritControl.ExpressionToString, but FallsBackToOne throws where it swallows
+		// - CritterFormula.ExpressionToString, but FallsBackToOne throws where it swallows
 		// - public so the detection tests can drive it with hand-built values
 		public static string ExpressionToString(string strIn, int intForce, int intOffset)
 		{

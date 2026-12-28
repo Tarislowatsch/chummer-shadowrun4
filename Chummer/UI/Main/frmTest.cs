@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using System.Xml;
-using System.Xml.XPath;
+using static Chummer.CritterFormula;
 
 namespace Chummer
 {
@@ -871,37 +871,7 @@ namespace Chummer
 					}
 
 					// Add any Complex Forms the Critter comes with (typically Sprites)
-					XmlDocument objXmlProgramDocument = XmlManager.Instance.Load("programs.xml");
-					foreach (XmlNode objXmlComplexForm in objXmlCritter.SelectNodes("complexforms/complexform"))
-					{
-						int intRating = 0;
-						if (objXmlComplexForm.Attributes["rating"] != null)
-							intRating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["rating"].InnerText, Convert.ToInt32(intForce), 0));
-						string strForceValue = "";
-						if (objXmlComplexForm.Attributes["select"] != null)
-							strForceValue = objXmlComplexForm.Attributes["select"].InnerText;
-						XmlNode objXmlProgram = objXmlProgramDocument.SelectSingleNode("/chummer/programs/program[name = \"" + objXmlComplexForm.InnerText + "\"]");
-						TechProgram objProgram = new TechProgram(_objCharacter);
-						objProgram.Create(objXmlProgram, _objCharacter, strForceValue);
-						objProgram.Rating = intRating;
-						_objCharacter.TechPrograms.Add(objProgram);
-
-						// Add the Program Option if applicable.
-						if (objXmlComplexForm.Attributes["option"] != null)
-						{
-							int intOptRating = 0;
-							if (objXmlComplexForm.Attributes["optionrating"] != null)
-								intOptRating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["optionrating"].InnerText, Convert.ToInt32(intForce), 0));
-							string strOptForceValue = "";
-							if (objXmlComplexForm.Attributes["optionselect"] != null)
-								strOptForceValue = objXmlComplexForm.Attributes["optionselect"].InnerText;
-							XmlNode objXmlOption = objXmlProgramDocument.SelectSingleNode("/chummer/options/option[name = \"" + objXmlComplexForm.Attributes["option"].InnerText + "\"]");
-							TechProgramOption objOption = new TechProgramOption(_objCharacter);
-							objOption.Create(objXmlOption, _objCharacter, strOptForceValue);
-							objOption.Rating = intOptRating;
-							objProgram.Options.Add(objOption);
-						}
-					}
+					TechProgram.AddGranted(_objCharacter, objXmlCritter, intForce);
 
 					// Add any Gear the Critter comes with (typically Programs for A.I.s)
 					XmlDocument objXmlGearDocument = XmlManager.Instance.Load("gear.xml");
@@ -938,42 +908,6 @@ namespace Chummer
 					txtOutput.Text += _objCharacter.Metatype + " general failure\n";
 				}
 			}
-		}
-
-		/// <summary>
-		/// Convert Force, 1D6, or 2D6 into a usable value.
-		/// </summary>
-		/// <param name="strIn">Expression to convert.</param>
-		/// <param name="intForce">Force value to use.</param>
-		/// <param name="intOffset">Dice offset.</param>
-		/// <returns></returns>
-		public string ExpressionToString(string strIn, int intForce, int intOffset)
-		{
-			int intValue = 0;
-			XmlDocument objXmlDocument = new XmlDocument();
-			XPathNavigator nav = objXmlDocument.CreateNavigator();
-			XPathExpression xprAttribute = nav.Compile(strIn.Replace("/", " div ").Replace("F", intForce.ToString()).Replace("1D6", intForce.ToString()).Replace("2D6", intForce.ToString()));
-			// This statement is wrapped in a try/catch since trying 1 div 2 results in an error with XSLT.
-			try
-			{
-				intValue = Convert.ToInt32(nav.Evaluate(xprAttribute).ToString());
-			}
-			catch
-			{
-				intValue = 1;
-			}
-			intValue += intOffset;
-			if (intForce > 0)
-			{
-				if (intValue < 1)
-					intValue = 1;
-			}
-			else
-			{
-				if (intValue < 0)
-					intValue = 0;
-			}
-			return intValue.ToString();
 		}
 	}
 }
