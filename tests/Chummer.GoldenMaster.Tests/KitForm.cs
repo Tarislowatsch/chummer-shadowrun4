@@ -6,21 +6,21 @@ namespace Chummer.GoldenMaster.Tests
 {
 	internal static class KitForm
 	{
-		// - runs the body with one more kit in the data
-		// - the data is shared by all tests: the kit goes again
-		internal static void With(string kit, Action<XmlNode> body)
+		// - runs the body with one more entry in the data, a kit unless told otherwise
+		// - the data is shared by all tests: the entry goes again
+		internal static void With(string entry, Action<XmlNode> body, string file = "packs.xml", string list = "/chummer/packs")
 		{
-			XmlNode packs = XmlManager.Instance.Load("packs.xml").SelectSingleNode("/chummer/packs");
-			XmlDocumentFragment fragment = packs.OwnerDocument.CreateDocumentFragment();
-			fragment.InnerXml = kit;
-			XmlNode added = packs.AppendChild(fragment.FirstChild);
+			XmlNode entries = XmlManager.Instance.Load(file).SelectSingleNode(list);
+			XmlDocumentFragment fragment = entries.OwnerDocument.CreateDocumentFragment();
+			fragment.InnerXml = entry;
+			XmlNode added = entries.AppendChild(fragment.FirstChild);
 			try
 			{
 				body(added);
 			}
 			finally
 			{
-				packs.RemoveChild(added);
+				entries.RemoveChild(added);
 			}
 		}
 

@@ -268,6 +268,59 @@ namespace Chummer.GoldenMaster.Tests
 				Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
 		}
 
+		// - reopening uses the same builder: only the place itself shows a wrong list or menu
+		// - no bioware suite is in the data, a user can write one
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnImplantIsShownInItsList(string fixture)
+		{
+			string category = null, item = null, suite = "Probe Suite";
+			KitForm.With("<suites><suite><name>" + suite + "</name><grade>Standard</grade><biowares><bioware>"
+				+ "<name>Synthacardium</name><rating>1</rating></bioware></biowares></suite></suites>", bioware =>
+				FormHost.Shared.OpenChecked(fixture, (form, character) =>
+				{
+					Func<string, string> place = name =>
+					{
+						TreeNode node = KarmaUndoTests.Node(form, "treCyberware",
+							AllOf(character.Cyberware).Last(ware => ware.Name == name).InternalId);
+						string menu = new[] { "cmsCyberware", "cmsBioware" }.Single(field =>
+							FormHost.ControlField<ContextMenuStrip>(form, field) == node.ContextMenuStrip);
+						return (node.Level == 1 ? "list " + node.Parent.Index : "in " + node.Parent.Text) + " " + menu;
+					};
+
+					category = "Eyeware";
+					item = "Cybereyes Basic System";
+					FormHost.Click(form, "cmdAddCyberware_Click");
+					Assert.Equal("list 0 cmsCyberware", place(item));
+
+					item = "Eye Laser Designator";
+					FormHost.Click(form, "tsCyberwareAddAsPlugin_Click");
+					Assert.Equal("in Cybereyes Basic System (Rating 1) cmsCyberware", place(item));
+
+					category = "Basic";
+					item = "Orthoskin";
+					FormHost.Click(form, "cmdAddBioware_Click");
+					Assert.Equal("list 1 cmsBioware", place(item));
+
+					FormHost.Click(form, "mnuSpecialAddBiowareSuite_Click");
+					Assert.Equal("list 1 cmsBioware", place("Synthacardium"));
+
+					suite = "Saeder-Krupp Höllensturm Artillery Suite";
+					int before = character.Cyberware.Count;
+					FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
+					Assert.Equal(new[] { "Left", "Right" }, character.Cyberware.Skip(before)
+						.Where(ware => ware.Name == "Obvious Full Arm").Select(ware => ware.Location));
+				}, dialog => EquipmentForm.PickCyberware(dialog, category, item, true)
+					|| NuyenPurchaseTests.PickSuite(dialog, suite) || Answer(dialog),
+					Prepare, new[] { FormHost.IDYES, FormHost.IDOK }), "bioware.xml", "/chummer");
+		}
+
+		private static IEnumerable<Cyberware> AllOf(IEnumerable<Cyberware> ware)
+		{
+			return ware.SelectMany(piece => AllOf(piece.Children).Prepend(piece));
+		}
+
 		// Closing this dialog accepts it.
 		private static bool Annotate(Form dialog, Func<string> notes)
 		{
@@ -319,6 +372,11 @@ namespace Chummer.GoldenMaster.Tests
 					((frmCreate)form).AddPACKSKit();
 					Cyberware eyes = KarmaUndoTests.Of(form).Cyberware.Single(ware => ware.Name == "Cybereyes Basic System");
 					Assert.All(eyes.Children, part => Assert.Same(eyes, part.Parent));
+					Assert.All(new[] { "Bone Lacing (Aluminum)", "Orthoskin" }, name =>
+					{
+						Cyberware ware = KarmaUndoTests.Of(form).Cyberware.Single(piece => piece.Name == name);
+						Assert.Contains(KarmaUndoTests.Of(form).Improvements, bonus => bonus.SourceName == ware.InternalId);
+					});
 				} },
 			};
 
