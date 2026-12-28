@@ -486,29 +486,11 @@ namespace Chummer
 
 				// Cost.
 				int intItemCost = 0;
-				if (objXmlMod["cost"].InnerText.StartsWith("Variable"))
+				VariableCost objVariableCost = VariableCost.Of(objXmlMod["cost"].InnerText);
+				if (objVariableCost != null)
 				{
-					int intMin = 0;
-					int intMax = 0;
-					string strCost = objXmlMod["cost"].InnerText.Replace("Variable(", string.Empty).Replace(")", string.Empty);
-					if (strCost.Contains("-"))
-					{
-						string[] strValues = strCost.Split('-');
-						intMin = Convert.ToInt32(strValues[0]);
-						intMax = Convert.ToInt32(strValues[1]);
-					}
-					else
-						intMin = Convert.ToInt32(strCost.Replace("+", string.Empty));
-
-					if (intMax == 0)
-					{
-						intMax = 1000000;
-						lblCost.Text = String.Format("{0:###,###,##0¥+}", intMin);
-					}
-					else
-						lblCost.Text = String.Format("{0:###,###,##0}", intMin) + "-" + String.Format("{0:###,###,##0¥}", intMax);
-
-					intItemCost = intMin;
+					lblCost.Text = objVariableCost.DisplayRange;
+					intItemCost = objVariableCost.Minimum;
 				}
 				else
 				{

@@ -30,6 +30,9 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "Gear.OwnCost", "E94D0D5FE3BD36BA" },
 				{ "Gear.TotalCost", "A0ECC92BDBA85AA1" },
 				{ "Vehicle.OwnCost", "80DC6B9BB909D09A" },
+				{ "VariableCost.Of", "FDB0427325513AAC" },
+				{ "VariableCost.Resolve", "3F28A945D7550F72" },
+				{ "VariableCost.TryPick", "A930DCA5F334E94B" },
 				{ "Vehicle.TotalCost", "783760ED2244C048" },
 				{ "VehicleMod.OwnCost", "D11C4DC31D0A753B" },
 				{ "VehicleMod.TotalCost", "C04283733432E648" },
@@ -37,7 +40,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "WeaponAccessory.TotalCost", "86FCBC198480E0DF" },
 				{ "WeaponMod.TotalCost", "2ED9CDCE8F3C2C40" },
 				{ "Cyberware.BaseESS", "F1491569E30B0A5E" },
-				{ "frmSelectCyberware.UpdateCyberwareInfo", "EDFA0E780E9A1F41" },
+				{ "frmSelectCyberware.UpdateCyberwareInfo", "381A22C1386F8542" },
 				{ "Armor.CalculatedCapacity", "8F84C5123096F853" },
 				{ "Armor.CapacityRemaining", "A1888264E000DF7F" },
 				{ "ArmorMod.CalculatedCapacity", "EFB60AE6D5E0D06E" },
@@ -50,7 +53,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "Gear.PluginCapacity", "036495AAEAB2A853" },
 				{ "TechProgram.CalculatedCapacity", "F76FF5137B9CBB95" },
 				{ "frmSelectArmorMod.UpdateSelectedArmor", "4CDE8691C715E37F" },
-				{ "frmSelectGear.UpdateGearInfo", "A55C871F3871EE36" },
+				{ "frmSelectGear.UpdateGearInfo", "773D3E5FE7CFE380" },
 			};
 
 		[Fact]

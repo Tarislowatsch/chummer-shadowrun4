@@ -62,12 +62,12 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly IReadOnlyDictionary<string, string> CreateMethodFingerprints =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				{ "Armor", "2F3AFB5E5AECFF27" },
+				{ "Armor", "7D1DFEA43C5AFD99" },
 				{ "ArmorMod", "E3DDE9B7F47171C7" },
 				{ "Commlink", "F430512EB78A39C9" },
 				{ "CritterPower", "6843119E61C45999" },
-				{ "Cyberware", "6822557BE36876FD" },
-				{ "Gear", "13A9DC69E97D8312" },
+				{ "Cyberware", "14643C17B86DBC03" },
+				{ "Gear", "50DA9D89E15F498A" },
 				{ "Lifestyle", "90F0A62C8144D083" },
 				{ "MartialArt", "E7ED6B22668C57DB" },
 				{ "MartialArtAdvantage", "5DA2504AC9DA519C" },
@@ -79,7 +79,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "TechProgram", "403741E186DF69B3" },
 				{ "TechProgramOption", "619D0A76CD9435C4" },
 				{ "Vehicle", "88BC90FFA72735DB" },
-				{ "VehicleMod", "830783DD317B44F9" },
+				{ "VehicleMod", "A86E07C5B8F89030" },
 				{ "Weapon", "C31BFCC2AD60E0F3" },
 				{ "WeaponAccessory", "541319BA6EB9C829" },
 				{ "WeaponMod", "8D931EA02BF33626" },

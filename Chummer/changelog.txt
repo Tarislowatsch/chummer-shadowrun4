@@ -1,4 +1,5 @@
 Unreleased
+- in creation, a PACKS kit with ammunition no longer flashes a window for each weapon category
 - a complex form or complex form option with a choice shows it once in the list; after opening the character it was there twice, or the option showed the choice of the complex form
 - a new critter power shows its rating in the list at once, and its choice in the selected language; both were missing until the character was opened again
 - the critter powers of a new Cyberzombie or an Infected quality have their context menu at once; it was missing until the character was opened again

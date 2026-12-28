@@ -120,7 +120,7 @@ namespace Chummer.GoldenMaster.Tests
 				return "'" + gear.Extra + "' " + node.Text;
 			});
 
-			Assert.Equal("frmSelectWeaponCategory '" + LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo") + "'", asked);
+			Assert.Equal((forced == "" ? "" : "hidden ") + "frmSelectWeaponCategory '" + LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo") + "'", asked);
 			Assert.Equal(expected, kept);
 		}
 

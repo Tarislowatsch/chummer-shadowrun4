@@ -107,6 +107,24 @@ namespace Chummer
 			}, out objMentor);
 		}
 
+		public bool TryPickNumber(string strDescription, int intMinimum, int intMaximum, out int intNumber)
+		{
+			frmSelectNumber frmPickNumber = new frmSelectNumber();
+			frmPickNumber.Description = strDescription;
+			frmPickNumber.Minimum = intMinimum;
+			frmPickNumber.Maximum = intMaximum;
+			frmPickNumber.AllowCancel = false;
+			return TryShow(frmPickNumber, false, () => frmPickNumber.SelectedValue, out intNumber);
+		}
+
+		public bool TryPickWeaponCategory(string strDescription, string strForced, out string strCategory)
+		{
+			frmSelectWeaponCategory frmPickWeaponCategory = new frmSelectWeaponCategory();
+			frmPickWeaponCategory.Description = strDescription;
+			frmPickWeaponCategory.OnlyCategory = strForced;
+			return TryShow(frmPickWeaponCategory, strForced != "", () => frmPickWeaponCategory.SelectedCategory, out strCategory);
+		}
+
 		// A window with a forced value accepts itself: hidden, it does not flash up.
 		private static bool TryShow<T>(Form frmPrompt, bool blnHidden, Func<T> funAnswer, out T objAnswer)
 		{

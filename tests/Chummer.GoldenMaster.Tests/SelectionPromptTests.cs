@@ -274,6 +274,16 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				throw new NotSupportedException();
 			}
+
+			public bool TryPickNumber(string description, int minimum, int maximum, out int number)
+			{
+				throw new NotSupportedException();
+			}
+
+			public bool TryPickWeaponCategory(string description, string forced, out string category)
+			{
+				throw new NotSupportedException();
+			}
 		}
 
 		[Fact]
@@ -310,17 +320,17 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AMissingDefaultIsNamed()
 		{
-			ISelectionPrompt installed = ImprovementManager.DefaultPrompt;
-			ImprovementManager.DefaultPrompt = null;
+			ISelectionPrompt installed = SelectionPrompt.Default;
+			SelectionPrompt.Default = null;
 			try
 			{
 				InvalidOperationException error = Assert.Throws<InvalidOperationException>(
 					() => Create(new ImprovementManager(new Character()), "<selecttext />"));
-				Assert.Contains("DefaultPrompt", error.Message);
+				Assert.Contains("SelectionPrompt.Default", error.Message);
 			}
 			finally
 			{
-				ImprovementManager.DefaultPrompt = installed;
+				SelectionPrompt.Default = installed;
 			}
 		}
 

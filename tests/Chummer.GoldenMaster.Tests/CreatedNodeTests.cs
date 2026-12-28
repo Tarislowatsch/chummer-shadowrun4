@@ -81,7 +81,7 @@ namespace Chummer.GoldenMaster.Tests
 			public string[] Differences(string name)
 			{
 				// Program.Main sets it, which never runs in this domain.
-				ImprovementManager.DefaultPrompt = new FormSelectionPrompt();
+				SelectionPrompt.Default = new FormSelectionPrompt();
 				string[] differences = null;
 				FormHost.Result result = FormHost.Shared.Run(name, run =>
 				{

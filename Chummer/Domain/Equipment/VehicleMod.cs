@@ -125,35 +125,12 @@ namespace Chummer
 			// Check for a Variable Cost.
 			if (objXmlMod["cost"] != null)
 			{
-				if (objXmlMod["cost"].InnerText.StartsWith("Variable"))
-				{
-					int intMin = 0;
-					int intMax = 0;
-					string strCost = objXmlMod["cost"].InnerText.Replace("Variable(", string.Empty).Replace(")", string.Empty);
-					if (strCost.Contains("-"))
-					{
-						string[] strValues = strCost.Split('-');
-						intMin = Convert.ToInt32(strValues[0]);
-						intMax = Convert.ToInt32(strValues[1]);
-					}
-					else
-						intMin = Convert.ToInt32(strCost.Replace("+", string.Empty));
-
-					if (intMin != 0 || intMax != 0)
-					{
-						frmSelectNumber frmPickNumber = new frmSelectNumber();
-						if (intMax == 0)
-							intMax = 1000000;
-						frmPickNumber.Minimum = intMin;
-						frmPickNumber.Maximum = intMax;
-						frmPickNumber.Description = LanguageManager.Instance.GetString("String_SelectVariableCost").Replace("{0}", DisplayNameShort);
-						frmPickNumber.AllowCancel = false;
-						frmPickNumber.ShowDialog();
-						_strCost = frmPickNumber.SelectedValue.ToString();
-					}
-				}
-				else
+				VariableCost objVariableCost = VariableCost.Of(objXmlMod["cost"].InnerText);
+				int intCost;
+				if (objVariableCost == null)
 					_strCost = objXmlMod["cost"].InnerText;
+				else if (objVariableCost.TryPick(DisplayNameShort, out intCost))
+					_strCost = intCost.ToString();
 			}
 
 			_strSource = objXmlMod["source"].InnerText;
