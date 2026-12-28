@@ -35,6 +35,10 @@ namespace Chummer.GoldenMaster.Tests
 				"mod Strength Upgrade, bonus ArmorMod Attribute STR, Nuyen 998500, entries 1; dirty"
 			},
 			{
+				"career | mod, fills the armor",
+				"mod Strength Upgrade, bonus ArmorMod Attribute STR, Nuyen 998500, entries 1; dirty"
+			},
+			{
 				"career | mod, armor not in the data",
 				"mod Strength Upgrade, bonus ArmorMod Attribute STR, Nuyen 998500, entries 1; dirty"
 			},
@@ -76,6 +80,7 @@ namespace Chummer.GoldenMaster.Tests
 				+ "System 4, gear Encrypt, bonus Gear Smartlink; dirty"
 			},
 			{ "creation | mod", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
+			{ "creation | mod, fills the armor", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
 			{ "creation | mod, armor not in the data", "mod Strength Upgrade, bonus ArmorMod Attribute STR; dirty" },
 			{
 				"creation | mod, choice cancelled",
@@ -115,6 +120,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mod", new Case { Item = "Strength Upgrade", Nuyen = 1000000 } },
 			{ "mod, no Nuyen", new Case { Item = "Strength Upgrade" } },
 			{ "mod, no room", new Case { Item = "Mobility Upgrade", Nuyen = 1000000, Full = true } },
+			{ "mod, fills the armor", new Case { Item = "Strength Upgrade", Nuyen = 1000000, Full = true } },
 			{ "mod, armor not in the data", new Case { Item = "Strength Upgrade", Nuyen = 1000000, UnknownArmor = true } },
 			{ "weapon mod", new Case { Item = "Integrated Weapon: Light Pistol", Nuyen = 1000000 } },
 			{ "weapon mod, no room", new Case { Item = "Integrated Weapon: Light Pistol", Nuyen = 1000000, Full = true } },
