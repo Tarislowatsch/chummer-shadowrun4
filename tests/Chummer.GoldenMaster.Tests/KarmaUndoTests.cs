@@ -233,8 +233,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddComplexForm_Click");
 				Assert.Equal("Empathy Software", Of(form).TechPrograms.Single().Name);
 			}, (form, character) => Assert.Empty(character.TechPrograms),
-			dialog => FormHost.Confirm<frmSelectProgram>(dialog,
-				() => Pick(dialog, "trePrograms", "Empathy Software")));
+			dialog => PickProgram(dialog, "Empathy Software"));
 		}
 
 		[Theory]
@@ -411,7 +410,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, (form, character) => { }, dialog =>
 				PickSpell(dialog, name)
 				|| Pick<frmSelectMartialArt>(dialog, "lstMartialArts", name)
-				|| FormHost.Confirm<frmSelectProgram>(dialog, () => Pick(dialog, "trePrograms", name))
+				|| PickProgram(dialog, name)
 				|| Pick<frmSelectMetamagic>(dialog, "lstMetamagic", name));
 		}
 
@@ -611,9 +610,20 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<T>(dialog, () => Choose(dialog, list, name));
 		}
 
+		// A power of a quality brings its text along.
 		internal static bool EnterText(Form dialog)
 		{
-			return FormHost.Confirm<frmSelectText>(dialog, () => FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test");
+			return FormHost.Confirm<frmSelectText>(dialog, () =>
+			{
+				TextBox text = FormHost.ControlField<TextBox>(dialog, "txtValue");
+				if (text.Text == "")
+					text.Text = "Test";
+			});
+		}
+
+		internal static bool PickProgram(Form dialog, string name)
+		{
+			return FormHost.Confirm<frmSelectProgram>(dialog, () => Pick(dialog, "trePrograms", name));
 		}
 
 		internal static bool PickSpell(Form dialog, string name)

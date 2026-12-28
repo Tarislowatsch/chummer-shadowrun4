@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.KarmaPurchaseTests;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -9,7 +9,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class CritterPowerTests
 	{
-		// Another immunity does not count, the choice of Dual Natured does not matter.
+		// - another immunity does not count
+		// - the choice of Dual Natured does not matter
 		[Theory]
 		[InlineData("", "Dual Natured, Immunity (Normal Weapons)")]
 		[InlineData("Dual Natured/", "Immunity (Normal Weapons)")]
@@ -44,6 +45,13 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("Spirits", "Spirit of Air", "None", "chkBloodSpirit",
 			"Accident, Astral Form, Concealment, Confusion, Engulf, Materialization, Movement, Sapience, Search, Energy Drain, Fear, "
 				+ "Natural Weapon (DV 1P, AP 0), Evanescence", "")]
+		[InlineData("Insect Spirits", "Soldier Spirit", "None", "chkBloodSpirit",
+			"Animal Control, Astral Form, Fear, Hive Mind, Inhabitation, Natural Weapon (DV Force+2P, AP -1), Sapience, "
+				+ "Allergy (Insecticides, Light), Evanescence, Energy Drain, Natural Weapon (DV 1P, AP 0)", "")]
+		[InlineData("Shadow Spirits", "Nightmare", "None", "chkBloodSpirit",
+			"Astral Form, Banishing Resistance, Influence, Energy Drain, Magical Guard, Materialization, Sapience, Spirit Pact, "
+				+ "Engulf, Fear, Mind Link, Shadow Cloak, Natural Weapon (DV 1P, AP 0), Evanescence", "")]
+		[InlineData("Mundane Critters", "Rabbit", "None", "", "Fragile (2)", "")]
 		[InlineData("Spirits", "Spirit of Air", "None", "chkPossessionBased",
 			"Accident, Astral Form, Concealment, Confusion, Engulf, Movement, Sapience, Search, Possession", "")]
 		public void ACritterComesWithPowersAndComplexForms(string category, string metatype, string metavariant, string option,
@@ -65,11 +73,6 @@ namespace Chummer.GoldenMaster.Tests
 					program.DisplayName + string.Concat(program.Options.Select(entry => " + " + entry.DisplayName)))),
 			});
 			Assert.All(character.CritterPowers, power => Assert.False(power.CountTowardsLimit));
-		}
-
-		private static string Names(IEnumerable<string> names)
-		{
-			return string.Join(", ", names);
 		}
 	}
 }

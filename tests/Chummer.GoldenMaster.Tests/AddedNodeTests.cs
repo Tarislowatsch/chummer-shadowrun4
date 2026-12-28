@@ -119,19 +119,11 @@ namespace Chummer.GoldenMaster.Tests
 			};
 
 			AssertAdded(fixture, pinned, ways, dialog =>
-				FormHost.Confirm<frmSelectProgram>(dialog, () => KarmaUndoTests.Pick(dialog, "trePrograms", "Knowsoft"))
+				KarmaUndoTests.PickProgram(dialog, "Knowsoft")
 				|| KarmaUndoTests.Pick<frmSelectProgramOption>(dialog, "lstOptions", "Limitation")
 				|| FormHost.Confirm<frmSelectCritterPower>(dialog, () => PickPower(dialog, power))
 				|| KarmaPurchaseTests.PickQuality(dialog, "Infected: Ghoul", "Positive")
-				|| FormHost.Confirm<frmSelectText>(dialog, () => TypeIfEmpty(dialog)));
-		}
-
-		// A power of a quality brings its text along.
-		private static void TypeIfEmpty(Form dialog)
-		{
-			TextBox text = FormHost.ControlField<TextBox>(dialog, "txtValue");
-			if (text.Text == "")
-				text.Text = "Test";
+				|| KarmaUndoTests.EnterText(dialog));
 		}
 
 		private static void PickPower(Form dialog, string name)

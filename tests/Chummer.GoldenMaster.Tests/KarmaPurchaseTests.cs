@@ -209,7 +209,7 @@ namespace Chummer.GoldenMaster.Tests
 					character.TechPrograms.Clear();
 				},
 				Buy = form => FormHost.Click(form, "cmdAddComplexForm_Click"),
-				Choose = dialog => FormHost.Confirm<frmSelectProgram>(dialog, () => Pick(dialog, "trePrograms", name)) || EnterText(dialog),
+				Choose = dialog => PickProgram(dialog, name) || EnterText(dialog),
 				Choice = asksForText ? new[] { "Title_SelectProgram", "Title_SelectText" } : new[] { "Title_SelectProgram" },
 				Question = Text("Message_ConfirmKarmaExpenseSpend", name, price),
 				Reason = Title("String_ExpenseLearnComplexForm") + " " + name,
@@ -651,7 +651,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(KarmaTooltipTests.Improve(next, price), KarmaTooltipTests.Tooltip(form, button));
 		}
 
-		private static string Names(IEnumerable<string> names)
+		internal static string Names(IEnumerable<string> names)
 		{
 			return string.Join(", ", names);
 		}
