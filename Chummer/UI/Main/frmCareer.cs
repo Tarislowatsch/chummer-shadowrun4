@@ -3353,6 +3353,16 @@ namespace Chummer
 			tipTooltip.SetToolTip(cmdImprove, LanguageManager.Instance.GetString("Tip_ImproveItem").Replace("{0}", intNext.ToString()).Replace("{1}", intPrice.ToString()));
 		}
 
+		private void ShowComplexFormRaise(TechProgram objProgram)
+		{
+			ShowComplexFormRaise(objProgram.Rating, new CreationLimits(_objCharacter).RatingMaximum(objProgram), KarmaCost.ComplexForm(_objOptions, objProgram));
+		}
+
+		private void ShowComplexFormRaise(TechProgram objProgram, TechProgramOption objOption)
+		{
+			ShowComplexFormRaise(objOption.Rating, objOption.MaxRating, KarmaCost.ComplexFormOption(_objOptions, objProgram));
+		}
+
 		private void ShowComplexFormRaise(int intRating, int intMaximum, int intPrice)
 		{
 			cmdImproveComplexForm.Enabled = intRating < intMaximum;
@@ -5456,7 +5466,7 @@ namespace Chummer
 				treComplexForms.SelectedNode.Text = objProgram.DisplayName;
 				lblComplexFormRating.Text = objProgram.Rating.ToString();
 
-				ShowComplexFormRaise(objProgram.Rating, new CreationLimits(_objCharacter).RatingMaximum(objProgram), KarmaCost.ComplexForm(_objOptions, objProgram));
+				ShowComplexFormRaise(objProgram);
 			}
 			else
 			{
@@ -5486,7 +5496,7 @@ namespace Chummer
 				treComplexForms.SelectedNode.Text = objProgramOption.DisplayName;
 				lblComplexFormRating.Text = objProgramOption.Rating.ToString();
 
-				ShowComplexFormRaise(objProgramOption.Rating, objProgramOption.MaxRating, KarmaCost.ComplexFormOption(_objOptions, objProgram));
+				ShowComplexFormRaise(objProgram, objProgramOption);
 			}
 
 			UpdateCharacterInfo();
@@ -9343,7 +9353,7 @@ namespace Chummer
 			// Locate the Program that is selected in the tree.
 			TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-			if (!_objFunctions.ShowLimit(new CreationLimits(_objCharacter).ForNewOption(objProgram), objProgram.CalculatedCapacity.ToString()))
+			if (!_objFunctions.CanAddOption(objProgram))
 				return;
 
 			frmSelectProgramOption frmPickProgramOption = new frmSelectProgramOption(_objCharacter);
@@ -20195,7 +20205,7 @@ namespace Chummer
 					// Locate the Program that is selected in the tree.
 					TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-					ShowComplexFormRaise(objProgram.Rating, new CreationLimits(_objCharacter).RatingMaximum(objProgram), KarmaCost.ComplexForm(_objOptions, objProgram));
+					ShowComplexFormRaise(objProgram);
 
 					lblComplexFormSkill.Text = objProgram.DisplaySkill;
 					lblComplexFormRating.Text = objProgram.Rating.ToString();
@@ -20229,7 +20239,7 @@ namespace Chummer
 					TechProgram objProgram = new TechProgram(_objCharacter);
 					TechProgramOption objOption = _objFunctions.FindTechProgramOption(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms, out objProgram);
 
-					ShowComplexFormRaise(objOption.Rating, objOption.MaxRating, KarmaCost.ComplexFormOption(_objOptions, objProgram));
+					ShowComplexFormRaise(objProgram, objOption);
 
 					lblComplexFormRating.Text = objOption.Rating.ToString();
 					lblComplexFormSource.Text = objOption.Source + " " + objOption.Page;

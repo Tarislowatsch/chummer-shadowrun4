@@ -80,8 +80,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				character.IgnoreRules = ignoreRules;
 				KarmaUndoTests.AddMartialArt(character, rating);
-				character.MartialArtManeuvers.Clear();
-				character.MartialArtManeuvers.AddRange(Enumerable.Range(0, maneuvers).Select(i => new MartialArtManeuver(character)));
+				KarmaUndoTests.SetManeuvers(character, maneuvers);
 			}, new[] { FormHost.IDYES, FormHost.IDOK });
 		}
 
@@ -116,8 +115,7 @@ namespace Chummer.GoldenMaster.Tests
 				MartialArt art = character.MartialArts.Single();
 				art.Rating = 2;
 				art.Advantages.Add(new MartialArtAdvantage(character));
-				character.MartialArtManeuvers.Add(new MartialArtManeuver(character));
-				character.MartialArtManeuvers.Add(new MartialArtManeuver(character));
+				KarmaUndoTests.SetManeuvers(character, 2);
 			}, new[] { FormHost.IDYES });
 		}
 

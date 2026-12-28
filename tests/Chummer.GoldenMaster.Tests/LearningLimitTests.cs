@@ -26,8 +26,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				character.IgnoreRules = ignoreRules;
 				AddMartialArt(character, rating);
-				character.MartialArtManeuvers.Clear();
-				character.MartialArtManeuvers.AddRange(Enumerable.Range(0, maneuvers).Select(i => new MartialArtManeuver(character)));
+				SetManeuvers(character, maneuvers);
 			}, "Title_SelectMartialArtManeuver", refused ? "MartialArtManeuverLimit" : null, "MartialArtManeuverLimit");
 		}
 
@@ -37,16 +36,11 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(2, 2, true, false)]
 		public void AnAdvantageInCareer(int rating, int advantages, bool ignoreRules, bool refused)
 		{
-			AssertAdding(Magician, form =>
-			{
-				Pick(form, "treMartialArts", "Arnis De Mano");
-				FormHost.Click(form, "tsMartialArtsAddAdvantage_Click");
-			}, character =>
+			AssertAdding(Magician, ClickAddAdvantage, character =>
 			{
 				character.IgnoreRules = ignoreRules;
 				AddMartialArt(character, rating);
-				character.MartialArts.Single().Advantages.AddRange(
-					Enumerable.Range(0, advantages).Select(i => new MartialArtAdvantage(character)));
+				SetAdvantages(character, character.MartialArts.Single(), advantages);
 			}, "Title_SelectMartialArtAdvantage", refused ? "MartialArtAdvantageLimit" : null,
 				"MartialArtAdvantageLimit", "Arnis De Mano");
 		}
@@ -65,11 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Technomancer, "0", 0, true, "CannotAddComplexFormOption")]
 		public void AComplexFormOption(string fixture, string capacity, int options, bool ignoreRules, string refusal)
 		{
-			AssertAdding(fixture, form =>
-			{
-				Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
-				FormHost.Click(form, "tsAddComplexFormOption_Click");
-			}, character =>
+			AssertAdding(fixture, ClickAddOption, character =>
 			{
 				character.IgnoreRules = ignoreRules;
 				AddComplexForm(character, false);

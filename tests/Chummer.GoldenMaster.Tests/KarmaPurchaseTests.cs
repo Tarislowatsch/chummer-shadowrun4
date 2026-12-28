@@ -278,11 +278,7 @@ namespace Chummer.GoldenMaster.Tests
 					AddComplexForm(character, false);
 					character.TechPrograms.Single().Category = category;
 				},
-				Buy = form =>
-				{
-					Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
-					FormHost.Click(form, "tsAddComplexFormOption_Click");
-				},
+				Buy = ClickAddOption,
 				Choose = dialog => Pick<frmSelectProgramOption>(dialog, "lstOptions", "Optimization"),
 				Choice = new[] { "Title_SelectProgramOption" },
 				Question = Text("Message_ConfirmKarmaExpenseComplexFormOption", price),

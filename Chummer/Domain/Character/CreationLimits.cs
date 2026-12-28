@@ -116,8 +116,7 @@ namespace Chummer
 
 			CreationLimit enmLimit = CreationLimit.None;
 			int intAdvantages = objMartialArt.Advantages.Count;
-			int intFromOthers = ManeuverMaximum - intWanted * ManeuversPerRating;
-			int intManeuvers = Math.Max(0, _objCharacter.MartialArtManeuvers.Count - intFromOthers);
+			int intManeuvers = Math.Max(0, _objCharacter.MartialArtManeuvers.Count - ManeuverMaximumWithout(objMartialArt));
 			// Rounds up: a maneuver left over needs a rating point of its own.
 			int intNeeded = Math.Max(intAdvantages, (intManeuvers + ManeuversPerRating - 1) / ManeuversPerRating);
 			// A rating that was too low before must not go up when the user lowers it.
@@ -157,7 +156,7 @@ namespace Chummer
 		/// </summary>
 		public CreationLimit ForLosingMartialArt(MartialArt objMartialArt)
 		{
-			return AreManeuversLimited && _objCharacter.MartialArtManeuvers.Count > ManeuverMaximum - objMartialArt.Rating * ManeuversPerRating
+			return AreManeuversLimited && _objCharacter.MartialArtManeuvers.Count > ManeuverMaximumWithout(objMartialArt)
 				? CreationLimit.MartialArtManeuvers : CreationLimit.None;
 		}
 
@@ -198,6 +197,11 @@ namespace Chummer
 		private int ManeuverMaximum
 		{
 			get { return _objCharacter.MartialArts.Sum(objMartialArt => objMartialArt.Rating) * ManeuversPerRating; }
+		}
+
+		private int ManeuverMaximumWithout(MartialArt objMartialArt)
+		{
+			return ManeuverMaximum - objMartialArt.Rating * ManeuversPerRating;
 		}
 
 		private bool IsAboveQualityLimit(int intNewPoints)

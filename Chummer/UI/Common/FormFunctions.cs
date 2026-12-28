@@ -243,7 +243,7 @@ namespace Chummer
 			}
 		}
 
-		private static void ShowRefusal(string strMessage, string strTitle)
+		internal static void ShowRefusal(string strMessage, string strTitle)
 		{
 			MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
@@ -272,6 +272,14 @@ namespace Chummer
 					break;
 			}
 			return enmLimit == CreationLimit.None;
+		}
+
+		/// <summary>
+		/// Whether a Complex Form can get another Option. The user is told if not.
+		/// </summary>
+		public bool CanAddOption(TechProgram objProgram)
+		{
+			return ShowLimit(new CreationLimits(_objCharacter).ForNewOption(objProgram), objProgram.CalculatedCapacity.ToString());
 		}
 
 		/// <summary>

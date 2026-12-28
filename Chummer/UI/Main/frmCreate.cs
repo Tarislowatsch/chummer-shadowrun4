@@ -7317,7 +7317,7 @@ namespace Chummer
 			// Locate the Program that is selected in the tree.
 			TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
-			if (!_objFunctions.ShowLimit(new CreationLimits(_objCharacter).ForNewOption(objProgram), objProgram.CalculatedCapacity.ToString()))
+			if (!_objFunctions.CanAddOption(objProgram))
 				return;
 
 			frmSelectProgramOption frmPickProgramOption = new frmSelectProgramOption(_objCharacter);
@@ -11922,23 +11922,18 @@ namespace Chummer
 			switch (enmLimit)
 			{
 				case CreationLimit.OneAttributeAtMaximum:
-					ShowRule(LanguageManager.Instance.GetString("Message_AttributeMaximum"), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
+					FormFunctions.ShowRefusal(LanguageManager.Instance.GetString("Message_AttributeMaximum"), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
 					break;
 				case CreationLimit.AttributePoints:
-					ShowRule(LanguageManager.Instance.GetString("Message_AttributeBuildPoints").Replace("{0}", objLimits.AttributePointMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
+					FormFunctions.ShowRefusal(LanguageManager.Instance.GetString("Message_AttributeBuildPoints").Replace("{0}", objLimits.AttributePointMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_Attribute"));
 					break;
 				case CreationLimit.PositiveQualities:
-					ShowRule(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", objLimits.PositiveQualityMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"));
+					FormFunctions.ShowRefusal(LanguageManager.Instance.GetString("Message_PositiveQualityLimit").Replace("{0}", objLimits.PositiveQualityMaximum + strPoints), LanguageManager.Instance.GetString("MessageTitle_PositiveQualityLimit"));
 					break;
 				default:
 					return _objFunctions.ShowLimit(enmLimit, strMartialArt);
 			}
 			return false;
-		}
-
-		private static void ShowRule(string strMessage, string strTitle)
-		{
-			MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>

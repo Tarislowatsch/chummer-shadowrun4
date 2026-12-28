@@ -26,11 +26,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "designed spell", form => FormHost.Click(form, "tsCreateSpell_Click") },
 			{ "martial art", form => FormHost.Click(form, "cmdAddMartialArt_Click") },
 			{ "maneuver", form => FormHost.Click(form, "cmdAddManeuver_Click") },
-			{ "advantage", form =>
-			{
-				KarmaUndoTests.Pick(form, "treMartialArts", "Arnis De Mano");
-				FormHost.Click(form, "tsMartialArtsAddAdvantage_Click");
-			} },
+			{ "advantage", KarmaUndoTests.ClickAddAdvantage },
 			{ "metamagic", form => FormHost.Click(form, "cmdAddMetamagic_Click") },
 			{ "lifestyle", form => FormHost.Click(form, "cmdAddLifestyle_Click") },
 			{ "advanced lifestyle", form => FormHost.Click(form, "tsAdvancedLifestyle_Click") },

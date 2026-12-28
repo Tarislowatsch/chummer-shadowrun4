@@ -346,10 +346,8 @@ Aikido 1 = 1", steps =>
 			character.MartialArts.Add(new MartialArt(character));
 			MartialArt art = new MartialArt(character) { Rating = before };
 			character.MartialArts.Add(art);
-			for (int i = 0; i < advantages; i++)
-				art.Advantages.Add(new MartialArtAdvantage(character));
-			for (int i = 0; i < maneuvers; i++)
-				character.MartialArtManeuvers.Add(new MartialArtManeuver(character));
+			KarmaUndoTests.SetAdvantages(character, art, advantages);
+			KarmaUndoTests.SetManeuvers(character, maneuvers);
 
 			CreationLimit limit = new CreationLimits(character).AssignRating(art, wanted);
 
@@ -367,7 +365,7 @@ Aikido 1 = 1", steps =>
 			Character character = new Character { BuildMethod = BP };
 			MartialArt art = new MartialArt(character) { Rating = rating };
 			character.MartialArts.AddRange(new[] { new MartialArt(character) { Rating = 2 }, art });
-			character.MartialArtManeuvers.AddRange(Enumerable.Range(0, maneuvers).Select(i => new MartialArtManeuver(character)));
+			KarmaUndoTests.SetManeuvers(character, maneuvers);
 
 			Assert.Equal(expected, new CreationLimits(character).ForLosingMartialArt(art).ToString());
 		}
@@ -699,8 +697,7 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 					MartialArt added = new MartialArt(Character);
 					added.Create(KarmaUndoTests.Data("martialarts.xml", "/chummer/martialarts/martialart", art[0]), Character);
 					added.Rating = int.Parse(art[1]);
-					for (int i = 0; i < int.Parse(art[2]); i++)
-						added.Advantages.Add(new MartialArtAdvantage(Character));
+					KarmaUndoTests.SetAdvantages(Character, added, int.Parse(art[2]));
 					Character.MartialArts.Add(added);
 					new FormFunctions(Character).CreateMartialArtTreeNode(added, Tree, null);
 				}
@@ -710,13 +707,10 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 
 			public void Maneuvers(int count)
 			{
-				Character.MartialArtManeuvers.Clear();
+				KarmaUndoTests.SetManeuvers(Character, count);
 				Tree.Nodes[1].Nodes.Clear();
 				for (int i = 0; i < count; i++)
-				{
-					Character.MartialArtManeuvers.Add(new MartialArtManeuver(Character));
 					Tree.Nodes[1].Nodes.Add("maneuver");
-				}
 			}
 
 			public void Select(string art)

@@ -267,8 +267,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Undo(Technomancer, character => AddComplexForm(character, false), form =>
 			{
-				Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
-				FormHost.Click(form, "tsAddComplexFormOption_Click");
+				ClickAddOption(form);
 				Assert.Equal(name, Of(form).TechPrograms.Single().Options.Single().Name);
 			}, (form, character) => Assert.Empty(character.TechPrograms.Single().Options),
 			dialog => Pick<frmSelectProgramOption>(dialog, "lstOptions", name)
@@ -574,6 +573,32 @@ namespace Chummer.GoldenMaster.Tests
 			art.Rating = rating;
 			character.MartialArts.Clear();
 			character.MartialArts.Add(art);
+		}
+
+		internal static void SetManeuvers(Character character, int count)
+		{
+			character.MartialArtManeuvers.Clear();
+			character.MartialArtManeuvers.AddRange(Enumerable.Range(0, count).Select(i => new MartialArtManeuver(character)));
+		}
+
+		internal static void SetAdvantages(Character character, MartialArt art, int count)
+		{
+			art.Advantages.Clear();
+			art.Advantages.AddRange(Enumerable.Range(0, count).Select(i => new MartialArtAdvantage(character)));
+		}
+
+		// To the art of AddMartialArt.
+		internal static void ClickAddAdvantage(Form form)
+		{
+			Pick(form, "treMartialArts", "Arnis De Mano");
+			FormHost.Click(form, "tsMartialArtsAddAdvantage_Click");
+		}
+
+		// To the only complex form.
+		internal static void ClickAddOption(Form form)
+		{
+			Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
+			FormHost.Click(form, "tsAddComplexFormOption_Click");
 		}
 
 		private static void AddAdvantage(Character character, MartialArt art)
