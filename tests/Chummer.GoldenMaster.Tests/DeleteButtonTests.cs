@@ -51,16 +51,19 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - two maneuvers per rating point of all arts
-		// - the art to delete counts as one point, whatever its rating
+		// - the art to delete takes all of its points along
 		[Theory]
 		[InlineData(MagicianInCreation, 1, 1, false, true)]
 		[InlineData(MagicianInCreation, 1, 1, true, false)]
-		[InlineData(MagicianInCreation, 3, 4, false, false)]
-		[InlineData(MagicianInCreation, 3, 5, false, true)]
+		[InlineData(MagicianInCreation, 3, 0, false, false)]
+		[InlineData(MagicianInCreation, 3, 1, false, true)]
+		[InlineData(MagicianInCreation, 3, 4, false, true)]
+		[InlineData(MagicianInCreation, 3, 4, true, false)]
 		[InlineData(KarmaRaiseTests.Magician, 1, 1, false, true)]
 		[InlineData(KarmaRaiseTests.Magician, 1, 1, true, true)]
-		[InlineData(KarmaRaiseTests.Magician, 3, 4, false, false)]
-		[InlineData(KarmaRaiseTests.Magician, 3, 5, false, true)]
+		[InlineData(KarmaRaiseTests.Magician, 3, 0, false, false)]
+		[InlineData(KarmaRaiseTests.Magician, 3, 1, false, true)]
+		[InlineData(KarmaRaiseTests.Magician, 3, 4, false, true)]
 		public void AMartialArtStaysWhileItsManeuversNeedIt(string fixture, int rating, int maneuvers, bool ignoreRules, bool stays)
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
@@ -76,9 +79,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => false, character =>
 			{
 				character.IgnoreRules = ignoreRules;
-				KarmaUndoTests.AddMartialArt(character, rating);
-				character.MartialArtManeuvers.Clear();
-				character.MartialArtManeuvers.AddRange(Enumerable.Range(0, maneuvers).Select(i => new MartialArtManeuver(character)));
+				KarmaUndoTests.AddMartialArtWithManeuvers(character, rating, maneuvers);
 			}, new[] { FormHost.IDYES, FormHost.IDOK });
 		}
 
@@ -113,8 +114,7 @@ namespace Chummer.GoldenMaster.Tests
 				MartialArt art = character.MartialArts.Single();
 				art.Rating = 2;
 				art.Advantages.Add(new MartialArtAdvantage(character));
-				character.MartialArtManeuvers.Add(new MartialArtManeuver(character));
-				character.MartialArtManeuvers.Add(new MartialArtManeuver(character));
+				KarmaUndoTests.SetManeuvers(character, 2);
 			}, new[] { FormHost.IDYES });
 		}
 
@@ -148,8 +148,7 @@ namespace Chummer.GoldenMaster.Tests
 				case "Spell":
 					return Mark(character, Improvement.ImprovementSource.Spell, KarmaUndoTests.AddSpell(character).InternalId);
 				case "MartialArt":
-					KarmaUndoTests.AddMartialArt(character, 1);
-					character.MartialArtManeuvers.Clear();
+					KarmaUndoTests.AddMartialArtWithManeuvers(character, 1, 0);
 					MartialArtAdvantage advantage = new MartialArtAdvantage(character);
 					character.MartialArts.Single().Advantages.Add(advantage);
 					Mark(character, Improvement.ImprovementSource.MartialArtAdvantage, advantage.InternalId);

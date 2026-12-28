@@ -278,11 +278,7 @@ namespace Chummer.GoldenMaster.Tests
 					AddComplexForm(character, false);
 					character.TechPrograms.Single().Category = category;
 				},
-				Buy = form =>
-				{
-					Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
-					FormHost.Click(form, "tsAddComplexFormOption_Click");
-				},
+				Buy = ClickAddOption,
 				Choose = dialog => Pick<frmSelectProgramOption>(dialog, "lstOptions", "Optimization"),
 				Choice = new[] { "Title_SelectProgramOption" },
 				Question = Text("Message_ConfirmKarmaExpenseComplexFormOption", price),
@@ -347,11 +343,7 @@ namespace Chummer.GoldenMaster.Tests
 			new Purchase
 			{
 				Price = ManeuverRate,
-				Prepare = character =>
-				{
-					AddMartialArt(character, 1);
-					character.MartialArtManeuvers.Clear();
-				},
+				Prepare = character => AddMartialArtWithManeuvers(character, 1, 0),
 				Buy = form => FormHost.Click(form, "cmdAddManeuver_Click"),
 				Choose = dialog => Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch"),
 				Choice = new[] { "Title_SelectMartialArtManeuver" },
