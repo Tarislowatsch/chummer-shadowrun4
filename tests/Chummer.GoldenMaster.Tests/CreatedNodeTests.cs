@@ -17,12 +17,6 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		private static readonly Dictionary<string, string[]> Pinned = new Dictionary<string, string[]>
 		{
-			{ "armor", new[]
-			{
-				"6x <armor gear> <armor gear> menu <> -> <armor gear>, first Kopierschutz (Stufe 4)",
-				"48x <armor gear> menu <> -> <armor gear>, first Tarnholster",
-			} },
-			{ "armor mod", new[] { "10x <weapon mod> menu <> -> <weapon mod>, first Smartgunsystem" } },
 			{ "cyberware", new[]
 			{
 				"12x <cyberware> colour GrayText -> none, first Eye Recording Unit",
@@ -118,23 +112,6 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Kind[] Kinds => new[]
 		{
-			Of("armor", "armor", (xml, character, compare) =>
-			{
-				TreeNode node = new TreeNode();
-				Armor armor = CreateBaseline.NewArmor(xml, character, node, Menu("armor mod"));
-				compare(node, Loaded(ArmorTree(character, armor)));
-			}),
-			Of("armor mod", "armor-mods", (xml, character, compare) =>
-			{
-				Armor armor = new Armor(character);
-				TreeNode node = new TreeNode();
-				List<Weapon> weapons = new List<Weapon>();
-				List<TreeNode> weaponNodes = new List<TreeNode>();
-				ArmorMod mod = CreateBaseline.NewArmorMod(xml, character, node, weapons, weaponNodes);
-				armor.ArmorMods.Add(mod);
-				compare(node, Loaded(ArmorTree(character, armor)).Nodes[0]);
-				CompareWeapons(weapons, weaponNodes, character, compare);
-			}),
 			Of("cyberware", "cyberware", (xml, character, compare) =>
 				Cyberware(xml, character, Improvement.ImprovementSource.Cyberware, compare)),
 			Of("bioware", "bioware", (xml, character, compare) =>

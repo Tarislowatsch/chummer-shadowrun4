@@ -32,7 +32,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Dictionary<string, Kind> Kinds = new Dictionary<string, Kind>
 		{
 			{ "armor", new Kind("armor", "Clothing", node =>
-				CreateBaseline.NewArmor(node, new Character(), new TreeNode()).Cost) },
+				CreateBaseline.NewArmor(node, new Character()).Cost) },
 			{ "cyberware", new Kind("cyberware", "Fiberoptic Hair", node =>
 				CreateBaseline.NewCyberware(node, new Character(), Improvement.ImprovementSource.Cyberware, new TreeNode(),
 					new List<Weapon>(), new List<TreeNode>()).Cost) },

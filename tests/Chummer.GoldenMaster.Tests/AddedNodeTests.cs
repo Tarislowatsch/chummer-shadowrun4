@@ -10,7 +10,6 @@ using Xunit;
 namespace Chummer.GoldenMaster.Tests
 {
 	// - each way to add a simple item, then the same character opened again: both trees must agree
-	// - a pinned line shows only until ("before") or only after the character is opened again ("after")
 	[Collection(AppHost.Collection)]
 	public class AddedNodeTests
 	{
@@ -166,17 +165,7 @@ namespace Chummer.GoldenMaster.Tests
 					() => EquipmentForm.Pick(dialog, "lstArmor", category, item, 0, true))
 				|| FormHost.Confirm<frmSelectArmorMod>(dialog,
 					() => EquipmentForm.Pick(dialog, "lstMod", null, item, 0, true))
-				|| KarmaUndoTests.EnterText(dialog),
-				"before: treArmor 2 'Flare Compensation' #id <> 0 ''",
-				"before: treArmor 2 'Gas Mask' #id <> 0 ''",
-				"before: treArmor 2 'Low Light' #id <> 0 ''",
-				"before: treArmor 2 'Thermographic' #id <> 0 ''",
-				"before: treWeapons 2 'Smartgun System' #id <> 0 ''",
-				"after: treArmor 2 'Flare Compensation' #id <cmsArmorGear> 0 ''",
-				"after: treArmor 2 'Gas Mask' #id <cmsArmorGear> 0 ''",
-				"after: treArmor 2 'Low Light' #id <cmsArmorGear> 0 ''",
-				"after: treArmor 2 'Thermographic' #id <cmsArmorGear> 0 ''",
-				"after: treWeapons 2 'Smartgun System' #id <cmsWeaponMod> 0 ''");
+				|| KarmaUndoTests.EnterText(dialog));
 		}
 
 		private static void PickPower(Form dialog, string name)
@@ -223,9 +212,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					KitForm.Select(dialog, KitCategory, Kit);
 					kit.InnerXml = head + entries;
-				}),
-				"before: treWeapons 2 'Smartgun System' #id <> 0 ''",
-				"after: treWeapons 2 'Smartgun System' #id <cmsWeaponMod> 0 ''"));
+				})));
 		}
 
 		// Finishing the creation without a lifestyle.
@@ -259,7 +246,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// The names are pinned: a nameless item looks the same before and after.
 		private static void AssertAdded(string fixture, Dictionary<string, string> pinned,
-			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer, params string[] differences)
+			Dictionary<string, Action<Form>> ways, Func<Form, bool> answer)
 		{
 			Dictionary<string, string> names = new Dictionary<string, string>();
 			string[] added = null;
@@ -279,18 +266,16 @@ namespace Chummer.GoldenMaster.Tests
 			}, answer, Prepare, new[] { FormHost.IDYES, FormHost.IDOK });
 
 			PinnedLines.AssertEqual("names", pinned, names);
-			AssertReopened(added, path, differences);
+			AssertReopened(added, path);
 		}
 
-		private static void AssertReopened(string[] added, string path, params string[] differences)
+		private static void AssertReopened(string[] added, string path)
 		{
 			string[] reopened = null;
 			FormHost.Shared.OpenChecked(path, (form, character) => reopened = Lines(form));
 
-			PinnedLines.AssertEqual("differences", differences,
-				added.Except(reopened).Select(line => "before: " + line)
-					.Concat(reopened.Except(added).Select(line => "after: " + line))
-					.Select(line => Regex.Replace(line, "#[0-9a-f-]{36}", "#id")));
+			Assert.Empty(added.Except(reopened).Select(line => "only before: " + line)
+				.Concat(reopened.Except(added).Select(line => "only after: " + line)));
 		}
 
 		private static string NewFile()

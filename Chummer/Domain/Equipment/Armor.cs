@@ -39,13 +39,11 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Cyberware from an XmlNode and return the TreeNodes for it.
+		/// Create an Armor from an XmlNode.
 		/// <param name="objXmlArmorNode">XmlNode to create the object from.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
-		/// <param name="cmsArmorMod">ContextMenuStrip to apply to Armor Mode TreeNodes.</param>
 		/// <param name="blnSkipCost">Whether or not creating the Armor should skip the Variable price dialogue (should only be used by frmSelectArmor).</param>
 		/// <param name="blnCreateChildren">Whether or not child items should be created.</param>
-		public void Create(XmlNode objXmlArmorNode, TreeNode objNode, ContextMenuStrip cmsArmorMod, bool blnSkipCost = false, bool blnCreateChildren = true)
+		public void Create(XmlNode objXmlArmorNode, bool blnSkipCost = false, bool blnCreateChildren = true)
 		{
 			_strName = objXmlArmorNode["name"].InnerText;
 			_strCategory = objXmlArmorNode["category"].InnerText;
@@ -70,7 +68,7 @@ namespace Chummer
 				}
 
 				objArmorNode = objXmlDocument.SelectSingleNode("/chummer/categories/category[. = \"" + _strCategory + "\"]");
-				if (objNode != null)
+				if (objArmorNode != null)
 				{
 					if (objArmorNode.Attributes["translate"] != null)
 						_strAltCategory = objArmorNode.Attributes["translate"].InnerText;
@@ -95,10 +93,7 @@ namespace Chummer
 					return;
 				}
 				if (objImprovementManager.SelectedValue != "")
-				{
 					_strExtra = objImprovementManager.SelectedValue;
-					objNode.Text += " (" + objImprovementManager.SelectedValue + ")";
-				}
 			}
 
 			// Add any Armor Mods that come with the Armor.
@@ -118,21 +113,14 @@ namespace Chummer
 					XmlNode objXmlMod = objXmlArmorDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + objXmlArmorMod.InnerText + "\"]");
 					ArmorMod objMod = new ArmorMod(_objCharacter);
 					List<Weapon> lstWeapons = new List<Weapon>();
-					List<TreeNode> lstWeaponNodes = new List<TreeNode>();
 
-					TreeNode objModNode = new TreeNode();
-
-					objMod.Create(objXmlMod, objModNode, intRating, lstWeapons, lstWeaponNodes, blnSkipCost);
+					objMod.Create(objXmlMod, intRating, lstWeapons, blnSkipCost);
 					objMod.Parent = this;
 					objMod.IncludedInArmor = true;
 					objMod.ArmorCapacity = "[0]";
 					objMod.Cost = "0";
 					objMod.MaximumRating = objMod.Rating;
 					_lstArmorMods.Add(objMod);
-
-					objModNode.ContextMenuStrip = cmsArmorMod;
-					objNode.Nodes.Add(objModNode);
-					objNode.Expand();
 				}
 			}
 
@@ -152,11 +140,9 @@ namespace Chummer
 					XmlNode objXmlGear = objXmlGearDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlArmorGear.InnerText + "\"]");
 					Gear objGear = new Gear(_objCharacter);
 
-					TreeNode objGearNode = new TreeNode();
 					List<Weapon> lstWeapons = new List<Weapon>();
-					List<TreeNode> lstWeaponNodes = new List<TreeNode>();
 
-					objGear.Create(objXmlGear, _objCharacter, objGearNode, intRating, lstWeapons, lstWeaponNodes, strForceValue, false, false, !blnSkipCost);
+					objGear.Create(objXmlGear, _objCharacter, new TreeNode(), intRating, lstWeapons, new List<TreeNode>(), strForceValue, false, false, !blnSkipCost);
 					objGear.Capacity = "[0]";
 					objGear.ArmorCapacity = "[0]";
 					objGear.Cost = "0";
@@ -164,14 +150,8 @@ namespace Chummer
 					objGear.MinRating = objGear.Rating;
 					objGear.IncludedInParent = true;
 					_lstGear.Add(objGear);
-
-					objNode.Nodes.Add(objGearNode);
-					objNode.Expand();
 				}
 			}
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 		}
 
 		/// <summary>

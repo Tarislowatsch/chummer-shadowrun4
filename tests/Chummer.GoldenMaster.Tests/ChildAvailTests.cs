@@ -61,7 +61,7 @@ namespace Chummer.GoldenMaster.Tests
 			Character character = new Character();
 			XmlNode node = XmlManager.Instance.Load("armor.xml").SelectSingleNode("/chummer/armors/armor[name = \"Armor Jacket\"]");
 			Armor armor = new Armor(character);
-			armor.Create(node, new TreeNode(), null, false, false);
+			armor.Create(node, false, false);
 			armor.Gear.Add(NewGear(character, gearName, gearRating));
 			return Read(() => armor.TotalAvail);
 		}

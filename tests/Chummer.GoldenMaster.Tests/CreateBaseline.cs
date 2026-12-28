@@ -40,7 +40,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Of("armor", "armor.xml", "/chummer/armors/armor", (node, character, weapons, run) =>
 			{
-				Armor armor = NewArmor(node, character, new TreeNode());
+				Armor armor = NewArmor(node, character);
 				return new[]
 				{
 					Value("TotalCost", () => armor.TotalCost), Value("TotalBallistic", () => armor.TotalBallistic),
@@ -50,7 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("armor-mods", "armor.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
-				ArmorMod mod = NewArmorMod(node, character, new TreeNode(), weapons, new List<TreeNode>());
+				ArmorMod mod = NewArmorMod(node, character, weapons);
 				mod.Parent = ParentArmor(character);
 				return new[]
 				{
@@ -184,7 +184,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Armor ParentArmor(Character character)
 		{
-			return NewArmor(Record("armor", "Armor Jacket"), character, new TreeNode());
+			return NewArmor(Record("armor", "Armor Jacket"), character);
 		}
 
 		internal static XmlNode Record(string list, string name)
@@ -202,19 +202,17 @@ namespace Chummer.GoldenMaster.Tests
 			return XmlManager.Instance.Load(list.File).SelectNodes(list.XPath);
 		}
 
-		internal static Armor NewArmor(XmlNode node, Character character, TreeNode treeNode,
-			ContextMenuStrip modMenu = null)
+		internal static Armor NewArmor(XmlNode node, Character character)
 		{
 			Armor armor = new Armor(character);
-			armor.Create(node, treeNode, modMenu);
+			armor.Create(node);
 			return armor;
 		}
 
-		internal static ArmorMod NewArmorMod(XmlNode node, Character character, TreeNode treeNode,
-			List<Weapon> weapons, List<TreeNode> weaponNodes)
+		internal static ArmorMod NewArmorMod(XmlNode node, Character character, List<Weapon> weapons)
 		{
 			ArmorMod mod = new ArmorMod(character);
-			mod.Create(node, treeNode, 1, weapons, weaponNodes);
+			mod.Create(node, 1, weapons);
 			return mod;
 		}
 
