@@ -297,10 +297,9 @@ namespace Chummer
 		/// <param name="objFoundArmor">Armor that the Gear was found in.</param>
 		public Gear FindArmorGear(string strGuid, List<Armor> lstArmors, out Armor objFoundArmor)
 		{
-			Gear objReturn = new Gear(_objCharacter);
 			foreach (Armor objArmor in lstArmors)
 			{
-				objReturn = FindGear(strGuid, objArmor.Gear);
+				Gear objReturn = FindGear(strGuid, objArmor.Gear);
 
 				if (objReturn != null)
 				{
@@ -313,7 +312,7 @@ namespace Chummer
 			}
 
 			objFoundArmor = null;
-			return objReturn;
+			return null;
 		}
 
 		/// <summary>
@@ -359,10 +358,9 @@ namespace Chummer
 		/// <param name="objFoundCyberware">Cyberware that the Gear was found in.</param>
 		public Gear FindCyberwareGear(string strGuid, List<Cyberware> lstCyberware, out Cyberware objFoundCyberware)
 		{
-			Gear objReturn = new Gear(_objCharacter);
 			foreach (Cyberware objCyberware in lstCyberware)
 			{
-				objReturn = FindGear(strGuid, objCyberware.Gear);
+				Gear objReturn = FindGear(strGuid, objCyberware.Gear);
 
 				if (objReturn != null)
 				{
@@ -385,7 +383,7 @@ namespace Chummer
 			}
 
 			objFoundCyberware = null;
-			return objReturn;
+			return null;
 		}
 
 		/// <summary>
@@ -468,12 +466,11 @@ namespace Chummer
 		/// <param name="objFoundAccessory">WeaponAccessory that the Gear was found in.</param>
 		public Gear FindWeaponGear(string strGuid, List<Weapon> lstWeapons, out WeaponAccessory objFoundAccessory)
 		{
-			Gear objReturn = new Gear(_objCharacter);
 			foreach (Weapon objWeapon in lstWeapons)
 			{
 				foreach (WeaponAccessory objAccessory in objWeapon.WeaponAccessories)
 				{
-					objReturn = FindGear(strGuid, objAccessory.Gear);
+					Gear objReturn = FindGear(strGuid, objAccessory.Gear);
 
 					if (objReturn != null)
 					{
@@ -487,7 +484,7 @@ namespace Chummer
 
 				if (objWeapon.UnderbarrelWeapons.Count > 0)
 				{
-					objReturn = FindWeaponGear(strGuid, objWeapon.UnderbarrelWeapons, out objFoundAccessory);
+					Gear objReturn = FindWeaponGear(strGuid, objWeapon.UnderbarrelWeapons, out objFoundAccessory);
 
 					if (objReturn != null)
 					{
@@ -498,7 +495,7 @@ namespace Chummer
 			}
 
 			objFoundAccessory = null;
-			return objReturn;
+			return null;
 		}
 
 		/// <summary>

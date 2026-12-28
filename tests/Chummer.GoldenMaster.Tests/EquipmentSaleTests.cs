@@ -183,6 +183,25 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(0, character.Nuyen);
 		}
 
+		[Fact]
+		public void AnUnknownItemIsNotSold()
+		{
+			Character character = new Character();
+			new EquipmentOutfit(character);
+			EquipmentSeller seller = new EquipmentSeller(character, new EquipmentRemover(character, new ImprovementManager(character)));
+
+			foreach (Func<string, double, EquipmentRemoval> sell in new Func<string, double, EquipmentRemoval>[]
+				{ seller.SellCyberware, seller.SellArmor, seller.SellWeapon, seller.SellGear, seller.SellVehicle })
+			{
+				EquipmentRemoval removal = sell("unknown", 1);
+				Assert.Equal(RemovalRefusal.NotFound, removal.Refusal);
+				Assert.Empty(removal.WeaponIds);
+			}
+
+			Assert.Empty(character.ExpenseEntries);
+			Assert.Equal(0, character.Nuyen);
+		}
+
 		[Theory]
 		[InlineData(5, 50, 2)]
 		[InlineData(7, 50, 4)]
@@ -250,6 +269,32 @@ namespace Chummer.GoldenMaster.Tests
 				ImproveSensor(van.Mods[0], van.Gear[0]);
 				// Vehicle.TotalCost knows nothing of the accessory on the weapon the arm brings.
 				van.Mods[0].Cyberware.Clear();
+			});
+		}
+
+		// The list can show what the search does not find, such as gear without a name.
+		[Theory]
+		[InlineData("Cyberware", "ware")]
+		[InlineData("Armor", "armor")]
+		[InlineData("Weapon", "rifle")]
+		[InlineData("Gear", "pack")]
+		[InlineData("Vehicle", "van")]
+		public void AnItemThatIsNotFoundStaysInTheList(string kind, string item)
+		{
+			WithOutfit(25, kind, (form, character, outfit) =>
+			{
+				string before = Saved(character);
+				TreeNode node = KarmaUndoTests.Node(form, TreeName(kind), outfit.Ids[item]);
+				node.TreeView.SelectedNode = node;
+				node.Tag = Guid.NewGuid().ToString();
+				FormHost.SetClean(form);
+
+				FormHost.Click(form, Handlers[kind]);
+
+				Assert.Single(asked);
+				Assert.NotNull(node.TreeView);
+				Assert.False(FormHost.IsDirty(form));
+				Assert.Equal(before, Saved(character));
 			});
 		}
 

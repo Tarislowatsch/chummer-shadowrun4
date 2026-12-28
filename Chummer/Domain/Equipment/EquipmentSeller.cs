@@ -45,8 +45,8 @@ namespace Chummer
 				return Sell(_objRemover.RemoveCyberware, strId, dblShare, strText + " " + objCyberware.DisplayNameShort, objCyberware.TotalCost);
 			}
 
-			Gear objGear = _objFunctions.FindCyberwareGear(strId, _objCharacter.Cyberware, out objCyberware);
-			return Sell(_objRemover.RemoveCyberware, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldCyberwareGear") + " " + objGear.DisplayNameShort, objGear.TotalCost);
+			return SellFound(_objRemover.RemoveCyberware, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldCyberwareGear"),
+				_objFunctions.FindCyberwareGear(strId, _objCharacter.Cyberware, out objCyberware));
 		}
 
 		/// <summary>
@@ -65,6 +65,8 @@ namespace Chummer
 					objMod.Parent.TotalCost, () => objMod.Parent.TotalCost);
 
 			Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out objArmor);
+			if (objGear == null)
+				return NothingSold();
 			return Sell(_objRemover.RemoveArmor, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldArmorGear") + " " + objGear.DisplayNameShort,
 				objArmor.TotalCost, () => objArmor.TotalCost);
 		}
@@ -89,9 +91,8 @@ namespace Chummer
 			if (objUnderbarrel != null)
 				return SellWeaponPart(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldWeapon") + " " + objUnderbarrel.DisplayNameShort);
 
-			// Last, because FindWeaponGear can return an empty Gear when it finds nothing.
-			Gear objGear = _objFunctions.FindWeaponGear(strId, _objCharacter.Weapons, out objAccessory);
-			return Sell(_objRemover.RemoveWeapon, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldWeaponGear") + " " + objGear.DisplayNameShort, objGear.TotalCost);
+			return SellFound(_objRemover.RemoveWeapon, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldWeaponGear"),
+				_objFunctions.FindWeaponGear(strId, _objCharacter.Weapons, out objAccessory));
 		}
 
 		/// <summary>
@@ -100,8 +101,8 @@ namespace Chummer
 		/// <param name="dblShare">Share of the worth that is paid, 1 for all of it.</param>
 		public EquipmentRemoval SellGear(string strId, double dblShare)
 		{
-			Gear objGear = _objFunctions.FindGear(strId, _objCharacter.Gear);
-			return Sell(_objRemover.RemoveGear, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldGear") + " " + objGear.DisplayNameShort, objGear.TotalCost);
+			return SellFound(_objRemover.RemoveGear, strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldGear"),
+				_objFunctions.FindGear(strId, _objCharacter.Gear));
 		}
 
 		/// <summary>
@@ -130,6 +131,8 @@ namespace Chummer
 				return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicleWeapon") + " " + objWeapon.DisplayNameShort);
 
 			Cyberware objCyberware = _objFunctions.FindVehicleCyberware(strId, _objCharacter.Vehicles);
+			if (objCyberware == null)
+				return NothingSold();
 			return SellFromVehicles(strId, dblShare, LanguageManager.Instance.GetString("String_ExpenseSoldVehicleCyberware") + " " + objCyberware.DisplayNameShort);
 		}
 
@@ -160,6 +163,17 @@ namespace Chummer
 			return Sell(_objRemover.RemoveWeapon, strId, dblShare, strReason, objHolder.TotalCost, () => objHolder.TotalCost);
 		}
 
+		/// <param name="objGear">Null if there is no such Gear.</param>
+		private EquipmentRemoval SellFound(Func<string, EquipmentRemoval> funcRemove, string strId, double dblShare, string strText, Gear objGear)
+		{
+			return objGear == null ? NothingSold() : Sell(funcRemove, strId, dblShare, strText + " " + objGear.DisplayNameShort, objGear.TotalCost);
+		}
+
+		private static EquipmentRemoval NothingSold(RemovalRefusal enmRefusal = RemovalRefusal.NotFound)
+		{
+			return new EquipmentRemoval(enmRefusal, new string[0]);
+		}
+
 		/// <param name="intWorth">Worth of the item, or of what holds it.</param>
 		/// <param name="funcLeft">Worth of the holder without the item, null if the item was measured itself.</param>
 		private EquipmentRemoval Sell(Func<string, EquipmentRemoval> funcRemove, string strId, double dblShare, string strReason, int intWorth,
@@ -167,7 +181,7 @@ namespace Chummer
 		{
 			RemovalRefusal enmRefusal = RefusalFor(strId);
 			if (enmRefusal != RemovalRefusal.None)
-				return new EquipmentRemoval(enmRefusal, new string[0]);
+				return NothingSold(enmRefusal);
 
 			List<Weapon> lstCarried = _objCharacter.Weapons.ToList();
 			EquipmentRemoval objRemoval = funcRemove(strId);

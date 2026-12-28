@@ -9064,7 +9064,8 @@ namespace Chummer
 			if (frmSell.DialogResult == DialogResult.Cancel)
 				return false;
 
-			_objFunctions.ShowRemoval(funcSell(strId, frmSell.SellPercent), treItems, treItemWeapons);
+			if (!_objFunctions.ShowRemoval(funcSell(strId, frmSell.SellPercent), treItems, treItemWeapons))
+				return false;
 			funcSold?.Invoke();
 			UpdateCharacterInfo();
 			_blnIsDirty = true;

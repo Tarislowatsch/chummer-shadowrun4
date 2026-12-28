@@ -14,6 +14,7 @@ namespace Chummer
 		QualityWeapon,
 		VehicleGearWeapon,
 		IncludedVehicleMod,
+		NotFound,
 	}
 
 	/// <summary>
