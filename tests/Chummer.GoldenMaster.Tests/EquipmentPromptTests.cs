@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
@@ -99,9 +100,12 @@ namespace Chummer.GoldenMaster.Tests
 			return asked + " -> " + kept;
 		}
 
-		// A category given by the caller is taken without the user.
+		// - a category given by the caller is taken without the user
+		// - unless the window does not know it
 		[Theory]
 		[InlineData("Blades", null, "'Blades' 10 Ammo: Regular Ammo (Blades)")]
+		[InlineData("Cyberware", null, "'Cyberware' 10 Ammo: Regular Ammo (Cyberware)")]
+		[InlineData("Gear", "Heavy Pistols", "'Heavy Pistols' 10 Ammo: Regular Ammo (Heavy Pistols)")]
 		[InlineData("", "Heavy Pistols", "'Heavy Pistols' 10 Ammo: Regular Ammo (Heavy Pistols)")]
 		[InlineData("", null, "'' 10 Ammo: Regular Ammo")]
 		public void AmmunitionIsForACategory(string forced, string answer, string expected)
@@ -111,7 +115,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				asked = SelectionPromptTests.Question(dialog);
 				return answer == null ? FormHost.CancelIfLeftOpen(dialog) : FormHost.Confirm<frmSelectWeaponCategory>(dialog,
-					() => FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = answer);
+					() => ChooseCategory(dialog, answer));
 			}, () =>
 			{
 				TreeNode node = new TreeNode();
@@ -120,8 +124,33 @@ namespace Chummer.GoldenMaster.Tests
 				return "'" + gear.Extra + "' " + node.Text;
 			});
 
-			Assert.Equal((forced == "" ? "" : "hidden ") + "frmSelectWeaponCategory '" + LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo") + "'", asked);
+			Assert.Equal((answer != null || forced == "" ? "" : "hidden ") + "frmSelectWeaponCategory '" + LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo") + "'", asked);
 			Assert.Equal(expected, kept);
+		}
+
+		// A grenade is a weapon of the category Gear, which the window does not offer.
+		[Fact]
+		public void AmmunitionForAGrenadeAsksForTheCategory()
+		{
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddGear_Click");
+				KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().InternalId);
+
+				FormHost.Click(form, "cmdWeaponBuyAmmo_Click");
+
+				Assert.Equal("Heavy Pistols", character.Gear.Single(gear => gear.Name == "Ammo: Regular Ammo").Extra);
+			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
+			{
+				bool armed = KarmaUndoTests.Of(dialog.Owner).Weapons.Any(weapon => weapon.Name == "Grenade: Fragmentation");
+				EquipmentForm.Pick(dialog, "lstGear", "Ammunition", armed ? "Ammo: Regular Ammo" : "Grenade: Fragmentation", 0, false);
+			}) || FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => ChooseCategory(dialog, "Heavy Pistols")),
+			character => character.Nuyen = 10000);
+		}
+
+		private static void ChooseCategory(Form dialog, string category)
+		{
+			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = category;
 		}
 
 		private static Gear NewGear(XmlNode node)
