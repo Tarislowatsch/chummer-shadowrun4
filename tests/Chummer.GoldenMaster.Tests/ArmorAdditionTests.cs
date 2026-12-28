@@ -24,6 +24,8 @@ namespace Chummer.GoldenMaster.Tests
 				+ "ArmorEncumbrance Attribute AGI (2), bonus ArmorEncumbrance Attribute REA, bonus "
 				+ "ArmorEncumbrance Attribute REA (2), Nuyen 985000, entries 1; dirty"
 			},
+			{ "career | armor, dialog cancelled", "; clean" },
+			{ "career | mod, dialog cancelled", "; clean" },
 			{
 				"career | armor, no Nuyen",
 				"; clean; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
@@ -77,6 +79,8 @@ namespace Chummer.GoldenMaster.Tests
 				+ "ArmorEncumbrance Attribute AGI (2), bonus ArmorEncumbrance Attribute REA, bonus "
 				+ "ArmorEncumbrance Attribute REA (2); dirty"
 			},
+			{ "creation | armor, dialog cancelled", "; clean" },
+			{ "creation | mod, dialog cancelled", "; clean" },
 			{
 				"creation | armor, no Nuyen",
 				"Red Samurai Armor, mod Biomonitor, mod Mobility Upgrade, bonus ArmorMod Skill Running, "
@@ -126,8 +130,12 @@ namespace Chummer.GoldenMaster.Tests
 			internal bool Full;
 			internal bool UnknownArmor;
 			internal bool CancelsChoice;
-			internal bool AddAgain;
+			// One per dialog: a further one is left open and reported.
+			internal string[] Buttons = { "cmdOK_Click" };
 		}
+
+		// A dialog that comes back would add the item, not ask forever.
+		private static readonly string[] CancelThenAccept = { "cmdCancel_Click", "cmdOK_Click" };
 
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>
 		{
@@ -143,7 +151,11 @@ namespace Chummer.GoldenMaster.Tests
 			{ "weapon mod", new Case { Item = "Integrated Weapon: Light Pistol", Nuyen = 1000000 } },
 			{ "weapon mod, no room", new Case { Item = "Integrated Weapon: Light Pistol", Nuyen = 1000000, Full = true } },
 			{ "mod, choice cancelled", new Case { Item = "Feywear (Inspired)", Nuyen = 1000000, CancelsChoice = true } },
-			{ "mod, choice cancelled, add more", new Case { Item = "Feywear (Inspired)", Nuyen = 1000000, CancelsChoice = true, AddAgain = true } },
+			{ "mod, choice cancelled, add more", new Case { Item = "Feywear (Inspired)", Nuyen = 1000000, CancelsChoice = true,
+				Buttons = new[] { "cmdOKAdd_Click" } } },
+			{ "armor, dialog cancelled", new Case { Handler = AddArmor, Category = "Military Grade Armor", Item = "Red Samurai Armor",
+				Nuyen = 1000000, Buttons = CancelThenAccept } },
+			{ "mod, dialog cancelled", new Case { Item = "Strength Upgrade", Nuyen = 1000000, Buttons = CancelThenAccept } },
 		};
 
 		[Theory]
@@ -174,7 +186,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			string added = null;
 			bool setUp = false;
-			bool modPicked = false;
+			int asked = 0;
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				// Selecting an item refreshes the form only on an open tab.
@@ -196,11 +208,11 @@ namespace Chummer.GoldenMaster.Tests
 
 				added = string.Join(", ", Contents(character).Except(before))
 					+ (FormHost.IsDirty(form) ? "; dirty" : "; clean");
-			}, dialog => EquipmentForm.PickArmor(dialog, setUp ? addition.Category : "Military Grade Armor",
-					setUp ? addition.Item : "Light Military Armor", !setUp)
-				// Once: a dialog that comes back is left open and reported.
-				|| !modPicked && (modPicked = EquipmentForm.PickArmorMod(dialog, addition.Item, false,
-					addition.AddAgain ? "cmdOKAdd_Click" : "cmdOK_Click"))
+			}, dialog => !setUp && EquipmentForm.PickArmor(dialog, "Military Grade Armor", "Light Military Armor", true)
+				|| setUp && asked < addition.Buttons.Length
+					&& (EquipmentForm.PickArmor(dialog, addition.Category, addition.Item, false, addition.Buttons[asked])
+						|| EquipmentForm.PickArmorMod(dialog, addition.Item, false, addition.Buttons[asked]))
+					&& ++asked > 0
 				|| !addition.CancelsChoice && KarmaUndoTests.EnterText(dialog),
 			character =>
 			{
