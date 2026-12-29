@@ -52,7 +52,7 @@ jobs:
       # - backstop: a large change can place hundreds of mutants
       # - a limit on the step, not the job: the upload still runs
       - name: Run mutation tests
-        timeout-minutes: 85
+        timeout-minutes: 12
         shell: pwsh
         run: >
           ./tools/ci/Mutation.ps1 -Base HEAD^1 -KeepPartial
