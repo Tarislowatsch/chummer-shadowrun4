@@ -58,13 +58,8 @@ namespace Chummer
 			_intBody = Convert.ToInt32(objXmlVehicle["body"].InnerText);
 			_intArmor = Convert.ToInt32(objXmlVehicle["armor"].InnerText);
 			_intSensor = Convert.ToInt32(objXmlVehicle["sensor"].InnerText);
-			try
-			{
-				_intDeviceRating = Convert.ToInt32(objXmlVehicle["devicerating"].InnerText);
-			}
-			catch
-			{
-			}
+			if (!int.TryParse(objXmlVehicle["devicerating"]?.InnerText, out _intDeviceRating))
+				_intDeviceRating = 3;
 			_strAvail = objXmlVehicle["avail"].InnerText;
 			_strCost = objXmlVehicle["cost"].InnerText;
 			_strSource = objXmlVehicle["source"].InnerText;

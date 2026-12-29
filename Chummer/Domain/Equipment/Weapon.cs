@@ -74,21 +74,10 @@ namespace Chummer
 			_strAP = objXmlWeapon["ap"].InnerText;
 			_strMode = objXmlWeapon["mode"].InnerText;
 			_strAmmo = objXmlWeapon["ammo"].InnerText;
-			try
-			{
+			if (objXmlWeapon["ammocategory"] != null)
 				_strAmmoCategory = objXmlWeapon["ammocategory"].InnerText;
-			}
-			catch
-			{
-			}
 			_strRC = objXmlWeapon["rc"].InnerText;
-			try
-			{
-				_intConceal = Convert.ToInt32(objXmlWeapon["conceal"].InnerText);
-			}
-			catch
-			{
-			}
+			int.TryParse(objXmlWeapon["conceal"]?.InnerText, out _intConceal);
 			_strAvail = objXmlWeapon["avail"].InnerText;
 			_intCost = Convert.ToInt32(objXmlWeapon["cost"].InnerText);
 			_strSource = objXmlWeapon["source"].InnerText;
@@ -123,20 +112,10 @@ namespace Chummer
 					_dblRangeMultiplier = Convert.ToDouble(objXmlWeapon["range"].Attributes["multiply"].InnerText, GlobalOptions.Instance.CultureInfo);
 			}
 
-			try
-			{
-				_intFullBurst = Convert.ToInt32(objXmlWeapon["fullburst"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSuppressive = Convert.ToInt32(objXmlWeapon["suppressive"].InnerText);
-			}
-			catch
-			{
-			}
+			if (!int.TryParse(objXmlWeapon["fullburst"]?.InnerText, out _intFullBurst))
+				_intFullBurst = 10;
+			if (!int.TryParse(objXmlWeapon["suppressive"]?.InnerText, out _intSuppressive))
+				_intSuppressive = 20;
 
 			if (objXmlWeapon["useskill"] != null)
 				_strUseSkill = objXmlWeapon["useskill"].InnerText;

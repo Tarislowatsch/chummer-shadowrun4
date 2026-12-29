@@ -51,13 +51,8 @@ namespace Chummer
 			_strSource = objXmlAccessory["source"].InnerText;
 			_strPage = objXmlAccessory["page"].InnerText;
 			_nodAllowGear = objXmlAccessory["allowgear"];
-			try
-			{
+			if (objXmlAccessory["dicepool"] != null)
 				_strDicePool = objXmlAccessory["dicepool"].InnerText;
-			}
-			catch
-			{
-			}
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{

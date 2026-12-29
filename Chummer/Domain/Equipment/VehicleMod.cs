@@ -55,13 +55,8 @@ namespace Chummer
 		{
 			_strName = objXmlMod["name"].InnerText;
 			_strCategory = objXmlMod["category"].InnerText;
-			try
-			{
+			if (objXmlMod["limit"] != null)
 				_strLimit = objXmlMod["limit"].InnerText;
-			}
-			catch
-			{
-			}
 
 			_strSlots = objXmlMod["slots"].InnerText;
 			if (intRating != 0)
@@ -72,41 +67,11 @@ namespace Chummer
 				_strMaxRating = objXmlMod["rating"].InnerText;
 			else
 				_strMaxRating = "0";
-			try
-			{
-				_intResponse = Convert.ToInt32(objXmlMod["response"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSystem = Convert.ToInt32(objXmlMod["system"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intFirewall = Convert.ToInt32(objXmlMod["firewall"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSignal = Convert.ToInt32(objXmlMod["signal"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intPilot = Convert.ToInt32(objXmlMod["pilot"].InnerText);
-			}
-			catch
-			{
-			}
+			int.TryParse(objXmlMod["response"]?.InnerText, out _intResponse);
+			int.TryParse(objXmlMod["system"]?.InnerText, out _intSystem);
+			int.TryParse(objXmlMod["firewall"]?.InnerText, out _intFirewall);
+			int.TryParse(objXmlMod["signal"]?.InnerText, out _intSignal);
+			int.TryParse(objXmlMod["pilot"]?.InnerText, out _intPilot);
 			// Add Subsytem information if applicable.
 			if (objXmlMod.InnerXml.Contains("subsystems"))
 			{
