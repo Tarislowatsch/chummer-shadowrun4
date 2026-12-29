@@ -325,13 +325,13 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | vehicle underbarrel, part selected",
-				"; clean; on Smartgun System; 'Cannot Add Underbarrel Weapon' [OK] [Underbarrel Weapons "
-				+ "can only be added to Vehicle Weapons.] -> OK"
+				"underbarrel Colt America L36 mounted on Ares Predator IV, Nuyen 999850, entries 1; "
+				+ "dirty; on Ares Predator IV"
 			},
 			{
 				"career | vehicle underbarrel, underbarrel weapon selected",
-				"underbarrel Colt America L36 mounted on Ares Alpha, Nuyen 999850, entries 1; dirty; on "
-				+ "Ares Alpha"
+				"underbarrel Colt America L36 mounted on Ares Predator IV, Nuyen 999850, entries 1; "
+				+ "dirty; on Ares Predator IV"
 			},
 			{
 				"career | weapon",
@@ -621,12 +621,11 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | vehicle underbarrel, part selected",
-				"; clean; on Smartgun System; 'Cannot Add Underbarrel Weapon' [OK] [Underbarrel Weapons "
-				+ "can only be added to Vehicle Weapons.] -> OK"
+				"underbarrel Colt America L36 mounted on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle underbarrel, underbarrel weapon selected",
-				"underbarrel Colt America L36 mounted on Ares Alpha; dirty; on Ares Alpha"
+				"underbarrel Colt America L36 mounted on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{ "creation | weapon", "weapon Ares Predator IV; dirty; on Ares Predator IV" },
 			{
@@ -922,6 +921,28 @@ namespace Chummer.GoldenMaster.Tests
 		private static Action<Form, Character> Nothing(string tree)
 		{
 			return (form, character) => FormHost.ControlField<TreeView>(form, tree).SelectedNode = null;
+		}
+
+		// Older saves can hold one, the forms no longer add it.
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnUnderbarrelWeaponOnAnotherOneCanBeSelected(string fixture)
+		{
+			Weapon pistol = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treWeapons"));
+				KarmaUndoTests.Pick(form, "treWeapons", pistol.InternalId);
+
+				Assert.Equal(pistol.CalculatedDamage(), FormHost.ControlField<Label>(form, "lblWeaponDamage").Text);
+			}, loaded: character =>
+			{
+				EquipmentAdder adder = AdderFor(character);
+				Weapon carried = adder.AddWeapon("Ares Predator IV", 0, true).Item;
+				Weapon rifle = adder.AddUnderbarrelWeapon("Ares Alpha", 0, true, carried, false).Item;
+				pistol = adder.AddUnderbarrelWeapon("Colt America L36", 0, true, rifle, false).Item;
+			});
 		}
 
 		// - a used mount goes only for a weapon in a vehicle

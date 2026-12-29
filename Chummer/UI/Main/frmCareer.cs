@@ -7376,7 +7376,7 @@ namespace Chummer
 
 		private void tsVehicleAddUnderbarrelWeapon_Click(object sender, EventArgs e)
 		{
-			_objFunctions.PickUnderbarrelWeapons(this, _objAdder, _objFunctions.SelectedWeapon(_objVehicleTree), ShowChange);
+			_objFunctions.PickUnderbarrelWeapons(this, _objAdder, _objFunctions.SelectWeaponOfPart(_objVehicleTree), ShowChange);
 		}
 
 		private void tsVehicleAddWeaponAccessoryAlt_Click(object sender, EventArgs e)
@@ -15296,25 +15296,8 @@ namespace Chummer
 			else
 			{
 				// See if this is an Underbarrel Weapon.
-				bool blnUnderbarrel = false;
-				Weapon objWeapon = new Weapon(_objCharacter);
-				foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-				{
-					if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-					{
-						foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-						{
-							if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-							{
-								objWeapon = objUnderbarrelWeapon;
-								blnUnderbarrel = true;
-								break;
-							}
-						}
-					}
-				}
-
-				if (blnUnderbarrel)
+				Weapon objWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
+				if (objWeapon != null)
 				{
 					cmdFireWeapon.Enabled = true;
 					cmdReloadWeapon.Enabled = true;

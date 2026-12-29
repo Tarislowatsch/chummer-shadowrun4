@@ -20,7 +20,11 @@ namespace Chummer
 
 		public TreeNode Root => _treVehicles.Nodes[0];
 
-		public TreeNode SelectedNode => _treVehicles.SelectedNode;
+		public TreeNode SelectedNode
+		{
+			get => _treVehicles.SelectedNode;
+			set => _treVehicles.SelectedNode = value;
+		}
 
 		public ContextMenuStrip VehicleMenu { get; }
 

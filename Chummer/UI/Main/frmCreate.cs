@@ -6192,7 +6192,7 @@ namespace Chummer
 
 		private void tsVehicleAddUnderbarrelWeapon_Click(object sender, EventArgs e)
 		{
-			_objFunctions.PickUnderbarrelWeapons(this, _objAdder, _objFunctions.SelectedWeapon(_objVehicleTree), ShowChange);
+			_objFunctions.PickUnderbarrelWeapons(this, _objAdder, _objFunctions.SelectWeaponOfPart(_objVehicleTree), ShowChange);
 		}
 
 		private void tsVehicleAddWeaponAccessoryAlt_Click(object sender, EventArgs e)

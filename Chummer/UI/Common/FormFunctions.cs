@@ -752,11 +752,29 @@ namespace Chummer
 		/// </summary>
 		public WeaponHolder SelectWeaponOfPart(FormWeaponTree objWeaponTree)
 		{
-			TreeNode objNode = objWeaponTree.SelectedNode;
-			while (objNode?.Level > 1)
-				objNode = objNode.Parent;
-			objWeaponTree.SelectedNode = objNode;
+			objWeaponTree.SelectedNode = NodeOfCarriedWeapon(objWeaponTree.SelectedNode, strGuid => FindWeapon(strGuid, _objCharacter.Weapons));
 			return SelectedWeapon(objWeaponTree);
+		}
+
+		/// <summary>
+		/// Select the Weapon in the Vehicle list that the selected part belongs to.
+		/// </summary>
+		public WeaponHolder SelectWeaponOfPart(FormVehicleTree objVehicleTree)
+		{
+			objVehicleTree.SelectedNode = NodeOfCarriedWeapon(objVehicleTree.SelectedNode, strGuid => FindVehicleWeapon(strGuid, _objCharacter.Vehicles, out _));
+			return SelectedWeapon(objVehicleTree);
+		}
+
+		// The outermost Weapon above the Node: an Underbarrel Weapon is only a part of it.
+		private static TreeNode NodeOfCarriedWeapon(TreeNode objSelected, Func<string, Weapon> funcFind)
+		{
+			TreeNode objCarried = objSelected;
+			for (TreeNode objNode = objSelected; objNode != null; objNode = objNode.Parent)
+			{
+				if (funcFind(objNode.Tag.ToString()) != null)
+					objCarried = objNode;
+			}
+			return objCarried;
 		}
 
 		/// <summary>
