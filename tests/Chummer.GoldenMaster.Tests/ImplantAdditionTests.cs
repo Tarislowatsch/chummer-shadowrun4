@@ -688,6 +688,27 @@ namespace Chummer.GoldenMaster.Tests
 				.ToDictionary(pair => pair.Key, pair => pair.Value), shown);
 		}
 
+		// - own cost and total cost must agree without parts
+		// - bonuses that add up to nothing leave the full price
+		[Theory]
+		[InlineData("Genetech: Transgenics", 80, 90, 7000)]
+		[InlineData("Genetech: Genetic Restoration", 80, 90, 8000)]
+		[InlineData("Basic", 80, 90, 10000)]
+		[InlineData("Genetech: Transgenics", 50, 50, 10000)]
+		public void TheBonusesLowerThePriceOfGenetech(string category, int genetech, int transgenics, int cost)
+		{
+			Character character = new Character();
+			character.Improvements.Add(new Improvement { ImproveType = Improvement.ImprovementType.GenetechCostMultiplier, Value = genetech, Enabled = true });
+			character.Improvements.Add(new Improvement { ImproveType = Improvement.ImprovementType.TransgenicsBiowareCost, Value = transgenics, Enabled = true });
+			Func<Improvement.ImprovementSource, Cyberware> implant = source =>
+				new Cyberware(character) { Category = category, Cost = "10000", SourceType = source };
+
+			Cyberware bioware = implant(Improvement.ImprovementSource.Bioware);
+			Assert.Equal(new[] { cost, cost }, new[] { bioware.OwnCost, bioware.TotalCost });
+			Cyberware cyberware = implant(Improvement.ImprovementSource.Cyberware);
+			Assert.Equal(new[] { 10000, 10000 }, new[] { cyberware.OwnCost, cyberware.TotalCost });
+		}
+
 		// In French only this grade has another name than in English.
 		[Theory]
 		[InlineData(Creation)]
