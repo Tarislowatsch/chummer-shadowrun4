@@ -12,6 +12,10 @@ Unreleased
 - in career mode, an armor mod that is refused for lack of capacity no longer leaves its bonus on the character
 - in creation, closing the character after adding an armor mod asks whether to save; the mod was lost without a question
 - adding a mod to an armor that is no longer in the data, such as a removed custom armor, no longer crashes
+- "Add as Plugin" with a piece of gear selected inside cyberware asks for cyberware; it crashed
+- in career mode, a plugin for cyberware starts with the grade of that cyberware in every language; in Japanese, and for second-hand ware in German and French, it started with Standard
+- in career mode, "Add & More" for a cyberware plugin that is not bought for lack of Nuyen asks again for the same cyberware; it lost the selection
+- in creation, closing the character after adding cyberware to a vehicle asks whether to save; the cyberware was lost without a question
 - the pieces of a cyberware or bioware suite and the parts built into cyberware have their context menu at once; it was missing until the character was opened again
 - the parts built into cyberware stay grey after opening the character; they turned black
 - deleting a part inside cyberware from a suite or a PACKS kit also removes it from the character; it was only gone from the list until the character was opened again

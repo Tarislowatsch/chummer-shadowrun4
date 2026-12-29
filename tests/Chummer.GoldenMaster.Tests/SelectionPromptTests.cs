@@ -534,7 +534,7 @@ namespace Chummer.GoldenMaster.Tests
 				return choice.Text;
 			string[] values = tree != null
 				? tree.Nodes.Cast<TreeNode>().Select(node => node.Tag + " " + node.Nodes.Count).ToArray()
-				: list.Items.Cast<ListItem>().Select(item => item.Value).ToArray();
+				: FormHost.ListItems(list).Select(item => item.Value).ToArray();
 			return values.Length < 10 ? string.Join(", ", values) : values.Length + " from " + values[0];
 		}
 

@@ -94,6 +94,23 @@ namespace Chummer
 				+ ValueOfPass(objImprovementType, blnAddToRating, strImprovedName, true).Apply(StackingRule.Mode.Groups, _objCharacter.Options).Value;
 		}
 
+		/// <summary>
+		/// The factor all bonuses of a type leave together: 80 and 90 percent make 0.7.
+		/// </summary>
+		public double MultiplierOf(Improvement.ImprovementType objImprovementType)
+		{
+			double dblReturn = 1;
+			if (ValueOf(objImprovementType) != 0)
+			{
+				foreach (Improvement objImprovement in _objCharacter.Improvements)
+				{
+					if (objImprovement.ImproveType == objImprovementType && objImprovement.Enabled)
+						dblReturn -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
+				}
+			}
+			return dblReturn;
+		}
+
 		private StackingRule ValueOfPass(Improvement.ImprovementType objImprovementType, bool blnAddToRating, string strImprovedName, bool blnCustom)
 		{
 			StackingRule objRule = new StackingRule();

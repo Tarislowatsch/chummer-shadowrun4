@@ -162,9 +162,6 @@ namespace Chummer.GoldenMaster.Tests
 			internal string[] Buttons = { "cmdOK_Click" };
 		}
 
-		// A dialog that comes back would add the item, not ask forever.
-		private static readonly string[] CancelThenAccept = { "cmdCancel_Click", "cmdOK_Click" };
-
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>
 		{
 			{ "armor", new Case { Handler = AddArmor, Category = "Military Grade Armor", Item = "Red Samurai Armor", Nuyen = 1000000 } },
@@ -183,8 +180,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mod, choice cancelled, add more", new Case { Item = "Feywear (Inspired)", Nuyen = 1000000, CancelsChoice = true,
 				Buttons = new[] { "cmdOKAdd_Click" } } },
 			{ "armor, dialog cancelled", new Case { Handler = AddArmor, Category = "Military Grade Armor", Item = "Red Samurai Armor",
-				Nuyen = 1000000, Buttons = CancelThenAccept } },
-			{ "mod, dialog cancelled", new Case { Item = "Strength Upgrade", Nuyen = 1000000, Buttons = CancelThenAccept } },
+				Nuyen = 1000000, Buttons = AdditionProbe.CancelThenAccept } },
+			{ "mod, dialog cancelled", new Case { Item = "Strength Upgrade", Nuyen = 1000000, Buttons = AdditionProbe.CancelThenAccept } },
 		};
 
 		[Theory]
@@ -192,12 +189,10 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Career)]
 		public void AnAdditionInAForm(string fixture)
 		{
-			string mode = fixture == Creation ? "creation" : "career";
-			Dictionary<string, string> actual = Cases.ToDictionary(pair => mode + " | " + pair.Key,
+			Dictionary<string, string> actual = Cases.ToDictionary(pair => AdditionProbe.Case(fixture, pair.Key),
 				pair => Add(fixture, pair.Value));
 
-			PinnedLines.AssertEqual("additions", Pinned.Where(pair => pair.Key.StartsWith(mode))
-				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+			PinnedLines.AssertEqual("additions", AdditionProbe.Case(fixture), Pinned, actual);
 		}
 
 		[Theory]
@@ -230,15 +225,7 @@ namespace Chummer.GoldenMaster.Tests
 				}
 				setUp = true;
 				character.Nuyen = addition.Nuyen;
-				string[] before = Contents(character);
-				FormHost.SetClean(form);
-
-				FormHost.Click(form, addition.Handler);
-
-				string[] after = Contents(character);
-				added = string.Join(", ", after.Except(before)
-						.Concat(before.Except(after).Where(line => line.StartsWith("bonus ")).Select(line => "lost " + line)))
-					+ (FormHost.IsDirty(form) ? "; dirty" : "; clean");
+				added = AdditionProbe.Click(form, character, addition.Handler);
 			}, dialog => !setUp && EquipmentForm.PickArmor(dialog, "Military Grade Armor", "Light Military Armor", true)
 				|| setUp && asked < addition.Buttons.Length
 					&& (EquipmentForm.PickArmor(dialog, addition.Category, addition.Item, false, addition.Buttons[asked])
@@ -250,23 +237,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.Options.EnforceCapacity = true;
 				character.Options.ArmorSuitCapacity = true;
 			});
-			string told = string.Join(", ", result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
-			return told == "" ? added : added + "; " + told;
-		}
-
-		// Numbered: a second item or bonus of the same name must show as well.
-		private static string[] Contents(Character character)
-		{
-			return character.Armor.Select(armor => armor.Name)
-				.Concat(character.Armor.SelectMany(armor => armor.ArmorMods).Select(mod => "mod " + mod.Name))
-				.Concat(character.Armor.SelectMany(armor => armor.Gear).Select(gear => "gear " + gear.Name))
-				.Concat(character.Weapons.Select(weapon => "weapon " + weapon.Name))
-				.Concat(character.Improvements.Select(improvement => "bonus " + improvement.ImproveSource + " " + improvement.ImproveType + " " + improvement.ImprovedName
-						+ (improvement.Augmented == 0 ? "" : " " + improvement.Augmented)))
-				.Concat(new[] { "Nuyen " + character.Nuyen, "entries " + character.ExpenseEntries.Count })
-				.GroupBy(line => line.Trim())
-				.SelectMany(group => group.Select((line, i) => i == 0 ? group.Key : group.Key + " (" + (i + 1) + ")"))
-				.ToArray();
+			return added + AdditionProbe.Told(result);
 		}
 	}
 }

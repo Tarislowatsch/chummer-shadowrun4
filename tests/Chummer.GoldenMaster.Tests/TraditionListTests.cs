@@ -80,8 +80,7 @@ namespace Chummer.GoldenMaster.Tests
 			string inactiveBook, string expected)
 		{
 			FormHost.Result result = Open(fixture, kind, name, inactiveBook, (form, character) =>
-				string.Join("|", ListOf(form, kind).Items.Cast<ListItem>()
-					.Select(item => item.Name)));
+				string.Join("|", FormHost.ListItems(ListOf(form, kind)).Select(item => item.Name)));
 
 			Assert.Empty(result.DialogTitles);
 			Assert.Null(result.Error);

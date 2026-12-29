@@ -212,10 +212,9 @@ namespace Chummer.GoldenMaster.Tests
 
 			AssertAdded(fixture, pinned, ways, dialog =>
 				EquipmentForm.PickCyberware(dialog, category, item, true)
-				|| FormHost.Confirm<frmSelectVehicle>(dialog, () =>
-					EquipmentForm.Pick(dialog, "lstVehicle", "Drones: Medium", "Ford LEBD-1 (Medium)", 0, true))
+				|| EquipmentForm.PickDrone(dialog)
 				|| NuyenPurchaseTests.PickSuite(dialog, "Urban Kshatriya Alpha")
-				|| FormHost.Confirm<frmSelectSide>(dialog, () => { }), "treCyberware", "treVehicles");
+				|| EquipmentForm.AcceptSide(dialog), "treCyberware", "treVehicles");
 		}
 
 		// - an Image Link can also be bought alone: nothing holds it, so it is not grey

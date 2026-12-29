@@ -301,8 +301,7 @@ namespace Chummer.GoldenMaster.Tests
 					FormHost.ShowQuietly(form, run);
 					foreach (string tradition in traditions)
 						control.RebuildSpiritList(tradition);
-					offered = NameBox(control).Items.Cast<ListItem>()
-						.Select(item => item.Value).ToArray();
+					offered = FormHost.ListItems(NameBox(control)).Select(item => item.Value).ToArray();
 				}
 				return null;
 			});

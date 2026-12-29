@@ -32,6 +32,14 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.True(differing.Length == 0, headline + ":\n" + string.Join("\n", differing));
 		}
 
+		// Compares only the pinned cases with this prefix: the others belong to another run.
+		public static void AssertEqual(string headline, string prefix, IReadOnlyDictionary<string, string> pinned,
+			IReadOnlyDictionary<string, string> actual)
+		{
+			AssertEqual(headline, pinned.Where(pair => pair.Key.StartsWith(prefix, StringComparison.Ordinal))
+				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+		}
+
 		// - null stays visible: an exception here would hide the difference being reported
 		private static string Literal(string text)
 		{
