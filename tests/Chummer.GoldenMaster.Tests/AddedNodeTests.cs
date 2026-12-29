@@ -224,6 +224,15 @@ namespace Chummer.GoldenMaster.Tests
 						KarmaUndoTests.Of(form).Weapons.Last().WeaponAccessories.Last().InternalId);
 					wanted.Click(form, "tsWeaponAccessoryAddGear_Click", "Vision Enhancements", "Probe Scope");
 				} },
+				{ "plugin in armor gear", form =>
+				{
+					wanted.Click(form, "cmdAddArmor_Click", "Military Grade Armor", "Light Military Armor");
+					Armor armor = KarmaUndoTests.Of(form).Armor.Last();
+					KarmaUndoTests.Pick(form, "treArmor", armor.InternalId);
+					wanted.Click(form, "tsAddArmorGear_Click", "Commlink", "Meta Link");
+					KarmaUndoTests.Pick(form, "treArmor", armor.Gear.Last().InternalId);
+					wanted.Click(form, "tsArmorGearAddAsPlugin_Click", "Commlink Option", "Stun Gas Deployment");
+				} },
 			};
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{
@@ -233,6 +242,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "forced quality", "Raptor Beak" },
 				{ "gear in an accessory", "Ares Predator IV, Monofilament Chainsaw, DP Penalty (Rating 2), "
 					+ "Smartgun System, Smartgun System, External, Probe Scope" },
+				{ "plugin in armor gear", "Light Military Armor, Biomonitor, Meta Link, Stun Gas Deployment, Commlink: Stun Gas Deployment" },
 			};
 			// Only career mode swaps, and it takes the weapon of the old quality away.
 			if (fixture == Career)
@@ -256,6 +266,7 @@ namespace Chummer.GoldenMaster.Tests
 			KitForm.With(forcing("Probe Beak", "Raptor Beak"), beak => KitForm.With(forcing("Probe Horns", "Goring Horns"), horns =>
 				KitForm.With(scope, gear => AssertAdded(fixture, pinned, ways, dialog =>
 					EquipmentForm.PickGear(dialog, wanted.Category, wanted.Item, true)
+					|| EquipmentForm.PickArmor(dialog, wanted.Category, wanted.Item, true)
 					|| FormHost.Confirm<frmSelectWeapon>(dialog,
 						() => EquipmentForm.Pick(dialog, "lstWeapon", wanted.Category, wanted.Item, 0, true))
 					|| FormHost.Confirm<frmSelectWeaponAccessory>(dialog,
