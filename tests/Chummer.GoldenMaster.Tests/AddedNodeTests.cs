@@ -247,14 +247,20 @@ namespace Chummer.GoldenMaster.Tests
 			// Only career mode swaps, and it takes the weapon of the old quality away.
 			if (fixture == Career)
 			{
-				ways.Add("swapped quality", form =>
+				Action<Form, string, string> swap = (form, old, chosen) =>
 				{
 					KarmaUndoTests.Pick(form, "treQualities",
-						KarmaUndoTests.Of(form).Qualities.Single(quality => quality.Name == "Fangs").InternalId);
-					wanted.Click(form, "cmdSwapQuality_Click", "Positive", "Probe Horns");
+						KarmaUndoTests.Of(form).Qualities.Single(quality => quality.Name == old).InternalId);
+					wanted.Click(form, "cmdSwapQuality_Click", "Positive", chosen);
+				};
+				ways.Add("swapped quality", form =>
+				{
+					swap(form, "Fangs", "Probe Horns");
 					Assert.DoesNotContain(KarmaUndoTests.Of(form).Weapons, weapon => weapon.Name == "Fangs");
 				});
+				ways.Add("swapped for a quality with a weapon", form => swap(form, "Probe Horns", "Retractable Claws"));
 				pinned.Add("swapped quality", "Goring Horns");
+				pinned.Add("swapped for a quality with a weapon", "Retractable Claws");
 			}
 
 			Func<string, string, string> forcing = (name, forced) => "<quality><name>" + name + "</name><bp>5</bp>"
