@@ -12,6 +12,8 @@ param(
     [string]$Summary,
     # One part of the changed lines, index/total: run without a report of its own.
     [string]$Shard = '0/1',
+    # Leaves a readable report when the run is killed. Opens a browser: Stryker's option does.
+    [switch]$KeepPartial,
     # - read instead of running Stryker: a mutation-report.json or a folder of them
     # - a parent folder named *-<index>-of-<total>, as CI names its artifacts, tells the part
     [string]$FromReport
@@ -25,6 +27,7 @@ Import-Module (Join-Path $PSScriptRoot 'StrykerProgress.psm1') -Force
 
 $TestProject = 'tests/Chummer.GoldenMaster.Tests'
 $MinutesFile = 'minutes.txt'
+$TestedFile = 'tested.txt'
 $Statuses = 'Killed', 'Survived', 'Timeout', 'CompileError', 'RuntimeError'
 
 # - Stryker takes character positions in the text without its BOM, not line numbers
@@ -55,6 +58,39 @@ function Write-Report([string[]]$Lines) {
     if ($Summary) { $Lines | Add-Content -LiteralPath $Summary -Encoding UTF8 }
 }
 
+# The mutants of a report. A run that was killed leaves only the HTML from before its first mutant.
+# - the statuses then come from the lines of Format-StrykerLog
+# - they cannot tell a timeout from a survivor
+function Read-Report([string]$Path) {
+    $text = [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8)
+    $result = [pscustomobject]@{ Files = $null; Tested = 0; Pending = 0 }
+    if ($Path -like '*.html') {
+        $match = [regex]::Match($text, '(?m)^\s*app\.report = (.*);\s*$')
+        if (-not $match.Success) { throw "$Path holds no report." }
+        # Stryker splits the string at every "<".
+        $text = $match.Groups[1].Value.Replace('<" + "', '<')
+    }
+    $result.Files = @(($text | ConvertFrom-Json).files.PSObject.Properties)
+    if ($Path -notlike '*.html') { return $result }
+
+    $statuses = @{}
+    $log = Join-Path (Split-Path $Path) $TestedFile
+    foreach ($line in @(Get-Content -LiteralPath $log -ErrorAction Ignore)) {
+        if ($line -match 'left: (\d+): .*, (a|no) test failed$') {
+            $statuses[$Matches[1]] = if ($Matches[2] -eq 'a') { 'Killed' } else { 'Survived' }
+        }
+    }
+    foreach ($mutant in @($result.Files | ForEach-Object { $_.Value.mutants })) {
+        if ($mutant.status -ne 'Pending') { continue }
+        if ($statuses.ContainsKey([string]$mutant.id)) {
+            $mutant.status = $statuses[[string]$mutant.id]
+            $result.Tested++
+        }
+        else { $result.Pending++ }
+    }
+    $result
+}
+
 function Get-Count([hashtable]$Counts, [string]$Status) {
     if ($Counts.ContainsKey($Status)) { $Counts[$Status] } else { 0 }
 }
@@ -80,7 +116,9 @@ if (-not $classes) {
 $reports = @{}
 if ($FromReport) {
     $count = 1
-    foreach ($file in @(Get-ChildItem -Path $FromReport -Recurse -File -Filter 'mutation-report.json')) {
+    # The JSON comes last: it replaces the HTML of the same part.
+    foreach ($file in @(Get-ChildItem -Path $FromReport -Recurse -File -Filter 'mutation-report.*' |
+        Where-Object Extension -in '.html', '.json' | Sort-Object Extension)) {
         $index = 0
         if ($file.Directory.Name -match '-(\d+)-of-(\d+)$') {
             $index = [int]$Matches[1]
@@ -137,8 +175,15 @@ else {
     # --msbuild-path is refused in the config file.
     $watch = [Diagnostics.Stopwatch]::StartNew()
     $rawLog = Join-Path $outputDir 'stryker.log'
+    $testedLog = Join-Path (New-Item -ItemType Directory -Force (Join-Path $outputDir 'reports')).FullName $TestedFile
+    $partial = @(if ($KeepPartial) { '--open-report:html' })
     & dotnet tool run dotnet-stryker --config-file $configFile --msbuild-path $MSBuildPath `
-        --output $outputDir --skip-version-check | Tee-Object -FilePath $rawLog | Format-StrykerLog | Out-Host
+        --output $outputDir --skip-version-check @partial | Tee-Object -FilePath $rawLog | Format-StrykerLog |
+        ForEach-Object {
+            # Closed after every line: the run can be killed at any time.
+            if ($_ -like 'Mutant * of *') { [IO.File]::AppendAllText($testedLog, "$_`n") }
+            $_
+        } | Out-Host
     if ($LASTEXITCODE) {
         # The filter may have hidden the reason.
         Write-Host "The last lines of Stryker's unfiltered log:"
@@ -158,6 +203,7 @@ $survivors = @()
 $tested = @{}
 $inReport = @{}
 $untested = @()
+$cut = @()
 $times = @()
 for ($index = 0; $index -lt $count; $index++) {
     $lines = $parts[$index].Lines
@@ -167,8 +213,11 @@ for ($index = 0; $index -lt $count; $index++) {
     }
     $minutes = Join-Path (Split-Path $reports[$index]) $MinutesFile
     if (Test-Path -LiteralPath $minutes) { $times += "part $index $(Get-Content -LiteralPath $minutes) min" }
-    $report = Get-Content -LiteralPath $reports[$index] -Raw -Encoding UTF8 | ConvertFrom-Json
-    foreach ($entry in $report.files.PSObject.Properties) {
+    $report = Read-Report $reports[$index]
+    if ($report.Pending) {
+        $cut += "- part ${index}: $($report.Tested) of $($report.Tested + $report.Pending) mutants tested"
+    }
+    foreach ($entry in $report.Files) {
         $path = $entry.Name.Replace('\', '/')
         $file = $lines.Keys |
             Where-Object { $path.EndsWith('/' + $_, [StringComparison]::OrdinalIgnoreCase) } |
@@ -255,6 +304,11 @@ if ($untested) {
     $md += $untested
     $md += ''
 }
+if ($cut) {
+    $md += 'Ended early, the mutants not reached count as other and a timeout as survived:', ''
+    $md += $cut
+    $md += ''
+}
 if (-not $rows -and -not $untested) {
     $md += 'Stryker placed no mutant on the changed lines.'
 }
@@ -279,6 +333,9 @@ if ($unmutated) {
 Write-Report $md
 if ($untested) {
     Write-Host '::warning title=Mutation tests::A part ended without a report.'
+}
+if ($cut) {
+    Write-Host '::warning title=Mutation tests::A part ended before its last mutant.'
 }
 # Report only: a survivor warns, it does not fail the run.
 if ($survivors) {
