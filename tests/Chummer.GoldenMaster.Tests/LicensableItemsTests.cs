@@ -121,7 +121,7 @@ namespace Chummer.GoldenMaster.Tests
 			string[] offered = null;
 			PromptHost.Run("license", dialog =>
 			{
-				offered = FormHost.ControlField<ComboBox>(dialog, "cboAmmo").Items.Cast<ListItem>()
+				offered = FormHost.ListItems(FormHost.ControlField<ComboBox>(dialog, "cboAmmo"))
 					.Select(item => item.Name).ToArray();
 				// Left to the host, which cancels it.
 				return false;

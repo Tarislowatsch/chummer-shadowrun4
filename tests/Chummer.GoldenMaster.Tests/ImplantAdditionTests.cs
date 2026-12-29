@@ -638,21 +638,23 @@ namespace Chummer.GoldenMaster.Tests
 				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treVehicles"));
 				DroneArm(form, character);
 				look(AddToVehicle, "Bodyware", "Retractable Climbing Claws");
-			}, dialog => setUp(dialog) || EquipmentForm.AcceptSide(dialog));
+			}, dialog => setUp(dialog));
 
 			Assert.Equal(new[]
 			{
-				"Alphaware: Eye Laser Designator",
-				"Alphaware: Cybereyes Basic System, Eye Laser Designator",
-				"Standard: Retractable Climbing Claws",
+				"Alphaware, Maximum Capacity allowed: 4 | Eye Laser Designator",
+				"Alphaware, no limit | Cybereyes Basic System, Eye Laser Designator",
+				"Standard, no limit | Retractable Climbing Claws",
 			}, offers);
 		}
 
 		// Of the items only those the test knows: two that grant capacity and two that use it up.
 		private static string Offer(Form dialog)
 		{
-			IEnumerable<string> items = FormHost.ControlField<ListBox>(dialog, "lstCyberware").Items.Cast<ListItem>().Select(item => item.Value);
-			return FormHost.ControlField<ComboBox>(dialog, "cboGrade").SelectedValue + ": " + string.Join(", ",
+			IEnumerable<string> items = FormHost.ListItems(FormHost.ControlField<ListBox>(dialog, "lstCyberware")).Select(item => item.Value);
+			string limit = FormHost.ControlField<Label>(dialog, "lblMaximumCapacity").Text;
+			string capacity = limit == "" ? "no limit" : limit;
+			return FormHost.ControlField<ComboBox>(dialog, "cboGrade").SelectedValue + ", " + capacity + " | " + string.Join(", ",
 				new[] { "Bone Lacing (Aluminum)", "Cybereyes Basic System", "Eye Laser Designator", "Retractable Climbing Claws" }.Intersect(items));
 		}
 
@@ -798,7 +800,8 @@ namespace Chummer.GoldenMaster.Tests
 					KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treCyberware"));
 					EyesBeforeAnotherGrade(form, character, "Standard (Second-Hand)", "Standard");
 					Buy(form, AddPlugin, dialog => EquipmentForm.PickCyberware(dialog, "Eyeware", "Eye Laser Designator", true));
-					grade = character.Cyberware.SelectMany(ware => ware.Children).Where(part => part.Name == "Eye Laser Designator").Select(part => part.Grade.Name).ToArray();
+					grade = character.Cyberware.SelectMany(ware => ware.Children)
+						.Where(part => part.Name == "Eye Laser Designator").Select(part => part.Grade.Name).ToArray();
 				}, dialog => setUp(dialog));
 				return grade;
 			}

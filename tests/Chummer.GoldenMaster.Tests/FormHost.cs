@@ -312,6 +312,13 @@ namespace Chummer.GoldenMaster.Tests
 			return (T)field.GetValue(control);
 		}
 
+		// The entries of a ListBox or a ComboBox.
+		internal static IEnumerable<ListItem> ListItems(ListControl list)
+		{
+			ComboBox box = list as ComboBox;
+			return (box != null ? (System.Collections.IEnumerable)box.Items : ((ListBox)list).Items).Cast<ListItem>();
+		}
+
 		// Every node of a tree, at any depth.
 		internal static IEnumerable<TreeNode> Nodes(TreeNodeCollection nodes)
 		{
