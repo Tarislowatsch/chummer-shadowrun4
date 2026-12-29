@@ -96,6 +96,23 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Change the entry afterwards. The difference goes to the character's Karma or Nuyen, a purchase keeps its amount.
+		/// </summary>
+		public void Edit(Character objCharacter, int intAmount, string strReason, DateTime datDate)
+		{
+			if (IsManual)
+			{
+				if (_objExpenseType == ExpenseType.Nuyen)
+					objCharacter.Nuyen += intAmount - _intAmount;
+				else
+					objCharacter.Karma += intAmount - _intAmount;
+				_intAmount = intAmount;
+			}
+			_strReason = strReason;
+			_datDate = datDate;
+		}
+
+		/// <summary>
 		/// Save the object's XML to the XmlWriter.
 		/// </summary>
 		/// <param name="objWriter">XmlTextWriter to write with.</param>
@@ -251,6 +268,21 @@ namespace Chummer
 			set
 			{
 				_blnRefund = value;
+			}
+		}
+
+		/// <summary>
+		/// Whether the player entered the amount by hand, so it is no purchase.
+		/// </summary>
+		public bool IsManual
+		{
+			get
+			{
+				if (_objUndo == null)
+					return false;
+				if (_objExpenseType == ExpenseType.Nuyen)
+					return _objUndo.NuyenType == NuyenExpenseType.ManualAdd || _objUndo.NuyenType == NuyenExpenseType.ManualSubtract;
+				return _objUndo.KarmaType == KarmaExpenseType.ManualAdd || _objUndo.KarmaType == KarmaExpenseType.ManualSubtract;
 			}
 		}
 

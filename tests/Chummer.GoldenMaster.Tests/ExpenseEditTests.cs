@@ -85,11 +85,57 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
+		[InlineData(ExpenseType.Karma, "cmdKarmaEdit_Click")]
+		[InlineData(ExpenseType.Karma, "tsUndoKarmaExpense_Click")]
+		[InlineData(ExpenseType.Nuyen, "cmdNuyenEdit_Click")]
+		[InlineData(ExpenseType.Nuyen, "tsUndoNuyenExpense_Click")]
+		public void WithoutASelectionNothingOpens(ExpenseType type, string handler)
+		{
+			Open(type, Undo(type, "ManualAdd"), 5, null, (form, character, entry) =>
+			{
+				FormHost.Click(form, handler);
+				AssertUnchanged(form, character, entry);
+			});
+		}
+
+		// - without a form: the domain itself keeps the amount of a purchase
+		// - the undo type of the other currency does not count
+		[Theory]
+		[InlineData(ExpenseType.Karma, KarmaExpenseType.ManualAdd, NuyenExpenseType.AddGear, true)]
+		[InlineData(ExpenseType.Karma, KarmaExpenseType.ManualSubtract, NuyenExpenseType.AddGear, true)]
+		[InlineData(ExpenseType.Karma, KarmaExpenseType.AddSpell, NuyenExpenseType.ManualAdd, false)]
+		[InlineData(ExpenseType.Karma, KarmaExpenseType.AddSpell, NuyenExpenseType.ManualSubtract, false)]
+		[InlineData(ExpenseType.Nuyen, KarmaExpenseType.AddSpell, NuyenExpenseType.ManualAdd, true)]
+		[InlineData(ExpenseType.Nuyen, KarmaExpenseType.AddSpell, NuyenExpenseType.ManualSubtract, true)]
+		[InlineData(ExpenseType.Nuyen, KarmaExpenseType.ManualAdd, NuyenExpenseType.AddGear, false)]
+		[InlineData(ExpenseType.Nuyen, KarmaExpenseType.ManualSubtract, NuyenExpenseType.AddGear, false)]
+		public void OnlyAManualEntryOfItsOwnCurrencyMovesTheBalance(ExpenseType type, KarmaExpenseType karma,
+			NuyenExpenseType nuyen, bool manual)
+		{
+			AssertDomainEdit(type, new ExpenseUndo { KarmaType = karma, NuyenType = nuyen }, manual);
+		}
+
+		[Theory]
 		[InlineData(ExpenseType.Karma)]
 		[InlineData(ExpenseType.Nuyen)]
-		public void WithoutASelectionNothingOpens(ExpenseType type)
+		public void WithoutUndoTheDomainKeepsTheAmount(ExpenseType type)
 		{
-			Edit(type, Undo(type, "ManualAdd"), 5, null, AssertUnchanged, false);
+			AssertDomainEdit(type, null, false);
+		}
+
+		private static void AssertDomainEdit(ExpenseType type, ExpenseUndo undo, bool manual)
+		{
+			Character character = new Character { Karma = Balance, Nuyen = Balance };
+			ExpenseLogEntry entry = Expenses.Book(character, type, 5, "old", Booked, undo);
+
+			entry.Edit(character, 8, "new", Moved);
+
+			Assert.Equal(manual, entry.IsManual);
+			Assert.Equal(manual ? 8 : 5, entry.Amount);
+			Assert.Equal("new", entry.Reason);
+			Assert.Equal(Moved, entry.Date);
+			Assert.Equal(Balance + (manual && type == ExpenseType.Karma ? 3 : 0), character.Karma);
+			Assert.Equal(Balance + (manual && type == ExpenseType.Nuyen ? 3 : 0), character.Nuyen);
 		}
 
 		private static void AssertUnchanged(Form form, Character character, ExpenseLogEntry entry)
@@ -102,21 +148,27 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.False(FormHost.IsDirty(form));
 		}
 
-		// Another entry before and after it: only the selected one may change.
 		private static FormHost.Result Edit(ExpenseType type, ExpenseUndo undo, int amount, Func<Form, bool> answer,
-			Action<Form, Character, ExpenseLogEntry> check, bool select = true)
+			Action<Form, Character, ExpenseLogEntry> check)
+		{
+			return Open(type, undo, amount, answer, (form, character, entry) =>
+			{
+				Expenses.Select(form, entry);
+				FormHost.Click(form, "cmd" + type + "Edit_Click");
+				check(form, character, entry);
+			});
+		}
+
+		// Another entry before and after it: only the selected one may change.
+		private static FormHost.Result Open(ExpenseType type, ExpenseUndo undo, int amount, Func<Form, bool> answer,
+			Action<Form, Character, ExpenseLogEntry> act)
 		{
 			ExpenseLogEntry entry = null;
 			ExpenseLogEntry[] others = null;
 			return FormHost.Shared.OpenChecked(ExpenseListTests.Career, (form, character) =>
 			{
 				FormHost.SetClean(form);
-				if (select)
-					Expenses.Select(form, entry);
-
-				FormHost.Click(form, "cmd" + type + "Edit_Click");
-
-				check(form, character, entry);
+				act(form, character, entry);
 				Assert.All(others, other => Assert.Equal("other", other.Reason));
 			}, answer, character =>
 			{
