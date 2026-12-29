@@ -132,6 +132,9 @@ Unreleased
 - in creation, the vehicle mods and weapon parts from a PACKS kit have their context menu at once; it was missing or the wrong one until the character was opened again
 - in career mode, the Retrofit mod that replaces the Obsolete mod of a vehicle has its context menu at once; it was missing until the character was opened again
 - in creation, the gear in the accessories of a weapon pasted into a vehicle has its context menu at once; it was missing until the character was opened again
+- in German and French, the questions before spending Karma name the price and, for an improvement, the new rating; both were missing
+- in German and French, the tooltips for the cost of foci and martial art maneuvers in creation follow the options; they showed the default cost
+- in Japanese, the tooltip of a power above the metatype maximum shows the number of points; it showed {1}
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

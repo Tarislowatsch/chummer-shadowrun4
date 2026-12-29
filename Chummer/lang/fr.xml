@@ -1643,39 +1643,39 @@
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpense</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour l'amélioration de {0}?</text>
+			<text>Êtes-vous sûr de vouloir dépenser {2} Karma pour l'amélioration de {0} à {1} ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseSpecialization</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour changer votre Spécialisation actuelle à {0} ?</text>
+			<text>Êtes-vous sûr de vouloir dépenser {1} Karma pour changer votre Spécialisation actuelle à {0} ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseEnemy</key>
-			<text>Devez-vous dépenser du Karma pour retirer cet Ennemi ?</text>
+			<text>Devez-vous dépenser {0} Karma pour retirer cet Ennemi ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseSpend</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour {0} ?</text>
+			<text>Êtes-vous sûr de vouloir dépenser {1} Karma pour {0} ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseRemove</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour retirer {0} ?</text>
+			<text>Êtes-vous sûr de vouloir dépenser {1} Karma pour retirer {0} ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseComplexFormOption</key>
-			<text>Êtes-vous sûr de vouloir ajouter cette option de forme complexe ?</text>
+			<text>Êtes-vous sûr de vouloir ajouter cette option de forme complexe pour {0} Karma ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseFocus</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour lier ce Focus ?</text>
+			<text>Êtes-vous sûr de vouloir dépenser {0} Karma pour lier {1} ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseJoinGroup</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour joindre un Groupe ?</text>
+			<text>Êtes-vous sûr de vouloir dépenser {0} Karma pour joindre un Groupe ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseLeaveGroup</key>
-			<text>Êtes-vous sûr de vouloir dépenser du Karma pour quitter un Groupe ?</text>
+			<text>Êtes-vous sûr de vouloir dépenser {0} Karma pour quitter un Groupe ?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseQuickeningMetamagic</key>
@@ -3572,11 +3572,11 @@ Un saul attribut peut atteindre sa valeur maximum durant la création de personn
 		</string>
 		<string>
 			<key>Tip_BuildFoci</key>
-			<text>Chaque Focus lié coûte un nombre de Points de création égal à sa Puissance.</text>
+			<text>Chaque Focus lié coûte {0} Points de création par point de Puissance.</text>
 		</string>
 		<string>
 			<key>Tip_BuildManeuvers</key>
-			<text>Chaque manoeuvre d'art martial coûte 2 Points de création.</text>
+			<text>Chaque manoeuvre d'art martial coûte {0} Points de création.</text>
 		</string>
 		<!-- Other Info Tab -->
 		<string>
@@ -4061,7 +4061,7 @@ Un saul attribut peut atteindre sa valeur maximum durant la création de personn
 		</string>
 		<string>
 			<key>Message_CyberwareSuite_InvalidFileName</key>
-			<text>Les noms de fichiers doivent commencer par "custom" et finir par "_cyberware.xml".</text>
+			<text>Les noms de fichiers doivent commencer par "custom" et finir par "_{0}.xml".</text>
 		</string>
 		<string>
 			<key>MessageTitle_CyberwareSuite_InvalidFileName</key>
@@ -5540,7 +5540,7 @@ Un saul attribut peut atteindre sa valeur maximum durant la création de personn
 		</string>
 		<string>
 			<key>Label_SelectSide</key>
-			<text>Sélectionnez un coté pour installer cet article.</text>
+			<text>Sélectionnez un côté pour installer {0}.</text>
 		</string>
 		<!-- Select Skill Window -->
 		<string>
