@@ -67,10 +67,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static XmlNode With(XmlNode record, string field, string text)
 		{
 			XmlNode copy = record.CloneNode(true);
-			if (copy[field] != null)
-				copy.RemoveChild(copy[field]);
-			if (text != null)
-				copy.AppendChild(copy.OwnerDocument.CreateElement(field)).InnerText = text;
+			ProbeObjects.SetField(copy, field, text);
 			return copy;
 		}
 
@@ -80,7 +77,7 @@ namespace Chummer.GoldenMaster.Tests
 			switch (list)
 			{
 				case "weapons":
-					return ProbeObjects.Saved(CreateBaseline.NewWeapon(record, character).Save).DocumentElement;
+					return ProbeObjects.Saved(ProbeObjects.NewWeapon(character, record, true).Save).DocumentElement;
 				case "weapon-mods":
 					return ProbeObjects.Saved(CreateBaseline.NewWeaponMod(record, character).Save).DocumentElement;
 				case "weapon-accessories":

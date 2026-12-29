@@ -28,6 +28,15 @@ namespace Chummer.GoldenMaster.Tests
 			return document;
 		}
 
+		// Without a value the field is missing.
+		internal static void SetField(XmlNode node, string name, string value)
+		{
+			if (node[name] != null)
+				node.RemoveChild(node[name]);
+			if (value != null)
+				node.AppendChild(node.OwnerDocument.CreateElement(name)).InnerText = value;
+		}
+
 		internal static Weapon NewWeapon(Character character, XmlNode node, bool createChildren = false)
 		{
 			Weapon weapon = new Weapon(character);

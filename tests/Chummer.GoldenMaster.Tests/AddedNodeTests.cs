@@ -343,10 +343,30 @@ namespace Chummer.GoldenMaster.Tests
 				{ "its mod with a rating", "Powered Slide Mount (Rating 1)" },
 				{ "its underbarrel weapon", "HK XM30 Shotgun, Shock Pad, Smartgun System, Stock" },
 			};
+			// Only creation can paste.
+			if (fixture == Creation)
+			{
+				ways.Add("gear in the accessory", form => to(form, "treWeapons",
+					KarmaUndoTests.Of(form).Weapons.Last().WeaponAccessories.Last().InternalId,
+					"tsWeaponAccessoryAddGear_Click", "Vision Enhancements", "Low Light"));
+				ways.Add("weapon pasted into a mount", form =>
+				{
+					KarmaPurchaseTests.OpenAndPick(form, "treWeapons", weapon(form));
+					FormHost.Click(form, "mnuEditCopy_Click");
+					KarmaPurchaseTests.OpenAndPick(form, "treVehicles",
+						vehicle(form).Mods.First(mod => mod.Name.StartsWith("Weapon Mount")).InternalId);
+					FormHost.Click(form, "mnuEditPaste_Click");
+				});
+				pinned.Add("gear in the accessory", "Low Light");
+				pinned.Add("weapon pasted into a mount", "HK XM30, Ares HVAR, HK XM30 Grenade Launcher, Imaging Scope, "
+					+ "Powered Slide Mount (Rating 1), Shock Pad, Smartgun System, Stock, Low Light, Shock Pad, "
+					+ "Smartgun System, Smartgun System, Stock");
+			}
 
 			AssertAdded(fixture, pinned, ways, dialog =>
 				EquipmentForm.PickWeapon(dialog, wanted.Category, wanted.Item, true)
 				|| EquipmentForm.PickWeaponAccessory(dialog, wanted.Item, true)
+				|| EquipmentForm.PickGear(dialog, wanted.Category, wanted.Item, true)
 				|| EquipmentForm.PickMod(dialog, wanted.Item, true)
 				|| EquipmentForm.PickVehicle(dialog, wanted.Category, wanted.Item, true)
 				|| EquipmentForm.EnterNumber(dialog, 10)
@@ -407,7 +427,7 @@ namespace Chummer.GoldenMaster.Tests
 		// It comes with accessories, a mod and an underbarrel weapon.
 		private static Weapon ArmedWeapon(Character character)
 		{
-			Weapon weapon = CreateBaseline.NewWeapon(CreateBaseline.Record("weapons", "HK XM30"), character);
+			Weapon weapon = ProbeObjects.NewWeapon(character, CreateBaseline.Record("weapons", "HK XM30"), true);
 			weapon.WeaponAccessories[0].Gear.Add(ProbeObjects.NewGear(character, CreateBaseline.Record("gear", "Medkit")));
 			return weapon;
 		}

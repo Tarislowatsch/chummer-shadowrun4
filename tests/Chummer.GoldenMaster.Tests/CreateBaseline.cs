@@ -90,7 +90,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("weapons", "weapons.xml", "/chummer/weapons/weapon", (node, character, weapons, run) =>
 			{
-				Weapon weapon = NewWeapon(node, character);
+				Weapon weapon = ProbeObjects.NewWeapon(character, node, true);
 				return new[]
 				{
 					Value("TotalCost", () => weapon.TotalCost), Value("TotalAP", () => weapon.TotalAP),
@@ -178,7 +178,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - one fixed, ordinary carrier of each kind
 		private static Weapon ParentWeapon(Character character)
 		{
-			return NewWeapon(Record("weapons", "Ares Predator IV"), character);
+			return ProbeObjects.NewWeapon(character, Record("weapons", "Ares Predator IV"), true);
 		}
 
 		private static Armor ParentArmor(Character character)
@@ -235,13 +235,6 @@ namespace Chummer.GoldenMaster.Tests
 			VehicleMod mod = new VehicleMod(character);
 			mod.Create(node, LowestRating(node, anyRatingIsRated: false, readsMinRating: false));
 			return mod;
-		}
-
-		internal static Weapon NewWeapon(XmlNode node, Character character)
-		{
-			Weapon weapon = new Weapon(character);
-			weapon.Create(node);
-			return weapon;
 		}
 
 		internal static WeaponAccessory NewWeaponAccessory(XmlNode node, Character character)
