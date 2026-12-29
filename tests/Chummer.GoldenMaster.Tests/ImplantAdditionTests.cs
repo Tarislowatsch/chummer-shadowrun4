@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.AdditionProbe;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -376,24 +376,19 @@ namespace Chummer.GoldenMaster.Tests
 			},
 		};
 
-		private sealed class Case
+		private sealed class Case : AdditionProbe.Addition
 		{
-			internal string Handler = AddCyberware;
-			internal string Category;
-			internal string Item;
+			public Case()
+			{
+				Handler = AddCyberware;
+			}
+
 			internal string Grade;
-			internal int Nuyen = 1000000;
 			internal bool Free;
 			internal bool Transgenic;
 			internal int Discount;
 			internal bool CancelsChoice;
-			// What the item goes into, bought before for free.
-			internal Action<Form, Character> Holder;
-			// One per dialog: a further one is left open and reported.
-			internal string[] Buttons = { "cmdOK_Click" };
 		}
-
-		private static readonly string[] AddTwo = { "cmdOKAdd_Click", "cmdOK_Click" };
 
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>
 		{
@@ -451,9 +446,6 @@ namespace Chummer.GoldenMaster.Tests
 			{ "vehicle, not a mod", new Case { Handler = AddToVehicle, Holder = Drone } },
 			{ "vehicle, mod without room", new Case { Handler = AddToVehicle, Holder = (form, character) => SelectMod(form, character, "Weapon Mount") } },
 		};
-
-		// The dialogs of the purchases before the one that is looked at.
-		private static Func<Form, bool> setUp;
 
 		public static IEnumerable<object[]> Additions()
 		{
@@ -520,36 +512,16 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static string Add(string fixture, Case addition)
 		{
-			string added = null;
-			int asked = 0;
-			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
-			{
-				TreeView tree = FormHost.ControlField<TreeView>(form, addition.Handler == AddToVehicle ? "treVehicles" : "treCyberware");
-				// Selecting an item refreshes the form only on an open tab.
-				KarmaTooltipTests.OpenTab(tree);
-				addition.Holder?.Invoke(form, character);
-				setUp = null;
-				character.Nuyen = addition.Nuyen;
-				try
+			addition.Tree = addition.Handler == AddToVehicle ? "treVehicles" : "treCyberware";
+			return AdditionProbe.Add(fixture, addition,
+				(dialog, button) => EquipmentForm.PickCyberware(dialog, addition.Category, addition.Item, addition.Free, button, () => Refine(dialog, addition)),
+				dialog => !addition.CancelsChoice && KarmaUndoTests.EnterText(dialog),
+				character =>
 				{
-					added = AdditionProbe.Click(form, character, addition.Handler) + "; on " + tree.SelectedNode.Text;
-				}
-				catch (TargetInvocationException e)
-				{
-					added = e.InnerException.GetType().Name;
-				}
-			}, dialog => setUp != null ? setUp(dialog) || EquipmentForm.AcceptSide(dialog)
-				: asked < addition.Buttons.Length
-					&& EquipmentForm.PickCyberware(dialog, addition.Category, addition.Item, addition.Free, addition.Buttons[asked], () => Refine(dialog, addition))
-					&& ++asked > 0
-				|| !addition.CancelsChoice && KarmaUndoTests.EnterText(dialog),
-			character =>
-			{
-				character.Options.EnforceCapacity = true;
-				character.Options.AllowCustomTransgenics = true;
-				character.Options.AllowCyberwareESSDiscounts = addition.Discount > 0;
-			});
-			return added + AdditionProbe.Told(result);
+					character.Options.EnforceCapacity = true;
+					character.Options.AllowCustomTransgenics = true;
+					character.Options.AllowCyberwareESSDiscounts = addition.Discount > 0;
+				});
 		}
 
 		// A null grade stays as the form set it.
@@ -560,12 +532,6 @@ namespace Chummer.GoldenMaster.Tests
 			if (addition.Transgenic)
 				FormHost.ControlField<CheckBox>(dialog, "chkTransgenic").Checked = true;
 			FormHost.ControlField<NumericUpDown>(dialog, "nudESSDiscount").Value = addition.Discount;
-		}
-
-		private static void Buy(Form form, string handler, Func<Form, bool> pick)
-		{
-			setUp = pick;
-			FormHost.Click(form, handler);
 		}
 
 		private static void Implant(Form form, Character character, string category, string item, string grade)
@@ -589,21 +555,9 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
-		private static void Drone(Form form, Character character)
-		{
-			Buy(form, "cmdAddVehicle_Click", EquipmentForm.PickDrone);
-			KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().InternalId);
-		}
-
 		private static void DroneArm(Form form, Character character)
 		{
 			SelectMod(form, character, "Mechanical Arm");
-		}
-
-		private static void SelectMod(Form form, Character character, string name)
-		{
-			Drone(form, character);
-			KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().Mods.First(mod => mod.Name.StartsWith(name)).InternalId);
 		}
 
 		// The dialog starts with the grade of the last purchase: one in between shows who really sets it.
@@ -637,7 +591,7 @@ namespace Chummer.GoldenMaster.Tests
 				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treVehicles"));
 				DroneArm(form, character);
 				look(AddToVehicle, "Bodyware", "Retractable Climbing Claws");
-			}, dialog => setUp(dialog));
+			}, AnswerPurchase);
 
 			Assert.Equal(new[]
 			{
@@ -801,7 +755,7 @@ namespace Chummer.GoldenMaster.Tests
 					Buy(form, AddPlugin, dialog => EquipmentForm.PickCyberware(dialog, "Eyeware", "Eye Laser Designator", true));
 					grade = character.Cyberware.SelectMany(ware => ware.Children)
 						.Where(part => part.Name == "Eye Laser Designator").Select(part => part.Grade.Name).ToArray();
-				}, dialog => setUp(dialog));
+				}, AnswerPurchase);
 				return grade;
 			}
 		}

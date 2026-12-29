@@ -7,13 +7,15 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		// - the caller confirms the dialog
 		// - a null category leaves a dialog without one as it is
+		// - then sets what else the case needs, once the item is selected
 		internal static void Pick(Form dialog, string list, string category, string item, int markup,
-			bool free)
+			bool free, Action then = null)
 		{
 			if (category != null)
 				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = category;
 			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = item;
 			SetMarkupAndFree(dialog, markup, free);
+			then?.Invoke();
 		}
 
 		internal static bool PickArmor(Form dialog, string category, string item, bool free,
@@ -33,31 +35,29 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<frmSelectGear>(dialog, () => Pick(dialog, "lstGear", category, item, 0, free));
 		}
 
-		internal static bool PickWeapon(Form dialog, string category, string item, bool free)
+		internal static bool PickWeapon(Form dialog, string category, string item, bool free,
+			string button = "cmdOK_Click")
 		{
-			return FormHost.Confirm<frmSelectWeapon>(dialog, () => Pick(dialog, "lstWeapon", category, item, 0, free));
+			return FormHost.Confirm<frmSelectWeapon>(dialog, () => Pick(dialog, "lstWeapon", category, item, 0, free), button);
 		}
 
-		internal static bool PickWeaponAccessory(Form dialog, string item, bool free)
+		internal static bool PickWeaponAccessory(Form dialog, string item, bool free,
+			string button = "cmdOK_Click", Action then = null)
 		{
-			return FormHost.Confirm<frmSelectWeaponAccessory>(dialog, () => Pick(dialog, "lstAccessory", null, item, 0, free));
+			return FormHost.Confirm<frmSelectWeaponAccessory>(dialog, () => Pick(dialog, "lstAccessory", null, item, 0, free, then), button);
 		}
 
 		// The mods of weapons and vehicles share a dialog.
-		internal static bool PickMod(Form dialog, string item, bool free)
+		internal static bool PickMod(Form dialog, string item, bool free,
+			string button = "cmdOK_Click", Action then = null)
 		{
-			return FormHost.Confirm<frmSelectVehicleMod>(dialog, () => Pick(dialog, "lstMod", null, item, 0, free));
+			return FormHost.Confirm<frmSelectVehicleMod>(dialog, () => Pick(dialog, "lstMod", null, item, 0, free, then), button);
 		}
 
-		// Then sets what else the case needs, once the item is selected.
 		internal static bool PickCyberware(Form dialog, string category, string item, bool free,
 			string button = "cmdOK_Click", Action then = null)
 		{
-			return FormHost.Confirm<frmSelectCyberware>(dialog, () =>
-			{
-				Pick(dialog, "lstCyberware", category, item, 0, free);
-				then?.Invoke();
-			}, button);
+			return FormHost.Confirm<frmSelectCyberware>(dialog, () => Pick(dialog, "lstCyberware", category, item, 0, free, then), button);
 		}
 
 		internal static void SetGrade(Form cyberwareDialog, string grade)
