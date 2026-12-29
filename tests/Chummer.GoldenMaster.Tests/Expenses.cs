@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
+using System.Windows.Forms;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -22,6 +24,24 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(objectId, entry.Undo.ObjectId);
 			}
 			return entry;
+		}
+
+		// A null undo means a purchase that cannot be undone.
+		internal static ExpenseLogEntry Book(Character character, ExpenseType type, int amount, string reason,
+			DateTime date, ExpenseUndo undo)
+		{
+			ExpenseLogEntry entry = new ExpenseLogEntry();
+			entry.Create(amount, reason, type, date);
+			entry.Undo = undo;
+			character.ExpenseEntries.Add(entry);
+			return entry;
+		}
+
+		internal static void Select(Form form, ExpenseLogEntry entry)
+		{
+			((frmCareer)form).PopulateExpenseList();
+			ExpenseListTests.VisibleList(form, "lst" + entry.Type).Items.Cast<ListViewItem>()
+				.Single(item => item.SubItems[3].Text == entry.InternalId).Selected = true;
 		}
 	}
 }
