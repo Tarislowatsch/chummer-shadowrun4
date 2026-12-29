@@ -170,7 +170,7 @@ namespace Chummer
 					{
 						Gear objPlugin1 = new Gear(_objCharacter);
 						TreeNode objPlugin1Node = new TreeNode();
-						objPlugin1.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Copy Protection\"]"), objCharacter, objPlugin1Node, _intRating, null, null);
+						objPlugin1.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Copy Protection\"]"), objCharacter, objPlugin1Node, _intRating, null);
 						if (_intRating == 0)
 							objPlugin1.Rating = 1;
 						objPlugin1.Avail = "0";
@@ -188,7 +188,7 @@ namespace Chummer
 					{
 						Gear objPlugin2 = new Gear(_objCharacter);
 						TreeNode objPlugin2Node = new TreeNode();
-						objPlugin2.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Registration\"]"), objCharacter, objPlugin2Node, 0, null, null);
+						objPlugin2.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Registration\"]"), objCharacter, objPlugin2Node, 0, null);
 						objPlugin2.Avail = "0";
 						objPlugin2.Cost = "0";
 						objPlugin2.Cost3 = "0";
@@ -205,7 +205,7 @@ namespace Chummer
 					{
 						Gear objPlugin3 = new Gear(_objCharacter);
 						TreeNode objPlugin3Node = new TreeNode();
-						objPlugin3.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Ergonomic\"]"), objCharacter, objPlugin3Node, 0, null, null);
+						objPlugin3.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Ergonomic\"]"), objCharacter, objPlugin3Node, 0, null);
 						objPlugin3.Avail = "0";
 						objPlugin3.Cost = "0";
 						objPlugin3.Cost3 = "0";
@@ -218,7 +218,7 @@ namespace Chummer
 
 						Gear objPlugin4 = new Gear(_objCharacter);
 						TreeNode objPlugin4Node = new TreeNode();
-						objPlugin4.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Optimization\" and category = \"Program Options\"]"), objCharacter, objPlugin4Node, _intRating, null, null);
+						objPlugin4.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Optimization\" and category = \"Program Options\"]"), objCharacter, objPlugin4Node, _intRating, null);
 						if (_intRating == 0)
 							objPlugin4.Rating = 1;
 						objPlugin4.Avail = "0";
@@ -241,9 +241,7 @@ namespace Chummer
 		/// </summary>
 		/// <param name="objGear">Gear object to copy.</param>
 		/// <param name="objNode">TreeNode created by copying the item.</param>
-		/// <param name="objWeapons">List of Weapons created by copying the item.</param>
-		/// <param name="objWeaponNodes">List of Weapon TreeNodes created by copying the item.</param>
-		public void Copy(Commlink objGear, TreeNode objNode, List<Weapon> objWeapons, List<TreeNode> objWeaponNodes)
+		public void Copy(Commlink objGear, TreeNode objNode)
 		{
 			_strName = objGear.Name;
 			_strCategory = objGear.Category;
@@ -287,17 +285,17 @@ namespace Chummer
 				if (objGearChild.GetType() == typeof(Commlink))
 				{
 					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objCommlink.Copy(objGearChild, objChildNode);
 					objChild = objCommlink;
 				}
 				else if (objGearChild.GetType() == typeof(OperatingSystem))
 				{
 					OperatingSystem objOS = new OperatingSystem(_objCharacter);
-					objOS.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objOS.Copy(objGearChild, objChildNode);
 					objChild = objOS;
 				}
 				else
-					objChild.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objChild.Copy(objGearChild, objChildNode);
 				_objChildren.Add(objChild);
 
 				objNode.Nodes.Add(objChildNode);

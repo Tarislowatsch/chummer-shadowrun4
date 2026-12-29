@@ -376,7 +376,7 @@ namespace Chummer
 					break;
 				}
 			}
-			_objCharacter.Locations.Remove(strLocation);
+			_objCharacter.WeaponLocations.Remove(strLocation);
 
 			if (intNewIndex - 1 > _objCharacter.WeaponLocations.Count)
 				_objCharacter.WeaponLocations.Add(strLocation);

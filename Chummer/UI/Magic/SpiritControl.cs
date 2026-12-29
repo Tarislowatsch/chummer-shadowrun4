@@ -643,7 +643,6 @@ namespace Chummer
 				XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
 				TreeNode objNode = new TreeNode();
 				List<Weapon> objWeapons = new List<Weapon>();
-				List<TreeNode> objWeaponNodes = new List<TreeNode>();
 				Quality objQuality = new Quality(objCharacter);
 				string strForceValue = "";
 				if (objXmlQualityItem.Attributes["select"] != null)
@@ -652,7 +651,7 @@ namespace Chummer
 				objSource = QualitySource.Metatype;
 				if (objXmlQualityItem.Attributes["removable"] != null)
 					objSource = QualitySource.MetatypeRemovable;
-				objQuality.Create(objXmlQuality, objCharacter, objSource, objNode, objWeapons, objWeaponNodes, strForceValue);
+				objQuality.Create(objXmlQuality, objCharacter, objSource, objNode, objWeapons, strForceValue);
 				objCharacter.Qualities.Add(objQuality);
 
 				// Add any created Weapons to the character.
@@ -664,7 +663,6 @@ namespace Chummer
 				XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
 				TreeNode objNode = new TreeNode();
 				List<Weapon> objWeapons = new List<Weapon>();
-				List<TreeNode> objWeaponNodes = new List<TreeNode>();
 				Quality objQuality = new Quality(objCharacter);
 				string strForceValue = "";
 				if (objXmlQualityItem.Attributes["select"] != null)
@@ -673,7 +671,7 @@ namespace Chummer
 				objSource = QualitySource.Metatype;
 				if (objXmlQualityItem.Attributes["removable"] != null)
 					objSource = QualitySource.MetatypeRemovable;
-				objQuality.Create(objXmlQuality, objCharacter, objSource, objNode, objWeapons, objWeaponNodes, strForceValue);
+				objQuality.Create(objXmlQuality, objCharacter, objSource, objNode, objWeapons, strForceValue);
 				objCharacter.Qualities.Add(objQuality);
 
 				// Add any created Weapons to the character.
@@ -785,8 +783,7 @@ namespace Chummer
 				TreeNode objNode = new TreeNode();
 				Gear objGear = new Gear(objCharacter);
 				List<Weapon> lstWeapons = new List<Weapon>();
-				List<TreeNode> lstWeaponNodes = new List<TreeNode>();
-				objGear.Create(objXmlGearItem, objCharacter, objNode, intRating, lstWeapons, lstWeaponNodes, strForceValue);
+				objGear.Create(objXmlGearItem, objCharacter, objNode, intRating, lstWeapons, strForceValue);
 				objGear.Cost = "0";
 				objGear.Cost3 = "0";
 				objGear.Cost6 = "0";

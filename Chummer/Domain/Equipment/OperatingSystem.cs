@@ -128,9 +128,7 @@ namespace Chummer
 		/// </summary>
 		/// <param name="objGear">Gear object to copy.</param>
 		/// <param name="objNode">TreeNode created by copying the item.</param>
-		/// <param name="objWeapons">List of Weapons created by copying the item.</param>
-		/// <param name="objWeaponNodes">List of Weapon TreeNodes created by copying the item.</param>
-		public void Copy(OperatingSystem objGear, TreeNode objNode, List<Weapon> objWeapons, List<TreeNode> objWeaponNodes)
+		public void Copy(OperatingSystem objGear, TreeNode objNode)
 		{
 			_strName = objGear.Name;
 			_strCategory = objGear.Category;
@@ -174,17 +172,17 @@ namespace Chummer
 				if (objGearChild.GetType() == typeof(Commlink))
 				{
 					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objCommlink.Copy(objGearChild, objChildNode);
 					objChild = objCommlink;
 				}
 				else if (objGearChild.GetType() == typeof(OperatingSystem))
 				{
 					OperatingSystem objOS = new OperatingSystem(_objCharacter);
-					objOS.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objOS.Copy(objGearChild, objChildNode);
 					objChild = objOS;
 				}
 				else
-					objChild.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objChild.Copy(objGearChild, objChildNode);
 				_objChildren.Add(objChild);
 
 				objNode.Nodes.Add(objChildNode);

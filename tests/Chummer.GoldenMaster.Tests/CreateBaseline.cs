@@ -65,8 +65,7 @@ namespace Chummer.GoldenMaster.Tests
 			Of("gear", "gear.xml", "/chummer/gears/gear", CreateGear),
 			Of("qualities", "qualities.xml", "/chummer/qualities/quality", (node, character, weapons, run) =>
 			{
-				Quality quality = NewQuality(node, character, QualitySource.Selected, new TreeNode(), weapons,
-					new List<TreeNode>());
+				Quality quality = NewQuality(node, character, QualitySource.Selected, new TreeNode(), weapons);
 				return new[] { Value("BP", () => quality.BP), Value("Extra", () => quality.Extra) };
 			}),
 			Of("vehicles", "vehicles.xml", "/chummer/vehicles/vehicle", (node, character, weapons, run) =>
@@ -217,10 +216,10 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		internal static Quality NewQuality(XmlNode node, Character character, QualitySource source,
-			TreeNode treeNode, List<Weapon> weapons, List<TreeNode> weaponNodes)
+			TreeNode treeNode, List<Weapon> weapons)
 		{
 			Quality quality = new Quality(character);
-			quality.Create(node, character, source, treeNode, weapons, weaponNodes);
+			quality.Create(node, character, source, treeNode, weapons);
 			return quality;
 		}
 
@@ -302,7 +301,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static KeyValuePair<string, string>[] CreateGear(XmlNode node, Character character,
 			List<Weapon> weapons, FormHost.Result run)
 		{
-			Gear gear = NewGear(node, character, new TreeNode(), weapons, new List<TreeNode>());
+			Gear gear = NewGear(node, character, new TreeNode(), weapons);
 			return new[]
 			{
 				Value("Class", () => gear.GetType().Name), Value("TotalCost", () => gear.TotalCost),
@@ -315,7 +314,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// The class follows the category, as in frmCreate's gear selection.
 		internal static Gear NewGear(XmlNode node, Character character, TreeNode treeNode,
-			List<Weapon> weapons, List<TreeNode> weaponNodes)
+			List<Weapon> weapons)
 		{
 			int rating = LowestRating(node, anyRatingIsRated: false, readsMinRating: true);
 			switch (node["category"].InnerText)
@@ -332,7 +331,7 @@ namespace Chummer.GoldenMaster.Tests
 					return system;
 				default:
 					Gear gear = new Gear(character);
-					gear.Create(node, character, treeNode, rating, weapons, weaponNodes, "Blades");
+					gear.Create(node, character, treeNode, rating, weapons, "Blades");
 					return gear;
 			}
 		}

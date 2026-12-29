@@ -5854,9 +5854,8 @@ namespace Chummer
 					// Convert the item to the new Quality class.
 					Quality objQuality = new Quality(this);
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
 					TreeNode objNode = new TreeNode();
-					objQuality.Create(objXmlQualityNode, this, QualitySource.Selected, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.Create(objXmlQualityNode, this, QualitySource.Selected, objNode, objWeapons, strForceValue);
 					objQuality.KeepWithoutChoice(objNode);
 					_lstQualities.Add(objQuality);
 
@@ -5894,14 +5893,13 @@ namespace Chummer
 					string strForceValue = "";
 					TreeNode objNode = new TreeNode();
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
 					Quality objQuality = new Quality(this);
 
 					if (objXmlMetatypeQuality.Attributes["select"] != null)
 						strForceValue = objXmlMetatypeQuality.Attributes["select"].InnerText;
 
 					XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlMetatypeQuality.InnerText + "\"]");
-					objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, strForceValue);
 					objQuality.KeepWithoutChoice(objNode);
 					_lstQualities.Add(objQuality);
 
@@ -5931,14 +5929,13 @@ namespace Chummer
 					string strForceValue = "";
 					TreeNode objNode = new TreeNode();
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
 					Quality objQuality = new Quality(this);
 
 					if (objXmlMetatypeQuality.Attributes["select"] != null)
 						strForceValue = objXmlMetatypeQuality.Attributes["select"].InnerText;
 
 					XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlMetatypeQuality.InnerText + "\"]");
-					objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, strForceValue);
 					objQuality.KeepWithoutChoice(objNode);
 					_lstQualities.Add(objQuality);
 
@@ -5973,14 +5970,13 @@ namespace Chummer
 						string strForceValue = "";
 						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
-						List<TreeNode> objWeaponNodes = new List<TreeNode>();
 						Quality objQuality = new Quality(this);
 
 						if (objXmlMetatypeQuality.Attributes["select"] != null)
 							strForceValue = objXmlMetatypeQuality.Attributes["select"].InnerText;
 
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlMetatypeQuality.InnerText + "\"]");
-						objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, strForceValue);
 						objQuality.KeepWithoutChoice(objNode);
 						_lstQualities.Add(objQuality);
 
@@ -6010,14 +6006,13 @@ namespace Chummer
 						string strForceValue = "";
 						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
-						List<TreeNode> objWeaponNodes = new List<TreeNode>();
 						Quality objQuality = new Quality(this);
 
 						if (objXmlMetatypeQuality.Attributes["select"] != null)
 							strForceValue = objXmlMetatypeQuality.Attributes["select"].InnerText;
 
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlMetatypeQuality.InnerText + "\"]");
-						objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.Create(objXmlQuality, this, QualitySource.Metatype, objNode, objWeapons, strForceValue);
 						objQuality.KeepWithoutChoice(objNode);
 						_lstQualities.Add(objQuality);
 

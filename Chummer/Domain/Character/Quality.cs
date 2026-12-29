@@ -72,9 +72,8 @@ namespace Chummer
 		/// <param name="objQualitySource">Source of the Quality.</param>
 		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="objWeapons">List of Weapons that should be added to the Character.</param>
-		/// <param name="objWeaponNodes">List of TreeNodes to represent the Weapons added.</param>
 		/// <param name="strForceValue">Force a value to be selected for the Quality.</param>
-		public void Create(XmlNode objXmlQuality, Character objCharacter, QualitySource objQualitySource, TreeNode objNode, List<Weapon> objWeapons, List<TreeNode> objWeaponNodes, string strForceValue = "")
+		public void Create(XmlNode objXmlQuality, Character objCharacter, QualitySource objQualitySource, TreeNode objNode, List<Weapon> objWeapons, string strForceValue = "")
 		{
 			_strName = objXmlQuality["name"].InnerText;
 			_intBP = Convert.ToInt32(objXmlQuality["bp"].InnerText);
@@ -118,11 +117,8 @@ namespace Chummer
 				{
 					XmlNode objXmlWeapon = objXmlWeaponDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objXmlAddWeapon.InnerText + "\" and starts-with(category, \"Quality\")]");
 
-					TreeNode objGearWeaponNode = new TreeNode();
 					Weapon objGearWeapon = new Weapon(objCharacter);
-					objGearWeapon.Create(objXmlWeapon, objCharacter, objGearWeaponNode, null, null, null);
-					objGearWeaponNode.ForeColor = SystemColors.GrayText;
-					objWeaponNodes.Add(objGearWeaponNode);
+					objGearWeapon.Create(objXmlWeapon, objCharacter, new TreeNode(), null, null, null);
 					objWeapons.Add(objGearWeapon);
 
 					_guiWeaponID = Guid.Parse(objGearWeapon.InternalId);

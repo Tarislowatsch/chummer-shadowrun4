@@ -23,7 +23,6 @@ namespace Chummer.GoldenMaster.Tests
 				"118x <gear> <gear> menu <> -> <gear>, first Kopierschutz (Stufe 2)",
 				"213x <gear> menu <> -> <gear>, first Biometric Lock",
 				"1x <gear> text, first 'Kopierschutz' -> 'Kopierschutz (Stufe 1)'",
-				"1x <weapon mod> menu <> -> <weapon mod>, first Verringerter Schaden (Stufe 2)",
 			} },
 			// The parts show their English names: Copy leaves the translated ones out.
 			{ "gear copy", new[]
@@ -153,15 +152,12 @@ namespace Chummer.GoldenMaster.Tests
 				foreach (QualitySource source in Enum.GetValues(typeof(QualitySource)))
 				{
 					TreeNode node = new TreeNode();
-					List<Weapon> weapons = new List<Weapon>();
-					List<TreeNode> weaponNodes = new List<TreeNode>();
-					Quality quality = CreateBaseline.NewQuality(xml, character, source, node, weapons, weaponNodes);
+					Quality quality = CreateBaseline.NewQuality(xml, character, source, node, new List<Weapon>());
 					TreeNode loaded = Leaf(quality.DisplayName, quality.InternalId);
 					if (quality.OriginSource == QualitySource.Metatype
 						|| quality.OriginSource == QualitySource.MetatypeRemovable)
 						loaded.ForeColor = SystemColors.GrayText;
 					compare(node, loaded);
-					CompareWeapons(weapons, weaponNodes, character, compare);
 				}
 			}),
 		};
@@ -169,9 +165,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void Gear(XmlNode xml, Character character, bool copy, Action<TreeNode, TreeNode> compare)
 		{
 			TreeNode node = new TreeNode();
-			List<Weapon> weapons = new List<Weapon>();
-			List<TreeNode> weaponNodes = new List<TreeNode>();
-			Gear gear = CreateBaseline.NewGear(xml, character, node, weapons, weaponNodes);
+			Gear gear = CreateBaseline.NewGear(xml, character, node, new List<Weapon>());
 			if (copy && gear.InternalId != Guid.Empty.ToString())
 			{
 				foreach (Gear part in new[] { gear }.Concat(gear.Children))
@@ -184,23 +178,13 @@ namespace Chummer.GoldenMaster.Tests
 			TreeNode root = new TreeNode();
 			new FormFunctions(character).BuildGearTree(parent, root, Menu("gear"));
 			compare(node, root.Nodes[0]);
-			if (!copy)
-				CompareWeapons(weapons, weaponNodes, character, compare);
 		}
 
 		private static Gear Copy(Gear original, Character character, TreeNode node)
 		{
 			Gear copy = (Gear)Activator.CreateInstance(original.GetType(), character);
-			copy.Copy(original, node, new List<Weapon>(), new List<TreeNode>());
+			copy.Copy(original, node);
 			return copy;
-		}
-
-		private static void CompareWeapons(List<Weapon> weapons, List<TreeNode> nodes, Character character,
-			Action<TreeNode, TreeNode> compare)
-		{
-			Assert.Equal(weapons.Count, nodes.Count);
-			for (int i = 0; i < weapons.Count; i++)
-				compare(nodes[i], Loaded(WeaponTree(character, weapons[i])));
 		}
 
 		private static TreeNode Loaded(TreeView tree)

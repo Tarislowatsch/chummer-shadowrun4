@@ -489,7 +489,7 @@ namespace Chummer.GoldenMaster.Tests
 			return NewTree("root", "Locker");
 		}
 
-		private static TreeView NewTree(params string[] groups)
+		internal static TreeView NewTree(params string[] groups)
 		{
 			TreeView tree = new TreeView();
 			tree.Nodes.AddRange(groups.Select(group => NewGroup(group)).ToArray());

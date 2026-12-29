@@ -136,8 +136,7 @@ namespace Chummer.GoldenMaster.Tests
 			dialog, () => EquipmentForm.SetMarkupAndFree(dialog, choice.Markup, choice.Free));
 		// No limb in it: a side to choose would ask after the purchase.
 		private static readonly Picker Signifier = (dialog, choice) => PickSuite(dialog, Suite);
-		private static readonly Picker Percent = (dialog, choice) => FormHost.Confirm<frmSelectNumber>(
-			dialog, () => FormHost.ControlField<NumericUpDown>(dialog, "nudNumber").Value = RetrofitPercent);
+		private static readonly Picker Percent = (dialog, choice) => EquipmentForm.EnterNumber(dialog, RetrofitPercent);
 
 		private static readonly Step[] None = { };
 		private static readonly Step[] Armor = { Buy("cmdAddArmor_Click", ArmorJacket) };

@@ -537,7 +537,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Gear focus = new Gear(character);
 			focus.Create(Data("gear.xml", "/chummer/gears/gear", "Power Focus"), character,
-				new TreeNode(), force, new List<Weapon>(), new List<TreeNode>(), "", false, false, false);
+				new TreeNode(), force, new List<Weapon>(), "", false, false, false);
 			character.Gear.Add(focus);
 			return focus;
 		}
@@ -552,7 +552,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Quality quality = new Quality(character);
 			quality.Create(Data("qualities.xml", "/chummer/qualities/quality", name), character, source,
-				new TreeNode(), new List<Weapon>(), new List<TreeNode>(), text);
+				new TreeNode(), new List<Weapon>(), text);
 			character.Qualities.Add(quality);
 			return quality;
 		}

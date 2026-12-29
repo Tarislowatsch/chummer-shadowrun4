@@ -142,7 +142,7 @@ namespace Chummer
 
 					List<Weapon> lstWeapons = new List<Weapon>();
 
-					objGear.Create(objXmlGear, _objCharacter, new TreeNode(), intRating, lstWeapons, new List<TreeNode>(), strForceValue, false, false, !blnSkipCost);
+					objGear.Create(objXmlGear, _objCharacter, new TreeNode(), intRating, lstWeapons, strForceValue, false, false, !blnSkipCost);
 					objGear.Capacity = "[0]";
 					objGear.ArmorCapacity = "[0]";
 					objGear.Cost = "0";

@@ -173,7 +173,7 @@ namespace Chummer.GoldenMaster.Tests
 					Pick(form, "treSpells", id);
 					FormHost.Click(form, "cmdQuickenSpell_Click");
 				},
-				Choose = dialog => FormHost.Confirm<frmSelectNumber>(dialog, () => ((frmSelectNumber)dialog).SelectedValue = 7),
+				Choose = dialog => EquipmentForm.EnterNumber(dialog, 7),
 				Choice = new[] { "Title_SelectNumber" },
 				Question = Text("Message_ConfirmKarmaExpenseQuickeningMetamagic", 7, "Manabolt"),
 				Reason = Title("String_ExpenseQuickenMetamagic") + " Manabolt",

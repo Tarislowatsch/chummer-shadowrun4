@@ -679,14 +679,10 @@ namespace Chummer
 		/// <param name="frmPickArmorMod">Dialog the user has closed.</param>
 		/// <param name="treArmor">TreeView that holds the list of Armor.</param>
 		/// <param name="cmsArmorMod">ContextMenuStrip for the Armor Mod Node.</param>
-		/// <param name="objWeaponsNode">Node to append the Nodes of new Weapons to.</param>
-		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
-		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
-		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
-		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		/// <param name="objWeaponTree">Weapon list to append the Nodes of new Weapons to.</param>
 		/// <param name="actAdded">Updates the form after the Armor Mod was added.</param>
 		/// <returns>Whether the user wants to pick another one.</returns>
-		public bool AddArmorMod(EquipmentAdder objAdder, Armor objArmor, frmSelectArmorMod frmPickArmorMod, TreeView treArmor, ContextMenuStrip cmsArmorMod, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear, Action actAdded)
+		public bool AddArmorMod(EquipmentAdder objAdder, Armor objArmor, frmSelectArmorMod frmPickArmorMod, TreeView treArmor, ContextMenuStrip cmsArmorMod, FormWeaponTree objWeaponTree, Action actAdded)
 		{
 			if (frmPickArmorMod.DialogResult == DialogResult.Cancel)
 				return false;
@@ -695,7 +691,7 @@ namespace Chummer
 			if (!ShowRefusal(objAddition.Refusal))
 			{
 				treArmor.SelectedNode = CreateArmorModTreeNode(objAddition.Item, treArmor.SelectedNode, cmsArmorMod);
-				ShowWeapons(objAddition.Weapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+				ShowWeapons(objAddition.Weapons, objWeaponTree);
 				actAdded();
 			}
 			return AsksAgain(frmPickArmorMod.AddAgain, objAddition.Refusal);
@@ -735,14 +731,10 @@ namespace Chummer
 		/// <param name="cmsCyberware">ContextMenuStrip for Cyberware Nodes.</param>
 		/// <param name="cmsBioware">ContextMenuStrip for Bioware Nodes.</param>
 		/// <param name="cmsCyberwareGear">ContextMenuStrip for Gear Nodes.</param>
-		/// <param name="objWeaponsNode">Node to append the Nodes of new Weapons to.</param>
-		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
-		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
-		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
-		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		/// <param name="objWeaponTree">Weapon list to append the Nodes of new Weapons to.</param>
 		/// <param name="actAdded">Updates the form after the Cyberware was added.</param>
 		/// <returns>Whether the user wants to pick another one.</returns>
-		public bool PickCyberware(IWin32Window frmOwner, EquipmentAdder objAdder, Improvement.ImprovementSource objSource, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear, Action actAdded)
+		public bool PickCyberware(IWin32Window frmOwner, EquipmentAdder objAdder, Improvement.ImprovementSource objSource, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear, FormWeaponTree objWeaponTree, Action actAdded)
 		{
 			Cyberware objHolder = SelectedCyberware(treCyberware);
 			if (objHolder != null && ShowRefusal(objAdder.RefusalForPlugin(objHolder)))
@@ -762,7 +754,7 @@ namespace Chummer
 				TreeNode objNode = objHolder == null
 					? ShowCyberware(objAddition.Item, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear)
 					: ShowCyberware(objAddition.Item, treCyberware.SelectedNode, cmsCyberware, cmsBioware, cmsCyberwareGear);
-				ShowWeapons(objAddition.Weapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+				ShowWeapons(objAddition.Weapons, objWeaponTree);
 				SortTree(treCyberware);
 				treCyberware.SelectedNode = objNode;
 				actAdded();
@@ -859,19 +851,15 @@ namespace Chummer
 		/// <param name="cmsCyberware">ContextMenuStrip for Cyberware Nodes.</param>
 		/// <param name="cmsBioware">ContextMenuStrip for Bioware Nodes.</param>
 		/// <param name="cmsCyberwareGear">ContextMenuStrip for Gear Nodes.</param>
-		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
-		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
-		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
-		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
-		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		/// <param name="objWeaponTree">Weapon list to append the Nodes of new Weapons to.</param>
 		/// <returns>The pieces of the Suite.</returns>
-		public IReadOnlyList<Cyberware> AddSuite(EquipmentAdder objAdder, string strSuite, Improvement.ImprovementSource objSource, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		public IReadOnlyList<Cyberware> AddSuite(EquipmentAdder objAdder, string strSuite, Improvement.ImprovementSource objSource, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear, FormWeaponTree objWeaponTree)
 		{
 			List<Weapon> lstWeapons = new List<Weapon>();
 			IReadOnlyList<Cyberware> lstPieces = objAdder.AddSuite(strSuite, objSource, lstWeapons);
 			foreach (Cyberware objPiece in lstPieces)
 				ShowCyberware(objPiece, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
-			ShowWeapons(lstWeapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			ShowWeapons(lstWeapons, objWeaponTree);
 			return lstPieces;
 		}
 
@@ -899,15 +887,16 @@ namespace Chummer
 		/// Give the character the Weapons that came with an item, and show them.
 		/// </summary>
 		/// <param name="lstWeapons">Weapons the item created.</param>
-		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
-		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
-		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
-		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
-		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
-		public void AddWeapons(IReadOnlyCollection<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		/// <param name="objWeaponTree">Weapon list to append the Nodes of new Weapons to.</param>
+		public void AddWeapons(IReadOnlyCollection<Weapon> lstWeapons, FormWeaponTree objWeaponTree)
 		{
 			_objCharacter.Weapons.AddRange(lstWeapons);
-			ShowWeapons(lstWeapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			ShowWeapons(lstWeapons, objWeaponTree);
+		}
+
+		private void ShowWeapons(IEnumerable<Weapon> lstWeapons, FormWeaponTree objWeaponTree)
+		{
+			ShowWeapons(lstWeapons, objWeaponTree.Root, objWeaponTree.WeaponMenu, objWeaponTree.ModMenu, objWeaponTree.AccessoryMenu, objWeaponTree.AccessoryGearMenu);
 		}
 
 		/// <summary>
@@ -919,7 +908,7 @@ namespace Chummer
 		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
 		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
 		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
-		public void ShowWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		private void ShowWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
 		{
 			foreach (Weapon objWeapon in lstWeapons)
 				CreateWeaponTreeNode(objWeapon, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
