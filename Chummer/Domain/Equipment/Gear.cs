@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -64,14 +63,13 @@ namespace Chummer
 		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="intRating">Selected Rating for the Gear.</param>
 		/// <param name="objWeapons">List of Weapons that should be added to the character.</param>
-		/// <param name="objWeaponNodes">List of TreeNodes to represent the added Weapons</param>
 		/// <param name="strForceValue">Value to forcefully select for any ImprovementManager prompts.</param>
 		/// <param name="blnHacked">Whether or not a Matrix Program has been hacked (removing the Copy Protection and Registration plugins).</param>
 		/// <param name="blnInherent">Whether or not a Program is Inherent to an A.I.</param>
 		/// <param name="blnAddImprovements">Whether or not Improvements should be added to the character.</param>
 		/// <param name="blnCreateChildren">Whether or not child Gear should be created.</param>
 		/// <param name="blnAerodynamic">Whether or not Weapons should be created as Aerodynamic.</param>
-		public void Create(XmlNode objXmlGear, Character objCharacter, TreeNode objNode, int intRating, List<Weapon> objWeapons, List<TreeNode> objWeaponNodes, string strForceValue = "", bool blnHacked = false, bool blnInherent = false, bool blnAddImprovements = true, bool blnCreateChildren = true, bool blnAerodynamic = false)
+		public void Create(XmlNode objXmlGear, Character objCharacter, TreeNode objNode, int intRating, List<Weapon> objWeapons, string strForceValue = "", bool blnHacked = false, bool blnInherent = false, bool blnAddImprovements = true, bool blnCreateChildren = true, bool blnAerodynamic = false)
 		{
 			_strName = objXmlGear["name"].InnerText;
 			_strCategory = objXmlGear["category"].InnerText;
@@ -256,20 +254,16 @@ namespace Chummer
 				{
 					XmlNode objXmlWeapon = objXmlWeaponDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objXmlAddWeapon.InnerText + "\" and category = \"Gear\"]");
 
-					TreeNode objGearWeaponNode = new TreeNode();
 					Weapon objGearWeapon = new Weapon(objCharacter);
-					objGearWeapon.Create(objXmlWeapon, objCharacter, objGearWeaponNode, null, null, null);
-					objGearWeaponNode.ForeColor = SystemColors.GrayText;
+					objGearWeapon.Create(objXmlWeapon, objCharacter, new TreeNode(), null, null, null);
 					if (blnAerodynamic)
 					{
 						objGearWeapon.Name += " (" + LanguageManager.Instance.GetString("Checkbox_Aerodynamic") + ")";
 						objGearWeapon.SetRange("Aerodynamic Grenades");
-						objGearWeaponNode.Text = objGearWeapon.DisplayName;
 						_strName += " (" + LanguageManager.Instance.GetString("Checkbox_Aerodynamic") + ")";
 						objNode.Text = DisplayName;
 					}
 						
-					objWeaponNodes.Add(objGearWeaponNode);
 					objWeapons.Add(objGearWeapon);
 
 					_guiWeaponID = Guid.Parse(objGearWeapon.InternalId);
@@ -345,7 +339,7 @@ namespace Chummer
 					{
 						Gear objPlugin1 = new Gear(_objCharacter);
 						TreeNode objPlugin1Node = new TreeNode();
-						objPlugin1.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Copy Protection\"]"), objCharacter, objPlugin1Node, _intRating, null, null);
+						objPlugin1.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Copy Protection\"]"), objCharacter, objPlugin1Node, _intRating, null);
 						if (_intRating == 0)
 							objPlugin1.Rating = 1;
 						objPlugin1.Avail = "0";
@@ -363,7 +357,7 @@ namespace Chummer
 					{
 						Gear objPlugin2 = new Gear(_objCharacter);
 						TreeNode objPlugin2Node = new TreeNode();
-						objPlugin2.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Registration\"]"), objCharacter, objPlugin2Node, 0, null, null);
+						objPlugin2.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Registration\"]"), objCharacter, objPlugin2Node, 0, null);
 						objPlugin2.Avail = "0";
 						objPlugin2.Cost = "0";
 						objPlugin2.Cost3 = "0";
@@ -380,7 +374,7 @@ namespace Chummer
 					{
 						Gear objPlugin3 = new Gear(_objCharacter);
 						TreeNode objPlugin3Node = new TreeNode();
-						objPlugin3.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Ergonomic\"]"), objCharacter, objPlugin3Node, 0, null, null);
+						objPlugin3.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Ergonomic\"]"), objCharacter, objPlugin3Node, 0, null);
 						objPlugin3.Avail = "0";
 						objPlugin3.Cost = "0";
 						objPlugin3.Cost3 = "0";
@@ -393,7 +387,7 @@ namespace Chummer
 
 						Gear objPlugin4 = new Gear(_objCharacter);
 						TreeNode objPlugin4Node = new TreeNode();
-						objPlugin4.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Optimization\" and category = \"Program Options\"]"), objCharacter, objPlugin4Node, _intRating, null, null);
+						objPlugin4.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Optimization\" and category = \"Program Options\"]"), objCharacter, objPlugin4Node, _intRating, null);
 						if (_intRating == 0)
 							objPlugin4.Rating = 1;
 						objPlugin4.Avail = "0";
@@ -469,8 +463,7 @@ namespace Chummer
 					Gear objChild = new Gear(_objCharacter);
 					TreeNode objChildNode = new TreeNode();
 					List<Weapon> lstChildWeapons = new List<Weapon>();
-					List<TreeNode> lstChildWeaponNodes = new List<TreeNode>();
-					objChild.Create(objXmlGearNode, objCharacter, objChildNode, intChildRating, lstChildWeapons, lstChildWeaponNodes, strChildForceValue, blnHacked);
+					objChild.Create(objXmlGearNode, objCharacter, objChildNode, intChildRating, lstChildWeapons, strChildForceValue, blnHacked);
 					objChild.Quantity = intChildQty;
 					objChild.Cost = "0";
 					objChild.Cost3 = "0";
@@ -498,9 +491,7 @@ namespace Chummer
 		/// </summary>
 		/// <param name="objGear">Gear object to copy.</param>
 		/// <param name="objNode">TreeNode for the copied item.</param>
-		/// <param name="objWeapons">List of Weapons created by the copied item.</param>
-		/// <param name="objWeaponNodes">List of TreeNodes for the Weapons created by the copied item.</param>
-		public void Copy(Gear objGear, TreeNode objNode, List<Weapon> objWeapons, List<TreeNode> objWeaponNodes)
+		public void Copy(Gear objGear, TreeNode objNode)
 		{
 			_strName = objGear.Name;
 			_strCategory = objGear.Category;
@@ -548,17 +539,17 @@ namespace Chummer
 				if (objGearChild.GetType() == typeof(Commlink))
 				{
 					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objCommlink.Copy(objGearChild, objChildNode);
 					objChild = objCommlink;
 				}
 				else if (objGearChild.GetType() == typeof(OperatingSystem))
 				{
 					OperatingSystem objOS = new OperatingSystem(_objCharacter);
-					objOS.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objOS.Copy(objGearChild, objChildNode);
 					objChild = objOS;
 				}
 				else
-					objChild.Copy(objGearChild, objChildNode, objWeapons, objWeaponNodes);
+					objChild.Copy(objGearChild, objChildNode);
 				_objChildren.Add(objChild);
 
 				objNode.Nodes.Add(objChildNode);

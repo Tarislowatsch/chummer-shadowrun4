@@ -5297,10 +5297,9 @@ namespace Chummer
 
 			TreeNode objNode = new TreeNode();
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			Quality objQuality = new Quality(_objCharacter);
 
-			objQuality.Create(objXmlQuality, _objCharacter, QualitySource.Selected, objNode, objWeapons, objWeaponNodes);
+			objQuality.Create(objXmlQuality, _objCharacter, QualitySource.Selected, objNode, objWeapons);
 			objNode.ContextMenuStrip = cmsQuality;
 			if (objQuality.InternalId == Guid.Empty.ToString())
 				return;
@@ -5413,16 +5412,7 @@ namespace Chummer
 				_objCharacter.Qualities.Add(objQuality);
 
 				// Add any created Weapons to the character.
-				foreach (Weapon objWeapon in objWeapons)
-					_objCharacter.Weapons.Add(objWeapon);
-
-				// Create the Weapon Node if one exists.
-				foreach (TreeNode objWeaponNode in objWeaponNodes)
-				{
-					objWeaponNode.ContextMenuStrip = cmsWeapon;
-					treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-					treWeapons.Nodes[0].Expand();
-				}
+				AddWeapons(objWeapons);
 
 				// Add any additional Qualities that are forced on the character.
 				if (objXmlQuality.SelectNodes("addqualities/addquality").Count > 0)
@@ -5449,9 +5439,8 @@ namespace Chummer
 						{
 							TreeNode objAddQualityNode = new TreeNode();
 							List<Weapon> objAddWeapons = new List<Weapon>();
-							List<TreeNode> objAddWeaponNodes = new List<TreeNode>();
 							Quality objAddQuality = new Quality(_objCharacter);
-							objAddQuality.Create(objXmlSelectedQuality, _objCharacter, QualitySource.Selected, objAddQualityNode, objWeapons, objWeaponNodes, strForceValue);
+							objAddQuality.Create(objXmlSelectedQuality, _objCharacter, QualitySource.Selected, objAddQualityNode, objAddWeapons, strForceValue);
 
 							if (objAddQuality.Type == QualityType.Positive)
 							{
@@ -5466,16 +5455,7 @@ namespace Chummer
 							_objCharacter.Qualities.Add(objAddQuality);
 
 							// Add any created Weapons to the character.
-							foreach (Weapon objWeapon in objAddWeapons)
-								_objCharacter.Weapons.Add(objWeapon);
-
-							// Create the Weapon Node if one exists.
-							foreach (TreeNode objWeaponNode in objAddWeaponNodes)
-							{
-								objWeaponNode.ContextMenuStrip = cmsWeapon;
-								treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-								treWeapons.Nodes[0].Expand();
-							}
+							AddWeapons(objAddWeapons);
 						}
 					}
 				}
@@ -5549,9 +5529,8 @@ namespace Chummer
 
 				TreeNode objEmptyNode = new TreeNode();
 				List<Weapon> objWeapons = new List<Weapon>();
-				List<TreeNode> objWeaponNodes = new List<TreeNode>();
 				Quality objReplaceQuality = new Quality(_objCharacter);
-				objReplaceQuality.Create(objXmlMetatypeQuality, _objCharacter, QualitySource.Selected, objEmptyNode, objWeapons, objWeaponNodes);
+				objReplaceQuality.Create(objXmlMetatypeQuality, _objCharacter, QualitySource.Selected, objEmptyNode, objWeapons);
 				objReplaceQuality.BP *= -1;
 				// If a Negative Quality is being bought off, the replacement one is Positive.
 				if (objQuality.Type == QualityType.Positive)
@@ -6715,7 +6694,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			TreeNode objNode = new TreeNode();
 			Gear objGear = new Gear(_objCharacter);
 
@@ -6739,7 +6717,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
+					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
 					objNewGear.Quantity = frmPickGear.SelectedQty;
 
 					objGear = objNewGear;
@@ -6880,7 +6858,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			TreeNode objNode = new TreeNode();
 			Gear objGear = new Gear(_objCharacter);
 
@@ -6906,7 +6883,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
+					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
 					objNewGear.Quantity = frmPickGear.SelectedQty;
 					objNode.Text = objNewGear.DisplayName;
 
@@ -8513,7 +8490,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			Gear objNewGear = new Gear(_objCharacter);
 			switch (frmPickGear.SelectedCategory)
 			{
@@ -8557,7 +8533,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
+					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
 					objGear.Quantity = frmPickGear.SelectedQty;
 					try
 					{
@@ -8589,15 +8565,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			foreach (Weapon objWeapon in objWeapons)
-				_objCharacter.Weapons.Add(objWeapon);
-
-			foreach (TreeNode objWeaponNode in objWeaponNodes)
-			{
-				objWeaponNode.ContextMenuStrip = cmsWeapon;
-				treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-				treWeapons.Nodes[0].Expand();
-			}
+			AddWeapons(objWeapons);
 
 			objCyberware.Gear.Add(objNewGear);
 
@@ -8678,7 +8646,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			TreeNode objNode = new TreeNode();
 			Gear objGear = new Gear(_objCharacter);
 
@@ -8704,7 +8671,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
+					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
 					objNewGear.Quantity = frmPickGear.SelectedQty;
 					objNode.Text = objNewGear.DisplayName;
 
@@ -8772,7 +8739,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			Gear objNewGear = new Gear(_objCharacter);
 			switch (frmPickGear.SelectedCategory)
 			{
@@ -8816,7 +8782,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
+					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
 					objGear.Quantity = frmPickGear.SelectedQty;
 					try
 					{
@@ -8848,15 +8814,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			foreach (Weapon objWeapon in objWeapons)
-				_objCharacter.Weapons.Add(objWeapon);
-
-			foreach (TreeNode objWeaponNode in objWeaponNodes)
-			{
-				objWeaponNode.ContextMenuStrip = cmsWeapon;
-				treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-				treWeapons.Nodes[0].Expand();
-			}
+			AddWeapons(objWeapons);
 
 			objAccessory.Gear.Add(objNewGear);
 
@@ -8919,7 +8877,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			TreeNode objNode = new TreeNode();
 			Gear objGear = new Gear(_objCharacter);
 
@@ -8945,7 +8902,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
+					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
 					objNewGear.Quantity = frmPickGear.SelectedQty;
 					objNode.Text = objNewGear.DisplayName;
 
@@ -9147,7 +9104,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			TreeNode objNode = new TreeNode();
 			Gear objGear = new Gear(_objCharacter);
 
@@ -9173,7 +9129,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
+					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
 					objNewGear.Quantity = frmPickGear.SelectedQty;
 					objNode.Text = objNewGear.DisplayName;
 
@@ -9240,7 +9196,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			Gear objNewGear = new Gear(_objCharacter);
 			switch (frmPickGear.SelectedCategory)
 			{
@@ -9284,7 +9239,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
+					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
 					objGear.Quantity = frmPickGear.SelectedQty;
 					try
 					{
@@ -13517,6 +13472,14 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Give the character the Weapons that came with an item, and show them.
+		/// </summary>
+		private void AddWeapons(List<Weapon> lstWeapons)
+		{
+			_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+		}
+
+		/// <summary>
 		/// Open the Select Cyberware window and handle adding to the Tree and Character.
 		/// </summary>
 		private bool PickCyberware(Improvement.ImprovementSource objSource = Improvement.ImprovementSource.Cyberware)
@@ -13608,7 +13571,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			Gear objNewGear = new Gear(_objCharacter);
 			switch (frmPickGear.SelectedCategory)
 			{
@@ -13656,7 +13618,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
+					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
 					objGear.Quantity = frmPickGear.SelectedQty;
 					try
 					{
@@ -13688,15 +13650,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			foreach (Weapon objWeapon in objWeapons)
-				_objCharacter.Weapons.Add(objWeapon);
-
-			foreach (TreeNode objWeaponNode in objWeaponNodes)
-			{
-				objWeaponNode.ContextMenuStrip = cmsWeapon;
-				treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-				treWeapons.Nodes[0].Expand();
-			}
+			AddWeapons(objWeapons);
 
 			objNewGear.Parent = objSelectedGear;
 			if (blnNullParent)
@@ -13838,7 +13792,6 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			Gear objNewGear = new Gear(_objCharacter);
 			switch (frmPickGear.SelectedCategory)
 			{
@@ -13876,7 +13829,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, objWeaponNodes, "", frmPickGear.Hacked, false, true, true, frmPickGear.Aerodynamic);
+					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, false, true, true, frmPickGear.Aerodynamic);
 					objGear.Quantity = frmPickGear.SelectedQty;
 					try
 					{
@@ -13909,15 +13862,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			foreach (Weapon objWeapon in objWeapons)
-				_objCharacter.Weapons.Add(objWeapon);
-
-			foreach (TreeNode objWeaponNode in objWeaponNodes)
-			{
-				objWeaponNode.ContextMenuStrip = cmsWeapon;
-				treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-				treWeapons.Nodes[0].Expand();
-			}
+			AddWeapons(objWeapons);
 
 			// If this is Ammunition, see if the character already has it on them.
 			Gear objStackWith = null;
@@ -15190,14 +15135,13 @@ namespace Chummer
 
 					TreeNode objNode = new TreeNode();
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
 					Quality objQuality = new Quality(_objCharacter);
 					string strForceValue = "";
 
 					if (objXmlQuality.Attributes["select"] != null)
 						strForceValue = objXmlQuality.Attributes["select"].InnerText;
 
-					objQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objNode, objWeapons, strForceValue);
 					objQuality.KeepWithoutChoice(objNode);
 					_objCharacter.Qualities.Add(objQuality);
 
@@ -15205,16 +15149,7 @@ namespace Chummer
 					treQualities.Nodes[0].Expand();
 
 					// Add any created Weapons to the character.
-					foreach (Weapon objWeapon in objWeapons)
-						_objCharacter.Weapons.Add(objWeapon);
-
-					// Create the Weapon Node if one exists.
-					foreach (TreeNode objWeaponNode in objWeaponNodes)
-					{
-						objWeaponNode.ContextMenuStrip = cmsWeapon;
-						treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-						treWeapons.Nodes[0].Expand();
-					}
+					AddWeapons(objWeapons);
 				}
 
 				// Negative Qualities.
@@ -15224,14 +15159,13 @@ namespace Chummer
 
 					TreeNode objNode = new TreeNode();
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
 					Quality objQuality = new Quality(_objCharacter);
 					string strForceValue = "";
 
 					if (objXmlQuality.Attributes["select"] != null)
 						strForceValue = objXmlQuality.Attributes["select"].InnerText;
 
-					objQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objNode, objWeapons, objWeaponNodes, strForceValue);
+					objQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objNode, objWeapons, strForceValue);
 					objQuality.KeepWithoutChoice(objNode);
 					_objCharacter.Qualities.Add(objQuality);
 
@@ -15239,16 +15173,7 @@ namespace Chummer
 					treQualities.Nodes[1].Expand();
 
 					// Add any created Weapons to the character.
-					foreach (Weapon objWeapon in objWeapons)
-						_objCharacter.Weapons.Add(objWeapon);
-
-					// Create the Weapon Node if one exists.
-					foreach (TreeNode objWeaponNode in objWeaponNodes)
-					{
-						objWeaponNode.ContextMenuStrip = cmsWeapon;
-						treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-						treWeapons.Nodes[0].Expand();
-					}
+					AddWeapons(objWeapons);
 				}
 			}
 
@@ -15765,7 +15690,7 @@ namespace Chummer
 							objArmor.ArmorMods.Add(objMod);
 
 							// Add any Weapons created by the Mod.
-							_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+							AddWeapons(lstWeapons);
 						}
 					}
 
@@ -15922,7 +15847,7 @@ namespace Chummer
 						AddPACKSGear(objXmlGearDocument, objXmlGear, objNode, objCyberware, cmsCyberwareGear, blnCreateChildren);
 
 					// Add any Weapons created by the Gear.
-					_objFunctions.AddWeapons(objWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+					AddWeapons(objWeapons);
 
 					Application.DoEvents();
 				}
@@ -15961,7 +15886,7 @@ namespace Chummer
 					_objFunctions.ShowCyberware(objCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
 
 					// Add any Weapons created by the Gear.
-					_objFunctions.AddWeapons(objWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+					AddWeapons(objWeapons);
 					
 					Application.DoEvents();
 				}
@@ -16055,7 +15980,6 @@ namespace Chummer
 						foreach (XmlNode objXmlGear in objXmlVehicle.SelectNodes("gears/gear"))
 						{
 							List<Weapon> objWeapons = new List<Weapon>();
-							List<TreeNode> objWeaponNodes = new List<TreeNode>();
 							TreeNode objGearNode = new TreeNode();
 							Gear objGear = new Gear(_objCharacter);
 							int intQty = 1;
@@ -16070,7 +15994,7 @@ namespace Chummer
 								intQty = Convert.ToInt32(objXmlGear["qty"].InnerText);
 
 							XmlNode objXmlGearNode = objXmlGearDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlGear["name"].InnerText + "\"]");
-							objGear.Create(objXmlGearNode, _objCharacter, objGearNode, intRating, objWeapons, objWeaponNodes, strForceValue, false, false, false, blnCreateChildren, false);
+							objGear.Create(objXmlGearNode, _objCharacter, objGearNode, intRating, objWeapons, strForceValue, false, false, false, blnCreateChildren, false);
 							objGear.KeepWithoutChoice(objGearNode);
 							objGear.Quantity = intQty;
 							objGearNode.Text = objGear.DisplayName;
@@ -17431,7 +17355,6 @@ namespace Chummer
 				objXmlGearNode = objXmlGearDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlGear["name"].InnerText + "\"]");
 
 			List<Weapon> objWeapons = new List<Weapon>();
-			List<TreeNode> objWeaponNodes = new List<TreeNode>();
 			TreeNode objNode = new TreeNode();
 			string strForceValue = "";
 			if (objXmlGear["name"].Attributes["select"] != null)
@@ -17456,7 +17379,7 @@ namespace Chummer
 					break;
 				default:
 					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGearNode, _objCharacter, objNode, intRating, objWeapons, objWeaponNodes, strForceValue, false, false, true, blnCreateChildren);
+					objGear.Create(objXmlGearNode, _objCharacter, objNode, intRating, objWeapons, strForceValue, false, false, true, blnCreateChildren);
 					objGear.Quantity = intQty;
 					objNode.Text = objGear.DisplayName;
 					objNewGear = objGear;
@@ -17494,15 +17417,7 @@ namespace Chummer
 			objNode.Text = objNewGear.DisplayName;
 
 			// Add any Weapons created by the Gear.
-			foreach (Weapon objWeapon in objWeapons)
-				_objCharacter.Weapons.Add(objWeapon);
-
-			foreach (TreeNode objWeaponNode in objWeaponNodes)
-			{
-				objWeaponNode.ContextMenuStrip = cmsWeapon;
-				treWeapons.Nodes[0].Nodes.Add(objWeaponNode);
-				treWeapons.Nodes[0].Expand();
-			}
+			AddWeapons(objWeapons);
 
 		}
 

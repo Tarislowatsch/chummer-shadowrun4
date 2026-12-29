@@ -13,7 +13,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Gear gear = new Gear(character);
 			gear.Create(node, character, treeNode ?? new TreeNode(), 0,
-				new List<Weapon>(), new List<TreeNode>(), forced);
+				new List<Weapon>(), forced);
 			return gear;
 		}
 

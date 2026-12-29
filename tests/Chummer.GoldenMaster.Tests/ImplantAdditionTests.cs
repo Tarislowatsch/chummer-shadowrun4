@@ -435,8 +435,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "plugin, gear selected", new Case { Handler = AddPlugin, Holder = (form, character) =>
 				{
 					Implant(form, character, "Headware", "Commlink", null);
-					Buy(form, "tsCyberwareAddGear_Click", dialog => FormHost.Confirm<frmSelectGear>(dialog,
-						() => EquipmentForm.Pick(dialog, "lstGear", "Commlink", "Meta Link", 0, true)));
+					Buy(form, "tsCyberwareAddGear_Click", dialog => EquipmentForm.PickGear(dialog, "Commlink", "Meta Link", true));
 					KarmaUndoTests.Pick(form, "treCyberware", character.Cyberware.Last().Gear.Single().InternalId);
 				} } },
 			{ "vehicle", new Case { Handler = AddToVehicle, Category = "Bodyware", Item = "Retractable Climbing Claws", Holder = DroneArm } },

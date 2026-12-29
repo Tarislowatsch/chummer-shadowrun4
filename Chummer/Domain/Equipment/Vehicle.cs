@@ -161,8 +161,7 @@ namespace Chummer
 						strForceValue = "";
 
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
-					objGear.Create(objXmlGaer, _objCharacter, objGearNode, intRating, objWeapons, objWeaponNodes, strForceValue);
+					objGear.Create(objXmlGaer, _objCharacter, objGearNode, intRating, objWeapons, strForceValue);
 					objGear.Cost = "0";
 					objGear.Quantity = intQty;
 					objGear.MaxRating = objGear.Rating;

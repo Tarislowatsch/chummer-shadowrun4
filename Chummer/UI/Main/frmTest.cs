@@ -451,8 +451,7 @@ namespace Chummer
 					TreeNode objTempNode = new TreeNode();
 					Gear objTemp = new Gear(objCharacter);
 					List<Weapon> lstWeapons = new List<Weapon>();
-					List<TreeNode> lstNodes = new List<TreeNode>();
-					objTemp.Create(objXmlGear, objCharacter, objTempNode, 1, lstWeapons, lstNodes, "Blades");
+					objTemp.Create(objXmlGear, objCharacter, objTempNode, 1, lstWeapons, "Blades");
 					try
 					{
 						int objValue = objTemp.TotalCost;
@@ -614,9 +613,8 @@ namespace Chummer
 				{
 					TreeNode objTempNode = new TreeNode();
 					List<Weapon> objWeapons = new List<Weapon>();
-					List<TreeNode> objWeaponNodes = new List<TreeNode>();
 					Quality objTemp = new Quality(objCharacter);
-					objTemp.Create(objXmlGear, objCharacter, QualitySource.Selected, objTempNode, objWeapons, objWeaponNodes);
+					objTemp.Create(objXmlGear, objCharacter, QualitySource.Selected, objTempNode, objWeapons);
 				}
 				catch
 				{
@@ -734,7 +732,6 @@ namespace Chummer
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
 						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
-						List<TreeNode> objWeaponNodes = new List<TreeNode>();
 						Quality objQuality = new Quality(_objCharacter);
 						string strForceValue = "";
 						if (objXmlQualityItem.Attributes["select"] != null)
@@ -743,7 +740,7 @@ namespace Chummer
 						objSource = QualitySource.Metatype;
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, strForceValue);
 						_objCharacter.Qualities.Add(objQuality);
 					}
 					foreach (XmlNode objXmlQualityItem in objXmlMetatype.SelectNodes("qualities/negative/quality"))
@@ -751,7 +748,6 @@ namespace Chummer
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
 						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
-						List<TreeNode> objWeaponNodes = new List<TreeNode>();
 						Quality objQuality = new Quality(_objCharacter);
 						string strForceValue = "";
 						if (objXmlQualityItem.Attributes["select"] != null)
@@ -760,7 +756,7 @@ namespace Chummer
 						objSource = QualitySource.Metatype;
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, objWeaponNodes, strForceValue);
+						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, strForceValue);
 						_objCharacter.Qualities.Add(objQuality);
 					}
 
@@ -881,8 +877,7 @@ namespace Chummer
 						TreeNode objNode = new TreeNode();
 						Gear objGear = new Gear(_objCharacter);
 						List<Weapon> lstWeapons = new List<Weapon>();
-						List<TreeNode> lstWeaponNodes = new List<TreeNode>();
-						objGear.Create(objXmlGearItem, _objCharacter, objNode, intRating, lstWeapons, lstWeaponNodes, strForceValue);
+						objGear.Create(objXmlGearItem, _objCharacter, objNode, intRating, lstWeapons, strForceValue);
 						objGear.Cost = "0";
 						objGear.Cost3 = "0";
 						objGear.Cost6 = "0";

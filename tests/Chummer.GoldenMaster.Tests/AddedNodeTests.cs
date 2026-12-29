@@ -132,24 +132,14 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Career)]
 		public void AnAddedArmorOrModLooksAsAfterReopening(string fixture)
 		{
-			string category = null, item = null;
-			Action<Form, string, string> addArmor = (form, newCategory, name) =>
-			{
-				category = newCategory;
-				item = name;
-				FormHost.Click(form, "cmdAddArmor_Click");
-			};
-			Action<Form, string> addMod = (form, name) =>
-			{
-				item = name;
-				FormHost.Click(form, "tsAddArmorMod_Click");
-			};
+			Selection wanted = new Selection();
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
-				{ "helmet with mods and gear", form => addArmor(form, "Helmets and Shields", "Bunker Gear Helmet") },
-				{ "armor", form => addArmor(form, "Military Grade Armor", "Light Military Armor") },
-				{ "mod with a weapon", form => addMod(form, "Integrated Weapon: Light Pistol") },
-				{ "mod with a choice", form => addMod(form, "Feywear (Inspired)") },
+				{ "helmet with mods and gear", form =>
+					wanted.Click(form, "cmdAddArmor_Click", "Helmets and Shields", "Bunker Gear Helmet") },
+				{ "armor", form => wanted.Click(form, "cmdAddArmor_Click", "Military Grade Armor", "Light Military Armor") },
+				{ "mod with a weapon", form => wanted.Click(form, "tsAddArmorMod_Click", null, "Integrated Weapon: Light Pistol") },
+				{ "mod with a choice", form => wanted.Click(form, "tsAddArmorMod_Click", null, "Feywear (Inspired)") },
 			};
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{
@@ -161,8 +151,8 @@ namespace Chummer.GoldenMaster.Tests
 			};
 
 			AssertAdded(fixture, pinned, ways, dialog =>
-				EquipmentForm.PickArmor(dialog, category, item, true)
-				|| EquipmentForm.PickArmorMod(dialog, item, true)
+				EquipmentForm.PickArmor(dialog, wanted.Category, wanted.Item, true)
+				|| EquipmentForm.PickArmorMod(dialog, wanted.Item, true)
 				|| KarmaUndoTests.EnterText(dialog));
 		}
 
@@ -171,27 +161,21 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Career)]
 		public void AnAddedImplantLooksAsAfterReopening(string fixture)
 		{
-			string category = null, item = null;
-			Action<Form, string, string, string> add = (form, handler, newCategory, name) =>
-			{
-				category = newCategory;
-				item = name;
-				FormHost.Click(form, handler);
-			};
+			Selection wanted = new Selection();
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
-				{ "eyes with a built-in part", form => add(form, "cmdAddCyberware_Click", "Eyeware", "Cybereyes Basic System") },
-				{ "plugin", form => add(form, "tsCyberwareAddAsPlugin_Click", "Eyeware", "Eye Laser Designator") },
-				{ "implant with a weapon", form => add(form, "cmdAddCyberware_Click", "Bodyware", "Bone Lacing (Aluminum)") },
-				{ "implant with a choice", form => add(form, "cmdAddCyberware_Click", "Cyberlimb", "Obvious Full Arm") },
-				{ "bioware", form => add(form, "cmdAddBioware_Click", "Basic", "Orthoskin") },
+				{ "eyes with a built-in part", form => wanted.Click(form, "cmdAddCyberware_Click", "Eyeware", "Cybereyes Basic System") },
+				{ "plugin", form => wanted.Click(form, "tsCyberwareAddAsPlugin_Click", "Eyeware", "Eye Laser Designator") },
+				{ "implant with a weapon", form => wanted.Click(form, "cmdAddCyberware_Click", "Bodyware", "Bone Lacing (Aluminum)") },
+				{ "implant with a choice", form => wanted.Click(form, "cmdAddCyberware_Click", "Cyberlimb", "Obvious Full Arm") },
+				{ "bioware", form => wanted.Click(form, "cmdAddBioware_Click", "Basic", "Orthoskin") },
 				{ "suite", form => FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click") },
 				{ "drone", form => FormHost.Click(form, "cmdAddVehicle_Click") },
 				{ "weapon in its arm", form =>
 				{
 					KarmaUndoTests.Pick(form, "treVehicles", KarmaUndoTests.Of(form).Vehicles.Last().Mods
 						.First(mod => mod.Name == "Mechanical Arm").InternalId);
-					add(form, "tsVehicleAddCyberware_Click", "Cyberweapon", "Spur");
+					wanted.Click(form, "tsVehicleAddCyberware_Click", "Cyberweapon", "Spur");
 				} },
 			};
 			Dictionary<string, string> pinned = new Dictionary<string, string>
@@ -211,10 +195,73 @@ namespace Chummer.GoldenMaster.Tests
 			};
 
 			AssertAdded(fixture, pinned, ways, dialog =>
-				EquipmentForm.PickCyberware(dialog, category, item, true)
+				EquipmentForm.PickCyberware(dialog, wanted.Category, wanted.Item, true)
 				|| EquipmentForm.PickDrone(dialog)
 				|| NuyenPurchaseTests.PickSuite(dialog, "Urban Kshatriya Alpha")
 				|| EquipmentForm.AcceptSide(dialog), "treCyberware", "treVehicles");
+		}
+
+		// - no shipped quality brings another one that has a weapon
+		// - no shipped gear for an accessory has one either
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AWeaponFromGearOrAQualityLooksAsAfterReopening(string fixture)
+		{
+			Selection wanted = new Selection();
+			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
+			{
+				{ "grenade", form => wanted.Click(form, "cmdAddGear_Click", "Ammunition", "Grenade: Fragmentation") },
+				{ "gear with a modded weapon", form => wanted.Click(form, "cmdAddGear_Click", "B&E Gear", "Monofilament Chainsaw") },
+				{ "quality", form => wanted.Click(form, "cmdAddQuality_Click", "Positive", "Fangs") },
+				{ "forced quality", form => wanted.Click(form, "cmdAddQuality_Click", "Positive", "Probe Beak") },
+				{ "gear in an accessory", form =>
+				{
+					wanted.Click(form, "cmdAddWeapon_Click", "Heavy Pistols", "Ares Predator IV");
+					KarmaUndoTests.Pick(form, "treWeapons", KarmaUndoTests.Of(form).Weapons.Last().InternalId);
+					wanted.Click(form, "tsWeaponAddAccessory_Click", null, "Smartgun System, External");
+					KarmaUndoTests.Pick(form, "treWeapons",
+						KarmaUndoTests.Of(form).Weapons.Last().WeaponAccessories.Last().InternalId);
+					wanted.Click(form, "tsWeaponAccessoryAddGear_Click", "Vision Enhancements", "Probe Scope");
+				} },
+			};
+			Dictionary<string, string> pinned = new Dictionary<string, string>
+			{
+				{ "grenade", "Grenade: Fragmentation" },
+				{ "gear with a modded weapon", "Monofilament Chainsaw, DP Penalty (Rating 2)" },
+				{ "quality", "Fangs" },
+				{ "forced quality", "Raptor Beak" },
+				{ "gear in an accessory", "Ares Predator IV, Monofilament Chainsaw, DP Penalty (Rating 2), "
+					+ "Smartgun System, Smartgun System, External, Probe Scope" },
+			};
+			// Only career mode swaps, and it takes the weapon of the old quality away.
+			if (fixture == Career)
+			{
+				ways.Add("swapped quality", form =>
+				{
+					KarmaUndoTests.Pick(form, "treQualities",
+						KarmaUndoTests.Of(form).Qualities.Single(quality => quality.Name == "Fangs").InternalId);
+					wanted.Click(form, "cmdSwapQuality_Click", "Positive", "Probe Horns");
+					Assert.DoesNotContain(KarmaUndoTests.Of(form).Weapons, weapon => weapon.Name == "Fangs");
+				});
+				pinned.Add("swapped quality", "Goring Horns");
+			}
+
+			Func<string, string, string> forcing = (name, forced) => "<quality><name>" + name + "</name><bp>5</bp>"
+				+ "<category>Positive</category><bonus /><addqualities><addquality>" + forced + "</addquality></addqualities>"
+				+ "<source>SR4</source><page>1</page></quality>";
+			string scope = "<gear><name>Probe Scope</name><category>Vision Enhancements</category><rating>0</rating>"
+				+ "<capacity>0</capacity><avail>0</avail><cost>0</cost><addweapon>Monofilament Chainsaw</addweapon>"
+				+ "<source>SR4</source><page>1</page></gear>";
+			KitForm.With(forcing("Probe Beak", "Raptor Beak"), beak => KitForm.With(forcing("Probe Horns", "Goring Horns"), horns =>
+				KitForm.With(scope, gear => AssertAdded(fixture, pinned, ways, dialog =>
+					EquipmentForm.PickGear(dialog, wanted.Category, wanted.Item, true)
+					|| FormHost.Confirm<frmSelectWeapon>(dialog,
+						() => EquipmentForm.Pick(dialog, "lstWeapon", wanted.Category, wanted.Item, 0, true))
+					|| FormHost.Confirm<frmSelectWeaponAccessory>(dialog,
+						() => EquipmentForm.Pick(dialog, "lstAccessory", null, wanted.Item, 0, true))
+					|| KarmaPurchaseTests.PickQuality(dialog, wanted.Item, wanted.Category)), "gear.xml", "/chummer/gears"),
+				"qualities.xml", "/chummer/qualities"), "qualities.xml", "/chummer/qualities");
 		}
 
 		// - an Image Link can also be bought alone: nothing holds it, so it is not grey
@@ -345,7 +392,9 @@ namespace Chummer.GoldenMaster.Tests
 		public void TheItemsOfAKitLookAsAfterReopening()
 		{
 			string head = "<name>" + Kit + "</name><category>" + KitCategory + "</category>";
-			string entries = "<selectmartialart rating=\"2\" />"
+			string entries = "<qualities><positive><quality>Fangs</quality></positive>"
+				+ "<negative><quality>Sensitive System</quality></negative></qualities>"
+				+ "<selectmartialart rating=\"2\" />"
 				+ "<martialarts><martialart><name>Aikido</name><rating>1</rating>"
 				+ "<advantages><advantage>+1 die for Full Dodge</advantage></advantages></martialart>"
 				+ "<maneuver>Clinch</maneuver></martialarts>"
@@ -363,7 +412,8 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<lifestyles><lifestyle><name>Low</name><months>1</months></lifestyle>"
 				+ "<lifestyle><name>Den</name><months>1</months><cost>1000</cost><dice>3</dice><multiplier>50</multiplier>"
 				+ "<comforts>Low</comforts><entertainment>Low</entertainment><necessities>Low</necessities>"
-				+ "<neighborhood>Low</neighborhood><security>Low</security></lifestyle></lifestyles>";
+				+ "<neighborhood>Low</neighborhood><security>Low</security></lifestyle></lifestyles>"
+				+ "<gears><gear><name>Monofilament Chainsaw</name></gear></gears>";
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
 				{ "kit", form =>
@@ -385,7 +435,8 @@ namespace Chummer.GoldenMaster.Tests
 					+ "Knowsoft (Rating 4) (Music), Armor Piercing (Rating 2), Limitation (Weekends), "
 					+ "Bone Lacing (Aluminum), Cybereyes Basic System (Rating 2), Orthoskin (Rating 1), Eye Laser Designator, "
 					+ "Eye Recording Unit, Image Link, Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout, "
-					+ "Aluminum Bone Lacing, Light Pistol, Smartgun System" },
+					+ "Aluminum Bone Lacing, Fangs, Light Pistol, Monofilament Chainsaw, DP Penalty (Rating 2), "
+					+ "Smartgun System" },
 			};
 
 			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, pinned, ways,
@@ -423,6 +474,20 @@ namespace Chummer.GoldenMaster.Tests
 			tree.SelectedNode = FormHost.Nodes(tree.Nodes).First(node => node.Text == "Low");
 			FormHost.Click(form, "mnuEditCopy_Click");
 			FormHost.Click(form, "mnuEditPaste_Click");
+		}
+
+		// What the dialog behind the clicked button is to pick.
+		private sealed class Selection
+		{
+			internal string Category;
+			internal string Item;
+
+			internal void Click(Form form, string handler, string category, string item)
+			{
+				Category = category;
+				Item = item;
+				FormHost.Click(form, handler);
+			}
 		}
 
 		// The names are pinned: a nameless item looks the same before and after.

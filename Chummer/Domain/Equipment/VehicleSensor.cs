@@ -47,7 +47,7 @@ namespace Chummer
 			XmlNode objXmlSensor = XmlManager.Instance.Load("gear.xml")
 				.SelectSingleNode("/chummer/gears/gear[name = \"" + Steps[intStep] + "\" and category = \"Sensors\"]");
 			Gear objNewSensor = new Gear(objCharacter);
-			objNewSensor.Create(objXmlSensor, objCharacter, new TreeNode(), 0, new List<Weapon>(), new List<TreeNode>());
+			objNewSensor.Create(objXmlSensor, objCharacter, new TreeNode(), 0, new List<Weapon>());
 
 			objSensor.Name = objNewSensor.Name;
 			objSensor.Rating = objNewSensor.Rating;
