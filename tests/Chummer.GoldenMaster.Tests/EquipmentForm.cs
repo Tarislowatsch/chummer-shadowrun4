@@ -60,6 +60,11 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<frmSelectVehicle>(dialog, () => Pick(dialog, "lstVehicle", category, item, 0, free));
 		}
 
+		internal static bool EnterNumber(Form dialog, int number)
+		{
+			return FormHost.Confirm<frmSelectNumber>(dialog, () => ((frmSelectNumber)dialog).SelectedValue = number);
+		}
+
 		// Left, the side the dialog starts with.
 		internal static bool AcceptSide(Form dialog)
 		{

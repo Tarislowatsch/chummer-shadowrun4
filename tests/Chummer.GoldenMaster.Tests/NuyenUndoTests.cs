@@ -513,7 +513,7 @@ namespace Chummer.GoldenMaster.Tests
 					.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Gear))));
 		}
 
-		private static IEnumerable<Gear> WithPlugins(IEnumerable<Gear> gears)
+		internal static IEnumerable<Gear> WithPlugins(IEnumerable<Gear> gears)
 		{
 			return gears.SelectMany(gear => new[] { gear }.Concat(WithPlugins(gear.Children)));
 		}
