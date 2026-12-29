@@ -1252,9 +1252,9 @@ namespace Chummer
 				if (_strCategory.StartsWith("Genetech") || _strCategory.StartsWith("Genetic Infusions"))
 					return 1;
 				if (_objImprovementSource == Improvement.ImprovementSource.Cyberware)
-					return ImprovedESSMultiplier(Improvement.ImprovementType.CyberwareEssCost);
+					return new ImprovementManager(_objCharacter).MultiplierOf(Improvement.ImprovementType.CyberwareEssCost);
 				if (_objImprovementSource == Improvement.ImprovementSource.Bioware)
-					return ImprovedESSMultiplier(Improvement.ImprovementType.BiowareEssCost);
+					return new ImprovementManager(_objCharacter).MultiplierOf(Improvement.ImprovementType.BiowareEssCost);
 				return 1;
 			}
 		}
@@ -1267,7 +1267,7 @@ namespace Chummer
 			get
 			{
 				if (_strCategory == "Basic" && _objImprovementSource == Improvement.ImprovementSource.Bioware)
-					return ImprovedESSMultiplier(Improvement.ImprovementType.BasicBiowareEssCost);
+					return new ImprovementManager(_objCharacter).MultiplierOf(Improvement.ImprovementType.BasicBiowareEssCost);
 				return 1;
 			}
 		}
@@ -1290,20 +1290,6 @@ namespace Chummer
 				}
 				return decReturn;
 			}
-		}
-
-		private double ImprovedESSMultiplier(Improvement.ImprovementType objType)
-		{
-			double dblReturn = 1;
-			if (new ImprovementManager(_objCharacter).ValueOf(objType) != 0)
-			{
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.ImproveType == objType && objImprovement.Enabled)
-						dblReturn -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-				}
-			}
-			return dblReturn;
 		}
 
 		/// <summary>
@@ -1411,24 +1397,12 @@ namespace Chummer
 				// Retrieve the Genetech Cost Multiplier if available.
 				double dblMultiplier = 1;
 				ImprovementManager objImprovementManager = new ImprovementManager(_objCharacter);
-				if (objImprovementManager.ValueOf(Improvement.ImprovementType.GenetechCostMultiplier) != 0 && _objImprovementSource == Improvement.ImprovementSource.Bioware && _strCategory.StartsWith("Genetech"))
-				{
-					foreach (Improvement objImprovement in _objCharacter.Improvements)
-					{
-						if (objImprovement.ImproveType == Improvement.ImprovementType.GenetechCostMultiplier && objImprovement.Enabled)
-							dblMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-					}
-				}
+				if (_objImprovementSource == Improvement.ImprovementSource.Bioware && _strCategory.StartsWith("Genetech"))
+					dblMultiplier = objImprovementManager.MultiplierOf(Improvement.ImprovementType.GenetechCostMultiplier);
 
 				// Retrieve the Transgenics Cost Multiplier if available.
-				if (objImprovementManager.ValueOf(Improvement.ImprovementType.TransgenicsBiowareCost) != 0 && _objImprovementSource == Improvement.ImprovementSource.Bioware && _strCategory == "Genetech: Transgenics")
-				{
-					foreach (Improvement objImprovement in _objCharacter.Improvements)
-					{
-						if (objImprovement.ImproveType == Improvement.ImprovementType.TransgenicsBiowareCost && objImprovement.Enabled)
-							dblMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-					}
-				}
+				if (_objImprovementSource == Improvement.ImprovementSource.Bioware && _strCategory == "Genetech: Transgenics")
+					dblMultiplier -= (1 - objImprovementManager.MultiplierOf(Improvement.ImprovementType.TransgenicsBiowareCost));
 
 				if (dblMultiplier == 0)
 					dblMultiplier = 1;

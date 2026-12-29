@@ -535,7 +535,7 @@ namespace Chummer.Tests.Rulebook
 				"cyberware.xml", "/chummer/suites/suite/grade", CyberwareGrades),
 			// - recurses into the children
 			Rule("cyberware suite items", At("EquipmentAdder.CreateSuitePieces",
-				"CatalogLookup.Find(strType + \".xml\", strType + \"s/\" + strType"),
+				"CreateCyberware(objXmlItem[\"name\"].InnerText, objSource"),
 				"cyberware.xml", "/chummer/suites/suite/cyberwares//cyberware", Cyberware, ByNameChild),
 
 			Rule("critter powers", At("frmMetatype.cboCategory_SelectedIndexChanged",

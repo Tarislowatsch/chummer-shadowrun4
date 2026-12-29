@@ -7280,33 +7280,7 @@ namespace Chummer
 
 		private void tsCyberwareAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Cyberware window.
-			try
-			{
-				if (treCyberware.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectCyberware"), LanguageManager.Instance.GetString("MessageTitle_SelectCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectCyberware"), LanguageManager.Instance.GetString("MessageTitle_SelectCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (treCyberware.SelectedNode.Parent == treCyberware.Nodes[1])
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectCyberware"), LanguageManager.Instance.GetString("MessageTitle_SelectCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-			
-			bool blnAddAgain = PickCyberware();
-			if (blnAddAgain)
-			{
-				treCyberware.SelectedNode = treCyberware.SelectedNode.Parent;
-				tsCyberwareAddAsPlugin_Click(sender, e);
-			}
+			_objFunctions.PickPlugins(treCyberware, () => PickCyberware());
 		}
 
 		private void tsWeaponAddAccessory_Click(object sender, EventArgs e)
@@ -10527,75 +10501,12 @@ namespace Chummer
 
 		private void tsVehicleAddCyberware_Click(object sender, EventArgs e)
 		{
-			Vehicle objVehicle = new Vehicle(_objCharacter);
-			VehicleMod objMod = _objFunctions.FindVehicleMod(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objVehicle);
-
-			if (objMod == null)
+			if (_objFunctions.PickVehicleCyberware(this, _objAdder, treVehicles, cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear, () =>
 			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_VehicleCyberwarePlugin"), LanguageManager.Instance.GetString("MessageTitle_NoCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (!objMod.AllowCyberware)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_VehicleCyberwarePlugin"), LanguageManager.Instance.GetString("MessageTitle_NoCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			frmSelectCyberware frmPickCyberware = new frmSelectCyberware(_objCharacter);
-			frmPickCyberware.SetGrade = "Standard";
-			frmPickCyberware.LockGrade();
-			frmPickCyberware.ShowOnlySubsystems = true;
-			frmPickCyberware.Subsystems = objMod.Subsystems;
-			frmPickCyberware.AllowModularPlugins = objMod.AllowModularPlugins;
-			frmPickCyberware.ShowDialog(this);
-
-			if (frmPickCyberware.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Open the Cyberware XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("cyberware.xml");
-
-			XmlNode objXmlCyberware = objXmlDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + frmPickCyberware.SelectedCyberware + "\"]");
-
-			// Create the Cyberware object.
-			Cyberware objCyberware = new Cyberware(_objCharacter);
-			List<Weapon> objWeapons = new List<Weapon>();
-			objCyberware.Create(objXmlCyberware, _objCharacter, frmPickCyberware.SelectedGrade, Improvement.ImprovementSource.Cyberware, frmPickCyberware.SelectedRating, objWeapons, false);
-			if (objCyberware.InternalId == Guid.Empty.ToString())
-				return;
-
-			if (frmPickCyberware.FreeCost)
-				objCyberware.Cost = "0";
-
-			int intCost = NuyenPurchase.Price(_objOptions, objCyberware.TotalCost, objCyberware.TotalAvail);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickCyberware.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleCyberware") + " " + objCyberware.DisplayNameShort,
-				NuyenExpenseType.AddVehicleModCyberware, objCyberware.InternalId))
-			{
-				if (frmPickCyberware.AddAgain)
-					tsVehicleAddCyberware_Click(sender, e);
-				return;
-			}
-
-			_objFunctions.BuildCyberwareTree(objCyberware, treVehicles.SelectedNode, null, null);
-			objMod.Cyberware.Add(objCyberware);
-
-			foreach (Weapon objWeapon in objWeapons)
-			{
-				objWeapon.VehicleMounted = true;
-				objVehicle.Weapons.Add(objWeapon);
-			}
-
-			_objFunctions.ShowWeapons(objWeapons, treVehicles.SelectedNode.Parent, cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear);
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickCyberware.AddAgain)
+				UpdateCharacterInfo();
+				_blnIsDirty = true;
+				UpdateWindowTitle();
+			}))
 				tsVehicleAddCyberware_Click(sender, e);
 		}
 
@@ -16898,177 +16809,14 @@ namespace Chummer
 		/// </summary>
 		private bool PickCyberware(Improvement.ImprovementSource objSource = Improvement.ImprovementSource.Cyberware)
 		{
-			// Determine the lowest whole number for the character's current Essence.
-			decimal decStartingESS = Math.Floor(_objCharacter.Essence);
-
-			Cyberware objSelectedCyberware = new Cyberware(_objCharacter);
-
-			// Attempt to locate the selected piece of Cyberware.
-			try
+			return _objFunctions.PickCyberware(this, _objAdder, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear, () =>
 			{
-				if (treCyberware.SelectedNode.Level > 0)
-					objSelectedCyberware = _objFunctions.FindCyberware(treCyberware.SelectedNode.Tag.ToString(), _objCharacter.Cyberware);
-			}
-			catch
-			{
-			}
-
-			frmSelectCyberware frmPickCyberware = new frmSelectCyberware(_objCharacter, true);
-			double dblMultiplier = 1;
-			// Apply the character's Cyberware Essence cost multiplier if applicable.
-			if (_objImprovementManager.ValueOf(Improvement.ImprovementType.CyberwareEssCost) != 0 && objSource == Improvement.ImprovementSource.Cyberware)
-			{
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.ImproveType == Improvement.ImprovementType.CyberwareEssCost && objImprovement.Enabled)
-						dblMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-				}
-				frmPickCyberware.CharacterESSMultiplier = dblMultiplier;
-			}
-
-			// Apply the character's Bioware Essence cost multiplier if applicable.
-			if (_objImprovementManager.ValueOf(Improvement.ImprovementType.BiowareEssCost) != 0 && objSource == Improvement.ImprovementSource.Bioware)
-			{
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.ImproveType == Improvement.ImprovementType.BiowareEssCost && objImprovement.Enabled)
-						dblMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-				}
-				frmPickCyberware.CharacterESSMultiplier = dblMultiplier;
-			}
-
-			// Apply the character's Basic Bioware Essence cost multiplier if applicable.
-			if (_objImprovementManager.ValueOf(Improvement.ImprovementType.BasicBiowareEssCost) != 0 && objSource == Improvement.ImprovementSource.Bioware)
-			{
-				double dblBasicMultiplier = 1;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.ImproveType == Improvement.ImprovementType.BasicBiowareEssCost && objImprovement.Enabled)
-						dblBasicMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-				}
-				frmPickCyberware.BasicBiowareESSMultiplier = dblBasicMultiplier;
-			}
-
-			// Genetech Cost multiplier.
-			if (_objImprovementManager.ValueOf(Improvement.ImprovementType.GenetechCostMultiplier) != 0 && objSource == Improvement.ImprovementSource.Bioware)
-			{
-				dblMultiplier = 1;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.ImproveType == Improvement.ImprovementType.GenetechCostMultiplier && objImprovement.Enabled)
-						dblMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-				}
-				frmPickCyberware.GenetechCostMultiplier = dblMultiplier;
-			}
-
-			// Transgenics Cost multiplier.
-			if (_objImprovementManager.ValueOf(Improvement.ImprovementType.TransgenicsBiowareCost) != 0 && objSource == Improvement.ImprovementSource.Bioware)
-			{
-				dblMultiplier = 1;
-				foreach (Improvement objImprovement in _objCharacter.Improvements)
-				{
-					if (objImprovement.ImproveType == Improvement.ImprovementType.TransgenicsBiowareCost && objImprovement.Enabled)
-						dblMultiplier -= (1 - (Convert.ToDouble(objImprovement.Value, GlobalOptions.Instance.CultureInfo) / 100));
-				}
-				frmPickCyberware.TransgenicsBiowareCostMultiplier = dblMultiplier;
-			}
-
-			try
-			{
-				if (treCyberware.SelectedNode.Level > 0)
-				{
-					frmPickCyberware.SetGrade = lblCyberwareGrade.Text;
-					frmPickCyberware.LockGrade();
-					// If the Cyberware has a Capacity with no brackets (meaning it grants Capacity), show only Subsystems (those that conume Capacity).
-					if (!objSelectedCyberware.Capacity.Contains('['))
-					{
-						frmPickCyberware.ShowOnlySubsystems = true;
-						frmPickCyberware.Subsystems = objSelectedCyberware.Subsytems;
-						frmPickCyberware.MaximumCapacity = objSelectedCyberware.CapacityRemaining;
-
-						// Do not allow the user to add a new piece of Cyberware if its Capacity has been reached.
-						if (_objOptions.EnforceCapacity && objSelectedCyberware.CapacityRemaining < 0)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return false;
-						}
-					}
-				}
-			}
-			catch
-			{
-			}
-
-			if (objSource == Improvement.ImprovementSource.Bioware)
-				frmPickCyberware.WindowMode = frmSelectCyberware.Mode.Bioware;
-
-			frmPickCyberware.AllowModularPlugins = objSelectedCyberware.AllowModularPlugins;
-
-			frmPickCyberware.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickCyberware.DialogResult == DialogResult.Cancel)
-				return false;
-
-			// Open the Cyberware XML file and locate the selected piece.
-			XmlDocument objXmlDocument = new XmlDocument();
-			if (objSource == Improvement.ImprovementSource.Bioware)
-				objXmlDocument = XmlManager.Instance.Load("bioware.xml");
-			else
-				objXmlDocument = XmlManager.Instance.Load("cyberware.xml");
-
-			XmlNode objXmlCyberware;
-			if (objSource == Improvement.ImprovementSource.Bioware)
-				objXmlCyberware = objXmlDocument.SelectSingleNode("/chummer/biowares/bioware[name = \"" + frmPickCyberware.SelectedCyberware + "\"]");
-			else
-				objXmlCyberware = objXmlDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + frmPickCyberware.SelectedCyberware + "\"]");
-
-			// Create the Cyberware object.
-			Cyberware objCyberware = new Cyberware(_objCharacter);
-			List<Weapon> objWeapons = new List<Weapon>();
-			objCyberware.Create(objXmlCyberware, _objCharacter, frmPickCyberware.SelectedGrade, objSource, frmPickCyberware.SelectedRating, objWeapons);
-			if (objCyberware.InternalId == Guid.Empty.ToString())
-				return false;
-
-			// Force the item to be Transgenic if selected.
-			if (frmPickCyberware.ForceTransgenic)
-				objCyberware.Category = "Genetech: Transgenics";
-
-			// Apply the ESS discount if applicable.
-			if (_objOptions.AllowCyberwareESSDiscounts)
-				objCyberware.ESSDiscount = frmPickCyberware.SelectedESSDiscount;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objCyberware.TotalCost, objCyberware.TotalAvail);
-
-			string strEntry = LanguageManager.Instance.GetString("String_ExpensePurchaseBioware");
-			if (objCyberware.SourceType == Improvement.ImprovementSource.Cyberware)
-				strEntry = LanguageManager.Instance.GetString("String_ExpensePurchaseCyberware");
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickCyberware.FreeCost && !PayNuyen(intCost, strEntry + " " + objCyberware.DisplayNameShort,
-				NuyenExpenseType.AddCyberware, objCyberware.InternalId))
-			{
-				// Remove any Improvements created by the Cyberware.
-				_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objCyberware.InternalId);
-				return frmPickCyberware.AddAgain;
-			}
-
-			TreeNode objNode = _objFunctions.AddCyberware(objCyberware, objSelectedCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
-			_objFunctions.AddWeapons(objWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-
-			_objFunctions.SortTree(treCyberware);
-			treCyberware.SelectedNode = objNode;
-			UpdateCharacterInfo();
-			RefreshSelectedCyberware();
-			PopulateGearList();
-
-			if (frmPickCyberware.DialogResult != DialogResult.Cancel)
-			{
+				UpdateCharacterInfo();
+				RefreshSelectedCyberware();
+				PopulateGearList();
 				_blnIsDirty = true;
 				UpdateWindowTitle();
-			}
-
-			return frmPickCyberware.AddAgain;
+			});
 		}
 
 		/// <summary>

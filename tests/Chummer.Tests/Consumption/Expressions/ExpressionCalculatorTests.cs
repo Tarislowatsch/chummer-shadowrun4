@@ -26,7 +26,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "RestrictedItems.AvailInt", "B1715E87C704C076" },
 				{ "ArmorMod.TotalCost", "932CC7B19BF1149B" },
 				{ "Cyberware.OwnCost", "E701F41021BAA841" },
-				{ "Cyberware.TotalCost", "E35C70252BE4A26C" },
+				{ "Cyberware.TotalCost", "A6483CC4A5B47DC9" },
 				{ "Gear.OwnCost", "E94D0D5FE3BD36BA" },
 				{ "Gear.TotalCost", "A0ECC92BDBA85AA1" },
 				{ "Vehicle.OwnCost", "80DC6B9BB909D09A" },

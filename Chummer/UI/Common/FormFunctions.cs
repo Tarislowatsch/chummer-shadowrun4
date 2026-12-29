@@ -668,7 +668,7 @@ namespace Chummer
 				treArmor.SelectedNode = CreateArmorTreeNode(objAddition.Item, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
 				actAdded();
 			}
-			return frmPickArmor.AddAgain && objAddition.Refusal != AdditionRefusal.ChoiceCancelled;
+			return AsksAgain(frmPickArmor.AddAgain, objAddition.Refusal);
 		}
 
 		/// <summary>
@@ -698,29 +698,158 @@ namespace Chummer
 				ShowWeapons(objAddition.Weapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 				actAdded();
 			}
-			return frmPickArmorMod.AddAgain && objAddition.Refusal != AdditionRefusal.ChoiceCancelled;
+			return AsksAgain(frmPickArmorMod.AddAgain, objAddition.Refusal);
+		}
+
+		private static bool AsksAgain(bool blnAddAgain, AdditionRefusal enmRefusal)
+		{
+			return blnAddAgain && enmRefusal != AdditionRefusal.ChoiceCancelled;
 		}
 
 		/// <summary>
-		/// Give the character a new piece of Cyberware, inside the selected one if there is any, and show it.
+		/// Let the user pick plugins for the selected Cyberware, or tell them to select one.
 		/// </summary>
-		/// <param name="objCyberware">Cyberware to add.</param>
-		/// <param name="objSelected">The selected Cyberware.</param>
+		/// <param name="treCyberware">TreeView that holds the list of Cyberware.</param>
+		/// <param name="funcPick">Adds a plugin to the selected Cyberware and returns whether the user wants another one.</param>
+		public void PickPlugins(TreeView treCyberware, Func<bool> funcPick)
+		{
+			TreeNode objHolderNode = treCyberware.SelectedNode;
+			Cyberware objHolder = SelectedCyberware(treCyberware);
+			if (objHolder == null || objHolder.SourceType == Improvement.ImprovementSource.Bioware)
+			{
+				ShowRefusal(LanguageManager.Instance.GetString("Message_SelectCyberware"), LanguageManager.Instance.GetString("MessageTitle_SelectCyberware"));
+				return;
+			}
+
+			while (funcPick())
+				treCyberware.SelectedNode = objHolderNode;
+		}
+
+		/// <summary>
+		/// Let the user pick a piece of Cyberware or Bioware and add it, inside the selected one if there is any.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the Cyberware to the character.</param>
+		/// <param name="objSource">Whether to pick Cyberware or Bioware.</param>
 		/// <param name="treCyberware">TreeView that holds the list of Cyberware.</param>
 		/// <param name="cmsCyberware">ContextMenuStrip for Cyberware Nodes.</param>
 		/// <param name="cmsBioware">ContextMenuStrip for Bioware Nodes.</param>
 		/// <param name="cmsCyberwareGear">ContextMenuStrip for Gear Nodes.</param>
-		public TreeNode AddCyberware(Cyberware objCyberware, Cyberware objSelected, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear)
+		/// <param name="objWeaponsNode">Node to append the Nodes of new Weapons to.</param>
+		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
+		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
+		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
+		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		/// <param name="actAdded">Updates the form after the Cyberware was added.</param>
+		/// <returns>Whether the user wants to pick another one.</returns>
+		public bool PickCyberware(IWin32Window frmOwner, EquipmentAdder objAdder, Improvement.ImprovementSource objSource, TreeView treCyberware, ContextMenuStrip cmsCyberware, ContextMenuStrip cmsBioware, ContextMenuStrip cmsCyberwareGear, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear, Action actAdded)
 		{
-			if (treCyberware.SelectedNode != null && treCyberware.SelectedNode.Level > 0)
+			Cyberware objHolder = SelectedCyberware(treCyberware);
+			if (objHolder != null && ShowRefusal(objAdder.RefusalForPlugin(objHolder)))
+				return false;
+
+			frmSelectCyberware frmPickCyberware = new frmSelectCyberware(_objCharacter, _objCharacter.Created);
+			SetPriceMultipliers(frmPickCyberware, objSource);
+			if (objHolder != null)
+				LimitToPlugins(frmPickCyberware, objHolder);
+			frmPickCyberware.ShowDialog(frmOwner);
+			if (frmPickCyberware.DialogResult == DialogResult.Cancel)
+				return false;
+
+			EquipmentAddition<Cyberware> objAddition = objAdder.AddCyberware(frmPickCyberware.SelectedCyberware, objSource, frmPickCyberware.SelectedGrade, frmPickCyberware.SelectedRating, frmPickCyberware.FreeCost, frmPickCyberware.ForceTransgenic, frmPickCyberware.SelectedESSDiscount, objHolder);
+			if (!ShowRefusal(objAddition.Refusal))
 			{
-				objSelected.Children.Add(objCyberware);
-				objCyberware.Parent = objSelected;
-				return ShowCyberware(objCyberware, treCyberware.SelectedNode, cmsCyberware, cmsBioware, cmsCyberwareGear);
+				TreeNode objNode = objHolder == null
+					? ShowCyberware(objAddition.Item, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear)
+					: ShowCyberware(objAddition.Item, treCyberware.SelectedNode, cmsCyberware, cmsBioware, cmsCyberwareGear);
+				ShowWeapons(objAddition.Weapons, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+				SortTree(treCyberware);
+				treCyberware.SelectedNode = objNode;
+				actAdded();
+			}
+			return AsksAgain(frmPickCyberware.AddAgain, objAddition.Refusal);
+		}
+
+		private Cyberware SelectedCyberware(TreeView treCyberware)
+		{
+			TreeNode objNode = treCyberware.SelectedNode;
+			return objNode == null || objNode.Level == 0 ? null : FindCyberware(objNode.Tag.ToString(), _objCharacter.Cyberware);
+		}
+
+		private void SetPriceMultipliers(frmSelectCyberware frmPickCyberware, Improvement.ImprovementSource objSource)
+		{
+			ImprovementManager objImprovementManager = new ImprovementManager(_objCharacter);
+			if (objSource != Improvement.ImprovementSource.Bioware)
+			{
+				frmPickCyberware.CharacterESSMultiplier = objImprovementManager.MultiplierOf(Improvement.ImprovementType.CyberwareEssCost);
+				return;
 			}
 
-			_objCharacter.Cyberware.Add(objCyberware);
-			return ShowCyberware(objCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
+			frmPickCyberware.WindowMode = frmSelectCyberware.Mode.Bioware;
+			frmPickCyberware.CharacterESSMultiplier = objImprovementManager.MultiplierOf(Improvement.ImprovementType.BiowareEssCost);
+			frmPickCyberware.BasicBiowareESSMultiplier = objImprovementManager.MultiplierOf(Improvement.ImprovementType.BasicBiowareEssCost);
+			frmPickCyberware.GenetechCostMultiplier = objImprovementManager.MultiplierOf(Improvement.ImprovementType.GenetechCostMultiplier);
+			frmPickCyberware.TransgenicsBiowareCostMultiplier = objImprovementManager.MultiplierOf(Improvement.ImprovementType.TransgenicsBiowareCost);
+		}
+
+		private static void LimitToPlugins(frmSelectCyberware frmPickCyberware, Cyberware objHolder)
+		{
+			LimitTo(frmPickCyberware, objHolder.Grade.Name, objHolder.AllowModularPlugins);
+			// Brackets: it takes up Capacity instead of granting it.
+			if (objHolder.Capacity.Contains("["))
+				return;
+
+			frmPickCyberware.ShowOnlySubsystems = true;
+			frmPickCyberware.Subsystems = objHolder.Subsytems;
+			frmPickCyberware.MaximumCapacity = objHolder.CapacityRemaining;
+		}
+
+		private static void LimitTo(frmSelectCyberware frmPickCyberware, string strGrade, bool blnModularPlugins)
+		{
+			frmPickCyberware.SetGrade = strGrade;
+			frmPickCyberware.LockGrade();
+			frmPickCyberware.AllowModularPlugins = blnModularPlugins;
+		}
+
+		/// <summary>
+		/// Let the user pick a piece of Cyberware for the selected Vehicle Mod and add it.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the Cyberware to the Vehicle Mod.</param>
+		/// <param name="treVehicles">TreeView that holds the list of Vehicles.</param>
+		/// <param name="cmsVehicleWeapon">ContextMenuStrip for the Weapon Nodes.</param>
+		/// <param name="cmsVehicleWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
+		/// <param name="cmsVehicleWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
+		/// <param name="cmsVehicleWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		/// <param name="actAdded">Updates the form after the Cyberware was added.</param>
+		/// <returns>Whether the user wants to pick another one.</returns>
+		public bool PickVehicleCyberware(IWin32Window frmOwner, EquipmentAdder objAdder, TreeView treVehicles, ContextMenuStrip cmsVehicleWeapon, ContextMenuStrip cmsVehicleWeaponMod, ContextMenuStrip cmsVehicleWeaponAccessory, ContextMenuStrip cmsVehicleWeaponAccessoryGear, Action actAdded)
+		{
+			TreeNode objModNode = treVehicles.SelectedNode;
+			Vehicle objVehicle;
+			VehicleMod objMod = FindVehicleMod(objModNode.Tag.ToString(), _objCharacter.Vehicles, out objVehicle);
+			if (objMod == null || !objMod.AllowCyberware)
+			{
+				ShowRefusal(LanguageManager.Instance.GetString("Message_VehicleCyberwarePlugin"), LanguageManager.Instance.GetString("MessageTitle_NoCyberware"));
+				return false;
+			}
+
+			frmSelectCyberware frmPickCyberware = new frmSelectCyberware(_objCharacter);
+			LimitTo(frmPickCyberware, "Standard", objMod.AllowModularPlugins);
+			frmPickCyberware.ShowOnlySubsystems = true;
+			frmPickCyberware.Subsystems = objMod.Subsystems;
+			frmPickCyberware.ShowDialog(frmOwner);
+			if (frmPickCyberware.DialogResult == DialogResult.Cancel)
+				return false;
+
+			EquipmentAddition<Cyberware> objAddition = objAdder.AddVehicleCyberware(frmPickCyberware.SelectedCyberware, frmPickCyberware.SelectedGrade, frmPickCyberware.SelectedRating, frmPickCyberware.FreeCost, objMod, objVehicle);
+			if (!ShowRefusal(objAddition.Refusal))
+			{
+				BuildCyberwareTree(objAddition.Item, objModNode, null, null);
+				ShowWeapons(objAddition.Weapons, objModNode.Parent, cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear);
+				actAdded();
+			}
+			return AsksAgain(frmPickCyberware.AddAgain, objAddition.Refusal);
 		}
 
 		/// <summary>

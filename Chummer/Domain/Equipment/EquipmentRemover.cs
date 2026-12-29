@@ -62,10 +62,18 @@ namespace Chummer
 				}
 
 				(objCyberware.Parent == null ? _objCharacter.Cyberware : objCyberware.Parent.Children).Remove(objCyberware);
-				foreach (Cyberware objPart in WithParts(objCyberware))
-					_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objPart.InternalId);
+				RemoveBonuses(objCyberware);
 				return Empty(objCyberware, _objCharacter.Weapons, Delete);
 			});
+		}
+
+		/// <summary>
+		/// Remove the bonuses of a piece of Cyberware and its parts. The character does not need to have it.
+		/// </summary>
+		internal void RemoveBonuses(Cyberware objCyberware)
+		{
+			foreach (Cyberware objPart in WithParts(objCyberware))
+				_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objPart.InternalId);
 		}
 
 		/// <summary>

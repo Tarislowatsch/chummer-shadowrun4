@@ -117,7 +117,11 @@ namespace Chummer.GoldenMaster.Tests
 				+ "in Cybereyes Basic System (Eyeware, Alphaware, ESS 0.0, cost 2000), Nuyen 998000, "
 				+ "entries 1; dirty; on Eye Laser Designator"
 			},
-			{ "career | plugin, gear selected", "NullReferenceException" },
+			{
+				"career | plugin, gear selected",
+				"; clean; on Meta Link; 'Select Cyberware' [OK] [You must first select a piece of "
+				+ "Cyberware to add a plugin to.] -> OK"
+			},
 			{
 				"career | plugin, multiplies the cost",
 				"Obvious Full Arm (Cyberlimb, Standard, ESS 1, cost 16500), Modular Cyberlimb in Obvious "
@@ -126,9 +130,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | plugin, no Nuyen, add more",
-				"; clean; on Selected Cyberware; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen "
-				+ "for this expense.] -> OK, 'Select Cyberware' [OK] [You must first select a piece of "
-				+ "Cyberware to add a plugin to.] -> OK"
+				"; clean; on Cybereyes Basic System (Rating 1); 'Not Enough Nuyen' [OK] [You do not "
+				+ "have enough Nuyen for this expense.] -> OK, 'Not Enough Nuyen' [OK] [You do not have "
+				+ "enough Nuyen for this expense.] -> OK"
 			},
 			{
 				"career | plugin, nothing selected",
@@ -292,7 +296,11 @@ namespace Chummer.GoldenMaster.Tests
 				+ "in Cybereyes Basic System (Eyeware, Alphaware, ESS 0.00, cost 2000); dirty; on Eye "
 				+ "Laser Designator"
 			},
-			{ "creation | plugin, gear selected", "NullReferenceException" },
+			{
+				"creation | plugin, gear selected",
+				"; clean; on Meta Link; 'Select Cyberware' [OK] [You must first select a piece of "
+				+ "Cyberware to add a plugin to.] -> OK"
+			},
 			{
 				"creation | plugin, multiplies the cost",
 				"Modular Cyberlimb in Obvious Full Arm (Cyberlimb Accessory, Standard, ESS 0.0, cost 0); "
@@ -331,19 +339,19 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | vehicle",
 				"Retractable Climbing Claws in Mechanical Arm (Bodyware, Standard, ESS 0.40, cost 2200), "
-				+ "vehicle weapon Retractable Climbing Claws mounted; clean; on Mechanical Arm"
+				+ "vehicle weapon Retractable Climbing Claws mounted; dirty; on Mechanical Arm"
 			},
 			{
 				"creation | vehicle, add more",
 				"Spur in Mechanical Arm (Cyberweapon, Standard, ESS 0.60, cost 1800), Spur in Mechanical "
 				+ "Arm (Cyberweapon, Standard, ESS 0.60, cost 1800) (2), vehicle weapon Spur mounted, "
-				+ "vehicle weapon Spur mounted (2); clean; on Mechanical Arm"
+				+ "vehicle weapon Spur mounted (2); dirty; on Mechanical Arm"
 			},
 			{ "creation | vehicle, dialog cancelled", "; clean; on Mechanical Arm" },
 			{
 				"creation | vehicle, free",
 				"Retractable Climbing Claws in Mechanical Arm (Bodyware, Standard, ESS 0.40, cost 0), "
-				+ "vehicle weapon Retractable Climbing Claws mounted; clean; on Mechanical Arm"
+				+ "vehicle weapon Retractable Climbing Claws mounted; dirty; on Mechanical Arm"
 			},
 			{
 				"creation | vehicle, mod without room",
@@ -353,13 +361,13 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | vehicle, no Nuyen",
 				"Retractable Climbing Claws in Mechanical Arm (Bodyware, Standard, ESS 0.40, cost 2200), "
-				+ "vehicle weapon Retractable Climbing Claws mounted; clean; on Mechanical Arm"
+				+ "vehicle weapon Retractable Climbing Claws mounted; dirty; on Mechanical Arm"
 			},
 			{
 				"creation | vehicle, no Nuyen, add more",
 				"Spur in Mechanical Arm (Cyberweapon, Standard, ESS 0.60, cost 1800), Spur in Mechanical "
 				+ "Arm (Cyberweapon, Standard, ESS 0.60, cost 1800) (2), vehicle weapon Spur mounted, "
-				+ "vehicle weapon Spur mounted (2); clean; on Mechanical Arm"
+				+ "vehicle weapon Spur mounted (2); dirty; on Mechanical Arm"
 			},
 			{
 				"creation | vehicle, not a mod",
@@ -467,6 +475,26 @@ namespace Chummer.GoldenMaster.Tests
 
 			PinnedLines.AssertEqual("additions", Pinned.Where(pair => pair.Key.StartsWith(start + part))
 				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+		}
+
+		// The forms ask before they show the dialog: here the domain refuses on its own.
+		[Theory]
+		[InlineData(true, AdditionRefusal.CapacityReached)]
+		[InlineData(false, AdditionRefusal.None)]
+		public void AnOverfullHolderTakesNoPlugin(bool created, AdditionRefusal refusal)
+		{
+			Character character = new Character { Created = created, Nuyen = 1000000 };
+			character.Options.EnforceCapacity = true;
+			Cyberware holder = new Cyberware(character) { Capacity = "-1" };
+			EquipmentAdder adder = new EquipmentAdder(character, new EquipmentRemover(character, new ImprovementManager(character)));
+
+			EquipmentAddition<Cyberware> addition = adder.AddCyberware("Eye Laser Designator", Improvement.ImprovementSource.Cyberware,
+				GlobalOptions.CyberwareGrades.GetGrade("Standard"), 0, false, false, 0, holder);
+
+			Assert.Equal(refusal, addition.Refusal);
+			Assert.Equal(refusal == AdditionRefusal.None ? 1 : 0, holder.Children.Count);
+			Assert.Equal(created ? 0 : 1, holder.Children.Count(part => part == addition.Item));
+			Assert.Empty(character.Cyberware);
 		}
 
 		private static string Add(string fixture, Case addition)
@@ -662,11 +690,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		// In French only this grade has another name than in English.
 		[Theory]
-		[InlineData(Creation, "Standard (Second-Hand)")]
-		[InlineData(Career, "Standard")]
-		public void APluginKeepsTheGradeInAnotherLanguage(string fixture, string grade)
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void APluginKeepsTheGradeInAnotherLanguage(string fixture)
 		{
-			Assert.Equal(new[] { grade }, TranslatedLoad.InLanguage<FrenchForm>("fr", worker => worker.GradeOfAPlugin(fixture)));
+			Assert.Equal(new[] { "Standard (Second-Hand)" }, TranslatedLoad.InLanguage<FrenchForm>("fr", worker => worker.GradeOfAPlugin(fixture)));
 		}
 
 		public sealed class FrenchForm : LanguageWorker
