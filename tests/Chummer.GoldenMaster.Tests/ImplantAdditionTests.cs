@@ -607,6 +607,55 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().Mods.First(mod => mod.Name.StartsWith(name)).InternalId);
 		}
 
+		// The dialog starts with the grade of the last purchase: one in between shows who really sets it.
+		private static void EyesBeforeAnotherGrade(Form form, Character character, string grade, string another)
+		{
+			Implant(form, character, "Eyeware", "Cybereyes Basic System", grade);
+			string holder = character.Cyberware.Last().InternalId;
+			Implant(form, character, "Bodyware", "Bone Lacing (Aluminum)", another);
+			KarmaUndoTests.Pick(form, "treCyberware", holder);
+		}
+
+		// - the grade comes from the holder, for a vehicle it is always Standard
+		// - a holder that grants capacity only takes what uses some up
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void TheDialogOffersOnlyWhatTheHolderTakes(string fixture)
+		{
+			List<string> offers = new List<string>();
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				Action<string, string, string> look = (handler, category, item) => Buy(form, handler, dialog =>
+					EquipmentForm.PickCyberware(dialog, category, item, false, "cmdCancel_Click", () => offers.Add(Offer(dialog))));
+
+				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treCyberware"));
+				EyesBeforeAnotherGrade(form, character, "Alphaware", "Betaware");
+				look(AddPlugin, "Eyeware", "Eye Laser Designator");
+				character.Cyberware.Single(ware => ware.Name == "Cybereyes Basic System").Capacity = "[4]";
+				look(AddPlugin, "Eyeware", "Eye Laser Designator");
+
+				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treVehicles"));
+				DroneArm(form, character);
+				look(AddToVehicle, "Bodyware", "Retractable Climbing Claws");
+			}, dialog => setUp(dialog) || EquipmentForm.AcceptSide(dialog));
+
+			Assert.Equal(new[]
+			{
+				"Alphaware: Eye Laser Designator",
+				"Alphaware: Cybereyes Basic System, Eye Laser Designator",
+				"Standard: Retractable Climbing Claws",
+			}, offers);
+		}
+
+		// Of the items only those the test knows: two that grant capacity and two that use it up.
+		private static string Offer(Form dialog)
+		{
+			IEnumerable<string> items = FormHost.ControlField<ListBox>(dialog, "lstCyberware").Items.Cast<ListItem>().Select(item => item.Value);
+			return FormHost.ControlField<ComboBox>(dialog, "cboGrade").SelectedValue + ": " + string.Join(", ",
+				new[] { "Bone Lacing (Aluminum)", "Cybereyes Basic System", "Eye Laser Designator", "Retractable Climbing Claws" }.Intersect(items));
+		}
+
 		// Essence and price in the dialog, one per item below. The character in creation has a Sensitive System.
 		private static readonly Dictionary<string, string> Prices = new Dictionary<string, string>
 		{
@@ -724,6 +773,8 @@ namespace Chummer.GoldenMaster.Tests
 
 			Cyberware bioware = implant(Improvement.ImprovementSource.Bioware);
 			Assert.Equal(new[] { cost, cost }, new[] { bioware.OwnCost, bioware.TotalCost });
+			bioware.Suite = true;
+			Assert.Equal(new[] { cost * 9 / 10, cost * 9 / 10 }, new[] { bioware.OwnCost, bioware.TotalCost });
 			Cyberware cyberware = implant(Improvement.ImprovementSource.Cyberware);
 			Assert.Equal(new[] { 10000, 10000 }, new[] { cyberware.OwnCost, cyberware.TotalCost });
 		}
@@ -745,9 +796,9 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Shared.OpenChecked(fixture, (form, character) =>
 				{
 					KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treCyberware"));
-					Implant(form, character, "Eyeware", "Cybereyes Basic System", "Standard (Second-Hand)");
+					EyesBeforeAnotherGrade(form, character, "Standard (Second-Hand)", "Standard");
 					Buy(form, AddPlugin, dialog => EquipmentForm.PickCyberware(dialog, "Eyeware", "Eye Laser Designator", true));
-					grade = character.Cyberware.Last().Children.Where(part => part.Name == "Eye Laser Designator").Select(part => part.Grade.Name).ToArray();
+					grade = character.Cyberware.SelectMany(ware => ware.Children).Where(part => part.Name == "Eye Laser Designator").Select(part => part.Grade.Name).ToArray();
 				}, dialog => setUp(dialog));
 				return grade;
 			}
