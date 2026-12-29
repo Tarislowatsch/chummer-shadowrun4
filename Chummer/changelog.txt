@@ -1,4 +1,5 @@
 Unreleased
+- dragging a weapon location to another place no longer leaves it in the character twice, or removes a gear location of the same name
 - the mods of a weapon that comes with gear, such as the Monofilament Chainsaw, have their context menu at once; it was missing until the character was opened again
 - with custom data, the weapon of a quality that another quality brings along is added in creation as well, and in career mode when swapping qualities; it was lost
 - in career mode, buying ammunition for a grenade, rocket or missile in the weapon list asks for the weapon category; it crashed
