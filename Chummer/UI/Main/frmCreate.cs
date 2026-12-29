@@ -20,6 +20,7 @@ namespace Chummer
 		private FormFunctions _objFunctions;
 		private readonly EquipmentRemover _objRemover;
 		private readonly EquipmentAdder _objAdder;
+		private readonly FormWeaponTree _objWeaponTree;
 		private readonly PrintWindow _objPrintWindow;
 		private bool _blnSkipRefresh = false;
 		private bool _blnSkipUpdate = false;
@@ -51,6 +52,7 @@ namespace Chummer
 			_objBuildPoints = new BuildPointCalculator(_objCharacter);
 			_objController = new MainController(_objCharacter);
 			InitializeComponent();
+			_objWeaponTree = new FormWeaponTree(treWeapons, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 
 			// Add EventHandlers for the MAG and RES enabled events and tab enabled events.
 			_objCharacter.MAGEnabledChanged += objCharacter_MAGEnabledChanged;
@@ -5412,7 +5414,7 @@ namespace Chummer
 				_objCharacter.Qualities.Add(objQuality);
 
 				// Add any created Weapons to the character.
-				AddWeapons(objWeapons);
+				_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 				// Add any additional Qualities that are forced on the character.
 				if (objXmlQuality.SelectNodes("addqualities/addquality").Count > 0)
@@ -5455,7 +5457,7 @@ namespace Chummer
 							_objCharacter.Qualities.Add(objAddQuality);
 
 							// Add any created Weapons to the character.
-							AddWeapons(objAddWeapons);
+							_objFunctions.AddWeapons(objAddWeapons, _objWeaponTree);
 						}
 					}
 				}
@@ -6233,7 +6235,7 @@ namespace Chummer
 
 			frmPickArmorMod.ShowDialog(this);
 
-			if (_objFunctions.AddArmorMod(_objAdder, objArmor, frmPickArmorMod, treArmor, cmsArmorMod, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear, () =>
+			if (_objFunctions.AddArmorMod(_objAdder, objArmor, frmPickArmorMod, treArmor, cmsArmorMod, _objWeaponTree, () =>
 			{
 				UpdateCharacterInfo();
 				RefreshSelectedArmor();
@@ -8565,7 +8567,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			AddWeapons(objWeapons);
+			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			objCyberware.Gear.Add(objNewGear);
 
@@ -8814,7 +8816,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			AddWeapons(objWeapons);
+			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			objAccessory.Gear.Add(objNewGear);
 
@@ -13472,19 +13474,11 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Give the character the Weapons that came with an item, and show them.
-		/// </summary>
-		private void AddWeapons(List<Weapon> lstWeapons)
-		{
-			_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-		}
-
-		/// <summary>
 		/// Open the Select Cyberware window and handle adding to the Tree and Character.
 		/// </summary>
 		private bool PickCyberware(Improvement.ImprovementSource objSource = Improvement.ImprovementSource.Cyberware)
 		{
-			return _objFunctions.PickCyberware(this, _objAdder, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear, () =>
+			return _objFunctions.PickCyberware(this, _objAdder, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, _objWeaponTree, () =>
 			{
 				UpdateCharacterInfo();
 				RefreshSelectedCyberware();
@@ -13650,7 +13644,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			AddWeapons(objWeapons);
+			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			objNewGear.Parent = objSelectedGear;
 			if (blnNullParent)
@@ -13862,7 +13856,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			AddWeapons(objWeapons);
+			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			// If this is Ammunition, see if the character already has it on them.
 			Gear objStackWith = null;
@@ -15149,7 +15143,7 @@ namespace Chummer
 					treQualities.Nodes[0].Expand();
 
 					// Add any created Weapons to the character.
-					AddWeapons(objWeapons);
+					_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 				}
 
 				// Negative Qualities.
@@ -15173,7 +15167,7 @@ namespace Chummer
 					treQualities.Nodes[1].Expand();
 
 					// Add any created Weapons to the character.
-					AddWeapons(objWeapons);
+					_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 				}
 			}
 
@@ -15690,7 +15684,7 @@ namespace Chummer
 							objArmor.ArmorMods.Add(objMod);
 
 							// Add any Weapons created by the Mod.
-							AddWeapons(lstWeapons);
+							_objFunctions.AddWeapons(lstWeapons, _objWeaponTree);
 						}
 					}
 
@@ -15847,7 +15841,7 @@ namespace Chummer
 						AddPACKSGear(objXmlGearDocument, objXmlGear, objNode, objCyberware, cmsCyberwareGear, blnCreateChildren);
 
 					// Add any Weapons created by the Gear.
-					AddWeapons(objWeapons);
+					_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 					Application.DoEvents();
 				}
@@ -15886,7 +15880,7 @@ namespace Chummer
 					_objFunctions.ShowCyberware(objCyberware, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear);
 
 					// Add any Weapons created by the Gear.
-					AddWeapons(objWeapons);
+					_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 					
 					Application.DoEvents();
 				}
@@ -17323,7 +17317,7 @@ namespace Chummer
 			if (frmPickCyberwareSuite.DialogResult == DialogResult.Cancel)
 				return;
 
-			_objFunctions.AddSuite(_objAdder, frmPickCyberwareSuite.SelectedSuite, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			_objFunctions.AddSuite(_objAdder, frmPickCyberwareSuite.SelectedSuite, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, _objWeaponTree);
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
@@ -17417,7 +17411,7 @@ namespace Chummer
 			objNode.Text = objNewGear.DisplayName;
 
 			// Add any Weapons created by the Gear.
-			AddWeapons(objWeapons);
+			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 		}
 

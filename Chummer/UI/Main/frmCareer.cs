@@ -25,6 +25,7 @@ namespace Chummer
 		private FormFunctions _objFunctions;
 		private readonly EquipmentRemover _objRemover;
 		private readonly EquipmentAdder _objAdder;
+		private readonly FormWeaponTree _objWeaponTree;
 		private readonly EquipmentSeller _objSeller;
 		private readonly NuyenUndo _objNuyenUndo;
 		private readonly PrintWindow _objPrintWindow;
@@ -61,6 +62,7 @@ namespace Chummer
 			_objNuyenUndo = new NuyenUndo(_objCharacter, _objImprovementManager);
 			_objController = new MainController(_objCharacter);
 			InitializeComponent();
+			_objWeaponTree = new FormWeaponTree(treWeapons, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
 			CreateExpenseCharts();
 
 			// Add EventHandlers for the MAG and RES enabled events and tab enabled events.
@@ -6104,7 +6106,7 @@ namespace Chummer
 				_objCharacter.Qualities.Add(objQuality);
 
 				// Add any created Weapons to the character.
-				AddWeapons(objWeapons);
+				_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 				// Add any additional Qualities that are forced on the character.
 				if (objXmlQuality.SelectNodes("addqualities/addquality").Count > 0)
@@ -6147,7 +6149,7 @@ namespace Chummer
 							_objCharacter.Qualities.Add(objAddQuality);
 
 							// Add any created Weapons to the character.
-							AddWeapons(objAddWeapons);
+							_objFunctions.AddWeapons(objAddWeapons, _objWeaponTree);
 						}
 					}
 				}
@@ -6391,7 +6393,7 @@ namespace Chummer
 				}
 
 				// Add any created Weapons to the character.
-				AddWeapons(objWeapons);
+				_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 				// If the new Quality is linked to a Latent source, see if the Quality that is being swapped out is the same as the one the new Quality is linked to.
 				// If so, set the character's OverrideSpecialAttributeEssenceLoss to true so that they always start with a Special Attribute value of 1.
@@ -6442,7 +6444,7 @@ namespace Chummer
 							_objCharacter.Qualities.Add(objAddQuality);
 
 							// Add any created Weapons to the character.
-							AddWeapons(objAddWeapons);
+							_objFunctions.AddWeapons(objAddWeapons, _objWeaponTree);
 						}
 					}
 				}
@@ -7448,7 +7450,7 @@ namespace Chummer
 
 			frmPickArmorMod.ShowDialog(this);
 
-			if (_objFunctions.AddArmorMod(_objAdder, objArmor, frmPickArmorMod, treArmor, cmsArmorMod, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear, () =>
+			if (_objFunctions.AddArmorMod(_objAdder, objArmor, frmPickArmorMod, treArmor, cmsArmorMod, _objWeaponTree, () =>
 			{
 				UpdateCharacterInfo();
 				RefreshSelectedArmor();
@@ -9386,7 +9388,7 @@ namespace Chummer
 					_objCharacter.Qualities.Add(objAddQuality);
 
 					// Add any created Weapons to the character.
-					AddWeapons(objWeapons);
+					_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 					_objFunctions.SortTree(treQualities);
 					break;
@@ -10846,7 +10848,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			AddWeapons(objWeapons);
+			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			objCyberware.Gear.Add(objNewGear);
 
@@ -11089,7 +11091,7 @@ namespace Chummer
 			}
 
 			// Create any Weapons that came with this Gear.
-			AddWeapons(objWeapons);
+			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			objAccessory.Gear.Add(objNewGear);
 
@@ -16701,19 +16703,11 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Give the character the Weapons that came with an item, and show them.
-		/// </summary>
-		private void AddWeapons(List<Weapon> lstWeapons)
-		{
-			_objFunctions.AddWeapons(lstWeapons, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-		}
-
-		/// <summary>
 		/// Open the Select Cyberware window and handle adding to the Tree and Character.
 		/// </summary>
 		private bool PickCyberware(Improvement.ImprovementSource objSource = Improvement.ImprovementSource.Cyberware)
 		{
-			return _objFunctions.PickCyberware(this, _objAdder, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear, () =>
+			return _objFunctions.PickCyberware(this, _objAdder, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, _objWeaponTree, () =>
 			{
 				UpdateCharacterInfo();
 				RefreshSelectedCyberware();
@@ -16952,7 +16946,7 @@ namespace Chummer
 			else
 			{
 				// Create any Weapons that came with this Gear.
-				AddWeapons(objWeapons);
+				_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 				try
 				{
@@ -17190,7 +17184,7 @@ namespace Chummer
 				return false;
 
 			// Create any Weapons that came with this Gear.
-			AddWeapons(objWeapons);
+			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			if (objStackWith != null)
 			{
@@ -19937,7 +19931,7 @@ namespace Chummer
 				return;
 			}
 
-			IReadOnlyList<Cyberware> lstPieces = _objFunctions.AddSuite(_objAdder, frmPickCyberwareSuite.SelectedSuite, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			IReadOnlyList<Cyberware> lstPieces = _objFunctions.AddSuite(_objAdder, frmPickCyberwareSuite.SelectedSuite, objSource, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear, _objWeaponTree);
 			string strPieces = string.Join(",", lstPieces.Select(objPiece => objPiece.InternalId));
 			NuyenPurchase.TryBook(_objCharacter, intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwareSuite") + " " + frmPickCyberwareSuite.SelectedSuite, NuyenExpenseType.AddCyberwareSuite, strPieces);
 
