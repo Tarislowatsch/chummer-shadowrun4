@@ -673,6 +673,11 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether Weapons can be added to it.
+		/// </summary>
+		public bool AllowWeapons => _strName.StartsWith("Weapon Mount") || _strName.StartsWith("Mechanical Arm");
+
+		/// <summary>
 		/// Whether or not the Vehicle Mod allows Cyberware Plugins.
 		/// </summary>
 		public bool AllowCyberware

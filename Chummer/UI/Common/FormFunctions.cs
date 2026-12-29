@@ -237,10 +237,30 @@ namespace Chummer
 		/// <returns>Whether it was refused.</returns>
 		public bool ShowRefusal(AdditionRefusal enmRefusal)
 		{
-			if (enmRefusal == AdditionRefusal.CapacityReached)
-				ShowRefusal(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"));
-			if (enmRefusal == AdditionRefusal.NotEnoughNuyen)
-				ShowRefusal(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"));
+			switch (enmRefusal)
+			{
+				case AdditionRefusal.CapacityReached:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"));
+					break;
+				case AdditionRefusal.NotEnoughNuyen:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_NotEnoughNuyen"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughNuyen"));
+					break;
+				case AdditionRefusal.NoAccessoryOnCyberweapon:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CyberweaponNoAccessory"), LanguageManager.Instance.GetString("MessageTitle_CyberweaponNoAccessory"));
+					break;
+				case AdditionRefusal.NoUnderbarrelOnCyberweapon:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CyberwareUnderbarrel"), LanguageManager.Instance.GetString("MessageTitle_WeaponUnderbarrel"));
+					break;
+				case AdditionRefusal.WeaponTakesNoAccessory:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotModifyWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"));
+					break;
+				case AdditionRefusal.WeaponTakesNoMod:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotModifyWeaponMod"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"));
+					break;
+				case AdditionRefusal.NoWeaponMount:
+					ShowRefusal(LanguageManager.Instance.GetString("Message_CannotAddWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotAddWeapon"));
+					break;
+			}
 			return enmRefusal != AdditionRefusal.None;
 		}
 
@@ -620,13 +640,11 @@ namespace Chummer
 			if (frmPickArmor.DialogResult == DialogResult.Cancel)
 				return false;
 
-			EquipmentAddition<Armor> objAddition = objAdder.AddArmor(frmPickArmor.SelectedArmor, frmPickArmor.Markup, frmPickArmor.FreeCost);
-			if (!ShowRefusal(objAddition.Refusal))
+			return ShowAddition(objAdder.AddArmor(frmPickArmor.SelectedArmor, frmPickArmor.Markup, frmPickArmor.FreeCost), frmPickArmor.AddAgain, objAddition =>
 			{
 				treArmor.SelectedNode = CreateArmorTreeNode(objAddition.Item, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear);
 				actAdded();
-			}
-			return AsksAgain(frmPickArmor.AddAgain, objAddition.Refusal);
+			});
 		}
 
 		/// <summary>
@@ -645,19 +663,205 @@ namespace Chummer
 			if (frmPickArmorMod.DialogResult == DialogResult.Cancel)
 				return false;
 
-			EquipmentAddition<ArmorMod> objAddition = objAdder.AddArmorMod(objArmor, frmPickArmorMod.SelectedArmorMod, frmPickArmorMod.SelectedRating, frmPickArmorMod.Markup, frmPickArmorMod.FreeCost);
-			if (!ShowRefusal(objAddition.Refusal))
+			return ShowAddition(objAdder.AddArmorMod(objArmor, frmPickArmorMod.SelectedArmorMod, frmPickArmorMod.SelectedRating, frmPickArmorMod.Markup, frmPickArmorMod.FreeCost), frmPickArmorMod.AddAgain, objAddition =>
 			{
 				treArmor.SelectedNode = CreateArmorModTreeNode(objAddition.Item, treArmor.SelectedNode, cmsArmorMod);
 				ShowWeapons(objAddition.Weapons, objWeaponTree);
 				actAdded();
-			}
-			return AsksAgain(frmPickArmorMod.AddAgain, objAddition.Refusal);
+			});
 		}
 
-		private static bool AsksAgain(bool blnAddAgain, AdditionRefusal enmRefusal)
+		// Shows the item, or tells the user why it was refused. Returns whether they want to pick another one.
+		private bool ShowAddition<T>(EquipmentAddition<T> objAddition, bool blnAddAgain, Action<EquipmentAddition<T>> actShow) where T : CatalogEntity
 		{
-			return blnAddAgain && enmRefusal != AdditionRefusal.ChoiceCancelled;
+			if (!ShowRefusal(objAddition.Refusal))
+				actShow(objAddition);
+			return blnAddAgain && objAddition.Refusal != AdditionRefusal.ChoiceCancelled;
+		}
+
+		/// <summary>
+		/// Let the user pick Weapons for the character.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the Weapons to the character.</param>
+		/// <param name="objWeaponTree">Weapon list to append the Nodes to.</param>
+		/// <param name="actAdded">Updates the form after a Weapon was added.</param>
+		public void PickWeapons(IWin32Window frmOwner, EquipmentAdder objAdder, FormWeaponTree objWeaponTree, Action actAdded)
+		{
+			PickWeapons(frmOwner, objAdder.AddWeapon, objWeapon =>
+			{
+				objWeaponTree.SelectedNode = CreateWeaponTreeNode(objWeapon, objWeaponTree);
+				actAdded();
+			});
+		}
+
+		/// <summary>
+		/// Let the user pick Weapons for the selected mount of a Vehicle.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the Weapons to the Vehicle Mod.</param>
+		/// <param name="objVehicleTree">Vehicle list that holds the Vehicle Mod.</param>
+		/// <param name="actAdded">Updates the form after a Weapon was added.</param>
+		public void PickVehicleWeapons(IWin32Window frmOwner, EquipmentAdder objAdder, FormVehicleTree objVehicleTree, Action actAdded)
+		{
+			TreeNode objModNode = objVehicleTree.SelectedNode;
+			VehicleMod objMod = FindVehicleMod(objModNode?.Tag.ToString(), _objCharacter.Vehicles, out _);
+			if (ShowRefusal(objMod == null ? AdditionRefusal.NoWeaponMount : objAdder.RefusalForWeapon(objMod)))
+				return;
+
+			PickWeapons(frmOwner, (strName, intMarkup, blnFree) => objAdder.AddVehicleWeapon(strName, intMarkup, blnFree, objMod), objWeapon =>
+			{
+				CreateWeaponTreeNode(objWeapon, objModNode, objVehicleTree.WeaponMenus);
+				actAdded();
+			});
+		}
+
+		private void PickWeapons(IWin32Window frmOwner, Func<string, int, bool, EquipmentAddition<Weapon>> funcAdd, Action<Weapon> actShow)
+		{
+			bool PickOne()
+			{
+				frmSelectWeapon frmPickWeapon = new frmSelectWeapon(_objCharacter, _objCharacter.Created);
+				if (frmPickWeapon.ShowDialog(frmOwner) == DialogResult.Cancel)
+					return false;
+
+				return ShowAddition(funcAdd(frmPickWeapon.SelectedWeapon, frmPickWeapon.Markup, frmPickWeapon.FreeCost), frmPickWeapon.AddAgain,
+					objAddition => actShow(objAddition.Item));
+			}
+
+			while (PickOne())
+			{
+			}
+		}
+
+		/// <summary>
+		/// The Weapon selected in the Weapon list.
+		/// </summary>
+		public WeaponHolder SelectedWeapon(FormWeaponTree objWeaponTree)
+		{
+			TreeNode objNode = objWeaponTree.SelectedNode;
+			return new WeaponHolder(FindWeapon(objNode?.Tag.ToString(), _objCharacter.Weapons), objNode, objWeaponTree.Menus, false);
+		}
+
+		/// <summary>
+		/// The Weapon selected in the Vehicle list.
+		/// </summary>
+		public WeaponHolder SelectedWeapon(FormVehicleTree objVehicleTree)
+		{
+			TreeNode objNode = objVehicleTree.SelectedNode;
+			return new WeaponHolder(FindVehicleWeapon(objNode?.Tag.ToString(), _objCharacter.Vehicles, out _), objNode, objVehicleTree.WeaponMenus, true);
+		}
+
+		// Tells the user if no Weapon is selected, or why it takes no such part.
+		private bool CanTakePart(WeaponHolder objHolder, string strNoWeapon, string strNoVehicleWeapon, string strNoVehicleWeaponTitle, Func<Weapon, AdditionRefusal> funcRefusal)
+		{
+			if (objHolder.Weapon != null)
+				return !ShowRefusal(funcRefusal(objHolder.Weapon));
+
+			if (objHolder.OnVehicle)
+				ShowRefusal(strNoVehicleWeapon, strNoVehicleWeaponTitle);
+			else
+				ShowRefusal(strNoWeapon, LanguageManager.Instance.GetString("MessageTitle_SelectWeapon"));
+			return false;
+		}
+
+		/// <summary>
+		/// Let the user pick Underbarrel Weapons for a Weapon, or tell them to select one.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the Weapons to the holder.</param>
+		/// <param name="objHolder">The selected Weapon.</param>
+		/// <param name="actAdded">Updates the form after a Weapon was added.</param>
+		public void PickUnderbarrelWeapons(IWin32Window frmOwner, EquipmentAdder objAdder, WeaponHolder objHolder, Action actAdded)
+		{
+			if (!CanTakePart(objHolder, LanguageManager.Instance.GetString("Message_SelectWeaponUnderbarrel"),
+				LanguageManager.Instance.GetString("Message_VehicleWeaponUnderbarrel"), LanguageManager.Instance.GetString("MessageTitle_VehicleWeaponUnderbarrel"),
+				objSelected => objAdder.RefusalForUnderbarrel(objSelected, objHolder.OnVehicle)))
+				return;
+
+			PickWeapons(frmOwner, (strName, intMarkup, blnFree) => objAdder.AddUnderbarrelWeapon(strName, intMarkup, blnFree, objHolder.Weapon, objHolder.OnVehicle), objWeapon =>
+			{
+				TreeNode objNode = CreateWeaponTreeNode(objWeapon, objHolder.Node, objHolder.Menus);
+				if (!objHolder.OnVehicle)
+					objNode.TreeView.SelectedNode = objNode;
+				actAdded();
+			});
+		}
+
+		/// <summary>
+		/// Let the user pick Accessories for a Weapon, or tell them to select one.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the Accessories to the Weapon.</param>
+		/// <param name="objHolder">The selected Weapon.</param>
+		/// <param name="actAdded">Updates the form after an Accessory was added.</param>
+		public void PickWeaponAccessories(IWin32Window frmOwner, EquipmentAdder objAdder, WeaponHolder objHolder, Action actAdded)
+		{
+			Weapon objWeapon = objHolder.Weapon;
+			if (!CanTakePart(objHolder, LanguageManager.Instance.GetString("Message_SelectWeaponAccessory"),
+				LanguageManager.Instance.GetString("Message_VehicleWeaponAccessories"), LanguageManager.Instance.GetString("MessageTitle_VehicleWeaponAccessories"),
+				objSelected => objAdder.RefusalForAccessory(objSelected, objHolder.OnVehicle)))
+				return;
+
+			bool PickOne()
+			{
+				frmSelectWeaponAccessory frmPickAccessory = new frmSelectWeaponAccessory(_objCharacter, _objCharacter.Created)
+				{
+					AllowedMounts = string.Join("/", objAdder.AccessoryMounts(objWeapon, objHolder.OnVehicle)),
+					WeaponCost = objWeapon.Cost,
+					AccessoryMultiplier = objWeapon.AccessoryMultiplier,
+				};
+				if (frmPickAccessory.ShowDialog(frmOwner) == DialogResult.Cancel)
+					return false;
+
+				return ShowAddition(objAdder.AddWeaponAccessory(frmPickAccessory.SelectedAccessory, frmPickAccessory.SelectedMount, frmPickAccessory.Markup, frmPickAccessory.FreeCost, objWeapon, objHolder.OnVehicle), frmPickAccessory.AddAgain, objAddition =>
+				{
+					CreateWeaponAccessoryTreeNode(objAddition.Item, objHolder.Node, objHolder.Menus);
+					actAdded();
+				});
+			}
+
+			while (PickOne())
+			{
+			}
+		}
+
+		/// <summary>
+		/// Let the user pick Mods for a Weapon, or tell them to select one.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the Mods to the Weapon.</param>
+		/// <param name="objHolder">The selected Weapon.</param>
+		/// <param name="actAdded">Updates the form after a Mod was added.</param>
+		public void PickWeaponMods(IWin32Window frmOwner, EquipmentAdder objAdder, WeaponHolder objHolder, Action actAdded)
+		{
+			Weapon objWeapon = objHolder.Weapon;
+			if (!CanTakePart(objHolder, LanguageManager.Instance.GetString("Message_SelectWeaponMod"),
+				LanguageManager.Instance.GetString("Message_VehicleWeaponMods"), LanguageManager.Instance.GetString("MessageTitle_VehicleWeaponMods"),
+				objSelected => objAdder.RefusalForMod(objSelected)))
+				return;
+
+			bool PickOne()
+			{
+				frmSelectVehicleMod frmPickMod = new frmSelectVehicleMod(_objCharacter, _objCharacter.Created)
+				{
+					WeaponCost = objWeapon.Cost,
+					TotalWeaponCost = objWeapon.TotalCost,
+					ModMultiplier = objWeapon.ModMultiplier,
+					InputFile = "weapons",
+				};
+				if (frmPickMod.ShowDialog(frmOwner) == DialogResult.Cancel)
+					return false;
+
+				return ShowAddition(objAdder.AddWeaponMod(frmPickMod.SelectedMod, frmPickMod.SelectedRating, frmPickMod.Markup, frmPickMod.FreeCost, objWeapon, objHolder.OnVehicle), frmPickMod.AddAgain, objAddition =>
+				{
+					CreateWeaponModTreeNode(objAddition.Item, objHolder.Node, objHolder.Menus);
+					actAdded();
+				});
+			}
+
+			while (PickOne())
+			{
+			}
 		}
 
 		/// <summary>
@@ -706,8 +910,7 @@ namespace Chummer
 			if (frmPickCyberware.DialogResult == DialogResult.Cancel)
 				return false;
 
-			EquipmentAddition<Cyberware> objAddition = objAdder.AddCyberware(frmPickCyberware.SelectedCyberware, objSource, frmPickCyberware.SelectedGrade, frmPickCyberware.SelectedRating, frmPickCyberware.FreeCost, frmPickCyberware.ForceTransgenic, frmPickCyberware.SelectedESSDiscount, objHolder);
-			if (!ShowRefusal(objAddition.Refusal))
+			return ShowAddition(objAdder.AddCyberware(frmPickCyberware.SelectedCyberware, objSource, frmPickCyberware.SelectedGrade, frmPickCyberware.SelectedRating, frmPickCyberware.FreeCost, frmPickCyberware.ForceTransgenic, frmPickCyberware.SelectedESSDiscount, objHolder), frmPickCyberware.AddAgain, objAddition =>
 			{
 				TreeNode objNode = objHolder == null
 					? ShowCyberware(objAddition.Item, treCyberware, cmsCyberware, cmsBioware, cmsCyberwareGear)
@@ -716,8 +919,7 @@ namespace Chummer
 				SortTree(treCyberware);
 				treCyberware.SelectedNode = objNode;
 				actAdded();
-			}
-			return AsksAgain(frmPickCyberware.AddAgain, objAddition.Refusal);
+			});
 		}
 
 		private Cyberware SelectedCyberware(TreeView treCyberware)
@@ -785,14 +987,12 @@ namespace Chummer
 			if (frmPickCyberware.DialogResult == DialogResult.Cancel)
 				return false;
 
-			EquipmentAddition<Cyberware> objAddition = objAdder.AddVehicleCyberware(frmPickCyberware.SelectedCyberware, frmPickCyberware.SelectedGrade, frmPickCyberware.SelectedRating, frmPickCyberware.FreeCost, objMod, objVehicle);
-			if (!ShowRefusal(objAddition.Refusal))
+			return ShowAddition(objAdder.AddVehicleCyberware(frmPickCyberware.SelectedCyberware, frmPickCyberware.SelectedGrade, frmPickCyberware.SelectedRating, frmPickCyberware.FreeCost, objMod, objVehicle), frmPickCyberware.AddAgain, objAddition =>
 			{
 				BuildCyberwareTree(objAddition.Item, objModNode, null, null);
 				ShowWeapons(objAddition.Weapons, objModNode.Parent, objVehicleTree.WeaponMenus);
 				actAdded();
-			}
-			return AsksAgain(frmPickCyberware.AddAgain, objAddition.Refusal);
+			});
 		}
 
 		/// <summary>
@@ -883,7 +1083,7 @@ namespace Chummer
 		/// <param name="objMenus">Menus of the new Nodes.</param>
 		public TreeNode CreateWeaponTreeNode(Weapon objWeapon, TreeNode objWeaponsNode, WeaponMenus objMenus)
 		{
-			bool blnFromItem = objWeapon.Category.StartsWith("Cyberware") || objWeapon.Category == "Gear" || objWeapon.Category.StartsWith("Quality");
+			bool blnFromItem = objWeapon.IsCyberweapon || objWeapon.Category == "Gear" || objWeapon.Category.StartsWith("Quality");
 			TreeNode objNode = NewNode(objWeapon.DisplayName, objWeapon.InternalId, objWeapon.Notes, objMenus.Weapon, blnFromItem ? SystemColors.GrayText : Color.Empty);
 
 			foreach (WeaponAccessory objAccessory in objWeapon.WeaponAccessories)

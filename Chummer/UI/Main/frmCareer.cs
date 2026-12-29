@@ -4407,12 +4407,7 @@ namespace Chummer
 			frmSelectArmor frmPickArmor = new frmSelectArmor(_objCharacter, true);
 			frmPickArmor.ShowDialog(this);
 
-			if (_objFunctions.AddArmor(_objAdder, frmPickArmor, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear, () =>
-			{
-				UpdateCharacterInfo();
-				_blnIsDirty = true;
-				UpdateWindowTitle();
-			}))
+			if (_objFunctions.AddArmor(_objAdder, frmPickArmor, treArmor, cmsArmor, cmsArmorMod, cmsArmorGear, ShowChange))
 				cmdAddArmor_Click(sender, e);
 		}
 
@@ -4459,45 +4454,22 @@ namespace Chummer
 				cmdAddBioware_Click(sender, e);
 		}
 
-		private void cmdAddWeapon_Click(object sender, EventArgs e)
+		private void ShowChange()
 		{
-			frmSelectWeapon frmPickWeapon = new frmSelectWeapon(_objCharacter, true);
-			frmPickWeapon.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickWeapon.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Open the Weapons XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-
-			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + frmPickWeapon.SelectedWeapon + "\"]");
-
-			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon.Create(objXmlWeapon);
-
-			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickWeapon.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeapon") + " " + objWeapon.DisplayNameShort,
-				NuyenExpenseType.AddWeapon, objWeapon.InternalId))
-			{
-				if (frmPickWeapon.AddAgain)
-					cmdAddWeapon_Click(sender, e);
-				return;
-			}
-
-			_objCharacter.Weapons.Add(objWeapon);
-
-			treWeapons.SelectedNode = _objFunctions.CreateWeaponTreeNode(objWeapon, _objWeaponTree);
-
 			UpdateCharacterInfo();
-
 			_blnIsDirty = true;
 			UpdateWindowTitle();
+		}
 
-			if (frmPickWeapon.AddAgain)
-				cmdAddWeapon_Click(sender, e);
+		private void ShowWeaponChange()
+		{
+			ShowChange();
+			RefreshSelectedWeapon();
+		}
+
+		private void cmdAddWeapon_Click(object sender, EventArgs e)
+		{
+			_objFunctions.PickWeapons(this, _objAdder, _objWeaponTree, ShowChange);
 		}
 
 		private void cmdDeleteWeapon_Click(object sender, EventArgs e)
@@ -7212,197 +7184,12 @@ namespace Chummer
 
 		private void tsWeaponAddAccessory_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent item is selected, then open the Select Accessory window.
-			try
-			{
-				if (treWeapons.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectWeaponAccessory"), LanguageManager.Instance.GetString("MessageTitle_SelectWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectWeaponAccessory"), LanguageManager.Instance.GetString("MessageTitle_SelectWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			// Locate the Weapon that is selected in the Tree.
-			Weapon objWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
-
-			// Accessories cannot be added to Cyberweapons.
-			if (objWeapon.Category.StartsWith("Cyberware"))
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CyberweaponNoAccessory"), LanguageManager.Instance.GetString("MessageTitle_CyberweaponNoAccessory"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			// Open the Weapons XML file and locate the selected Weapon.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-
-			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objWeapon.Name + "\"]");
-
-			frmSelectWeaponAccessory frmPickWeaponAccessory = new frmSelectWeaponAccessory(_objCharacter, true);
-
-			if (objXmlWeapon == null)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotModifyWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-			
-			// Make sure the Weapon allows Accessories to be added to it.
-			if (!Convert.ToBoolean(objXmlWeapon["allowaccessory"].InnerText))
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotModifyWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-			else
-			{
-				XmlNodeList objXmlMountList = objXmlWeapon.SelectNodes("accessorymounts/mount");
-				string strMounts = "";
-				foreach (XmlNode objXmlMount in objXmlMountList)
-					strMounts += objXmlMount.InnerText + "/";
-				
-				frmPickWeaponAccessory.AllowedMounts = strMounts;
-			}
-
-			frmPickWeaponAccessory.WeaponCost = objWeapon.Cost;
-			frmPickWeaponAccessory.AccessoryMultiplier = objWeapon.AccessoryMultiplier;
-			frmPickWeaponAccessory.ShowDialog();
-
-			if (frmPickWeaponAccessory.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Locate the selected piece.
-			objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/accessories/accessory[name = \"" + frmPickWeaponAccessory.SelectedAccessory + "\"]");
-
-			WeaponAccessory objAccessory = new WeaponAccessory(_objCharacter);
-			objAccessory.Create(objXmlWeapon, frmPickWeaponAccessory.SelectedMount);
-			objAccessory.Parent = objWeapon;
-
-			// Check the item's Cost and make sure the character can afford it.
-			int intOriginalCost = objWeapon.TotalCost;
-			objWeapon.WeaponAccessories.Add(objAccessory);
-
-			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost - intOriginalCost, objAccessory.TotalAvail, frmPickWeaponAccessory.Markup);
-
-			if (!frmPickWeaponAccessory.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponAccessory") + " " + objAccessory.DisplayNameShort,
-				NuyenExpenseType.AddWeaponAccessory, objAccessory.InternalId))
-			{
-				objWeapon.WeaponAccessories.Remove(objAccessory);
-				if (frmPickWeaponAccessory.AddAgain)
-					tsWeaponAddAccessory_Click(sender, e);
-				return;
-			}
-
-			_objFunctions.CreateWeaponAccessoryTreeNode(objAccessory, treWeapons.SelectedNode, _objWeaponTree.Menus);
-
-			UpdateCharacterInfo();
-			RefreshSelectedWeapon();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickWeaponAccessory.AddAgain)
-				tsWeaponAddAccessory_Click(sender, e);
+			_objFunctions.PickWeaponAccessories(this, _objAdder, _objFunctions.SelectedWeapon(_objWeaponTree), ShowWeaponChange);
 		}
 
 		private void tsWeaponAddModification_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent item is selected, then open the Select Accessory window.
-			try
-			{
-				if (treWeapons.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectWeaponMod"), LanguageManager.Instance.GetString("MessageTitle_SelectWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectWeaponMod"), LanguageManager.Instance.GetString("MessageTitle_SelectWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			// Locate the Weapon that is selected in the Tree.
-			Weapon objWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
-
-			frmSelectVehicleMod frmPickVehicleMod = new frmSelectVehicleMod(_objCharacter, true);
-
-			// Make sure the Weapon allows Modifications to be added to it.
-			// Open the Weapons XML file and locate the selected Weapon.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objWeapon.Name + "\"]");
-
-			if (objXmlWeapon == null)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotModifyWeaponMod"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (objXmlWeapon["allowmod"] != null)
-			{
-				if (objXmlWeapon["allowmod"].InnerText == "false")
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotModifyWeaponMod"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-
-			// Set the Weapon properties for the window.
-			frmPickVehicleMod.WeaponCost = objWeapon.Cost;
-			frmPickVehicleMod.TotalWeaponCost = objWeapon.TotalCost;
-			frmPickVehicleMod.ModMultiplier = objWeapon.ModMultiplier;
-			frmPickVehicleMod.InputFile = "weapons";
-
-			frmPickVehicleMod.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickVehicleMod.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Locate the selected piece.
-			XmlNode objXmlMod = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickVehicleMod.SelectedMod + "\"]");
-
-			WeaponMod objMod = new WeaponMod(_objCharacter);
-			objMod.Create(objXmlMod);
-			objMod.Rating = frmPickVehicleMod.SelectedRating;
-			objMod.Parent = objWeapon;
-
-			// Do not allow the user to add a new Weapon Mod if the Weapon's Capacity has been reached.
-			if (_objOptions.EnforceCapacity && objWeapon.SlotsRemaining - objMod.Slots < 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				if (frmPickVehicleMod.AddAgain)
-					tsWeaponAddModification_Click(sender, e);
-				return;
-			}
-
-			// Check the item's Cost and make sure the character can afford it.
-			int intOriginalCost = objWeapon.TotalCost;
-			objWeapon.WeaponMods.Add(objMod);
-
-			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost - intOriginalCost, objMod.TotalAvail, frmPickVehicleMod.Markup);
-
-			if (!frmPickVehicleMod.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponMod") + " " + objMod.DisplayNameShort,
-				NuyenExpenseType.AddWeaponMod, objMod.InternalId))
-			{
-				objWeapon.WeaponMods.Remove(objMod);
-				if (frmPickVehicleMod.AddAgain)
-					tsWeaponAddModification_Click(sender, e);
-				return;
-			}
-			
-			_objFunctions.CreateWeaponModTreeNode(objMod, treWeapons.SelectedNode, _objWeaponTree.Menus);
-
-			UpdateCharacterInfo();
-			RefreshSelectedWeapon();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickVehicleMod.AddAgain)
-				tsWeaponAddModification_Click(sender, e);
+			_objFunctions.PickWeaponMods(this, _objAdder, _objFunctions.SelectedWeapon(_objWeaponTree), ShowWeaponChange);
 		}
 
 		private void tsAddArmorMod_Click(object sender, EventArgs e)
@@ -7574,305 +7361,22 @@ namespace Chummer
 
 		private void tsVehicleAddWeaponWeapon_Click(object sender, EventArgs e)
 		{
-			VehicleMod objMod = new VehicleMod(_objCharacter);
-
-			// Make sure that a Weapon Mount has been selected.
-			try
-			{
-				// Attempt to locate the selected VehicleMod.
-				Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-				objMod = _objFunctions.FindVehicleMod(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-
-				if (!objMod.Name.StartsWith("Weapon Mount") && !objMod.Name.StartsWith("Mechanical Arm"))
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotAddWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotAddWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotAddWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotAddWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			frmSelectWeapon frmPickWeapon = new frmSelectWeapon(_objCharacter, true);
-			frmPickWeapon.ShowDialog();
-
-			if (frmPickWeapon.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Open the Weapons XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-
-			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + frmPickWeapon.SelectedWeapon + "\"]");
-
-			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon.Create(objXmlWeapon);
-			objWeapon.VehicleMounted = true;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickWeapon.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeapon") + " " + objWeapon.DisplayNameShort,
-				NuyenExpenseType.AddVehicleWeapon, objWeapon.InternalId))
-			{
-				if (frmPickWeapon.AddAgain)
-					tsVehicleAddWeaponWeapon_Click(sender, e);
-				return;
-			}
-
-			objMod.Weapons.Add(objWeapon);
-
-			_objFunctions.CreateWeaponTreeNode(objWeapon, treVehicles.SelectedNode, _objVehicleTree.WeaponMenus);
-
-			if (frmPickWeapon.AddAgain)
-				tsVehicleAddWeaponWeapon_Click(sender, e);
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objFunctions.PickVehicleWeapons(this, _objAdder, _objVehicleTree, ShowChange);
 		}
 
 		private void tsVehicleAddWeaponAccessory_Click(object sender, EventArgs e)
 		{
-			// Attempt to locate the selected VehicleWeapon.
-			bool blnWeaponFound = false;
-			Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-			Weapon objWeapon = _objFunctions.FindVehicleWeapon(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-			if (objWeapon != null)
-				blnWeaponFound = true;
-
-			if (!blnWeaponFound)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_VehicleWeaponAccessories"), LanguageManager.Instance.GetString("MessageTitle_VehicleWeaponAccessories"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			// Open the Weapons XML file and locate the selected Weapon.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-
-			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objWeapon.Name + "\"]");
-
-			frmSelectWeaponAccessory frmPickWeaponAccessory = new frmSelectWeaponAccessory(_objCharacter, true);
-
-			if (objXmlWeapon == null)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotModifyWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			// Make sure the Weapon allows Accessories to be added to it.
-			if (!Convert.ToBoolean(objXmlWeapon["allowaccessory"].InnerText))
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotModifyWeapon"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-			else
-			{
-				XmlNodeList objXmlMountList = objXmlWeapon.SelectNodes("accessorymounts/mount");
-				string strMounts = "";
-				foreach (XmlNode objXmlMount in objXmlMountList)
-				{
-					// Run through the Weapon's currenct Accessories and filter out any used up Mount points.
-					bool blnFound = false;
-					foreach (WeaponAccessory objCurrentAccessory in objWeapon.WeaponAccessories)
-					{
-						if (objCurrentAccessory.Mount == objXmlMount.InnerText)
-							blnFound = true;
-					}
-					if (!blnFound)
-						strMounts += objXmlMount.InnerText + "/";
-				}
-				frmPickWeaponAccessory.AllowedMounts = strMounts;
-			}
-
-			frmPickWeaponAccessory.WeaponCost = objWeapon.Cost;
-			frmPickWeaponAccessory.AccessoryMultiplier = objWeapon.AccessoryMultiplier;
-			frmPickWeaponAccessory.ShowDialog();
-
-			if (frmPickWeaponAccessory.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Locate the selected piece.
-			objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/accessories/accessory[name = \"" + frmPickWeaponAccessory.SelectedAccessory + "\"]");
-
-			WeaponAccessory objAccessory = new WeaponAccessory(_objCharacter);
-			objAccessory.Create(objXmlWeapon, frmPickWeaponAccessory.SelectedMount);
-			objAccessory.Parent = objWeapon;
-
-			// Check the item's Cost and make sure the character can afford it.
-			int intOriginalCost = objWeapon.TotalCost;
-			objWeapon.WeaponAccessories.Add(objAccessory);
-
-			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost - intOriginalCost, objAccessory.TotalAvail, frmPickWeaponAccessory.Markup);
-
-			if (!frmPickWeaponAccessory.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponAccessory") + " " + objAccessory.DisplayNameShort,
-				NuyenExpenseType.AddVehicleWeaponAccessory, objAccessory.InternalId))
-			{
-				objWeapon.WeaponAccessories.Remove(objAccessory);
-				if (frmPickWeaponAccessory.AddAgain)
-					tsVehicleAddWeaponAccessory_Click(sender, e);
-				return;
-			}
-
-			_objFunctions.CreateWeaponAccessoryTreeNode(objAccessory, treVehicles.SelectedNode, _objVehicleTree.WeaponMenus);
-
-			if (frmPickWeaponAccessory.AddAgain)
-				tsVehicleAddWeaponAccessory_Click(sender, e);
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objFunctions.PickWeaponAccessories(this, _objAdder, _objFunctions.SelectedWeapon(_objVehicleTree), ShowChange);
 		}
 
 		private void tsVehicleAddWeaponModification_Click(object sender, EventArgs e)
 		{
-			// Attempt to locate the selected VehicleWeapon.
-			bool blnFound = false;
-			Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-			Weapon objWeapon = _objFunctions.FindVehicleWeapon(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-			if (objWeapon != null)
-				blnFound = true;
-
-			if (!blnFound)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_VehicleWeaponMods"), LanguageManager.Instance.GetString("MessageTitle_VehicleWeaponMods"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			frmSelectVehicleMod frmPickVehicleMod = new frmSelectVehicleMod(_objCharacter, true);
-
-			// Make sure the Weapon allows Modifications to be added to it.
-			// Open the Weapons XML file and locate the selected Weapon.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objWeapon.Name + "\"]");
-
-			if (objXmlWeapon == null)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotModifyWeaponMod"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (objXmlWeapon["allowmod"] != null)
-			{
-				if (objXmlWeapon["allowmod"].InnerText == "false")
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotModifyWeaponMod"), LanguageManager.Instance.GetString("MessageTitle_CannotModifyWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-
-			// Set the Weapon properties for the window.
-			frmPickVehicleMod.WeaponCost = objWeapon.Cost;
-			frmPickVehicleMod.TotalWeaponCost = objWeapon.TotalCost;
-			frmPickVehicleMod.ModMultiplier = objWeapon.ModMultiplier;
-			frmPickVehicleMod.InputFile = "weapons";
-
-			frmPickVehicleMod.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickVehicleMod.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Locate the selected piece.
-			XmlNode objXmlMod = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickVehicleMod.SelectedMod + "\"]");
-
-			WeaponMod objMod = new WeaponMod(_objCharacter);
-			objMod.Create(objXmlMod);
-			objMod.Rating = frmPickVehicleMod.SelectedRating;
-			objMod.Parent = objWeapon;
-
-			// Do not allow the user to add a new piece of Cyberware if its Capacity has been reached.
-			if (_objOptions.EnforceCapacity && objWeapon.SlotsRemaining - objMod.Slots < 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				if (frmPickVehicleMod.AddAgain)
-					tsVehicleAddWeaponModification_Click(sender, e);
-				return;
-			}
-
-			// Check the item's Cost and make sure the character can afford it.
-			int intOriginalCost = objWeapon.TotalCost;
-			objWeapon.WeaponMods.Add(objMod);
-
-			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost - intOriginalCost, objMod.TotalAvail, frmPickVehicleMod.Markup);
-
-			if (!frmPickVehicleMod.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponMod") + " " + objMod.DisplayNameShort,
-				NuyenExpenseType.AddVehicleWeaponMod, objMod.InternalId))
-			{
-				objWeapon.WeaponMods.Remove(objMod);
-				if (frmPickVehicleMod.AddAgain)
-					tsVehicleAddWeaponModification_Click(sender, e);
-				return;
-			}
-
-			_objFunctions.CreateWeaponModTreeNode(objMod, treVehicles.SelectedNode, _objVehicleTree.WeaponMenus);
-
-			if (frmPickVehicleMod.AddAgain)
-				tsVehicleAddWeaponModification_Click(sender, e);
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objFunctions.PickWeaponMods(this, _objAdder, _objFunctions.SelectedWeapon(_objVehicleTree), ShowChange);
 		}
 
 		private void tsVehicleAddUnderbarrelWeapon_Click(object sender, EventArgs e)
 		{
-			// Attempt to locate the selected VehicleWeapon.
-			bool blnFound = false;
-			Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-			Weapon objSelectedWeapon = _objFunctions.FindVehicleWeapon(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-			if (objSelectedWeapon != null)
-				blnFound = true;
-
-			if (!blnFound)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_VehicleWeaponUnderbarrel"), LanguageManager.Instance.GetString("MessageTitle_VehicleWeaponUnderbarrel"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			frmSelectWeapon frmPickWeapon = new frmSelectWeapon(_objCharacter, true);
-			frmPickWeapon.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickWeapon.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Open the Weapons XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-
-			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + frmPickWeapon.SelectedWeapon + "\"]");
-
-			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon.Create(objXmlWeapon);
-			objWeapon.VehicleMounted = true;
-			objWeapon.IsUnderbarrelWeapon = true;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickWeapon.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeapon") + " " + objWeapon.DisplayNameShort,
-				NuyenExpenseType.AddVehicleWeapon, objWeapon.InternalId))
-			{
-				if (frmPickWeapon.AddAgain)
-					tsVehicleAddUnderbarrelWeapon_Click(sender, e);
-				return;
-			}
-
-			objSelectedWeapon.UnderbarrelWeapons.Add(objWeapon);
-
-			_objFunctions.CreateWeaponTreeNode(objWeapon, treVehicles.SelectedNode, _objVehicleTree.WeaponMenus);
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickWeapon.AddAgain)
-				tsVehicleAddUnderbarrelWeapon_Click(sender, e);
+			_objFunctions.PickUnderbarrelWeapons(this, _objAdder, _objFunctions.SelectedWeapon(_objVehicleTree), ShowChange);
 		}
 
 		private void tsVehicleAddWeaponAccessoryAlt_Click(object sender, EventArgs e)
@@ -9018,84 +8522,11 @@ namespace Chummer
 
 		private void tsWeaponAddUnderbarrel_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent item is selected, then open the Select Accessory window.
-			try
-			{
-				if (treWeapons.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectWeaponAccessory"), LanguageManager.Instance.GetString("MessageTitle_SelectWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectWeaponAccessory"), LanguageManager.Instance.GetString("MessageTitle_SelectWeapon"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (treWeapons.SelectedNode.Level > 1)
+			// A part of the Weapon stands for the Weapon.
+			if (treWeapons.SelectedNode?.Level > 1)
 				treWeapons.SelectedNode = treWeapons.SelectedNode.Parent;
 
-			// Get the information for the currently selected Weapon.
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (treWeapons.SelectedNode.Tag.ToString() == objCharacterWeapon.InternalId)
-				{
-					if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-					{
-						if (objCharacterWeapon.Category.StartsWith("Cyberware"))
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CyberwareUnderbarrel"), LanguageManager.Instance.GetString("MessageTitle_WeaponUnderbarrel"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return;
-						}
-					}
-				}
-			}
-
-			// Locate the Weapon that is selected in the tree.
-			Weapon objSelectedWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
-			if (objSelectedWeapon == null)
-				return;
-
-			frmSelectWeapon frmPickWeapon = new frmSelectWeapon(_objCharacter, true);
-			frmPickWeapon.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickWeapon.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Open the Weapons XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-
-			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + frmPickWeapon.SelectedWeapon + "\"]");
-
-			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon.Create(objXmlWeapon);
-			objWeapon.IsUnderbarrelWeapon = true;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickWeapon.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeapon") + " " + objWeapon.DisplayNameShort,
-				NuyenExpenseType.AddWeapon, objWeapon.InternalId))
-			{
-				if (frmPickWeapon.AddAgain)
-					tsWeaponAddUnderbarrel_Click(sender, e);
-				return;
-			}
-
-			objSelectedWeapon.UnderbarrelWeapons.Add(objWeapon);
-
-			treWeapons.SelectedNode = _objFunctions.CreateWeaponTreeNode(objWeapon, treWeapons.SelectedNode, _objWeaponTree.Menus);
-
-			UpdateCharacterInfo();
-			RefreshSelectedWeapon();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickWeapon.AddAgain)
-				tsWeaponAddUnderbarrel_Click(sender, e);
+			_objFunctions.PickUnderbarrelWeapons(this, _objAdder, _objFunctions.SelectedWeapon(_objWeaponTree), ShowWeaponChange);
 		}
 
 		private void tsAddComplexFormOption_Click(object sender, EventArgs e)
@@ -10345,12 +9776,7 @@ namespace Chummer
 
 		private void tsVehicleAddCyberware_Click(object sender, EventArgs e)
 		{
-			if (_objFunctions.PickVehicleCyberware(this, _objAdder, _objVehicleTree, () =>
-			{
-				UpdateCharacterInfo();
-				_blnIsDirty = true;
-				UpdateWindowTitle();
-			}))
+			if (_objFunctions.PickVehicleCyberware(this, _objAdder, _objVehicleTree, ShowChange))
 				tsVehicleAddCyberware_Click(sender, e);
 		}
 
@@ -12559,7 +11985,7 @@ namespace Chummer
 				foreach (VehicleMod objVehicleMod in objCharacterVehicle.Mods)
 				{
 					// Only add a Vehicle to the list if it has a Weapon Mount or Mechanical Arm.
-					if (objVehicleMod.Name.StartsWith("Weapon Mount") || objVehicleMod.Name.StartsWith("Mechanical Arm"))
+					if (objVehicleMod.AllowWeapons)
 					{
 						lstVehicles.Add(objCharacterVehicle);
 						break;
@@ -12596,7 +12022,7 @@ namespace Chummer
 			List<VehicleMod> lstMods = new List<VehicleMod>();
 			foreach (VehicleMod objVehicleMod in objVehicle.Mods)
 			{
-				if (objVehicleMod.Name.StartsWith("Weapon Mount") || objVehicleMod.Name.StartsWith("Mechanical Arm"))
+				if (objVehicleMod.AllowWeapons)
 					lstMods.Add(objVehicleMod);
 			}
 

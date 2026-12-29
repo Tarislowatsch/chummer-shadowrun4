@@ -730,6 +730,11 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether a piece of Cyberware brought it along.
+		/// </summary>
+		public bool IsCyberweapon => _strCategory.StartsWith("Cyberware");
+
+		/// <summary>
 		/// Whether or not this Weapon is an Underbarrel Weapon.
 		/// </summary>
 		public bool IsUnderbarrelWeapon

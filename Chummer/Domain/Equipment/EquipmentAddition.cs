@@ -11,6 +11,11 @@ namespace Chummer
 		ChoiceCancelled,
 		CapacityReached,
 		NotEnoughNuyen,
+		NoAccessoryOnCyberweapon,
+		NoUnderbarrelOnCyberweapon,
+		WeaponTakesNoAccessory,
+		WeaponTakesNoMod,
+		NoWeaponMount,
 	}
 
 	/// <summary>
@@ -22,6 +27,10 @@ namespace Chummer
 		{
 			Refusal = enmRefusal;
 			Weapons = new Weapon[0];
+		}
+
+		internal EquipmentAddition(T objItem) : this(objItem, new Weapon[0])
+		{
 		}
 
 		internal EquipmentAddition(T objItem, IReadOnlyList<Weapon> lstWeapons)

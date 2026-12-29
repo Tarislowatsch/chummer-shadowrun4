@@ -59,6 +59,11 @@ namespace Chummer.GoldenMaster.Tests
 			return added + Told(result);
 		}
 
+		internal static EquipmentAdder AdderFor(Character character)
+		{
+			return new EquipmentAdder(character, new EquipmentRemover(character, new ImprovementManager(character)));
+		}
+
 		internal static void Buy(Form form, string handler, Func<Form, bool> pick)
 		{
 			setUp = pick;
@@ -69,6 +74,16 @@ namespace Chummer.GoldenMaster.Tests
 		internal static bool AnswerPurchase(Form dialog)
 		{
 			return setUp(dialog);
+		}
+
+		// The first group of the list, no item.
+		internal static Action<Form, Character> Group(string tree)
+		{
+			return (form, character) =>
+			{
+				TreeView list = FormHost.ControlField<TreeView>(form, tree);
+				list.SelectedNode = list.Nodes[0];
+			};
 		}
 
 		internal static void Drone(Form form, Character character)

@@ -423,8 +423,7 @@ namespace Chummer.GoldenMaster.Tests
 				} } },
 			{ "plugin, multiplies the cost", new Case { Handler = AddPlugin, Category = "Cyberlimb Accessory", Item = "Modular Cyberlimb",
 				Holder = (form, character) => Implant(form, character, "Cyberlimb", "Obvious Full Arm", null) } },
-			{ "plugin, nothing selected", new Case { Handler = AddPlugin, Holder = (form, character) =>
-				FormHost.ControlField<TreeView>(form, "treCyberware").SelectedNode = FormHost.ControlField<TreeView>(form, "treCyberware").Nodes[0] } },
+			{ "plugin, nothing selected", new Case { Handler = AddPlugin, Holder = Group("treCyberware") } },
 			{ "plugin, bioware selected", new Case { Handler = AddPlugin, Holder = (form, character) =>
 				Buy(form, AddBioware, dialog => EquipmentForm.PickCyberware(dialog, "Basic", "Orthoskin", true)) } },
 			{ "plugin, gear selected", new Case { Handler = AddPlugin, Holder = (form, character) =>
@@ -505,8 +504,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static EquipmentAddition<Cyberware> AddCyberwareTo(Character character, string name, Cyberware holder)
 		{
-			EquipmentAdder adder = new EquipmentAdder(character, new EquipmentRemover(character, new ImprovementManager(character)));
-			return adder.AddCyberware(name, Improvement.ImprovementSource.Cyberware, GlobalOptions.CyberwareGrades.GetGrade("Standard"),
+			return AdderFor(character).AddCyberware(name, Improvement.ImprovementSource.Cyberware, GlobalOptions.CyberwareGrades.GetGrade("Standard"),
 				0, false, false, 0, holder);
 		}
 

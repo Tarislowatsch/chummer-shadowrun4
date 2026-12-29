@@ -63,7 +63,11 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on ; 'Select Weapon' [OK] [You must first select a Weapon to add an Accessory "
 				+ "to.] -> OK"
 			},
-			{ "career | accessory, part selected", "NullReferenceException" },
+			{
+				"career | accessory, part selected",
+				"; clean; on Smartgun System; 'Select Weapon' [OK] [You must first select a Weapon to "
+				+ "add an Accessory to.] -> OK"
+			},
 			{
 				"career | accessory, underbarrel weapon",
 				"accessory Imaging Scope at Top on Ares Predator IV, Nuyen 999700, entries 1; dirty; on "
@@ -122,7 +126,11 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on ; 'Select Weapon' [OK] [You must first select a Weapon to add a "
 				+ "Modification to.] -> OK"
 			},
-			{ "career | mod, part selected", "NullReferenceException" },
+			{
+				"career | mod, part selected",
+				"; clean; on Smartgun System; 'Select Weapon' [OK] [You must first select a Weapon to "
+				+ "add a Modification to.] -> OK"
+			},
 			{
 				"career | mod, weapon takes none",
 				"; clean; on Ares Predator IV; 'Cannot Modify Weapon' [OK] [Modifications cannot be "
@@ -188,7 +196,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | underbarrel, group selected",
 				"; clean; on Selected Weapons; 'Select Weapon' [OK] [You must first select a Weapon to "
-				+ "add an Accessory to.] -> OK"
+				+ "add an Underbarrel Weapon to.] -> OK"
 			},
 			{
 				"career | underbarrel, no Nuyen, add more",
@@ -198,8 +206,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | underbarrel, nothing selected",
-				"; clean; on ; 'Select Weapon' [OK] [You must first select a Weapon to add an Accessory "
-				+ "to.] -> OK"
+				"; clean; on ; 'Select Weapon' [OK] [You must first select a Weapon to add an "
+				+ "Underbarrel Weapon to.] -> OK"
 			},
 			{
 				"career | underbarrel, part selected",
@@ -233,7 +241,11 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on Weapon Mount (Normal, External, Fixed, Remote); 'Cannot Add Weapon "
 				+ "Accessory' [OK] [Weapon Accessories can only be added to Vehicle Weapons.] -> OK"
 			},
-			{ "career | vehicle accessory, nothing selected", "NullReferenceException" },
+			{
+				"career | vehicle accessory, nothing selected",
+				"; clean; on Selected Vehicles; 'Cannot Add Weapon Accessory' [OK] [Weapon Accessories "
+				+ "can only be added to Vehicle Weapons.] -> OK"
+			},
 			{
 				"career | vehicle accessory, weapon takes none",
 				"; clean; on Ares Predator IV; 'Cannot Modify Weapon' [OK] [Accessories cannot be added "
@@ -313,12 +325,12 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | accessory",
-				"accessory Imaging Scope at Top on Ares Predator IV; clean; on Ares Predator IV"
+				"accessory Imaging Scope at Top on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | accessory, add more",
 				"accessory Periscope at Top on Ares Predator IV, accessory Periscope at Top on Ares "
-				+ "Predator IV (2); clean; on Ares Predator IV"
+				+ "Predator IV (2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | accessory, cyberweapon",
@@ -334,7 +346,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | accessory, no Nuyen, add more",
 				"accessory Imaging Scope at Top on Ares Predator IV, accessory Imaging Scope at Top on "
-				+ "Ares Predator IV (2); clean; on Ares Predator IV"
+				+ "Ares Predator IV (2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | accessory, not in the data",
@@ -346,26 +358,30 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on ; 'Select Weapon' [OK] [You must first select a Weapon to add an Accessory "
 				+ "to.] -> OK"
 			},
-			{ "creation | accessory, part selected", "NullReferenceException" },
+			{
+				"creation | accessory, part selected",
+				"; clean; on Smartgun System; 'Select Weapon' [OK] [You must first select a Weapon to "
+				+ "add an Accessory to.] -> OK"
+			},
 			{
 				"creation | accessory, underbarrel weapon",
-				"accessory Imaging Scope at Top on Ares Predator IV; clean; on Ares Predator IV"
+				"accessory Imaging Scope at Top on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | accessory, weapon takes none",
 				"; clean; on Ares Predator IV; 'Cannot Modify Weapon' [OK] [Accessories cannot be added "
 				+ "to this Weapon.] -> OK"
 			},
-			{ "creation | mod", "mod Powered Slide Mount 3 on Ares Predator IV; clean; on Ares Predator IV" },
+			{ "creation | mod", "mod Powered Slide Mount 3 on Ares Predator IV; dirty; on Ares Predator IV" },
 			{
 				"creation | mod, add more",
 				"mod Ammo Skip System 0 on Ares Predator IV, mod Ammo Skip System 0 on Ares Predator IV "
-				+ "(2); clean; on Ares Predator IV"
+				+ "(2); dirty; on Ares Predator IV"
 			},
 			{ "creation | mod, dialog cancelled", "; clean; on Ares Predator IV" },
 			{
 				"creation | mod, fills the weapon",
-				"mod Chameleon Coating 0 on Ares Predator IV; clean; on Ares Predator IV"
+				"mod Chameleon Coating 0 on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | mod, group selected",
@@ -375,16 +391,16 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | mod, no Nuyen, add more",
 				"mod Ammo Skip System 0 on Ares Predator IV, mod Ammo Skip System 0 on Ares Predator IV "
-				+ "(2); clean; on Ares Predator IV"
+				+ "(2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | mod, no room, add more",
 				"mod Chameleon Coating 0 on Ares Predator IV, mod Chameleon Coating 0 on Ares Predator "
-				+ "IV (2); clean; on Ares Predator IV"
+				+ "IV (2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | mod, no room, not enforced",
-				"mod Chameleon Coating 0 on Ares Predator IV; clean; on Ares Predator IV"
+				"mod Chameleon Coating 0 on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | mod, not in the data",
@@ -396,7 +412,11 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on ; 'Select Weapon' [OK] [You must first select a Weapon to add a "
 				+ "Modification to.] -> OK"
 			},
-			{ "creation | mod, part selected", "NullReferenceException" },
+			{
+				"creation | mod, part selected",
+				"; clean; on Smartgun System; 'Select Weapon' [OK] [You must first select a Weapon to "
+				+ "add a Modification to.] -> OK"
+			},
 			{
 				"creation | mod, weapon takes none",
 				"; clean; on Ares Predator IV; 'Cannot Modify Weapon' [OK] [Modifications cannot be "
@@ -404,13 +424,13 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | mounted",
-				"Ares Predator IV in Weapon Mount (Normal, External, Fixed, Remote) mounted; clean; on "
+				"Ares Predator IV in Weapon Mount (Normal, External, Fixed, Remote) mounted; dirty; on "
 				+ "Weapon Mount (Normal, External, Fixed, Remote)"
 			},
 			{
 				"creation | mounted, add more",
 				"Ares Predator IV in Weapon Mount (Normal, External, Fixed, Remote) mounted, Ares "
-				+ "Predator IV in Weapon Mount (Normal, External, Fixed, Remote) mounted (2); clean; on "
+				+ "Predator IV in Weapon Mount (Normal, External, Fixed, Remote) mounted (2); dirty; on "
 				+ "Weapon Mount (Normal, External, Fixed, Remote)"
 			},
 			{
@@ -424,12 +444,12 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | mounted, mechanical arm",
-				"Ares Predator IV in Mechanical Arm mounted; clean; on Mechanical Arm"
+				"Ares Predator IV in Mechanical Arm mounted; dirty; on Mechanical Arm"
 			},
 			{
 				"creation | mounted, no Nuyen, add more",
 				"Ares Predator IV in Weapon Mount (Normal, External, Fixed, Remote) mounted, Ares "
-				+ "Predator IV in Weapon Mount (Normal, External, Fixed, Remote) mounted (2); clean; on "
+				+ "Predator IV in Weapon Mount (Normal, External, Fixed, Remote) mounted (2); dirty; on "
 				+ "Weapon Mount (Normal, External, Fixed, Remote)"
 			},
 			{
@@ -444,12 +464,12 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | underbarrel",
-				"underbarrel Colt America L36 on Ares Predator IV; clean; on Ares Predator IV"
+				"underbarrel Colt America L36 on Ares Predator IV; dirty; on Colt America L36"
 			},
 			{
 				"creation | underbarrel, add more",
 				"underbarrel Colt America L36 on Ares Predator IV, underbarrel Colt America L36 on Ares "
-				+ "Predator IV (2); clean; on Ares Predator IV"
+				+ "Predator IV (2); dirty; on Colt America L36"
 			},
 			{
 				"creation | underbarrel, cyberweapon",
@@ -465,7 +485,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | underbarrel, no Nuyen, add more",
 				"underbarrel Colt America L36 on Ares Predator IV, underbarrel Colt America L36 on Ares "
-				+ "Predator IV (2); clean; on Ares Predator IV"
+				+ "Predator IV (2); dirty; on Colt America L36"
 			},
 			{
 				"creation | underbarrel, nothing selected",
@@ -474,33 +494,37 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | underbarrel, part selected",
-				"underbarrel Colt America L36 on Ares Predator IV; dirty; on Ares Predator IV"
+				"underbarrel Colt America L36 on Ares Predator IV; dirty; on Colt America L36"
 			},
 			{
 				"creation | vehicle accessory",
-				"accessory Imaging Scope at Top on Ares Predator IV; clean; on Ares Predator IV"
+				"accessory Imaging Scope at Top on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle accessory, add more",
 				"accessory Laser Sight at Top/Under on Ares Predator IV, accessory Laser Sight at "
-				+ "Top/Under on Ares Predator IV (2); clean; on Ares Predator IV"
+				+ "Top/Under on Ares Predator IV (2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle accessory, cyberweapon",
-				"accessory Imaging Scope at Top on Ares Predator IV; clean; on Ares Predator IV"
+				"accessory Imaging Scope at Top on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{ "creation | vehicle accessory, dialog cancelled", "; clean; on Ares Predator IV" },
 			{
 				"creation | vehicle accessory, no Nuyen, add more",
 				"accessory Laser Sight at Top/Under on Ares Predator IV, accessory Laser Sight at "
-				+ "Top/Under on Ares Predator IV (2); clean; on Ares Predator IV"
+				+ "Top/Under on Ares Predator IV (2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle accessory, not a weapon",
 				"; clean; on Weapon Mount (Normal, External, Fixed, Remote); 'Cannot Add Weapon "
 				+ "Accessory' [OK] [Weapon Accessories can only be added to Vehicle Weapons.] -> OK"
 			},
-			{ "creation | vehicle accessory, nothing selected", "NullReferenceException" },
+			{
+				"creation | vehicle accessory, nothing selected",
+				"; clean; on Selected Vehicles; 'Cannot Add Weapon Accessory' [OK] [Weapon Accessories "
+				+ "can only be added to Vehicle Weapons.] -> OK"
+			},
 			{
 				"creation | vehicle accessory, weapon takes none",
 				"; clean; on Ares Predator IV; 'Cannot Modify Weapon' [OK] [Accessories cannot be added "
@@ -508,21 +532,21 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | vehicle mod",
-				"mod Powered Slide Mount 3 on Ares Predator IV; clean; on Ares Predator IV"
+				"mod Powered Slide Mount 3 on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle mod, add more",
 				"mod Ammo Skip System 0 on Ares Predator IV, mod Ammo Skip System 0 on Ares Predator IV "
-				+ "(2); clean; on Ares Predator IV"
+				+ "(2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle mod, no Nuyen, add more",
 				"mod Ammo Skip System 0 on Ares Predator IV, mod Ammo Skip System 0 on Ares Predator IV "
-				+ "(2); clean; on Ares Predator IV"
+				+ "(2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle mod, no room",
-				"mod Chameleon Coating 0 on Ares Predator IV; clean; on Ares Predator IV"
+				"mod Chameleon Coating 0 on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle mod, not a weapon",
@@ -536,21 +560,21 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | vehicle underbarrel",
-				"underbarrel Colt America L36 mounted on Ares Predator IV; clean; on Ares Predator IV"
+				"underbarrel Colt America L36 mounted on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle underbarrel, add more",
 				"underbarrel Colt America L36 mounted on Ares Predator IV, underbarrel Colt America L36 "
-				+ "mounted on Ares Predator IV (2); clean; on Ares Predator IV"
+				+ "mounted on Ares Predator IV (2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle underbarrel, cyberweapon",
-				"underbarrel Colt America L36 mounted on Ares Predator IV; clean; on Ares Predator IV"
+				"underbarrel Colt America L36 mounted on Ares Predator IV; dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle underbarrel, no Nuyen, add more",
 				"underbarrel Colt America L36 mounted on Ares Predator IV, underbarrel Colt America L36 "
-				+ "mounted on Ares Predator IV (2); clean; on Ares Predator IV"
+				+ "mounted on Ares Predator IV (2); dirty; on Ares Predator IV"
 			},
 			{
 				"creation | vehicle underbarrel, not a weapon",
@@ -615,7 +639,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "accessory, cyberweapon", () => Part(AddAccessory, "Imaging Scope", Pistol(weapon => weapon.Category = "Cyberware Clubs")) },
 			{ "accessory, weapon takes none", () => Part(AddAccessory, "Imaging Scope", Pistol(weapon => weapon.Name = "Katana")) },
 			{ "accessory, not in the data", () => Part(AddAccessory, "Imaging Scope", Pistol(weapon => weapon.Name = "Removed Weapon")) },
-			{ "accessory, group selected", () => Part(AddAccessory, "Imaging Scope", Group) },
+			{ "accessory, group selected", () => Part(AddAccessory, "Imaging Scope", Group("treWeapons")) },
 			{ "accessory, nothing selected", () => Part(AddAccessory, "Imaging Scope", Nothing("treWeapons")) },
 			{ "accessory, part selected", () => Part(AddAccessory, "Imaging Scope", PartSelected) },
 			{ "mod", () => With(Part(AddMod, "Powered Slide Mount", Pistol()), addition => addition.Rating = 3) },
@@ -627,7 +651,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mod, no room, not enforced", () => With(Part(AddMod, "Chameleon Coating", Pistol(Used(5))), addition => addition.Enforced = false) },
 			{ "mod, weapon takes none", () => Part(AddMod, "Ammo Skip System", Pistol(weapon => weapon.Name = "HK Urban Fighter")) },
 			{ "mod, not in the data", () => Part(AddMod, "Ammo Skip System", Pistol(weapon => weapon.Name = "Removed Weapon")) },
-			{ "mod, group selected", () => Part(AddMod, "Ammo Skip System", Group) },
+			{ "mod, group selected", () => Part(AddMod, "Ammo Skip System", Group("treWeapons")) },
 			{ "mod, nothing selected", () => Part(AddMod, "Ammo Skip System", Nothing("treWeapons")) },
 			{ "mod, part selected", () => Part(AddMod, "Ammo Skip System", PartSelected) },
 			{ "underbarrel", () => Underbarrel(Pistol()) },
@@ -635,7 +659,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "underbarrel, no Nuyen, add more", () => With(Underbarrel(Pistol()), Poor + Twice) },
 			{ "underbarrel, dialog cancelled", () => With(Underbarrel(Pistol()), Cancelled) },
 			{ "underbarrel, cyberweapon", () => Underbarrel(Pistol(weapon => weapon.Category = "Cyberware Clubs")) },
-			{ "underbarrel, group selected", () => Underbarrel(Group) },
+			{ "underbarrel, group selected", () => Underbarrel(Group("treWeapons")) },
 			{ "underbarrel, nothing selected", () => Underbarrel(Nothing("treWeapons")) },
 			{ "underbarrel, part selected", () => Underbarrel(PartSelected) },
 			{ "mounted", () => Gun(Mount, MountWeapon) },
@@ -688,6 +712,49 @@ namespace Chummer.GoldenMaster.Tests
 
 			PinnedLines.AssertEqual("additions", Pinned.Where(pair => pair.Key.StartsWith(prefix) && belongs(pair.Key.Substring(prefix.Length)))
 				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+		}
+
+		// The forms ask before they show the dialog: here the domain refuses on its own.
+		[Fact]
+		public void TheDomainRefusesWithoutADialog()
+		{
+			Character character = new Character { Created = true, Nuyen = 1000000 };
+			EquipmentAdder adder = AdderFor(character);
+			VehicleMod bins = new VehicleMod(character) { Name = "Ammo Bins" };
+			Weapon claws = new Weapon(character) { Name = "Ares Predator IV", Category = "Cyberware Clubs" };
+			Weapon katana = new Weapon(character) { Name = "Katana" };
+			Weapon fighter = new Weapon(character) { Name = "HK Urban Fighter" };
+
+			Assert.Equal(AdditionRefusal.NoWeaponMount, adder.AddVehicleWeapon("Katana", 0, false, bins).Refusal);
+			Assert.Equal(AdditionRefusal.NoUnderbarrelOnCyberweapon, adder.AddUnderbarrelWeapon("Katana", 0, false, claws, false).Refusal);
+			Assert.Equal(AdditionRefusal.NoAccessoryOnCyberweapon, adder.AddWeaponAccessory("Periscope", "Top", 0, false, claws, false).Refusal);
+			Assert.Equal(AdditionRefusal.WeaponTakesNoAccessory, adder.AddWeaponAccessory("Periscope", "Top", 0, false, katana, false).Refusal);
+			Assert.Equal(AdditionRefusal.WeaponTakesNoMod, adder.AddWeaponMod("Ammo Skip System", 0, 0, false, fighter, false).Refusal);
+
+			Assert.Empty(bins.Weapons);
+			Assert.Empty(claws.UnderbarrelWeapons);
+			Assert.Empty(claws.WeaponAccessories.Concat(katana.WeaponAccessories));
+			Assert.Empty(fighter.WeaponMods);
+			Assert.Equal(1000000, character.Nuyen);
+		}
+
+		// Vintage is free, but it doubles the price of the mod bought before.
+		[Theory]
+		[InlineData(249, AdditionRefusal.NotEnoughNuyen, 249, 250)]
+		[InlineData(250, AdditionRefusal.None, 0, 500)]
+		public void AModCostsWhatItAddsToTheOthers(int nuyen, AdditionRefusal refusal, int left, int parts)
+		{
+			Character character = new Character { Created = true, Nuyen = 250 };
+			EquipmentAdder adder = AdderFor(character);
+			Weapon weapon = new Weapon(character) { Name = "Ares Predator IV" };
+			Assert.Equal(AdditionRefusal.None, adder.AddWeaponMod("Ammo Skip System", 0, 0, false, weapon, false).Refusal);
+			Assert.Equal(0, character.Nuyen);
+			character.Nuyen = nuyen;
+
+			Assert.Equal(refusal, adder.AddWeaponMod("Vintage", 0, 0, false, weapon, false).Refusal);
+
+			Assert.Equal(left, character.Nuyen);
+			Assert.Equal(parts, weapon.TotalCost);
 		}
 
 		private static string Add(string fixture, Case addition)
@@ -759,12 +826,6 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Pistol()(form, character);
 			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().WeaponMods.First().InternalId);
-		}
-
-		private static void Group(Form form, Character character)
-		{
-			TreeView tree = FormHost.ControlField<TreeView>(form, "treWeapons");
-			tree.SelectedNode = tree.Nodes[0];
 		}
 
 		private static Action<Form, Character> Nothing(string tree)
