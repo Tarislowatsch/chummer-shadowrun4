@@ -112,10 +112,10 @@ namespace Chummer
 					_dblRangeMultiplier = Convert.ToDouble(objXmlWeapon["range"].Attributes["multiply"].InnerText, GlobalOptions.Instance.CultureInfo);
 			}
 
-			if (!int.TryParse(objXmlWeapon["fullburst"]?.InnerText, out _intFullBurst))
-				_intFullBurst = 10;
-			if (!int.TryParse(objXmlWeapon["suppressive"]?.InnerText, out _intSuppressive))
-				_intSuppressive = 20;
+			if (int.TryParse(objXmlWeapon["fullburst"]?.InnerText, out int intFullBurst))
+				_intFullBurst = intFullBurst;
+			if (int.TryParse(objXmlWeapon["suppressive"]?.InnerText, out int intSuppressive))
+				_intSuppressive = intSuppressive;
 
 			if (objXmlWeapon["useskill"] != null)
 				_strUseSkill = objXmlWeapon["useskill"].InnerText;
@@ -249,6 +249,7 @@ namespace Chummer
 		/// <summary>
 		/// Load the Attribute from the XmlNode.
 		/// </summary>
+		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);

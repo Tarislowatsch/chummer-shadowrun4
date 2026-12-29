@@ -78,11 +78,11 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "Spell", "13587537E7E1BBB5" },
 				{ "TechProgram", "403741E186DF69B3" },
 				{ "TechProgramOption", "619D0A76CD9435C4" },
-				{ "Vehicle", "CA060C0DA473AE93" },
+				{ "Vehicle", "8DEE732124F8D385" },
 				{ "VehicleMod", "CEA654B39A33735B" },
-				{ "Weapon", "33CF54099AEA38BA" },
+				{ "Weapon", "12E9362AA1801751" },
 				{ "WeaponAccessory", "4BBD3BC79AB31425" },
-				{ "WeaponMod", "CFA2ECB83D5BEB53" },
+				{ "WeaponMod", "2C94CA8FA7D89BD1" },
 			};
 
 		[Fact]

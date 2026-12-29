@@ -124,6 +124,7 @@ namespace Chummer
 		/// <summary>
 		/// Load the Attribute from the XmlNode.
 		/// </summary>
+		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);

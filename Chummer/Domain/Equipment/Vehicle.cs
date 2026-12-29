@@ -58,8 +58,8 @@ namespace Chummer
 			_intBody = Convert.ToInt32(objXmlVehicle["body"].InnerText);
 			_intArmor = Convert.ToInt32(objXmlVehicle["armor"].InnerText);
 			_intSensor = Convert.ToInt32(objXmlVehicle["sensor"].InnerText);
-			if (!int.TryParse(objXmlVehicle["devicerating"]?.InnerText, out _intDeviceRating))
-				_intDeviceRating = 3;
+			if (int.TryParse(objXmlVehicle["devicerating"]?.InnerText, out int intDeviceRating))
+				_intDeviceRating = intDeviceRating;
 			_strAvail = objXmlVehicle["avail"].InnerText;
 			_strCost = objXmlVehicle["cost"].InnerText;
 			_strSource = objXmlVehicle["source"].InnerText;
@@ -165,7 +165,7 @@ namespace Chummer
 					objWeapon.Cost = 0;
 					objWeapon.VehicleMounted = true;
 
-					// The first free Weapon Mount. Without one the player has to deal with the first one found.
+					// Without a free Weapon Mount the player has to deal with the first one found.
 					List<VehicleMod> lstMounts = _lstVehicleMods.Where(objMod => objMod.Name.StartsWith("Weapon Mount")).ToList();
 					VehicleMod objMount = lstMounts.Find(objMod => objMod.Weapons.Count == 0) ?? lstMounts.FirstOrDefault();
 					objMount?.Weapons.Add(objWeapon);
@@ -279,6 +279,7 @@ namespace Chummer
 		/// <summary>
 		/// Load the Vehicle from the XmlNode.
 		/// </summary>
+		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);

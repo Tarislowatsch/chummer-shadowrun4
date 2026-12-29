@@ -62,10 +62,10 @@ namespace Chummer
 			int.TryParse(objXmlMod["ammobonus"]?.InnerText, out _intAmmoBonus);
 			if (objXmlMod["ammoreplace"] != null)
 				_strAmmoReplace = objXmlMod["ammoreplace"].InnerText;
-			if (!int.TryParse(objXmlMod["accessorycostmultiplier"]?.InnerText, out _intAccessoryCostMultiplier))
-				_intAccessoryCostMultiplier = 1;
-			if (!int.TryParse(objXmlMod["modcostmultiplier"]?.InnerText, out _intModCostMultiplier))
-				_intModCostMultiplier = 1;
+			if (int.TryParse(objXmlMod["accessorycostmultiplier"]?.InnerText, out int intAccessoryCostMultiplier))
+				_intAccessoryCostMultiplier = intAccessoryCostMultiplier;
+			if (int.TryParse(objXmlMod["modcostmultiplier"]?.InnerText, out int intModCostMultiplier))
+				_intModCostMultiplier = intModCostMultiplier;
 			if (objXmlMod["addmode"] != null)
 				_strAddMode = objXmlMod["addmode"].InnerText;
 			int.TryParse(objXmlMod["fullburst"]?.InnerText, out _intFullBurst);
@@ -138,6 +138,7 @@ namespace Chummer
 		/// <summary>
 		/// Load the Attribute from the XmlNode.
 		/// </summary>
+		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);
