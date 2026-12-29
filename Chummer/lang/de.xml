@@ -1441,39 +1441,39 @@
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpense</key>
-			<text>Sind Sie sicher, dass Sie Karma für die Verbesserung von {0} ausgeben möchten?</text>
+			<text>Sind Sie sicher, dass Sie {2} Karma für die Verbesserung von {0} auf {1} ausgeben möchten?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseSpecialization</key>
-			<text>Sind Sie sicher, dass Sie Karma zum Ändern der Spezialisierung zu {0} ausgeben möchten?</text>
+			<text>Sind Sie sicher, dass Sie {1} Karma zum Ändern der Spezialisierung zu {0} ausgeben möchten?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseEnemy</key>
-			<text>Müssen Sie Karma ausgeben um diesen Feind zu entfernen?</text>
+			<text>Müssen Sie {0} Karma ausgeben um diesen Feind zu entfernen?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseSpend</key>
-			<text>Sind Sie sicher, dass Sie Karma für {0} ausgeben möchten?</text>
+			<text>Sind Sie sicher, dass Sie {1} Karma für {0} ausgeben möchten?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseRemove</key>
-			<text>Sind Sie sicher, dass Sie Karma für das Entfernen von {0} ausgeben möchten?</text>
+			<text>Sind Sie sicher, dass Sie {1} Karma für das Entfernen von {0} ausgeben möchten?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseComplexFormOption</key>
-			<text>Sind Sie sicher, dass Sie diese Komplexe Form Option hinzufügen möchten?</text>
+			<text>Sind Sie sicher, dass Sie diese Komplexe Form Option für {0} Karma hinzufügen möchten?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseFocus</key>
-			<text>Sind Sie sicher, dass Sie Karma für das Binden des Fokus ausgeben möchten?</text>
+			<text>Sind Sie sicher, dass Sie {0} Karma für das Binden von {1} ausgeben möchten?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseJoinGroup</key>
-			<text>Möchten Sie wirklich Karma ausgeben um dieser Gruppe beizutreten?</text>
+			<text>Möchten Sie wirklich {0} Karma ausgeben um dieser Gruppe beizutreten?</text>
 		</string>
 		<string>
 			<key>Message_ConfirmKarmaExpenseLeaveGroup</key>
-			<text>Möchten Sie wirklich Karma ausgeben um diese Gruppe zu verlassen?</text>
+			<text>Möchten Sie wirklich {0} Karma ausgeben um diese Gruppe zu verlassen?</text>
 		</string>
 		<string>
 			<key>MessageTitle_ConfirmKarmaExpense</key>
@@ -3053,11 +3053,11 @@
 		</string>
 		<string>
 			<key>Tip_BuildFoci</key>
-			<text>Jeder gebundene Fokus kostet GP in Höhe seiner Kraftstufe.</text>
+			<text>Jeder gebundene Fokus kostet {0} GP pro Kraftstufe.</text>
 		</string>
 		<string>
 			<key>Tip_BuildManeuvers</key>
-			<text>Jedes Kampfkunstmanöver kostet 2 BP.</text>
+			<text>Jedes Kampfkunstmanöver kostet {0} GP.</text>
 		</string>
 		<string>
 			<key>Label_OtherPhysicalCM</key>
@@ -3501,7 +3501,7 @@
 		</string>
 		<string>
 			<key>Message_CyberwareSuite_InvalidFileName</key>
-			<text>Dateiname muss mit "custom" anfangen und mit "_cyberware.xml" enden.</text>
+			<text>Dateiname muss mit "custom" anfangen und mit "_{0}.xml" enden.</text>
 		</string>
 		<string>
 			<key>MessageTitle_CyberwareSuite_InvalidFileName</key>

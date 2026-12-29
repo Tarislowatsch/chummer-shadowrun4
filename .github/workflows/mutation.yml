@@ -27,8 +27,8 @@ jobs:
       contains(github.event.pull_request.labels.*.name, 'mutation-tests') &&
       (github.event.action != 'labeled' || github.event.label.name == 'mutation-tests')
     runs-on: windows-latest
-    # Backstop: a large change can place hundreds of mutants.
-    timeout-minutes: 90
+    # Leaves room for the upload after the time limit of the run itself.
+    timeout-minutes: 100
 
     strategy:
       fail-fast: false
@@ -49,9 +49,14 @@ jobs:
           msbuild ChummerCS.sln -t:Restore /p:Configuration=Debug /p:Platform=x86
           /nologo /verbosity:minimal
 
+      # - backstop: a large change can place hundreds of mutants
+      # - a limit on the step, not the job: the upload still runs
       - name: Run mutation tests
+        timeout-minutes: 85
         shell: pwsh
-        run: ./tools/ci/Mutation.ps1 -Base HEAD^1 -Shard ${{ strategy.job-index }}/${{ strategy.job-total }}
+        run: >
+          ./tools/ci/Mutation.ps1 -Base HEAD^1 -KeepPartial
+          -Shard ${{ strategy.job-index }}/${{ strategy.job-total }}
 
       # Mutation.ps1 -FromReport reads the part from this name.
       - uses: actions/upload-artifact@v4
