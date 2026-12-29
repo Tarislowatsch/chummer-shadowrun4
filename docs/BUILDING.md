@@ -550,15 +550,23 @@ job is not a required check.
   against the full suite a second time. A change to `Chummer/*.cs` without a
   changed test class is reported as having no tests.
 - **Parts.** Every mutant runs all the changed test classes, so a change next
-  to a large class took longer than the job's 90 minutes. Eight `mutants` jobs
+  to a large class once outran the job's time limit. Eight `mutants` jobs
   share the changed lines, and `mutation tests` turns their reports into one
   summary. The matrix in `mutation.yml` is the only source of the count. A run
   of changed lines is cut only after the closing brace of a member: a mutant that
   crosses a span would be lost. The cut goes by indentation, so in
   `SplitButton.cs`, which has no namespace, it can fall inside a member. One
-  long member stays in one part. A part that hits the time limit has no report.
-  The summary then lists its lines as not tested, next to the results of the
-  others.
+  long member stays in one part.
+- **Time limit.** Each part may run for 85 minutes. A surviving mutant costs a
+  full run of the changed test classes, so many tests and many survivors can
+  exceed that. The part then fails, but keeps what it tested: with
+  `-KeepPartial`, Stryker writes its HTML report, which holds every mutant with
+  file and line, before the first test run, and the script logs each result in
+  `tested.txt`. The summary joins the two, says how many mutants were reached,
+  and counts the rest as other. Such a part cannot tell a timeout from a
+  survivor. If a part ends before that HTML exists, the summary lists its lines
+  as not tested. The switch uses Stryker's `--open-report`, which also opens a
+  browser, so only CI sets it.
 - **One mutant at a time.** Tests write `custom_*.xml` and `override_*.xml`
   into the output's `data` folder. Two test runs in parallel kill each other's
   mutants.

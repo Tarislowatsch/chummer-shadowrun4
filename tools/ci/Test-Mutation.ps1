@@ -86,6 +86,29 @@ try {
     }
     Write-Host 'Mutation.ps1: a file without mutants is read, a report of another commit is refused.'
 
+    # A killed run: the HTML from before the first mutant and the results logged since.
+    $part = New-Item -ItemType Directory -Path (Join-Path $repo 'partial/mutation-report-0-of-1')
+    $mutants = foreach ($id in 7, 9, 11) {
+        @{ id = "$id"; status = 'Pending'; mutatorName = 'Block'; replacement = 'a < b'
+           location = @{ start = @{ line = 2; column = 1 }; end = @{ line = 2; column = 9 } } }
+    }
+    $json = @{ files = @{ 'D:\a\Chummer\Code.cs' = @{ source = "a();`nb();`n"; mutants = @($mutants) } } } |
+        ConvertTo-Json -Depth 9 -Compress
+    # Windows PowerShell writes "<" as \u003c, Stryker does not.
+    $json = $json.Replace('\u003c', '<').Replace('<', '<" + "')
+    [IO.File]::WriteAllText((Join-Path $part 'mutation-report.html'), "<script>`r`n    app.report = $json;`r`n</script>")
+    Set-Content -LiteralPath (Join-Path $part 'tested.txt') -Value @(
+        'Mutant 1 of 3, 0 min, about 0 min left: 7: Negate expression, a test failed'
+        'Mutant 2 of 3, 0 min, about 0 min left: 9: Block removal, no test failed')
+    $summary = Join-Path $repo 'partial.md'
+    & $script -Base base -FromReport $part.Parent.FullName -Summary $summary
+    $text = Get-Content -LiteralPath $summary -Raw
+    foreach ($expected in 'part 0: 2 of 3 mutants tested', '| `Chummer/Code.cs` | 3 | 1 | 1 | 0 | 0 | 0 | 1 |',
+        '| `Chummer/Code.cs` | 2 | Block | `a < b` |') {
+        if (-not $text.Contains($expected)) { throw "'$expected' is missing:`n$text" }
+    }
+    Write-Host 'Mutation.ps1: a killed run keeps the mutants it tested.'
+
     # Stands in for Stryker, which aborts here with a message the filter hides.
     function dotnet {
         $global:LASTEXITCODE = 0
