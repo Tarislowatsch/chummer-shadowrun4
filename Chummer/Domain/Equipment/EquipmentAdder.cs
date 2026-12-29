@@ -171,8 +171,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// The mounts of a Weapon an Accessory can go on. Only a Weapon on a Vehicle leaves out the used ones.
+		/// The mounts of a Weapon an Accessory can go on.
 		/// </summary>
+		/// <remarks>Only a Weapon on a Vehicle leaves out the used ones.</remarks>
 		/// <param name="blnOnVehicle">Whether a Vehicle carries the Weapon.</param>
 		public IEnumerable<string> AccessoryMounts(Weapon objHolder, bool blnOnVehicle)
 		{

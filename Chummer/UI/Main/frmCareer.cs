@@ -8522,11 +8522,7 @@ namespace Chummer
 
 		private void tsWeaponAddUnderbarrel_Click(object sender, EventArgs e)
 		{
-			// A part of the Weapon stands for the Weapon.
-			if (treWeapons.SelectedNode?.Level > 1)
-				treWeapons.SelectedNode = treWeapons.SelectedNode.Parent;
-
-			_objFunctions.PickUnderbarrelWeapons(this, _objAdder, _objFunctions.SelectedWeapon(_objWeaponTree), ShowWeaponChange);
+			_objFunctions.PickUnderbarrelWeapons(this, _objAdder, _objFunctions.SelectWeaponOfPart(_objWeaponTree), ShowWeaponChange);
 		}
 
 		private void tsAddComplexFormOption_Click(object sender, EventArgs e)

@@ -671,12 +671,21 @@ namespace Chummer
 			});
 		}
 
-		// Shows the item, or tells the user why it was refused. Returns whether they want to pick another one.
+		// - shows the item, or tells the user why it was refused
+		// - returns whether they want to pick another one
 		private bool ShowAddition<T>(EquipmentAddition<T> objAddition, bool blnAddAgain, Action<EquipmentAddition<T>> actShow) where T : CatalogEntity
 		{
 			if (!ShowRefusal(objAddition.Refusal))
 				actShow(objAddition);
 			return blnAddAgain && objAddition.Refusal != AdditionRefusal.ChoiceCancelled;
+		}
+
+		// The dialog returns whether the user wants another one.
+		private static void PickWhileWanted(Func<bool> funcPickOne)
+		{
+			while (funcPickOne())
+			{
+			}
 		}
 
 		/// <summary>
@@ -718,7 +727,7 @@ namespace Chummer
 
 		private void PickWeapons(IWin32Window frmOwner, Func<string, int, bool, EquipmentAddition<Weapon>> funcAdd, Action<Weapon> actShow)
 		{
-			bool PickOne()
+			PickWhileWanted(() =>
 			{
 				frmSelectWeapon frmPickWeapon = new frmSelectWeapon(_objCharacter, _objCharacter.Created);
 				if (frmPickWeapon.ShowDialog(frmOwner) == DialogResult.Cancel)
@@ -726,11 +735,7 @@ namespace Chummer
 
 				return ShowAddition(funcAdd(frmPickWeapon.SelectedWeapon, frmPickWeapon.Markup, frmPickWeapon.FreeCost), frmPickWeapon.AddAgain,
 					objAddition => actShow(objAddition.Item));
-			}
-
-			while (PickOne())
-			{
-			}
+			});
 		}
 
 		/// <summary>
@@ -740,6 +745,18 @@ namespace Chummer
 		{
 			TreeNode objNode = objWeaponTree.SelectedNode;
 			return new WeaponHolder(FindWeapon(objNode?.Tag.ToString(), _objCharacter.Weapons), objNode, objWeaponTree.Menus, false);
+		}
+
+		/// <summary>
+		/// Select the carried Weapon that the selected part belongs to.
+		/// </summary>
+		public WeaponHolder SelectWeaponOfPart(FormWeaponTree objWeaponTree)
+		{
+			TreeNode objNode = objWeaponTree.SelectedNode;
+			while (objNode?.Level > 1)
+				objNode = objNode.Parent;
+			objWeaponTree.SelectedNode = objNode;
+			return SelectedWeapon(objWeaponTree);
 		}
 
 		/// <summary>
@@ -802,7 +819,7 @@ namespace Chummer
 				objSelected => objAdder.RefusalForAccessory(objSelected, objHolder.OnVehicle)))
 				return;
 
-			bool PickOne()
+			PickWhileWanted(() =>
 			{
 				frmSelectWeaponAccessory frmPickAccessory = new frmSelectWeaponAccessory(_objCharacter, _objCharacter.Created)
 				{
@@ -818,11 +835,7 @@ namespace Chummer
 					CreateWeaponAccessoryTreeNode(objAddition.Item, objHolder.Node, objHolder.Menus);
 					actAdded();
 				});
-			}
-
-			while (PickOne())
-			{
-			}
+			});
 		}
 
 		/// <summary>
@@ -840,7 +853,7 @@ namespace Chummer
 				objSelected => objAdder.RefusalForMod(objSelected)))
 				return;
 
-			bool PickOne()
+			PickWhileWanted(() =>
 			{
 				frmSelectVehicleMod frmPickMod = new frmSelectVehicleMod(_objCharacter, _objCharacter.Created)
 				{
@@ -857,11 +870,7 @@ namespace Chummer
 					CreateWeaponModTreeNode(objAddition.Item, objHolder.Node, objHolder.Menus);
 					actAdded();
 				});
-			}
-
-			while (PickOne())
-			{
-			}
+			});
 		}
 
 		/// <summary>

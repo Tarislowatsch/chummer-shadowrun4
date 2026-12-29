@@ -70,8 +70,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | accessory, underbarrel weapon",
-				"accessory Imaging Scope at Top on Ares Predator IV, Nuyen 999700, entries 1; dirty; on "
-				+ "Ares Predator IV"
+				"accessory Imaging Scope at Top on Ares Alpha, Nuyen 999700, entries 1; dirty; on "
+				+ "Ares Alpha"
 			},
 			{
 				"career | accessory, weapon takes none",
@@ -194,6 +194,11 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{ "career | underbarrel, dialog cancelled", "; clean; on Ares Predator IV" },
 			{
+				"career | underbarrel, gear in an accessory selected",
+				"underbarrel Colt America L36 on Ares Predator IV, Nuyen 999850, entries 1; dirty; on "
+				+ "Colt America L36"
+			},
+			{
 				"career | underbarrel, group selected",
 				"; clean; on Selected Weapons; 'Select Weapon' [OK] [You must first select a Weapon to "
 				+ "add an Underbarrel Weapon to.] -> OK"
@@ -208,6 +213,11 @@ namespace Chummer.GoldenMaster.Tests
 				"career | underbarrel, nothing selected",
 				"; clean; on ; 'Select Weapon' [OK] [You must first select a Weapon to add an "
 				+ "Underbarrel Weapon to.] -> OK"
+			},
+			{
+				"career | underbarrel, part of an underbarrel weapon selected",
+				"underbarrel Colt America L36 on Ares Predator IV, Nuyen 999850, entries 1; dirty; on "
+				+ "Colt America L36"
 			},
 			{
 				"career | underbarrel, part selected",
@@ -365,7 +375,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | accessory, underbarrel weapon",
-				"accessory Imaging Scope at Top on Ares Predator IV; dirty; on Ares Predator IV"
+				"accessory Imaging Scope at Top on Ares Alpha; dirty; on Ares Alpha"
 			},
 			{
 				"creation | accessory, weapon takes none",
@@ -478,6 +488,10 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{ "creation | underbarrel, dialog cancelled", "; clean; on Ares Predator IV" },
 			{
+				"creation | underbarrel, gear in an accessory selected",
+				"underbarrel Colt America L36 on Ares Predator IV; dirty; on Colt America L36"
+			},
+			{
 				"creation | underbarrel, group selected",
 				"; clean; on Selected Weapons; 'Select Weapon' [OK] [You must first select a Weapon to "
 				+ "add an Underbarrel Weapon to.] -> OK"
@@ -491,6 +505,10 @@ namespace Chummer.GoldenMaster.Tests
 				"creation | underbarrel, nothing selected",
 				"; clean; on ; 'Select Weapon' [OK] [You must first select a Weapon to add an "
 				+ "Underbarrel Weapon to.] -> OK"
+			},
+			{
+				"creation | underbarrel, part of an underbarrel weapon selected",
+				"underbarrel Colt America L36 on Ares Predator IV; dirty; on Colt America L36"
 			},
 			{
 				"creation | underbarrel, part selected",
@@ -662,6 +680,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "underbarrel, group selected", () => Underbarrel(Group("treWeapons")) },
 			{ "underbarrel, nothing selected", () => Underbarrel(Nothing("treWeapons")) },
 			{ "underbarrel, part selected", () => Underbarrel(PartSelected) },
+			{ "underbarrel, gear in an accessory selected", () => Underbarrel(AccessoryGearSelected) },
+			{ "underbarrel, part of an underbarrel weapon selected", () => Underbarrel(UnderbarrelPartSelected) },
 			{ "mounted", () => Gun(Mount, MountWeapon) },
 			{ "mounted, mechanical arm", () => Gun((form, character) => SelectMod(form, character, "Mechanical Arm"), MountWeapon) },
 			{ "mounted, add more", () => With(Gun(Mount, MountWeapon), Twice) },
@@ -818,7 +838,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void UnderbarrelSelected(Form form, Character character)
 		{
 			Pistol()(form, character);
-			Buy(form, AddUnderbarrel, PickPistol);
+			Buy(form, AddUnderbarrel, dialog => EquipmentForm.PickWeapon(dialog, "Assault Rifles", "Ares Alpha", true));
 			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().UnderbarrelWeapons.Last().InternalId);
 		}
 
@@ -826,6 +846,23 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Pistol()(form, character);
 			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().WeaponMods.First().InternalId);
+		}
+
+		private static void AccessoryGearSelected(Form form, Character character)
+		{
+			Pistol()(form, character);
+			Buy(form, AddAccessory, dialog => EquipmentForm.PickWeaponAccessory(dialog, "Imaging Scope", true));
+			WeaponAccessory scope = character.Weapons.Last().WeaponAccessories.Last();
+			KarmaUndoTests.Pick(form, "treWeapons", scope.InternalId);
+			Buy(form, "tsWeaponAccessoryAddGear_Click", dialog => EquipmentForm.PickGear(dialog, "Vision Enhancements", "Low Light", true));
+			KarmaUndoTests.Pick(form, "treWeapons", scope.Gear.Single().InternalId);
+		}
+
+		private static void UnderbarrelPartSelected(Form form, Character character)
+		{
+			UnderbarrelSelected(form, character);
+			Buy(form, AddAccessory, dialog => EquipmentForm.PickWeaponAccessory(dialog, "Imaging Scope", true));
+			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().UnderbarrelWeapons.Last().WeaponAccessories.Last().InternalId);
 		}
 
 		private static Action<Form, Character> Nothing(string tree)
