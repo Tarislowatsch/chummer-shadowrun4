@@ -539,11 +539,7 @@ namespace Chummer.GoldenMaster.Tests
 				Price = 7,
 				Prepare = character => { },
 				Buy = form => FormHost.Click(form, "cmdKarmaSpent_Click"),
-				Choose = dialog => FormHost.Confirm<frmExpense>(dialog, () =>
-				{
-					FormHost.ControlField<NumericUpDown>(dialog, "nudAmount").Value = 7;
-					FormHost.ControlField<TextBox>(dialog, "txtDescription").Text = "Bribe";
-				}),
+				Choose = dialog => FormHost.Confirm<frmExpense>(dialog, () => Expenses.Enter(dialog, 7, "Bribe")),
 				Choice = new[] { "Title_Expense_Karma" },
 				Reason = "Bribe",
 				Type = KarmaExpenseType.ManualSubtract,

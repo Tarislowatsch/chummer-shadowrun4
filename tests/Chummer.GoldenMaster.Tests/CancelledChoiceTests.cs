@@ -87,10 +87,8 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			AddCancelled(Career, 1, form =>
 			{
-				ExpenseUndo undo = new ExpenseUndo();
-				undo.CreateKarma(KarmaExpenseType.RemoveQuality, "Allergy (Uncommon, Mild)");
 				KarmaUndoTests.UndoExpense(form, Expenses.Book(KarmaUndoTests.Of(form), ExpenseType.Karma, 0, "",
-					DateTime.Now, undo));
+					DateTime.Now, Expenses.Undo(KarmaExpenseType.RemoveQuality, "Allergy (Uncommon, Mild)")));
 			}, dialog => false, new[] { FormHost.IDYES });
 		}
 

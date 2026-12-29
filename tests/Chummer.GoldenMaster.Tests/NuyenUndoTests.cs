@@ -408,9 +408,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal static ExpenseLogEntry Book(Character character, string type, string id, int amount = -Price)
 		{
-			ExpenseUndo undo = new ExpenseUndo();
-			undo.CreateNuyen((NuyenExpenseType)Enum.Parse(typeof(NuyenExpenseType), type), id, 1);
-			return Expenses.Book(character, ExpenseType.Nuyen, amount, "bought", DateTime.Now, undo);
+			return Expenses.Book(character, ExpenseType.Nuyen, amount, "bought", DateTime.Now,
+				Expenses.Undo(ExpenseType.Nuyen, type, id, 1));
 		}
 
 		private static Weapon NewWeapon(Character character, string location)

@@ -37,6 +37,34 @@ namespace Chummer.GoldenMaster.Tests
 			return entry;
 		}
 
+		internal static ExpenseUndo Undo(KarmaExpenseType type, string objectId)
+		{
+			ExpenseUndo undo = new ExpenseUndo();
+			undo.CreateKarma(type, objectId);
+			return undo;
+		}
+
+		internal static ExpenseUndo Undo(NuyenExpenseType type, string objectId, int qty = 0)
+		{
+			ExpenseUndo undo = new ExpenseUndo();
+			undo.CreateNuyen(type, objectId, qty);
+			return undo;
+		}
+
+		// For test data that names the type of either currency.
+		internal static ExpenseUndo Undo(ExpenseType type, string kind, string objectId = "", int qty = 0)
+		{
+			return type == ExpenseType.Nuyen
+				? Undo((NuyenExpenseType)Enum.Parse(typeof(NuyenExpenseType), kind), objectId, qty)
+				: Undo((KarmaExpenseType)Enum.Parse(typeof(KarmaExpenseType), kind), objectId);
+		}
+
+		internal static void Enter(Form dialog, int amount, string reason)
+		{
+			FormHost.ControlField<NumericUpDown>(dialog, "nudAmount").Value = amount;
+			FormHost.ControlField<TextBox>(dialog, "txtDescription").Text = reason;
+		}
+
 		internal static void Select(Form form, ExpenseLogEntry entry)
 		{
 			((frmCareer)form).PopulateExpenseList();

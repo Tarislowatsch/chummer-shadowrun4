@@ -33,27 +33,21 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static void AssertEdited(ExpenseType type, string kind, int amount, int entered, int kept)
 		{
-			FormHost.Result result = Edit(type, Undo(type, kind), amount, dialog => FormHost.Confirm<frmExpense>(dialog, () =>
+			FormHost.Result result = Edit(type, Expenses.Undo(type, kind), amount, dialog => FormHost.Confirm<frmExpense>(dialog, () =>
 			{
 				NumericUpDown field = FormHost.ControlField<NumericUpDown>(dialog, "nudAmount");
-				TextBox reason = FormHost.ControlField<TextBox>(dialog, "txtDescription");
 				DateTimePicker date = FormHost.ControlField<DateTimePicker>(dialog, "datDate");
 				Assert.Equal(amount, field.Value);
 				Assert.Equal(kind.StartsWith("Manual"), field.Enabled);
-				Assert.Equal("old", reason.Text);
+				Assert.Equal("old", FormHost.ControlField<TextBox>(dialog, "txtDescription").Text);
 				Assert.Equal(Booked, date.Value);
 				Assert.True(FormHost.ControlField<CheckBox>(dialog, "chkRefund").Checked);
-				field.Value = entered;
-				reason.Text = "new";
+				Expenses.Enter(dialog, entered, "new");
 				date.Value = Moved;
 			}), (form, character, entry) =>
 			{
-				Assert.Equal(kept, entry.Amount);
-				Assert.Equal("new", entry.Reason);
-				Assert.Equal(Moved, entry.Date);
+				AssertEntry(character, entry, kept, "new", Moved, kept - amount);
 				Assert.True(entry.Refund);
-				Assert.Equal(Balance + (type == ExpenseType.Karma ? kept - amount : 0), character.Karma);
-				Assert.Equal(Balance + (type == ExpenseType.Nuyen ? kept - amount : 0), character.Nuyen);
 				Assert.Equal(character.Karma.ToString(), Shown(form, "tssKarma"));
 				Assert.Equal(character.Nuyen + "\u00a5", Shown(form, "tssNuyen"));
 				Assert.Equal("new", ExpenseListTests.VisibleList(form, "lst" + type).Items[0].SubItems[2].Text);
@@ -67,11 +61,8 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(ExpenseType.Nuyen)]
 		public void ACancelledChangeLeavesTheEntry(ExpenseType type)
 		{
-			FormHost.Result result = Edit(type, Undo(type, "ManualAdd"), 5, dialog => FormHost.Confirm<frmExpense>(dialog, () =>
-			{
-				FormHost.ControlField<NumericUpDown>(dialog, "nudAmount").Value = 8;
-				FormHost.ControlField<TextBox>(dialog, "txtDescription").Text = "new";
-			}, "cmdCancel_Click"), AssertUnchanged);
+			FormHost.Result result = Edit(type, Expenses.Undo(type, "ManualAdd"), 5, dialog =>
+				FormHost.Confirm<frmExpense>(dialog, () => Expenses.Enter(dialog, 8, "new"), "cmdCancel_Click"), AssertUnchanged);
 			Assert.Single(result.DialogTitles);
 		}
 
@@ -91,7 +82,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(ExpenseType.Nuyen, "tsUndoNuyenExpense_Click")]
 		public void WithoutASelectionNothingOpens(ExpenseType type, string handler)
 		{
-			Open(type, Undo(type, "ManualAdd"), 5, null, (form, character, entry) =>
+			Open(type, Expenses.Undo(type, "ManualAdd"), 5, null, (form, character, entry) =>
 			{
 				FormHost.Click(form, handler);
 				AssertUnchanged(form, character, entry);
@@ -131,21 +122,24 @@ namespace Chummer.GoldenMaster.Tests
 			entry.Edit(character, 8, "new", Moved);
 
 			Assert.Equal(manual, entry.IsManual);
-			Assert.Equal(manual ? 8 : 5, entry.Amount);
-			Assert.Equal("new", entry.Reason);
-			Assert.Equal(Moved, entry.Date);
-			Assert.Equal(Balance + (manual && type == ExpenseType.Karma ? 3 : 0), character.Karma);
-			Assert.Equal(Balance + (manual && type == ExpenseType.Nuyen ? 3 : 0), character.Nuyen);
+			AssertEntry(character, entry, manual ? 8 : 5, "new", Moved, manual ? 3 : 0);
 		}
 
 		private static void AssertUnchanged(Form form, Character character, ExpenseLogEntry entry)
 		{
-			Assert.Equal(5, entry.Amount);
-			Assert.Equal("old", entry.Reason);
-			Assert.Equal(Booked, entry.Date);
-			Assert.Equal(Balance, character.Karma);
-			Assert.Equal(Balance, character.Nuyen);
+			AssertEntry(character, entry, 5, "old", Booked, 0);
 			Assert.False(FormHost.IsDirty(form));
+		}
+
+		// Only the balance of the entry's own currency moves.
+		private static void AssertEntry(Character character, ExpenseLogEntry entry, int amount, string reason,
+			DateTime date, int difference)
+		{
+			Assert.Equal(amount, entry.Amount);
+			Assert.Equal(reason, entry.Reason);
+			Assert.Equal(date, entry.Date);
+			Assert.Equal(Balance + (entry.Type == ExpenseType.Karma ? difference : 0), character.Karma);
+			Assert.Equal(Balance + (entry.Type == ExpenseType.Nuyen ? difference : 0), character.Nuyen);
 		}
 
 		private static FormHost.Result Edit(ExpenseType type, ExpenseUndo undo, int amount, Func<Form, bool> answer,
@@ -184,17 +178,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static ExpenseLogEntry Other(Character character, ExpenseType type)
 		{
-			return Expenses.Book(character, type, 1, "other", Booked.AddDays(-1), Undo(type, "ManualAdd"));
-		}
-
-		private static ExpenseUndo Undo(ExpenseType type, string kind)
-		{
-			ExpenseUndo undo = new ExpenseUndo();
-			if (type == ExpenseType.Nuyen)
-				undo.CreateNuyen((NuyenExpenseType)Enum.Parse(typeof(NuyenExpenseType), kind), "");
-			else
-				undo.CreateKarma((KarmaExpenseType)Enum.Parse(typeof(KarmaExpenseType), kind), "");
-			return undo;
+			return Expenses.Book(character, type, 1, "other", Booked.AddDays(-1), Expenses.Undo(type, "ManualAdd"));
 		}
 
 		private static string Shown(Form form, string label)

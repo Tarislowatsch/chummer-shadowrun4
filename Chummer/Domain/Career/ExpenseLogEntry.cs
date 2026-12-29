@@ -96,7 +96,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Change the entry afterwards. The difference goes to the character's Karma or Nuyen, a purchase keeps its amount.
+		/// Change the entry afterwards, a purchase keeps its amount.
 		/// </summary>
 		public void Edit(Character objCharacter, int intAmount, string strReason, DateTime datDate)
 		{
@@ -272,7 +272,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Whether the player entered the amount by hand, so it is no purchase.
+		/// Whether the player entered the amount by hand.
 		/// </summary>
 		public bool IsManual
 		{
