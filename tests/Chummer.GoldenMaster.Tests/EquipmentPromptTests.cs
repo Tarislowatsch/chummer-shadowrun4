@@ -38,7 +38,7 @@ namespace Chummer.GoldenMaster.Tests
 					new List<Weapon>()).Cost) },
 			{ "gear", new Kind("gear", "Sim Recording", node => ProbeObjects.NewGear(new Character(), node).Cost) },
 			{ "vehicle mod", new Kind("vehicle-mods", "Generic Mod", node =>
-				CreateBaseline.NewVehicleMod(node, new Character(), new TreeNode()).Cost) },
+				CreateBaseline.NewVehicleMod(node, new Character()).Cost) },
 		};
 
 		// - without a range nothing is asked: what stays as the cost differs per class

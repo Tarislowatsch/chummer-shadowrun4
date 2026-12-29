@@ -549,81 +549,25 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Add a Vehicle to the TreeView.
+		/// Add a Vehicle and everything in it to the Vehicle list.
 		/// </summary>
 		/// <param name="objVehicle">Vehicle to add.</param>
-		/// <param name="treVehicles">Vehicle TreeView.</param>
-		/// <param name="cmsVehicle">ContextMenuStrip for the Vehicle Node.</param>
-		/// <param name="cmsVehicleLocation">ContextMenuStrip for Vehicle Location Nodes.</param>
-		/// <param name="cmsVehicleWeapon">ContextMenuStrip for Vehicle Weapon Nodes.</param>
-		/// <param name="cmsWeaponMod">ContextMenuStrip for Vehicle Weapon Mod Nodes.</param>
-		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Vehicle Weapon Accessory Nodes.</param>
-		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Vehicle Weapon Accessory Gear Nodes.</param>
-		/// <param name="cmsVehicleGear">ContextMenuStrip for Vehicle Gear Nodes.</param>
-		public void CreateVehicleTreeNode(Vehicle objVehicle, TreeView treVehicles, ContextMenuStrip cmsVehicle, ContextMenuStrip cmsVehicleLocation, ContextMenuStrip cmsVehicleWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear, ContextMenuStrip cmsVehicleGear)
+		/// <param name="objVehicleTree">Vehicle list to append the Node to.</param>
+		public TreeNode CreateVehicleTreeNode(Vehicle objVehicle, FormVehicleTree objVehicleTree)
 		{
-			TreeNode objNode = new TreeNode();
-			objNode.Text = objVehicle.DisplayName;
-			objNode.Tag = objVehicle.InternalId;
-			if (objVehicle.Notes != string.Empty)
-				objNode.ForeColor = Color.SaddleBrown;
-			objNode.ToolTipText = objVehicle.Notes;
+			TreeNode objNode = NewNode(objVehicle.DisplayName, objVehicle.InternalId, objVehicle.Notes, objVehicleTree.VehicleMenu);
 
-			// Populate the list of Vehicle Locations.
 			foreach (string strLocation in objVehicle.Locations)
-			{
-				TreeNode objLocation = new TreeNode();
-				objLocation.Tag = strLocation;
-				objLocation.Text = strLocation;
-				objLocation.ContextMenuStrip = cmsVehicleLocation;
-				objNode.Nodes.Add(objLocation);
-			}
+				objNode.Nodes.Add(NewNode(strLocation, strLocation, "", objVehicleTree.LocationMenu));
 
-			// VehicleMods.
 			foreach (VehicleMod objMod in objVehicle.Mods)
-			{
-				TreeNode objChildNode = new TreeNode();
-				objChildNode.Text = objMod.DisplayName;
-				objChildNode.Tag = objMod.InternalId;
-				if (objMod.IncludedInVehicle)
-					objChildNode.ForeColor = SystemColors.GrayText;
-				if (objMod.Notes != string.Empty)
-					objChildNode.ForeColor = Color.SaddleBrown;
-				objChildNode.ToolTipText = objMod.Notes;
-
-				// Cyberware.
-				foreach (Cyberware objCyberware in objMod.Cyberware)
-					BuildCyberwareTree(objCyberware, objChildNode, null, null);
-
-				// VehicleWeapons.
-				foreach (Weapon objWeapon in objMod.Weapons)
-					CreateWeaponTreeNode(objWeapon, objChildNode, cmsVehicleWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-
-				// Attach the ContextMenuStrip.
-				objChildNode.ContextMenuStrip = cmsVehicle;
-
-				objNode.Nodes.Add(objChildNode);
-				objNode.Expand();
-			}
+				CreateVehicleModTreeNode(objMod, objNode, objVehicleTree);
 
 			// Vehicle Weapons (not attached to a mount).
-			foreach (Weapon objWeapon in objVehicle.Weapons)
-				CreateWeaponTreeNode(objWeapon, objNode, cmsVehicleWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			ShowWeapons(objVehicle.Weapons, objNode, objVehicleTree.WeaponMenus);
 
-			// Vehicle Gear.
 			foreach (Gear objGear in objVehicle.Gear)
 			{
-				TreeNode objGearNode = new TreeNode();
-				objGearNode.Text = objGear.DisplayName;
-				objGearNode.Tag = objGear.InternalId;
-				if (objGear.Notes != string.Empty)
-					objGearNode.ForeColor = Color.SaddleBrown;
-				objGearNode.ToolTipText = objGear.Notes;
-
-				BuildGearTree(objGear, objGearNode, cmsVehicleGear);
-
-				objGearNode.ContextMenuStrip = cmsVehicleGear;
-
 				TreeNode objParent = objNode;
 				if (objGear.Location != "")
 				{
@@ -637,13 +581,27 @@ namespace Chummer
 					}
 				}
 
-				objParent.Nodes.Add(objGearNode);
-				objParent.Expand();
+				CreateGearTreeNode(objGear, objParent, objVehicleTree.GearMenu);
 			}
 
-			objNode.ContextMenuStrip = cmsVehicle;
-			treVehicles.Nodes[0].Nodes.Add(objNode);
-			treVehicles.Nodes[0].Expand();
+			return AddBelow(objVehicleTree.Root, objNode);
+		}
+
+		/// <summary>
+		/// Add a Vehicle Mod and everything in it to the Node of its Vehicle.
+		/// </summary>
+		/// <param name="objMod">Vehicle Mod to add.</param>
+		/// <param name="objVehicleNode">Node of the Vehicle.</param>
+		/// <param name="objVehicleTree">Vehicle list with the menus of the Nodes.</param>
+		public TreeNode CreateVehicleModTreeNode(VehicleMod objMod, TreeNode objVehicleNode, FormVehicleTree objVehicleTree)
+		{
+			TreeNode objNode = AddBelow(objVehicleNode, NewNode(objMod.DisplayName, objMod.InternalId, objMod.Notes, objVehicleTree.VehicleMenu, objMod.IncludedInVehicle ? SystemColors.GrayText : Color.Empty));
+
+			foreach (Cyberware objCyberware in objMod.Cyberware)
+				BuildCyberwareTree(objCyberware, objNode, null, null);
+
+			ShowWeapons(objMod.Weapons, objNode, objVehicleTree.WeaponMenus);
+			return objNode;
 		}
 
 		/// <summary>
@@ -806,16 +764,12 @@ namespace Chummer
 		/// </summary>
 		/// <param name="frmOwner">Form that owns the dialog.</param>
 		/// <param name="objAdder">Adds the Cyberware to the Vehicle Mod.</param>
-		/// <param name="treVehicles">TreeView that holds the list of Vehicles.</param>
-		/// <param name="cmsVehicleWeapon">ContextMenuStrip for the Weapon Nodes.</param>
-		/// <param name="cmsVehicleWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
-		/// <param name="cmsVehicleWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
-		/// <param name="cmsVehicleWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
+		/// <param name="objVehicleTree">Vehicle list that holds the Vehicle Mod.</param>
 		/// <param name="actAdded">Updates the form after the Cyberware was added.</param>
 		/// <returns>Whether the user wants to pick another one.</returns>
-		public bool PickVehicleCyberware(IWin32Window frmOwner, EquipmentAdder objAdder, TreeView treVehicles, ContextMenuStrip cmsVehicleWeapon, ContextMenuStrip cmsVehicleWeaponMod, ContextMenuStrip cmsVehicleWeaponAccessory, ContextMenuStrip cmsVehicleWeaponAccessoryGear, Action actAdded)
+		public bool PickVehicleCyberware(IWin32Window frmOwner, EquipmentAdder objAdder, FormVehicleTree objVehicleTree, Action actAdded)
 		{
-			TreeNode objModNode = treVehicles.SelectedNode;
+			TreeNode objModNode = objVehicleTree.SelectedNode;
 			Vehicle objVehicle;
 			VehicleMod objMod = FindVehicleMod(objModNode.Tag.ToString(), _objCharacter.Vehicles, out objVehicle);
 			if (objMod == null || !objMod.AllowCyberware)
@@ -835,7 +789,7 @@ namespace Chummer
 			if (!ShowRefusal(objAddition.Refusal))
 			{
 				BuildCyberwareTree(objAddition.Item, objModNode, null, null);
-				ShowWeapons(objAddition.Weapons, objModNode.Parent, cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear);
+				ShowWeapons(objAddition.Weapons, objModNode.Parent, objVehicleTree.WeaponMenus);
 				actAdded();
 			}
 			return AsksAgain(frmPickCyberware.AddAgain, objAddition.Refusal);
@@ -896,7 +850,7 @@ namespace Chummer
 
 		private void ShowWeapons(IEnumerable<Weapon> lstWeapons, FormWeaponTree objWeaponTree)
 		{
-			ShowWeapons(lstWeapons, objWeaponTree.Root, objWeaponTree.WeaponMenu, objWeaponTree.ModMenu, objWeaponTree.AccessoryMenu, objWeaponTree.AccessoryGearMenu);
+			ShowWeapons(lstWeapons, objWeaponTree.Root, objWeaponTree.Menus);
 		}
 
 		/// <summary>
@@ -904,88 +858,41 @@ namespace Chummer
 		/// </summary>
 		/// <param name="lstWeapons">Weapons to show.</param>
 		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
-		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Nodes.</param>
-		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
-		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Weapon Accessory Nodes.</param>
-		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Weapon Accessory Gear Nodes.</param>
-		private void ShowWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		/// <param name="objMenus">Menus of the new Nodes.</param>
+		private void ShowWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, WeaponMenus objMenus)
 		{
 			foreach (Weapon objWeapon in lstWeapons)
-				CreateWeaponTreeNode(objWeapon, objWeaponsNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+				CreateWeaponTreeNode(objWeapon, objWeaponsNode, objMenus);
 		}
 
 		/// <summary>
-		/// Add a Weapon to the TreeView.
+		/// Add a Weapon to the Weapon list of a form.
+		/// </summary>
+		/// <param name="objWeapon">Weapon to add.</param>
+		/// <param name="objWeaponTree">Weapon list to append the Node to.</param>
+		public TreeNode CreateWeaponTreeNode(Weapon objWeapon, FormWeaponTree objWeaponTree)
+		{
+			return CreateWeaponTreeNode(objWeapon, objWeaponTree.Root, objWeaponTree.Menus);
+		}
+
+		/// <summary>
+		/// Add a Weapon and its parts to the Node of the item that holds it.
 		/// </summary>
 		/// <param name="objWeapon">Weapon to add.</param>
 		/// <param name="objWeaponsNode">Node to append the Weapon Node to.</param>
-		/// <param name="cmsWeapon">ContextMenuStrip for the Weapon Node.</param>
-		/// <param name="cmsWeaponMod">ContextMenuStrip for Weapon Mod Nodes.</param>
-		/// <param name="cmsWeaponAccessory">ContextMenuStrip for Vehicle Accessory Nodes.</param>
-		/// <param name="cmsWeaponAccessoryGear">ContextMenuStrip for Vehicle Weapon Accessory Gear Nodes.</param>
-		public void CreateWeaponTreeNode(Weapon objWeapon, TreeNode objWeaponsNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		/// <param name="objMenus">Menus of the new Nodes.</param>
+		public TreeNode CreateWeaponTreeNode(Weapon objWeapon, TreeNode objWeaponsNode, WeaponMenus objMenus)
 		{
-			TreeNode objNode = new TreeNode();
-			objNode.Text = objWeapon.DisplayName;
-			objNode.Tag = objWeapon.InternalId;
-			if (objWeapon.Category.StartsWith("Cyberware") || objWeapon.Category == "Gear" || objWeapon.Category.StartsWith("Quality"))
-				objNode.ForeColor = SystemColors.GrayText;
-			if (objWeapon.Notes != string.Empty)
-				objNode.ForeColor = Color.SaddleBrown;
-			objNode.ToolTipText = objWeapon.Notes;
+			bool blnFromItem = objWeapon.Category.StartsWith("Cyberware") || objWeapon.Category == "Gear" || objWeapon.Category.StartsWith("Quality");
+			TreeNode objNode = NewNode(objWeapon.DisplayName, objWeapon.InternalId, objWeapon.Notes, objMenus.Weapon, blnFromItem ? SystemColors.GrayText : Color.Empty);
 
-			// Add attached Weapon Accessories.
 			foreach (WeaponAccessory objAccessory in objWeapon.WeaponAccessories)
-			{
-				TreeNode objChild = new TreeNode();
-				objChild.Text = objAccessory.DisplayName;
-				objChild.Tag = objAccessory.InternalId;
-				objChild.ContextMenuStrip = cmsWeaponAccessory;
-				if (objAccessory.Notes != string.Empty)
-					objChild.ForeColor = Color.SaddleBrown;
-				objChild.ToolTipText = objAccessory.Notes;
+				CreateWeaponAccessoryTreeNode(objAccessory, objNode, objMenus);
 
-				// Add any Gear attached to the Weapon Accessory.
-				foreach (Gear objGear in objAccessory.Gear)
-				{
-					TreeNode objGearChild = new TreeNode();
-					objGearChild.Text = objGear.DisplayName;
-					objGearChild.Tag = objGear.InternalId;
-					if (objGear.Notes != string.Empty)
-						objGearChild.ForeColor = Color.SaddleBrown;
-					objGearChild.ToolTipText = objGear.Notes;
-
-					BuildGearTree(objGear, objGearChild, cmsWeaponAccessoryGear);
-
-					objGearChild.ContextMenuStrip = cmsWeaponAccessoryGear;
-					objChild.Nodes.Add(objGearChild);
-					objChild.Expand();
-				}
-
-				objNode.Nodes.Add(objChild);
-				objNode.Expand();
-			}
-
-			// Add Attached Weapon Modifications.
 			foreach (WeaponMod objMod in objWeapon.WeaponMods)
-			{
-				TreeNode objChild = new TreeNode();
-				objChild.Text = objMod.DisplayName;
-				objChild.Tag = objMod.InternalId;
-				objChild.ContextMenuStrip = cmsWeaponMod;
-				if (objMod.Notes != string.Empty)
-					objChild.ForeColor = Color.SaddleBrown;
-				objChild.ToolTipText = objMod.Notes;
-				objNode.Nodes.Add(objChild);
-				objNode.Expand();
-			}
+				CreateWeaponModTreeNode(objMod, objNode, objMenus);
 
-			// Add Underbarrel Weapons.
-			if (objWeapon.UnderbarrelWeapons.Count > 0)
-			{
-				foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-					CreateWeaponTreeNode(objUnderbarrelWeapon, objNode, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
-			}
+			ShowWeapons(objWeapon.UnderbarrelWeapons, objNode, objMenus);
 
 			// If this is not an Underbarrel Weapon and it has a Location, find the Location Node that this should be attached to instead.
 			if (!objWeapon.IsUnderbarrelWeapon && objWeapon.Location != string.Empty)
@@ -1000,9 +907,34 @@ namespace Chummer
 				}
 			}
 
-			objNode.ContextMenuStrip = cmsWeapon;
-			objWeaponsNode.Nodes.Add(objNode);
-			objWeaponsNode.Expand();
+			return AddBelow(objWeaponsNode, objNode);
+		}
+
+		/// <summary>
+		/// Add a Weapon Accessory and its Gear to the Node of its Weapon.
+		/// </summary>
+		/// <param name="objAccessory">Weapon Accessory to add.</param>
+		/// <param name="objWeaponNode">Node of the Weapon.</param>
+		/// <param name="objMenus">Menus of the new Nodes.</param>
+		public TreeNode CreateWeaponAccessoryTreeNode(WeaponAccessory objAccessory, TreeNode objWeaponNode, WeaponMenus objMenus)
+		{
+			TreeNode objNode = AddBelow(objWeaponNode, NewNode(objAccessory.DisplayName, objAccessory.InternalId, objAccessory.Notes, objMenus.Accessory));
+
+			foreach (Gear objGear in objAccessory.Gear)
+				CreateGearTreeNode(objGear, objNode, objMenus.AccessoryGear);
+
+			return objNode;
+		}
+
+		/// <summary>
+		/// Add a Weapon Mod to the Node of its Weapon.
+		/// </summary>
+		/// <param name="objMod">Weapon Mod to add.</param>
+		/// <param name="objWeaponNode">Node of the Weapon.</param>
+		/// <param name="objMenus">Menus of the new Nodes.</param>
+		public TreeNode CreateWeaponModTreeNode(WeaponMod objMod, TreeNode objWeaponNode, WeaponMenus objMenus)
+		{
+			return AddBelow(objWeaponNode, NewNode(objMod.DisplayName, objMod.InternalId, objMod.Notes, objMenus.Mod));
 		}
 		#endregion
 

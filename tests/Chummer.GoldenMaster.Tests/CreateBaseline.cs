@@ -70,7 +70,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("vehicles", "vehicles.xml", "/chummer/vehicles/vehicle", (node, character, weapons, run) =>
 			{
-				Vehicle vehicle = NewVehicle(node, character, new TreeNode());
+				Vehicle vehicle = NewVehicle(node, character);
 				return new[]
 				{
 					Value("TotalCost", () => vehicle.TotalCost), Value("TotalAccel", () => vehicle.TotalAccel),
@@ -81,7 +81,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("vehicle-mods", "vehicles.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
-				VehicleMod mod = NewVehicleMod(node, character, new TreeNode());
+				VehicleMod mod = NewVehicleMod(node, character);
 				return new[]
 				{
 					Value("TotalCost", () => mod.TotalCost), Value("TotalAvail", () => mod.TotalAvail),
@@ -90,7 +90,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("weapons", "weapons.xml", "/chummer/weapons/weapon", (node, character, weapons, run) =>
 			{
-				Weapon weapon = NewWeapon(node, character, new TreeNode());
+				Weapon weapon = ProbeObjects.NewWeapon(character, node, true);
 				return new[]
 				{
 					Value("TotalCost", () => weapon.TotalCost), Value("TotalAP", () => weapon.TotalAP),
@@ -103,7 +103,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("weapon-accessories", "weapons.xml", "/chummer/accessories/accessory", (node, character, weapons, run) =>
 			{
-				WeaponAccessory accessory = NewWeaponAccessory(node, character, new TreeNode());
+				WeaponAccessory accessory = NewWeaponAccessory(node, character);
 				accessory.Parent = ParentWeapon(character);
 				return new[]
 				{
@@ -112,7 +112,7 @@ namespace Chummer.GoldenMaster.Tests
 			}),
 			Of("weapon-mods", "weapons.xml", "/chummer/mods/mod", (node, character, weapons, run) =>
 			{
-				WeaponMod mod = NewWeaponMod(node, character, new TreeNode());
+				WeaponMod mod = NewWeaponMod(node, character);
 				mod.Parent = ParentWeapon(character);
 				return new[] { Value("TotalCost", () => mod.TotalCost), Value("TotalAvail", () => mod.TotalAvail) };
 			}),
@@ -178,7 +178,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - one fixed, ordinary carrier of each kind
 		private static Weapon ParentWeapon(Character character)
 		{
-			return NewWeapon(Record("weapons", "Ares Predator IV"), character, new TreeNode());
+			return ProbeObjects.NewWeapon(character, Record("weapons", "Ares Predator IV"), true);
 		}
 
 		private static Armor ParentArmor(Character character)
@@ -223,41 +223,31 @@ namespace Chummer.GoldenMaster.Tests
 			return quality;
 		}
 
-		internal static Vehicle NewVehicle(XmlNode node, Character character, TreeNode treeNode,
-			ContextMenuStrip menu = null, ContextMenuStrip gearMenu = null, ContextMenuStrip weaponMenu = null,
-			ContextMenuStrip accessoryMenu = null, ContextMenuStrip weaponModMenu = null)
+		internal static Vehicle NewVehicle(XmlNode node, Character character)
 		{
 			Vehicle vehicle = new Vehicle(character);
-			vehicle.Create(node, treeNode, menu, gearMenu, weaponMenu, accessoryMenu, weaponModMenu);
+			vehicle.Create(node);
 			return vehicle;
 		}
 
-		internal static VehicleMod NewVehicleMod(XmlNode node, Character character, TreeNode treeNode)
+		internal static VehicleMod NewVehicleMod(XmlNode node, Character character)
 		{
 			VehicleMod mod = new VehicleMod(character);
-			mod.Create(node, treeNode, LowestRating(node, anyRatingIsRated: false, readsMinRating: false));
+			mod.Create(node, LowestRating(node, anyRatingIsRated: false, readsMinRating: false));
 			return mod;
 		}
 
-		internal static Weapon NewWeapon(XmlNode node, Character character, TreeNode treeNode,
-			ContextMenuStrip menu = null, ContextMenuStrip accessoryMenu = null, ContextMenuStrip modMenu = null)
-		{
-			Weapon weapon = new Weapon(character);
-			weapon.Create(node, character, treeNode, menu, accessoryMenu, modMenu);
-			return weapon;
-		}
-
-		internal static WeaponAccessory NewWeaponAccessory(XmlNode node, Character character, TreeNode treeNode)
+		internal static WeaponAccessory NewWeaponAccessory(XmlNode node, Character character)
 		{
 			WeaponAccessory accessory = new WeaponAccessory(character);
-			accessory.Create(node, treeNode, "");
+			accessory.Create(node, "");
 			return accessory;
 		}
 
-		internal static WeaponMod NewWeaponMod(XmlNode node, Character character, TreeNode treeNode)
+		internal static WeaponMod NewWeaponMod(XmlNode node, Character character)
 		{
 			WeaponMod mod = new WeaponMod(character);
-			mod.Create(node, treeNode);
+			mod.Create(node);
 			return mod;
 		}
 

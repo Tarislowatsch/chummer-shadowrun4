@@ -35,17 +35,6 @@ namespace Chummer.GoldenMaster.Tests
 				"1594x colour none -> SaddleBrown, first Response 1",
 				"1594x tooltip '' -> 'note', first Response 1",
 			} },
-			{ "vehicle", new[]
-			{
-				"148x <vehicle gear> <vehicle gear> menu <> -> <vehicle gear>, first Kopierschutz (Stufe 2)",
-				"4x <vehicle> <weapon> colour none -> GrayText, first Rakete: Chrisantema (AT-15 Springer)",
-			} },
-			{ "weapon", new[]
-			{
-				"247x colour none -> GrayText, first Gehstock mit Schwert",
-				"2x expanded False -> True, first AK-98",
-				"12x order, first Ares Alpha Unterlauf-Granatwerfer | Smartgunsystem",
-			} },
 		};
 
 		public static IEnumerable<object[]> Names()
@@ -109,44 +98,6 @@ namespace Chummer.GoldenMaster.Tests
 				Gear(xml, character, false, compare)),
 			Of("gear copy", "gear", (xml, character, compare) =>
 				Gear(xml, character, true, compare)),
-			Of("vehicle", "vehicles", (xml, character, compare) =>
-			{
-				TreeNode node = new TreeNode();
-				Vehicle vehicle = CreateBaseline.NewVehicle(xml, character, node, Menu("vehicle"), Menu("vehicle gear"),
-					Menu("weapon"), Menu("accessory"), Menu("weapon mod"));
-				compare(node, Loaded(VehicleTree(character, vehicle)));
-			}),
-			Of("vehicle mod", "vehicle-mods", (xml, character, compare) =>
-			{
-				Vehicle vehicle = new Vehicle(character);
-				TreeNode node = new TreeNode();
-				VehicleMod mod = CreateBaseline.NewVehicleMod(xml, character, node);
-				vehicle.Mods.Add(mod);
-				compare(node, Loaded(VehicleTree(character, vehicle)).Nodes[0]);
-			}),
-			Of("weapon", "weapons", (xml, character, compare) =>
-			{
-				TreeNode node = new TreeNode();
-				Weapon weapon = CreateBaseline.NewWeapon(xml, character, node, Menu("weapon"), Menu("accessory"),
-					Menu("weapon mod"));
-				compare(node, Loaded(WeaponTree(character, weapon)));
-			}),
-			Of("weapon accessory", "weapon-accessories", (xml, character, compare) =>
-			{
-				Weapon weapon = new Weapon(character);
-				TreeNode node = new TreeNode();
-				WeaponAccessory accessory = CreateBaseline.NewWeaponAccessory(xml, character, node);
-				weapon.WeaponAccessories.Add(accessory);
-				compare(node, Loaded(WeaponTree(character, weapon)).Nodes[0]);
-			}),
-			Of("weapon mod", "weapon-mods", (xml, character, compare) =>
-			{
-				Weapon weapon = new Weapon(character);
-				TreeNode node = new TreeNode();
-				WeaponMod mod = CreateBaseline.NewWeaponMod(xml, character, node);
-				weapon.WeaponMods.Add(mod);
-				compare(node, Loaded(WeaponTree(character, weapon)).Nodes[0]);
-			}),
 			Of("quality", "qualities", (xml, character, compare) =>
 			{
 				foreach (QualitySource source in Enum.GetValues(typeof(QualitySource)))
@@ -185,11 +136,6 @@ namespace Chummer.GoldenMaster.Tests
 			Gear copy = (Gear)Activator.CreateInstance(original.GetType(), character);
 			copy.Copy(original, node);
 			return copy;
-		}
-
-		private static TreeNode Loaded(TreeView tree)
-		{
-			return tree.Nodes[0].Nodes[0];
 		}
 
 		private static TreeNode Leaf(string text, string tag)

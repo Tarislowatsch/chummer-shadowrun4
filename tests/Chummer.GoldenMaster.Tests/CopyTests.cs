@@ -31,8 +31,8 @@ namespace Chummer.GoldenMaster.Tests
 				}, null, character =>
 				{
 					character.Weapons.Clear();
-					character.Weapons.Add(CreateBaseline.NewWeapon(
-						CreateBaseline.Record("weapons", "Ares Predator IV"), character, new TreeNode()));
+					character.Weapons.Add(ProbeObjects.NewWeapon(character,
+						CreateBaseline.Record("weapons", "Ares Predator IV"), true));
 				});
 
 				Assert.Same(before, GlobalOptions.Instance.Clipboard);

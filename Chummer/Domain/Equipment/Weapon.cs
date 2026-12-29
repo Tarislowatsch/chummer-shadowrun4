@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -63,15 +61,10 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Weapon from an XmlNode and return the TreeNodes for it.
+		/// Create a Weapon from an XmlNode.
 		/// <param name="objXmlWeapon">XmlNode to create the object from.</param>
-		/// <param name="objCharacter">Character that the Weapon is being added to.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
-		/// <param name="cmsWeapon">ContextMenuStrip to use for Weapons.</param>
-		/// <param name="cmsWeaponAccessory">ContextMenuStrip to use for Accessories.</param>
-		/// <param name="cmsWeaponMod">ContextMenuStrip to use for Weapon Mods.</param>
 		/// <param name="blnCreateChildren">Whether or not child items should be created.</param>
-		public void Create(XmlNode objXmlWeapon, Character objCharacter, TreeNode objNode, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponMod, bool blnCreateChildren = true)
+		public void Create(XmlNode objXmlWeapon, bool blnCreateChildren = true)
 		{
 			_strName = objXmlWeapon["name"].InnerText;
 			_strCategory = objXmlWeapon["category"].InnerText;
@@ -81,21 +74,10 @@ namespace Chummer
 			_strAP = objXmlWeapon["ap"].InnerText;
 			_strMode = objXmlWeapon["mode"].InnerText;
 			_strAmmo = objXmlWeapon["ammo"].InnerText;
-			try
-			{
+			if (objXmlWeapon["ammocategory"] != null)
 				_strAmmoCategory = objXmlWeapon["ammocategory"].InnerText;
-			}
-			catch
-			{
-			}
 			_strRC = objXmlWeapon["rc"].InnerText;
-			try
-			{
-				_intConceal = Convert.ToInt32(objXmlWeapon["conceal"].InnerText);
-			}
-			catch
-			{
-			}
+			int.TryParse(objXmlWeapon["conceal"]?.InnerText, out _intConceal);
 			_strAvail = objXmlWeapon["avail"].InnerText;
 			_intCost = Convert.ToInt32(objXmlWeapon["cost"].InnerText);
 			_strSource = objXmlWeapon["source"].InnerText;
@@ -130,20 +112,10 @@ namespace Chummer
 					_dblRangeMultiplier = Convert.ToDouble(objXmlWeapon["range"].Attributes["multiply"].InnerText, GlobalOptions.Instance.CultureInfo);
 			}
 
-			try
-			{
-				_intFullBurst = Convert.ToInt32(objXmlWeapon["fullburst"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSuppressive = Convert.ToInt32(objXmlWeapon["suppressive"].InnerText);
-			}
-			catch
-			{
-			}
+			if (int.TryParse(objXmlWeapon["fullburst"]?.InnerText, out int intFullBurst))
+				_intFullBurst = intFullBurst;
+			if (int.TryParse(objXmlWeapon["suppressive"]?.InnerText, out int intSuppressive))
+				_intSuppressive = intSuppressive;
 
 			if (objXmlWeapon["useskill"] != null)
 				_strUseSkill = objXmlWeapon["useskill"].InnerText;
@@ -157,22 +129,16 @@ namespace Chummer
 			if (objXmlDocument["spec2"] != null)
 				_strSpec2 = objXmlWeapon["spec2"].InnerText;
 
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
-
 			// If the Weapon comes with an Underbarrel Weapon, add it.
 			if (objXmlWeapon.InnerXml.Contains("<underbarrel>") && blnCreateChildren)
 			{
 				XmlNode objXmlUnderbarrel = objXmlWeapon.SelectSingleNode("underbarrel");
 				Weapon objUnderbarrelWeapon = new Weapon(_objCharacter);
-				TreeNode objUnderbarrelNode = new TreeNode();
 				XmlNode objXmlWeaponNode = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objXmlUnderbarrel.InnerText + "\"]");
-				objUnderbarrelWeapon.Create(objXmlWeaponNode, _objCharacter, objUnderbarrelNode, cmsWeapon, cmsWeaponAccessory, cmsWeaponMod);
+				objUnderbarrelWeapon.Create(objXmlWeaponNode);
 				objUnderbarrelWeapon.IncludedInWeapon = true;
 				objUnderbarrelWeapon.IsUnderbarrelWeapon = true;
 				_lstUnderbarrel.Add(objUnderbarrelWeapon);
-				objUnderbarrelNode.ContextMenuStrip = cmsWeapon;
-				objNode.Nodes.Add(objUnderbarrelNode);
 			}
 
 			// If there are any Accessories that come with the Weapon, add them.
@@ -182,16 +148,11 @@ namespace Chummer
 				foreach (XmlNode objXmlWeaponAccessory in objXmlAccessoryList)
 				{
 					XmlNode objXmlAccessory = objXmlDocument.SelectSingleNode("/chummer/accessories/accessory[name = \"" + objXmlWeaponAccessory.InnerText + "\"]");
-					TreeNode objAccessoryNode = new TreeNode();
 					WeaponAccessory objAccessory = new WeaponAccessory(_objCharacter);
-					objAccessory.Create(objXmlAccessory, objAccessoryNode, objXmlAccessory["mount"].InnerText);
+					objAccessory.Create(objXmlAccessory, objXmlAccessory["mount"].InnerText);
 					objAccessory.IncludedInWeapon = true;
 					objAccessory.Parent = this;
-					objAccessoryNode.ContextMenuStrip = cmsWeaponAccessory;
 					_lstAccessories.Add(objAccessory);
-
-					objNode.Nodes.Add(objAccessoryNode);
-					objNode.Expand();
 				}
 			}
 
@@ -201,22 +162,15 @@ namespace Chummer
 				XmlNodeList objXmlModList = objXmlWeapon.SelectNodes("mods/mod");
 				foreach (XmlNode objXmlWeaponMod in objXmlModList)
 				{
-					TreeNode objModNode = new TreeNode();
 					XmlNode objXmlMod = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + objXmlWeaponMod.InnerText + "\"]");
 					WeaponMod objMod = new WeaponMod(_objCharacter);
-					objMod.Create(objXmlMod, objModNode);
+					objMod.Create(objXmlMod);
 					objMod.IncludedInWeapon = true;
 					objMod.Parent = this;
-					objModNode.ContextMenuStrip = cmsWeaponMod;
 					_lstWeaponMods.Add(objMod);
 
 					if (objXmlWeaponMod.Attributes["rating"] != null)
 						objMod.Rating = Convert.ToInt32(objXmlWeaponMod.Attributes["rating"].InnerText);
-
-					objModNode.Text = objMod.DisplayName;
-
-					objNode.Nodes.Add(objModNode);
-					objNode.Expand();
 				}
 			}
 		}

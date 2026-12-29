@@ -50,8 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal("Improved Sensor Array", character.Vehicles.Last().Mods.Last().Name);
 				Assert.Equal("Vehicle Sensor", character.Vehicles.Last().Gear[0].Name);
 				Assert.StartsWith("Vehicle Sensor", KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/gear"]).Text);
-			}, dialog => FormHost.Confirm<frmSelectVehicleMod>(dialog,
-				() => EquipmentForm.Pick(dialog, "lstMod", null, "Improved Sensor Array", 0, true)), character =>
+			}, dialog => EquipmentForm.PickMod(dialog, "Improved Sensor Array", true), character =>
 			{
 				outfit = new EquipmentOutfit(character, "Vehicle");
 				character.Vehicles.Last().Gear[0].Name = "Large Drone Sensor";

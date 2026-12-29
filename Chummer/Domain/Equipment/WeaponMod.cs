@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -45,10 +43,9 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Weapon Modification from an XmlNode and return the TreeNodes for it.
+		/// Create a Weapon Modification from an XmlNode.
 		/// <param name="objXmlMod">XmlNode to create the object from.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
-		public void Create(XmlNode objXmlMod, TreeNode objNode)
+		public void Create(XmlNode objXmlMod)
 		{
 			_strName = objXmlMod["name"].InnerText;
 			_intSlots = Convert.ToInt32(objXmlMod["slots"].InnerText);
@@ -62,85 +59,24 @@ namespace Chummer
 			_strCost = objXmlMod["cost"].InnerText;
 			_strSource = objXmlMod["source"].InnerText;
 			_strPage = objXmlMod["page"].InnerText;
-			try
-			{
-				_intAmmoBonus = Convert.ToInt32(objXmlMod["ammobonus"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
+			int.TryParse(objXmlMod["ammobonus"]?.InnerText, out _intAmmoBonus);
+			if (objXmlMod["ammoreplace"] != null)
 				_strAmmoReplace = objXmlMod["ammoreplace"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAccessoryCostMultiplier = Convert.ToInt32(objXmlMod["accessorycostmultiplier"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intModCostMultiplier = Convert.ToInt32(objXmlMod["modcostmultiplier"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
+			if (int.TryParse(objXmlMod["accessorycostmultiplier"]?.InnerText, out int intAccessoryCostMultiplier))
+				_intAccessoryCostMultiplier = intAccessoryCostMultiplier;
+			if (int.TryParse(objXmlMod["modcostmultiplier"]?.InnerText, out int intModCostMultiplier))
+				_intModCostMultiplier = intModCostMultiplier;
+			if (objXmlMod["addmode"] != null)
 				_strAddMode = objXmlMod["addmode"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intFullBurst = Convert.ToInt32(objXmlMod["fullburst"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSuppressive = Convert.ToInt32(objXmlMod["suppressive"].InnerText);
-			}
-			catch
-			{
-			}
+			int.TryParse(objXmlMod["fullburst"]?.InnerText, out _intFullBurst);
+			int.TryParse(objXmlMod["suppressive"]?.InnerText, out _intSuppressive);
 
-			try
-			{
-				_intDVBonus = Convert.ToInt32(objXmlMod["dvbonus"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAPBonus = Convert.ToInt32(objXmlMod["apbonus"].InnerText);
-			}
-			catch
-			{
-			}
+			int.TryParse(objXmlMod["dvbonus"]?.InnerText, out _intDVBonus);
+			int.TryParse(objXmlMod["apbonus"]?.InnerText, out _intAPBonus);
 
-			try
-			{
-				_intRangeBonus = Convert.ToInt32(objXmlMod["rangebonus"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
+			int.TryParse(objXmlMod["rangebonus"]?.InnerText, out _intRangeBonus);
+			if (objXmlMod["dicepool"] != null)
 				_strDicePool = objXmlMod["dicepool"].InnerText;
-			}
-			catch
-			{
-			}
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -154,9 +90,6 @@ namespace Chummer
 						_strAltPage = objModNode["altpage"].InnerText;
 				}
 			}
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 		}
 
 		/// <summary>

@@ -9,23 +9,14 @@ namespace Chummer
 	{
 		private readonly TreeView _treWeapons;
 
-		public FormWeaponTree(TreeView treWeapons, ContextMenuStrip cmsWeapon, ContextMenuStrip cmsWeaponMod, ContextMenuStrip cmsWeaponAccessory, ContextMenuStrip cmsWeaponAccessoryGear)
+		public FormWeaponTree(TreeView treWeapons, WeaponMenus objMenus)
 		{
 			_treWeapons = treWeapons;
-			WeaponMenu = cmsWeapon;
-			ModMenu = cmsWeaponMod;
-			AccessoryMenu = cmsWeaponAccessory;
-			AccessoryGearMenu = cmsWeaponAccessoryGear;
+			Menus = objMenus;
 		}
 
 		public TreeNode Root => _treWeapons.Nodes[0];
 
-		public ContextMenuStrip WeaponMenu { get; }
-
-		public ContextMenuStrip ModMenu { get; }
-
-		public ContextMenuStrip AccessoryMenu { get; }
-
-		public ContextMenuStrip AccessoryGearMenu { get; }
+		public WeaponMenus Menus { get; }
 	}
 }
