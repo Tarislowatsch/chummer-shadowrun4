@@ -31,7 +31,7 @@ namespace Chummer.GoldenMaster.Tests
 		internal static Weapon NewWeapon(Character character, XmlNode node, bool createChildren = false)
 		{
 			Weapon weapon = new Weapon(character);
-			weapon.Create(node, character, new TreeNode(), null, null, null, createChildren);
+			weapon.Create(node, createChildren);
 			return weapon;
 		}
 

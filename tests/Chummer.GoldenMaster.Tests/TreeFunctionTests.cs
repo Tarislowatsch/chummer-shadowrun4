@@ -471,17 +471,21 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			TreeView tree = NewTree();
 			foreach (Weapon weapon in weapons)
-				new FormFunctions(character).CreateWeaponTreeNode(weapon, tree.Nodes[0], Menu("weapon"),
-					Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"));
+				new FormFunctions(character).CreateWeaponTreeNode(weapon, tree.Nodes[0], WeaponMenus());
 			return tree;
 		}
 
 		internal static TreeView VehicleTree(Character character, Vehicle vehicle)
 		{
 			TreeView tree = NewTree();
-			new FormFunctions(character).CreateVehicleTreeNode(vehicle, tree, Menu("vehicle"), Menu("location"),
-				Menu("weapon"), Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"), Menu("vehicle gear"));
+			new FormFunctions(character).CreateVehicleTreeNode(vehicle, new FormVehicleTree(tree, Menu("vehicle"),
+				Menu("location"), Menu("vehicle gear"), WeaponMenus()));
 			return tree;
+		}
+
+		private static WeaponMenus WeaponMenus()
+		{
+			return new WeaponMenus(Menu("weapon"), Menu("weapon mod"), Menu("accessory"), Menu("accessory gear"));
 		}
 
 		private static TreeView NewTree()

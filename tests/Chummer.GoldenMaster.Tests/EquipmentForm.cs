@@ -33,6 +33,22 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<frmSelectGear>(dialog, () => Pick(dialog, "lstGear", category, item, 0, free));
 		}
 
+		internal static bool PickWeapon(Form dialog, string category, string item, bool free)
+		{
+			return FormHost.Confirm<frmSelectWeapon>(dialog, () => Pick(dialog, "lstWeapon", category, item, 0, free));
+		}
+
+		internal static bool PickWeaponAccessory(Form dialog, string item, bool free)
+		{
+			return FormHost.Confirm<frmSelectWeaponAccessory>(dialog, () => Pick(dialog, "lstAccessory", null, item, 0, free));
+		}
+
+		// The mods of weapons and vehicles share a dialog.
+		internal static bool PickMod(Form dialog, string item, bool free)
+		{
+			return FormHost.Confirm<frmSelectVehicleMod>(dialog, () => Pick(dialog, "lstMod", null, item, 0, free));
+		}
+
 		// Then sets what else the case needs, once the item is selected.
 		internal static bool PickCyberware(Form dialog, string category, string item, bool free,
 			string button = "cmdOK_Click", Action then = null)

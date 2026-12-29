@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -50,11 +48,10 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Vehicle Modification from an XmlNode and return the TreeNodes for it.
+		/// Create a Vehicle Modification from an XmlNode.
 		/// <param name="objXmlMod">XmlNode to create the object from.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="intRating">Selected Rating for the Gear.</param>
-		public void Create(XmlNode objXmlMod, TreeNode objNode, int intRating)
+		public void Create(XmlNode objXmlMod, int intRating)
 		{
 			_strName = objXmlMod["name"].InnerText;
 			_strCategory = objXmlMod["category"].InnerText;
@@ -150,9 +147,6 @@ namespace Chummer
 						_strAltCategory = objModNode.Attributes["translate"].InnerText;
 				}
 			}
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 		}
 
 		/// <summary>
@@ -203,7 +197,6 @@ namespace Chummer
 		/// <summary>
 		/// Load the VehicleMod from the XmlNode.
 		/// </summary>
-		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);

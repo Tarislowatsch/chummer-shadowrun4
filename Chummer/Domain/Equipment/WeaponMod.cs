@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -45,10 +43,9 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Weapon Modification from an XmlNode and return the TreeNodes for it.
+		/// Create a Weapon Modification from an XmlNode.
 		/// <param name="objXmlMod">XmlNode to create the object from.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
-		public void Create(XmlNode objXmlMod, TreeNode objNode)
+		public void Create(XmlNode objXmlMod)
 		{
 			_strName = objXmlMod["name"].InnerText;
 			_intSlots = Convert.ToInt32(objXmlMod["slots"].InnerText);
@@ -154,9 +151,6 @@ namespace Chummer
 						_strAltPage = objModNode["altpage"].InnerText;
 				}
 			}
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 		}
 
 		/// <summary>
@@ -205,7 +199,6 @@ namespace Chummer
 		/// <summary>
 		/// Load the Attribute from the XmlNode.
 		/// </summary>
-		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);

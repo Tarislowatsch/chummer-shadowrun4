@@ -61,7 +61,7 @@ namespace Chummer.GoldenMaster.Tests
 			character.Gear.Clear();
 			character.Vehicles.Clear();
 			character.Vehicles.Add(CreateBaseline.NewVehicle(
-				KarmaUndoTests.Data("vehicles.xml", "/chummer/vehicles/vehicle", "Dodge Scoot (Scooter)"), character, new TreeNode()));
+				KarmaUndoTests.Data("vehicles.xml", "/chummer/vehicles/vehicle", "Dodge Scoot (Scooter)"), character));
 			AddStack(character, "Hermes Ikon", "Renraku Ichi", "Response 5", "Biometric Reader");
 			AddStack(character, "Renraku Ichi", "Firewall 4", "Response 5", "Biometric Reader");
 			AddStack(character, "Medkit", "Hermes Ikon", "Renraku Ichi", "Biometric Reader");

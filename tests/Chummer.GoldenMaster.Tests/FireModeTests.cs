@@ -75,7 +75,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				Weapon predator = ProbeObjects.NewWeapon(character, document.SelectSingleNode("/chummer/weapons/weapon[name = \"Ares Predator IV\"]"));
 				WeaponMod mod = new WeaponMod(character);
-				mod.Create(document.SelectSingleNode("/chummer/mods/mod[name = \"Firing Selection Change, Small Mod (FA)\"]"), new TreeNode());
+				mod.Create(document.SelectSingleNode("/chummer/mods/mod[name = \"Firing Selection Change, Small Mod (FA)\"]"));
 				predator.WeaponMods.Add(mod);
 				answers.Add("mod adds FA: " + (predator.AllowMode("FA") ? "allowed" : "refused"));
 				return answers.ToArray();

@@ -26,6 +26,7 @@ namespace Chummer
 		private readonly EquipmentRemover _objRemover;
 		private readonly EquipmentAdder _objAdder;
 		private readonly FormWeaponTree _objWeaponTree;
+		private readonly FormVehicleTree _objVehicleTree;
 		private readonly EquipmentSeller _objSeller;
 		private readonly NuyenUndo _objNuyenUndo;
 		private readonly PrintWindow _objPrintWindow;
@@ -62,7 +63,8 @@ namespace Chummer
 			_objNuyenUndo = new NuyenUndo(_objCharacter, _objImprovementManager);
 			_objController = new MainController(_objCharacter);
 			InitializeComponent();
-			_objWeaponTree = new FormWeaponTree(treWeapons, cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			_objWeaponTree = new FormWeaponTree(treWeapons, new WeaponMenus(cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear));
+			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
 			CreateExpenseCharts();
 
 			// Add EventHandlers for the MAG and RES enabled events and tab enabled events.
@@ -632,7 +634,7 @@ namespace Chummer
 			}
 			foreach (Weapon objWeapon in _objCharacter.Weapons)
 			{
-				_objFunctions.CreateWeaponTreeNode(objWeapon, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+				_objFunctions.CreateWeaponTreeNode(objWeapon, _objWeaponTree);
 			}
 
 			PopulateCyberware();
@@ -764,7 +766,7 @@ namespace Chummer
 			// Populate Vehicles.
 			foreach (Vehicle objVehicle in _objCharacter.Vehicles)
 			{
-				_objFunctions.CreateVehicleTreeNode(objVehicle, treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear, cmsVehicleGear);
+				_objFunctions.CreateVehicleTreeNode(objVehicle, _objVehicleTree);
 			}
 
 			// Populate Initiation/Submersion information.
@@ -4471,9 +4473,8 @@ namespace Chummer
 
 			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + frmPickWeapon.SelectedWeapon + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon.Create(objXmlWeapon, _objCharacter, objNode, cmsWeapon, cmsWeaponAccessory, cmsWeaponMod);
+			objWeapon.Create(objXmlWeapon);
 
 			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
 
@@ -4488,10 +4489,7 @@ namespace Chummer
 
 			_objCharacter.Weapons.Add(objWeapon);
 
-			objNode.ContextMenuStrip = cmsWeapon;
-			treWeapons.Nodes[0].Nodes.Add(objNode);
-			treWeapons.Nodes[0].Expand();
-			treWeapons.SelectedNode = objNode;
+			treWeapons.SelectedNode = _objFunctions.CreateWeaponTreeNode(objWeapon, _objWeaponTree);
 
 			UpdateCharacterInfo();
 
@@ -4647,9 +4645,8 @@ namespace Chummer
 
 			XmlNode objXmlVehicle = objXmlDocument.SelectSingleNode("/chummer/vehicles/vehicle[name = \"" + frmPickVehicle.SelectedVehicle + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			Vehicle objVehicle = new Vehicle(_objCharacter);
-			objVehicle.Create(objXmlVehicle, objNode, cmsVehicle, cmsVehicleGear, cmsVehicleWeapon, cmsVehicleWeaponAccessory, cmsVehicleWeaponMod);
+			objVehicle.Create(objXmlVehicle);
 			// Update the Used Vehicle information if applicable.
 			if (frmPickVehicle.UsedVehicle)
 			{
@@ -4670,10 +4667,7 @@ namespace Chummer
 
 			_objCharacter.Vehicles.Add(objVehicle);
 
-			objNode.ContextMenuStrip = cmsVehicle;
-			treVehicles.Nodes[0].Nodes.Add(objNode);
-			treVehicles.Nodes[0].Expand();
-			treVehicles.SelectedNode = objNode;
+			treVehicles.SelectedNode = _objFunctions.CreateVehicleTreeNode(objVehicle, _objVehicleTree);
 
 			UpdateCharacterInfo();
 			RefreshSelectedVehicle();
@@ -4749,11 +4743,10 @@ namespace Chummer
 
 						XmlDocument objVehiclesDoc = XmlManager.Instance.Load("vehicles.xml");
 						XmlNode objXmlNode = objVehiclesDoc.SelectSingleNode("/chummer/mods/mod[name = \"Retrofit\"]");
-						TreeNode objTreeNode = new TreeNode();
-						objRetrofit.Create(objXmlNode, objTreeNode, 0);
+						objRetrofit.Create(objXmlNode, 0);
 						objRetrofit.Cost = intCost.ToString();
 						objFoundVehicle.Mods.Add(objRetrofit);
-						treVehicles.SelectedNode.Parent.Nodes.Add(objTreeNode);
+						_objFunctions.CreateVehicleModTreeNode(objRetrofit, treVehicles.SelectedNode.Parent, _objVehicleTree);
 
 						// Create an Expense Log Entry for removing the Obsolete Mod.
 						ExpenseLogEntry objEntry = new ExpenseLogEntry();
@@ -7283,9 +7276,8 @@ namespace Chummer
 			// Locate the selected piece.
 			objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/accessories/accessory[name = \"" + frmPickWeaponAccessory.SelectedAccessory + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			WeaponAccessory objAccessory = new WeaponAccessory(_objCharacter);
-			objAccessory.Create(objXmlWeapon, objNode, frmPickWeaponAccessory.SelectedMount);
+			objAccessory.Create(objXmlWeapon, frmPickWeaponAccessory.SelectedMount);
 			objAccessory.Parent = objWeapon;
 
 			// Check the item's Cost and make sure the character can afford it.
@@ -7303,9 +7295,7 @@ namespace Chummer
 				return;
 			}
 
-			objNode.ContextMenuStrip = cmsWeaponAccessory;
-			treWeapons.SelectedNode.Nodes.Add(objNode);
-			treWeapons.SelectedNode.Expand();
+			_objFunctions.CreateWeaponAccessoryTreeNode(objAccessory, treWeapons.SelectedNode, _objWeaponTree.Menus);
 
 			UpdateCharacterInfo();
 			RefreshSelectedWeapon();
@@ -7374,9 +7364,8 @@ namespace Chummer
 			// Locate the selected piece.
 			XmlNode objXmlMod = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickVehicleMod.SelectedMod + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			WeaponMod objMod = new WeaponMod(_objCharacter);
-			objMod.Create(objXmlMod, objNode);
+			objMod.Create(objXmlMod);
 			objMod.Rating = frmPickVehicleMod.SelectedRating;
 			objMod.Parent = objWeapon;
 
@@ -7404,11 +7393,7 @@ namespace Chummer
 				return;
 			}
 			
-			objNode.Text = objMod.DisplayName;
-			objNode.ContextMenuStrip = cmsWeaponMod;
-
-			treWeapons.SelectedNode.Nodes.Add(objNode);
-			treWeapons.SelectedNode.Expand();
+			_objFunctions.CreateWeaponModTreeNode(objMod, treWeapons.SelectedNode, _objWeaponTree.Menus);
 
 			UpdateCharacterInfo();
 			RefreshSelectedWeapon();
@@ -7525,18 +7510,14 @@ namespace Chummer
 			
 			XmlNode objXmlMod = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickVehicleMod.SelectedMod + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			VehicleMod objMod = new VehicleMod(_objCharacter);
-			objMod.Create(objXmlMod, objNode, frmPickVehicleMod.SelectedRating);
+			objMod.Create(objXmlMod, frmPickVehicleMod.SelectedRating);
 
 			// Make sure that the Armor Rating does not exceed the maximum allowed by the Vehicle.
 			if (objMod.Name.StartsWith("Armor"))
 			{
 				if (objMod.Rating > objSelectedVehicle.MaxArmor)
-				{
 					objMod.Rating = objSelectedVehicle.MaxArmor;
-					objNode.Text = objMod.DisplayName;
-				}
 			}
 
 			// Check the item's Cost and make sure the character can afford it.
@@ -7564,9 +7545,7 @@ namespace Chummer
 				return;
 			}
 
-			objNode.ContextMenuStrip = cmsVehicle;
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			TreeNode objNode = _objFunctions.CreateVehicleModTreeNode(objMod, treVehicles.SelectedNode, _objVehicleTree);
 			RefreshSelectedVehicle();
 
 			// Check for Improved Sensor bonus.
@@ -7627,9 +7606,8 @@ namespace Chummer
 
 			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + frmPickWeapon.SelectedWeapon + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon.Create(objXmlWeapon, _objCharacter, objNode, cmsVehicleWeapon, cmsVehicleWeaponAccessory, cmsVehicleWeaponMod);
+			objWeapon.Create(objXmlWeapon);
 			objWeapon.VehicleMounted = true;
 
 			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
@@ -7645,9 +7623,7 @@ namespace Chummer
 
 			objMod.Weapons.Add(objWeapon);
 
-			objNode.ContextMenuStrip = cmsVehicleWeapon;
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			_objFunctions.CreateWeaponTreeNode(objWeapon, treVehicles.SelectedNode, _objVehicleTree.WeaponMenus);
 
 			if (frmPickWeapon.AddAgain)
 				tsVehicleAddWeaponWeapon_Click(sender, e);
@@ -7721,9 +7697,8 @@ namespace Chummer
 			// Locate the selected piece.
 			objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/accessories/accessory[name = \"" + frmPickWeaponAccessory.SelectedAccessory + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			WeaponAccessory objAccessory = new WeaponAccessory(_objCharacter);
-			objAccessory.Create(objXmlWeapon, objNode, frmPickWeaponAccessory.SelectedMount);
+			objAccessory.Create(objXmlWeapon, frmPickWeaponAccessory.SelectedMount);
 			objAccessory.Parent = objWeapon;
 
 			// Check the item's Cost and make sure the character can afford it.
@@ -7741,9 +7716,7 @@ namespace Chummer
 				return;
 			}
 
-			objNode.ContextMenuStrip = cmsVehicleWeaponAccessory;
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			_objFunctions.CreateWeaponAccessoryTreeNode(objAccessory, treVehicles.SelectedNode, _objVehicleTree.WeaponMenus);
 
 			if (frmPickWeaponAccessory.AddAgain)
 				tsVehicleAddWeaponAccessory_Click(sender, e);
@@ -7806,9 +7779,8 @@ namespace Chummer
 			// Locate the selected piece.
 			XmlNode objXmlMod = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickVehicleMod.SelectedMod + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			WeaponMod objMod = new WeaponMod(_objCharacter);
-			objMod.Create(objXmlMod, objNode);
+			objMod.Create(objXmlMod);
 			objMod.Rating = frmPickVehicleMod.SelectedRating;
 			objMod.Parent = objWeapon;
 
@@ -7836,10 +7808,7 @@ namespace Chummer
 				return;
 			}
 
-			objNode.Text = objMod.DisplayName;
-			objNode.ContextMenuStrip = cmsVehicleWeaponMod;
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			_objFunctions.CreateWeaponModTreeNode(objMod, treVehicles.SelectedNode, _objVehicleTree.WeaponMenus);
 
 			if (frmPickVehicleMod.AddAgain)
 				tsVehicleAddWeaponModification_Click(sender, e);
@@ -7877,9 +7846,8 @@ namespace Chummer
 
 			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + frmPickWeapon.SelectedWeapon + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon.Create(objXmlWeapon, _objCharacter, objNode, cmsWeapon, cmsWeaponAccessory, cmsWeapon);
+			objWeapon.Create(objXmlWeapon);
 			objWeapon.VehicleMounted = true;
 			objWeapon.IsUnderbarrelWeapon = true;
 
@@ -7896,9 +7864,7 @@ namespace Chummer
 
 			objSelectedWeapon.UnderbarrelWeapons.Add(objWeapon);
 
-			objNode.ContextMenuStrip = cmsVehicleWeapon;
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			_objFunctions.CreateWeaponTreeNode(objWeapon, treVehicles.SelectedNode, _objVehicleTree.WeaponMenus);
 
 			UpdateCharacterInfo();
 
@@ -9103,9 +9069,8 @@ namespace Chummer
 
 			XmlNode objXmlWeapon = objXmlDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + frmPickWeapon.SelectedWeapon + "\"]");
 
-			TreeNode objNode = new TreeNode();
 			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon.Create(objXmlWeapon, _objCharacter, objNode, cmsWeapon, cmsWeaponAccessory, cmsWeapon);
+			objWeapon.Create(objXmlWeapon);
 			objWeapon.IsUnderbarrelWeapon = true;
 
 			int intCost = NuyenPurchase.Price(_objOptions, objWeapon.TotalCost, objWeapon.TotalAvail, frmPickWeapon.Markup);
@@ -9121,10 +9086,7 @@ namespace Chummer
 
 			objSelectedWeapon.UnderbarrelWeapons.Add(objWeapon);
 
-			objNode.ContextMenuStrip = cmsWeapon;
-			treWeapons.SelectedNode.Nodes.Add(objNode);
-			treWeapons.SelectedNode.Expand();
-			treWeapons.SelectedNode = objNode;//
+			treWeapons.SelectedNode = _objFunctions.CreateWeaponTreeNode(objWeapon, treWeapons.SelectedNode, _objWeaponTree.Menus);
 
 			UpdateCharacterInfo();
 			RefreshSelectedWeapon();
@@ -10383,7 +10345,7 @@ namespace Chummer
 
 		private void tsVehicleAddCyberware_Click(object sender, EventArgs e)
 		{
-			if (_objFunctions.PickVehicleCyberware(this, _objAdder, treVehicles, cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear, () =>
+			if (_objFunctions.PickVehicleCyberware(this, _objAdder, _objVehicleTree, () =>
 			{
 				UpdateCharacterInfo();
 				_blnIsDirty = true;
@@ -11248,7 +11210,7 @@ namespace Chummer
 
 			Weapon objWeapon = frmCreateNaturalWeapon.SelectedWeapon;
 			_objCharacter.Weapons.Add(objWeapon);
-			_objFunctions.CreateWeaponTreeNode(objWeapon, treWeapons.Nodes[0], cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear);
+			_objFunctions.CreateWeaponTreeNode(objWeapon, _objWeaponTree);
 
 			_blnIsDirty = true;
 			UpdateCharacterInfo();

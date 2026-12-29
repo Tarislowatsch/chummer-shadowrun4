@@ -50,7 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Weapon weapon = Gun();
 			WeaponAccessory accessory = new WeaponAccessory(new Character()) { Parent = weapon };
-			accessory.Create(Data(""), new TreeNode(), "Barrel");
+			accessory.Create(Data(""), "Barrel");
 			accessory.Installed = installed;
 			weapon.WeaponAccessories.Add(accessory);
 
@@ -103,7 +103,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static WeaponMod Mod(Weapon weapon, bool installed)
 		{
 			WeaponMod mod = new WeaponMod(new Character()) { Parent = weapon };
-			mod.Create(Data("<dvbonus>2</dvbonus><apbonus>-1</apbonus><ammobonus>50</ammobonus><rangebonus>100</rangebonus><addmode>BF</addmode>"), new TreeNode());
+			mod.Create(Data("<dvbonus>2</dvbonus><apbonus>-1</apbonus><ammobonus>50</ammobonus><rangebonus>100</rangebonus><addmode>BF</addmode>"));
 			mod.Installed = installed;
 			return mod;
 		}

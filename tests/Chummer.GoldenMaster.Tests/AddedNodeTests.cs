@@ -17,6 +17,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Career = KarmaRaiseTests.Magician;
 		private const string Kit = "Probe Kit";
 		private const string KitCategory = "Gear Kits";
+		private const string Military = "Military, Security and Medical Craft";
 
 		private static readonly string[] Trees = { "treSpells", "treMartialArts", "treMetamagic", "treLifestyles",
 			"treComplexForms", "treCritterPowers", "treArmor", "treWeapons" };
@@ -273,12 +274,142 @@ namespace Chummer.GoldenMaster.Tests
 				KitForm.With(scope, gear => AssertAdded(fixture, pinned, ways, dialog =>
 					EquipmentForm.PickGear(dialog, wanted.Category, wanted.Item, true)
 					|| EquipmentForm.PickArmor(dialog, wanted.Category, wanted.Item, true)
-					|| FormHost.Confirm<frmSelectWeapon>(dialog,
-						() => EquipmentForm.Pick(dialog, "lstWeapon", wanted.Category, wanted.Item, 0, true))
-					|| FormHost.Confirm<frmSelectWeaponAccessory>(dialog,
-						() => EquipmentForm.Pick(dialog, "lstAccessory", null, wanted.Item, 0, true))
+					|| EquipmentForm.PickWeapon(dialog, wanted.Category, wanted.Item, true)
+					|| EquipmentForm.PickWeaponAccessory(dialog, wanted.Item, true)
 					|| KarmaPurchaseTests.PickQuality(dialog, wanted.Item, wanted.Category)), "gear.xml", "/chummer/gears"),
 				"qualities.xml", "/chummer/qualities"), "qualities.xml", "/chummer/qualities");
+		}
+
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnAddedWeaponOrVehicleLooksAsAfterReopening(string fixture)
+		{
+			Selection wanted = new Selection();
+			Weapon mounted = null;
+			// Each part goes to the item named here, whatever the last way has selected.
+			Action<Form, string, string, string, string, string> to = (form, tree, holder, handler, category, item) =>
+			{
+				KarmaUndoTests.Pick(form, tree, holder);
+				wanted.Click(form, handler, category, item);
+			};
+			Func<Form, string> weapon = form => KarmaUndoTests.Of(form).Weapons.Last().InternalId;
+			Func<Form, Vehicle> vehicle = form => KarmaUndoTests.Of(form).Vehicles.Last();
+			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
+			{
+				{ "weapon with parts", form => wanted.Click(form, "cmdAddWeapon_Click", "Assault Rifles", "HK XM30") },
+				{ "accessory", form => to(form, "treWeapons", weapon(form), "tsWeaponAddAccessory_Click", null, "Imaging Scope") },
+				{ "mod with a rating", form => to(form, "treWeapons", weapon(form), "tsWeaponAddModification_Click", null, "Powered Slide Mount") },
+				{ "underbarrel weapon", form => to(form, "treWeapons", weapon(form), "tsWeaponAddUnderbarrel_Click", "Assault Rifles", "Ares HVAR") },
+				{ "vehicle with rockets", form => wanted.Click(form, "cmdAddVehicle_Click", Military, "BMP-5 IFV (Battle Tank)") },
+				{ "vehicle", form => wanted.Click(form, "cmdAddVehicle_Click", Military, "M-2A4 Bradley (Infantry Fighting Vehicle)") },
+				{ "retrofit", form => to(form, "treVehicles", vehicle(form).Mods.Single(mod => mod.Name == "Obsolete").InternalId,
+					"cmdDeleteVehicle_Click", null, null) },
+				{ "vehicle mod with a choice", form =>
+					to(form, "treVehicles", vehicle(form).InternalId, "tsVehicleAddMod_Click", null, "Extreme Environment Mod") },
+				{ "mounted weapon", form =>
+				{
+					VehicleMod mount = vehicle(form).Mods.First(mod => mod.Name.StartsWith("Weapon Mount") && mod.Weapons.Count == 0);
+					to(form, "treVehicles", mount.InternalId, "tsVehicleAddWeaponWeapon_Click", "Assault Rifles", "Ares HVAR");
+					mounted = mount.Weapons.Single();
+				} },
+				{ "its accessory", form =>
+					to(form, "treVehicles", mounted.InternalId, "tsVehicleAddWeaponAccessory_Click", null, "Imaging Scope") },
+				{ "its mod with a rating", form =>
+					to(form, "treVehicles", mounted.InternalId, "tsVehicleAddWeaponModification_Click", null, "Powered Slide Mount") },
+				{ "its underbarrel weapon", form =>
+					to(form, "treVehicles", mounted.InternalId, "tsVehicleAddUnderbarrelWeapon_Click", "Assault Rifles", "HK XM30 Shotgun") },
+			};
+			Dictionary<string, string> pinned = new Dictionary<string, string>
+			{
+				{ "weapon with parts", "HK XM30, HK XM30 Grenade Launcher, Shock Pad, Smartgun System, Stock, Smartgun System" },
+				{ "accessory", "Imaging Scope" },
+				{ "mod with a rating", "Powered Slide Mount (Rating 1)" },
+				{ "underbarrel weapon", "Ares HVAR, Shock Pad, Smartgun System, Stock" },
+				{ "vehicle with rockets", "BMP-5 IFV (Battle Tank), Amphibious Operation Level 1, Armor, Smart (Rating 1), "
+					+ "Obsolete, Tracked Vehicle, Permanent, Vehicle Sensor, Weapon Mount (Normal, "
+					+ "External, Turret, Remote), Weapon Mount (Reinforced, External, Heavy Turret, "
+					+ "Armored), 30mm Auto Cannon, Missile: Khrizantema (AT-15 Springer), "
+					+ "Missile: Khrizantema (AT-15 Springer), Missile: Khrizantema (AT-15 Springer), "
+					+ "Missile: Khrizantema (AT-15 Springer)" },
+				{ "vehicle", "M-2A4 Bradley (Infantry Fighting Vehicle), Life Support Level 1, Obsolete, "
+					+ "Tracked Vehicle, Permanent, Vehicle Sensor, Weapon Mount (Normal, Internal, Turret, "
+					+ "Armored), Weapon Mount (Reinforced, External, Heavy Turret, Armored), "
+					+ "Weapon Mount (Reinforced, External, Turret, Remote), 30mm Auto Cannon, M-240" },
+				{ "retrofit", "Retrofit" },
+				{ "vehicle mod with a choice", "Extreme Environment Mod (Test)" },
+				{ "mounted weapon", "Ares HVAR, Shock Pad, Smartgun System, Stock" },
+				{ "its accessory", "Imaging Scope" },
+				{ "its mod with a rating", "Powered Slide Mount (Rating 1)" },
+				{ "its underbarrel weapon", "HK XM30 Shotgun, Shock Pad, Smartgun System, Stock" },
+			};
+
+			AssertAdded(fixture, pinned, ways, dialog =>
+				EquipmentForm.PickWeapon(dialog, wanted.Category, wanted.Item, true)
+				|| EquipmentForm.PickWeaponAccessory(dialog, wanted.Item, true)
+				|| EquipmentForm.PickMod(dialog, wanted.Item, true)
+				|| EquipmentForm.PickVehicle(dialog, wanted.Category, wanted.Item, true)
+				|| EquipmentForm.EnterNumber(dialog, 10)
+				|| KarmaUndoTests.EnterText(dialog), "treVehicles");
+		}
+
+		// Reopening uses the same builder: it does not show a menu that both sides have wrong.
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AWeaponAndAVehicleHaveTheirOwnMenus(string fixture)
+		{
+			string[] lines = null;
+			FormHost.Shared.OpenChecked(fixture, (form, character) => lines = Lines(form, "treVehicles"), loaded: character =>
+			{
+				Vehicle vehicle = CreateBaseline.NewVehicle(
+					CreateBaseline.Record("vehicles", "Marder IV (Infantry Fighting Vehicle)"), character);
+				vehicle.Locations.Add("Trunk");
+				character.Vehicles.Clear();
+				character.Vehicles.Add(vehicle);
+				character.Weapons.Clear();
+				character.Weapons.Add(ArmedWeapon(character));
+				vehicle.Weapons.Add(ArmedWeapon(character));
+			});
+
+			Dictionary<string, string> menus = lines.Where(line => Regex.IsMatch(line, "^tre(Weapons|Vehicles) [1-9]"))
+				.Select(line => Regex.Match(line, "^(tre\\w+) \\d '(.*?)'.*<(.*?)>"))
+				.GroupBy(match => match.Groups[1].Value + " " + match.Groups[2].Value)
+				.ToDictionary(group => group.Key, group => string.Join(", ", group.Select(match => match.Groups[3].Value).Distinct()));
+			PinnedLines.AssertEqual("menus", new Dictionary<string, string>
+			{
+				{ "treVehicles 35mm Auto Cannon", "cmsVehicleWeapon" },
+				{ "treVehicles Ammo Bins", "cmsVehicle" },
+				{ "treVehicles Copy Protection (Rating 1)", "cmsVehicleGear" },
+				{ "treVehicles ECCM (Rating 1)", "cmsVehicleGear" },
+				{ "treVehicles HK XM30 Grenade Launcher", "cmsVehicleWeapon" },
+				{ "treVehicles HK XM30", "cmsVehicleWeapon" },
+				{ "treVehicles Marder IV (Infantry Fighting Vehicle)", "cmsVehicle" },
+				{ "treVehicles Medkit", "cmsVehicleWeaponAccessoryGear" },
+				{ "treVehicles Obsolete", "cmsVehicle" },
+				{ "treVehicles Registration", "cmsVehicleGear" },
+				{ "treVehicles Shock Pad", "cmsVehicleWeaponAccessory" },
+				{ "treVehicles Smartgun System", "cmsVehicleWeaponMod" },
+				{ "treVehicles Stock", "cmsVehicleWeaponAccessory" },
+				{ "treVehicles Tracked Vehicle, Permanent", "cmsVehicle" },
+				{ "treVehicles Trunk", "cmsVehicleLocation" },
+				{ "treVehicles Vehicle Sensor", "cmsVehicleGear" },
+				{ "treVehicles Weapon Mount (Reinforced, External, Turret, Remote)", "cmsVehicle" },
+				{ "treWeapons HK XM30 Grenade Launcher", "cmsWeapon" },
+				{ "treWeapons HK XM30", "cmsWeapon" },
+				{ "treWeapons Medkit", "cmsWeaponAccessoryGear" },
+				{ "treWeapons Shock Pad", "cmsWeaponAccessory" },
+				{ "treWeapons Smartgun System", "cmsWeaponMod" },
+				{ "treWeapons Stock", "cmsWeaponAccessory" },
+			}, menus);
+		}
+
+		// It comes with accessories, a mod and an underbarrel weapon.
+		private static Weapon ArmedWeapon(Character character)
+		{
+			Weapon weapon = CreateBaseline.NewWeapon(CreateBaseline.Record("weapons", "HK XM30"), character);
+			weapon.WeaponAccessories[0].Gear.Add(ProbeObjects.NewGear(character, CreateBaseline.Record("gear", "Medkit")));
+			return weapon;
 		}
 
 		// - an Image Link can also be bought alone: nothing holds it, so it is not grey
@@ -430,7 +561,16 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<lifestyle><name>Den</name><months>1</months><cost>1000</cost><dice>3</dice><multiplier>50</multiplier>"
 				+ "<comforts>Low</comforts><entertainment>Low</entertainment><necessities>Low</necessities>"
 				+ "<neighborhood>Low</neighborhood><security>Low</security></lifestyle></lifestyles>"
-				+ "<gears><gear><name>Monofilament Chainsaw</name></gear></gears>";
+				+ "<gears><gear><name>Monofilament Chainsaw</name></gear></gears>"
+				+ "<weapons><weapon><name>Ares HVAR</name>"
+				+ "<accessories><accessory><name>Imaging Scope</name><mount>Top</mount><gears><gear><name>Low Light</name></gear></gears></accessory></accessories>"
+				+ "<mods><mod><name>Laser Sight</name></mod></mods><underbarrel>HK XM30 Shotgun</underbarrel></weapon></weapons>"
+				+ "<vehicles><vehicle><name>Dodge Scoot (Scooter)</name>"
+				+ "<mods><mod><name>Weapon Mount (Normal, External, Fixed, Remote)</name></mod></mods>"
+				+ "<gears><gear><name>Medkit</name><rating>2</rating><gears><gear><name>Low Light</name></gear></gears></gear></gears>"
+				+ "<weapons><weapon><name>Ares HVAR</name>"
+				+ "<accessories><accessory><name>Imaging Scope</name><mount>Top</mount></accessory></accessories>"
+				+ "<mods><mod><name>Laser Sight</name></mod></mods></weapon></weapons></vehicle></vehicles>";
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
 				{ "kit", form =>
@@ -450,10 +590,14 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				{ "kit", "Light Military Armor, Biomonitor, Integrated Weapon: Light Pistol, Low Light, "
 					+ "Knowsoft (Rating 4) (Music), Armor Piercing (Rating 2), Limitation (Weekends), "
-					+ "Bone Lacing (Aluminum), Cybereyes Basic System (Rating 2), Orthoskin (Rating 1), Eye Laser Designator, "
-					+ "Eye Recording Unit, Image Link, Den, Low, Aikido, Boxing, Clinch, +1 die for Full Dodge, Clout, "
-					+ "Aluminum Bone Lacing, Fangs, Light Pistol, Monofilament Chainsaw, DP Penalty (Rating 2), "
-					+ "Smartgun System" },
+					+ "Bone Lacing (Aluminum), Cybereyes Basic System (Rating 2), Orthoskin (Rating 1), "
+					+ "Eye Laser Designator, Eye Recording Unit, Image Link, Den, Low, Aikido, Boxing, Clinch, "
+					+ "+1 die for Full Dodge, Clout, Dodge Scoot (Scooter), Improved Economy, "
+					+ "Medkit (Rating 2), Vehicle Sensor, Weapon Mount (Normal, External, Fixed, Remote), "
+					+ "Ares HVAR, Low Light, Imaging Scope, Laser Sight, Shock Pad, Smartgun System, Stock, "
+					+ "Aluminum Bone Lacing, Ares HVAR, Fangs, Light Pistol, Monofilament Chainsaw, "
+					+ "DP Penalty (Rating 2), HK XM30 Shotgun, Imaging Scope, Laser Sight, Shock Pad, "
+					+ "Smartgun System, Smartgun System, Stock, Low Light, Shock Pad, Smartgun System, Stock" },
 			};
 
 			KitForm.With("<pack>" + head + "</pack>", kit => AssertAdded(Creation, pinned, ways,
@@ -461,7 +605,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					KitForm.Select(dialog, KitCategory, Kit);
 					kit.InnerXml = head + entries;
-				}), "treCyberware"));
+				}), "treCyberware", "treVehicles"));
 		}
 
 		// Finishing the creation without a lifestyle.

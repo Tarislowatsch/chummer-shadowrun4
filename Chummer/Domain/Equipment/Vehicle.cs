@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -45,16 +44,10 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Vehicle from an XmlNode and return the TreeNodes for it.
+		/// Create a Vehicle from an XmlNode.
 		/// <param name="objXmlVehicle">XmlNode of the Vehicle to create.</param>
-		/// <param name="objNode">TreeNode to add to a TreeView.</param>
-		/// <param name="cmsVehicle">ContextMenuStrip to attach to Weapon Mounts.</param>
-		/// <param name="cmsVehicleGear">ContextMenuStrip to attach to Gear.</param>
-		/// <param name="cmsVehicleWeapon">ContextMenuStrip to attach to Vehicle Weapons.</param>
-		/// <param name="cmsVehicleWeaponAccessory">ContextMenuStrip to attach to Weapon Accessories.</param>
-		/// <param name="cmsVehicleWeaponMod">ContextMenuStrip to attachk to Weapon Mods.</param>
 		/// <param name="blnCreateChildren">Whether or not child items should be created.</param>
-		public void Create(XmlNode objXmlVehicle, TreeNode objNode, ContextMenuStrip cmsVehicle, ContextMenuStrip cmsVehicleGear, ContextMenuStrip cmsVehicleWeapon, ContextMenuStrip cmsVehicleWeaponAccessory, ContextMenuStrip cmsVehicleWeaponMod, bool blnCreateChildren = true)
+		public void Create(XmlNode objXmlVehicle, bool blnCreateChildren = true)
 		{
 			_strName = objXmlVehicle["name"].InnerText;
 			_strCategory = objXmlVehicle["category"].InnerText;
@@ -97,9 +90,6 @@ namespace Chummer
 				}
 			}
 
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
-
 			// If there are any VehicleMods that come with the Vehicle, add them.
 			if (objXmlVehicle.InnerXml.Contains("<mods>") && blnCreateChildren)
 			{
@@ -110,7 +100,6 @@ namespace Chummer
 				foreach (XmlNode objXmlVehicleMod in objXmlModList)
 				{
 					XmlNode objXmlMod = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + objXmlVehicleMod.InnerText + "\"]");
-					TreeNode objModNode = new TreeNode();
 					VehicleMod objMod = new VehicleMod(_objCharacter);
 					int intRating = 0;
 
@@ -120,15 +109,10 @@ namespace Chummer
 					if (objXmlVehicleMod.Attributes["select"] != null)
 						objMod.Extra = objXmlVehicleMod.Attributes["select"].InnerText;
 
-					objMod.Create(objXmlMod, objModNode, intRating);
+					objMod.Create(objXmlMod, intRating);
 					objMod.IncludedInVehicle = true;
 
 					_lstVehicleMods.Add(objMod);
-					objModNode.ForeColor = SystemColors.GrayText;
-					objModNode.ContextMenuStrip = cmsVehicle;
-
-					objNode.Nodes.Add(objModNode);
-					objNode.Expand();
 				}
 				if (objXmlVehicle.SelectSingleNode("mods/addslots") != null)
 					_intAddSlots = Convert.ToInt32(objXmlVehicle.SelectSingleNode("mods/addslots").InnerText);
@@ -143,7 +127,6 @@ namespace Chummer
 				foreach (XmlNode objXmlVehicleGear in objXmlGearList)
 				{
 					XmlNode objXmlGaer = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlVehicleGear.InnerText + "\"]");
-					TreeNode objGearNode = new TreeNode();
 					Gear objGear = new Gear(_objCharacter);
 					int intRating = 0;
 					int intQty = 1;
@@ -161,20 +144,15 @@ namespace Chummer
 						strForceValue = "";
 
 					List<Weapon> objWeapons = new List<Weapon>();
-					objGear.Create(objXmlGaer, _objCharacter, objGearNode, intRating, objWeapons, strForceValue);
+					objGear.Create(objXmlGaer, _objCharacter, new TreeNode(), intRating, objWeapons, strForceValue);
 					objGear.Cost = "0";
 					objGear.Quantity = intQty;
 					objGear.MaxRating = objGear.Rating;
-					objGearNode.Text = objGear.DisplayName;
-					objGearNode.ContextMenuStrip = cmsVehicleGear;
 
 					foreach (Weapon objWeapon in objWeapons)
 						objWeapon.VehicleMounted = true;
 
 					_lstGear.Add(objGear);
-
-					objNode.Nodes.Add(objGearNode);
-					objNode.Expand();
 				}
 			}
 
@@ -185,59 +163,17 @@ namespace Chummer
 
 				foreach (XmlNode objXmlWeapon in objXmlVehicle.SelectNodes("weapons/weapon"))
 				{
-					bool blnAttached = false;
-					TreeNode objWeaponNode = new TreeNode();
 					Weapon objWeapon = new Weapon(_objCharacter);
 
 					XmlNode objXmlWeaponNode = objXmlWeaponDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objXmlWeapon["name"].InnerText + "\"]");
-					objWeapon.Create(objXmlWeaponNode, _objCharacter, objWeaponNode, cmsVehicleWeapon, cmsVehicleWeaponAccessory, cmsVehicleWeaponMod);
+					objWeapon.Create(objXmlWeaponNode);
 					objWeapon.Cost = 0;
 					objWeapon.VehicleMounted = true;
 
-					// Find the first free Weapon Mount in the Vehicle.
-					foreach (VehicleMod objMod in _lstVehicleMods)
-					{
-						if (objMod.Name.StartsWith("Weapon Mount") && objMod.Weapons.Count == 0)
-						{
-							objMod.Weapons.Add(objWeapon);
-							foreach (TreeNode objModNode in objNode.Nodes)
-							{
-								if (objModNode.Tag.ToString() == objMod.InternalId)
-								{
-									objWeaponNode.ContextMenuStrip = cmsVehicleWeapon;
-									objModNode.Nodes.Add(objWeaponNode);
-									objModNode.Expand();
-									blnAttached = true;
-									break;
-								}
-							}
-							break;
-						}
-					}
-
-					// If a free Weapon Mount could not be found, just attach it to the first one found and let the player deal with it.
-					if (!blnAttached)
-					{
-						foreach (VehicleMod objMod in _lstVehicleMods)
-						{
-							if (objMod.Name.StartsWith("Weapon Mount"))
-							{
-								objMod.Weapons.Add(objWeapon);
-								foreach (TreeNode objModNode in objNode.Nodes)
-								{
-									if (objModNode.Tag.ToString() == objMod.InternalId)
-									{
-										objWeaponNode.ContextMenuStrip = cmsVehicleWeapon;
-										objModNode.Nodes.Add(objWeaponNode);
-										objModNode.Expand();
-										blnAttached = true;
-										break;
-									}
-								}
-								break;
-							}
-						}
-					}
+					// The first free Weapon Mount. Without one the player has to deal with the first one found.
+					List<VehicleMod> lstMounts = _lstVehicleMods.Where(objMod => objMod.Name.StartsWith("Weapon Mount")).ToList();
+					VehicleMod objMount = lstMounts.Find(objMod => objMod.Weapons.Count == 0) ?? lstMounts.FirstOrDefault();
+					objMount?.Weapons.Add(objWeapon);
 
 					// Look for Weapon Accessories.
 					if (objXmlWeapon["accessories"] != null)
@@ -246,18 +182,13 @@ namespace Chummer
 						{
 							XmlNode objXmlAccessoryNode = objXmlWeaponDocument.SelectSingleNode("/chummer/accessories/accessory[name = \"" + objXmlAccessory["name"].InnerText + "\"]");
 							WeaponAccessory objMod = new WeaponAccessory(_objCharacter);
-							TreeNode objModNode = new TreeNode();
 							string strMount = "";
 							if (objXmlAccessory["mount"] != null)
 								strMount = objXmlAccessory["mount"].InnerText;
-							objMod.Create(objXmlAccessoryNode, objModNode, strMount);
+							objMod.Create(objXmlAccessoryNode, strMount);
 							objMod.Cost = "0";
-							objModNode.ContextMenuStrip = cmsVehicleWeaponAccessory;
 
 							objWeapon.WeaponAccessories.Add(objMod);
-
-							objWeaponNode.Nodes.Add(objModNode);
-							objWeaponNode.Expand();
 						}
 					}
 
@@ -268,15 +199,10 @@ namespace Chummer
 						{
 							XmlNode objXmlModNode = objXmlWeaponDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + objXmlMod["name"].InnerText + "\"]");
 							WeaponMod objMod = new WeaponMod(_objCharacter);
-							TreeNode objModNode = new TreeNode();
-							objMod.Create(objXmlModNode, objModNode);
+							objMod.Create(objXmlModNode);
 							objMod.Cost = "0";
-							objModNode.ContextMenuStrip = cmsVehicleWeaponMod;
 
 							objWeapon.WeaponMods.Add(objMod);
-
-							objWeaponNode.Nodes.Add(objModNode);
-							objWeaponNode.Expand();
 						}
 					}
 				}
@@ -358,7 +284,6 @@ namespace Chummer
 		/// <summary>
 		/// Load the Vehicle from the XmlNode.
 		/// </summary>
-		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);
