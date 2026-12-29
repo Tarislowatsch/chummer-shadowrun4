@@ -799,7 +799,6 @@ namespace Chummer
 				return;
 
 			frmPickCyberware.ShowOnlySubsystems = true;
-			frmPickCyberware.Subsystems = objHolder.Subsytems;
 			frmPickCyberware.MaximumCapacity = objHolder.CapacityRemaining;
 		}
 
@@ -836,7 +835,6 @@ namespace Chummer
 			frmSelectCyberware frmPickCyberware = new frmSelectCyberware(_objCharacter);
 			LimitTo(frmPickCyberware, "Standard", objMod.AllowModularPlugins);
 			frmPickCyberware.ShowOnlySubsystems = true;
-			frmPickCyberware.Subsystems = objMod.Subsystems;
 			frmPickCyberware.ShowDialog(frmOwner);
 			if (frmPickCyberware.DialogResult == DialogResult.Cancel)
 				return false;

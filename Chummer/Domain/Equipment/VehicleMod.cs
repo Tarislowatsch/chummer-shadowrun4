@@ -728,21 +728,6 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Allowed Cyberwarre Subsystems.
-		/// </summary>
-		public string Subsystems
-		{
-			get
-			{
-				return _strSubsystems;
-			}
-			set
-			{
-				_strSubsystems = value;
-			}
-		}
-
-		/// <summary>
 		/// Value that was selected during an ImprovementManager dialogue.
 		/// </summary>
 		public string Extra

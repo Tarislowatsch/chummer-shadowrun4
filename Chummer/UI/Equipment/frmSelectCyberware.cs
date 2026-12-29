@@ -26,7 +26,6 @@ namespace Chummer
 
 		private string _strSetGrade = "";
 		private bool _blnShowOnlySubsystems = false;
-		private string _strSubsystems = "";
 		private int _intMaximumCapacity = -1;
 		private bool _blnLockGrade = false;
 
@@ -552,17 +551,6 @@ namespace Chummer
 			set
 			{
 				_blnShowOnlySubsystems = value;
-			}
-		}
-
-		/// <summary>
-		/// Comma-separate list of Categories to show for Subsystems.
-		/// </summary>
-		public string Subsystems
-		{
-			set
-			{
-				_strSubsystems = value;
 			}
 		}
 
