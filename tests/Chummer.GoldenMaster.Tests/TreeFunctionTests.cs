@@ -189,6 +189,7 @@ namespace Chummer.GoldenMaster.Tests
 			vehicle.Mods.Add(Named(new VehicleMod(_character) { Name = "V-Mod2", IncludedInVehicle = true }, "V-Mod2"));
 			vehicle.Mods.Add(Named(
 				new VehicleMod(_character) { Name = "V-Mod3", IncludedInVehicle = true, Notes = "both" }, "V-Mod3"));
+			vehicle.Mods.Add(Named(new VehicleMod(_character) { Name = "V-Mod4" }, "V-Mod4"));
 			Weapon weapon = NewWeapon("V-W");
 			weapon.WeaponMods.Add(Named(new WeaponMod(_character) { Name = "V-W-Mod" }, "V-W-Mod"));
 			WeaponAccessory accessory = NewAccessory("V-W-Acc");
@@ -214,6 +215,7 @@ namespace Chummer.GoldenMaster.Tests
 				"      V-Mod-W #V-Mod-W <weapon>",
 				"    V-Mod2 #V-Mod2 <vehicle> GrayText",
 				"    V-Mod3 #V-Mod3 <vehicle> SaddleBrown 'both'",
+				"    V-Mod4 #V-Mod4 <vehicle>",
 				"    V-W #V-W <weapon> +",
 				"      V-W-Acc #V-W-Acc <accessory> +",
 				"        V-W-Acc-G #V-W-Acc-G <accessory gear>",

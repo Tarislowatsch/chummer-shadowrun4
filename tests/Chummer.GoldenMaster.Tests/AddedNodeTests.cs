@@ -73,7 +73,8 @@ namespace Chummer.GoldenMaster.Tests
 			// The career form has no paste for a lifestyle.
 			if (fixture == Creation)
 			{
-				ways.Add("pasted lifestyle", CopyAndPaste);
+				ways.Add("pasted lifestyle", form => CopyAndPaste(form, "treLifestyles",
+					KarmaUndoTests.Of(form).Lifestyles.First(lifestyle => lifestyle.Name == "Low").InternalId));
 				pinned.Add("pasted lifestyle", "Low");
 			}
 
@@ -234,6 +235,7 @@ namespace Chummer.GoldenMaster.Tests
 					KarmaUndoTests.Pick(form, "treArmor", armor.Gear.Last().InternalId);
 					wanted.Click(form, "tsArmorGearAddAsPlugin_Click", "Commlink Option", "Stun Gas Deployment");
 				} },
+				{ "natural weapon", form => FormHost.Click(form, "tsCreateNaturalWeapon_Click") },
 			};
 			Dictionary<string, string> pinned = new Dictionary<string, string>
 			{
@@ -244,7 +246,25 @@ namespace Chummer.GoldenMaster.Tests
 				{ "gear in an accessory", "Ares Predator IV, Monofilament Chainsaw, DP Penalty (Rating 2), "
 					+ "Smartgun System, Smartgun System, External, Probe Scope" },
 				{ "plugin in armor gear", "Light Military Armor, Biomonitor, Meta Link, Stun Gas Deployment, Commlink: Stun Gas Deployment" },
+				{ "natural weapon", "Probe Claws" },
 			};
+			if (fixture == Creation)
+			{
+				Func<Form, string> chainsaw = form =>
+					KarmaUndoTests.Of(form).Gear.Last(gear => gear.Name == "Monofilament Chainsaw").InternalId;
+				ways.Add("pasted gear with a weapon", form => CopyAndPaste(form, "treGear", chainsaw(form)));
+				ways.Add("the same into an armor", form => CopyAndPaste(form, "treGear", chainsaw(form),
+					"treArmor", KarmaUndoTests.Of(form).Armor.Last().InternalId));
+				ways.Add("the same into an accessory", form =>
+				{
+					WeaponAccessory holder = KarmaUndoTests.Of(form).Weapons.Last(weapon => weapon.Name == "Ares Predator IV")
+						.WeaponAccessories.Last();
+					CopyAndPaste(form, "treWeapons", holder.Gear.Single().InternalId, "treWeapons", holder.InternalId);
+				});
+				pinned.Add("pasted gear with a weapon", "Monofilament Chainsaw, DP Penalty (Rating 2)");
+				pinned.Add("the same into an armor", "Monofilament Chainsaw, Monofilament Chainsaw, DP Penalty (Rating 2)");
+				pinned.Add("the same into an accessory", "Monofilament Chainsaw, DP Penalty (Rating 2), Probe Scope");
+			}
 			// Only career mode swaps, and it takes the weapon of the old quality away.
 			if (fixture == Career)
 			{
@@ -276,6 +296,8 @@ namespace Chummer.GoldenMaster.Tests
 					|| EquipmentForm.PickArmor(dialog, wanted.Category, wanted.Item, true)
 					|| EquipmentForm.PickWeapon(dialog, wanted.Category, wanted.Item, true)
 					|| EquipmentForm.PickWeaponAccessory(dialog, wanted.Item, true)
+					|| FormHost.Confirm<frmNaturalWeapon>(dialog,
+						() => FormHost.ControlField<TextBox>(dialog, "txtName").Text = "Probe Claws")
 					|| KarmaPurchaseTests.PickQuality(dialog, wanted.Item, wanted.Category)), "gear.xml", "/chummer/gears"),
 				"qualities.xml", "/chummer/qualities"), "qualities.xml", "/chummer/qualities");
 		}
@@ -349,18 +371,23 @@ namespace Chummer.GoldenMaster.Tests
 				ways.Add("gear in the accessory", form => to(form, "treWeapons",
 					KarmaUndoTests.Of(form).Weapons.Last().WeaponAccessories.Last().InternalId,
 					"tsWeaponAccessoryAddGear_Click", "Vision Enhancements", "Low Light"));
-				ways.Add("weapon pasted into a mount", form =>
-				{
-					KarmaPurchaseTests.OpenAndPick(form, "treWeapons", weapon(form));
-					FormHost.Click(form, "mnuEditCopy_Click");
-					KarmaPurchaseTests.OpenAndPick(form, "treVehicles",
-						vehicle(form).Mods.First(mod => mod.Name.StartsWith("Weapon Mount")).InternalId);
-					FormHost.Click(form, "mnuEditPaste_Click");
-				});
+				ways.Add("weapon pasted into a mount", form => CopyAndPaste(form, "treWeapons", weapon(form), "treVehicles",
+					vehicle(form).Mods.First(mod => mod.Name.StartsWith("Weapon Mount")).InternalId));
+				ways.Add("pasted weapon", form => CopyAndPaste(form, "treWeapons", weapon(form)));
+				ways.Add("pasted vehicle", form => CopyAndPaste(form, "treVehicles", vehicle(form).InternalId));
+				pinned.Add("pasted vehicle", "M-2A4 Bradley (Infantry Fighting Vehicle), Extreme Environment Mod (Test), Life Support "
+					+ "Level 1, Retrofit, Tracked Vehicle, Permanent, Vehicle Sensor, Weapon Mount (Normal, "
+					+ "Internal, Turret, Armored), Weapon Mount (Reinforced, External, Heavy Turret, Armored), "
+					+ "Weapon Mount (Reinforced, External, Turret, Remote), 30mm Auto Cannon, Ares HVAR, HK "
+					+ "XM30, M-240, Ares HVAR, HK XM30 Grenade Launcher, HK XM30 Shotgun, Imaging Scope, "
+					+ "Imaging Scope, Powered Slide Mount (Rating 1), Powered Slide Mount (Rating 1), Shock "
+					+ "Pad, Shock Pad, Smartgun System, Smartgun System, Stock, Stock, Low Light, Shock Pad, "
+					+ "Shock Pad, Smartgun System, Smartgun System, Smartgun System, Stock, Stock");
 				pinned.Add("gear in the accessory", "Low Light");
 				pinned.Add("weapon pasted into a mount", "HK XM30, Ares HVAR, HK XM30 Grenade Launcher, Imaging Scope, "
 					+ "Powered Slide Mount (Rating 1), Shock Pad, Smartgun System, Stock, Low Light, Shock Pad, "
 					+ "Smartgun System, Smartgun System, Stock");
+				pinned.Add("pasted weapon", pinned["weapon pasted into a mount"]);
 			}
 
 			AssertAdded(fixture, pinned, ways, dialog =>
@@ -598,6 +625,8 @@ namespace Chummer.GoldenMaster.Tests
 					((frmCreate)form).AddPACKSKit();
 					Cyberware eyes = KarmaUndoTests.Of(form).Cyberware.Single(ware => ware.Name == "Cybereyes Basic System");
 					Assert.All(eyes.Children, part => Assert.Same(eyes, part.Parent));
+					Assert.Equal("Ares HVAR", KarmaUndoTests.Of(form).Vehicles.Last().Mods
+						.Single(mod => mod.Name.StartsWith("Weapon Mount")).Weapons.Single().Name);
 					Assert.All(new[] { "Bone Lacing (Aluminum)", "Orthoskin" }, name =>
 					{
 						Cyberware ware = KarmaUndoTests.Of(form).Cyberware.Single(piece => piece.Name == name);
@@ -647,13 +676,13 @@ namespace Chummer.GoldenMaster.Tests
 			AssertReopened(added, path);
 		}
 
-		private static void CopyAndPaste(Form form)
+		// Pastes into the selected item, or into another one.
+		private static void CopyAndPaste(Form form, string tree, string item, string toTree = null, string to = null)
 		{
-			FormHost.ControlField<TabControl>(form, "tabCharacterTabs").SelectedTab = FormHost.ControlField<TabPage>(form, "tabStreetGear");
-			FormHost.ControlField<TabControl>(form, "tabStreetGearTabs").SelectedTab = FormHost.ControlField<TabPage>(form, "tabLifestyle");
-			TreeView tree = FormHost.ControlField<TreeView>(form, "treLifestyles");
-			tree.SelectedNode = FormHost.Nodes(tree.Nodes).First(node => node.Text == "Low");
+			KarmaPurchaseTests.OpenAndPick(form, tree, item);
 			FormHost.Click(form, "mnuEditCopy_Click");
+			if (toTree != null)
+				KarmaPurchaseTests.OpenAndPick(form, toTree, to);
 			FormHost.Click(form, "mnuEditPaste_Click");
 		}
 
