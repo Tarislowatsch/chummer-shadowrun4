@@ -9385,29 +9385,9 @@ namespace Chummer
 
 		private void tsUndoKarmaExpense_Click(object sender, EventArgs e)
 		{
-			ListViewItem objItem = new ListViewItem();
-
-			try
-			{
-				objItem = lstKarma.SelectedItems[0];
-			}
-			catch
-			{
+			ExpenseLogEntry objEntry = SelectedExpense(lstKarma);
+			if (objEntry == null)
 				return;
-			}
-
-			ExpenseLogEntry objEntry = new ExpenseLogEntry();
-			objItem = lstKarma.SelectedItems[0];
-
-			// Find the selected Karma Expense.
-			foreach (ExpenseLogEntry objCharacterEntry in _objCharacter.ExpenseEntries)
-			{
-				if (objCharacterEntry.InternalId == objItem.SubItems[3].Text)
-				{
-					objEntry = objCharacterEntry;
-					break;
-				}
-			}
 
 			if (objEntry.Undo == null)
 			{
@@ -9544,29 +9524,9 @@ namespace Chummer
 
 		private void tsUndoNuyenExpense_Click(object sender, EventArgs e)
 		{
-			ListViewItem objItem = new ListViewItem();
-
-			try
-			{
-				objItem = lstNuyen.SelectedItems[0];
-			}
-			catch
-			{
+			ExpenseLogEntry objEntry = SelectedExpense(lstNuyen);
+			if (objEntry == null)
 				return;
-			}
-
-			ExpenseLogEntry objEntry = new ExpenseLogEntry();
-			objItem = lstNuyen.SelectedItems[0];
-
-			// Find the selected Nuyen Expense.
-			foreach (ExpenseLogEntry objCharacterEntry in _objCharacter.ExpenseEntries)
-			{
-				if (objCharacterEntry.InternalId == objItem.SubItems[3].Text)
-				{
-					objEntry = objCharacterEntry;
-					break;
-				}
-			}
 
 			if (objEntry.Undo == null)
 			{
@@ -13880,139 +13840,48 @@ namespace Chummer
 		#region Additional Karma and Nuyen Tab Control Events
 		private void lstKarma_DoubleClick(object sender, EventArgs e)
 		{
-			try
-			{
-				ListViewItem objTest = lstKarma.SelectedItems[0];
-			}
-			catch
-			{
+			EditExpense(lstKarma);
+		}
+
+		private void lstNuyen_DoubleClick(object sender, EventArgs e)
+		{
+			EditExpense(lstNuyen);
+		}
+
+		private void EditExpense(ListView lstExpenses)
+		{
+			ExpenseLogEntry objEntry = SelectedExpense(lstExpenses);
+			if (objEntry == null || objEntry.Undo == null)
 				return;
-			}
-
-			ExpenseLogEntry objEntry = new ExpenseLogEntry();
-			ListViewItem objItem = lstKarma.SelectedItems[0];
-
-			// Find the selected Karma Expense.
-			foreach (ExpenseLogEntry objCharacterEntry in _objCharacter.ExpenseEntries)
-			{
-				if (objCharacterEntry.InternalId == objItem.SubItems[3].Text)
-				{
-					objEntry = objCharacterEntry;
-					break;
-				}
-			}
-
-			// If this is a manual entry, let the player modify the amount.
-			int intOldAmount = objEntry.Amount;
-			bool blnAllowEdit = false;
-			try
-			{
-				if (objEntry.Undo.KarmaType == KarmaExpenseType.ManualAdd || objEntry.Undo.KarmaType == KarmaExpenseType.ManualSubtract)
-					blnAllowEdit = true;
-			}
-			catch
-			{
-				return;
-			}
 
 			frmExpense frmEditExpense = new frmExpense();
+			frmEditExpense.Mode = objEntry.Type;
 			frmEditExpense.strReason = objEntry.Reason;
 			frmEditExpense.Amount = objEntry.Amount;
 			frmEditExpense.Refund = objEntry.Refund;
 			frmEditExpense.SelectedDate = objEntry.Date;
-			frmEditExpense.LockFields(blnAllowEdit);
+			frmEditExpense.LockFields(objEntry.IsManual);
 
 			frmEditExpense.ShowDialog(this);
 
 			if (frmEditExpense.DialogResult == DialogResult.Cancel)
 				return;
 
-			// If this is a manual entry, update the character's Karma total.
-			int intNewAmount = frmEditExpense.Amount;
-			if (blnAllowEdit && intOldAmount != intNewAmount)
-			{
-				objEntry.Amount = intNewAmount;
-				_objCharacter.Karma += (intNewAmount - intOldAmount);
-				UpdateCharacterInfo();
-			}
+			objEntry.Edit(_objCharacter, frmEditExpense.Amount, frmEditExpense.strReason, frmEditExpense.SelectedDate);
 
-			// Rename the Expense.
-			objEntry.Reason = frmEditExpense.strReason;
-			objEntry.Date = frmEditExpense.SelectedDate;
-
-			PopulateExpenseList();
+			UpdateCharacterInfo();
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
 		}
 
-		private void lstNuyen_DoubleClick(object sender, EventArgs e)
+		// Null: no entry is selected.
+		private ExpenseLogEntry SelectedExpense(ListView lstExpenses)
 		{
-			try
-			{
-				ListViewItem objTest = lstNuyen.SelectedItems[0];
-			}
-			catch
-			{
-				return;
-			}
-
-			ExpenseLogEntry objEntry = new ExpenseLogEntry();
-			ListViewItem objItem = lstNuyen.SelectedItems[0];
-
-			// Find the selected Nuyen Expense.
-			foreach (ExpenseLogEntry objCharacterEntry in _objCharacter.ExpenseEntries)
-			{
-				if (objCharacterEntry.InternalId == objItem.SubItems[3].Text)
-				{
-					objEntry = objCharacterEntry;
-					break;
-				}
-			}
-
-			// If this is a manual entry, let the player modify the amount.
-			int intOldAmount = objEntry.Amount;
-			bool blnAllowEdit = false;
-			try
-			{
-				if (objEntry.Undo.NuyenType == NuyenExpenseType.ManualAdd || objEntry.Undo.NuyenType == NuyenExpenseType.ManualSubtract)
-					blnAllowEdit = true;
-			}
-			catch
-			{
-				return;
-			}
-
-			frmExpense frmEditExpense = new frmExpense();
-			frmEditExpense.Mode = ExpenseType.Nuyen;
-			frmEditExpense.strReason = objEntry.Reason;
-			frmEditExpense.Amount = objEntry.Amount;
-			frmEditExpense.Refund = objEntry.Refund;
-			frmEditExpense.SelectedDate = objEntry.Date;
-			frmEditExpense.LockFields(blnAllowEdit);
-
-			frmEditExpense.ShowDialog(this);
-
-			if (frmEditExpense.DialogResult == DialogResult.Cancel)
-				return;
-
-			// If this is a manual entry, update the character's Karma total.
-			int intNewAmount = frmEditExpense.Amount;
-			if (blnAllowEdit && intOldAmount != intNewAmount)
-			{
-				objEntry.Amount = intNewAmount;
-				_objCharacter.Nuyen += (intNewAmount - intOldAmount);
-				UpdateCharacterInfo();
-			}
-
-			// Rename the Expense.
-			objEntry.Reason = frmEditExpense.strReason;
-			objEntry.Date = frmEditExpense.SelectedDate;
-
-			PopulateExpenseList();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			if (lstExpenses.SelectedItems.Count == 0)
+				return null;
+			string strId = lstExpenses.SelectedItems[0].SubItems[3].Text;
+			return _objCharacter.ExpenseEntries.Find(objEntry => objEntry.InternalId == strId);
 		}
 
 		private void lstKarma_ColumnClick(object sender, ColumnClickEventArgs e)
