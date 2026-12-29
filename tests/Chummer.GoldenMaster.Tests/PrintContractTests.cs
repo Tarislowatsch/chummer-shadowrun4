@@ -310,9 +310,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.Options.PrintExpenses = true;
 				character.MetatypeCategory = "Technocritters";
 				character.ExpenseEntries.Clear();
-				ExpenseLogEntry expense = new ExpenseLogEntry();
-				expense.Create(12345, "a reason", ExpenseType.Karma, new DateTime(2026, 3, 4, 13, 30, 0));
-				character.ExpenseEntries.Add(expense);
+				Expenses.Book(character, ExpenseType.Karma, 12345, "a reason", new DateTime(2026, 3, 4, 13, 30, 0), null);
 
 				XmlDocument print = new XmlDocument();
 				print.LoadXml(Fixtures.PrintLoaded(character));

@@ -287,8 +287,10 @@ namespace Chummer.GoldenMaster.Tests
 			manager.CreateImprovements(Improvement.ImprovementSource.Gear, focus.InternalId, focus.Bonus, false, 1, focus.Name);
 			manager.Commit();
 			Assert.NotEqual(before, Improvements(character));
-			ExpenseLogEntry entry = new ExpenseLogEntry { Undo = new ExpenseUndo() };
-			entry.Undo.CreateKarma(KarmaExpenseType.BindFocus, focus.InternalId);
+			ExpenseLogEntry entry = new ExpenseLogEntry
+			{
+				Undo = Expenses.Undo(KarmaExpenseType.BindFocus, focus.InternalId),
+			};
 
 			KarmaUndo.TakeBack(character, manager, entry);
 
@@ -425,9 +427,8 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (KarmaExpenseType type in Enum.GetValues(typeof(KarmaExpenseType)).Cast<KarmaExpenseType>()
 				.Except(new[] { KarmaExpenseType.ImproveAttribute, KarmaExpenseType.JoinGroup, KarmaExpenseType.LeaveGroup }))
 			{
-				ExpenseLogEntry entry = new ExpenseLogEntry { Type = ExpenseType.Karma, Amount = -7, Undo = new ExpenseUndo() };
-				entry.Undo.CreateKarma(type, Guid.NewGuid().ToString());
-				character.ExpenseEntries.Add(entry);
+				ExpenseLogEntry entry = Expenses.Book(character, ExpenseType.Karma, -7, "", DateTime.Now,
+					Expenses.Undo(type, Guid.NewGuid().ToString()));
 
 				Assert.Empty(KarmaUndo.TakeBack(character, new ImprovementManager(character), entry));
 
@@ -697,9 +698,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal static void UndoExpense(Form form, ExpenseLogEntry entry)
 		{
-			((frmCareer)form).PopulateExpenseList();
-			ExpenseListTests.VisibleList(form, "lst" + entry.Type).Items.Cast<ListViewItem>()
-				.Single(item => item.SubItems[3].Text == entry.InternalId).Selected = true;
+			Expenses.Select(form, entry);
 			FormHost.Click(form, "tsUndo" + entry.Type + "Expense_Click");
 		}
 

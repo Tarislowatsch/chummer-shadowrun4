@@ -87,16 +87,8 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			AddCancelled(Career, 1, form =>
 			{
-				ExpenseUndo undo = new ExpenseUndo();
-				undo.CreateKarma(KarmaExpenseType.RemoveQuality, "Allergy (Uncommon, Mild)");
-				ExpenseLogEntry removal = new ExpenseLogEntry { Type = ExpenseType.Karma, Undo = undo };
-				KarmaUndoTests.Of(form).ExpenseEntries.Add(removal);
-				((frmCareer)form).PopulateExpenseList();
-				// Without its handle the list on the hidden tab reports no selection.
-				ListView list = FormHost.ControlField<ListView>(form, "lstKarma");
-				Assert.NotEqual(IntPtr.Zero, list.Handle);
-				list.Items.Cast<ListViewItem>().Single(item => item.SubItems[3].Text == removal.InternalId).Selected = true;
-				FormHost.Click(form, "tsUndoKarmaExpense_Click");
+				KarmaUndoTests.UndoExpense(form, Expenses.Book(KarmaUndoTests.Of(form), ExpenseType.Karma, 0, "",
+					DateTime.Now, Expenses.Undo(KarmaExpenseType.RemoveQuality, "Allergy (Uncommon, Mild)")));
 			}, dialog => false, new[] { FormHost.IDYES });
 		}
 

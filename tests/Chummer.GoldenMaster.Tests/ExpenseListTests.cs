@@ -105,9 +105,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static void Add(Character character, int amount, string reason, ExpenseType type, int hour)
 		{
-			ExpenseLogEntry entry = new ExpenseLogEntry();
-			entry.Create(amount, reason, type, new DateTime(2026, 1, 1).AddHours(hour));
-			character.ExpenseEntries.Add(entry);
+			Expenses.Book(character, type, amount, reason, new DateTime(2026, 1, 1).AddHours(hour), null);
 		}
 
 		// A list on a tab nobody opened has no window, and neither sorts nor costs anything.

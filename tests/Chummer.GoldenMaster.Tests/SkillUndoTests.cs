@@ -433,12 +433,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static ExpenseLogEntry Book(Character character, KarmaExpenseType type, string id, int minutes)
 		{
-			ExpenseLogEntry entry = new ExpenseLogEntry();
-			entry.Create(-1, "", ExpenseType.Karma, new DateTime(2080, 1, 1).AddMinutes(minutes));
-			entry.Undo = new ExpenseUndo();
-			entry.Undo.CreateKarma(type, id);
-			character.ExpenseEntries.Add(entry);
-			return entry;
+			return Expenses.Book(character, ExpenseType.Karma, -1, "", new DateTime(2080, 1, 1).AddMinutes(minutes),
+				Expenses.Undo(type, id));
 		}
 
 		private static ExpenseLogEntry Reloaded(ExpenseLogEntry entry)
