@@ -120,7 +120,7 @@ else {
             'test-case-filter'  = ($classes |
                 ForEach-Object { "FullyQualifiedName~.$_." }) -join '|'
             # perTest measures the whole golden master first: 19 min for any number of mutants.
-            'coverage-analysis' = 'off'
+            'coverage-analysis' = 'perTest'
             # Two test runs at once share data/: they kill each other's mutants.
             'concurrency'       = 1
             'reporters'         = @('json', 'html')
