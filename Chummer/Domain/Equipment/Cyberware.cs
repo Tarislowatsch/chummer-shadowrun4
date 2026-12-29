@@ -2,7 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -164,7 +163,7 @@ namespace Chummer
 					XmlNode objXmlWeapon = objXmlWeaponDocument.SelectSingleNode("/chummer/weapons/weapon[name = \"" + objXmlAddWeapon.InnerText + "\" and starts-with(category, \"Cyberware\")]");
 
 					Weapon objGearWeapon = new Weapon(objCharacter);
-					objGearWeapon.Create(objXmlWeapon, objCharacter, new TreeNode(), null, null, null);
+					objGearWeapon.Create(objXmlWeapon);
 					objWeapons.Add(objGearWeapon);
 
 					WeaponIDs.Add(objGearWeapon.InternalId);

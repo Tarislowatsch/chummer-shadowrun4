@@ -127,6 +127,11 @@ Unreleased
 - in career mode, undoing the raise or specialization of a skill no longer changes a skill of the same name in the other list, such as Chemistry; it could crash
 - a character in creation whose vehicles cost more than about 2 billion Nuyen, such as three GMC Banshees (2050), now shows the debt; the remaining Nuyen became positive
 - copying a part of a weapon while no weapon has an accessory no longer puts a nameless item on the clipboard; pasting it added an empty entry to the gear
+- the missiles that come with a vehicle, such as the BMP-5 IFV, are grey in the list at once; they stayed black until the character was opened again
+- in career mode, the parts of an underbarrel weapon have the context menu for their kind at once; they had that of another part until the character was opened again
+- in creation, the vehicle mods and weapon parts from a PACKS kit have their context menu at once; it was missing or the wrong one until the character was opened again
+- in career mode, the Retrofit mod that replaces the Obsolete mod of a vehicle has its context menu at once; it was missing until the character was opened again
+- in creation, the gear in the accessories of a weapon pasted into a vehicle has its context menu at once; it was missing until the character was opened again
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

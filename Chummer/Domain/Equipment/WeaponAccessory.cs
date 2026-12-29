@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -35,11 +33,10 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Weapon Accessory from an XmlNode and return the TreeNodes for it.
+		/// Create a Weapon Accessory from an XmlNode.
 		/// <param name="objXmlAccessory">XmlNode to create the object from.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="strMount">Mount slot that the Weapon Accessory will consume.</param>
-		public void Create(XmlNode objXmlAccessory, TreeNode objNode, string strMount)
+		public void Create(XmlNode objXmlAccessory, string strMount)
 		{
 			_strName = objXmlAccessory["name"].InnerText;
 			_strMount = strMount;
@@ -54,13 +51,8 @@ namespace Chummer
 			_strSource = objXmlAccessory["source"].InnerText;
 			_strPage = objXmlAccessory["page"].InnerText;
 			_nodAllowGear = objXmlAccessory["allowgear"];
-			try
-			{
+			if (objXmlAccessory["dicepool"] != null)
 				_strDicePool = objXmlAccessory["dicepool"].InnerText;
-			}
-			catch
-			{
-			}
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -74,9 +66,6 @@ namespace Chummer
 						_strAltPage = objAccessoryNode["altpage"].InnerText;
 				}
 			}
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
 		}
 
 		/// <summary>

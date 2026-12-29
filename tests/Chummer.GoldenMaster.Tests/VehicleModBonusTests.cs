@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
 using System.Xml;
 using Xunit;
 
@@ -42,12 +41,11 @@ namespace Chummer.GoldenMaster.Tests
 			XmlDocument document = XmlManager.Instance.Load("vehicles.xml");
 			Character character = new Character();
 			Vehicle vehicle = new Vehicle(character);
-			vehicle.Create(document.SelectSingleNode("/chummer/vehicles/vehicle[name = \"" + Car + "\"]"), new TreeNode(),
-				null, null, null, null, null, false);
+			vehicle.Create(document.SelectSingleNode("/chummer/vehicles/vehicle[name = \"" + Car + "\"]"), false);
 			if (modName != null)
 			{
 				VehicleMod mod = new VehicleMod(character);
-				mod.Create(document.SelectSingleNode("/chummer/mods/mod[name = \"" + modName + "\"]"), new TreeNode(), rating);
+				mod.Create(document.SelectSingleNode("/chummer/mods/mod[name = \"" + modName + "\"]"), rating);
 				vehicle.Mods.Add(mod);
 			}
 

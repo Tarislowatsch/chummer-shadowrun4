@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using Xunit;
 
@@ -120,7 +119,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static WeaponMod Mod(Weapon weapon, Character character, string condition)
 		{
 			WeaponMod mod = new WeaponMod(character) { Parent = weapon };
-			mod.Create(XmlManager.Instance.Load("weapons.xml").SelectSingleNode("/chummer/mods/mod[" + condition + "]"), new TreeNode());
+			mod.Create(XmlManager.Instance.Load("weapons.xml").SelectSingleNode("/chummer/mods/mod[" + condition + "]"));
 			return mod;
 		}
 

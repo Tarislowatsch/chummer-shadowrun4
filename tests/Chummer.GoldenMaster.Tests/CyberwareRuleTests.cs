@@ -20,8 +20,8 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			XmlNode node = XmlManager.Instance.Load("cyberware.xml")
 				.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"Image Link\"]").CloneNode(true);
-			Set(node, "rating", rating);
-			Set(node, "minrating", minimum);
+			ProbeObjects.SetField(node, "rating", rating);
+			ProbeObjects.SetField(node, "minrating", minimum);
 			Character character = new Character();
 			Cyberware implant = new Cyberware(character);
 
@@ -64,14 +64,6 @@ namespace Chummer.GoldenMaster.Tests
 			character.Cyberware.Add(bought);
 
 			Assert.Equal(expected, new EquipmentRemover(character, new ImprovementManager(character)).RefusalFor(part.InternalId));
-		}
-
-		private static void Set(XmlNode node, string name, string value)
-		{
-			if (node[name] != null)
-				node.RemoveChild(node[name]);
-			if (value != null)
-				node.AppendChild(node.OwnerDocument.CreateElement(name)).InnerText = value;
 		}
 	}
 }
