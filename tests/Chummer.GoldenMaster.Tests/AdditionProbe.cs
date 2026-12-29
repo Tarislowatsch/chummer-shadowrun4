@@ -7,6 +7,15 @@ namespace Chummer.GoldenMaster.Tests
 	// What a click that adds equipment changes, or what a refused one leaves.
 	internal static class AdditionProbe
 	{
+		// A dialog that comes back would add the item, not ask forever.
+		internal static readonly string[] CancelThenAccept = { "cmdCancel_Click", "cmdOK_Click" };
+
+		// The key of a pinned case, or the prefix of all cases of a fixture.
+		internal static string Case(string fixture, string name = "")
+		{
+			return (fixture == DeleteButtonTests.MagicianInCreation ? "creation" : "career") + " | " + name;
+		}
+
 		internal static string Click(Form form, Character character, string handler)
 		{
 			string[] before = Contents(character);

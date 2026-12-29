@@ -39,6 +39,28 @@ namespace Chummer.GoldenMaster.Tests
 			}, button);
 		}
 
+		internal static void SetGrade(Form cyberwareDialog, string grade)
+		{
+			FormHost.ControlField<ComboBox>(cyberwareDialog, "cboGrade").SelectedValue = grade;
+		}
+
+		// It comes with a weapon mount, a mechanical arm and a sensor.
+		internal static bool PickDrone(Form dialog)
+		{
+			return PickVehicle(dialog, "Drones: Medium", "Ford LEBD-1 (Medium)", true);
+		}
+
+		internal static bool PickVehicle(Form dialog, string category, string item, bool free)
+		{
+			return FormHost.Confirm<frmSelectVehicle>(dialog, () => Pick(dialog, "lstVehicle", category, item, 0, free));
+		}
+
+		// Left, the side the dialog starts with.
+		internal static bool AcceptSide(Form dialog)
+		{
+			return FormHost.Confirm<frmSelectSide>(dialog, () => { });
+		}
+
 		// - the cyberware dialog has no markup
 		// - its free box has another name
 		internal static void SetMarkupAndFree(Form dialog, int markup, bool free)

@@ -579,7 +579,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(Nuyen, character.Nuyen);
 				Assert.DoesNotContain(FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treCyberware").Nodes),
 					node => pieces.Contains(node.Tag));
-			}, dialog => PickSuite(dialog, suite) || FormHost.Confirm<frmSelectSide>(dialog, () => { }), character =>
+			}, dialog => PickSuite(dialog, suite) || EquipmentForm.AcceptSide(dialog), character =>
 			{
 				character.Nuyen = Nuyen;
 				character.Options.ConfirmDelete = false;

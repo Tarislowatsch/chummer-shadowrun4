@@ -1540,6 +1540,17 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether it only grants Capacity. Brackets mark Capacity it takes up itself.
+		/// </summary>
+		public bool GrantsCapacity
+		{
+			get
+			{
+				return !_strCapacity.Contains("[");
+			}
+		}
+
+		/// <summary>
 		/// The amount of Capacity remaining in the Cyberware.
 		/// </summary>
 		public int CapacityRemaining
@@ -1568,7 +1579,7 @@ namespace Chummer
 					}
 
 				}
-				else if (!_strCapacity.Contains("["))
+				else if (GrantsCapacity)
 				{
 					// Get the Cyberware base Capacity.
 					intCapacity = Convert.ToInt32(CalculatedCapacity);

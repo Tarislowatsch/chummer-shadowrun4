@@ -393,8 +393,6 @@ namespace Chummer.GoldenMaster.Tests
 			internal string[] Buttons = { "cmdOK_Click" };
 		}
 
-		// A dialog that comes back would add the item, not ask forever.
-		private static readonly string[] CancelThenAccept = { "cmdCancel_Click", "cmdOK_Click" };
 		private static readonly string[] AddTwo = { "cmdOKAdd_Click", "cmdOK_Click" };
 
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>
@@ -405,7 +403,7 @@ namespace Chummer.GoldenMaster.Tests
 				Buttons = AddTwo } },
 			{ "implant, free", new Case { Category = "Bodyware", Item = "Bone Lacing (Aluminum)", Grade = "Standard", Nuyen = 0, Free = true } },
 			{ "implant, discount", new Case { Category = "Bodyware", Item = "Bone Lacing (Aluminum)", Grade = "Standard", Discount = 10 } },
-			{ "implant, dialog cancelled", new Case { Category = "Bodyware", Item = "Bone Lacing (Aluminum)", Buttons = CancelThenAccept } },
+			{ "implant, dialog cancelled", new Case { Category = "Bodyware", Item = "Bone Lacing (Aluminum)", Buttons = AdditionProbe.CancelThenAccept } },
 			{ "implant with parts, add more", new Case { Category = "Eyeware", Item = "Cybereyes Basic System", Grade = "Standard", Buttons = AddTwo } },
 			{ "bioware", new Case { Handler = AddBioware, Category = "Basic", Item = "Orthoskin", Grade = "Standard" } },
 			{ "bioware, no Nuyen", new Case { Handler = AddBioware, Category = "Basic", Item = "Orthoskin", Grade = "Standard", Nuyen = 0 } },
@@ -450,7 +448,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "vehicle, no Nuyen, add more", new Case { Handler = AddToVehicle, Category = "Cyberweapon", Item = "Spur", Nuyen = 0,
 				Holder = DroneArm, Buttons = AddTwo } },
 			{ "vehicle, dialog cancelled", new Case { Handler = AddToVehicle, Category = "Cyberweapon", Item = "Spur", Holder = DroneArm,
-				Buttons = CancelThenAccept } },
+				Buttons = AdditionProbe.CancelThenAccept } },
 			{ "vehicle, not a mod", new Case { Handler = AddToVehicle, Holder = Drone } },
 			{ "vehicle, mod without room", new Case { Handler = AddToVehicle, Holder = (form, character) => SelectMod(form, character, "Weapon Mount") } },
 		};
@@ -469,12 +467,10 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(Additions))]
 		public void AnAdditionInAForm(string fixture, string part)
 		{
-			string start = (fixture == Creation ? "creation" : "career") + " | ";
 			Dictionary<string, string> actual = Cases.Where(pair => pair.Key.StartsWith(part))
-				.ToDictionary(pair => start + pair.Key, pair => Add(fixture, pair.Value));
+				.ToDictionary(pair => AdditionProbe.Case(fixture, pair.Key), pair => Add(fixture, pair.Value));
 
-			PinnedLines.AssertEqual("additions", Pinned.Where(pair => pair.Key.StartsWith(start + part))
-				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+			PinnedLines.AssertEqual("additions", AdditionProbe.Case(fixture, part), Pinned, actual);
 		}
 
 		// The forms ask before they show the dialog: here the domain refuses on its own.
@@ -486,15 +482,41 @@ namespace Chummer.GoldenMaster.Tests
 			Character character = new Character { Created = created, Nuyen = 1000000 };
 			character.Options.EnforceCapacity = true;
 			Cyberware holder = new Cyberware(character) { Capacity = "-1" };
-			EquipmentAdder adder = new EquipmentAdder(character, new EquipmentRemover(character, new ImprovementManager(character)));
 
-			EquipmentAddition<Cyberware> addition = adder.AddCyberware("Eye Laser Designator", Improvement.ImprovementSource.Cyberware,
-				GlobalOptions.CyberwareGrades.GetGrade("Standard"), 0, false, false, 0, holder);
+			EquipmentAddition<Cyberware> addition = AddCyberwareTo(character, "Eye Laser Designator", holder);
 
 			Assert.Equal(refusal, addition.Refusal);
 			Assert.Equal(refusal == AdditionRefusal.None ? 1 : 0, holder.Children.Count);
 			Assert.Equal(created ? 0 : 1, holder.Children.Count(part => part == addition.Item));
 			Assert.Empty(character.Cyberware);
+		}
+
+		// No built-in part in the data has a bonus, a user can write one.
+		[Theory]
+		[InlineData(0, AdditionRefusal.NotEnoughNuyen, 0)]
+		[InlineData(1000, AdditionRefusal.None, 2)]
+		public void ARefusedImplantLeavesNoBonusOfItsParts(int nuyen, AdditionRefusal refusal, int bonuses)
+		{
+			Func<string, string, string, string> entry = (name, category, more) => "<cyberware><name>" + name + "</name><category>" + category
+				+ "</category><ess>0</ess><avail>0</avail><cost>1000</cost><source>SR4</source><page>1</page>"
+				+ "<bonus><damageresistance>1</damageresistance></bonus>" + more + "</cyberware>";
+			Character character = new Character { Created = true, Nuyen = nuyen };
+
+			KitForm.With(entry("Probe Part", "Probe Parts", "<capacity>[*]</capacity>"), part =>
+				KitForm.With(entry("Probe Holder", "Probe", "<capacity>5</capacity><subsystems><subsystem>Probe Parts</subsystem></subsystems>"), holder =>
+					Assert.Equal(refusal, AddCyberwareTo(character, "Probe Holder", null).Refusal),
+					"cyberware.xml", "/chummer/cyberwares"), "cyberware.xml", "/chummer/cyberwares");
+
+			Assert.Equal(bonuses, character.Improvements.Count(bonus => bonus.ImproveType == Improvement.ImprovementType.DamageResistance));
+			Assert.Equal(refusal == AdditionRefusal.None ? new[] { "Probe Part" } : new string[0],
+				character.Cyberware.SelectMany(ware => ware.Children).Select(part => part.Name));
+		}
+
+		private static EquipmentAddition<Cyberware> AddCyberwareTo(Character character, string name, Cyberware holder)
+		{
+			EquipmentAdder adder = new EquipmentAdder(character, new EquipmentRemover(character, new ImprovementManager(character)));
+			return adder.AddCyberware(name, Improvement.ImprovementSource.Cyberware, GlobalOptions.CyberwareGrades.GetGrade("Standard"),
+				0, false, false, 0, holder);
 		}
 
 		private static string Add(string fixture, Case addition)
@@ -517,7 +539,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					added = e.InnerException.GetType().Name;
 				}
-			}, dialog => setUp != null ? setUp(dialog) || FormHost.Confirm<frmSelectSide>(dialog, () => { })
+			}, dialog => setUp != null ? setUp(dialog) || EquipmentForm.AcceptSide(dialog)
 				: asked < addition.Buttons.Length
 					&& EquipmentForm.PickCyberware(dialog, addition.Category, addition.Item, addition.Free, addition.Buttons[asked], () => Refine(dialog, addition))
 					&& ++asked > 0
@@ -535,7 +557,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void Refine(Form dialog, Case addition)
 		{
 			if (addition.Grade != null)
-				FormHost.ControlField<ComboBox>(dialog, "cboGrade").SelectedValue = addition.Grade;
+				EquipmentForm.SetGrade(dialog, addition.Grade);
 			if (addition.Transgenic)
 				FormHost.ControlField<CheckBox>(dialog, "chkTransgenic").Checked = true;
 			FormHost.ControlField<NumericUpDown>(dialog, "nudESSDiscount").Value = addition.Discount;
@@ -550,7 +572,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void Implant(Form form, Character character, string category, string item, string grade)
 		{
 			Buy(form, AddCyberware, dialog => EquipmentForm.PickCyberware(dialog, category, item, true, then: () =>
-				FormHost.ControlField<ComboBox>(dialog, "cboGrade").SelectedValue = grade ?? "Standard"));
+				EquipmentForm.SetGrade(dialog, grade ?? "Standard")));
 			Assert.Equal(item, character.Cyberware.Last().Name);
 		}
 
@@ -568,11 +590,9 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
-		// It comes with a weapon mount and a mechanical arm.
 		private static void Drone(Form form, Character character)
 		{
-			Buy(form, "cmdAddVehicle_Click", dialog => FormHost.Confirm<frmSelectVehicle>(dialog,
-				() => EquipmentForm.Pick(dialog, "lstVehicle", "Drones: Medium", "Ford LEBD-1 (Medium)", 0, true)));
+			Buy(form, "cmdAddVehicle_Click", EquipmentForm.PickDrone);
 			KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().InternalId);
 		}
 
@@ -671,12 +691,12 @@ namespace Chummer.GoldenMaster.Tests
 						FormHost.Click(form, item[0]);
 						prices.Add(price);
 					}
-					shown.Add((fixture == Creation ? "creation" : "career") + " | " + (type?.ToString() ?? "none"), string.Join(", ", prices));
+					shown.Add(AdditionProbe.Case(fixture, type?.ToString() ?? "none"), string.Join(", ", prices));
 					character.Improvements.RemoveAll(bonuses.Contains);
 				}
 			}, dialog => EquipmentForm.PickCyberware(dialog, item[1], item[2], false, "cmdCancel_Click", () =>
 			{
-				FormHost.ControlField<ComboBox>(dialog, "cboGrade").SelectedValue = "Standard";
+				EquipmentForm.SetGrade(dialog, "Standard");
 				price = FormHost.ControlField<Label>(dialog, "lblEssence").Text + " for " + FormHost.ControlField<Label>(dialog, "lblCost").Text.TrimEnd('\u00A5');
 			}), character =>
 			{
@@ -684,8 +704,7 @@ namespace Chummer.GoldenMaster.Tests
 					character.Options.Books.Add("AU");
 			});
 
-			PinnedLines.AssertEqual("prices", Prices.Where(pair => shown.ContainsKey(pair.Key))
-				.ToDictionary(pair => pair.Key, pair => pair.Value), shown);
+			PinnedLines.AssertEqual("prices", AdditionProbe.Case(fixture), Prices, shown);
 		}
 
 		// - own cost and total cost must agree without parts

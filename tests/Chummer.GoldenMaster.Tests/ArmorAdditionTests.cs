@@ -162,9 +162,6 @@ namespace Chummer.GoldenMaster.Tests
 			internal string[] Buttons = { "cmdOK_Click" };
 		}
 
-		// A dialog that comes back would add the item, not ask forever.
-		private static readonly string[] CancelThenAccept = { "cmdCancel_Click", "cmdOK_Click" };
-
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>
 		{
 			{ "armor", new Case { Handler = AddArmor, Category = "Military Grade Armor", Item = "Red Samurai Armor", Nuyen = 1000000 } },
@@ -183,8 +180,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mod, choice cancelled, add more", new Case { Item = "Feywear (Inspired)", Nuyen = 1000000, CancelsChoice = true,
 				Buttons = new[] { "cmdOKAdd_Click" } } },
 			{ "armor, dialog cancelled", new Case { Handler = AddArmor, Category = "Military Grade Armor", Item = "Red Samurai Armor",
-				Nuyen = 1000000, Buttons = CancelThenAccept } },
-			{ "mod, dialog cancelled", new Case { Item = "Strength Upgrade", Nuyen = 1000000, Buttons = CancelThenAccept } },
+				Nuyen = 1000000, Buttons = AdditionProbe.CancelThenAccept } },
+			{ "mod, dialog cancelled", new Case { Item = "Strength Upgrade", Nuyen = 1000000, Buttons = AdditionProbe.CancelThenAccept } },
 		};
 
 		[Theory]
@@ -192,12 +189,10 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Career)]
 		public void AnAdditionInAForm(string fixture)
 		{
-			string mode = fixture == Creation ? "creation" : "career";
-			Dictionary<string, string> actual = Cases.ToDictionary(pair => mode + " | " + pair.Key,
+			Dictionary<string, string> actual = Cases.ToDictionary(pair => AdditionProbe.Case(fixture, pair.Key),
 				pair => Add(fixture, pair.Value));
 
-			PinnedLines.AssertEqual("additions", Pinned.Where(pair => pair.Key.StartsWith(mode))
-				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+			PinnedLines.AssertEqual("additions", AdditionProbe.Case(fixture), Pinned, actual);
 		}
 
 		[Theory]

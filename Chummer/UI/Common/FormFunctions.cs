@@ -795,8 +795,7 @@ namespace Chummer
 		private static void LimitToPlugins(frmSelectCyberware frmPickCyberware, Cyberware objHolder)
 		{
 			LimitTo(frmPickCyberware, objHolder.Grade.Name, objHolder.AllowModularPlugins);
-			// Brackets: it takes up Capacity instead of granting it.
-			if (objHolder.Capacity.Contains("["))
+			if (!objHolder.GrantsCapacity)
 				return;
 
 			frmPickCyberware.ShowOnlySubsystems = true;

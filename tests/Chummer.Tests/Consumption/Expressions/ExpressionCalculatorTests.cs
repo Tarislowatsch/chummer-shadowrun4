@@ -45,7 +45,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "Armor.CapacityRemaining", "A1888264E000DF7F" },
 				{ "ArmorMod.CalculatedCapacity", "EFB60AE6D5E0D06E" },
 				{ "Cyberware.CalculatedCapacity", "BA6B3E292E9412C8" },
-				{ "Cyberware.CapacityRemaining", "EB1E95164B37C9A6" },
+				{ "Cyberware.CapacityRemaining", "3E1126783C1CA4C5" },
 				{ "Gear.CalculatedArmorCapacity", "506740D6A9C105DF" },
 				{ "Gear.CalculatedCapacity", "B8C2BF6F731973A3" },
 				{ "Gear.CapacityRemaining", "E13B93D7C5ED3311" },

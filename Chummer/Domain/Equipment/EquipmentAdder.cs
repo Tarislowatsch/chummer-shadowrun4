@@ -82,8 +82,7 @@ namespace Chummer
 		/// </summary>
 		public AdditionRefusal RefusalForPlugin(Cyberware objHolder)
 		{
-			// Brackets: it takes up Capacity itself.
-			return EnforcesCapacity && !objHolder.Capacity.Contains("[") && objHolder.CapacityRemaining < 0
+			return EnforcesCapacity && objHolder.GrantsCapacity && objHolder.CapacityRemaining < 0
 				? AdditionRefusal.CapacityReached : AdditionRefusal.None;
 		}
 
