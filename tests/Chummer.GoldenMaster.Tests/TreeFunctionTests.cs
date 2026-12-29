@@ -140,6 +140,31 @@ namespace Chummer.GoldenMaster.Tests
 			}, Lines(WeaponTree(_character, weapon)));
 		}
 
+		[Theory]
+		[InlineData("root", "root")]
+		[InlineData("carried", "carried")]
+		[InlineData("scope", "carried")]
+		[InlineData("under", "carried")]
+		[InlineData("nested", "carried")]
+		public void APartStandsForItsCarriedWeapon(string selected, string holder)
+		{
+			Weapon carried = NewWeapon("carried");
+			Weapon under = NewWeapon("under");
+			carried.WeaponAccessories.Add(NewAccessory("scope"));
+			carried.UnderbarrelWeapons.Add(under);
+			under.UnderbarrelWeapons.Add(NewWeapon("nested"));
+			_character.Weapons.Add(carried);
+			TreeView tree = WeaponTree(_character, carried);
+			tree.Nodes[0].Tag = "root";
+			tree.SelectedNode = FormHost.Nodes(tree.Nodes).Single(node => node.Text == selected);
+
+			WeaponHolder found = _functions.SelectWeaponOfPart(new FormWeaponTree(tree, WeaponMenus()));
+
+			Assert.Equal(holder, tree.SelectedNode.Text);
+			Assert.Same(tree.SelectedNode, found.Node);
+			Assert.Same(holder == "root" ? null : carried, found.Weapon);
+		}
+
 		[Fact]
 		public void WeaponOfAnImplantGearOrQualityIsGrey()
 		{

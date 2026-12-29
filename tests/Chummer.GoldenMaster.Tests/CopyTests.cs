@@ -15,9 +15,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(KarmaRaiseTests.Magician)]
 		public void AWeaponModIsNotCopiedAsGear(string fixture)
 		{
-			ClipboardContentType kind = GlobalOptions.Instance.ClipboardContentType;
-			XmlDocument content = GlobalOptions.Instance.Clipboard;
-			try
+			WithOwnClipboard(() =>
 			{
 				XmlDocument before = new XmlDocument();
 				GlobalOptions.Instance.Clipboard = before;
@@ -28,14 +26,50 @@ namespace Chummer.GoldenMaster.Tests
 					// The career form never disables it.
 					Assert.Equal(form is frmCareer, FormHost.ControlField<ToolStripMenuItem>(form, "mnuEditCopy").Enabled);
 					FormHost.Click(form, "mnuEditCopy_Click");
-				}, null, character =>
-				{
-					character.Weapons.Clear();
-					character.Weapons.Add(ProbeObjects.NewWeapon(character,
-						CreateBaseline.Record("weapons", "Ares Predator IV"), true));
-				});
+				}, null, CarryPredator);
 
 				Assert.Same(before, GlobalOptions.Instance.Clipboard);
+			});
+		}
+
+		[Theory]
+		[InlineData("Mechanical Arm", true)]
+		[InlineData("Weapon Mount (Normal, External, Fixed, Remote)", true)]
+		[InlineData("Improved Takeoff and Landing Level 2", false)]
+		public void AWeaponIsPastedOnlyIntoAModThatTakesWeapons(string name, bool taken)
+		{
+			WithOwnClipboard(() => FormHost.Shared.OpenChecked(DeleteButtonTests.MagicianInCreation, (form, character) =>
+			{
+				VehicleMod mod = character.Vehicles.Single().Mods.Single(entry => entry.Name == name);
+				KarmaPurchaseTests.OpenAndPick(form, "treWeapons", character.Weapons.Single().InternalId);
+				FormHost.Click(form, "mnuEditCopy_Click");
+
+				KarmaPurchaseTests.OpenAndPick(form, "treVehicles", mod.InternalId);
+				FormHost.Click(form, "mnuEditPaste_Click");
+
+				Assert.Equal(taken, FormHost.ControlField<ToolStripMenuItem>(form, "mnuEditPaste").Enabled);
+				Assert.Equal(taken ? new[] { "Ares Predator IV" } : new string[0], mod.Weapons.Select(weapon => weapon.Name));
+			}, null, character =>
+			{
+				CarryPredator(character);
+				character.Vehicles.Clear();
+				character.Vehicles.Add(CreateBaseline.NewVehicle(CreateBaseline.Record("vehicles", "Ford LEBD-1 (Medium)"), character));
+			}));
+		}
+
+		private static void CarryPredator(Character character)
+		{
+			character.Weapons.Clear();
+			character.Weapons.Add(ProbeObjects.NewWeapon(character, CreateBaseline.Record("weapons", "Ares Predator IV"), true));
+		}
+
+		private static void WithOwnClipboard(Action test)
+		{
+			ClipboardContentType kind = GlobalOptions.Instance.ClipboardContentType;
+			XmlDocument content = GlobalOptions.Instance.Clipboard;
+			try
+			{
+				test();
 			}
 			finally
 			{

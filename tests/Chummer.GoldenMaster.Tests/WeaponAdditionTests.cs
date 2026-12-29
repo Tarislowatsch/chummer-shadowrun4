@@ -789,6 +789,98 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(1000000, character.Nuyen);
 		}
 
+		[Theory]
+		[InlineData(false, "Purchased Weapon", NuyenExpenseType.AddWeapon, NuyenExpenseType.AddWeaponAccessory, NuyenExpenseType.AddWeaponMod)]
+		[InlineData(true, "Purchased Vehicle Weapon", NuyenExpenseType.AddVehicleWeapon, NuyenExpenseType.AddVehicleWeaponAccessory,
+			NuyenExpenseType.AddVehicleWeaponMod)]
+		public void APurchaseIsBookedForItsHolder(bool onVehicle, string reason, NuyenExpenseType weaponType, NuyenExpenseType accessoryType,
+			NuyenExpenseType modType)
+		{
+			Character character = new Character { Created = true, Nuyen = 1000000 };
+			EquipmentAdder adder = AdderFor(character);
+			Weapon weapon = (onVehicle
+				? adder.AddVehicleWeapon("Ares Predator IV", 0, false, new VehicleMod(character) { Name = "Weapon Mount" })
+				: adder.AddWeapon("Ares Predator IV", 0, false)).Item;
+
+			adder.AddUnderbarrelWeapon("Colt America L36", 0, false, weapon, onVehicle);
+			adder.AddWeaponAccessory("Imaging Scope", "Top", 0, false, weapon, onVehicle);
+			adder.AddWeaponMod("Ammo Skip System", 0, 0, false, weapon, onVehicle);
+
+			Assert.Equal(new[]
+			{
+				reason + " Ares Predator IV " + weaponType,
+				reason + " Colt America L36 " + weaponType,
+				reason + " Accessory Imaging Scope " + accessoryType,
+				reason + " Mod Ammo Skip System " + modType,
+			}, character.ExpenseEntries.Select(entry => entry.Reason + " " + entry.Undo.NuyenType));
+		}
+
+		[Theory]
+		[InlineData("Heavy Pistols", RemovalRefusal.None)]
+		[InlineData("Cyberware Clubs", RemovalRefusal.Cyberweapon)]
+		[InlineData("Quality", RemovalRefusal.QualityWeapon)]
+		[InlineData("Gear", RemovalRefusal.GearWeapon)]
+		public void OnlyABoughtWeaponIsRemovedOnItsOwn(string category, RemovalRefusal refusal)
+		{
+			Character character = new Character();
+			Weapon weapon = AdderFor(character).AddWeapon("Ares Predator IV", 0, true).Item;
+			weapon.Category = category;
+
+			Assert.Equal(refusal, new EquipmentRemover(character, new ImprovementManager(character)).RefusalFor(weapon.InternalId));
+		}
+
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnAddedPartIsShownAtOnce(string fixture)
+		{
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treWeapons"));
+				Pistol()(form, character);
+				Weapon weapon = character.Weapons.Last();
+				Label slots = FormHost.ControlField<Label>(form, "lblWeaponSlots");
+				Assert.Equal("6 (6 remaining)", slots.Text);
+
+				Buy(form, AddMod, dialog => EquipmentForm.PickMod(dialog, "Chameleon Coating", true));
+				Buy(form, AddAccessory, dialog => EquipmentForm.PickWeaponAccessory(dialog, "Imaging Scope", true));
+
+				Assert.Equal("6 (4 remaining)", slots.Text);
+				TreeNode node = KarmaUndoTests.Node(form, "treWeapons", weapon.InternalId);
+				Assert.Same(node, KarmaUndoTests.Node(form, "treWeapons", weapon.WeaponMods.Last().InternalId).Parent);
+				Assert.Same(node, KarmaUndoTests.Node(form, "treWeapons", weapon.WeaponAccessories.Last().InternalId).Parent);
+			}, AnswerPurchase);
+		}
+
+		[Fact]
+		public void AWeaponMovesToAModThatTakesWeapons()
+		{
+			List<string> offers = new List<string>();
+			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			{
+				Weapon weapon = character.Weapons.Single();
+				KarmaPurchaseTests.OpenAndPick(form, "treWeapons", weapon.InternalId);
+
+				FormHost.Click(form, "cmdWeaponMoveToVehicle_Click");
+
+				Assert.Empty(character.Weapons);
+				Assert.Same(weapon, character.Vehicles[1].Mods.Single(mod => mod.Name == "Mechanical Arm").Weapons.Single());
+			}, dialog => FormHost.Confirm<frmSelectItem>(dialog, () =>
+				offers.Add(string.Join(", ", FormHost.ListItems(FormHost.ControlField<ComboBox>(dialog, "cboAmmo")).Select(item => item.Name)))),
+			character =>
+			{
+				character.Weapons.Clear();
+				character.Vehicles.Clear();
+				AdderFor(character).AddWeapon("Ares Predator IV", 0, true);
+				// With one vehicle to choose the dialog does not open.
+				foreach (string name in new[] { "Dodge Scoot (Scooter)", "Ford LEBD-1 (Medium)", "GM-Nissan Doberman (Medium)" })
+					character.Vehicles.Add(CreateBaseline.NewVehicle(CreateBaseline.Record("vehicles", name), character));
+				character.Vehicles[0].Mods.Add(new VehicleMod(character) { Name = "Ammo Bins" });
+			});
+
+			Assert.Equal(new[] { "Ford LEBD-1 (Medium), GM-Nissan Doberman (Medium)", "Mechanical Arm, Weapon Mount (Normal, External, Fixed, Remote)" }, offers);
+		}
+
 		// Vintage is free, but it doubles the price of the mod bought before.
 		[Theory]
 		[InlineData(249, AdditionRefusal.NotEnoughNuyen, 249, 250)]
