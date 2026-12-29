@@ -70,8 +70,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | accessory, underbarrel weapon",
-				"accessory Imaging Scope at Top on Ares Alpha, Nuyen 999700, entries 1; dirty; on "
-				+ "Ares Alpha"
+				"accessory Imaging Scope at Top on Ares Alpha, Nuyen 999700, entries 1; dirty; on Ares "
+				+ "Alpha"
 			},
 			{
 				"career | accessory, weapon takes none",
@@ -317,6 +317,21 @@ namespace Chummer.GoldenMaster.Tests
 				"career | vehicle underbarrel, not a weapon",
 				"; clean; on Weapon Mount (Normal, External, Fixed, Remote); 'Cannot Add Underbarrel "
 				+ "Weapon' [OK] [Underbarrel Weapons can only be added to Vehicle Weapons.] -> OK"
+			},
+			{
+				"career | vehicle underbarrel, nothing selected",
+				"; clean; on Selected Vehicles; 'Cannot Add Underbarrel Weapon' [OK] [Underbarrel "
+				+ "Weapons can only be added to Vehicle Weapons.] -> OK"
+			},
+			{
+				"career | vehicle underbarrel, part selected",
+				"; clean; on Smartgun System; 'Cannot Add Underbarrel Weapon' [OK] [Underbarrel Weapons "
+				+ "can only be added to Vehicle Weapons.] -> OK"
+			},
+			{
+				"career | vehicle underbarrel, underbarrel weapon selected",
+				"underbarrel Colt America L36 mounted on Ares Alpha, Nuyen 999850, entries 1; dirty; on "
+				+ "Ares Alpha"
 			},
 			{
 				"career | weapon",
@@ -599,6 +614,20 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on Weapon Mount (Normal, External, Fixed, Remote); 'Cannot Add Underbarrel "
 				+ "Weapon' [OK] [Underbarrel Weapons can only be added to Vehicle Weapons.] -> OK"
 			},
+			{
+				"creation | vehicle underbarrel, nothing selected",
+				"; clean; on Selected Vehicles; 'Cannot Add Underbarrel Weapon' [OK] [Underbarrel "
+				+ "Weapons can only be added to Vehicle Weapons.] -> OK"
+			},
+			{
+				"creation | vehicle underbarrel, part selected",
+				"; clean; on Smartgun System; 'Cannot Add Underbarrel Weapon' [OK] [Underbarrel Weapons "
+				+ "can only be added to Vehicle Weapons.] -> OK"
+			},
+			{
+				"creation | vehicle underbarrel, underbarrel weapon selected",
+				"underbarrel Colt America L36 mounted on Ares Alpha; dirty; on Ares Alpha"
+			},
 			{ "creation | weapon", "weapon Ares Predator IV; dirty; on Ares Predator IV" },
 			{
 				"creation | weapon, add more",
@@ -711,6 +740,9 @@ namespace Chummer.GoldenMaster.Tests
 			{ "vehicle underbarrel, no Nuyen, add more", () => With(Underbarrel(MountedPistol(), AddVehicleUnderbarrel), Poor + Twice) },
 			{ "vehicle underbarrel, cyberweapon", () => Underbarrel(MountedPistol(weapon => weapon.Category = "Cyberware Clubs"), AddVehicleUnderbarrel) },
 			{ "vehicle underbarrel, not a weapon", () => Underbarrel(Mount, AddVehicleUnderbarrel) },
+			{ "vehicle underbarrel, nothing selected", () => Underbarrel(Nothing("treVehicles"), AddVehicleUnderbarrel) },
+			{ "vehicle underbarrel, part selected", () => Underbarrel(MountedPartSelected, AddVehicleUnderbarrel) },
+			{ "vehicle underbarrel, underbarrel weapon selected", () => Underbarrel(MountedUnderbarrelSelected, AddVehicleUnderbarrel) },
 		};
 
 		public static IEnumerable<object[]> Additions()
@@ -813,10 +845,15 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Mount(form, character);
 				Buy(form, MountWeapon, PickPistol);
-				Weapon weapon = character.Vehicles.Last().Mods.SelectMany(mod => mod.Weapons).Single();
+				Weapon weapon = MountedWeapon(character);
 				KarmaUndoTests.Pick(form, "treVehicles", weapon.InternalId);
 				change?.Invoke(weapon);
 			};
+		}
+
+		private static Weapon MountedWeapon(Character character)
+		{
+			return character.Vehicles.Last().Mods.SelectMany(mod => mod.Weapons).Single();
 		}
 
 		private static Action<Weapon> Used(int slots)
@@ -838,14 +875,31 @@ namespace Chummer.GoldenMaster.Tests
 		private static void UnderbarrelSelected(Form form, Character character)
 		{
 			Pistol()(form, character);
-			Buy(form, AddUnderbarrel, dialog => EquipmentForm.PickWeapon(dialog, "Assault Rifles", "Ares Alpha", true));
-			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().UnderbarrelWeapons.Last().InternalId);
+			SelectUnderbarrel(form, AddUnderbarrel, "treWeapons", character.Weapons.Last());
+		}
+
+		private static void MountedUnderbarrelSelected(Form form, Character character)
+		{
+			MountedPistol()(form, character);
+			SelectUnderbarrel(form, AddVehicleUnderbarrel, "treVehicles", MountedWeapon(character));
+		}
+
+		private static void SelectUnderbarrel(Form form, string handler, string tree, Weapon holder)
+		{
+			Buy(form, handler, dialog => EquipmentForm.PickWeapon(dialog, "Assault Rifles", "Ares Alpha", true));
+			KarmaUndoTests.Pick(form, tree, holder.UnderbarrelWeapons.Last().InternalId);
 		}
 
 		private static void PartSelected(Form form, Character character)
 		{
 			Pistol()(form, character);
 			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().WeaponMods.First().InternalId);
+		}
+
+		private static void MountedPartSelected(Form form, Character character)
+		{
+			MountedPistol()(form, character);
+			KarmaUndoTests.Pick(form, "treVehicles", MountedWeapon(character).WeaponMods.First().InternalId);
 		}
 
 		private static void AccessoryGearSelected(Form form, Character character)
