@@ -8,7 +8,7 @@ namespace Chummer.Tests.Localization
 {
 	public class UiPlaceholderTests
 	{
-		// - frmCreate also shows these tips without filling them: a placeholder would appear as {0}
+		// - frmCreate shows all of these unfilled too, frmCareer Tip_CommonContacts: {0} would appear
 		// - they keep the default price as fixed text until every caller fills it
 		private static readonly IReadOnlyDictionary<string, string> TipsWithAFixedPrice =
 			new Dictionary<string, string>(StringComparer.Ordinal)

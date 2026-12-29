@@ -3057,7 +3057,7 @@
 		</string>
 		<string>
 			<key>Tip_BuildManeuvers</key>
-			<text>Jedes Kampfkunstmanöver kostet {0} BP.</text>
+			<text>Jedes Kampfkunstmanöver kostet {0} GP.</text>
 		</string>
 		<string>
 			<key>Label_OtherPhysicalCM</key>
