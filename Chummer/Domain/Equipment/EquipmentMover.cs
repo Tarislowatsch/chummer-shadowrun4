@@ -172,13 +172,16 @@ namespace Chummer
 
 		private EquipmentRemoval TakeCarried(Gear objGear, int intQuantity)
 		{
-			return TakeCarried(objGear, intQuantity, StacksFor(objGear).FirstOrDefault());
+			return TakeCarried(objGear, intQuantity, null);
 		}
 
-		private EquipmentRemoval TakeCarried(Gear objGear, int intQuantity, Gear objRest)
+		private EquipmentRemoval TakeCarried(Gear objGear, int intQuantity, Gear objFirstHeir)
 		{
-			if (objGear.Quantity <= intQuantity && objRest != null)
-				HandOver(objGear, objRest);
+			if (objGear.Quantity <= intQuantity)
+			{
+				foreach (Gear objStack in StacksFor(objGear).OrderByDescending(objOther => objOther == objFirstHeir))
+					HandOver(objGear, objStack, true);
+			}
 			return Take(objGear, intQuantity, _objRemover.RemoveGear);
 		}
 
@@ -190,20 +193,21 @@ namespace Chummer
 		// - a stack split off has no weapons and bonuses of its own
 		// - older saves have both stacks refer to the same weapon
 		// - the bond of a Focus ends with it
-		private void HandOver(Gear objGear, Gear objRest)
+		private void HandOver(Gear objGear, Gear objRest, bool blnHolderEquipped)
 		{
+			bool blnEquipped = blnHolderEquipped && objRest.Equipped;
 			if (objRest.WeaponID == Guid.Empty.ToString() || objRest.WeaponID == objGear.WeaponID)
 			{
 				objRest.WeaponID = objGear.WeaponID;
 				objGear.WeaponID = Guid.Empty.ToString();
 			}
-			if (objRest.Equipped && !objGear.Bonded && !BonusesOf(objRest).Any())
+			if (blnEquipped && !objGear.Bonded && !BonusesOf(objRest).Any())
 			{
 				foreach (Improvement objImprovement in BonusesOf(objGear))
 					objImprovement.SourceName = objRest.InternalId;
 			}
 			foreach (var objPair in objGear.Children.Zip(objRest.Children, (objChild, objOther) => new { objChild, objOther }))
-				HandOver(objPair.objChild, objPair.objOther);
+				HandOver(objPair.objChild, objPair.objOther, blnEquipped);
 		}
 
 		private List<Improvement> BonusesOf(Gear objGear)

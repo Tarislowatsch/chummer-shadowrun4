@@ -56,17 +56,50 @@ namespace Chummer.GoldenMaster.Tests
 			AssertComplete(other);
 		}
 
+		// The checkbox of the form takes only the stack off, its plugins stay equipped.
 		[Fact]
 		public void AStackThatIsNotEquippedTakesOverTheWeaponsOnly()
 		{
 			Gear kit = Bought(2, character.Gear, character.Weapons);
 			Gear copy = mover.Split(kit, 1);
-			copy.Equipped = copy.Children[0].Equipped = false;
+			copy.Equipped = false;
 
 			mover.Merge(kit, copy, 1);
 
 			Assert.Equal(new[] { copy.WeaponID, copy.Children[0].WeaponID }, character.Weapons.Select(weapon => weapon.InternalId));
 			Assert.Empty(Sources());
+		}
+
+		// The stack beside the copy has a set of its own.
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void TheStackThatLacksWeaponsAndBonusesGetsThem(bool merged)
+		{
+			Gear kit = Bought(2, character.Gear, character.Weapons);
+			Gear complete = Bought(1, character.Gear, character.Weapons);
+			Gear copy = mover.Split(kit, 1);
+			string[] weapons = { kit.WeaponID, kit.Children[0].WeaponID };
+
+			EquipmentRemoval removal = merged ? mover.Merge(kit, complete, 1) : mover.Reduce(kit);
+
+			Assert.Empty(removal.WeaponIds);
+			Assert.Equal(weapons, new[] { copy.WeaponID, copy.Children[0].WeaponID });
+			Assert.Equal(4, character.Weapons.Count);
+			Assert.Equal(new[] { copy, copy.Children[0], complete, complete.Children[0] }.Select(gear => gear.InternalId), Sources());
+		}
+
+		[Fact]
+		public void TheBonusesPassAStackThatIsNotEquipped()
+		{
+			Gear kit = Bought(3, character.Gear, character.Weapons);
+			mover.Split(kit, 1).Equipped = false;
+			Gear equipped = mover.Split(kit, 1);
+
+			Assert.Empty(mover.Reduce(kit).WeaponIds);
+
+			Assert.Equal(2, character.Weapons.Count);
+			Assert.Equal(new[] { equipped.InternalId, equipped.Children[0].InternalId }, Sources());
 		}
 
 		[Fact]
