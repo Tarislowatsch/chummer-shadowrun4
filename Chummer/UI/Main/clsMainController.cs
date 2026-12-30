@@ -750,7 +750,7 @@ namespace Chummer
 					TreeNode objNode = new TreeNode();
 					objNode.Text = objGear.DisplayName.Replace(LanguageManager.Instance.GetString("String_Rating"), LanguageManager.Instance.GetString("String_Force"));
 					objNode.Tag = objGear.InternalId;
-					foreach (Focus objFocus in _objCharacter.Foci)
+					foreach (Focus objFocus in _objCharacter.Foci.ToList())
 					{
 						if (objFocus.GearId == objGear.InternalId)
 						{
@@ -760,21 +760,14 @@ namespace Chummer
 							// Do not let the number of BP spend on bonded Foci exceed MAG * 5.
 							if (intFociTotal > _objCharacter.MAG.TotalValue * 5 && !_objCharacter.IgnoreRules)
 							{
-								// Mark the Gear a Bonded.
-								foreach (Gear objCharacterGear in _objCharacter.Gear)
-								{
-									if (objCharacterGear.InternalId == objFocus.GearId)
-										objCharacterGear.Bonded = false;
-								}
-
-								_objCharacter.Foci.Remove(objFocus);
+								_objFunctions.UnbindFocus(objGear.InternalId, _objImprovementManager);
+								objNode.Checked = false;
 								if (!blnWarned)
 								{
-									objNode.Checked = false;
 									MessageBox.Show(LanguageManager.Instance.GetString("Message_FocusMaximumForce"), LanguageManager.Instance.GetString("MessageTitle_FocusMaximum"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 									blnWarned = true;
-									break;
 								}
+								break;
 							}
 						}
 					}

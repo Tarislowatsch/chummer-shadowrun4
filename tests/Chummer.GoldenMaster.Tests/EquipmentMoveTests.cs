@@ -358,6 +358,43 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(LanguageManager.Instance.GetString("MessageTitle_CannotMoveWeapons"), Assert.Single(result.DialogTitles));
 		}
 
+		// The bonds are there only after opening: the form checks the limit then as well.
+		[Fact]
+		public void ReducingGearWithTwoFociAboveTheLimit()
+		{
+			Scene scene = null;
+			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				Gear[] foci = { KarmaUndoTests.AddFocus(character, 100), KarmaUndoTests.AddFocus(character, 100) };
+				foreach (Gear focus in foci)
+				{
+					focus.Bonded = true;
+					character.Foci.Add(new Focus { GearId = focus.InternalId, Rating = 100 });
+					character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.Memory, "", "", 1,
+						Improvement.ImprovementSource.Gear, focus.InternalId, false));
+				}
+				KarmaUndoTests.Pick(form, "treGear", scene.SelectedId);
+				FormHost.SetClean(form);
+
+				FormHost.Click(form, Reduce);
+
+				Assert.Equal("carried: 2 kit", scene.Describe(form));
+				Assert.True(FormHost.IsDirty(form));
+				Assert.Empty(character.Foci);
+				Assert.All(foci, focus => Assert.False(focus.Bonded));
+				Assert.All(FormHost.ControlField<TreeView>(form, "treFoci").Nodes.Cast<TreeNode>(), node => Assert.False(node.Checked));
+				Assert.DoesNotContain(character.Improvements, entry => foci.Any(focus => focus.InternalId == entry.SourceName));
+			}, dialog => false, character =>
+			{
+				character.IgnoreRules = false;
+				character.Foci.Clear();
+				character.Gear.Clear();
+				scene = new Scene(character, "limit", 0, own => own.Carried("kit", 3));
+			}, new[] { FormHost.IDYES, FormHost.IDOK });
+
+			Assert.Single(result.DialogTitles, LanguageManager.Instance.GetString("MessageTitle_FocusMaximum"));
+		}
+
 		// The equipment of one case.
 		private sealed class Scene
 		{
