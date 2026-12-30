@@ -104,7 +104,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			mover.Merge(kit, copy, 1);
 
-			Assert.Equal(new[] { copy.WeaponID, copy.Children[0].WeaponID }, character.Weapons.Select(weapon => weapon.InternalId));
+			Assert.Equal(WeaponsOf(copy), character.Weapons.Select(weapon => weapon.InternalId));
 			Assert.Empty(Sources());
 		}
 
@@ -117,12 +117,12 @@ namespace Chummer.GoldenMaster.Tests
 			Gear kit = Bought(2, character.Gear, character.Weapons);
 			Gear complete = Bought(1, character.Gear, character.Weapons);
 			Gear copy = mover.Split(kit, 1);
-			string[] weapons = { kit.WeaponID, kit.Children[0].WeaponID };
+			string[] weapons = WeaponsOf(kit);
 
 			EquipmentRemoval removal = merged ? mover.Merge(kit, complete, 1) : mover.Reduce(kit);
 
 			Assert.Empty(removal.WeaponIds);
-			Assert.Equal(weapons, new[] { copy.WeaponID, copy.Children[0].WeaponID });
+			Assert.Equal(weapons, WeaponsOf(copy));
 			Assert.Equal(4, character.Weapons.Count);
 			Assert.Equal(new[] { copy, copy.Children[0], complete, complete.Children[0] }.Select(gear => gear.InternalId), Sources());
 		}
@@ -168,6 +168,87 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(2, first.Weapons.Count);
 		}
 
+		[Fact]
+		public void TheLastOfAStackTakesItsWeaponsAlong()
+		{
+			Gear kit = Bought(3, character.Gear, character.Weapons);
+			Weapon[] brought = character.Weapons.ToArray();
+			brought[0].Location = "shelf";
+			Vehicle van = NewVan();
+
+			Assert.Empty(mover.MoveToVehicle(kit, van, 1).Weapons);
+			AssertComplete(kit);
+
+			GearMove stowed = mover.MoveToVehicle(kit, van, 2);
+			Assert.Equal(brought, stowed.Weapons);
+			Assert.Equal(brought, van.Weapons);
+			Assert.Equal(WeaponsOf(stowed.Item), van.Weapons.Select(weapon => weapon.InternalId));
+			Assert.All(brought, weapon => Assert.True(weapon.VehicleMounted));
+			Assert.Equal("", brought[0].Location);
+			Assert.Empty(stowed.Removal.WeaponIds);
+			Assert.Empty(character.Weapons);
+			Assert.Empty(character.Improvements);
+
+			Assert.Empty(mover.MoveToInventory(stowed.Item, 1).Weapons);
+			Assert.Equal(brought, van.Weapons);
+
+			GearMove unloaded = mover.MoveToInventory(stowed.Item, 2);
+			Assert.Equal(brought, unloaded.Weapons);
+			Assert.Empty(unloaded.Removal.WeaponIds);
+			Assert.All(brought, weapon => Assert.False(weapon.VehicleMounted));
+			Assert.Empty(van.Weapons);
+			AssertComplete(unloaded.Item);
+		}
+
+		// Gear bought for a vehicle refers to a weapon that is nowhere.
+		[Theory]
+		[InlineData(true, "none", true)]
+		[InlineData(true, "lost", true)]
+		[InlineData(true, "own", false)]
+		[InlineData(false, "none", true)]
+		[InlineData(false, "lost", true)]
+		[InlineData(false, "own", false)]
+		public void AJoinedStackGetsTheWeaponsItLacks(bool stow, string weaponsThere, bool moved)
+		{
+			Vehicle van = NewVan();
+			List<Weapon> here = stow ? character.Weapons : van.Weapons, there = stow ? van.Weapons : character.Weapons;
+			Gear kit = Bought(1, stow ? character.Gear : van.Gear, here);
+			Gear stack = Bought(1, stow ? van.Gear : character.Gear, weaponsThere == "none" ? null : there);
+			if (weaponsThere == "lost")
+				there.Clear();
+			string[] expected = WeaponsOf(moved ? kit : stack), gone = moved ? new string[0] : WeaponsOf(kit);
+
+			GearMove move = stow ? mover.MoveToVehicle(kit, van, 1) : mover.MoveToInventory(kit, 1);
+
+			Assert.Same(stack, move.Item);
+			Assert.Equal(expected, WeaponsOf(stack));
+			Assert.Equal(expected, there.Select(weapon => weapon.InternalId));
+			Assert.Equal(moved ? 2 : 0, move.Weapons.Count);
+			Assert.Equal(gone.OrderBy(id => id), move.Removal.WeaponIds.OrderBy(id => id));
+			Assert.Empty(here);
+		}
+
+		// The weapon of the outer gear holds gear with a weapon and a bonus of its own.
+		[Fact]
+		public void GearInsideABroughtWeaponMovesAlong()
+		{
+			Gear outer = NewGear("outer", 1, character.Weapons);
+			character.Gear.Add(outer);
+			Gear inner = Bought(1, NewScope(character.Weapons[0]).Gear, character.Weapons);
+			string[] all = new[] { outer.WeaponID }.Concat(WeaponsOf(inner)).ToArray();
+			Vehicle van = NewVan();
+
+			GearMove stowed = mover.MoveToVehicle(outer, van, 1);
+			Assert.Equal(all, stowed.Weapons.Select(weapon => weapon.InternalId));
+			Assert.Equal(all, van.Weapons.Select(weapon => weapon.InternalId));
+			Assert.Empty(character.Improvements);
+
+			Gear unloaded = mover.MoveToInventory(stowed.Item, 1).Item;
+			Assert.Equal(all, character.Weapons.Select(weapon => weapon.InternalId));
+			Assert.Empty(van.Weapons);
+			Assert.Equal(new[] { inner.InternalId, inner.Children[0].InternalId, unloaded.InternalId }, Sources());
+		}
+
 		// Unequipped gear gives nothing, nor do the plugins in it.
 		[Theory]
 		[InlineData(true, true, 2)]
@@ -177,20 +258,26 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Weapon rifle = new Weapon(character) { Name = "rifle", Location = "shelf" };
 			character.Weapons.Add(rifle);
-			WeaponAccessory scope = new WeaponAccessory(character) { Name = "scope", Parent = rifle };
-			rifle.WeaponAccessories.Add(scope);
-			Gear kit = Bought(1, scope.Gear, null);
+			Gear kit = Bought(1, NewScope(rifle).Gear, character.Weapons);
+			Weapon[] brought = character.Weapons.Skip(1).ToArray();
 			kit.Equipped = equipped;
 			kit.Children[0].Equipped = pluginEquipped;
 			VehicleMod mount = new VehicleMod(character) { Name = "Weapon Mount" };
-			NewVan().Mods.Add(mount);
+			NewVan();
+			Vehicle van = NewVan();
+			van.Mods.Add(mount);
 
 			for (int i = 0; i < 2; i++)
 			{
-				mover.MoveToVehicle(rifle, mount);
+				Assert.Equal(brought, mover.MoveToVehicle(rifle, mount));
+				Assert.Equal(brought, van.Weapons);
+				Assert.Empty(character.Weapons);
 				Assert.Equal("", rifle.Location);
 				Assert.Empty(character.Improvements);
-				Assert.Equal(RemovalRefusal.None, mover.MoveToInventory(rifle));
+				Assert.Equal(RemovalRefusal.None, mover.MoveToInventory(rifle, out IReadOnlyList<Weapon> unloaded));
+				Assert.Equal(brought, unloaded);
+				Assert.Equal(new[] { rifle }.Concat(brought), character.Weapons);
+				Assert.Empty(van.Weapons);
 			}
 
 			Assert.Equal(new[] { kit.InternalId, kit.Children[0].InternalId }.Take(bonuses), Sources());
@@ -239,6 +326,18 @@ namespace Chummer.GoldenMaster.Tests
 			return van;
 		}
 
+		private WeaponAccessory NewScope(Weapon weapon)
+		{
+			WeaponAccessory scope = new WeaponAccessory(character) { Name = "scope", Parent = weapon };
+			weapon.WeaponAccessories.Add(scope);
+			return scope;
+		}
+
+		private static string[] WeaponsOf(Gear kit)
+		{
+			return new[] { kit.WeaponID, kit.Children[0].WeaponID };
+		}
+
 		// - with a plugin, both bring a weapon into the given list
 		// - carried gear gives its bonuses, with a chosen value
 		private Gear Bought(int quantity, List<Gear> holder, List<Weapon> weapons)
@@ -269,7 +368,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private void AssertComplete(Gear kit)
 		{
-			Assert.Equal(new[] { kit.WeaponID, kit.Children[0].WeaponID }, character.Weapons.Select(weapon => weapon.InternalId));
+			Assert.Equal(WeaponsOf(kit), character.Weapons.Select(weapon => weapon.InternalId));
 			Assert.Equal(new[] { kit.InternalId, kit.Children[0].InternalId }, Sources());
 		}
 

@@ -1232,7 +1232,7 @@ namespace Chummer
 		/// <param name="lstWeapons">Weapons to show.</param>
 		/// <param name="objWeaponsNode">Node to append the Weapon Nodes to.</param>
 		/// <param name="objMenus">Menus of the new Nodes.</param>
-		private void ShowWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, WeaponMenus objMenus)
+		internal void ShowWeapons(IEnumerable<Weapon> lstWeapons, TreeNode objWeaponsNode, WeaponMenus objMenus)
 		{
 			foreach (Weapon objWeapon in lstWeapons)
 				CreateWeaponTreeNode(objWeapon, objWeaponsNode, objMenus);

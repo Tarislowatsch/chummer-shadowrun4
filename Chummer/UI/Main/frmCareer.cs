@@ -5342,6 +5342,12 @@ namespace Chummer
 				_objFunctions.CreateGearTreeNode(objMove.Item, objHolderNode, cmsMenu);
 		}
 
+		private void ShowMovedWeapons(IReadOnlyList<Weapon> lstWeapons, TreeView treFrom, TreeNode objHolderNode, WeaponMenus objMenus)
+		{
+			_objFunctions.RemoveNodes(lstWeapons.Select(objWeapon => objWeapon.InternalId), treFrom);
+			_objFunctions.ShowWeapons(lstWeapons, objHolderNode, objMenus);
+		}
+
 		// A single item moves without a question. False if the user cancels.
 		private static bool TryPickQuantityToMove(Gear objGear, out int intQuantity)
 		{
@@ -5431,7 +5437,9 @@ namespace Chummer
 				return;
 
 			GearMove objMove = _objMover.MoveToVehicle(objGear, objVehicle, intQuantity);
-			ShowMoved(objMove, _objFunctions.FindNode(objVehicle.InternalId, treVehicles), cmsVehicleGear);
+			TreeNode objVehicleNode = _objFunctions.FindNode(objVehicle.InternalId, treVehicles);
+			ShowMoved(objMove, objVehicleNode, cmsVehicleGear);
+			ShowMovedWeapons(objMove.Weapons, treWeapons, objVehicleNode, _objVehicleTree.WeaponMenus);
 			ShowTaken(objMove.Removal, objGear, treGear);
 		}
 
@@ -5441,11 +5449,12 @@ namespace Chummer
 			Weapon objWeapon = _objCharacter.Vehicles.SelectMany(CommonFunctions.WeaponsOf).FirstOrDefault(objMounted => objMounted.InternalId == strId);
 			if (objWeapon != null)
 			{
-				if (_objFunctions.ShowRefusal(_objMover.MoveToInventory(objWeapon)))
+				if (_objFunctions.ShowRefusal(_objMover.MoveToInventory(objWeapon, out IReadOnlyList<Weapon> lstBrought)))
 					return;
 
 				treVehicles.SelectedNode.Remove();
 				_objFunctions.CreateWeaponTreeNode(objWeapon, _objWeaponTree).Expand();
+				ShowMovedWeapons(lstBrought, treVehicles, _objWeaponTree.Root, _objWeaponTree.Menus);
 				ShowVehicleChange();
 				return;
 			}
@@ -5460,6 +5469,7 @@ namespace Chummer
 
 			GearMove objMove = _objMover.MoveToInventory(objGear, intQuantity);
 			ShowMoved(objMove, treGear.Nodes[0], cmsGear);
+			ShowMovedWeapons(objMove.Weapons, treVehicles, _objWeaponTree.Root, _objWeaponTree.Menus);
 			ShowTaken(objMove.Removal, objGear, treVehicles);
 		}
 
@@ -10202,10 +10212,10 @@ namespace Chummer
 
 			Weapon objWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
 			VehicleMod objMount = _objFunctions.FindVehicleMod(frmPickItem.SelectedItem, _objCharacter.Vehicles, out _);
-			IReadOnlyList<string> lstWeaponIds = _objMover.MoveToVehicle(objWeapon, objMount);
+			IReadOnlyList<Weapon> lstBrought = _objMover.MoveToVehicle(objWeapon, objMount);
 
 			TreeNode objNode = treWeapons.SelectedNode;
-			_objFunctions.RemoveNodes(lstWeaponIds, treWeapons);
+			ShowMovedWeapons(lstBrought, treWeapons, _objFunctions.FindNode(objVehicle.InternalId, treVehicles), _objVehicleTree.WeaponMenus);
 			objNode.Remove();
 			_objFunctions.CreateWeaponTreeNode(objWeapon, _objFunctions.FindNode(objMount.InternalId, treVehicles), _objVehicleTree.WeaponMenus).Expand();
 			ShowWeaponChange();
