@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using System.Xml;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -278,6 +279,20 @@ namespace Chummer.GoldenMaster.Tests
 					|| FormHost.Confirm<frmSelectPACKSKit>(dialog, () => KitForm.Select(dialog, "Attribute Kits", Kit))));
 
 			Assert.Equal(new[] { 0, 1, 2 }, bonuses);
+		}
+
+		// Neither hacked nor inherent.
+		[Fact]
+		public void AProgramInAnArmorKeepsItsPlugins()
+		{
+			Character character = new Character();
+			ProbeObjects.EnableUnwired(character);
+			XmlNode helmet = CreateBaseline.Record("armor", "SWAT Helmet").CloneNode(true);
+			helmet.SelectSingleNode("gears/usegear").InnerText = "Analyze";
+
+			Gear program = CreateBaseline.NewArmor(helmet, character).Gear.First();
+
+			Assert.Equal(new[] { "Copy Protection", "Registration" }, program.Children.Select(plugin => plugin.Name));
 		}
 
 		[Fact]

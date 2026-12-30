@@ -43,6 +43,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Equal(new[] { "Copy Protection", "Registration", "Shredder", "Area", "Armor Piercing" },
 				suite.Children.SelectMany(program => program.Children).Select(option => option.Name).Distinct());
+			Assert.All(suite.Children, program => Assert.Equal(0, program.TotalCost));
 		}
 
 		private static int Collect(string package, Gear holder, int depth, List<string> wrong)

@@ -1340,6 +1340,41 @@ namespace Chummer.GoldenMaster.Tests
 			Gear gear = Gear.CreateByCategory(data.DocumentElement, new Character(), 0, new List<Weapon>());
 
 			Assert.Equal("1 3 6 10", string.Join(" ", gear.Cost, gear.Cost3, gear.Cost6, gear.Cost10));
+
+			foreach (string range in new[] { "cost3", "cost6", "cost10" })
+				ProbeObjects.SetField(data.DocumentElement, range, null);
+			gear = Gear.CreateByCategory(data.DocumentElement, new Character(), 0, new List<Weapon>());
+
+			Assert.Equal(new[] { "1", "", "", "" }, new[] { gear.Cost, gear.Cost3, gear.Cost6, gear.Cost10 });
+		}
+
+		// - its programs are neither hacked nor inherent: they keep both plugins
+		// - gear in a vehicle gives the character no bonus
+		// - the grenade is not aerodynamic
+		[Fact]
+		public void AKitGivesItsGearAsBought()
+		{
+			const string Kit = "Program Kit";
+			const string Category = "Gear Kits";
+			string gears = "<gears>" + string.Concat(new[] { "Analyze", Smartlink[1], Flash[1] }.Select(name => "<gear><name>" + name + "</name></gear>")) + "</gears>";
+			Func<IEnumerable<Gear>, Character, string> look = (list, character) => string.Join("; ", list.Select(gear =>
+				string.Join(", ", gear.Children.Select(plugin => plugin.Name).Prepend(gear.Name))
+					+ (character.Improvements.Any(bonus => bonus.SourceName == gear.InternalId) ? " with a bonus" : "")));
+			string carried = null;
+			string stowed = null;
+
+			KitForm.With("<pack><name>" + Kit + "</name><category>" + Category + "</category>" + gears
+				+ "<vehicles><vehicle><name>Dodge Scoot (Scooter)</name>" + gears + "</vehicle></vehicles></pack>",
+				kit => FormHost.Shared.OpenChecked(Creation, (form, character) =>
+				{
+					int before = character.Gear.Count;
+					((frmCreate)form).AddPACKSKit();
+					carried = look(character.Gear.Skip(before), character);
+					stowed = look(character.Vehicles.Last().Gear, character);
+				}, dialog => FormHost.Confirm<frmSelectPACKSKit>(dialog, () => KitForm.Select(dialog, Category, Kit)), ProbeObjects.EnableUnwired));
+
+			Assert.Equal("Analyze, Copy Protection, Registration; Smartlink with a bonus; Grenade: Flash", carried);
+			Assert.Equal("Vehicle Sensor; Analyze, Copy Protection, Registration; Smartlink; Grenade: Flash", stowed);
 		}
 
 		[Theory]
