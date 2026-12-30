@@ -155,6 +155,7 @@ namespace Chummer
 		public new void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);
+			LoadOptionalFields(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
 			_intMaxRating = Convert.ToInt32(objNode["maxrating"].InnerText);
@@ -163,12 +164,8 @@ namespace Chummer
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
 			_strExtra = objNode["extra"].InnerText;
-			OptionalField.Read(objNode, "bonded", ref _blnBonded);
-			OptionalField.Read(objNode, "equipped", ref _blnEquipped);
-			OptionalField.Read(objNode, "homenode", ref _blnHomeNode);
 			_nodBonus = objNode["bonus"];
 			_strSource = objNode["source"].InnerText;
-			OptionalField.Read(objNode, "page", ref _strPage);
 			_intFirewall = Convert.ToInt32(objNode["firewall"].InnerText);
 			_intSystem = Convert.ToInt32(objNode["system"].InnerText);
 
@@ -202,14 +199,6 @@ namespace Chummer
 					}
 				}
 			}
-
-			OptionalField.Read(objNode, "location", ref _strLocation);
-
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
-
-			OptionalField.Read(objNode, "gearname", ref _strGearName);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{

@@ -167,6 +167,17 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void ALifestyleKeepsItsQualities()
+		{
+			XmlNode saved = ProbeObjects.Saved(NewItem("Lifestyle").Save).DocumentElement;
+			saved["qualities"].InnerXml = "<quality>First</quality><quality>Second</quality>";
+			(Action<XmlTextWriter> save, Action<XmlNode> load) = NewItem("Lifestyle");
+			load(saved);
+
+			Assert.Equal(saved["qualities"].InnerXml, ProbeObjects.Saved(save).DocumentElement["qualities"].InnerXml);
+		}
+
+		[Fact]
 		public void TheOldNameOfARangeIsReplaced()
 		{
 			Assert.Equal("Holdouts", Reloaded("Weapon", ("range", "Hold-Outs"))["range"].InnerText);

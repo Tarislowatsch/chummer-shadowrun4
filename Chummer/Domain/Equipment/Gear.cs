@@ -536,6 +536,7 @@ namespace Chummer
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);
+			LoadOptionalFields(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
 			AdoptOnlyNamesake();
@@ -557,13 +558,9 @@ namespace Chummer
 			if (objNode["extra"].InnerText == "Hold-Outs")
 				objNode["extra"].InnerText = "Holdouts";
 			_strExtra = objNode["extra"].InnerText;
-			OptionalField.Read(objNode, "bonded", ref _blnBonded);
-			OptionalField.Read(objNode, "equipped", ref _blnEquipped);
-			OptionalField.Read(objNode, "homenode", ref _blnHomeNode);
 			_nodBonus = objNode["bonus"];
 			_nodWeaponBonus = objNode["weaponbonus"];
 			_strSource = objNode["source"].InnerText;
-			OptionalField.Read(objNode, "page", ref _strPage);
 			OptionalField.Read(objNode, "signal", ref _intSignal);
 			OptionalField.Read(objNode, "system", ref _intSystem);
 			OptionalField.Read(objNode, "firewall", ref _intFirewall);
@@ -573,8 +570,6 @@ namespace Chummer
 
 			OptionalField.Read(objNode, "childcostmultiplier", ref _intChildCostMultiplier);
 			OptionalField.Read(objNode, "childavailmodifier", ref _intChildAvailModifier);
-
-			OptionalField.Read(objNode, "gearname", ref _strGearName);
 
 			OptionalField.Read(objNode, "includedinparent", ref _blnIncludedInParent);
 
@@ -608,12 +603,6 @@ namespace Chummer
 					}
 				}
 			}
-
-			OptionalField.Read(objNode, "location", ref _strLocation);
-
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -649,6 +638,22 @@ namespace Chummer
 				_strLocation = string.Empty;
 				_blnHomeNode = false;
 			}
+		}
+
+		/// <summary>
+		/// Reads the fields that gear of every kind may lack in a save.
+		/// </summary>
+		/// <param name="objNode">XmlNode to load.</param>
+		protected void LoadOptionalFields(XmlNode objNode)
+		{
+			OptionalField.Read(objNode, "bonded", ref _blnBonded);
+			OptionalField.Read(objNode, "equipped", ref _blnEquipped);
+			OptionalField.Read(objNode, "homenode", ref _blnHomeNode);
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "gearname", ref _strGearName);
+			OptionalField.Read(objNode, "location", ref _strLocation);
+			OptionalField.Read(objNode, "notes", ref _strNotes);
+			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
 		}
 
 		/// <summary>
