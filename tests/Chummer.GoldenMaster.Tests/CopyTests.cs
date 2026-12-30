@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -55,6 +56,45 @@ namespace Chummer.GoldenMaster.Tests
 				character.Vehicles.Clear();
 				character.Vehicles.Add(CreateBaseline.NewVehicle(CreateBaseline.Record("vehicles", "Ford LEBD-1 (Medium)"), character));
 			}));
+		}
+
+		// - moved gear has its weapon in the vehicle, that of older saves can still be with the character
+		// - gear bought for a vehicle refers to a weapon that is nowhere
+		[Theory]
+		[InlineData(DeleteButtonTests.MagicianInCreation)]
+		[InlineData(KarmaRaiseTests.Magician)]
+		public void GearInAVehicleIsCopiedWithItsWeapon(string fixture)
+		{
+			Dictionary<string, string> copied = new Dictionary<string, string>();
+			WithOwnClipboard(() => FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				foreach (Gear gear in character.Vehicles.Single().Gear)
+				{
+					GlobalOptions.Instance.Clipboard = new XmlDocument();
+					KarmaPurchaseTests.OpenAndPick(form, "treVehicles", gear.InternalId);
+					FormHost.Click(form, "mnuEditCopy_Click");
+					copied.Add(gear.Name, string.Join(", ", GlobalOptions.Instance.Clipboard.SelectNodes("/character/*/name").Cast<XmlNode>()
+						.Select(name => name.InnerText)));
+				}
+			}, null, character =>
+			{
+				Vehicle van = CreateBaseline.NewVehicle(CreateBaseline.Record("vehicles", "Dodge Scoot (Scooter)"), character);
+				character.Vehicles.Clear();
+				character.Vehicles.Add(van);
+				van.Gear.Clear();
+				van.Gear.Add(ProbeObjects.NewGear(character, "stowed", van.Weapons));
+				van.Gear.Add(ProbeObjects.NewGear(character, "shared", character.Weapons));
+				van.Gear.Add(ProbeObjects.NewGear(character, "bought", new List<Weapon>()));
+				van.Gear.Add(ProbeObjects.NewGear(character, "plain", null));
+			}));
+
+			Assert.Equal(new Dictionary<string, string>
+			{
+				{ "stowed", "stowed, stowed weapon" },
+				{ "shared", "shared, shared weapon" },
+				{ "bought", "bought" },
+				{ "plain", "plain" },
+			}, copied);
 		}
 
 		private static void CarryPredator(Character character)

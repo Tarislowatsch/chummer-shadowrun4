@@ -959,6 +959,16 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Save the Weapon that Gear in a Vehicle brought along, if there is one.
+		/// </summary>
+		internal void SaveBroughtWeapon(Gear objGear, Vehicle objVehicle, XmlTextWriter objWriter)
+		{
+			// - older saves can still have it with the character
+			// - gear bought for a vehicle refers to a weapon that is nowhere
+			FindWeapon(objGear.WeaponID, objVehicle.Weapons.Concat(_objCharacter.Weapons).ToList())?.Save(objWriter);
+		}
+
+		/// <summary>
 		/// Gear in the accessories of the Weapons and their underbarrel Weapons.
 		/// </summary>
 		internal static IEnumerable<Gear> GearOf(IEnumerable<Weapon> lstWeapons)

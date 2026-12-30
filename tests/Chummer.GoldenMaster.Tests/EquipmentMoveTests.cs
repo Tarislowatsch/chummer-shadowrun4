@@ -108,7 +108,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"stow, all",
 				"carried: 5 kit [1 part]; weapons: gun of part, gun of kit; bonus: part, kit -> offers van; "
-				+ "frmSelectNumber 'Enter the number of items to move.' 1 to 5; van: 5 kit [1 part]; dirty"
+				+ "frmSelectNumber 'Enter the number of items to move.' 1 to 5; van: 5 kit [1 part]; "
+				+ "van weapons: gun of kit (mounted), gun of part (mounted); dirty"
 			},
 			{ "stow, single item", "carried: 1 kit -> offers van; van: 1 kit; dirty" },
 			{
@@ -149,7 +150,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"stow, bound focus",
-				"carried: 1 kit bonded; weapons: gun of kit; bonus: kit; bound: kit -> offers van; van: 1 kit; dirty"
+				"carried: 1 kit bonded; weapons: gun of kit; bonus: kit; bound: kit -> offers van; van: 1 kit; "
+				+ "van weapons: gun of kit (mounted); dirty"
 			},
 			{
 				"unload, some",
@@ -159,7 +161,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"unload, all",
 				"van: 5 kit [1 part]; van weapons: gun of part, gun of kit -> frmSelectNumber 'Enter the number of items "
-				+ "to move.' 1 to 5; carried: 5 kit [1 part]; bonus: copy of kit, copy of part; dirty"
+				+ "to move.' 1 to 5; carried: 5 kit [1 part]; weapons: gun of kit, gun of part; bonus: "
+				+ "copy of kit, copy of part; dirty"
 			},
 			{ "unload, single item", "van: 1 kit -> carried: 1 kit; dirty" },
 			{ "unload, cancelled", "van: 5 kit -> frmSelectNumber 'Enter the number of items to move.' 1 to 5; van: 5 kit; clean" },
@@ -184,11 +187,12 @@ namespace Chummer.GoldenMaster.Tests
 				+ "5; carried: 5 kit, 4 kit [1 part]; van: 3 kit; dirty"
 			},
 			{ "unload, plugin", "van: 1 kit [1 part] -> carried: 1 part; van: 1 kit; dirty" },
-			{ "unload, focus", "van: 1 kit; van weapons: gun of kit -> carried: 1 kit; dirty" },
+			{ "unload, focus", "van: 1 kit; van weapons: gun of kit -> carried: 1 kit; weapons: gun of kit; dirty" },
 			{
 				"mount weapon",
 				"weapons: rifle, gun of chip of rifle, gun of chip of under; bonus: chip of rifle, chip of under -> "
-				+ "offers van; offers Weapon Mount , Mechanical Arm ; mounted: rifle (mounted); dirty"
+				+ "offers van; offers Weapon Mount , Mechanical Arm ; van weapons: gun of chip of rifle (mounted), gun of "
+				+ "chip of under (mounted); mounted: rifle (mounted); dirty"
 			},
 			{
 				"mount weapon, no vehicle chosen",
@@ -205,6 +209,11 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"unload weapon from a mount",
 				"mounted: rifle (mounted) -> weapons: rifle; bonus: chip of rifle, chip of under; dirty"
+			},
+			{
+				"unload weapon with those of its gear",
+				"van weapons: gun of chip of rifle, gun of chip of under; mounted: rifle (mounted) -> weapons: rifle, "
+				+ "gun of chip of rifle, gun of chip of under; bonus: chip of rifle, chip of under; dirty"
 			},
 			{
 				"unload weapon beside another",
@@ -293,6 +302,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mount weapon, no vehicle chosen", Case(Mount, -1, scene => scene.Armed(scene.Character.Weapons)) },
 			{ "mount weapon, no mount chosen", Case(Mount, -2, scene => scene.Armed(scene.Character.Weapons)) },
 			{ "unload weapon from a mount", Case(Unload, 0, scene => scene.Armed(scene.Van.Mods[1].Weapons)) },
+			{ "unload weapon with those of its gear", Case(Unload, 0, scene => scene.Supplied(scene.Armed(scene.Van.Mods[1].Weapons))) },
 			{ "unload weapon beside another", Case(Unload, 0, scene => scene.Beside(scene.Armed(scene.Van.Mods[1].Weapons), scene.Van.Mods[1].Weapons)) },
 			{ "unload weapon from the vehicle", Case(Unload, 0, scene => scene.Armed(scene.Van.Weapons)) },
 			{ "unload underbarrel weapon", Case(Unload, 0, scene => scene.Armed(scene.Van.Mods[1].Weapons).UnderbarrelWeapons[0]) },
@@ -559,6 +569,14 @@ namespace Chummer.GoldenMaster.Tests
 				return rifle;
 			}
 
+			// The gear in the mounted weapon brought weapons into the vehicle.
+			internal Weapon Supplied(Weapon rifle)
+			{
+				foreach (WeaponAccessory scope in rifle.WeaponAccessories.Concat(rifle.UnderbarrelWeapons[0].WeaponAccessories))
+					scope.Gear[0].WeaponID = AddWeapon("gun of " + labels[scope.Gear[0].InternalId], Van.Weapons).InternalId;
+				return rifle;
+			}
+
 			// The form selects the other one next, with the same boxes checked.
 			internal Weapon Beside(Weapon weapon, List<Weapon> holder)
 			{
@@ -684,9 +702,10 @@ namespace Chummer.GoldenMaster.Tests
 					foreach (Gear gear in Everything().Where(gear => gear.InternalId == selected && gear.Quantity.ToString() != quantity))
 						yield return "quantity " + quantity + " of " + Describe(gear);
 				}
-				foreach (TreeNode node in Shown(form, "treWeapons").Concat(Shown(form, "treVehicles")).Where(node => node.Text == prefix + "rifle"))
+				foreach (TreeNode node in Shown(form, "treWeapons").Concat(Shown(form, "treVehicles"))
+					.Where(node => node.Text == prefix + "rifle" || node.Text.StartsWith(prefix + "gun")))
 					if (node.ContextMenuStrip != FormHost.ControlField<ContextMenuStrip>(form, node.TreeView.Name == "treWeapons" ? "cmsWeapon" : "cmsVehicleWeapon"))
-						yield return "rifle with the menu of another tree";
+						yield return Short(node.Text) + " with the menu of another tree";
 			}
 
 			// Only after the click: at first the vehicles are closed.

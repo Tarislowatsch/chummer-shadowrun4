@@ -187,7 +187,9 @@ Unreleased
 - in career mode, reducing the quantity of gear in a vehicle to 0 also removes the weapons it brought
 - in career mode, gear moved out of a location of a vehicle is no longer in that location; it was missing from the gear list when the character was opened again
 - in career mode, a focus moved out of a vehicle no longer gives its bonus without being bonded, and one moved into a vehicle is no longer bonded
-- in career mode, moving the last piece of gear out of a vehicle also removes the weapon it brought there; the weapon stayed and could not be deleted
+- in career mode, moving all pieces of gear to or from a vehicle takes the weapon it brought along; going there it was lost, coming back it stayed in the vehicle and could not be deleted
+- in career mode, moving a weapon to or from a vehicle takes the weapons along that gear in its accessories brought; they were lost
+- gear in a vehicle that brings a weapon can be copied; if it was bought for the vehicle, nothing was copied
 - in career mode, gear moved to or from a vehicle joins a stack of the same kind even if a similar one with other plugins follows it
 - in career mode, a stack in a location shows its new quantity at once when gear moved to or from a vehicle joins it
 - in career mode, a weapon that gear brought to a vehicle can no longer be moved to the character; it was there twice afterwards

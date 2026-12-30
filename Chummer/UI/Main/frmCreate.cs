@@ -2859,12 +2859,7 @@ namespace Chummer
 								GlobalOptions.Instance.ClipboardContentType = ClipboardContentType.Gear;
 							}
 
-							if (objCopyGear.WeaponID != Guid.Empty.ToString())
-							{
-								// Copy any Weapon that comes with the Gear.
-								Weapon objCopyWeapon = _objFunctions.FindWeapon(objCopyGear.WeaponID, _objCharacter.Weapons);
-								objCopyWeapon.Save(objWriter);
-							}
+							_objFunctions.SaveBroughtWeapon(objCopyGear, objVehicle, objWriter);
 
 							// </characters>
 							objWriter.WriteEndElement();

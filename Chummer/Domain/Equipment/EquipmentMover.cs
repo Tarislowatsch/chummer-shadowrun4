@@ -28,7 +28,7 @@ namespace Chummer
 		/// <returns>What went with the last piece, null if some are left.</returns>
 		public EquipmentRemoval Reduce(Gear objGear)
 		{
-			return TakeCarried(objGear, 1);
+			return TakeCarried(objGear, 1, null);
 		}
 
 		/// <summary>
@@ -37,7 +37,7 @@ namespace Chummer
 		/// <returns>What went with the last piece, null if some are left.</returns>
 		public EquipmentRemoval ReduceInVehicle(Gear objGear)
 		{
-			return TakeStowed(objGear, 1);
+			return Take(objGear, 1, _objRemover.RemoveVehicle);
 		}
 
 		/// <summary>
@@ -75,7 +75,8 @@ namespace Chummer
 		/// </summary>
 		public GearMove MoveToVehicle(Gear objGear, Vehicle objVehicle, int intQuantity)
 		{
-			return Move(objGear, objVehicle.Gear, intQuantity, TakeCarried);
+			HandOverLast(objGear, intQuantity, null);
+			return Move(objGear, objVehicle.Gear, intQuantity, _objCharacter.Weapons, objVehicle.Weapons, _objRemover.RemoveGear);
 		}
 
 		/// <summary>
@@ -83,7 +84,8 @@ namespace Chummer
 		/// </summary>
 		public GearMove MoveToInventory(Gear objGear, int intQuantity)
 		{
-			GearMove objMove = Move(objGear, _objCharacter.Gear, intQuantity, TakeStowed);
+			_objFunctions.FindVehicleGear(objGear.InternalId, _objCharacter.Vehicles, out Vehicle objVehicle);
+			GearMove objMove = Move(objGear, _objCharacter.Gear, intQuantity, objVehicle.Weapons, _objCharacter.Weapons, _objRemover.RemoveVehicle);
 			if (!objMove.JoinedStack)
 				AddBonuses(objMove.Item);
 			return objMove;
@@ -108,36 +110,37 @@ namespace Chummer
 		/// <summary>
 		/// Mount a Weapon the character carries. The Gear in its accessories gives no more bonuses.
 		/// </summary>
-		/// <returns>InternalIds of the Weapons that Gear brought along.</returns>
-		public IReadOnlyList<string> MoveToVehicle(Weapon objWeapon, VehicleMod objMount)
+		/// <returns>The Weapons that Gear brought along, now in the Vehicle as well.</returns>
+		public IReadOnlyList<Weapon> MoveToVehicle(Weapon objWeapon, VehicleMod objMount)
 		{
+			Vehicle objVehicle = _objCharacter.Vehicles.First(objHolder => objHolder.Mods.Contains(objMount));
 			_objCharacter.Weapons.Remove(objWeapon);
 			objMount.Weapons.Add(objWeapon);
-			objWeapon.VehicleMounted = true;
-			objWeapon.Location = "";
-			return GearIn(objWeapon).SelectMany(objGear => _objFunctions.DeleteGear(objGear, _objImprovementManager)).ToList();
+			return Settle(objWeapon, _objCharacter.Weapons, objVehicle.Weapons);
 		}
 
 		/// <summary>
 		/// Take a Weapon off its mount. The Gear in its accessories gives its bonuses again.
 		/// </summary>
+		/// <param name="lstBrought">The Weapons that Gear brought along, now with the character as well.</param>
 		/// <returns>Why it stays in the Vehicle, None if it was moved.</returns>
-		public RemovalRefusal MoveToInventory(Weapon objWeapon)
+		public RemovalRefusal MoveToInventory(Weapon objWeapon, out IReadOnlyList<Weapon> lstBrought)
 		{
+			lstBrought = new Weapon[0];
 			RemovalRefusal enmRefusal = _objRemover.RefusalFor(objWeapon.InternalId);
 			if (enmRefusal != RemovalRefusal.None)
 				return enmRefusal;
 
-			foreach (VehicleMod objMount in _objCharacter.Vehicles.SelectMany(objVehicle => objVehicle.Mods))
+			Vehicle objVehicle = _objCharacter.Vehicles.First(objHolder => CommonFunctions.WeaponsOf(objHolder).Contains(objWeapon));
+			foreach (VehicleMod objMount in objVehicle.Mods)
 				objMount.Weapons.Remove(objWeapon);
 			_objCharacter.Weapons.Add(objWeapon);
-			objWeapon.VehicleMounted = false;
-			foreach (Gear objGear in GearIn(objWeapon))
-				AddBonuses(objGear);
+			lstBrought = Settle(objWeapon, objVehicle.Weapons, _objCharacter.Weapons);
 			return RemovalRefusal.None;
 		}
 
-		private GearMove Move(Gear objGear, List<Gear> lstTarget, int intQuantity, Func<Gear, int, EquipmentRemoval> funcTake)
+		private GearMove Move(Gear objGear, List<Gear> lstTarget, int intQuantity, List<Weapon> lstFrom, List<Weapon> lstTo,
+			Func<string, EquipmentRemoval> funcRemove)
 		{
 			Gear objStack = lstTarget.LastOrDefault(objOther => objOther.IsSameStack(objGear) && objOther.GearName == objGear.GearName
 				&& objOther.Notes == objGear.Notes);
@@ -150,7 +153,51 @@ namespace Chummer
 				objItem.Location = "";
 				lstTarget.Add(objItem);
 			}
-			return new GearMove(objItem, objStack != null, funcTake(objGear, intQuantity));
+			// Some left behind keep the weapons.
+			IReadOnlyList<Weapon> lstMoved = IsUsedUp(objGear, intQuantity) ? MoveWeapons(objGear, objItem, lstFrom, lstTo) : new List<Weapon>();
+			return new GearMove(objItem, objStack != null, lstMoved, Take(objGear, intQuantity, funcRemove));
+		}
+
+		// - gear inside a moved weapon stays the same, so both items can be one
+		// - gear bought for a vehicle refers to a weapon that is nowhere
+		private List<Weapon> MoveWeapons(Gear objGear, Gear objItem, List<Weapon> lstFrom, List<Weapon> lstTo)
+		{
+			List<Weapon> lstMoved = new List<Weapon>();
+			Weapon objWeapon = lstFrom.Find(objBrought => objBrought.InternalId == objGear.WeaponID);
+			if (objWeapon != null && lstTo.All(objOther => objOther.InternalId != objItem.WeaponID))
+			{
+				objGear.WeaponID = Guid.Empty.ToString();
+				objItem.WeaponID = objWeapon.InternalId;
+				lstFrom.Remove(objWeapon);
+				lstTo.Add(objWeapon);
+				lstMoved.Add(objWeapon);
+				lstMoved.AddRange(Settle(objWeapon, lstFrom, lstTo));
+			}
+			foreach (Tuple<Gear, Gear> objPair in PartsOfBoth(objGear, objItem))
+				lstMoved.AddRange(MoveWeapons(objPair.Item1, objPair.Item2, lstFrom, lstTo));
+			return lstMoved;
+		}
+
+		// Adapt a weapon and the gear in it to the new place. Returns the weapons that gear brought along.
+		private List<Weapon> Settle(Weapon objWeapon, List<Weapon> lstFrom, List<Weapon> lstTo)
+		{
+			List<Weapon> lstMoved = new List<Weapon>();
+			objWeapon.VehicleMounted = lstTo != _objCharacter.Weapons;
+			objWeapon.Location = "";
+			foreach (Gear objGear in CommonFunctions.GearOf(new[] { objWeapon }))
+			{
+				lstMoved.AddRange(MoveWeapons(objGear, objGear, lstFrom, lstTo));
+				if (objWeapon.VehicleMounted)
+					_objFunctions.DeleteGear(objGear, _objImprovementManager);
+				else
+					AddBonuses(objGear);
+			}
+			return lstMoved;
+		}
+
+		private static IEnumerable<Tuple<Gear, Gear>> PartsOfBoth(Gear objGear, Gear objOther)
+		{
+			return objGear.Children.Zip(objOther.Children, Tuple.Create);
 		}
 
 		// Only the original is bonded and keeps the weapons it brought.
@@ -170,24 +217,24 @@ namespace Chummer
 				ForgetWeapons(objChild);
 		}
 
-		private EquipmentRemoval TakeCarried(Gear objGear, int intQuantity)
-		{
-			return TakeCarried(objGear, intQuantity, null);
-		}
-
 		private EquipmentRemoval TakeCarried(Gear objGear, int intQuantity, Gear objFirstHeir)
 		{
-			if (objGear.Quantity <= intQuantity)
-			{
-				foreach (Gear objStack in StacksFor(objGear).OrderByDescending(objOther => objOther == objFirstHeir))
-					HandOver(objGear, objStack, true);
-			}
+			HandOverLast(objGear, intQuantity, objFirstHeir);
 			return Take(objGear, intQuantity, _objRemover.RemoveGear);
 		}
 
-		private EquipmentRemoval TakeStowed(Gear objGear, int intQuantity)
+		private static bool IsUsedUp(Gear objGear, int intQuantity)
 		{
-			return Take(objGear, intQuantity, _objRemover.RemoveVehicle);
+			return objGear.Quantity <= intQuantity;
+		}
+
+		// The other carried stacks inherit from one that is used up.
+		private void HandOverLast(Gear objGear, int intQuantity, Gear objFirstHeir)
+		{
+			if (!IsUsedUp(objGear, intQuantity))
+				return;
+			foreach (Gear objStack in StacksFor(objGear).OrderByDescending(objOther => objOther == objFirstHeir))
+				HandOver(objGear, objStack, true);
 		}
 
 		// - a stack split off has no weapons and bonuses of its own
@@ -206,8 +253,8 @@ namespace Chummer
 				foreach (Improvement objImprovement in BonusesOf(objGear))
 					objImprovement.SourceName = objRest.InternalId;
 			}
-			foreach (var objPair in objGear.Children.Zip(objRest.Children, (objChild, objOther) => new { objChild, objOther }))
-				HandOver(objPair.objChild, objPair.objOther, blnEquipped);
+			foreach (Tuple<Gear, Gear> objPair in PartsOfBoth(objGear, objRest))
+				HandOver(objPair.Item1, objPair.Item2, blnEquipped);
 		}
 
 		private List<Improvement> BonusesOf(Gear objGear)
@@ -220,11 +267,6 @@ namespace Chummer
 		{
 			objGear.Quantity -= intQuantity;
 			return objGear.Quantity > 0 ? null : funcRemove(objGear.InternalId);
-		}
-
-		private static IEnumerable<Gear> GearIn(Weapon objWeapon)
-		{
-			return CommonFunctions.GearOf(new[] { objWeapon });
 		}
 
 		// Gear that is not equipped gives no bonus, nor do the plugins in it.
