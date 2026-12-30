@@ -1616,8 +1616,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Action<Form, Character> Ware(string category, string item)
 		{
-			return Bought("cmdAddCyberware_Click", dialog => EquipmentForm.PickCyberware(dialog, category, item, true),
-				"treCyberware", character => character.Cyberware.Last().InternalId);
+			return (form, character) =>
+			{
+				ImplantAdditionTests.Implant(form, character, category, item, null);
+				KarmaUndoTests.Pick(form, "treCyberware", character.Cyberware.Last().InternalId);
+			};
 		}
 
 		private static readonly Action<Form, Character> Implant = Ware("Headware", "Commlink");

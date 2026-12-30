@@ -526,7 +526,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.ControlField<NumericUpDown>(dialog, "nudESSDiscount").Value = addition.Discount;
 		}
 
-		private static void Implant(Form form, Character character, string category, string item, string grade)
+		internal static void Implant(Form form, Character character, string category, string item, string grade)
 		{
 			Buy(form, AddCyberware, dialog => EquipmentForm.PickCyberware(dialog, category, item, true, then: () =>
 				EquipmentForm.SetGrade(dialog, grade ?? "Standard")));
