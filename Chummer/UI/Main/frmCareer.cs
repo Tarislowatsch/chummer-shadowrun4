@@ -27,6 +27,7 @@ namespace Chummer
 		private readonly EquipmentAdder _objAdder;
 		private readonly FormWeaponTree _objWeaponTree;
 		private readonly FormVehicleTree _objVehicleTree;
+		private readonly GearPicker _objGearPicker;
 		private readonly EquipmentSeller _objSeller;
 		private readonly NuyenUndo _objNuyenUndo;
 		private readonly PrintWindow _objPrintWindow;
@@ -65,6 +66,7 @@ namespace Chummer
 			InitializeComponent();
 			_objWeaponTree = new FormWeaponTree(treWeapons, new WeaponMenus(cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear));
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
+			_objGearPicker = new GearPicker(this, _objCharacter, _objFunctions, _objAdder, treGear, cmsGear, _objWeaponTree, ShowChange);
 			CreateExpenseCharts();
 
 			// Add EventHandlers for the MAG and RES enabled events and tab enabled events.
@@ -4566,11 +4568,7 @@ namespace Chummer
 
 		private void cmdAddGear_Click(object sender, EventArgs e)
 		{
-			// Select the root Gear node then open the Select Gear window.
-			treGear.SelectedNode = treGear.Nodes[0];
-			bool blnAddAgain = PickGear();
-			if (blnAddAgain)
-				cmdAddGear_Click(sender, e);
+			_objGearPicker.PickGear(RefreshSelectedGear);
 			_objController.PopulateFocusList(treFoci);
 		}
 
@@ -5803,12 +5801,7 @@ namespace Chummer
 		
 		private void cmdGearIncreaseQty_Click(object sender, EventArgs e)
 		{
-			Gear objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-
-			// Select the root Gear node then open the Select Gear window.
-			bool blnAddAgain = PickGear(true, objGear);
-			if (blnAddAgain)
-				cmdGearIncreaseQty_Click(sender, e);
+			_objGearPicker.PickMore(RefreshSelectedGear);
 			_objController.PopulateFocusList(treFoci);
 		}
 
@@ -7058,24 +7051,7 @@ namespace Chummer
 
 		private void tsGearAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Gear window.
-			try
-			{
-				if (treGear.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectGear"), LanguageManager.Instance.GetString("MessageTitle_SelectGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectGear"), LanguageManager.Instance.GetString("MessageTitle_SelectGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-			
-			bool blnAddAgain = PickGear();
-			if (blnAddAgain)
-				tsGearAddAsPlugin_Click(sender, e);
+			_objGearPicker.PickPlugins(RefreshSelectedGear);
 		}
 
 		private void tsVehicleAddMod_Click(object sender, EventArgs e)
@@ -7165,185 +7141,12 @@ namespace Chummer
 
 		private void tsVehicleAddGear_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Gear window.
-			try
-			{
-				if (treVehicles.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectGearVehicle"), LanguageManager.Instance.GetString("MessageTitle_SelectGearVehicle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectGearVehicle"), LanguageManager.Instance.GetString("MessageTitle_SelectGearVehicle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (treVehicles.SelectedNode.Level > 1)
-				treVehicles.SelectedNode = treVehicles.SelectedNode.Parent;
-
-			// Locate the selected Vehicle.
-			Vehicle objSelectedVehicle = _objFunctions.FindVehicle(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles);
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			frmPickGear.ShowPositiveCapacityOnly = true;
-			frmPickGear.ShowDialog(this);
-
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
-			if (objGear == null)
-				return;
-
-			// Change the cost of the Sensor itself to 0.
-			if (frmPickGear.SelectedCategory == "Sensors")
-				objGear.MakeFree();
-
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
-
-			// If this is Ammunition, see if the Vehicle already has it.
-			Gear objStackWith = null;
-			if (objGear.Category == "Ammunition")
-				objStackWith = objGear.FindStack(objSelectedVehicle.Gear);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddVehicleGear, (objStackWith ?? objGear).InternalId, objGear.Quantity))
-			{
-				if (frmPickGear.AddAgain)
-					tsVehicleAddGear_Click(sender, e);
-				return;
-			}
-
-			if (objStackWith != null)
-			{
-				// A match was found, so increase the quantity instead.
-				objStackWith.Quantity += objGear.Quantity;
-
-				foreach (TreeNode objGearNode in treVehicles.SelectedNode.Nodes)
-				{
-					if (objStackWith.InternalId == objGearNode.Tag.ToString())
-					{
-						objGearNode.Text = objStackWith.DisplayName;
-						break;
-					}
-				}
-			}
-			else
-			{
-				_objFunctions.CreateGearTreeNode(objGear, treVehicles.SelectedNode, cmsVehicleGear);
-
-				// Add the Gear to the Vehicle.
-				objSelectedVehicle.Gear.Add(objGear);
-			}
-
-			if (frmPickGear.AddAgain)
-				tsVehicleAddGear_Click(sender, e);
-
-			UpdateCharacterInfo();
-			RefreshSelectedVehicle();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objGearPicker.PickVehicleGear(_objVehicleTree, RefreshSelectedVehicle);
 		}
 
 		private void tsVehicleSensorAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Gear window.
-			try
-			{
-				if (treVehicles.SelectedNode.Level < 2)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_ModifyVehicleGear"), LanguageManager.Instance.GetString("MessageTitle_ModifyVehicleGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_ModifyVehicleGear"), LanguageManager.Instance.GetString("MessageTitle_ModifyVehicleGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (treVehicles.SelectedNode.Level > 3)
-				treVehicles.SelectedNode = treVehicles.SelectedNode.Parent;
-
-			// Locate the Vehicle Sensor Gear.
-			bool blnFound = false;
-			Vehicle objVehicle = new Vehicle(_objCharacter);
-			Gear objSensor = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objVehicle);
-			if (objSensor != null)
-				blnFound = true;
-
-			// Make sure the Sensor was found.
-			if (!blnFound)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_ModifyVehicleGear"), LanguageManager.Instance.GetString("MessageTitle_ModifyVehicleGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objSensor.Name + "\" and category = \"" + objSensor.Category + "\"]");
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			//frmPickGear.ShowNegativeCapacityOnly = true;
-
-			if (objXmlGear != null)
-			{
-				if (objXmlGear.InnerXml.Contains("<addoncategory>"))
-				{
-					string strCategories = "";
-					foreach (XmlNode objXmlCategory in objXmlGear.SelectNodes("addoncategory"))
-						strCategories += objXmlCategory.InnerText + ",";
-					// Remove the trailing comma.
-					strCategories = strCategories.Substring(0, strCategories.Length - 1);
-					frmPickGear.AddCategory(strCategories);
-				}
-			}
-
-			if (frmPickGear.AllowedCategories != "")
-				frmPickGear.AllowedCategories += objSensor.Category + ",";
-
-			frmPickGear.ShowDialog(this);
-
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
-			if (objGear == null)
-				return;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddVehicleGear, objGear.InternalId, frmPickGear.SelectedQty))
-			{
-				if (frmPickGear.AddAgain)
-					tsVehicleSensorAddAsPlugin_Click(sender, e);
-				return;
-			}
-
-			objGear.Parent = objSensor;
-
-			_objFunctions.CreateGearTreeNode(objGear, treVehicles.SelectedNode, cmsVehicleGear);
-
-			objSensor.Children.Add(objGear);
-
-			if (frmPickGear.AddAgain)
-				tsVehicleSensorAddAsPlugin_Click(sender, e);
-
-			UpdateCharacterInfo();
-			RefreshSelectedVehicle();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objGearPicker.PickVehiclePlugins(_objVehicleTree, RefreshSelectedVehicle);
 		}
 
 		private void tsVehicleGearAddAsPlugin_Click(object sender, EventArgs e)
@@ -8206,50 +8009,7 @@ namespace Chummer
 
 		private void tsGearAddNexus_Click(object sender, EventArgs e)
 		{
-			treGear.SelectedNode = treGear.Nodes[0];
-
-			frmSelectNexus frmPickNexus = new frmSelectNexus(_objCharacter);
-			frmPickNexus.ShowDialog(this);
-
-			if (frmPickNexus.DialogResult == DialogResult.Cancel)
-				return;
-
-			Gear objGear = new Gear(_objCharacter);
-			objGear = frmPickNexus.SelectedNexus;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickNexus.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddGear, objGear.InternalId, 1))
-			{
-				return;
-			}
-
-			TreeNode nodNexus = new TreeNode();
-			nodNexus.Text = objGear.Name;
-			nodNexus.Tag = objGear.InternalId;
-			nodNexus.ContextMenuStrip = cmsGear;
-
-			foreach (Gear objChild in objGear.Children)
-			{
-				TreeNode nodModule = new TreeNode();
-				nodModule.Text = objChild.Name;
-				nodModule.Tag = objChild.InternalId;
-				nodModule.ContextMenuStrip = cmsGear;
-				nodNexus.Nodes.Add(nodModule);
-				nodNexus.Expand();
-			}
-
-			treGear.Nodes[0].Nodes.Add(nodNexus);
-			treGear.Nodes[0].Expand();
-
-			_objCharacter.Gear.Add(objGear);
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objGearPicker.PickNexus(RefreshSelectedGear);
 		}
 
 		private void tsGearButtonAddAccessory_Click(object sender, EventArgs e)
@@ -8259,70 +8019,7 @@ namespace Chummer
 
 		private void tsVehicleAddNexus_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Gear window.
-			try
-			{
-				if (treVehicles.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectGearVehicle"), LanguageManager.Instance.GetString("MessageTitle_SelectGearVehicle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectGearVehicle"), LanguageManager.Instance.GetString("MessageTitle_SelectGearVehicle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (treVehicles.SelectedNode.Level > 1)
-				treVehicles.SelectedNode = treVehicles.SelectedNode.Parent;
-
-			// Attempt to locate the selected Vehicle.
-			Vehicle objSelectedVehicle = _objFunctions.FindVehicle(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles);
-
-			frmSelectNexus frmPickNexus = new frmSelectNexus(_objCharacter, true);
-			frmPickNexus.ShowDialog(this);
-
-			if (frmPickNexus.DialogResult == DialogResult.Cancel)
-				return;
-
-			Gear objGear = new Gear(_objCharacter);
-			objGear = frmPickNexus.SelectedNexus;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail());
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickNexus.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddVehicleGear, objGear.InternalId, 1))
-			{
-				return;
-			}
-
-			TreeNode nodNexus = new TreeNode();
-			nodNexus.Text = objGear.Name;
-			nodNexus.Tag = objGear.InternalId;
-			nodNexus.ContextMenuStrip = cmsVehicleGear;
-
-			foreach (Gear objChild in objGear.Children)
-			{
-				TreeNode nodModule = new TreeNode();
-				nodModule.Text = objChild.Name;
-				nodModule.Tag = objChild.InternalId;
-				nodModule.ContextMenuStrip = cmsVehicleGear;
-				nodNexus.Nodes.Add(nodModule);
-				nodNexus.Expand();
-			}
-
-			treVehicles.SelectedNode.Nodes.Add(nodNexus);
-			treVehicles.SelectedNode.Expand();
-
-			objSelectedVehicle.Gear.Add(objGear);
-
-			UpdateCharacterInfo();
-			RefreshSelectedVehicle();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objGearPicker.PickNexus(_objVehicleTree, RefreshSelectedVehicle);
 		}
 
 		private void tsUndoKarmaExpense_Click(object sender, EventArgs e)
@@ -8512,60 +8209,12 @@ namespace Chummer
 
 		private void tsAddArmorGear_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Gear window.
-			try
-			{
-				if (treArmor.SelectedNode.Level != 1)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectArmor"), LanguageManager.Instance.GetString("MessageTitle_SelectArmor"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectArmor"), LanguageManager.Instance.GetString("MessageTitle_SelectArmor"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			// Select the root Gear node then open the Select Gear window.
-			bool blnAddAgain = PickArmorGear(true);
-			if (blnAddAgain)
-				tsAddArmorGear_Click(sender, e);
+			_objGearPicker.PickArmorGear(treArmor, cmsArmorGear, RefreshSelectedArmor);
 		}
 
 		private void tsArmorGearAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Gear window.
-			try
-			{
-				if (treArmor.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectArmor"), LanguageManager.Instance.GetString("MessageTitle_SelectArmor"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectArmor"), LanguageManager.Instance.GetString("MessageTitle_SelectArmor"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			// Make sure the selected item is another piece of Gear.
-			bool blnFound = false;
-			Armor objFoundArmor = new Armor(_objCharacter);
-			Gear objGear = _objFunctions.FindArmorGear(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor, out objFoundArmor);
-			if (objGear != null)
-				blnFound = true;
-
-			if (!blnFound)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectArmor"), LanguageManager.Instance.GetString("MessageTitle_SelectArmor"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			bool blnAddAgain = PickArmorGear();
-			if (blnAddAgain)
-				tsArmorGearAddAsPlugin_Click(sender, e);
+			_objGearPicker.PickArmorPlugins(treArmor, cmsArmorGear, RefreshSelectedArmor);
 		}
 
 		private void tsArmorNotes_Click(object sender, EventArgs e)
@@ -9697,304 +9346,22 @@ namespace Chummer
 
 		private void tsCyberwareAddGear_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Gear window.
-			try
-			{
-				if (treCyberware.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectCyberware"), LanguageManager.Instance.GetString("MessageTitle_SelectCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectCyberware"), LanguageManager.Instance.GetString("MessageTitle_SelectCyberware"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			Cyberware objCyberware = new Cyberware(_objCharacter);
-			foreach (Cyberware objCharacterCyberware in _objCharacter.Cyberware)
-			{
-				if (objCharacterCyberware.InternalId == treCyberware.SelectedNode.Tag.ToString())
-				{
-					objCyberware = objCharacterCyberware;
-					break;
-				}
-
-				foreach (Cyberware objChild in objCharacterCyberware.Children)
-				{
-					if (objChild.InternalId == treCyberware.SelectedNode.Tag.ToString())
-					{
-						objCyberware = objChild;
-						break;
-					}
-				}
-			}
-
-			// Make sure the Cyberware is allowed to accept Gear.
-			if (objCyberware.AllowGear == null)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CyberwareGear"), LanguageManager.Instance.GetString("MessageTitle_CyberwareGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			string strCategories = "";
-			foreach (XmlNode objXmlCategory in objCyberware.AllowGear)
-				strCategories += objXmlCategory.InnerText + ",";
-			frmPickGear.AllowedCategories = strCategories;
-			frmPickGear.ShowDialog(this);
-
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
-			if (objNewGear == null)
-				return;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear") + " " + objNewGear.DisplayNameShort,
-				NuyenExpenseType.AddCyberwareGear, objNewGear.InternalId, 1))
-			{
-				_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
-				if (frmPickGear.AddAgain)
-					tsCyberwareAddGear_Click(sender, e);
-				return;
-			}
-
-			// Create any Weapons that came with this Gear.
-			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
-
-			objCyberware.Gear.Add(objNewGear);
-
-			_objFunctions.CreateGearTreeNode(objNewGear, treCyberware.SelectedNode, cmsCyberwareGear);
-
-			UpdateCharacterInfo();
-
-			if (frmPickGear.AddAgain)
-				tsCyberwareAddGear_Click(sender, e);
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objGearPicker.PickImplantGear(treCyberware, cmsCyberwareGear, RefreshSelectedCyberware);
 		}
 
 		private void tsCyberwareGearMenuAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Gear window.
-			try
-			{
-				if (treCyberware.SelectedNode.Level < 2)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_ModifyVehicleGear"), LanguageManager.Instance.GetString("MessageTitle_SelectGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_ModifyVehicleGear"), LanguageManager.Instance.GetString("MessageTitle_SelectGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (treCyberware.SelectedNode.Level > 3)
-				treCyberware.SelectedNode = treCyberware.SelectedNode.Parent;
-
-			// Locate the Vehicle Sensor Gear.
-			bool blnFound = false;
-			Cyberware objFoundCyber = new Cyberware(_objCharacter);
-			Gear objSensor = _objFunctions.FindCyberwareGear(treCyberware.SelectedNode.Tag.ToString(), _objCharacter.Cyberware, out objFoundCyber);
-			if (objSensor != null)
-				blnFound = true;
-
-			// Make sure the Gear was found.
-			if (!blnFound)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_ModifyVehicleGear"), LanguageManager.Instance.GetString("MessageTitle_SelectGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objSensor.Name + "\" and category = \"" + objSensor.Category + "\"]");
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			//frmPickGear.ShowNegativeCapacityOnly = true;
-
-			if (objXmlGear.InnerXml.Contains("<addoncategory>"))
-			{
-				string strCategories = "";
-				foreach (XmlNode objXmlCategory in objXmlGear.SelectNodes("addoncategory"))
-					strCategories += objXmlCategory.InnerText + ",";
-				// Remove the trailing comma.
-				strCategories = strCategories.Substring(0, strCategories.Length - 1);
-				frmPickGear.AddCategory(strCategories);
-			}
-
-			if (frmPickGear.AllowedCategories != "")
-				frmPickGear.AllowedCategories += objSensor.Category + ",";
-
-			frmPickGear.ShowDialog(this);
-
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
-			if (objGear == null)
-				return;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddCyberwareGear, objGear.InternalId, frmPickGear.SelectedQty))
-			{
-				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-				if (frmPickGear.AddAgain)
-					tsCyberwareGearMenuAddAsPlugin_Click(sender, e);
-				return;
-			}
-
-			_objFunctions.CreateGearTreeNode(objGear, treCyberware.SelectedNode, cmsCyberwareGear);
-
-			objGear.Parent = objSensor;
-			objSensor.Children.Add(objGear);
-
-			if (frmPickGear.AddAgain)
-				tsCyberwareGearMenuAddAsPlugin_Click(sender, e);
-
-			UpdateCharacterInfo();
-			RefreshSelectedCyberware();
+			_objGearPicker.PickImplantPlugins(treCyberware, cmsCyberwareGear, RefreshSelectedCyberware);
 		}
 
 		private void tsWeaponAccessoryAddGear_Click(object sender, EventArgs e)
 		{
-			WeaponAccessory objAccessory = _objFunctions.FindWeaponAccessory(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
-
-			// Make sure the Weapon Accessory is allowed to accept Gear.
-			if (objAccessory.AllowGear == null)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_WeaponGear"), LanguageManager.Instance.GetString("MessageTitle_CyberwareGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			string strCategories = "";
-			foreach (XmlNode objXmlCategory in objAccessory.AllowGear)
-				strCategories += objXmlCategory.InnerText + ",";
-			frmPickGear.AllowedCategories = strCategories;
-			frmPickGear.ShowDialog(this);
-
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
-			if (objNewGear == null)
-				return;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objNewGear.DisplayNameShort,
-				NuyenExpenseType.AddWeaponGear, objNewGear.InternalId, 1))
-			{
-				_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
-				if (frmPickGear.AddAgain)
-					tsWeaponAccessoryAddGear_Click(sender, e);
-				return;
-			}
-
-			// Create any Weapons that came with this Gear.
-			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
-
-			objAccessory.Gear.Add(objNewGear);
-
-			_objFunctions.CreateGearTreeNode(objNewGear, treWeapons.SelectedNode, cmsWeaponAccessoryGear);
-
-			UpdateCharacterInfo();
-
-			if (frmPickGear.AddAgain)
-				tsWeaponAccessoryAddGear_Click(sender, e);
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objGearPicker.PickAccessoryGear(RefreshSelectedWeapon);
 		}
 
 		private void tsWeaponAccessoryGearMenuAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			// Locate the Vehicle Sensor Gear.
-			bool blnFound = false;
-			WeaponAccessory objFoundAccessory = new WeaponAccessory(_objCharacter);
-			Gear objSensor = _objFunctions.FindWeaponGear(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons, out objFoundAccessory);
-			if (objSensor != null)
-				blnFound = true;
-
-			// Make sure the Gear was found.
-			if (!blnFound)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_ModifyVehicleGear"), LanguageManager.Instance.GetString("MessageTitle_SelectGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objSensor.Name + "\" and category = \"" + objSensor.Category + "\"]");
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			//frmPickGear.ShowNegativeCapacityOnly = true;
-
-			if (objXmlGear.InnerXml.Contains("<addoncategory>"))
-			{
-				string strCategories = "";
-				foreach (XmlNode objXmlCategory in objXmlGear.SelectNodes("addoncategory"))
-					strCategories += objXmlCategory.InnerText + ",";
-				// Remove the trailing comma.
-				strCategories = strCategories.Substring(0, strCategories.Length - 1);
-				frmPickGear.AddCategory(strCategories);
-			}
-
-			if (frmPickGear.AllowedCategories != "")
-				frmPickGear.AllowedCategories += objSensor.Category + ",";
-
-			frmPickGear.ShowDialog(this);
-
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
-			if (objGear == null)
-				return;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddWeaponGear, objGear.InternalId, frmPickGear.SelectedQty))
-			{
-				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-				if (frmPickGear.AddAgain)
-					tsWeaponAccessoryGearMenuAddAsPlugin_Click(sender, e);
-				return;
-			}
-
-			_objFunctions.CreateGearTreeNode(objGear, treWeapons.SelectedNode, cmsWeaponAccessoryGear);
-
-			objGear.Parent = objSensor;
-			objSensor.Children.Add(objGear);
-
-			if (frmPickGear.AddAgain)
-				tsWeaponAccessoryGearMenuAddAsPlugin_Click(sender, e);
-
-			UpdateCharacterInfo();
-			RefreshSelectedWeapon();
+			_objGearPicker.PickAccessoryPlugins(RefreshSelectedWeapon);
 		}
 
 		private void tsVehicleRenameLocation_Click(object sender, EventArgs e)
@@ -10117,125 +9484,12 @@ namespace Chummer
 
 		private void tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			// Locate the Vehicle Sensor Gear.
-			bool blnFound = false;
-			Vehicle objFoundVehicle = new Vehicle(_objCharacter);
-			Gear objSensor = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objFoundVehicle);
-			if (objSensor != null)
-				blnFound = true;
-
-			// Make sure the Gear was found.
-			if (!blnFound)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_ModifyVehicleGear"), LanguageManager.Instance.GetString("MessageTitle_SelectGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objSensor.Name + "\" and category = \"" + objSensor.Category + "\"]");
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			//frmPickGear.ShowNegativeCapacityOnly = true;
-
-			if (objXmlGear.InnerXml.Contains("<addoncategory>"))
-			{
-				string strCategories = "";
-				foreach (XmlNode objXmlCategory in objXmlGear.SelectNodes("addoncategory"))
-					strCategories += objXmlCategory.InnerText + ",";
-				// Remove the trailing comma.
-				strCategories = strCategories.Substring(0, strCategories.Length - 1);
-				frmPickGear.AddCategory(strCategories);
-			}
-
-			if (frmPickGear.AllowedCategories != "")
-				frmPickGear.AllowedCategories += objSensor.Category + ",";
-
-			frmPickGear.ShowDialog(this);
-
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
-			if (objGear == null)
-				return;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objGear.DisplayNameShort,
-				NuyenExpenseType.AddWeaponGear, objGear.InternalId, frmPickGear.SelectedQty))
-			{
-				_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-				if (frmPickGear.AddAgain)
-					tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click(sender, e);
-				return;
-			}
-
-			_objFunctions.CreateGearTreeNode(objGear, treVehicles.SelectedNode, cmsVehicleWeaponAccessoryGear);
-
-			objGear.Parent = objSensor;
-			objSensor.Children.Add(objGear);
-
-			if (frmPickGear.AddAgain)
-				tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click(sender, e);
-
-			UpdateCharacterInfo();
-			RefreshSelectedVehicle();
+			_objGearPicker.PickAccessoryPlugins(_objVehicleTree, RefreshSelectedVehicle);
 		}
 
 		private void tsVehicleWeaponAccessoryAddGear_Click(object sender, EventArgs e)
 		{
-			WeaponAccessory objAccessory = _objFunctions.FindVehicleWeaponAccessory(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles);
-
-			// Make sure the Weapon Accessory is allowed to accept Gear.
-			if (objAccessory.AllowGear == null)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_WeaponGear"), LanguageManager.Instance.GetString("MessageTitle_CyberwareGear"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			string strCategories = "";
-			foreach (XmlNode objXmlCategory in objAccessory.AllowGear)
-				strCategories += objXmlCategory.InnerText + ",";
-			frmPickGear.AllowedCategories = strCategories;
-			frmPickGear.ShowDialog(this);
-
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
-			if (objNewGear == null)
-				return;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear") + " " + objNewGear.DisplayNameShort,
-				NuyenExpenseType.AddWeaponGear, objNewGear.InternalId, 1))
-			{
-				_objFunctions.DeleteGear(objNewGear, treWeapons, _objImprovementManager);
-				if (frmPickGear.AddAgain)
-					tsVehicleWeaponAccessoryAddGear_Click(sender, e);
-				return;
-			}
-
-			objAccessory.Gear.Add(objNewGear);
-
-			_objFunctions.CreateGearTreeNode(objNewGear, treVehicles.SelectedNode, cmsVehicleWeaponAccessoryGear);
-
-			UpdateCharacterInfo();
-
-			if (frmPickGear.AddAgain)
-				tsVehicleWeaponAccessoryAddGear_Click(sender, e);
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objGearPicker.PickAccessoryGear(_objVehicleTree, RefreshSelectedVehicle);
 		}
 		#endregion
 
@@ -11280,9 +10534,7 @@ namespace Chummer
 				}
 			}
 
-			bool blnAddAgain = PickGear(true, null, objWeapon.AmmoCategory);
-			if (blnAddAgain)
-				cmdWeaponBuyAmmo_Click(sender, e);
+			_objGearPicker.PickAmmunition(objWeapon.AmmoCategory, RefreshSelectedGear);
 		}
 
 		private void cmdWeaponMoveToVehicle_Click(object sender, EventArgs e)
@@ -15277,403 +14529,15 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Select a piece of Gear to be added to the character.
-		/// </summary>
-		/// <param name="blnAmmoOnly">Whether or not only Ammunition should be shown in the window.</param>
-		/// <param name="objStackGear">Whether or not the selected item should stack with a matching item on the character.</param>
-		/// <param name="strForceItemValue">Force the user to select an item with the passed name..</param>
-		private bool PickGear(bool blnAmmoOnly = false, Gear objStackGear = null, string strForceItemValue = "")
-		{
-			bool blnNullParent = false;
-			Gear objSelectedGear = new Gear(_objCharacter);
-			if (treGear.SelectedNode != null)
-				objSelectedGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-			if (objSelectedGear == null)
-			{
-				objSelectedGear = new Gear(_objCharacter);
-				blnNullParent = true;
-			}
-
-			// Open the Gear XML file and locate the selected Gear.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objSelectedGear.Name + "\" and category = \"" + objSelectedGear.Category + "\"]");
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true, objSelectedGear.ChildAvailModifier, objSelectedGear.ChildCostMultiplier);
-			try
-			{
-				if (treGear.SelectedNode.Level > 0)
-				{
-					if (objXmlGear.InnerXml.Contains("<addoncategory>"))
-					{
-						string strCategories = "";
-						foreach (XmlNode objXmlCategory in objXmlGear.SelectNodes("addoncategory"))
-							strCategories += objXmlCategory.InnerText + ",";
-						// Remove the trailing comma.
-						strCategories = strCategories.Substring(0, strCategories.Length - 1);
-						frmPickGear.AddCategory(strCategories);
-					}
-
-					if (frmPickGear.AllowedCategories != "")
-						frmPickGear.AllowedCategories += objSelectedGear.Category + ",";
-
-					// If the Gear has a Capacity with no brackets (meaning it grants Capacity), show only Subsystems (those that conume Capacity).
-					if (!objSelectedGear.Capacity.Contains('['))
-					{
-						frmPickGear.MaximumCapacity = objSelectedGear.CapacityRemaining;
-
-						// Do not allow the user to add a new piece of Gear if its Capacity has been reached.
-						if (_objOptions.EnforceCapacity && objSelectedGear.CapacityRemaining < 0)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return false;
-						}
-					}
-
-					if (objSelectedGear.Category == "Commlink")
-					{
-						Commlink objCommlink = (Commlink)objSelectedGear;
-						frmPickGear.CommlinkResponse = objCommlink.Response;
-						frmPickGear.CommlinkSignal = objCommlink.Signal;
-						frmPickGear.CommlinkFirewall = objCommlink.Firewall;
-						frmPickGear.CommlinkSystem = objCommlink.System;
-
-						// If a Commlink has just been added, see if the character already has one. If not, make it the active Commlink.
-						if (_objFunctions.FindCharacterCommlinks(_objCharacter.Gear).Count == 0)
-							objCommlink.IsActive = true;
-					}
-					if (objSelectedGear.Category == "Commlink Operating System")
-					{
-						OperatingSystem objOS = (OperatingSystem)objSelectedGear;
-						frmPickGear.CommlinkFirewall = objOS.Firewall;
-						frmPickGear.CommlinkSystem = objOS.System;
-					}
-				}
-			}
-			catch
-			{
-			}
-
-			if (blnAmmoOnly)
-			{
-				frmPickGear.AllowedCategories = "Ammunition";
-				frmPickGear.SelectedGear = objSelectedGear.Name;
-			}
-
-			frmPickGear.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return false;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			string strForceValue = "";
-			if (blnAmmoOnly)
-			{
-				strForceValue = objSelectedGear.Extra;
-				try
-				{
-					treGear.SelectedNode = treGear.SelectedNode.Parent;
-				}
-				catch
-				{
-				}
-			}
-			if (strForceItemValue != "")
-				strForceValue = strForceItemValue;
-			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, strForceValue: strForceValue, blnFreeHasNoPrice: false);
-			if (objNewGear == null)
-				return false;
-
-			objNewGear.Parent = objSelectedGear;
-			if (blnNullParent)
-				objNewGear.Parent = null;
-
-			int intCost = 0;
-			if (objNewGear.Cost.Contains("Gear Cost"))
-			{
-				XPathNavigator nav = objXmlDocument.CreateNavigator();
-				string strCost = objNewGear.Cost.Replace("Gear Cost", objSelectedGear.CalculatedCost.ToString());
-				XPathExpression xprCost = nav.Compile(strCost);
-				intCost = Convert.ToInt32(nav.Evaluate(xprCost).ToString());
-			}
-			else
-			{
-				intCost = Convert.ToInt32(objNewGear.TotalCost);
-			}
-
-			// See if the character already has the item on them if they chose to stack.
-			Gear objStackWith = null;
-			if (frmPickGear.Stack)
-				objStackWith = objStackGear ?? objNewGear.FindStack(_objCharacter.Gear);
-
-			if (objStackWith != null)
-			{
-				// If a match was found, we need to use the cost of a single item in the stack which can include plugins.
-				foreach (Gear objPlugin in objStackWith.Children)
-					intCost += (objPlugin.TotalCost * frmPickGear.SelectedQty);
-			}
-			if (!blnNullParent && !blnAmmoOnly)
-				intCost *= objSelectedGear.Quantity;
-
-			intCost = NuyenPurchase.Price(_objOptions, intCost, objNewGear.TotalAvail(), frmPickGear.Markup);
-
-			// Do not allow the user to add a new piece of Cyberware if its Capacity has been reached.
-			// This is wrapped in a try statement since the character may not have a piece of Gear selected and has clicked the Buy Additional Ammo button for a Weapon.
-			try
-			{
-				if (objStackWith == null && treGear.SelectedNode.Level > 0)
-				{
-					if (_objOptions.EnforceCapacity && objSelectedGear.CapacityRemaining - objNewGear.PluginCapacity < 0)
-					{
-						MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-						return false;
-					}
-				}
-			}
-			catch
-			{
-			}
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseGear") + " " + objNewGear.DisplayNameShort,
-				NuyenExpenseType.AddGear, (objStackWith ?? objNewGear).InternalId, objNewGear.Quantity))
-			{
-				// Remove any Improvements created by the Gear.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objNewGear.InternalId);
-				return frmPickGear.AddAgain;
-			}
-
-			if (objStackWith != null)
-			{
-				// A match was found, so increase the quantity instead.
-				objStackWith.Quantity += objNewGear.Quantity;
-
-				foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
-				{
-					if (objStackWith.InternalId == objGearNode.Tag.ToString())
-					{
-						objGearNode.Text = objStackWith.DisplayName;
-						treGear.SelectedNode = objGearNode;
-						break;
-					}
-				}
-			}
-			else
-			{
-				// Create any Weapons that came with this Gear.
-				_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
-
-				TreeNode objNode = _objFunctions.AddToSelectedGear(objNewGear, objSelectedGear, treGear, cmsGear);
-
-				// Select the node that was just added.
-				lblGearQty.Text = objNewGear.Quantity.ToString();
-				if (objNode.Level < 2)
-					treGear.SelectedNode = objNode;
-			}
-
-			UpdateCharacterInfo();
-			RefreshSelectedGear();
-
-			if (frmPickGear.DialogResult != DialogResult.Cancel)
-			{
-				_blnIsDirty = true;
-				UpdateWindowTitle();
-			}
-
-			return frmPickGear.AddAgain;
-		}
-
-		/// <summary>
 		/// Pay a purchase, or tell the user that the character cannot afford it.
 		/// </summary>
-		private bool PayNuyen(int intCost, string strReason, NuyenExpenseType objType, string strObjectId, int intQty = 0)
+		private bool PayNuyen(int intCost, string strReason, NuyenExpenseType objType, string strObjectId)
 		{
-			if (NuyenPurchase.TryBook(_objCharacter, intCost, strReason, objType, strObjectId, intQty))
+			if (NuyenPurchase.TryBook(_objCharacter, intCost, strReason, objType, strObjectId))
 				return true;
 
 			_objFunctions.ShowRefusal(AdditionRefusal.NotEnoughNuyen);
 			return false;
-		}
-
-		/// <summary>
-		/// Select a piece of Gear and add it to a piece of Armor.
-		/// </summary>
-		/// <param name="blnShowArmorCapacityOnly">Whether or not only items that consume capacity should be shown.</param>
-		private bool PickArmorGear(bool blnShowArmorCapacityOnly = false)
-		{
-			bool blnNullParent = true;
-			Gear objSelectedGear = new Gear(_objCharacter);
-			Armor objSelectedArmor = new Armor(_objCharacter);
-
-			foreach (Armor objArmor in _objCharacter.Armor)
-			{
-				if (objArmor.InternalId == treArmor.SelectedNode.Tag.ToString())
-					objSelectedArmor = objArmor;
-			}
-
-			if (treArmor.SelectedNode.Level > 1)
-			{
-				objSelectedGear = _objFunctions.FindArmorGear(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor, out objSelectedArmor);
-				if (objSelectedGear != null)
-					blnNullParent = false;
-			}
-
-			// Open the Gear XML file and locate the selected Gear.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objSelectedGear.Name + "\" and category = \"" + objSelectedGear.Category + "\"]");
-
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, true);
-			frmPickGear.EnableStack = false;
-			frmPickGear.ShowArmorCapacityOnly = blnShowArmorCapacityOnly;
-			frmPickGear.CapacityDisplayStyle = objSelectedArmor.CapacityDisplayStyle;
-			try
-			{
-				if (treArmor.SelectedNode.Level > 1)
-				{
-					if (objXmlGear.InnerXml.Contains("<addoncategory>"))
-					{
-						string strCategories = "";
-						foreach (XmlNode objXmlCategory in objXmlGear.SelectNodes("addoncategory"))
-							strCategories += objXmlCategory.InnerText + ",";
-						// Remove the trailing comma.
-						strCategories = strCategories.Substring(0, strCategories.Length - 1);
-						frmPickGear.AddCategory(strCategories);
-					}
-
-					if (frmPickGear.AllowedCategories != "")
-						frmPickGear.AllowedCategories += objSelectedGear.Category + ",";
-
-					// If the Gear has a Capacity with no brackets (meaning it grants Capacity), show only Subsystems (those that conume Capacity).
-					if (!objSelectedGear.Capacity.Contains('['))
-					{
-						frmPickGear.MaximumCapacity = objSelectedGear.CapacityRemaining;
-
-						// Do not allow the user to add a new piece of Gear if its Capacity has been reached.
-						if (_objOptions.EnforceCapacity && objSelectedGear.CapacityRemaining < 0)
-						{
-							MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-							return false;
-						}
-					}
-
-					if (objSelectedGear.Category == "Commlink")
-					{
-						Commlink objCommlink = (Commlink)objSelectedGear;
-						frmPickGear.CommlinkResponse = objCommlink.Response;
-						frmPickGear.CommlinkSignal = objCommlink.Signal;
-						frmPickGear.CommlinkFirewall = objCommlink.Firewall;
-						frmPickGear.CommlinkSystem = objCommlink.System;
-					}
-				}
-				else if (treArmor.SelectedNode.Level == 1)
-				{
-					// Open the Armor XML file and locate the selected Gear.
-					objXmlDocument = XmlManager.Instance.Load("armor.xml");
-					objXmlGear = objXmlDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + objSelectedArmor.Name + "\"]");
-
-					if (objXmlGear.InnerXml.Contains("<addoncategory>"))
-					{
-						string strCategories = "";
-						foreach (XmlNode objXmlCategory in objXmlGear.SelectNodes("addoncategory"))
-							strCategories += objXmlCategory.InnerText + ",";
-						// Remove the trailing comma.
-						strCategories = strCategories.Substring(0, strCategories.Length - 1);
-						frmPickGear.AddCategory(strCategories);
-					}
-				}
-			}
-			catch
-			{
-			}
-
-			frmPickGear.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickGear.DialogResult == DialogResult.Cancel)
-				return false;
-
-			// Create the new piece of Gear.
-			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, blnMayBeInherent: false, blnFreeHasNoPrice: false);
-			if (objNewGear == null)
-				return false;
-
-			if (!blnNullParent)
-				objNewGear.Parent = objSelectedGear;
-
-			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
-
-			// Do not allow the user to add new Gear if the Armor's Capacity has been reached.
-			if (_objOptions.EnforceCapacity)
-			{
-				objSelectedArmor.Gear.Add(objSelectedGear);
-				if (objSelectedArmor.CapacityRemaining < 0)
-				{
-					objSelectedArmor.Gear.Remove(objSelectedGear);
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return frmPickGear.AddAgain;
-				}
-				else
-					objSelectedArmor.Gear.Remove(objSelectedGear);
-			}
-
-			// If this is Ammunition, see if the character already has it on them.
-			Gear objStackWith = null;
-			if (objNewGear.Category == "Ammunition")
-				objStackWith = objNewGear.FindStack(_objCharacter.Gear);
-
-			// - a stack is the character's own Gear
-			// - an undo of Armor Gear looks only in Armor
-			NuyenExpenseType objType = objStackWith == null ? NuyenExpenseType.AddArmorGear : NuyenExpenseType.AddGear;
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickGear.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorGear") + " " + objNewGear.DisplayNameShort,
-				objType, (objStackWith ?? objNewGear).InternalId, objNewGear.Quantity))
-			{
-				// Remove any Improvements created by the Gear.
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objNewGear.InternalId);
-				return frmPickGear.AddAgain;
-			}
-
-			// Create any Weapons that came with this Gear.
-			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
-
-			if (objStackWith != null)
-			{
-				// A match was found, so increase the quantity instead.
-				objStackWith.Quantity += objNewGear.Quantity;
-
-				foreach (TreeNode objGearNode in treGear.Nodes[0].Nodes)
-				{
-					if (objStackWith.InternalId == objGearNode.Tag.ToString())
-					{
-						objGearNode.Text = objStackWith.DisplayName;
-						treGear.SelectedNode = objGearNode;
-						break;
-					}
-				}
-			}
-			else
-			{
-				if (objSelectedGear.Name == string.Empty)
-					objSelectedArmor.Gear.Add(objNewGear);
-				else
-					objSelectedGear.Children.Add(objNewGear);
-
-				// Select the node that was just added.
-				treArmor.SelectedNode = _objFunctions.CreateGearTreeNode(objNewGear, treArmor.SelectedNode, cmsArmorGear);
-			}
-
-			UpdateCharacterInfo();
-			RefreshSelectedArmor();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			return frmPickGear.AddAgain;
 		}
 
 		/// <summary>

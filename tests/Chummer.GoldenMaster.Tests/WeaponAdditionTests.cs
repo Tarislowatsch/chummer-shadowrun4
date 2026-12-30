@@ -687,7 +687,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "underbarrel, group selected", () => Underbarrel(Group("treWeapons")) },
 			{ "underbarrel, nothing selected", () => Underbarrel(Nothing("treWeapons")) },
 			{ "underbarrel, part selected", () => Underbarrel(PartSelected) },
-			{ "underbarrel, gear in an accessory selected", () => Underbarrel(AccessoryGearSelected) },
+			{ "underbarrel, gear in an accessory selected", () => Underbarrel(GearAdditionTests.InAccessory(GearAdditionTests.LowLight, "Imaging Scope")) },
 			{ "underbarrel, part of an underbarrel weapon selected", () => Underbarrel(UnderbarrelPartSelected) },
 			{ "mounted", () => Gun(Mount, MountWeapon) },
 			{ "mounted, mechanical arm", () => Gun((form, character) => SelectMod(form, character, "Mechanical Arm"), MountWeapon) },
@@ -888,7 +888,7 @@ namespace Chummer.GoldenMaster.Tests
 			return EquipmentForm.PickWeapon(dialog, "Heavy Pistols", "Ares Predator IV", true);
 		}
 
-		private static Action<Form, Character> Pistol(Action<Weapon> change = null)
+		internal static Action<Form, Character> Pistol(Action<Weapon> change = null)
 		{
 			return (form, character) =>
 			{
@@ -961,22 +961,9 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaUndoTests.Pick(form, "treVehicles", MountedWeapon(character).WeaponMods.First().InternalId);
 		}
 
-		private static void AccessoryGearSelected(Form form, Character character)
-		{
-			Pistol()(form, character);
-			Buy(form, AddAccessory, dialog => EquipmentForm.PickWeaponAccessory(dialog, "Imaging Scope", true));
-			WeaponAccessory scope = character.Weapons.Last().WeaponAccessories.Last();
-			KarmaUndoTests.Pick(form, "treWeapons", scope.InternalId);
-			Buy(form, "tsWeaponAccessoryAddGear_Click", dialog => EquipmentForm.PickGear(dialog, "Vision Enhancements", "Low Light", true));
-			KarmaUndoTests.Pick(form, "treWeapons", scope.Gear.Single().InternalId);
-		}
-
-		private static void UnderbarrelPartSelected(Form form, Character character)
-		{
-			UnderbarrelSelected(form, character);
-			Buy(form, AddAccessory, dialog => EquipmentForm.PickWeaponAccessory(dialog, "Imaging Scope", true));
-			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().UnderbarrelWeapons.Last().WeaponAccessories.Last().InternalId);
-		}
+		private static readonly Action<Form, Character> UnderbarrelPartSelected = Then(UnderbarrelSelected, Bought(AddAccessory,
+			dialog => EquipmentForm.PickWeaponAccessory(dialog, "Imaging Scope", true), "treWeapons",
+			character => character.Weapons.Last().UnderbarrelWeapons.Last().WeaponAccessories.Last().InternalId));
 
 		// Older saves can hold one, the forms no longer add it.
 		[Theory]

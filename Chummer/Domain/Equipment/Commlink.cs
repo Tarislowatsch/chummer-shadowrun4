@@ -33,10 +33,7 @@ namespace Chummer
 			_strName = objXmlGear["name"].InnerText;
 			_strCategory = objXmlGear["category"].InnerText;
 			_strAvail = objXmlGear["avail"].InnerText;
-			_strCost = objXmlGear["cost"]?.InnerText ?? "";
-			_strCost3 = objXmlGear["cost3"]?.InnerText ?? "";
-			_strCost6 = objXmlGear["cost6"]?.InnerText ?? "";
-			_strCost10 = objXmlGear["cost10"]?.InnerText ?? "";
+			ReadPrices(objXmlGear);
 			_strArmorCapacity = objXmlGear["armorcapacity"]?.InnerText ?? "";
 			_nodBonus = objXmlGear["bonus"];
 			_intMaxRating = Convert.ToInt32(objXmlGear["rating"].InnerText);

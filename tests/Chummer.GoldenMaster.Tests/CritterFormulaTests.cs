@@ -1,4 +1,6 @@
-﻿using Xunit;
+﻿using System.Linq;
+using System.Windows.Forms;
+using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -21,6 +23,21 @@ namespace Chummer.GoldenMaster.Tests
 		public void AFormFollowsTheForce(string form, int force, int offset, string expected)
 		{
 			Assert.Equal(expected, CritterFormula.ExpressionToString(form, force, offset));
+		}
+
+		[Fact]
+		public void AnAIComesWithItsPrograms()
+		{
+			Character character = new Character();
+			ProbeObjects.EnableUnwired(character);
+
+			FormHost.Result result = MetatypeForm.Choose(character, "critters.xml", "A.I.s", "Metasapient A.I.", "None",
+				form => FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = 3);
+
+			Assert.Null(result.Error);
+			Assert.Equal("Analyze 4, Armor 3, Browse 3, Command 3, Edit 3, Exploit 3, Homeground 3, Reality Filter 3, Stealth 3",
+				string.Join(", ", character.Gear.Select(program => program.Name + " " + program.Rating)));
+			Assert.All(character.Gear, program => Assert.Equal(0, program.TotalCost));
 		}
 	}
 }

@@ -314,7 +314,7 @@ namespace Chummer
 			else
 			{
 				XmlDocument objXmlMetatypeDocument = new XmlDocument();
-				if (_objCharacter.Metatype == "A.I." || _objCharacter.MetatypeCategory == "Technocritters" || _objCharacter.MetatypeCategory == "Protosapients")
+				if (_objCharacter.IsDigitalBeing)
 					objXmlMetatypeDocument = XmlManager.Instance.Load("metatypes.xml");
 
 				string strXPath = "category = \"" + cboCategory.SelectedValue + "\" and (" + _objCharacter.Options.BookXPath() + ")";
@@ -328,7 +328,7 @@ namespace Chummer
 					if (objXmlQuality["name"].InnerText.StartsWith("Infected"))
 					{
 					}
-					if ((_objCharacter.Metatype == "A.I." || _objCharacter.MetatypeCategory == "Technocritters" || _objCharacter.MetatypeCategory == "Protosapients") && chkLimitList.Checked)
+					if (_objCharacter.IsDigitalBeing && chkLimitList.Checked)
 					{
 						XmlNode objXmlMetatype = objXmlMetatypeDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
 						if (objXmlMetatype.SelectSingleNode("qualityrestriction/" + cboCategory.SelectedValue.ToString().ToLower() + "/quality[. = \"" + objXmlQuality["name"].InnerText + "\"]") != null)

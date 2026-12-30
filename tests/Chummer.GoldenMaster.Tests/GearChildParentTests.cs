@@ -35,6 +35,17 @@ namespace Chummer.GoldenMaster.Tests
 				KnownWrongParents.Where(line => line.StartsWith(package + ":")), wrong);
 		}
 
+		// Unwired adds the first two to every program.
+		[Fact]
+		public void APackageCreatesTheNextLevelAsWell()
+		{
+			Gear suite = ProbeObjects.NewGear(new Character(), CreateBaseline.Record("gear", "Homewrecker"));
+
+			Assert.Equal(new[] { "Copy Protection", "Registration", "Shredder", "Area", "Armor Piercing" },
+				suite.Children.SelectMany(program => program.Children).Select(option => option.Name).Distinct());
+			Assert.All(suite.Children, program => Assert.Equal(0, program.TotalCost));
+		}
+
 		private static int Collect(string package, Gear holder, int depth, List<string> wrong)
 		{
 			int grandchildren = 0;

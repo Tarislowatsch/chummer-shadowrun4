@@ -5176,6 +5176,11 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether it is an A.I., a Technocritter or a Protosapient. A Metasapient A.I. is none.
+		/// </summary>
+		public bool IsDigitalBeing => Metatype == "A.I." || MetatypeCategory == "Technocritters" || MetatypeCategory == "Protosapients";
+
+		/// <summary>
 		/// The number of Skill points the Critter had before it became a Mutant Critter.
 		/// </summary>
 		public int MutantCritterBaseSkills

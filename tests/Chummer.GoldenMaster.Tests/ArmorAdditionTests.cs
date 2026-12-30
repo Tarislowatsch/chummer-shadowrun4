@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using System.Xml;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -119,8 +121,9 @@ namespace Chummer.GoldenMaster.Tests
 				"creation | helmet with gear, no Nuyen",
 				"Military Helmet (Rating 4), gear Camera, gear Flare Compensation, gear Image Link, gear "
 				+ "Smartlink, gear Custom Commlink, gear Firewall 4, gear Response 4, gear Signal 4, gear "
-				+ "System 4, gear Encrypt, bonus Gear Smartlink, bonus ArmorEncumbrance Attribute AGI -1, "
-				+ "bonus ArmorEncumbrance Attribute REA -1; dirty"
+				+ "System 4, gear Encrypt, plugin of Encrypt Copy Protection, plugin of Encrypt "
+				+ "Registration, bonus Gear Smartlink, bonus ArmorEncumbrance Attribute AGI -1, bonus "
+				+ "ArmorEncumbrance Attribute REA -1; dirty"
 			},
 			{ "creation | mod", "mod Strength Upgrade, bonus ArmorMod Attribute STR 1; dirty" },
 			{
@@ -247,6 +250,49 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(bonuses, character.Improvements.Count);
 			ExpenseLogEntry entry = Assert.Single(character.ExpenseEntries);
 			Assert.Equal("Purchased Armor Mod Strength Upgrade AddArmorMod", entry.Reason + " " + entry.Undo.NuyenType);
+		}
+
+		// - the helmet comes with a Smartlink
+		// - the dialog creates it as well, to show its availability
+		[Fact]
+		public void OnlyAnOwnedArmorGivesTheBonusOfItsGear()
+		{
+			const string Helmet = "SWAT Helmet";
+			const string Kit = "Helmet Kit";
+			List<int> bonuses = new List<int>();
+			string button = "cmdCancel_Click";
+			KitForm.With("<pack><name>" + Kit + "</name><category>Attribute Kits</category><armors><armor><name>" + Helmet + "</name></armor></armors></pack>",
+				kit => FormHost.Shared.OpenChecked(Creation, (form, character) =>
+				{
+					character.Improvements.Clear();
+					Action<Action> count = add =>
+					{
+						add();
+						bonuses.Add(character.Improvements.Count(bonus => bonus.ImproveType == Improvement.ImprovementType.Smartlink));
+					};
+
+					count(() => FormHost.Click(form, AddArmor));
+					button = "cmdOK_Click";
+					count(() => FormHost.Click(form, AddArmor));
+					count(((frmCreate)form).AddPACKSKit);
+				}, dialog => EquipmentForm.PickArmor(dialog, "Helmets and Shields", Helmet, false, button)
+					|| FormHost.Confirm<frmSelectPACKSKit>(dialog, () => KitForm.Select(dialog, "Attribute Kits", Kit))));
+
+			Assert.Equal(new[] { 0, 1, 2 }, bonuses);
+		}
+
+		// Neither hacked nor inherent.
+		[Fact]
+		public void AProgramInAnArmorKeepsItsPlugins()
+		{
+			Character character = new Character();
+			ProbeObjects.EnableUnwired(character);
+			XmlNode helmet = CreateBaseline.Record("armor", "SWAT Helmet").CloneNode(true);
+			helmet.SelectSingleNode("gears/usegear").InnerText = "Analyze";
+
+			Gear program = CreateBaseline.NewArmor(helmet, character).Gear.First();
+
+			Assert.Equal(new[] { "Copy Protection", "Registration" }, program.Children.Select(plugin => plugin.Name));
 		}
 
 		[Fact]

@@ -82,10 +82,7 @@ namespace Chummer
 				_intCostFor = intCostFor;
 				_intQty = intCostFor;
 			}
-			_strCost = objXmlGear["cost"]?.InnerText ?? "";
-			_strCost3 = objXmlGear["cost3"]?.InnerText ?? "";
-			_strCost6 = objXmlGear["cost6"]?.InnerText ?? "";
-			_strCost10 = objXmlGear["cost10"]?.InnerText ?? "";
+			ReadPrices(objXmlGear);
 			_nodBonus = objXmlGear["bonus"];
 			_intMaxRating = Convert.ToInt32(objXmlGear["rating"].InnerText);
 			int.TryParse(objXmlGear["minrating"]?.InnerText, out _intMinRating);
@@ -239,7 +236,7 @@ namespace Chummer
 					if (_objCharacter.Options.AutomaticRegistration && !blnInherent)
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Registration\"]"), 0);
 
-					if ((objCharacter.Metatype == "A.I." || objCharacter.MetatypeCategory == "Technocritters" || objCharacter.MetatypeCategory == "Protosapients") && blnInherent)
+					if (objCharacter.IsDigitalBeing && blnInherent)
 					{
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Ergonomic\"]"), 0);
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Optimization\" and category = \"Program Options\"]"), intAtLeastOne);
@@ -275,6 +272,17 @@ namespace Chummer
 					objGear.Create(objXmlGear, objCharacter, intRating, objWeapons, strForceValue, blnHacked, blnInherent, blnAddImprovements, blnCreateChildren, blnAerodynamic);
 					return objGear;
 			}
+		}
+
+		/// <summary>
+		/// Take the prices of an entry in the data. One that is missing stays empty.
+		/// </summary>
+		protected void ReadPrices(XmlNode objXmlGear)
+		{
+			_strCost = objXmlGear["cost"]?.InnerText ?? "";
+			_strCost3 = objXmlGear["cost3"]?.InnerText ?? "";
+			_strCost6 = objXmlGear["cost6"]?.InnerText ?? "";
+			_strCost10 = objXmlGear["cost10"]?.InnerText ?? "";
 		}
 
 		/// <summary>
@@ -2054,6 +2062,11 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether it only grants Capacity. Brackets mark Capacity it takes up itself.
+		/// </summary>
+		public bool GrantsCapacity => !_strCapacity.Contains("[");
+
+		/// <summary>
 		/// The Gear's Capacity cost if used as a plugin.
 		/// </summary>
 		public int PluginCapacity
@@ -2109,7 +2122,7 @@ namespace Chummer
 			get
 			{
 				int intCapacity = 0;
-				if (!_strCapacity.Contains("[") || _strCapacity.Contains("/["))
+				if (GrantsCapacity || _strCapacity.Contains("/["))
 				{
 					// Get the Gear base Capacity.
 					if (_strCapacity.Contains("/["))
