@@ -1,6 +1,8 @@
 Unreleased
 - the plugins that come with gear added to a vehicle or an implant, such as those of a program, have their context menu at once; it was missing until the character was opened again
 - in career mode, gear added to the gear in a weapon accessory has the menu for weapons or vehicles at once; it had the one for implants until the character was opened again
+- a plugin added to a plugin of gear in an implant has its context menu at once; it was missing until the character was opened again
+- in career mode, the rounds that reloading from a spare clip leaves as gear have their context menu at once; it was missing until the character was opened again
 - in career mode, a commlink or operating system that is split from a stack or moved to or from a vehicle keeps its Response, Signal, Firewall and System; each of them fell to 1
 - in career mode, gear that is split from a stack or moved to or from a vehicle shows its note and its translated name at once; both were missing until the character was opened again
 - cancelling the question for the text of a vehicle mod, such as the Extreme Environment Mod, no longer adds the mod; in career mode it was paid for as well

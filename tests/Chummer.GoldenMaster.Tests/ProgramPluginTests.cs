@@ -19,8 +19,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AProgramBringsItsPlugins(string metatype, int rating, bool hacked, bool inherent, string expected)
 		{
 			Character character = new Character { Metatype = metatype };
-			if (!character.Options.Books.Contains("UN"))
-				character.Options.Books.Add("UN");
+			ProbeObjects.EnableUnwired(character);
 			Gear program = new Gear(character);
 
 			program.Create(CreateBaseline.Record("gear", "Analyze"), character, rating, new List<Weapon>(), "", hacked, inherent);

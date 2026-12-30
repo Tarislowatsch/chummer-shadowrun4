@@ -7199,10 +7199,6 @@ namespace Chummer
 			if (objGear == null)
 				return;
 
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
-
 			// Change the cost of the Sensor itself to 0.
 			if (frmPickGear.SelectedCategory == "Sensors")
 				objGear.MakeFree();
@@ -7322,10 +7318,6 @@ namespace Chummer
 			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
 			if (objGear == null)
 				return;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
 
 			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
@@ -9762,10 +9754,6 @@ namespace Chummer
 			if (objNewGear == null)
 				return;
 
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objNewGear.MakeFree();
-
 			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
@@ -9859,10 +9847,6 @@ namespace Chummer
 			if (objGear == null)
 				return;
 
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
-
 			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
@@ -9913,10 +9897,6 @@ namespace Chummer
 			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
 			if (objNewGear == null)
 				return;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objNewGear.MakeFree();
 
 			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
@@ -9992,10 +9972,6 @@ namespace Chummer
 			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
 			if (objGear == null)
 				return;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
 
 			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
@@ -10186,10 +10162,6 @@ namespace Chummer
 			if (objGear == null)
 				return;
 
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
-
 			int intCost = NuyenPurchase.Price(_objOptions, objGear.TotalCost, objGear.TotalAvail(), frmPickGear.Markup);
 
 			// Check the item's Cost and make sure the character can afford it.
@@ -10240,10 +10212,6 @@ namespace Chummer
 			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
 			if (objNewGear == null)
 				return;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objNewGear.MakeFree();
 
 			int intCost = NuyenPurchase.Price(_objOptions, objNewGear.TotalCost, objNewGear.TotalAvail(), frmPickGear.Markup);
 
@@ -15398,9 +15366,6 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return false;
 
-			// Open the Cyberware XML file and locate the selected piece.
-			objXmlDocument = XmlManager.Instance.Load("gear.xml");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
 			string strForceValue = "";
@@ -15417,7 +15382,7 @@ namespace Chummer
 			}
 			if (strForceItemValue != "")
 				strForceValue = strForceItemValue;
-			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, strForceValue: strForceValue);
+			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, strForceValue: strForceValue, blnFreeHasNoPrice: false);
 			if (objNewGear == null)
 				return false;
 
@@ -15500,9 +15465,7 @@ namespace Chummer
 				// Create any Weapons that came with this Gear.
 				_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
-				bool blnPlugin = treGear.SelectedNode?.Level > 0;
-				(blnPlugin ? objSelectedGear.Children : _objCharacter.Gear).Add(objNewGear);
-				TreeNode objNode = _objFunctions.CreateGearTreeNode(objNewGear, blnPlugin ? treGear.SelectedNode : treGear.Nodes[0], cmsGear);
+				TreeNode objNode = _objFunctions.AddToSelectedGear(objNewGear, objSelectedGear, treGear, cmsGear);
 
 				// Select the node that was just added.
 				lblGearQty.Text = objNewGear.Quantity.ToString();
@@ -15634,7 +15597,7 @@ namespace Chummer
 
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, blnMayBeInherent: false);
+			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, blnMayBeInherent: false, blnFreeHasNoPrice: false);
 			if (objNewGear == null)
 				return false;
 

@@ -318,6 +318,7 @@ namespace Chummer.GoldenMaster.Tests
 			};
 			Func<Form, Vehicle> vehicle = form => KarmaUndoTests.Of(form).Vehicles.Last();
 			Func<Form, Cyberware> head = form => KarmaUndoTests.Of(form).Cyberware.Last();
+			Func<Form, Weapon> mounted = form => WeaponAdditionTests.MountedWeapon(KarmaUndoTests.Of(form));
 			Func<Weapon, WeaponAccessory> smartgun = weapon => weapon.WeaponAccessories.Last();
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
@@ -341,6 +342,8 @@ namespace Chummer.GoldenMaster.Tests
 					"tsCyberwareAddGear_Click", "Commlink", "Meta Link") },
 				{ "implant gear plugin", form => to(form, "treCyberware", head(form).Gear.Last().InternalId,
 					"tsCyberwareGearMenuAddAsPlugin_Click", "Matrix Programs", "Analyze") },
+				{ "plugin in that plugin", form => to(form, "treCyberware", head(form).Gear.Last().Children.Last().InternalId,
+					"tsCyberwareGearMenuAddAsPlugin_Click", "Program Options", "Ergonomic") },
 				{ "weapon", form => wanted.Click(form, "cmdAddWeapon_Click", "Heavy Pistols", "Ares Predator IV") },
 				{ "accessory", form => to(form, "treWeapons", KarmaUndoTests.Of(form).Weapons.Last().InternalId,
 					"tsWeaponAddAccessory_Click", null, "Smartgun System, External") },
@@ -352,11 +355,11 @@ namespace Chummer.GoldenMaster.Tests
 				{ "mounted weapon", form => to(form, "treVehicles",
 					vehicle(form).Mods.First(mod => mod.Name.StartsWith("Weapon Mount")).InternalId,
 					"tsVehicleAddWeaponWeapon_Click", "Heavy Pistols", "Ares Predator IV") },
-				{ "its accessory", form => to(form, "treVehicles", Mounted(form).InternalId,
+				{ "its accessory", form => to(form, "treVehicles", mounted(form).InternalId,
 					"tsVehicleAddWeaponAccessory_Click", null, "Smartgun System, External") },
-				{ "its gear", form => to(form, "treVehicles", smartgun(Mounted(form)).InternalId,
+				{ "its gear", form => to(form, "treVehicles", smartgun(mounted(form)).InternalId,
 					"tsVehicleWeaponAccessoryAddGear_Click", "Vision Enhancements", "Low Light") },
-				{ "its gear plugin", form => to(form, "treVehicles", smartgun(Mounted(form)).Gear.Last().InternalId,
+				{ "its gear plugin", form => to(form, "treVehicles", smartgun(mounted(form)).Gear.Last().InternalId,
 					"tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click", "Vision Enhancements", "Smartlink") },
 			};
 			Dictionary<string, string> pinned = new Dictionary<string, string>
@@ -372,6 +375,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "implant", "Commlink, Headware: Commlink" },
 				{ "implant gear", "Meta Link" },
 				{ "implant gear plugin", analyze },
+				{ "plugin in that plugin", "Ergonomic" },
 				{ "weapon", "Ares Predator IV, Smartgun System" },
 				{ "accessory", "Smartgun System, External" },
 				{ "accessory gear", "Low Light" },
@@ -389,11 +393,6 @@ namespace Chummer.GoldenMaster.Tests
 				|| EquipmentForm.PickCyberware(dialog, wanted.Category, wanted.Item, true)
 				|| EquipmentForm.PickWeapon(dialog, wanted.Category, wanted.Item, true)
 				|| EquipmentForm.PickWeaponAccessory(dialog, wanted.Item, true), "treGear", "treVehicles", "treCyberware");
-		}
-
-		private static Weapon Mounted(Form form)
-		{
-			return KarmaUndoTests.Of(form).Vehicles.Last().Mods.SelectMany(mod => mod.Weapons).Last();
 		}
 
 		[Theory]

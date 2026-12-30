@@ -519,7 +519,8 @@ namespace Chummer
 		/// <param name="blnAddImprovements">Whether the character gets the bonuses.</param>
 		/// <param name="blnMayBeInherent">Whether the box for the Inherent Programs of an A.I. counts.</param>
 		/// <param name="strForceValue">Answer to the question for a choice.</param>
-		public Gear CreatePickedGear(frmSelectGear frmPickGear, List<Weapon> lstWeapons, bool blnAddImprovements = true, bool blnMayBeInherent = true, string strForceValue = "")
+		/// <param name="blnFreeHasNoPrice">Whether Gear marked as free loses its price.</param>
+		public Gear CreatePickedGear(frmSelectGear frmPickGear, List<Weapon> lstWeapons, bool blnAddImprovements = true, bool blnMayBeInherent = true, string strForceValue = "", bool blnFreeHasNoPrice = true)
 		{
 			XmlNode objXmlGear = XmlManager.Instance.Load("gear.xml").SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
 			Gear objGear = Gear.CreateByCategory(objXmlGear, _objCharacter, frmPickGear.SelectedRating, lstWeapons, strForceValue, frmPickGear.Hacked, blnMayBeInherent && frmPickGear.InherentProgram, blnAddImprovements, true, frmPickGear.Aerodynamic);
@@ -528,7 +529,24 @@ namespace Chummer
 
 			objGear.Quantity = frmPickGear.SelectedQty;
 			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
+			if (blnFreeHasNoPrice && frmPickGear.FreeCost)
+				objGear.MakeFree();
 			return objGear;
+		}
+
+		/// <summary>
+		/// Add a piece of Gear to the selected Gear, or to the character if none is selected.
+		/// </summary>
+		/// <param name="objGear">Gear to add.</param>
+		/// <param name="objSelectedGear">Gear of the selected Node.</param>
+		/// <param name="treGear">Tree of the character's Gear.</param>
+		/// <param name="cmsGear">ContextMenuStrip for the Gear Nodes.</param>
+		/// <returns>The new Node.</returns>
+		public TreeNode AddToSelectedGear(Gear objGear, Gear objSelectedGear, TreeView treGear, ContextMenuStrip cmsGear)
+		{
+			bool blnPlugin = treGear.SelectedNode?.Level > 0;
+			(blnPlugin ? objSelectedGear.Children : _objCharacter.Gear).Add(objGear);
+			return CreateGearTreeNode(objGear, blnPlugin ? treGear.SelectedNode : treGear.Nodes[0], cmsGear);
 		}
 
 		/// <summary>

@@ -6120,10 +6120,6 @@ namespace Chummer
 			if (objGear == null)
 				return;
 
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
-
 			try
 			{
 				nudVehicleRating.Increment = objGear.CostFor;
@@ -6235,10 +6231,6 @@ namespace Chummer
 			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
 			if (objGear == null)
 				return;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
 
 			try
 			{
@@ -7751,10 +7743,6 @@ namespace Chummer
 
 			nudGearQty.Increment = objNewGear.CostFor;
 
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objNewGear.MakeFree();
-
 			// Create any Weapons that came with this Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
@@ -7836,10 +7824,6 @@ namespace Chummer
 			if (objGear == null)
 				return;
 
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
-
 			_objFunctions.CreateGearTreeNode(objGear, treCyberware.SelectedNode, cmsCyberwareGear);
 
 			objGear.Parent = objSensor;
@@ -7880,10 +7864,6 @@ namespace Chummer
 				return;
 
 			nudGearQty.Increment = objNewGear.CostFor;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objNewGear.MakeFree();
 
 			// Create any Weapons that came with this Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
@@ -7947,10 +7927,6 @@ namespace Chummer
 			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
 			if (objGear == null)
 				return;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
 
 			_objFunctions.CreateGearTreeNode(objGear, treWeapons.SelectedNode, cmsWeaponAccessoryGear);
 
@@ -8129,10 +8105,6 @@ namespace Chummer
 			if (objGear == null)
 				return;
 
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objGear.MakeFree();
-
 			_objFunctions.CreateGearTreeNode(objGear, treVehicles.SelectedNode, cmsVehicleWeaponAccessoryGear);
 
 			objGear.Parent = objSensor;
@@ -8173,10 +8145,6 @@ namespace Chummer
 				return;
 
 			nudGearQty.Increment = objNewGear.CostFor;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objNewGear.MakeFree();
 
 			objAccessory.Gear.Add(objNewGear);
 
@@ -12469,13 +12437,9 @@ namespace Chummer
 
 			nudGearQty.Increment = objNewGear.CostFor;
 
-			// If a Commlink has just been added, see if the character already has one. If not, make it the active Commlink.
+			// The first Commlink of the character is the active one.
 			if (frmPickGear.SelectedCategory == "Commlink" && _objFunctions.FindCharacterCommlinks(_objCharacter.Gear).Count == 0)
 				((Commlink)objNewGear).IsActive = true;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objNewGear.MakeFree();
 
 			// Create any Weapons that came with this Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
@@ -12484,9 +12448,7 @@ namespace Chummer
 			if (blnNullParent)
 				objNewGear.Parent = null;
 
-			bool blnPlugin = treGear.SelectedNode?.Level > 0;
-			(blnPlugin ? objSelectedGear.Children : _objCharacter.Gear).Add(objNewGear);
-			TreeNode objNode = _objFunctions.CreateGearTreeNode(objNewGear, blnPlugin ? treGear.SelectedNode : treGear.Nodes[0], cmsGear);
+			TreeNode objNode = _objFunctions.AddToSelectedGear(objNewGear, objSelectedGear, treGear, cmsGear);
 
 			// Select the node that was just added.
 			if (objNode.Level < 2)
@@ -12602,10 +12564,6 @@ namespace Chummer
 
 			if (!blnNullParent)
 				objNewGear.Parent = objSelectedGear;
-
-			// If the item was marked as free, change its cost.
-			if (frmPickGear.FreeCost)
-				objNewGear.MakeFree();
 
 			// Create any Weapons that came with this Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);

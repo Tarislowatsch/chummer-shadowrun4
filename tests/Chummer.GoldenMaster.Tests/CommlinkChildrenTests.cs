@@ -33,8 +33,7 @@ namespace Chummer.GoldenMaster.Tests
 			try
 			{
 				Character character = new Character();
-				if (!character.Options.Books.Contains("UN"))
-					character.Options.Books.Add("UN");
+				ProbeObjects.EnableUnwired(character);
 
 				XmlNode node = XmlManager.Instance.Load("gear.xml")
 					.SelectSingleNode("/chummer/gears/gear[name = \"" + CommlinkName + "\"]");

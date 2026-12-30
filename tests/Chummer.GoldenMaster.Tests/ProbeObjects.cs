@@ -16,6 +16,13 @@ namespace Chummer.GoldenMaster.Tests
 			return gear;
 		}
 
+		// The book with the plugins of programs.
+		internal static void EnableUnwired(Character character)
+		{
+			if (!character.Options.Books.Contains("UN"))
+				character.Options.Books.Add("UN");
+		}
+
 		// - pass an object's Save, e.g. Saved(weapon.Save)
 		internal static XmlDocument Saved(Action<XmlTextWriter> save)
 		{
