@@ -82,10 +82,7 @@ namespace Chummer
 				_intCostFor = intCostFor;
 				_intQty = intCostFor;
 			}
-			_strCost = objXmlGear["cost"]?.InnerText ?? "";
-			_strCost3 = objXmlGear["cost3"]?.InnerText ?? "";
-			_strCost6 = objXmlGear["cost6"]?.InnerText ?? "";
-			_strCost10 = objXmlGear["cost10"]?.InnerText ?? "";
+			ReadPrices(objXmlGear);
 			_nodBonus = objXmlGear["bonus"];
 			_intMaxRating = Convert.ToInt32(objXmlGear["rating"].InnerText);
 			int.TryParse(objXmlGear["minrating"]?.InnerText, out _intMinRating);
@@ -275,6 +272,17 @@ namespace Chummer
 					objGear.Create(objXmlGear, objCharacter, intRating, objWeapons, strForceValue, blnHacked, blnInherent, blnAddImprovements, blnCreateChildren, blnAerodynamic);
 					return objGear;
 			}
+		}
+
+		/// <summary>
+		/// Take the prices of an entry in the data. One that is missing stays empty.
+		/// </summary>
+		protected void ReadPrices(XmlNode objXmlGear)
+		{
+			_strCost = objXmlGear["cost"]?.InnerText ?? "";
+			_strCost3 = objXmlGear["cost3"]?.InnerText ?? "";
+			_strCost6 = objXmlGear["cost6"]?.InnerText ?? "";
+			_strCost10 = objXmlGear["cost10"]?.InnerText ?? "";
 		}
 
 		/// <summary>
