@@ -87,7 +87,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | accessory plugin, with a weapon",
-				"plugin of Low Light Grenade: Flash, Nuyen 999970, entries 1; dirty; on Low Light"
+				"weapon Grenade: Flash, plugin of Low Light Grenade: Flash, Nuyen 999970, entries 1; "
+				+ "dirty; on Low Light"
 			},
 			{
 				"career | ammunition for a weapon",
@@ -287,7 +288,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | implant plugin, with a weapon",
 				"plugin of Meta Link Stun Gas Deployment, Commlink (Headware, Standard, ESS 0.2, cost "
-				+ "2050), Nuyen 999950, entries 1; dirty; on Meta Link"
+				+ "2050), weapon Commlink: Stun Gas Deployment, Nuyen 999950, entries 1; dirty; on Meta "
+				+ "Link"
 			},
 			{
 				"career | more",
@@ -609,7 +611,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | accessory plugin, with a weapon",
-				"plugin of Low Light Grenade: Flash; dirty; on Low Light"
+				"weapon Grenade: Flash, plugin of Low Light Grenade: Flash; dirty; on Low Light"
 			},
 			{
 				"creation | armor gear",
@@ -771,7 +773,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | implant plugin, with a weapon",
 				"plugin of Meta Link Stun Gas Deployment, Commlink (Headware, Standard, ESS 0.40, cost "
-				+ "50); dirty; on Meta Link"
+				+ "50), weapon Commlink: Stun Gas Deployment; dirty; on Meta Link"
 			},
 			{
 				"creation | mounted gear",

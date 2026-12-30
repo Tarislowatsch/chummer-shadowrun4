@@ -538,7 +538,7 @@ namespace Chummer
 			if (!_objCharacter.Created && objHolder.Place == GearPlace.Carried && objGear is Commlink objCommlink && objGear.Category == "Commlink")
 				objCommlink.IsActive = new CommonFunctions(_objCharacter).FindCharacterCommlinks(_objCharacter.Gear).Count == 0;
 			EquipmentAddition<Gear> objAddition = AddGear(objGear, objHolder, objOrder.Markup, objOrder.Free);
-			return objAddition.Refusal != AdditionRefusal.None || objHolder.IsOnVehicle || (objHolder.Parent != null && !objHolder.IsOnPerson) ? objAddition : Added(objGear, lstWeapons);
+			return objAddition.Refusal != AdditionRefusal.None || objHolder.IsOnVehicle ? objAddition : Added(objGear, lstWeapons);
 		}
 
 		/// <summary>

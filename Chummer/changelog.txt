@@ -1,4 +1,5 @@
 Unreleased
+- a plugin that brings a weapon, such as Stun Gas Deployment for a commlink, gives it to the character in an implant or a weapon accessory as well; it was missing
 - adding gear or a nexus to a vehicle with one of its weapons or a part of a weapon selected adds it to the vehicle; it crashed
 - adding gear to a weapon accessory or a plugin to its gear with nothing or a group selected shows a message; it crashed
 - "Add Gear" with a piece of gear selected inside cyberware asks for cyberware; it said that the gear cannot be added
