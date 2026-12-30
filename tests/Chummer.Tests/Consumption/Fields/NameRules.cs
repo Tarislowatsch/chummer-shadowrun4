@@ -36,7 +36,8 @@ namespace Chummer.Tests.Consumption.Fields
 		public static readonly IReadOnlyList<Rule> Rules = new[]
 		{
 			Flag("armor.xml", "formfitting", "Form-Fitting", "armor"),
-			new Rule("gear.xml", "ammofor", @"""Ammunition""\s*&&|\bAmmoCategory\s*[!=]=", AmmoFor),
+			new Rule("gear.xml", "ammofor", @"""Ammunition""\s*&&|\bAmmoCategory\s*[!=]="
+				+ @"|StartsWith\(""(?:Minigrenade|Missile|Rocket|Mortar Round):""|\.Extra == strCategory\b", AmmoFor),
 			Flag("gear.xml", "ammocontainer", "Spare Clip", "gear"),
 			Flag("weapons.xml", "smartlink", "Smartgun System", "accessory", "mod"),
 		};

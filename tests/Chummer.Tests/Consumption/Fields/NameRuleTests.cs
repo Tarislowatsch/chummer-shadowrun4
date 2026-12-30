@@ -63,10 +63,10 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly IReadOnlyDictionary<string, string> PinnedCodeSites =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				{ "ammocontainer | frmCareer.cmdReloadWeapon_Click", "2 1760F2A0D3CDB6FB" },
+				{ "ammocontainer | WeaponLoader.IsInClip", "1 42BD0B44AC5919F6" },
 				{ "ammofor | Gear.Create", "1 B5127EBEE636303E" },
-				{ "ammofor | frmCareer.cmdReloadVehicleWeapon_Click", "8 4B739CA4CE1F11D5" },
-				{ "ammofor | frmCareer.cmdReloadWeapon_Click", "12 88AB3DAB0C83DE85" },
+				{ "ammofor | WeaponLoader.Fits", "1 666A76F143815B3C" },
+				{ "ammofor | WeaponLoader.IsMadeFor", "4 CE67FC4E5A3DF349" },
 				{ "formfitting | Character.BallisticArmorEncumbrance", "1 AA13263AFE84AF07" },
 				{ "formfitting | Character.ImpactArmorEncumbrance", "1 AA13263AFE84AF07" },
 				{ "formfitting | Character.TotalBallisticArmorRating", "1 BA7A800D36585210" },

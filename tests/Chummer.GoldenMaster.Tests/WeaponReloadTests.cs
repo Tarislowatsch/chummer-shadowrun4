@@ -21,8 +21,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"mounted | back on the shelf",
 				"4 of rounds, 20 rounds, 20 other -> offers rounds x20 (shelf), other x20 | 10; 10 of other, 24 "
-				+ "rounds, 10 other; shown wrong: 20 rounds (mounted back on the shelf) instead of 24 rounds (mounted "
-				+ "back on the shelf)"
+				+ "rounds, 10 other"
 			},
 			{ "mounted | back to nowhere", "4 of unknown, 20 rounds -> 10 of rounds, 10 rounds" },
 			{
@@ -49,11 +48,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mounted | loose, as many as needed", "0, 10 rounds -> 10 of rounds, 0 rounds" },
 			{ "mounted | loose, fewer", "0, 4 rounds -> 4 of rounds, 0 rounds" },
 			{ "mounted | loose, more than needed", "0, 30 rounds -> 10 of rounds, 20 rounds" },
-			{
-				"mounted | loose, on the shelf",
-				"0, 30 rounds -> 10 of rounds, 20 rounds; shown wrong: 30 rounds (mounted loose, on the shelf) "
-				+ "instead of 20 rounds (mounted loose, on the shelf)"
-			},
+			{ "mounted | loose, on the shelf", "0, 30 rounds -> 10 of rounds, 20 rounds" },
 			{
 				"mounted | messages",
 				"1x You do not have any mounted in a pack, more than needed Ammunition remaining!, 1x You do not "
@@ -76,8 +71,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"mounted | with a plugin and a location",
 				"0, 20 rounds [1 chip], 1 pack [20 rounds] -> offers rounds x20 (shelf) [chip] | 10, 15; 10 of "
-				+ "rounds, 10 rounds [1 chip]; shown wrong: 20 rounds (mounted with a plugin and a location) instead "
-				+ "of 10 rounds (mounted with a plugin and a location)"
+				+ "rounds, 10 rounds [1 chip]"
 			},
 			{ "mounted | Grenade Launchers", "2 of Minigrenade: Gas, 6 Minigrenade: Gas" },
 			{
@@ -98,8 +92,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"carried | back on the shelf",
 				"4 of rounds, 20 rounds, 20 other -> offers rounds x20 (shelf), other x20 | 10; 10 of other, 24 "
-				+ "rounds, 10 other; shown wrong: 20 rounds (carried back on the shelf) instead of 24 rounds (carried "
-				+ "back on the shelf)"
+				+ "rounds, 10 other"
 			},
 			{ "carried | back to nowhere", "4 of unknown, 20 rounds -> 10 of rounds, 10 rounds" },
 			{
@@ -135,11 +128,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "carried | loose, as many as needed", "0, 10 rounds -> 10 of rounds, 0 rounds" },
 			{ "carried | loose, fewer", "0, 4 rounds -> 4 of rounds, 0 rounds" },
 			{ "carried | loose, more than needed", "0, 30 rounds -> 10 of rounds, 20 rounds" },
-			{
-				"carried | loose, on the shelf",
-				"0, 30 rounds -> 10 of rounds, 20 rounds; shown wrong: 30 rounds (carried loose, on the shelf) "
-				+ "instead of 20 rounds (carried loose, on the shelf)"
-			},
+			{ "carried | loose, on the shelf", "0, 30 rounds -> 10 of rounds, 20 rounds" },
 			{
 				"carried | messages",
 				"1x You do not have any carried in a box in a pack Ammunition remaining!, 1x You do not have any "
@@ -155,8 +144,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"carried | with a plugin and a location",
 				"0, 20 rounds [1 chip], 1 pack [20 rounds] -> offers rounds x20 (shelf) [chip], rounds x20 (pack @ "
-				+ "shelf) | 10, 15; 10 of rounds, 10 rounds [1 chip]; shown wrong: 20 rounds (carried with a plugin "
-				+ "and a location) instead of 10 rounds (carried with a plugin and a location)"
+				+ "shelf) | 10, 15; 10 of rounds, 10 rounds [1 chip]"
 			},
 			{
 				"carried | Grenade Launchers",

@@ -30,6 +30,8 @@ namespace Chummer
 		private readonly GearPicker _objGearPicker;
 		private readonly EquipmentSeller _objSeller;
 		private readonly EquipmentMover _objMover;
+		private readonly AmmoPanel _objAmmoPanel;
+		private readonly AmmoPanel _objVehicleAmmoPanel;
 		private readonly NuyenUndo _objNuyenUndo;
 		private readonly PrintWindow _objPrintWindow;
 		private bool _blnSkipRefresh = false;
@@ -69,6 +71,12 @@ namespace Chummer
 			_objWeaponTree = new FormWeaponTree(treWeapons, new WeaponMenus(cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear));
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
 			_objGearPicker = new GearPicker(this, _objCharacter, _objFunctions, _objAdder, treGear, cmsGear, _objWeaponTree, ShowChange);
+			WeaponLoader objLoader = new WeaponLoader(_objCharacter);
+			_objAmmoPanel = new AmmoPanel(this, objLoader, new[] { cmsAmmoSingleShot, cmsAmmoShortBurst, cmsAmmoLongBurst, cmsAmmoFullBurst, cmsAmmoSuppressiveFire },
+				objReload => ShowReload(objReload, treGear), ShowWeaponChange);
+			_objVehicleAmmoPanel = new AmmoPanel(this, objLoader,
+				new[] { cmsVehicleAmmoSingleShot, cmsVehicleAmmoShortBurst, cmsVehicleAmmoLongBurst, cmsVehicleAmmoFullBurst, cmsVehicleAmmoSuppressiveFire },
+				objReload => ShowReload(objReload, treVehicles), ShowVehicleChange);
 			CreateExpenseCharts();
 
 			// Add EventHandlers for the MAG and RES enabled events and tab enabled events.
@@ -4471,6 +4479,14 @@ namespace Chummer
 			return _objFunctions.FindVehicleWeapon(Convert.ToString(treVehicles.SelectedNode?.Tag), _objCharacter.Vehicles, out objVehicle);
 		}
 
+		private void ShowReload(WeaponReload objReload, TreeView treItems)
+		{
+			foreach (Gear objGear in objReload.Changed)
+				_objFunctions.FindNode(objGear.InternalId, treItems).Text = objGear.DisplayName;
+			if (objReload.LeftOver != null)
+				_objFunctions.CreateGearTreeNode(objReload.LeftOver, treGear.Nodes[0], cmsGear);
+		}
+
 		private void ShowWeaponChange()
 		{
 			ShowChange();
@@ -6855,314 +6871,52 @@ namespace Chummer
 
 		private void cmsAmmoSingleShot_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedWeapon();
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				objWeapon.AmmoRemaining -= 1;
-				lblWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.SingleShot);
 		}
 
 		private void cmsAmmoShortBurst_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedWeapon();
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				if (objWeapon.AmmoRemaining >= 3)
-				{
-					objWeapon.AmmoRemaining -= 3;
-				}
-				else
-				{
-					if (objWeapon.AmmoRemaining == 1)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoSingleShot"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-					else
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoShortBurstShort"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-				}
-				lblWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.ShortBurst);
 		}
 
 		private void cmsAmmoLongBurst_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedWeapon();
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				if (objWeapon.AmmoRemaining >= 6)
-				{
-					objWeapon.AmmoRemaining -= 6;
-				}
-				else
-				{
-					if (objWeapon.AmmoRemaining == 1)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoSingleShot"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-					else if (objWeapon.AmmoRemaining > 3)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoLongBurstShort"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-					else if (objWeapon.AmmoRemaining == 3)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoShortBurst"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-					else
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoShortBurstShort"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-				}
-				lblWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.LongBurst);
 		}
 
 		private void cmsAmmoFullBurst_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedWeapon();
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				if (objWeapon.AmmoRemaining >= objWeapon.FullBurst)
-				{
-					objWeapon.AmmoRemaining -= objWeapon.FullBurst;
-				}
-				else
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoFullBurst"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-				lblWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.FullBurst);
 		}
 
 		private void cmsAmmoSuppressiveFire_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedWeapon();
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				if (objWeapon.AmmoRemaining >= objWeapon.Suppressive)
-				{
-					objWeapon.AmmoRemaining -= objWeapon.Suppressive;
-				}
-				else
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoSuppressiveFire"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-				lblWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.SuppressiveFire);
 		}
 
 		private void cmsVehicleAmmoSingleShot_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedVehicleWeapon(out _);
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				objWeapon.AmmoRemaining -= 1;
-				lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.SingleShot);
 		}
 
 		private void cmsVehicleAmmoShortBurst_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedVehicleWeapon(out _);
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				if (objWeapon.AmmoRemaining >= 3)
-				{
-					objWeapon.AmmoRemaining -= 3;
-				}
-				else
-				{
-					if (objWeapon.AmmoRemaining == 1)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoSingleShot"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-					else
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoShortBurstShort"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-				}
-				lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.ShortBurst);
 		}
 
 		private void cmsVehicleAmmoLongBurst_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedVehicleWeapon(out _);
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				if (objWeapon.AmmoRemaining >= 6)
-				{
-					objWeapon.AmmoRemaining -= 6;
-				}
-				else
-				{
-					if (objWeapon.AmmoRemaining == 1)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoSingleShot"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-					else if (objWeapon.AmmoRemaining > 3)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoLongBurstShort"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-					else if (objWeapon.AmmoRemaining == 3)
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoShortBurst"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-					else
-					{
-						if (MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoShortBurstShort"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
-							objWeapon.AmmoRemaining = 0;
-					}
-				}
-				lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.LongBurst);
 		}
 
 		private void cmsVehicleAmmoFullBurst_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedVehicleWeapon(out _);
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				if (objWeapon.AmmoRemaining >= objWeapon.FullBurst)
-				{
-					objWeapon.AmmoRemaining -= objWeapon.FullBurst;
-				}
-				else
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoFullBurst"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-				lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.FullBurst);
 		}
 
 		private void cmsVehicleAmmoSuppressiveFire_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedVehicleWeapon(out _);
-
-			if (objWeapon.AmmoRemaining == 0)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmo"), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-			else
-			{
-				if (objWeapon.AmmoRemaining >= objWeapon.Suppressive)
-				{
-					objWeapon.AmmoRemaining -= objWeapon.Suppressive;
-				}
-				else
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughAmmoSuppressiveFire"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				}
-				lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.SuppressiveFire);
 		}
 
 		private void tsCyberwareSell_Click(object sender, EventArgs e)
@@ -9371,315 +9125,12 @@ namespace Chummer
 
 		private void cmdFireWeapon_Click(object sender, EventArgs e)
 		{
-			// "Click" the first menu item available.
-			if (cmsAmmoSingleShot.Enabled)
-				cmsAmmoSingleShot_Click(sender, e);
-			else
-			{
-				if (cmsAmmoShortBurst.Enabled)
-					cmsAmmoShortBurst_Click(sender, e);
-				else
-					cmsAmmoLongBurst_Click(sender, e);
-			}
+			_objAmmoPanel.Fire(SelectedWeapon());
 		}
 
 		private void cmdReloadWeapon_Click(object sender, EventArgs e)
 		{
-			List<Gear> lstAmmo = new List<Gear>();
-			List<string> lstCount = new List<string>();
-			bool blnExternalSource = false;
-
-			Gear objExternalSource = new Gear(_objCharacter);
-			objExternalSource.Name = "External Source";
-
-			Weapon objWeapon = SelectedWeapon();
-
-			// Determine which loading methods are available to the Weapon.
-			if (objWeapon.CalculatedAmmo(true).Contains(" or ") || objWeapon.CalculatedAmmo(true).Contains("x") || objWeapon.CalculatedAmmo(true).Contains("Special") || objWeapon.CalculatedAmmo(true).Contains("+"))
-			{
-				string strWeaponAmmo = objWeapon.CalculatedAmmo(true).ToLower();
-				if (strWeaponAmmo.Contains("external"))
-					blnExternalSource = true;
-				// Get rid of external source, special, or belt, and + energy.
-				strWeaponAmmo = strWeaponAmmo.Replace("external source", "100");
-				strWeaponAmmo = strWeaponAmmo.Replace("external", "100");
-				strWeaponAmmo = strWeaponAmmo.Replace("special", "100");
-				strWeaponAmmo = strWeaponAmmo.Replace(" + energy", "");
-				strWeaponAmmo = strWeaponAmmo.Replace(" or belt", " or 250(belt)");
-
-				string[] strSplit = new string[] { " or " };
-				string[] strAmmos = strWeaponAmmo.Split(strSplit, StringSplitOptions.RemoveEmptyEntries);
-
-				foreach (string strAmmo in strAmmos)
-				{
-					string strThisAmmo = strAmmo;
-					if (strThisAmmo.StartsWith("2x") || strThisAmmo.StartsWith("3x") || strThisAmmo.StartsWith("4x"))
-						strThisAmmo = strThisAmmo.Substring(2, strThisAmmo.Length - 2);
-					if (strThisAmmo.EndsWith("x2") || strThisAmmo.EndsWith("x3") || strThisAmmo.EndsWith("x4"))
-						strThisAmmo = strThisAmmo.Substring(0, strThisAmmo.Length - 2);
-
-					if (strThisAmmo.Contains("("))
-						strThisAmmo = strThisAmmo.Substring(0, strThisAmmo.IndexOf("("));
-
-					lstCount.Add(strThisAmmo);
-				}
-			}
-			else
-			{
-				// Nothing weird in the ammo string, so just use the number given.
-				string strAmmo = objWeapon.CalculatedAmmo(true);
-				if (strAmmo.Contains("("))
-					strAmmo = strAmmo.Substring(0, strAmmo.IndexOf("("));
-				lstCount.Add(strAmmo == "belt" ? "250" : strAmmo);
-			}
-
-			// Find all of the Ammo for the current Weapon that the character is carrying.
-			if (objWeapon.AmmoCategory != "Grenade Launchers" && objWeapon.AmmoCategory != "Missile Launchers" && objWeapon.AmmoCategory != "Mortar Launchers")
-			{
-				// This is a standard Weapon, so consume traditional Ammunition.
-				foreach (Gear objAmmo in _objCharacter.Gear)
-				{
-					if (objAmmo.Quantity > 0)
-					{
-						if (objAmmo.Category == "Ammunition" && objAmmo.Extra == objWeapon.AmmoCategory)
-							lstAmmo.Add(objAmmo);
-					}
-					foreach (Gear objChild in objAmmo.Children)
-					{
-						if (objChild.Quantity > 0)
-						{
-							if (objChild.Category == "Ammunition" && objChild.Extra == objWeapon.AmmoCategory)
-								lstAmmo.Add(objChild);
-						}
-					}
-				}
-			}
-			else
-			{
-				if (objWeapon.AmmoCategory == "Grenade Launchers")
-				{
-					// Grenade Launchers can only use Grenades.
-					foreach (Gear objAmmo in _objCharacter.Gear)
-					{
-						if (objAmmo.Quantity > 0)
-						{
-							if (objAmmo.Category == "Ammunition" && objAmmo.Name.StartsWith("Minigrenade:"))
-								lstAmmo.Add(objAmmo);
-						}
-						foreach (Gear objChild in objAmmo.Children)
-						{
-							if (objChild.Quantity > 0)
-							{
-								if (objChild.Category == "Ammunition" && objChild.Name.StartsWith("Minigrenade:"))
-									lstAmmo.Add(objChild);
-							}
-						}
-					}
-				}
-				if (objWeapon.AmmoCategory == "Missile Launchers")
-				{
-					// Missile Launchers can only use Missiles and Rockets.
-					foreach (Gear objAmmo in _objCharacter.Gear)
-					{
-						if (objAmmo.Quantity > 0)
-						{
-							if (objAmmo.Category == "Ammunition" && (objAmmo.Name.StartsWith("Missile:") || objAmmo.Name.StartsWith("Rocket:")))
-								lstAmmo.Add(objAmmo);
-						}
-						foreach (Gear objChild in objAmmo.Children)
-						{
-							if (objChild.Quantity > 0)
-							{
-								if (objChild.Category == "Ammunition" && (objChild.Name.StartsWith("Missile:") || objChild.Name.StartsWith("Rocket:")))
-									lstAmmo.Add(objChild);
-							}
-						}
-					}
-				}
-				if (objWeapon.AmmoCategory == "Mortar Launchers")
-				{
-					// Mortar Launchers can only use Mortars.
-					foreach (Gear objAmmo in _objCharacter.Gear)
-					{
-						if (objAmmo.Quantity > 0)
-						{
-							if (objAmmo.Category == "Ammunition" && objAmmo.Name.StartsWith("Mortar Round:"))
-								lstAmmo.Add(objAmmo);
-						}
-						foreach (Gear objChild in objAmmo.Children)
-						{
-							if (objChild.Quantity > 0)
-							{
-								if (objChild.Category == "Ammunition" && objChild.Name.StartsWith("Mortar Round:"))
-									lstAmmo.Add(objChild);
-							}
-						}
-					}
-				}
-			}
-
-			// If the Weapon is allowed to use an External Source, put in an External Source item.
-			if (blnExternalSource)
-				lstAmmo.Add(objExternalSource);
-
-			// Make sure the character has some form of Ammunition for this Weapon.
-			if (lstAmmo.Count == 0 && objWeapon.RequireAmmo)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmoType").Replace("{0}", objWeapon.DisplayAmmoCategory), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-
-			if (!objWeapon.RequireAmmo)
-			{
-				// If the Weapon does not require Ammo, clear the Ammo list and just use External Source.
-				lstAmmo.Clear();
-				lstAmmo.Add(objExternalSource);
-			}
-
-			// Show the Ammunition Selection window.
-			frmReload frmReloadWeapon = new frmReload();
-			frmReloadWeapon.Ammo = lstAmmo;
-			frmReloadWeapon.Count = lstCount;
-			frmReloadWeapon.ShowDialog(this);
-
-			if (frmReloadWeapon.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Return any unspent rounds to the Ammo.
-			if (objWeapon.AmmoRemaining > 0)
-			{
-				bool blnBreak = false;
-				foreach (Gear objAmmo in _objCharacter.Gear)
-				{
-					if (objAmmo.InternalId == objWeapon.AmmoLoaded)
-					{
-						objAmmo.Quantity += objWeapon.AmmoRemaining;
-
-						// Refresh the Gear tree.
-						foreach (TreeNode objNode in treGear.Nodes[0].Nodes)
-						{
-							if (objAmmo.InternalId == objNode.Tag.ToString())
-							{
-								objNode.Text = objAmmo.DisplayName;
-								break;
-							}
-						}
-
-						break;
-					}
-					foreach (Gear objChild in objAmmo.Children)
-					{
-						if (objChild.InternalId == objWeapon.AmmoLoaded)
-						{
-							// If this is a plugin for a Spare Clip, move any extra rounds to the character instead of messing with the Clip amount.
-							if (objChild.Parent.Name.StartsWith("Spare Clip"))
-							{
-								Gear objNewGear = objChild.Copy();
-								objNewGear.Quantity = objWeapon.AmmoRemaining;
-								_objCharacter.Gear.Add(objNewGear);
-								_objFunctions.CreateGearTreeNode(objNewGear, treGear.Nodes[0], cmsGear);
-								blnBreak = true;
-								break;
-							}
-							else
-								objChild.Quantity += objWeapon.AmmoRemaining;
-
-							// Refresh the Gear tree.
-							foreach (TreeNode objNode in treGear.Nodes[0].Nodes)
-							{
-								foreach (TreeNode objChildNode in objNode.Nodes)
-								{
-									if (objChild.InternalId == objChildNode.Tag.ToString())
-									{
-										objChildNode.Text = objChild.DisplayName;
-										break;
-									}
-								}
-							}
-							break;
-						}
-					}
-					if (blnBreak)
-						break;
-				}
-			}
-
-			Gear objSelectedAmmo = new Gear(_objCharacter);
-			int intQty = frmReloadWeapon.SelectedCount;
-			// If an External Source is not being used, consume ammo.
-			if (frmReloadWeapon.SelectedAmmo != objExternalSource.InternalId)
-			{
-				foreach (Gear objGear in _objCharacter.Gear)
-				{
-					if (objGear.InternalId == frmReloadWeapon.SelectedAmmo)
-					{
-						objSelectedAmmo = objGear;
-						break;
-					}
-					foreach (Gear objChild in objGear.Children)
-					{
-						if (objChild.InternalId == frmReloadWeapon.SelectedAmmo)
-						{
-							objSelectedAmmo = objChild;
-							break;
-						}
-					}
-				}
-
-				if (objSelectedAmmo.Quantity == intQty && objSelectedAmmo.Parent != null)
-				{
-					// If the Ammo is coming from a Spare Clip, reduce the container quantity instead of the plugin quantity.
-					if (objSelectedAmmo.Parent.Name.StartsWith("Spare Clip"))
-					{
-						if (objSelectedAmmo.Parent.Quantity > 0)
-							objSelectedAmmo.Parent.Quantity--;
-						TreeNode objNode = _objFunctions.FindNode(objSelectedAmmo.Parent.InternalId, treGear);
-						objNode.Text = objSelectedAmmo.Parent.DisplayName;
-					}
-				}
-				else
-				{
-					// Deduct the ammo qty from the ammo. If there isn't enough remaining, use whatever is left.
-					if (objSelectedAmmo.Quantity > intQty)
-						objSelectedAmmo.Quantity -= intQty;
-					else
-					{
-						intQty = objSelectedAmmo.Quantity;
-						objSelectedAmmo.Quantity = 0;
-					}
-				}
-				
-				// Refresh the Gear tree.
-				foreach (TreeNode objNode in treGear.Nodes[0].Nodes)
-				{
-					if (objSelectedAmmo.InternalId == objNode.Tag.ToString())
-					{
-						objNode.Text = objSelectedAmmo.DisplayName;
-						break;
-					}
-					foreach (TreeNode objChildNode in objNode.Nodes)
-					{
-						if (objSelectedAmmo.InternalId == objChildNode.Tag.ToString())
-						{
-							objChildNode.Text = objSelectedAmmo.DisplayName;
-							break;
-						}
-					}
-				}
-			}
-			else
-			{
-				objSelectedAmmo = objExternalSource;
-			}
-
-			objWeapon.AmmoRemaining = intQty;
-			objWeapon.AmmoLoaded = objSelectedAmmo.InternalId;
-			lblWeaponAmmoRemaining.Text = intQty.ToString();
-
-			RefreshSelectedWeapon();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objAmmoPanel.Reload(SelectedWeapon(), null);
 		}
 
 		private void chkWeaponAccessoryInstalled_CheckedChanged(object sender, EventArgs e)
@@ -10162,230 +9613,13 @@ namespace Chummer
 
 		private void cmdFireVehicleWeapon_Click(object sender, EventArgs e)
 		{
-			// "Click" the first menu item available.
-			if (cmsVehicleAmmoSingleShot.Enabled)
-				cmsVehicleAmmoSingleShot_Click(sender, e);
-			else
-			{
-				if (cmsVehicleAmmoShortBurst.Enabled)
-					cmsVehicleAmmoShortBurst_Click(sender, e);
-				else
-					cmsVehicleAmmoLongBurst_Click(sender, e);
-			}
+			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _));
 		}
 
 		private void cmdReloadVehicleWeapon_Click(object sender, EventArgs e)
 		{
-			List<Gear> lstAmmo = new List<Gear>();
-			List<string> lstCount = new List<string>();
-			bool blnExternalSource = false;
-
-			Gear objExternalSource = new Gear(_objCharacter);
-			objExternalSource.Name = "External Source";
-
 			Weapon objWeapon = SelectedVehicleWeapon(out Vehicle objVehicle);
-
-			// Determine which loading methods are available to the Weapon.
-			if (objWeapon.CalculatedAmmo(true).Contains(" or ") || objWeapon.CalculatedAmmo(true).Contains("x") || objWeapon.CalculatedAmmo(true).Contains("Special") || objWeapon.CalculatedAmmo(true).Contains("+"))
-			{
-				string strWeaponAmmo = objWeapon.CalculatedAmmo(true).ToLower();
-				if (strWeaponAmmo.Contains("external"))
-					blnExternalSource = true;
-				// Get rid of external source, special, or belt, and + energy.
-				strWeaponAmmo = strWeaponAmmo.Replace("external source", "100");
-				strWeaponAmmo = strWeaponAmmo.Replace("external", "100");
-				strWeaponAmmo = strWeaponAmmo.Replace("special", "100");
-				strWeaponAmmo = strWeaponAmmo.Replace(" + energy", "");
-				strWeaponAmmo = strWeaponAmmo.Replace(" or belt", "");
-
-				string[] strSplit = new string[] { " or " };
-				string[] strAmmos = strWeaponAmmo.Split(strSplit, StringSplitOptions.RemoveEmptyEntries);
-
-				foreach (string strAmmo in strAmmos)
-				{
-					string strThisAmmo = strAmmo;
-					if (strThisAmmo.StartsWith("2x") || strThisAmmo.StartsWith("3x") || strThisAmmo.StartsWith("4x"))
-						strThisAmmo = strThisAmmo.Substring(2, strThisAmmo.Length - 2);
-					if (strThisAmmo.EndsWith("x2") || strThisAmmo.EndsWith("x3") || strThisAmmo.EndsWith("x4"))
-						strThisAmmo = strThisAmmo.Substring(0, strThisAmmo.Length - 2);
-
-					if (strThisAmmo.Contains("("))
-						strThisAmmo = strThisAmmo.Substring(0, strThisAmmo.IndexOf("("));
-
-					lstCount.Add(strThisAmmo);
-				}
-			}
-			else
-			{
-				// Nothing weird in the ammo string, so just use the number given.
-				string strAmmo = objWeapon.CalculatedAmmo(true);
-				if (strAmmo.Contains("("))
-					strAmmo = strAmmo.Substring(0, strAmmo.IndexOf("("));
-				lstCount.Add(strAmmo == "belt" ? "250" : strAmmo);
-			}
-
-			// Find all of the Ammo for the current Weapon that the character is carrying.
-			if (objWeapon.AmmoCategory != "Grenade Launchers" && objWeapon.AmmoCategory != "Missile Launchers" && objWeapon.AmmoCategory != "Mortar Launchers")
-			{
-				// This is a standard Weapon, so consume traditional Ammunition.
-				foreach (Gear objAmmo in objVehicle.Gear)
-				{
-					if (objAmmo.Quantity > 0)
-					{
-						if (objAmmo.Category == "Ammunition" && objAmmo.Extra == objWeapon.AmmoCategory)
-							lstAmmo.Add(objAmmo);
-					}
-				}
-			}
-			else
-			{
-				if (objWeapon.AmmoCategory == "Grenade Launchers")
-				{
-					// Grenade Launchers can only use Grenades.
-					foreach (Gear objAmmo in objVehicle.Gear)
-					{
-						if (objAmmo.Quantity > 0)
-						{
-							if (objAmmo.Category == "Ammunition" && objAmmo.Name.StartsWith("Minigrenade:"))
-								lstAmmo.Add(objAmmo);
-						}
-					}
-				}
-				if (objWeapon.AmmoCategory == "Missile Launchers")
-				{
-					// Missile Launchers can only use Missiles and Rockets.
-					foreach (Gear objAmmo in objVehicle.Gear)
-					{
-						if (objAmmo.Quantity > 0)
-						{
-							if (objAmmo.Category == "Ammunition" && (objAmmo.Name.StartsWith("Missile:") || objAmmo.Name.StartsWith("Rocket:")))
-								lstAmmo.Add(objAmmo);
-						}
-					}
-				}
-				if (objWeapon.AmmoCategory == "Mortar Launchers")
-				{
-					// Mortar Launchers can only use Mortars.
-					foreach (Gear objAmmo in objVehicle.Gear)
-					{
-						if (objAmmo.Quantity > 0)
-						{
-							if (objAmmo.Category == "Ammunition" && objAmmo.Name.StartsWith("Mortar Round:"))
-								lstAmmo.Add(objAmmo);
-						}
-					}
-				}
-			}
-
-			// If the Weapon is allowed to use an External Source, put in an External Source item.
-			if (blnExternalSource)
-				lstAmmo.Add(objExternalSource);
-
-			// Make sure the character has some form of Ammunition for this Weapon.
-			if (lstAmmo.Count == 0 && objWeapon.RequireAmmo)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_OutOfAmmoType").Replace("{0}", objWeapon.DisplayAmmoCategory), LanguageManager.Instance.GetString("MessageTitle_OutOfAmmo"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				return;
-			}
-
-			if (!objWeapon.RequireAmmo)
-			{
-				// If the Weapon does not require Ammo, clear the Ammo list and just use External Source.
-				lstAmmo.Clear();
-				lstAmmo.Add(objExternalSource);
-			}
-
-			// Show the Ammunition Selection window.
-			frmReload frmReloadWeapon = new frmReload();
-			frmReloadWeapon.Ammo = lstAmmo;
-			frmReloadWeapon.Count = lstCount;
-			frmReloadWeapon.ShowDialog(this);
-
-			if (frmReloadWeapon.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Return any unspent rounds to the Ammo.
-			if (objWeapon.AmmoRemaining > 0)
-			{
-				foreach (Gear objAmmo in objVehicle.Gear)
-				{
-					if (objAmmo.InternalId == objWeapon.AmmoLoaded)
-					{
-						objAmmo.Quantity += objWeapon.AmmoRemaining;
-
-						// Refresh the Vehicle tree.
-						foreach (TreeNode objVehicleNode in treVehicles.Nodes[0].Nodes)
-						{
-							if (objVehicle.InternalId == objVehicleNode.Tag.ToString())
-							{
-								foreach (TreeNode objNode in objVehicleNode.Nodes)
-								{
-									if (objAmmo.InternalId == objNode.Tag.ToString())
-									{
-										objNode.Text = objAmmo.DisplayName;
-										break;
-									}
-								}
-							}
-						}
-
-						break;
-					}
-				}
-			}
-
-			Gear objSelectedAmmo = new Gear(_objCharacter);
-			int intQty = frmReloadWeapon.SelectedCount;
-			// If an External Source is not being used, consume ammo.
-			if (frmReloadWeapon.SelectedAmmo != objExternalSource.InternalId)
-			{
-				foreach (Gear objGear in objVehicle.Gear)
-				{
-					if (objGear.InternalId == frmReloadWeapon.SelectedAmmo)
-					{
-						objSelectedAmmo = objGear;
-						break;
-					}
-				}
-
-				// Deduct the ammo qty from the ammo. If there isn't enough remaining, use whatever is left.
-				if (objSelectedAmmo.Quantity > intQty)
-					objSelectedAmmo.Quantity -= intQty;
-				else
-				{
-					intQty = objSelectedAmmo.Quantity;
-					objSelectedAmmo.Quantity = 0;
-				}
-
-				// Refresh the Vehicle tree.
-				foreach (TreeNode objVehicleNode in treVehicles.Nodes[0].Nodes)
-				{
-					if (objVehicle.InternalId == objVehicleNode.Tag.ToString())
-					{
-						foreach (TreeNode objNode in objVehicleNode.Nodes)
-						{
-							if (objSelectedAmmo.InternalId == objNode.Tag.ToString())
-							{
-								objNode.Text = objSelectedAmmo.DisplayName;
-								break;
-							}
-						}
-					}
-				}
-			}
-			else
-			{
-				objSelectedAmmo = objExternalSource;
-			}
-
-			objWeapon.AmmoRemaining = intQty;
-			objWeapon.AmmoLoaded = objSelectedAmmo.InternalId;
-			lblVehicleWeaponAmmoRemaining.Text = intQty.ToString();
-			
-			RefreshSelectedVehicle();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objVehicleAmmoPanel.Reload(objWeapon, objVehicle);
 		}
 
 		private void chkVehicleWeaponAccessoryInstalled_CheckedChanged(object sender, EventArgs e)

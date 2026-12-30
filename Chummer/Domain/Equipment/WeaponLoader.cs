@@ -1,0 +1,142 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace Chummer
+{
+	/// <summary>
+	/// Loads Weapons with the ammunition of the character or of the Vehicle that has the Weapon.
+	/// </summary>
+	public sealed class WeaponLoader
+	{
+		private const int BeltRounds = 250;
+		private const int OtherSourceRounds = 100;
+		private readonly Character _objCharacter;
+		private readonly Gear _objExternalSource;
+
+		public WeaponLoader(Character objCharacter)
+		{
+			_objCharacter = objCharacter;
+			_objExternalSource = new Gear(objCharacter) { Name = "External Source" };
+		}
+
+		/// <summary>
+		/// How many rounds go into the Weapon, one number for each way to load it.
+		/// </summary>
+		public static IReadOnlyList<int> SizesFor(Weapon objWeapon, Vehicle objVehicle)
+		{
+			string strAmmo = objWeapon.CalculatedAmmo(true).ToLower();
+			// A Vehicle does not offer the belt next to a clip.
+			if (objVehicle != null)
+				strAmmo = strAmmo.Replace(" or belt", "");
+			return Regex.Split(strAmmo, " or ").Select(RoundsIn).ToList();
+		}
+
+		// Such as 10(c), 2x10(c), 10(c)x2, 10(m)/15(c), belt, special or external source.
+		private static int RoundsIn(string strSize)
+		{
+			if (strSize == "belt")
+				return BeltRounds;
+			Match objNumber = Regex.Match(strSize, @"^(?:\dx)?(\d+)");
+			return objNumber.Success ? Convert.ToInt32(objNumber.Groups[1].Value) : OtherSourceRounds;
+		}
+
+		/// <summary>
+		/// What the Weapon can be loaded with, empty if there is nothing for it.
+		/// </summary>
+		/// <param name="objVehicle">Vehicle that has the Weapon, null if the character carries it.</param>
+		public IReadOnlyList<Gear> AmmunitionFor(Weapon objWeapon, Vehicle objVehicle)
+		{
+			if (!objWeapon.RequireAmmo)
+				return new[] { _objExternalSource };
+
+			List<Gear> lstAmmo = Within(objVehicle).Where(objGear => objGear.Quantity > 0 && Fits(objGear, objWeapon)).ToList();
+			if (objWeapon.CalculatedAmmo(true).ToLower().Contains("external"))
+				lstAmmo.Add(_objExternalSource);
+			return lstAmmo;
+		}
+
+		private static bool Fits(Gear objGear, Weapon objWeapon)
+		{
+			return objGear.Category == "Ammunition" && IsMadeFor(objGear, objWeapon.AmmoCategory);
+		}
+
+		private static bool IsMadeFor(Gear objAmmo, string strCategory)
+		{
+			switch (strCategory)
+			{
+				case "Grenade Launchers":
+					return objAmmo.Name.StartsWith("Minigrenade:");
+				case "Missile Launchers":
+					return objAmmo.Name.StartsWith("Missile:") || objAmmo.Name.StartsWith("Rocket:");
+				case "Mortar Launchers":
+					return objAmmo.Name.StartsWith("Mortar Round:");
+				default:
+					return objAmmo.Extra == strCategory;
+			}
+		}
+
+		// The character has ammunition in other Gear at hand as well.
+		private IEnumerable<Gear> Within(Vehicle objVehicle)
+		{
+			return objVehicle != null ? objVehicle.Gear : _objCharacter.Gear.SelectMany(objGear => objGear.Children.Prepend(objGear));
+		}
+
+		/// <summary>
+		/// Load the Weapon and put the rounds back that were in it.
+		/// </summary>
+		/// <param name="objVehicle">Vehicle that has the Weapon, null if the character carries it.</param>
+		/// <param name="objAmmo">One of the entries of AmmunitionFor.</param>
+		/// <param name="intRounds">One of the entries of SizesFor. If there are fewer rounds, all of them are used.</param>
+		public WeaponReload Load(Weapon objWeapon, Vehicle objVehicle, Gear objAmmo, int intRounds)
+		{
+			List<Gear> lstChanged = new List<Gear>();
+			Gear objLeftOver = null;
+			Gear objLoaded = Within(objVehicle).FirstOrDefault(objGear => objGear.InternalId == objWeapon.AmmoLoaded);
+			if (objLoaded != null && objWeapon.AmmoRemaining > 0)
+			{
+				// The quantity in a clip counts for each clip, so the rounds cannot go back into it.
+				if (IsInClip(objLoaded))
+				{
+					objLeftOver = objLoaded.Copy();
+					objLeftOver.Quantity = objWeapon.AmmoRemaining;
+					_objCharacter.Gear.Add(objLeftOver);
+				}
+				else
+				{
+					objLoaded.Quantity += objWeapon.AmmoRemaining;
+					lstChanged.Add(objLoaded);
+				}
+			}
+
+			objWeapon.AmmoRemaining = objAmmo == _objExternalSource ? intRounds : Take(objAmmo, intRounds, lstChanged);
+			objWeapon.AmmoLoaded = objAmmo.InternalId;
+			return new WeaponReload(lstChanged, objLeftOver);
+		}
+
+		private static int Take(Gear objAmmo, int intRounds, ICollection<Gear> lstChanged)
+		{
+			if (objAmmo.Quantity == intRounds && objAmmo.Parent != null)
+			{
+				// A full clip is used up as a whole.
+				if (IsInClip(objAmmo) && objAmmo.Parent.Quantity > 0)
+				{
+					objAmmo.Parent.Quantity--;
+					lstChanged.Add(objAmmo.Parent);
+				}
+				return intRounds;
+			}
+
+			int intTaken = Math.Min(objAmmo.Quantity, intRounds);
+			objAmmo.Quantity -= intTaken;
+			lstChanged.Add(objAmmo);
+			return intTaken;
+		}
+
+		private static bool IsInClip(Gear objAmmo)
+		{
+			return objAmmo.Parent != null && objAmmo.Parent.Name.StartsWith("Spare Clip");
+		}
+	}
+}
