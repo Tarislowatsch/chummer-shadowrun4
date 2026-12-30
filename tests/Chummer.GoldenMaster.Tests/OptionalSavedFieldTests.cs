@@ -190,13 +190,33 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(Id, Reloaded("Lifestyle", ("guid", Id))["guid"].InnerText);
 		}
 
-		[Fact]
-		public void ALifestyleKeepsItsQualities()
+		[Theory]
+		[InlineData("Armor", "bonus")]
+		[InlineData("ArmorMod", "bonus")]
+		[InlineData("Cyberware", "allowgear")]
+		[InlineData("Gear", "weaponbonus")]
+		[InlineData("Lifestyle", "qualities")]
+		[InlineData("VehicleMod", "bonus")]
+		[InlineData("WeaponAccessory", "allowgear")]
+		public void AFieldWithElementsKeepsThem(string type, string field)
 		{
-			XmlNode saved = ProbeObjects.Saved(NewItem("Lifestyle").Save).DocumentElement;
-			saved["qualities"].InnerXml = "<quality>First</quality><quality>Second</quality>";
+			const string Elements = "<quality>First</quality><quality>Second</quality>";
+			XmlNode saved = Reloaded(type);
+			ProbeObjects.SetField(saved, field, "");
+			saved[field].InnerXml = Elements;
 
-			Assert.Equal(saved["qualities"].InnerXml, Resaved("Lifestyle", saved)["qualities"].InnerXml);
+			Assert.Equal(Elements, Resaved(type, saved)[field].InnerXml);
+		}
+
+		[Fact]
+		public void ADiscountThatIsSetEndsWithTheCreation()
+		{
+			Character character = new Character();
+			Gear gear = new Gear(character) { DiscountCost = true };
+			Assert.True(gear.DiscountCost);
+
+			character.Created = true;
+			Assert.False(gear.DiscountCost);
 		}
 
 		[Fact]
