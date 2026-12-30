@@ -34,6 +34,13 @@ namespace Chummer.GoldenMaster.Tests
 			return document;
 		}
 
+		internal static XmlNode Bonus(string content)
+		{
+			XmlDocument document = new XmlDocument();
+			document.LoadXml("<bonus>" + content + "</bonus>");
+			return document.DocumentElement;
+		}
+
 		// Without a value the field is missing.
 		internal static void SetField(XmlNode node, string name, string value)
 		{

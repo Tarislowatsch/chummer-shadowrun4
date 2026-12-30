@@ -428,9 +428,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			private static XmlNode MemoryBonus()
 			{
-				XmlDocument bonus = new XmlDocument();
-				bonus.LoadXml("<bonus><memory>1</memory></bonus>");
-				return bonus.DocumentElement;
+				return ProbeObjects.Bonus("<memory>1</memory>");
 			}
 
 			private Weapon AddWeapon(string name, List<Weapon> holder)
@@ -459,21 +457,24 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Focus(gear).Bonded = true;
 				Character.Foci.Add(new Focus { GearId = gear.InternalId, Rating = 1 });
+				return SameCategory(gear, gear.Category);
+			}
+
+			private Gear SameCategory(Gear gear, string category)
+			{
 				foreach (Gear twin in Character.Gear.Where(other => other.Name == gear.Name))
-					twin.Category = gear.Category;
+					twin.Category = category;
 				return gear;
 			}
 
 			internal Gear BoundStack(Gear gear)
 			{
-				foreach (Gear twin in Character.Gear.Where(other => other.Name == gear.Name))
-					twin.Category = "Stacked Focus";
 				StackedFocus stack = new StackedFocus(Character) { GearId = gear.InternalId, Bonded = true };
 				// The form gives the bonus anew when it lists the foci.
 				stack.Gear.Add(new Gear(Character) { Name = prefix + "inside", Category = "Foci", Bonus = MemoryBonus() });
 				Character.StackedFoci.Add(stack);
 				labels.Add(stack.InternalId, "stack");
-				return gear;
+				return SameCategory(gear, "Stacked Focus");
 			}
 
 			// - another stack of the same, beside it or in the given list

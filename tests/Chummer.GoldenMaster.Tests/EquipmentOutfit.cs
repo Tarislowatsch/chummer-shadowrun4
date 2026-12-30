@@ -125,9 +125,7 @@ namespace Chummer.GoldenMaster.Tests
 		internal static void ImproveSensor(VehicleMod mod, Gear sensor)
 		{
 			sensor.Name = "Vehicle Sensor";
-			XmlDocument bonus = new XmlDocument();
-			bonus.LoadXml("<bonus><improvesensor /></bonus>");
-			mod.Bonus = bonus.DocumentElement;
+			mod.Bonus = ProbeObjects.Bonus("<improvesensor />");
 		}
 
 		internal void Store(string kind)
