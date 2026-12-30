@@ -196,7 +196,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "career | gear, dialog cancelled", "; clean; on " },
 			{
 				"career | gear, first commlink",
-				"carried gear Meta Link, Nuyen 999900, entries 1; dirty; on Meta Link"
+				"carried gear Meta Link active, Nuyen 999900, entries 1; dirty; on Meta Link"
 			},
 			{
 				"career | gear, joins a stack",
