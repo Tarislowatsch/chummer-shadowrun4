@@ -178,7 +178,7 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			});
 
-			PinnedLines.AssertEqual("slot", new[] { "carried, underbarrel, mounted, mounted underbarrel: slot 2, 7 rounds / built in: slot 1, 0 rounds" }, new[] { outcome });
+			PinnedLines.AssertEqual("slot", new[] { "carried, underbarrel, mounted, mounted underbarrel, built in: slot 2, 7 rounds" }, new[] { outcome });
 		}
 
 		// The fire button takes the first mode of the menu.
@@ -208,17 +208,17 @@ namespace Chummer.GoldenMaster.Tests
 
 			PinnedLines.AssertEqual("fire button", new[]
 			{
-				"SA/BF/FA | carried, underbarrel, mounted, mounted underbarrel: uses 1 / built in: uses 0",
-				"BF | carried, underbarrel, mounted, mounted underbarrel: uses 3 / built in: uses 0",
-				"FA | carried, underbarrel: uses 3 / mounted, mounted underbarrel: uses 6 / built in: uses 0",
+				"SA/BF/FA | carried, underbarrel, mounted, mounted underbarrel, built in: uses 1",
+				"BF | carried, underbarrel, mounted, mounted underbarrel, built in: uses 3",
+				"FA | carried, underbarrel: uses 3 / mounted, mounted underbarrel, built in: uses 6",
 			}, outcomes);
 		}
 
 		// The window asks for the category if the given one is not a category of weapons.
 		[Theory]
-		[InlineData(WeaponRack.Carried, "Shotguns")]
-		[InlineData(WeaponRack.Under, "Blades")]
-		public void AmmunitionIsBoughtForTheSelectedWeapon(string place, string category)
+		[InlineData(WeaponRack.Carried)]
+		[InlineData(WeaponRack.Under)]
+		public void AmmunitionIsBoughtForTheSelectedWeapon(string place)
 		{
 			Weapon weapon = null;
 			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
@@ -227,7 +227,7 @@ namespace Chummer.GoldenMaster.Tests
 				WeaponRack.Select(form, place, weapon);
 				FormHost.Click(form, "cmdWeaponBuyAmmo_Click");
 
-				Assert.Equal(category, character.Gear.Single().Extra);
+				Assert.Equal("Shotguns", character.Gear.Single().Extra);
 			}, dialog => EquipmentForm.PickGear(dialog, "Ammunition", "Ammo: Regular Ammo", true)
 				|| FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { }), character =>
 			{

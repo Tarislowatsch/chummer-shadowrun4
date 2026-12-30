@@ -17,112 +17,92 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			{
 				"FullBurst | no",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, 6-6, 7-7, "
-				+ "9-9, 10-0, 11-1, 19-9, 20-10, 21-11 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, "
+				+ "6-6, 7-7, 9-9, 10-0, 11-1, 19-9, 20-10, 21-11"
 			},
 			{
 				"FullBurst | no, messages",
-				"18x Out of Ammunition!, 32x Not enough Ammunition. Cannot fire Full Burst."
+				"5x Out of Ammunition!, 40x Not enough Ammunition. Cannot fire Full Burst."
 			},
 			{
 				"FullBurst | yes",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, 6-6, 7-7, "
-				+ "9-9, 10-0, 11-1, 19-9, 20-10, 21-11 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, "
+				+ "6-6, 7-7, 9-9, 10-0, 11-1, 19-9, 20-10, 21-11"
 			},
 			{
 				"FullBurst | yes, messages",
-				"18x Out of Ammunition!, 32x Not enough Ammunition. Cannot fire Full Burst."
+				"5x Out of Ammunition!, 40x Not enough Ammunition. Cannot fire Full Burst."
 			},
 			{
 				"ShortBurst | no",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-1, 2-2, 3-0, 4-1, 5-2, 6-3, 7-4, "
-				+ "9-6, 10-7, 11-8, 19-16, 20-17, 21-18 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-1, 2-2, 3-0, 4-1, 5-2, "
+				+ "6-3, 7-4, 9-6, 10-7, 11-8, 19-16, 20-17, 21-18"
 			},
 			{
 				"ShortBurst | no, messages",
-				"18x Out of Ammunition!, 4x Only one bullet remaining. Treat as Single Shot?, 4x Not enough "
+				"5x Out of Ammunition!, 5x Only one bullet remaining. Treat as Single Shot?, 5x Not enough "
 				+ "Ammunition. Treat as shortened Short Burst?"
 			},
 			{
 				"ShortBurst | yes",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-0, 2-0, 3-0, 4-1, 5-2, 6-3, 7-4, "
-				+ "9-6, 10-7, 11-8, 19-16, 20-17, 21-18 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-0, 2-0, 3-0, 4-1, 5-2, "
+				+ "6-3, 7-4, 9-6, 10-7, 11-8, 19-16, 20-17, 21-18"
 			},
 			{
 				"ShortBurst | yes, messages",
-				"18x Out of Ammunition!, 4x Only one bullet remaining. Treat as Single Shot?, 4x Not enough "
+				"5x Out of Ammunition!, 5x Only one bullet remaining. Treat as Single Shot?, 5x Not enough "
 				+ "Ammunition. Treat as shortened Short Burst?"
 			},
 			{
 				"SingleShot | no",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-0, 2-1, 3-2, 4-3, 5-4, 6-5, 7-6, "
-				+ "9-8, 10-9, 11-10, 19-18, 20-19, 21-20 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-0, 2-1, 3-2, 4-3, 5-4, "
+				+ "6-5, 7-6, 9-8, 10-9, 11-10, 19-18, 20-19, 21-20"
 			},
-			{ "SingleShot | no, messages", "18x Out of Ammunition!" },
+			{ "SingleShot | no, messages", "5x Out of Ammunition!" },
 			{
 				"SingleShot | yes",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-0, 2-1, 3-2, 4-3, 5-4, 6-5, 7-6, "
-				+ "9-8, 10-9, 11-10, 19-18, 20-19, 21-20 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-0, 2-1, 3-2, 4-3, 5-4, "
+				+ "6-5, 7-6, 9-8, 10-9, 11-10, 19-18, 20-19, 21-20"
 			},
-			{ "SingleShot | yes, messages", "18x Out of Ammunition!" },
+			{ "SingleShot | yes, messages", "5x Out of Ammunition!" },
 			{
 				"SuppressiveFire | no",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, 6-6, 7-7, "
-				+ "9-9, 10-10, 11-11, 19-19, 20-0, 21-1 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, "
+				+ "6-6, 7-7, 9-9, 10-10, 11-11, 19-19, 20-0, 21-1"
 			},
 			{
 				"SuppressiveFire | no, messages",
-				"18x Out of Ammunition!, 44x Not enough Ammunition. Cannot fire Suppressive Fire."
+				"5x Out of Ammunition!, 55x Not enough Ammunition. Cannot fire Suppressive Fire."
 			},
 			{
 				"SuppressiveFire | yes",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, 6-6, 7-7, "
-				+ "9-9, 10-10, 11-11, 19-19, 20-0, 21-1 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, "
+				+ "6-6, 7-7, 9-9, 10-10, 11-11, 19-19, 20-0, 21-1"
 			},
 			{
 				"SuppressiveFire | yes, messages",
-				"18x Out of Ammunition!, 44x Not enough Ammunition. Cannot fire Suppressive Fire."
+				"5x Out of Ammunition!, 55x Not enough Ammunition. Cannot fire Suppressive Fire."
 			},
 			{
 				"LongBurst | no",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, 6-0, 7-1, "
-				+ "9-3, 10-4, 11-5, 19-13, 20-14, 21-15 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-1, 2-2, 3-3, 4-4, 5-5, "
+				+ "6-0, 7-1, 9-3, 10-4, 11-5, 19-13, 20-14, 21-15"
 			},
 			{
 				"LongBurst | no, messages",
-				"18x Out of Ammunition!, 4x Only one bullet remaining. Treat as Single Shot?, 4x Not enough "
-				+ "Ammunition. Treat as shortened Short Burst?, 4x Not enough Ammunition. Treat as Short Burst?, 8x "
+				"5x Out of Ammunition!, 5x Only one bullet remaining. Treat as Single Shot?, 5x Not enough "
+				+ "Ammunition. Treat as shortened Short Burst?, 5x Not enough Ammunition. Treat as Short Burst?, 10x "
 				+ "Not enough Ammunition. Treat as shortened Long Burst?"
 			},
 			{
 				"LongBurst | yes",
-				"carried, underbarrel, mounted, mounted underbarrel: 0-0 clean, 1-0, 2-0, 3-0, 4-0, 5-0, 6-0, 7-1, "
-				+ "9-3, 10-4, 11-5, 19-13, 20-14, 21-15 / built in: 0-0 clean, 1-1 clean, 2-2 clean, 3-3 clean, 4-4 "
-				+ "clean, 5-5 clean, 6-6 clean, 7-7 clean, 9-9 clean, 10-10 clean, 11-11 clean, 19-19 clean, 20-20 "
-				+ "clean, 21-21 clean"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: 0-0 clean, 1-0, 2-0, 3-0, 4-0, 5-0, "
+				+ "6-0, 7-1, 9-3, 10-4, 11-5, 19-13, 20-14, 21-15"
 			},
 			{
 				"LongBurst | yes, messages",
-				"18x Out of Ammunition!, 4x Only one bullet remaining. Treat as Single Shot?, 4x Not enough "
-				+ "Ammunition. Treat as shortened Short Burst?, 4x Not enough Ammunition. Treat as Short Burst?, 8x "
+				"5x Out of Ammunition!, 5x Only one bullet remaining. Treat as Single Shot?, 5x Not enough "
+				+ "Ammunition. Treat as shortened Short Burst?, 5x Not enough Ammunition. Treat as Short Burst?, 10x "
 				+ "Not enough Ammunition. Treat as shortened Long Burst?"
 			},
 		};

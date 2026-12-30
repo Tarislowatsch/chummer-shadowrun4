@@ -4460,6 +4460,17 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
+		// Null if something else is selected.
+		private Weapon SelectedWeapon()
+		{
+			return _objFunctions.FindWeapon(Convert.ToString(treWeapons.SelectedNode?.Tag), _objCharacter.Weapons);
+		}
+
+		private Weapon SelectedVehicleWeapon(out Vehicle objVehicle)
+		{
+			return _objFunctions.FindVehicleWeapon(Convert.ToString(treVehicles.SelectedNode?.Tag), _objCharacter.Vehicles, out objVehicle);
+		}
+
 		private void ShowWeaponChange()
 		{
 			ShowChange();
@@ -6844,27 +6855,7 @@ namespace Chummer
 
 		private void cmsAmmoSingleShot_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-				{
-					objWeapon = objCharacterWeapon;
-					break;
-				}
-				if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-				{
-					foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-					{
-						if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objUnderbarrelWeapon;
-							break;
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedWeapon();
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -6883,27 +6874,7 @@ namespace Chummer
 
 		private void cmsAmmoShortBurst_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-				{
-					objWeapon = objCharacterWeapon;
-					break;
-				}
-				if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-				{
-					foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-					{
-						if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objUnderbarrelWeapon;
-							break;
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedWeapon();
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -6938,27 +6909,7 @@ namespace Chummer
 
 		private void cmsAmmoLongBurst_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-				{
-					objWeapon = objCharacterWeapon;
-					break;
-				}
-				if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-				{
-					foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-					{
-						if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objUnderbarrelWeapon;
-							break;
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedWeapon();
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -7008,27 +6959,7 @@ namespace Chummer
 
 		private void cmsAmmoFullBurst_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-				{
-					objWeapon = objCharacterWeapon;
-					break;
-				}
-				if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-				{
-					foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-					{
-						if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objUnderbarrelWeapon;
-							break;
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedWeapon();
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -7054,27 +6985,7 @@ namespace Chummer
 
 		private void cmsAmmoSuppressiveFire_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-				{
-					objWeapon = objCharacterWeapon;
-					break;
-				}
-				if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-				{
-					foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-					{
-						if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objUnderbarrelWeapon;
-							break;
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedWeapon();
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -7100,33 +7011,7 @@ namespace Chummer
 
 		private void cmsVehicleAmmoSingleShot_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Vehicle Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-			{
-				foreach (VehicleMod objMod in objVehicle.Mods)
-				{
-					foreach (Weapon objVehicleWeapon in objMod.Weapons)
-					{
-						if (objVehicleWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objVehicleWeapon;
-							break;
-						}
-						if (objVehicleWeapon.UnderbarrelWeapons.Count > 0)
-						{
-							foreach (Weapon objUnderbarrelWeapon in objVehicleWeapon.UnderbarrelWeapons)
-							{
-								if (objUnderbarrelWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-								{
-									objWeapon = objUnderbarrelWeapon;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedVehicleWeapon(out _);
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -7145,33 +7030,7 @@ namespace Chummer
 
 		private void cmsVehicleAmmoShortBurst_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Vehicle Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-			{
-				foreach (VehicleMod objMod in objVehicle.Mods)
-				{
-					foreach (Weapon objVehicleWeapon in objMod.Weapons)
-					{
-						if (objVehicleWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objVehicleWeapon;
-							break;
-						}
-						if (objVehicleWeapon.UnderbarrelWeapons.Count > 0)
-						{
-							foreach (Weapon objUnderbarrelWeapon in objVehicleWeapon.UnderbarrelWeapons)
-							{
-								if (objUnderbarrelWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-								{
-									objWeapon = objUnderbarrelWeapon;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedVehicleWeapon(out _);
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -7206,33 +7065,7 @@ namespace Chummer
 
 		private void cmsVehicleAmmoLongBurst_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Vehicle Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-			{
-				foreach (VehicleMod objMod in objVehicle.Mods)
-				{
-					foreach (Weapon objVehicleWeapon in objMod.Weapons)
-					{
-						if (objVehicleWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objVehicleWeapon;
-							break;
-						}
-						if (objVehicleWeapon.UnderbarrelWeapons.Count > 0)
-						{
-							foreach (Weapon objUnderbarrelWeapon in objVehicleWeapon.UnderbarrelWeapons)
-							{
-								if (objUnderbarrelWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-								{
-									objWeapon = objUnderbarrelWeapon;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedVehicleWeapon(out _);
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -7282,33 +7115,7 @@ namespace Chummer
 
 		private void cmsVehicleAmmoFullBurst_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Vehicle Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-			{
-				foreach (VehicleMod objMod in objVehicle.Mods)
-				{
-					foreach (Weapon objVehicleWeapon in objMod.Weapons)
-					{
-						if (objVehicleWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objVehicleWeapon;
-							break;
-						}
-						if (objVehicleWeapon.UnderbarrelWeapons.Count > 0)
-						{
-							foreach (Weapon objUnderbarrelWeapon in objVehicleWeapon.UnderbarrelWeapons)
-							{
-								if (objUnderbarrelWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-								{
-									objWeapon = objUnderbarrelWeapon;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedVehicleWeapon(out _);
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -7334,33 +7141,7 @@ namespace Chummer
 
 		private void cmsVehicleAmmoSuppressiveFire_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Vehicle Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-			{
-				foreach (VehicleMod objMod in objVehicle.Mods)
-				{
-					foreach (Weapon objVehicleWeapon in objMod.Weapons)
-					{
-						if (objVehicleWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objVehicleWeapon;
-							break;
-						}
-						if (objVehicleWeapon.UnderbarrelWeapons.Count > 0)
-						{
-							foreach (Weapon objUnderbarrelWeapon in objVehicleWeapon.UnderbarrelWeapons)
-							{
-								if (objUnderbarrelWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-								{
-									objWeapon = objUnderbarrelWeapon;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedVehicleWeapon(out _);
 
 			if (objWeapon.AmmoRemaining == 0)
 			{
@@ -9611,27 +9392,7 @@ namespace Chummer
 			Gear objExternalSource = new Gear(_objCharacter);
 			objExternalSource.Name = "External Source";
 
-			// Locate the selected Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-				{
-					objWeapon = objCharacterWeapon;
-					break;
-				}
-				if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-				{
-					foreach (Weapon objUnderbarrelWeapon in objCharacterWeapon.UnderbarrelWeapons)
-					{
-						if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objUnderbarrelWeapon;
-							break;
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedWeapon();
 
 			// Determine which loading methods are available to the Weapon.
 			if (objWeapon.CalculatedAmmo(true).Contains(" or ") || objWeapon.CalculatedAmmo(true).Contains("x") || objWeapon.CalculatedAmmo(true).Contains("Special") || objWeapon.CalculatedAmmo(true).Contains("+"))
@@ -10137,9 +9898,7 @@ namespace Chummer
 			if (_blnSkipRefresh)
 				return;
 
-			Weapon objWeapon = new Weapon(_objCharacter);
-			objWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
-
+			Weapon objWeapon = SelectedWeapon();
 			objWeapon.ActiveAmmoSlot = Convert.ToInt32(cboWeaponAmmo.SelectedValue.ToString());
 			RefreshSelectedWeapon();
 
@@ -10161,27 +9920,7 @@ namespace Chummer
 
 		private void cmdWeaponBuyAmmo_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-				{
-					objWeapon = objCharacterWeapon;
-					break;
-				}
-				if (objCharacterWeapon.UnderbarrelWeapons.Count > 0)
-				{
-					foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-					{
-						if (objUnderbarrelWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objUnderbarrelWeapon;
-							break;
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedWeapon();
 
 			_objGearPicker.PickAmmunition(objWeapon.AmmoCategory, RefreshSelectedGear);
 		}
@@ -10436,8 +10175,6 @@ namespace Chummer
 
 		private void cmdReloadVehicleWeapon_Click(object sender, EventArgs e)
 		{
-			Vehicle objVehicle = new Vehicle(_objCharacter);
-
 			List<Gear> lstAmmo = new List<Gear>();
 			List<string> lstCount = new List<string>();
 			bool blnExternalSource = false;
@@ -10445,8 +10182,7 @@ namespace Chummer
 			Gear objExternalSource = new Gear(_objCharacter);
 			objExternalSource.Name = "External Source";
 
-			// Locate the selected Vehicle Weapon.
-			Weapon objWeapon = _objFunctions.FindVehicleWeapon(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objVehicle);
+			Weapon objWeapon = SelectedVehicleWeapon(out Vehicle objVehicle);
 
 			// Determine which loading methods are available to the Weapon.
 			if (objWeapon.CalculatedAmmo().Contains(" or ") || objWeapon.CalculatedAmmo().Contains("x") || objWeapon.CalculatedAmmo().Contains("Special") || objWeapon.CalculatedAmmo().Contains("+"))
@@ -10707,33 +10443,7 @@ namespace Chummer
 			if (_blnSkipRefresh)
 				return;
 
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-			{
-				foreach (VehicleMod objVehicleMod in objVehicle.Mods)
-				{
-					foreach (Weapon objVehicleWeapon in objVehicleMod.Weapons)
-					{
-						if (objVehicleWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objVehicleWeapon;
-							break;
-						}
-
-						if (objVehicleWeapon.UnderbarrelWeapons.Count > 0)
-						{
-							foreach (Weapon objUnderbarrelWeapon in objVehicleWeapon.UnderbarrelWeapons)
-							{
-								if (objUnderbarrelWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-								{
-									objWeapon = objUnderbarrelWeapon;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
+			Weapon objWeapon = SelectedVehicleWeapon(out _);
 
 			objWeapon.ActiveAmmoSlot = Convert.ToInt32(cboVehicleWeaponAmmo.SelectedValue.ToString());
 			RefreshSelectedVehicle();
