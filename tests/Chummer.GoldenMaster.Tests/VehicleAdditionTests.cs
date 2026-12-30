@@ -449,6 +449,65 @@ namespace Chummer.GoldenMaster.Tests
 			}, AnswerPurchase, buttons: new[] { FormHost.IDYES, FormHost.IDOK });
 		}
 
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void ADeletionThatDoesNotHappenChangesNothing(string fixture)
+		{
+			EquipmentOutfit outfit = null;
+			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				TreeView tree = FormHost.ControlField<TreeView>(form, "treVehicles");
+				KarmaTooltipTests.OpenTab(tree);
+				TreeNode location = KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/stored"]).Parent;
+				string before = EquipmentOutfit.Saved(character);
+				foreach (TreeNode selected in new[]
+				{
+					null, tree.Nodes[0], location, location.Parent, KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/gear/gun"]),
+				})
+				{
+					tree.SelectedNode = selected;
+					Assert.Equal("; clean", Click(form, character, "cmdDeleteVehicle_Click"));
+				}
+				Assert.Equal(before, EquipmentOutfit.Saved(character));
+			}, dialog => false, character =>
+			{
+				outfit = new EquipmentOutfit(character, "Vehicle");
+				outfit.Store("Vehicle");
+			}, new[] { FormHost.IDNO, FormHost.IDOK });
+
+			Assert.Equal(3, result.DialogTexts.Length);
+			Assert.Contains("[" + KarmaRaiseTests.Title("Message_DeleteVehicleLocation") + "]", result.DialogTexts[0]);
+			Assert.Contains("[" + KarmaRaiseTests.Title("Message_DeleteVehicle") + "]", result.DialogTexts[1]);
+			Assert.StartsWith("'" + KarmaRaiseTests.Title("MessageTitle_CannotRemoveGearWeapon") + "'", result.DialogTexts[2]);
+		}
+
+		// Only an empty location leaves the selection on the vehicle, where nothing else asks for saving.
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void ADeletedEmptyLocationIsAChange(string fixture)
+		{
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				TreeView tree = FormHost.ControlField<TreeView>(form, "treVehicles");
+				KarmaTooltipTests.OpenTab(tree);
+				TreeNode vehicle = tree.Nodes[0].LastNode;
+				tree.SelectedNode = vehicle.Nodes.Cast<TreeNode>().Single();
+
+				Assert.Equal("; dirty", Click(form, character, "cmdDeleteVehicle_Click"));
+
+				Assert.Same(vehicle, tree.SelectedNode);
+				Assert.Empty(vehicle.Nodes);
+				Assert.Empty(character.Vehicles.Last().Locations);
+			}, dialog => false, character =>
+			{
+				Vehicle vehicle = new Vehicle(character) { Avail = "0", Accel = "0/0", Cost = "0" };
+				vehicle.Locations.Add("Shelf");
+				character.Vehicles.Add(vehicle);
+			}, new[] { FormHost.IDYES });
+		}
+
 		[Fact]
 		public void APurchaseIsBookedWithItsUndo()
 		{
