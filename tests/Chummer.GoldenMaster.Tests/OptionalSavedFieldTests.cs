@@ -67,7 +67,12 @@ namespace Chummer.GoldenMaster.Tests
 			foreach ((string name, string text) in fields)
 				ProbeObjects.SetField(saved, name, text);
 
-			(Action<XmlTextWriter> save, Action<XmlNode> load) = NewItem(type);
+			return Resaved(type, saved);
+		}
+
+		private static XmlNode Resaved(string type, XmlNode saved, bool created = false)
+		{
+			(Action<XmlTextWriter> save, Action<XmlNode> load) = NewItem(type, created);
 			load(saved);
 			return ProbeObjects.Saved(save).DocumentElement;
 		}
@@ -175,10 +180,8 @@ namespace Chummer.GoldenMaster.Tests
 		public void ADiscountEndsWithTheCreation(string type)
 		{
 			XmlNode saved = Reloaded(type, ("discountedcost", "True"));
-			(Action<XmlTextWriter> save, Action<XmlNode> load) = NewItem(type, created: true);
-			load(saved);
 
-			Assert.Equal("False", ProbeObjects.Saved(save).DocumentElement["discountedcost"].InnerText);
+			Assert.Equal("False", Resaved(type, saved, created: true)["discountedcost"].InnerText);
 		}
 
 		[Fact]
@@ -192,10 +195,8 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			XmlNode saved = ProbeObjects.Saved(NewItem("Lifestyle").Save).DocumentElement;
 			saved["qualities"].InnerXml = "<quality>First</quality><quality>Second</quality>";
-			(Action<XmlTextWriter> save, Action<XmlNode> load) = NewItem("Lifestyle");
-			load(saved);
 
-			Assert.Equal(saved["qualities"].InnerXml, ProbeObjects.Saved(save).DocumentElement["qualities"].InnerXml);
+			Assert.Equal(saved["qualities"].InnerXml, Resaved("Lifestyle", saved)["qualities"].InnerXml);
 		}
 
 		[Fact]

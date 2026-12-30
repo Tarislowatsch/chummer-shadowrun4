@@ -11,6 +11,7 @@ namespace Chummer.Tests.Domain
 	{
 		public static readonly Regex GuidField = Field("Guid", "_guiID");
 		public static readonly Regex PageField = Field("string", "_strPage");
+		private static readonly Regex DiscountField = Field("bool", "_blnDiscountCost");
 
 		// - exact: a type with source and page is a catalog entity, or here on purpose
 		// - MartialArt and Skill have no guid: their key stays the English name
@@ -35,6 +36,20 @@ namespace Chummer.Tests.Domain
 				{ "MartialArtAdvantage", 1 },
 				{ "StackedFocus", 1 },
 			};
+
+		// - exact: equipment with a discount derives from this class
+		private static readonly IReadOnlyDictionary<string, int> PinnedDiscountOwners =
+			new Dictionary<string, int>(StringComparer.Ordinal)
+			{
+				{ "DiscountableEntity", 1 },
+			};
+
+		[Fact]
+		public void OnlyThePinnedTypesDeclareTheirOwnDiscount()
+		{
+			PinReport.AssertEqual("Types declaring bool _blnDiscountCost",
+				PinnedDiscountOwners, FieldOwners(DiscountField, SourceCorpus.Files));
+		}
 
 		[Fact]
 		public void OnlyThePinnedTypesDeclareTheirOwnPage()
