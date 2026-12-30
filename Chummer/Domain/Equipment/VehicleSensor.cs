@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 
 namespace Chummer
@@ -47,7 +46,7 @@ namespace Chummer
 			XmlNode objXmlSensor = XmlManager.Instance.Load("gear.xml")
 				.SelectSingleNode("/chummer/gears/gear[name = \"" + Steps[intStep] + "\" and category = \"Sensors\"]");
 			Gear objNewSensor = new Gear(objCharacter);
-			objNewSensor.Create(objXmlSensor, objCharacter, new TreeNode(), 0, new List<Weapon>());
+			objNewSensor.Create(objXmlSensor, objCharacter, 0, new List<Weapon>());
 
 			objSensor.Name = objNewSensor.Name;
 			objSensor.Rating = objNewSensor.Rating;

@@ -537,7 +537,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Gear focus = new Gear(character);
 			focus.Create(Data("gear.xml", "/chummer/gears/gear", "Power Focus"), character,
-				new TreeNode(), force, new List<Weapon>(), "", false, false, false);
+				force, new List<Weapon>(), "", false, false, false);
 			character.Gear.Add(focus);
 			return focus;
 		}

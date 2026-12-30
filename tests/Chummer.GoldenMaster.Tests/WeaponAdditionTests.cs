@@ -910,7 +910,7 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
-		private static Weapon MountedWeapon(Character character)
+		internal static Weapon MountedWeapon(Character character)
 		{
 			return character.Vehicles.Last().Mods.SelectMany(mod => mod.Weapons).Single();
 		}

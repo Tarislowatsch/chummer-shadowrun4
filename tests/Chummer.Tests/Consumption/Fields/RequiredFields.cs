@@ -64,7 +64,7 @@ namespace Chummer.Tests.Consumption.Fields
 			Rule("Gear",
 				"name", "category", "avail", "rating", "source", "page"),
 			// - the Gear fields plus <response>/<signal>
-			// - the base class reads those two in a try, this override reads them unguarded
+			// - the base class does without those two, this method reads them unguarded
 			Rule("Commlink",
 				"name", "category", "avail", "rating", "source", "page", "response", "signal"),
 			// - likewise with <firewall>/<system> as the unguarded pair

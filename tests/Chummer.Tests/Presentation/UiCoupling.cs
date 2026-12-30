@@ -99,7 +99,6 @@ namespace Chummer.Tests.Presentation
 		public static readonly IReadOnlyDictionary<string, int> KnownInDomain =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
-				{ "Armor: TreeNode", 1 },
 				{ "CatalogEntity: TreeNode", 1 },
 				{ "Character: Application", 1 },
 				{ "Character: MessageBox", 1 },
@@ -112,13 +111,8 @@ namespace Chummer.Tests.Presentation
 				{ "CharacterOptions: MessageBox", 3 },
 				{ "CharacterOptions: MessageBoxButtons", 3 },
 				{ "CharacterOptions: MessageBoxIcon", 3 },
-				{ "Commlink: TreeNode", 14 },
-				{ "Gear: TreeNode", 17 },
-				{ "OperatingSystem: TreeNode", 4 },
 				{ "Quality: TreeNode", 1 },
 				{ "TraditionList: SortListItem", 1 },
-				{ "Vehicle: TreeNode", 1 },
-				{ "VehicleSensor: TreeNode", 1 },
 			};
 
 		public static readonly IReadOnlyDictionary<string, int> KnownInInfrastructure =

@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -142,7 +141,7 @@ namespace Chummer
 
 					List<Weapon> lstWeapons = new List<Weapon>();
 
-					objGear.Create(objXmlGear, _objCharacter, new TreeNode(), intRating, lstWeapons, strForceValue, false, false, !blnSkipCost);
+					objGear.Create(objXmlGear, _objCharacter, intRating, lstWeapons, strForceValue, false, false, !blnSkipCost);
 					objGear.Capacity = "[0]";
 					objGear.ArmorCapacity = "[0]";
 					objGear.Cost = "0";

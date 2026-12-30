@@ -109,9 +109,8 @@ namespace Chummer.GoldenMaster.Tests
 			Action<Form> choose = dialog => ChooseCategory(dialog, answer);
 			string outcome = Asked("ammunition", Question, answer == null ? null : choose, () =>
 			{
-				TreeNode node = new TreeNode();
-				Gear gear = ProbeObjects.NewGear(new Character(), CreateBaseline.Record("gear", "Ammo: Regular Ammo"), node, forced);
-				return "'" + gear.Extra + "' " + node.Text;
+				Gear gear = ProbeObjects.NewGear(new Character(), CreateBaseline.Record("gear", "Ammo: Regular Ammo"), forced);
+				return "'" + gear.Extra + "' " + gear.DisplayName;
 			});
 
 			Assert.Equal((answer != null || forced == "" ? "" : "hidden ") + "frmSelectWeaponCategory '"

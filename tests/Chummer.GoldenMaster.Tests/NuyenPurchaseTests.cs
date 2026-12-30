@@ -358,6 +358,36 @@ namespace Chummer.GoldenMaster.Tests
 			}));
 		}
 
+		// Career mode keeps the price of free gear that is carried or in an armor.
+		[Theory]
+		[InlineData(Career, "500 500 0")]
+		[InlineData(Creation, "0 0 0")]
+		public void ThePriceOfFreeGear(string fixture, string expected)
+		{
+			string prices = null;
+			Picker pick = Smartlink;
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				FormHost.Click(form, "cmdAddGear_Click");
+				Armor armor = character.Armor.Single();
+				KarmaUndoTests.Pick(form, "treArmor", armor.InternalId);
+				FormHost.Click(form, "tsAddArmorGear_Click");
+				Vehicle vehicle = character.Vehicles.Single();
+				KarmaUndoTests.Pick(form, "treVehicles", vehicle.InternalId);
+				pick = VoiceMask;
+				FormHost.Click(form, "tsVehicleAddGear_Click");
+				prices = string.Join(" ", character.Gear.Last().Cost, armor.Gear.Last().Cost, vehicle.Gear.Last().Cost);
+			}, dialog => pick(dialog, new Choice { Free = true }), character =>
+			{
+				character.Armor.Clear();
+				character.Armor.Add(CreateBaseline.NewArmor(CreateBaseline.Record("armor", "Armor Jacket"), character));
+				character.Vehicles.Clear();
+				character.Vehicles.Add(CreateBaseline.NewVehicle(CreateBaseline.Record("vehicles", "Dodge Scoot (Scooter)"), character));
+			});
+
+			Assert.Equal(expected, prices);
+		}
+
 		// - Unwired gives a program its copy protection, unless it is hacked
 		// - a knowsoft also asks for a text and keeps it as an improvement
 		[Theory]
@@ -371,8 +401,7 @@ namespace Chummer.GoldenMaster.Tests
 			string suggested = null;
 			BuyGear(mode, Discounted["ArmorGearPlugin"], character =>
 			{
-				if (!character.Options.Books.Contains("UN"))
-					character.Options.Books.Add("UN");
+				ProbeObjects.EnableUnwired(character);
 				character.Options.AutomaticCopyProtection = true;
 				character.Options.AutomaticRegistration = true;
 			}, (form, character, gear) =>

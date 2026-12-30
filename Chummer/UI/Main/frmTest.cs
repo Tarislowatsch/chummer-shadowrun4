@@ -443,10 +443,9 @@ namespace Chummer
 				Application.DoEvents();
 				try
 				{
-					TreeNode objTempNode = new TreeNode();
 					Gear objTemp = new Gear(objCharacter);
 					List<Weapon> lstWeapons = new List<Weapon>();
-					objTemp.Create(objXmlGear, objCharacter, objTempNode, 1, lstWeapons, "Blades");
+					objTemp.Create(objXmlGear, objCharacter, 1, lstWeapons, "Blades");
 					try
 					{
 						int objValue = objTemp.TotalCost;
@@ -869,14 +868,10 @@ namespace Chummer
 						if (objXmlGear.Attributes["select"] != null)
 							strForceValue = objXmlGear.Attributes["select"].InnerText;
 						XmlNode objXmlGearItem = objXmlGearDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlGear.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
 						Gear objGear = new Gear(_objCharacter);
 						List<Weapon> lstWeapons = new List<Weapon>();
-						objGear.Create(objXmlGearItem, _objCharacter, objNode, intRating, lstWeapons, strForceValue);
-						objGear.Cost = "0";
-						objGear.Cost3 = "0";
-						objGear.Cost6 = "0";
-						objGear.Cost10 = "0";
+						objGear.Create(objXmlGearItem, _objCharacter, intRating, lstWeapons, strForceValue);
+						objGear.MakeFree();
 						_objCharacter.Gear.Add(objGear);
 					}
 

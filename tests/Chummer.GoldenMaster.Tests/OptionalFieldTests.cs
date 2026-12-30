@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Forms;
 using System.Xml;
 using Xunit;
 
@@ -39,6 +40,26 @@ namespace Chummer.GoldenMaster.Tests
 			{ "vehicle-mods signal", "0, 0, 0, 7" },
 			{ "vehicle-mods system", "0, 0, 0, 7" },
 			{ "vehicles devicerating", "3, 3, 3, 7" },
+			{ "commlink armorcapacity", ", , x, 7" },
+			{ "commlink cost", ", , x, 7" },
+			{ "gear armorcapacity", ", , x, 7" },
+			{ "gear avail10", ", , x, 7" },
+			{ "gear avail3", ", , x, 7" },
+			{ "gear avail6", ", , x, 7" },
+			{ "gear capacity", ", , x, 7" },
+			{ "gear childavailmodifier", "not saved, not saved, not saved, 7" },
+			{ "gear childcostmultiplier", "not saved, not saved, not saved, 7" },
+			{ "gear cost", ", , x, 7" },
+			{ "gear cost10", ", , x, 7" },
+			{ "gear cost3", ", , x, 7" },
+			{ "gear cost6", ", , x, 7" },
+			{ "gear costfor", "not saved, not saved, not saved, 7" },
+			{ "gear firewall", "0, 0, 0, 7" },
+			{ "gear minrating", "0, 0, 0, 7" },
+			{ "gear response", "0, 0, 0, 7" },
+			{ "gear signal", "0, 0, 0, 7" },
+			{ "gear system", "0, 0, 0, 7" },
+			{ "operating system cost", ", , x, 7" },
 		};
 
 		[Theory]
@@ -48,13 +69,17 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("weapon-accessories", "Bipod", "dicepool")]
 		[InlineData("vehicles", "Dodge Scoot (Scooter)", "devicerating")]
 		[InlineData("vehicle-mods", "Ammo Bins", "limit response system firewall signal pilot")]
+		[InlineData("gear", "Medkit", "avail3 avail6 avail10 capacity armorcapacity costfor cost cost3 cost6 cost10 minrating "
+			+ "signal response system firewall childcostmultiplier childavailmodifier")]
+		[InlineData("commlink", "Hermes Ikon", "cost armorcapacity")]
+		[InlineData("operating system", "Renraku Ichi", "cost")]
 		public void AFieldThatIsNoValueKeepsTheDefault(string list, string name, string fields)
 		{
 			Dictionary<string, string> values = null;
 			FormHost.Result result = FormHost.Shared.Run(list, run =>
 			{
 				values = fields.Split(' ').ToDictionary(field => list + " " + field, field => string.Join(", ",
-					Written.Select(text => (Saved(list, With(CreateBaseline.Record(list, name), field, text))[field]?.InnerText ?? "not saved"))));
+					Written.Select(text => (Saved(list, With(CreateBaseline.Record(list == "commlink" || list == "operating system" ? "gear" : list, name), field, text))[field]?.InnerText ?? "not saved"))));
 				return null;
 			});
 
@@ -84,6 +109,14 @@ namespace Chummer.GoldenMaster.Tests
 					return ProbeObjects.Saved(CreateBaseline.NewWeaponAccessory(record, character).Save).DocumentElement;
 				case "vehicles":
 					return ProbeObjects.Saved(CreateBaseline.NewVehicle(record, character).Save).DocumentElement;
+				case "gear":
+				case "commlink":
+				case "operating system":
+					// Only a holder saves its parts as what they are.
+					Gear holder = new Gear(character);
+					holder.Children.Add(list == "gear" ? ProbeObjects.NewGear(character, record)
+						: CreateBaseline.NewGear(record, character, new List<Weapon>()));
+					return ProbeObjects.Saved(holder.Save).DocumentElement["children"]["gear"];
 				default:
 					return ProbeObjects.Saved(CreateBaseline.NewVehicleMod(record, character).Save).DocumentElement;
 			}

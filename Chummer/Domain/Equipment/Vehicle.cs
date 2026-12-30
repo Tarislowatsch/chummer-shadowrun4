@@ -2,7 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -139,7 +138,7 @@ namespace Chummer
 						strForceValue = "";
 
 					List<Weapon> objWeapons = new List<Weapon>();
-					objGear.Create(objXmlGaer, _objCharacter, new TreeNode(), intRating, objWeapons, strForceValue);
+					objGear.Create(objXmlGaer, _objCharacter, intRating, objWeapons, strForceValue);
 					objGear.Cost = "0";
 					objGear.Quantity = intQty;
 					objGear.MaxRating = objGear.Rating;

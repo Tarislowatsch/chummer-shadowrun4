@@ -33,13 +33,12 @@ namespace Chummer.GoldenMaster.Tests
 			try
 			{
 				Character character = new Character();
-				if (!character.Options.Books.Contains("UN"))
-					character.Options.Books.Add("UN");
+				ProbeObjects.EnableUnwired(character);
 
 				XmlNode node = XmlManager.Instance.Load("gear.xml")
 					.SelectSingleNode("/chummer/gears/gear[name = \"" + CommlinkName + "\"]");
 				Commlink commlink = new Commlink(character);
-				commlink.Create(node, character, new TreeNode(), 0);
+				commlink.Create(node, character, 0);
 
 				Gear program = commlink.Children.Single();
 				Assert.Equal("Analyze", program.Name);

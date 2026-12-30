@@ -5,38 +5,14 @@ using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
-using static Chummer.GoldenMaster.Tests.TreeFunctionTests;
 
 namespace Chummer.GoldenMaster.Tests
 {
 	// - the node Create() fills against the one the forms build from the finished object on loading
-	// - a pinned line is what the tree shows differently until the character is opened again
-	// - "->" leads from Create() to loading, "<...>" names a menu, "note" is the item's note
+	// - "->" leads from Create() to loading, "<...>" names a menu
 	[Collection(AppHost.Collection)]
 	public class CreatedNodeTests
 	{
-		private static readonly Dictionary<string, string[]> Pinned = new Dictionary<string, string[]>
-		{
-			{ "gear", new[]
-			{
-				"12x <gear> <gear> <gear> menu <> -> <gear>, first Kopierschutz (Stufe 3)",
-				"118x <gear> <gear> menu <> -> <gear>, first Kopierschutz (Stufe 2)",
-				"213x <gear> menu <> -> <gear>, first Biometric Lock",
-				"1x <gear> text, first 'Kopierschutz' -> 'Kopierschutz (Stufe 1)'",
-			} },
-			// The parts show their English names: Copy leaves the translated ones out.
-			{ "gear copy", new[]
-			{
-				"12x <gear> <gear> <gear> menu <> -> <gear>, first Copy Protection (Stufe 3)",
-				"118x <gear> <gear> menu <> -> <gear>, first Copy Protection (Stufe 2)",
-				"213x <gear> colour none -> SaddleBrown, first Biometric Lock",
-				"213x <gear> menu <> -> <gear>, first Biometric Lock",
-				"213x <gear> tooltip '' -> 'note', first Biometric Lock",
-				"1594x colour none -> SaddleBrown, first Response 1",
-				"1594x tooltip '' -> 'note', first Response 1",
-			} },
-		};
-
 		public static IEnumerable<object[]> Names()
 		{
 			return Kinds.Select(kind => new object[] { kind.Name });
@@ -45,11 +21,11 @@ namespace Chummer.GoldenMaster.Tests
 		// German finds all that English does, and choices the node shows untranslated.
 		[Theory]
 		[MemberData(nameof(Names))]
-		public void TheNodeOfCreateDiffersFromTheLoadedOne(string name)
+		public void TheNodeOfCreateIsTheLoadedOne(string name)
 		{
 			string[] differences = TranslatedLoad.InLanguage<Worker>("de", worker => worker.Differences(name));
 
-			PinnedLines.AssertEqual(name, Pinned.ContainsKey(name) ? Pinned[name] : new string[0], differences);
+			Assert.Empty(differences);
 		}
 
 		public sealed class Worker : LanguageWorker
@@ -94,10 +70,6 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Kind[] Kinds => new[]
 		{
-			Of("gear", "gear", (xml, character, compare) =>
-				Gear(xml, character, false, compare)),
-			Of("gear copy", "gear", (xml, character, compare) =>
-				Gear(xml, character, true, compare)),
 			Of("quality", "qualities", (xml, character, compare) =>
 			{
 				foreach (QualitySource source in Enum.GetValues(typeof(QualitySource)))
@@ -112,31 +84,6 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}),
 		};
-
-		private static void Gear(XmlNode xml, Character character, bool copy, Action<TreeNode, TreeNode> compare)
-		{
-			TreeNode node = new TreeNode();
-			Gear gear = CreateBaseline.NewGear(xml, character, node, new List<Weapon>());
-			if (copy && gear.InternalId != Guid.Empty.ToString())
-			{
-				foreach (Gear part in new[] { gear }.Concat(gear.Children))
-					part.Notes = "note";
-				node = new TreeNode();
-				gear = Copy(gear, character, node);
-			}
-			Gear parent = new Gear(character);
-			parent.Children.Add(gear);
-			TreeNode root = new TreeNode();
-			new FormFunctions(character).BuildGearTree(parent, root, Menu("gear"));
-			compare(node, root.Nodes[0]);
-		}
-
-		private static Gear Copy(Gear original, Character character, TreeNode node)
-		{
-			Gear copy = (Gear)Activator.CreateInstance(original.GetType(), character);
-			copy.Copy(original, node);
-			return copy;
-		}
 
 		private static TreeNode Leaf(string text, string tag)
 		{

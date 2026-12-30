@@ -30,9 +30,9 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Confirm<frmSelectArmorMod>(dialog, () => Pick(dialog, "lstMod", null, item, 0, free), button);
 		}
 
-		internal static bool PickGear(Form dialog, string category, string item, bool free)
+		internal static bool PickGear(Form dialog, string category, string item, bool free, Action then = null)
 		{
-			return FormHost.Confirm<frmSelectGear>(dialog, () => Pick(dialog, "lstGear", category, item, 0, free));
+			return FormHost.Confirm<frmSelectGear>(dialog, () => Pick(dialog, "lstGear", category, item, 0, free, then));
 		}
 
 		internal static bool PickWeapon(Form dialog, string category, string item, bool free,
