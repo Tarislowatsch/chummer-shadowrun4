@@ -29,11 +29,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "reduce, bound focus", "carried: 1 kit bonded; weapons: gun of kit; bonus: kit; bound: kit -> ; dirty" },
 			{ "reduce, stacked focus", "carried: 1 kit; bonus: stack; bound: kit -> ; dirty" },
 			{ "reduce stowed, some left", "van: 3 kit -> van: 2 kit; dirty" },
-			{ "reduce stowed, the last", "van: 1 kit; van weapons: gun of kit -> van weapons: gun of kit; dirty" },
-			{
-				"reduce stowed, the last plugin",
-				"van: 1 kit [1 part]; van weapons: gun of part -> van: 1 kit; van weapons: gun of part; dirty"
-			},
+			{ "reduce stowed, the last", "van: 1 kit; van weapons: gun of kit -> ; dirty" },
+			{ "reduce stowed, the last plugin", "van: 1 kit [1 part]; van weapons: gun of part -> van: 1 kit; dirty" },
 			{
 				"split",
 				"carried: 5 kit [1 part] on the shelf; weapons: gun of kit; bonus: kit -> frmSelectNumber 'Enter the "
@@ -83,6 +80,10 @@ namespace Chummer.GoldenMaster.Tests
 				+ "carried: 5 kit, 3 kit; clean"
 			},
 			{
+				"merge, no stack chosen",
+				"carried: 5 kit, 3 kit, 4 kit -> offers kit x3, kit x4; carried: 5 kit, 3 kit, 4 kit; clean"
+			},
+			{
 				"merge, bound focus",
 				"carried: 1 kit bonded, 1 kit; weapons: gun of kit; bonus: kit; bound: kit -> frmSelectNumber 'Enter the "
 				+ "number of items to move to the stack.' 1 to 1; carried: 2 kit; dirty"
@@ -109,6 +110,7 @@ namespace Chummer.GoldenMaster.Tests
 				"carried: 5 kit -> offers van; frmSelectNumber 'Enter the number of items to move.' 1 to 5; carried: 5 "
 				+ "kit; clean"
 			},
+			{ "stow, no vehicle chosen", "carried: 5 kit -> offers van; carried: 5 kit; clean" },
 			{
 				"stow, joins",
 				"carried: 5 kit [1 part]; van: 3 kit [1 part] -> offers van; frmSelectNumber 'Enter the number of items "
@@ -117,8 +119,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"stow, joins in a location",
 				"carried: 5 kit; van: 3 kit on the shelf -> offers van; frmSelectNumber 'Enter the number of items to "
-				+ "move.' 1 to 5; carried: 3 kit; van: 5 kit on the shelf; shown wrong: 3 kit instead of 5 kit on the "
-				+ "shelf; dirty"
+				+ "move.' 1 to 5; carried: 3 kit; van: 5 kit on the shelf; dirty"
 			},
 			{
 				"stow, joins one of two",
@@ -128,7 +129,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"stow, another stack behind",
 				"carried: 5 kit; van: 3 kit, 4 kit [1 part] -> offers van; frmSelectNumber 'Enter the number of items to "
-				+ "move.' 1 to 5; carried: 3 kit; van: 3 kit, 4 kit [1 part], 2 kit; dirty"
+				+ "move.' 1 to 5; carried: 3 kit; van: 5 kit, 4 kit [1 part]; dirty"
 			},
 			{
 				"stow, another note",
@@ -142,8 +143,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"stow, bound focus",
-				"carried: 1 kit bonded; weapons: gun of kit; bonus: kit; bound: kit -> offers van; van: 1 kit bonded; "
-				+ "shown wrong: focus kit; dirty"
+				"carried: 1 kit bonded; weapons: gun of kit; bonus: kit; bound: kit -> offers van; van: 1 kit; dirty"
 			},
 			{
 				"unload, some",
@@ -153,15 +153,14 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"unload, all",
 				"van: 5 kit [1 part]; van weapons: gun of part, gun of kit -> frmSelectNumber 'Enter the number of items "
-				+ "to move.' 1 to 5; carried: 5 kit [1 part]; van weapons: gun of part, gun of kit; bonus: copy of kit, "
-				+ "copy of part; dirty"
+				+ "to move.' 1 to 5; carried: 5 kit [1 part]; bonus: copy of kit, copy of part; dirty"
 			},
 			{ "unload, single item", "van: 1 kit -> carried: 1 kit; dirty" },
 			{ "unload, cancelled", "van: 5 kit -> frmSelectNumber 'Enter the number of items to move.' 1 to 5; van: 5 kit; clean" },
 			{
 				"unload, from a location",
-				"van: 5 kit on the shelf -> frmSelectNumber 'Enter the number of items to move.' 1 to 5; carried: 2 kit "
-				+ "on the shelf; van: 3 kit on the shelf; dirty"
+				"van: 5 kit on the shelf -> frmSelectNumber 'Enter the number of items to move.' 1 to 5; carried: 2 kit; "
+				+ "van: 3 kit on the shelf; dirty"
 			},
 			{
 				"unload, joins",
@@ -171,25 +170,38 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"unload, joins in a location",
 				"carried: 3 kit on the shelf; van: 5 kit -> frmSelectNumber 'Enter the number of items to move.' 1 to 5; "
-				+ "carried: 5 kit on the shelf; van: 3 kit; shown wrong: 3 kit instead of 5 kit on the shelf; dirty"
+				+ "carried: 5 kit on the shelf; van: 3 kit; dirty"
 			},
 			{
 				"unload, another stack behind",
 				"carried: 3 kit, 4 kit [1 part]; van: 5 kit -> frmSelectNumber 'Enter the number of items to move.' 1 to "
-				+ "5; carried: 3 kit, 4 kit [1 part], 2 kit; van: 3 kit; dirty"
+				+ "5; carried: 5 kit, 4 kit [1 part]; van: 3 kit; dirty"
 			},
-			{ "unload, plugin", "van: 1 kit [1 part] -> carried: 1 part; van: 1 kit [0 part]; shown wrong: no 0 part; dirty" },
-			{
-				"unload, focus",
-				"van: 1 kit; van weapons: gun of kit -> carried: 1 kit; van weapons: gun of kit; bonus: copy of kit; dirty"
-			},
+			{ "unload, plugin", "van: 1 kit [1 part] -> carried: 1 part; van: 1 kit; dirty" },
+			{ "unload, focus", "van: 1 kit; van weapons: gun of kit -> carried: 1 kit; dirty" },
 			{
 				"mount weapon",
 				"weapons: rifle, gun of chip of rifle, gun of chip of under; bonus: chip of rifle, chip of under -> "
-				+ "mounted: rifle (mounted); dirty"
+				+ "offers van; offers Weapon Mount , Mechanical Arm ; mounted: rifle (mounted); dirty"
 			},
-			{ "unload weapon from a mount", "mounted: rifle (mounted) -> weapons: rifle; dirty" },
-			{ "unload weapon from the vehicle", "van weapons: rifle (mounted) -> weapons: rifle; van weapons: rifle; dirty" },
+			{
+				"mount weapon, no vehicle chosen",
+				"weapons: rifle, gun of chip of rifle, gun of chip of under; bonus: chip of rifle, chip of under -> "
+				+ "offers van; weapons: rifle, gun of chip of rifle, gun of chip of under; bonus: chip of rifle, chip of "
+				+ "under; clean"
+			},
+			{
+				"mount weapon, no mount chosen",
+				"weapons: rifle, gun of chip of rifle, gun of chip of under; bonus: chip of rifle, chip of under -> "
+				+ "offers van; offers Weapon Mount , Mechanical Arm ; weapons: rifle, gun of chip of rifle, gun of chip of "
+				+ "under; bonus: chip of rifle, chip of under; clean"
+			},
+			{
+				"unload weapon from a mount",
+				"mounted: rifle (mounted) -> weapons: rifle; bonus: chip of rifle, chip of under; dirty"
+			},
+			{ "unload weapon from the vehicle", "van weapons: rifle (mounted) -> van weapons: rifle (mounted); clean" },
+			{ "unload underbarrel weapon", "mounted: rifle (mounted) -> mounted: rifle (mounted); clean" },
 			{ "messages | cmdGearSplitQty_Click", "; 'Cannot Split Gear' [OK] [You cannot split a single item.] -> OK" },
 			{
 				"messages | cmdGearMergeQty_Click",
@@ -197,10 +209,16 @@ namespace Chummer.GoldenMaster.Tests
 				+ "[No exact matches for this item were found.] -> OK, 'Cannot Merge Gear' [OK] [No exact matches for this "
 				+ "item were found.] -> OK"
 			},
+			{
+				"messages | cmdVehicleMoveToInventory_Click",
+				"; 'Cannot Remove Gear Weapon' [OK] [You cannot remove a Weapon created by Gear from here. You must "
+				+ "remove the Gear from the Vehicle instead.] -> OK"
+			},
 		};
 
 		// - a case sets up its own equipment and returns the item to select
 		// - the number answers the dialog for the quantity, 0 cancels it
+		// - a negative one cancels the first or second choice of an item instead
 		private static readonly Dictionary<string, Tuple<string, int, Func<Scene, CatalogEntity>>> Cases =
 			new Dictionary<string, Tuple<string, int, Func<Scene, CatalogEntity>>>
 		{
@@ -229,6 +247,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "merge, without the plugin", Case(Merge, 5, scene => scene.Twin(scene.WithPlugin(scene.Carried("kit", 5)), 3, twin => twin.Children.Clear())) },
 			{ "merge, another extra", Case(Merge, 5, scene => scene.Twin(scene.Carried("kit", 5), 3, twin => twin.Extra = "other")) },
 			{ "merge, cancelled", Case(Merge, 0, scene => scene.Twin(scene.Carried("kit", 5), 3)) },
+			{ "merge, no stack chosen", Case(Merge, -1, scene => scene.Twin(scene.Twin(scene.Carried("kit", 5), 3), 4)) },
 			{ "merge, bound focus", Case(Merge, 1, scene => scene.Bound(scene.Twin(scene.Carried("kit", 1), 1))) },
 			{ "merge, stacked focus", Case(Merge, 1, scene => scene.BoundStack(scene.Twin(scene.Carried("kit", 1), 1))) },
 
@@ -236,6 +255,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "stow, all", Case(Stow, 5, scene => scene.Giving(scene.WithPlugin(scene.Carried("kit", 5), true))) },
 			{ "stow, single item", Case(Stow, 0, scene => scene.Carried("kit", 1)) },
 			{ "stow, cancelled", Case(Stow, 0, scene => scene.Carried("kit", 5)) },
+			{ "stow, no vehicle chosen", Case(Stow, -1, scene => scene.Carried("kit", 5)) },
 			{ "stow, joins", Case(Stow, 5, scene => scene.Twin(scene.WithPlugin(scene.Carried("kit", 5)), 3, null, scene.Van.Gear)) },
 			{ "stow, joins in a location", Case(Stow, 2, scene => scene.Twin(scene.Carried("kit", 5), 3, twin => scene.At(twin), scene.Van.Gear)) },
 			{ "stow, joins one of two", Case(Stow, 2, scene => scene.Twin(scene.Twin(scene.Carried("kit", 5), 3, null, scene.Van.Gear), 4, null, scene.Van.Gear)) },
@@ -258,8 +278,11 @@ namespace Chummer.GoldenMaster.Tests
 			{ "unload, focus", Case(Unload, 0, scene => scene.Focus(scene.Stowed("kit", 1))) },
 
 			{ "mount weapon", Case(Mount, 0, scene => scene.Armed(scene.Character.Weapons)) },
+			{ "mount weapon, no vehicle chosen", Case(Mount, -1, scene => scene.Armed(scene.Character.Weapons)) },
+			{ "mount weapon, no mount chosen", Case(Mount, -2, scene => scene.Armed(scene.Character.Weapons)) },
 			{ "unload weapon from a mount", Case(Unload, 0, scene => scene.Armed(scene.Van.Mods[1].Weapons)) },
 			{ "unload weapon from the vehicle", Case(Unload, 0, scene => scene.Armed(scene.Van.Weapons)) },
+			{ "unload underbarrel weapon", Case(Unload, 0, scene => scene.Armed(scene.Van.Mods[1].Weapons).UnderbarrelWeapons[0]) },
 		};
 
 		private static Tuple<string, int, Func<Scene, CatalogEntity>> Case(string handler, int number, Func<Scene, CatalogEntity> prepare)
@@ -313,6 +336,28 @@ namespace Chummer.GoldenMaster.Tests
 				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
 		}
 
+		[Fact]
+		public void AWeaponNeedsAMount()
+		{
+			Scene scene = null;
+			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				EquipmentOutfit.ShowTrees(form);
+				KarmaUndoTests.Pick(form, "treWeapons", scene.SelectedId);
+
+				FormHost.Click(form, Mount);
+
+				Assert.Contains(character.Weapons, weapon => weapon.InternalId == scene.SelectedId);
+			}, dialog => false, character =>
+			{
+				character.Vehicles.Clear();
+				scene = new Scene(character, "no mount", 0, own => own.Armed(character.Weapons));
+				scene.Van.Mods.RemoveAll(mod => mod.AllowWeapons);
+			});
+
+			Assert.Equal(LanguageManager.Instance.GetString("MessageTitle_CannotMoveWeapons"), Assert.Single(result.DialogTitles));
+		}
+
 		// The equipment of one case.
 		private sealed class Scene
 		{
@@ -322,6 +367,7 @@ namespace Chummer.GoldenMaster.Tests
 			internal string Asked = "";
 			private readonly string prefix;
 			private readonly int number;
+			private int choices;
 			private readonly Dictionary<string, string> labels = new Dictionary<string, string>();
 
 			internal Scene(Character character, string name, int number, Func<Scene, CatalogEntity> prepare)
@@ -330,7 +376,7 @@ namespace Chummer.GoldenMaster.Tests
 				prefix = name + ": ";
 				this.number = number;
 				Van = new Vehicle(character) { Name = prefix + "van", Avail = "0", Cost = "0", Accel = "0/0" };
-				foreach (string mod in new[] { "Ammo Bins ", "Weapon Mount " })
+				foreach (string mod in new[] { "Ammo Bins ", "Weapon Mount ", "Mechanical Arm " })
 					Van.Mods.Add(new VehicleMod(character) { Name = mod + prefix, Avail = "0", Cost = "0" });
 				character.Vehicles.Add(Van);
 				SelectedId = IdOf(prepare(this));
@@ -481,7 +527,7 @@ namespace Chummer.GoldenMaster.Tests
 					ListItem[] own = FormHost.ListItems(list).Where(item => item.Name.Contains(prefix)).ToArray();
 					Asked += "offers " + Short(string.Join(", ", own.Select(item => item.Name))) + "; ";
 					list.SelectedValue = own[0].Value;
-				});
+				}, ++choices == -number ? "cmdCancel_Click" : "cmdOK_Click");
 			}
 
 			// What the character has, what of it gives a bonus, and where the trees show something else.
@@ -568,6 +614,9 @@ namespace Chummer.GoldenMaster.Tests
 				foreach (string id in labels.Keys.Where(id => labels[id].StartsWith("gun") || labels[id] == "rifle"))
 					if (weapons.Contains(id) != Character.Weapons.Any(weapon => weapon.InternalId == id))
 						yield return labels[id] + " in the weapon tree";
+				foreach (TreeNode node in Shown(form, "treWeapons").Concat(Shown(form, "treVehicles")).Where(node => node.Text == prefix + "rifle"))
+					if (node.ContextMenuStrip != FormHost.ControlField<ContextMenuStrip>(form, node.TreeView.Name == "treWeapons" ? "cmsWeapon" : "cmsVehicleWeapon"))
+						yield return "rifle with the menu of another tree";
 			}
 
 			private static IEnumerable<TreeNode> Shown(Form form, string tree)

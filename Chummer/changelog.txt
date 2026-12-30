@@ -184,6 +184,15 @@ Unreleased
 - in French, the question for the side of an implant names the implant
 - in Japanese, the tooltip of a power above the metatype maximum shows the number of points; it showed {1}
 - in career mode, reducing the quantity of gear to 0 or merging all of it into another stack removes it as deleting does; a bonded focus stayed bonded, its bonus and the bonuses and weapons of plugins stayed on the character
+- in career mode, reducing the quantity of gear in a vehicle to 0 also removes the weapons it brought
+- in career mode, gear moved out of a location of a vehicle is no longer in that location; it was missing from the gear list when the character was opened again
+- in career mode, a focus moved out of a vehicle no longer gives its bonus without being bonded, and one moved into a vehicle is no longer bonded
+- in career mode, moving the last piece of gear out of a vehicle also removes the weapon it brought there; the weapon stayed and could not be deleted
+- in career mode, gear moved to or from a vehicle joins a stack of the same kind even if a similar one with other plugins follows it
+- in career mode, a stack in a location shows its new quantity at once when gear moved to or from a vehicle joins it
+- in career mode, a weapon that gear brought to a vehicle can no longer be moved to the character; it was there twice afterwards
+- in career mode, a weapon taken off a vehicle gives the bonuses of the gear in its accessories again
+- in career mode, a weapon moved to or from a vehicle has the right context menu at once; it had the one of its old list until the character was opened again
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

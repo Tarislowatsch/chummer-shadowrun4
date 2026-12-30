@@ -29,6 +29,7 @@ namespace Chummer
 		private readonly FormVehicleTree _objVehicleTree;
 		private readonly GearPicker _objGearPicker;
 		private readonly EquipmentSeller _objSeller;
+		private readonly EquipmentMover _objMover;
 		private readonly NuyenUndo _objNuyenUndo;
 		private readonly PrintWindow _objPrintWindow;
 		private bool _blnSkipRefresh = false;
@@ -61,6 +62,7 @@ namespace Chummer
 			_objRemover = new EquipmentRemover(_objCharacter, _objImprovementManager);
 			_objAdder = new EquipmentAdder(_objCharacter, _objRemover);
 			_objSeller = new EquipmentSeller(_objCharacter, _objRemover);
+			_objMover = new EquipmentMover(_objCharacter, _objImprovementManager, _objRemover);
 			_objNuyenUndo = new NuyenUndo(_objCharacter, _objImprovementManager);
 			_objController = new MainController(_objCharacter);
 			InitializeComponent();
@@ -5319,17 +5321,59 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
+		// What was taken from the selected stack, null if some are left.
+		private void ShowTaken(EquipmentRemoval objRemoval, Gear objGear, TreeView treItems)
+		{
+			bool blnInVehicle = treItems == treVehicles;
+			if (objRemoval == null)
+				treItems.SelectedNode.Text = objGear.DisplayName;
+			else
+				_objFunctions.ShowRemoval(objRemoval, treItems, blnInVehicle ? treVehicles : treWeapons);
+			ShowGearChange();
+			if (blnInVehicle)
+				RefreshSelectedVehicle();
+		}
+
+		private void ShowMoved(GearMove objMove, TreeNode objHolderNode, ContextMenuStrip cmsMenu)
+		{
+			if (objMove.JoinedStack)
+				_objFunctions.FindNode(objMove.Item.InternalId, objHolderNode.TreeView).Text = objMove.Item.DisplayName;
+			else
+				_objFunctions.CreateGearTreeNode(objMove.Item, objHolderNode, cmsMenu);
+		}
+
+		// 0 if the user cancels.
+		private int PickQuantity(int intMaximum, string strDescription)
+		{
+			frmSelectNumber frmPickNumber = new frmSelectNumber
+			{
+				Minimum = 1,
+				Maximum = intMaximum,
+				Description = strDescription,
+			};
+			frmPickNumber.ShowDialog(this);
+			return frmPickNumber.DialogResult == DialogResult.Cancel ? 0 : frmPickNumber.SelectedValue;
+		}
+
+		// A single item moves without a question.
+		private int PickQuantityToMove(Gear objGear)
+		{
+			return objGear.Quantity == 1 ? 1 : PickQuantity(objGear.Quantity, LanguageManager.Instance.GetString("String_MoveGear"));
+		}
+
+		// Null if the user cancels.
+		private Vehicle PickVehicle(frmSelectItem frmPickItem, IEnumerable<Vehicle> lstVehicles)
+		{
+			frmPickItem.Vehicles = lstVehicles.ToList();
+			frmPickItem.ShowDialog(this);
+			return frmPickItem.DialogResult == DialogResult.Cancel ? null : _objFunctions.FindVehicle(frmPickItem.SelectedItem, _objCharacter.Vehicles);
+		}
+
 		private void cmdGearReduceQty_Click(object sender, EventArgs e)
 		{
 			Gear objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-
-			if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_ReduceQty")))
-				return;
-
-			objGear.Quantity -= 1;
-			if (objGear.Quantity <= 0)
-				_objFunctions.ShowRemoval(_objRemover.RemoveGear(objGear.InternalId), treGear, treWeapons);
-			ShowGearChange();
+			if (_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_ReduceQty")))
+				ShowTaken(_objMover.Reduce(objGear), objGear, treGear);
 		}
 
 		private void cmdGearSplitQty_Click(object sender, EventArgs e)
@@ -5354,378 +5398,86 @@ namespace Chummer
 				return;
 			}
 
-			frmSelectNumber frmPickNumber = new frmSelectNumber();
-			frmPickNumber.Minimum = 1;
-			frmPickNumber.Maximum = objSelectedGear.Quantity - 1;
-			frmPickNumber.Description = LanguageManager.Instance.GetString("String_SplitGear");
-			frmPickNumber.ShowDialog(this);
-
-			if (frmPickNumber.DialogResult == DialogResult.Cancel)
+			int intQuantity = PickQuantity(objSelectedGear.Quantity - 1, LanguageManager.Instance.GetString("String_SplitGear"));
+			if (intQuantity == 0)
 				return;
 
-			// Create a new piece of Gear.
-			Gear objGear = objSelectedGear.Copy();
-			objGear.Quantity = frmPickNumber.SelectedValue;
-			objGear.Equipped = objSelectedGear.Equipped;
-			objGear.Location = objSelectedGear.Location;
-			objGear.Notes = objSelectedGear.Notes;
-
-			// Update the selected item.
-			objSelectedGear.Quantity -= frmPickNumber.SelectedValue;
-			treGear.SelectedNode.Text = objSelectedGear.DisplayName;
-
+			Gear objGear = _objMover.Split(objSelectedGear, intQuantity);
 			_objFunctions.CreateGearTreeNode(objGear, treGear.SelectedNode.Parent, treGear.SelectedNode.ContextMenuStrip);
-			_objCharacter.Gear.Add(objGear);
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			ShowGearChange();
 		}
 
 		private void cmdGearMergeQty_Click(object sender, EventArgs e)
 		{
 			Gear objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-			List<Gear> lstGear = new List<Gear>();
-
-			foreach (Gear objCharacterGear in _objCharacter.Gear)
-			{
-				bool blnMatch = false;
-				// Matches must happen on Name, Category, Rating, and Extra, plus all plugins.
-				if (objCharacterGear.Name == objGear.Name && objCharacterGear.Category == objGear.Category && objCharacterGear.Rating == objGear.Rating && objCharacterGear.Extra == objGear.Extra && objCharacterGear.InternalId != objGear.InternalId)
-				{
-					blnMatch = true;
-					if (objCharacterGear.Children.Count == objGear.Children.Count)
-					{
-						for (int i = 0; i <= objCharacterGear.Children.Count - 1; i++)
-						{
-							if (objCharacterGear.Children[i].Name != objGear.Children[i].Name || objCharacterGear.Children[i].Extra != objGear.Children[i].Extra || objCharacterGear.Children[i].Rating != objGear.Children[i].Rating)
-							{
-								blnMatch = false;
-								break;
-							}
-						}
-					}
-					else
-						blnMatch = false;
-				}
-
-				if (blnMatch)
-					lstGear.Add(objCharacterGear);
-			}
-
-			// If there were no matches, don't try to merge anything.
-			if (lstGear.Count == 0)
+			IReadOnlyList<Gear> lstStacks = _objMover.StacksFor(objGear);
+			if (lstStacks.Count == 0)
 			{
 				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotMergeGear"), LanguageManager.Instance.GetString("MessageTitle_CannotMergeGear"), MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return;
 			}
 
-			// Show the Select Item window.
 			frmSelectItem frmPickItem = new frmSelectItem();
-			frmPickItem.Gear = lstGear;
+			frmPickItem.Gear = lstStacks.ToList();
 			frmPickItem.ShowDialog(this);
-
 			if (frmPickItem.DialogResult == DialogResult.Cancel)
 				return;
 
-			Gear objSelectedGear = _objFunctions.FindGear(frmPickItem.SelectedItem, _objCharacter.Gear);
-
-			frmSelectNumber frmPickNumber = new frmSelectNumber();
-			frmPickNumber.Minimum = 1;
-			frmPickNumber.Maximum = objGear.Quantity;
-			frmPickNumber.Description = LanguageManager.Instance.GetString("String_MergeGear");
-			frmPickNumber.ShowDialog(this);
-
-			if (frmPickNumber.DialogResult == DialogResult.Cancel)
+			int intQuantity = PickQuantity(objGear.Quantity, LanguageManager.Instance.GetString("String_MergeGear"));
+			if (intQuantity == 0)
 				return;
 
-			// Increase the quantity for the selected item.
-			objSelectedGear.Quantity += frmPickNumber.SelectedValue;
-			// Located the item in the Tree and update its display information.
-			foreach (TreeNode objParent in treGear.Nodes)
-			{
-				foreach (TreeNode objNode in objParent.Nodes)
-				{
-					if (objNode.Tag.ToString() == objSelectedGear.InternalId)
-					{
-						objNode.Text = objSelectedGear.DisplayName;
-						break;
-					}
-				}
-			}
-
-			// Reduce the quantity for the selected item.
-			objGear.Quantity -= frmPickNumber.SelectedValue;
-			if (objGear.Quantity == 0)
-				_objFunctions.ShowRemoval(_objRemover.RemoveGear(objGear.InternalId), treGear, treWeapons);
-			ShowGearChange();
+			Gear objStack = lstStacks.Single(objOther => objOther.InternalId == frmPickItem.SelectedItem);
+			EquipmentRemoval objRemoval = _objMover.Merge(objGear, objStack, intQuantity);
+			_objFunctions.FindNode(objStack.InternalId, treGear).Text = objStack.DisplayName;
+			ShowTaken(objRemoval, objGear, treGear);
 		}
 
 		private void cmdGearMoveToVehicle_Click(object sender, EventArgs e)
 		{
-			frmSelectItem frmPickItem = new frmSelectItem();
-			frmPickItem.Vehicles = _objCharacter.Vehicles;
-			frmPickItem.ShowDialog(this);
-
-			if (frmPickItem.DialogResult == DialogResult.Cancel)
+			Vehicle objVehicle = PickVehicle(new frmSelectItem(), _objCharacter.Vehicles);
+			if (objVehicle == null)
 				return;
 
-			// Locate the selected Vehicle.
-			Vehicle objVehicle = new Vehicle(_objCharacter);
-			foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-			{
-				if (objCharacterVehicle.InternalId == frmPickItem.SelectedItem)
-				{
-					objVehicle = objCharacterVehicle;
-					break;
-				}
-			}
+			Gear objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
+			int intQuantity = PickQuantityToMove(objGear);
+			if (intQuantity == 0)
+				return;
 
-			Gear objSelectedGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-			int intMove = 0;
-			if (objSelectedGear.Quantity == 1)
-				intMove = 1;
-			else
-			{
-				frmSelectNumber frmPickNumber = new frmSelectNumber();
-				frmPickNumber.Minimum = 1;
-				frmPickNumber.Maximum = objSelectedGear.Quantity;
-				frmPickNumber.Description = LanguageManager.Instance.GetString("String_MoveGear");
-				frmPickNumber.ShowDialog(this);
-
-				if (frmPickNumber.DialogResult == DialogResult.Cancel)
-					return;
-
-				intMove = frmPickNumber.SelectedValue;
-			}
-
-			// See if the Vehicle already has a matching piece of Gear.
-			bool blnMatch = false;
-			Gear objFoundGear = new Gear(_objCharacter);
-			foreach (Gear objVehicleGear in objVehicle.Gear)
-			{
-				if (objVehicleGear.Name == objSelectedGear.Name && objVehicleGear.Category == objSelectedGear.Category && objVehicleGear.Rating == objSelectedGear.Rating && objVehicleGear.Extra == objSelectedGear.Extra && objVehicleGear.GearName == objSelectedGear.GearName && objVehicleGear.Notes == objSelectedGear.Notes)
-				{
-					blnMatch = true;
-					objFoundGear = objVehicleGear;
-					if (objVehicleGear.Children.Count == objSelectedGear.Children.Count)
-					{
-						for (int i = 0; i <= objVehicleGear.Children.Count - 1; i++)
-						{
-							if (objVehicleGear.Children[i].Name != objSelectedGear.Children[i].Name || objVehicleGear.Children[i].Extra != objSelectedGear.Children[i].Extra || objVehicleGear.Children[i].Rating != objSelectedGear.Children[i].Rating)
-							{
-								blnMatch = false;
-								break;
-							}
-						}
-					}
-					else
-						blnMatch = false;
-				}
-			}
-
-			if (!blnMatch)
-			{
-				// Create a new piece of Gear.
-				Gear objGear = objSelectedGear.Copy();
-
-				objGear.Parent = null;
-				objGear.Quantity = intMove;
-				objGear.Location = string.Empty;
-
-				// Locate the Node for the selected Vehicle.
-				TreeNode nodParent = new TreeNode();
-				foreach (TreeNode nodNode in treVehicles.Nodes[0].Nodes)
-				{
-					if (nodNode.Tag.ToString() == objVehicle.InternalId)
-					{
-						nodParent = nodNode;
-						break;
-					}
-				}
-
-				_objFunctions.CreateGearTreeNode(objGear, nodParent, cmsVehicleGear);
-				objVehicle.Gear.Add(objGear);
-			}
-			else
-			{
-				// Everything matches up, so just increase the quantity.
-				objFoundGear.Quantity += intMove;
-				foreach (TreeNode nodVehicle in treVehicles.Nodes[0].Nodes)
-				{
-					if (nodVehicle.Tag.ToString() == objVehicle.InternalId)
-					{
-						foreach (TreeNode nodGear in nodVehicle.Nodes)
-						{
-							if (nodGear.Tag.ToString() == objFoundGear.InternalId)
-								nodGear.Text = objFoundGear.DisplayName;
-						}
-					}
-				}
-			}
-
-			// Update the selected item.
-			objSelectedGear.Quantity -= intMove;
-			if (objSelectedGear.Quantity == 0)
-			{
-				if (objSelectedGear.Parent != null)
-					objSelectedGear.Parent.Children.Remove(objSelectedGear);
-				else
-					_objCharacter.Gear.Remove(objSelectedGear);
-				_objFunctions.DeleteGear(objSelectedGear, treWeapons, _objImprovementManager);
-				treGear.SelectedNode.Remove();
-				UpdateCharacterInfo();
-			}
-			else
-			{
-				treGear.SelectedNode.Text = objSelectedGear.DisplayName;
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			GearMove objMove = _objMover.MoveToVehicle(objGear, objVehicle, intQuantity);
+			ShowMoved(objMove, _objFunctions.FindNode(objVehicle.InternalId, treVehicles), cmsVehicleGear);
+			ShowTaken(objMove.Removal, objGear, treGear);
 		}
 
 		private void cmdVehicleMoveToInventory_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Weapon.
-			bool blnFound = false;
-			Weapon objWeapon = new Weapon(_objCharacter);
-			Vehicle objVehicle = new Vehicle(_objCharacter);
-			VehicleMod objMod = new VehicleMod(_objCharacter);
-
-			foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
+			string strId = treVehicles.SelectedNode.Tag.ToString();
+			Weapon objWeapon = _objCharacter.Vehicles.SelectMany(CommonFunctions.WeaponsOf).FirstOrDefault(objMounted => objMounted.InternalId == strId);
+			if (objWeapon != null)
 			{
-				foreach (Weapon objVehicleWeapon in objCharacterVehicle.Weapons)
-				{
-					if (objVehicleWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-					{
-						objWeapon = objVehicleWeapon;
-						objVehicle = objCharacterVehicle;
-						blnFound = true;
-						break;
-					}
-				}
-				foreach (VehicleMod objVehicleMod in objCharacterVehicle.Mods)
-				{
-					foreach (Weapon objVehicleWeapon in objVehicleMod.Weapons)
-					{
-						if (objVehicleWeapon.InternalId == treVehicles.SelectedNode.Tag.ToString())
-						{
-							objWeapon = objVehicleWeapon;
-							objVehicle = objCharacterVehicle;
-							objMod = objVehicleMod;
-							blnFound = true;
-							break;
-						}
-					}
-				}
-			}
-
-			if (blnFound){
-				// Move the Weapons from the Vehicle Mod (or Vehicle) to the character.
-				if (objMod.InternalId != Guid.Empty.ToString())
-					objMod.Weapons.Remove(objWeapon);
-				else
-					objVehicle.Weapons.Remove(objWeapon);
-
-				_objCharacter.Weapons.Add(objWeapon);
-
-				TreeNode objNode = new TreeNode();
-				objNode = treVehicles.SelectedNode;
+				if (_objFunctions.ShowRefusal(_objMover.MoveToInventory(objWeapon)))
+					return;
 
 				treVehicles.SelectedNode.Remove();
-				treWeapons.Nodes[0].Nodes.Add(objNode);
-				objWeapon.VehicleMounted = false;
-				objNode.Expand();
-			}
-			else
-			{
-				// Locate the selected Gear.
-				Vehicle objSelectedVehicle = new Vehicle(_objCharacter);
-				Gear objSelectedGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objSelectedVehicle);
-
-				int intMove = 0;
-				if (objSelectedGear.Quantity == 1)
-					intMove = 1;
-				else
-				{
-					frmSelectNumber frmPickNumber = new frmSelectNumber();
-					frmPickNumber.Minimum = 1;
-					frmPickNumber.Maximum = objSelectedGear.Quantity;
-					frmPickNumber.Description = LanguageManager.Instance.GetString("String_MoveGear");
-					frmPickNumber.ShowDialog(this);
-
-					if (frmPickNumber.DialogResult == DialogResult.Cancel)
-						return;
-
-					intMove = frmPickNumber.SelectedValue;
-				}
-
-				// See if the character already has a matching piece of Gear.
-				bool blnMatch = false;
-				Gear objFoundGear = new Gear(_objCharacter);
-				foreach (Gear objCharacterGear in _objCharacter.Gear)
-				{
-					if (objCharacterGear.Name == objSelectedGear.Name && objCharacterGear.Category == objSelectedGear.Category && objCharacterGear.Rating == objSelectedGear.Rating && objCharacterGear.Extra == objSelectedGear.Extra && objCharacterGear.GearName == objSelectedGear.GearName && objCharacterGear.Notes == objSelectedGear.Notes)
-					{
-						blnMatch = true;
-						objFoundGear = objCharacterGear;
-						if (objCharacterGear.Children.Count == objSelectedGear.Children.Count)
-						{
-							for (int i = 0; i <= objCharacterGear.Children.Count - 1; i++)
-							{
-								if (objCharacterGear.Children[i].Name != objSelectedGear.Children[i].Name || objCharacterGear.Children[i].Extra != objSelectedGear.Children[i].Extra || objCharacterGear.Children[i].Rating != objSelectedGear.Children[i].Rating)
-								{
-									blnMatch = false;
-									break;
-								}
-							}
-						}
-						else
-							blnMatch = false;
-					}
-				}
-
-				if (!blnMatch)
-				{
-					// Create a new piece of Gear.
-					Gear objGear = objSelectedGear.Copy();
-
-					objGear.Parent = null;
-					objGear.Quantity = intMove;
-					_objFunctions.CreateGearTreeNode(objGear, treGear.Nodes[0], cmsGear);
-					_objCharacter.Gear.Add(objGear);
-
-					AddGearImprovements(objGear);
-					UpdateCharacterInfo();
-				}
-				else
-				{
-					// Everything matches up, so just increase the quantity.
-					objFoundGear.Quantity += intMove;
-					foreach (TreeNode nodGear in treGear.Nodes[0].Nodes)
-					{
-						if (nodGear.Tag.ToString() == objFoundGear.InternalId)
-							nodGear.Text = objFoundGear.DisplayName;
-					}
-				}
-
-				// Update the selected item.
-				objSelectedGear.Quantity -= intMove;
-				if (objSelectedGear.Quantity == 0)
-				{
-					// The quantity has reached 0, so remove it entirely.
-					treVehicles.SelectedNode.Remove();
-					foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-						objCharacterVehicle.Gear.Remove(objSelectedGear);
-				}
-				else
-					treVehicles.SelectedNode.Text = objSelectedGear.DisplayName;
+				_objFunctions.CreateWeaponTreeNode(objWeapon, _objWeaponTree).Expand();
+				ShowVehicleChange();
+				return;
 			}
 
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			// An underbarrel Weapon stays on its Weapon.
+			Gear objGear = _objFunctions.FindVehicleGear(strId, _objCharacter.Vehicles, out _);
+			if (objGear == null)
+				return;
+
+			int intQuantity = PickQuantityToMove(objGear);
+			if (intQuantity == 0)
+				return;
+
+			GearMove objMove = _objMover.MoveToInventory(objGear, intQuantity);
+			ShowMoved(objMove, treGear.Nodes[0], cmsGear);
+			ShowTaken(objMove.Removal, objGear, treVehicles);
 		}
-		
+
 		private void cmdGearIncreaseQty_Click(object sender, EventArgs e)
 		{
 			_objGearPicker.PickMore(RefreshSelectedGear);
@@ -5734,29 +5486,9 @@ namespace Chummer
 
 		private void cmdVehicleGearReduceQty_Click(object sender, EventArgs e)
 		{
-			Vehicle objVehicle;
-			// Locate the currently selected piece of Gear.
-			Gear objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out objVehicle);
-
-			if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_ReduceQty")))
-				return;
-
-			objGear.Quantity -= 1;
-
-			if (objGear.Quantity > 0)
-			{
-				treVehicles.SelectedNode.Text = objGear.DisplayName;
-				RefreshSelectedVehicle();
-			}
-			else
-			{
-				// Remove the Gear if its quantity has been reduced to 0.
-				_objFunctions.TakeOutOfVehicle(objGear, objVehicle);
-				treVehicles.SelectedNode.Remove();
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			Gear objGear = _objFunctions.FindVehicleGear(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles, out _);
+			if (_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_ReduceQty")))
+				ShowTaken(_objMover.ReduceInVehicle(objGear), objGear, treVehicles);
 		}
 
 		private void cmdAddQuality_Click(object sender, EventArgs e)
@@ -10466,32 +10198,7 @@ namespace Chummer
 
 		private void cmdWeaponMoveToVehicle_Click(object sender, EventArgs e)
 		{
-			// Locate the selected Weapon.
-			Weapon objWeapon = new Weapon(_objCharacter);
-			foreach (Weapon objCharacterWeapon in _objCharacter.Weapons)
-			{
-				if (objCharacterWeapon.InternalId == treWeapons.SelectedNode.Tag.ToString())
-				{
-					objWeapon = objCharacterWeapon;
-					break;
-				}
-			}
-
-			List<Vehicle> lstVehicles = new List<Vehicle>();
-			foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-			{
-				foreach (VehicleMod objVehicleMod in objCharacterVehicle.Mods)
-				{
-					// Only add a Vehicle to the list if it has a Weapon Mount or Mechanical Arm.
-					if (objVehicleMod.AllowWeapons)
-					{
-						lstVehicles.Add(objCharacterVehicle);
-						break;
-					}
-				}
-			}
-
-			// Cannot continue if there are no Vehicles with a Weapon Mount or Mechanical Arm.
+			IReadOnlyList<Vehicle> lstVehicles = _objMover.VehiclesForWeapons();
 			if (lstVehicles.Count == 0)
 			{
 				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotMoveWeapons"), LanguageManager.Instance.GetString("MessageTitle_CannotMoveWeapons"), MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -10499,93 +10206,26 @@ namespace Chummer
 			}
 
 			frmSelectItem frmPickItem = new frmSelectItem();
-			frmPickItem.Vehicles = lstVehicles;
-			frmPickItem.ShowDialog(this);
+			Vehicle objVehicle = PickVehicle(frmPickItem, lstVehicles);
+			if (objVehicle == null)
+				return;
 
+			frmPickItem.VehicleMods = EquipmentMover.MountsOf(objVehicle).ToList();
+			frmPickItem.ShowDialog(this);
 			if (frmPickItem.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Locate the selected Vehicle.
-			Vehicle objVehicle = new Vehicle(_objCharacter);
-			foreach (Vehicle objCharacterVehicle in _objCharacter.Vehicles)
-			{
-				if (objCharacterVehicle.InternalId == frmPickItem.SelectedItem)
-				{
-					objVehicle = objCharacterVehicle;
-					break;
-				}
-			}
+			Weapon objWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
+			VehicleMod objMount = _objFunctions.FindVehicleMod(frmPickItem.SelectedItem, _objCharacter.Vehicles, out _);
+			IReadOnlyList<string> lstWeaponIds = _objMover.MoveToVehicle(objWeapon, objMount);
 
-			// Now display a list of the acceptable mounting points for the Weapon.
-			List<VehicleMod> lstMods = new List<VehicleMod>();
-			foreach (VehicleMod objVehicleMod in objVehicle.Mods)
-			{
-				if (objVehicleMod.AllowWeapons)
-					lstMods.Add(objVehicleMod);
-			}
-
-			frmPickItem.VehicleMods = lstMods;
-			frmPickItem.ShowDialog(this);
-
-			if (frmPickItem.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Locate the selected Vehicle Mod.
-			VehicleMod objMod = new VehicleMod(_objCharacter);
-			foreach (VehicleMod objCharacterMod in objVehicle.Mods)
-			{
-				if (objCharacterMod.InternalId == frmPickItem.SelectedItem)
-				{
-					objMod = objCharacterMod;
-					break;
-				}
-			}
-
-			// Remove the Weapon from the character and add it to the Vehicle Mod.
-			_objCharacter.Weapons.Remove(objWeapon);
-			objMod.Weapons.Add(objWeapon);
-			objWeapon.VehicleMounted = true;
-			objWeapon.Location = string.Empty;
-
-			// Move the TreeNode to the Vehicle Mod.
-			TreeNode objNode = new TreeNode();
-			objNode = treWeapons.SelectedNode;
-			treWeapons.SelectedNode.Remove();
-
-			foreach (TreeNode objVehicleNode in treVehicles.Nodes[0].Nodes)
-			{
-				foreach (TreeNode objModNode in objVehicleNode.Nodes)
-				{
-					if (objModNode.Tag.ToString() == objMod.InternalId)
-					{
-						objModNode.Nodes.Add(objNode);
-						objModNode.Expand();
-						objNode.Expand();
-						break;
-					}
-				}
-			}
-
-			// Remove any Improvements from the Character.
-			foreach (WeaponAccessory objAccessory in objWeapon.WeaponAccessories)
-			{
-				foreach (Gear objGear in objAccessory.Gear)
-					_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-			}
-			if (objWeapon.UnderbarrelWeapons.Count > 0)
-			{
-				foreach (Weapon objUnderbarrelWeapon in objWeapon.UnderbarrelWeapons)
-				{
-					foreach (WeaponAccessory objAccessory in objUnderbarrelWeapon.WeaponAccessories)
-					{
-						foreach (Gear objGear in objAccessory.Gear)
-							_objFunctions.DeleteGear(objGear, treWeapons, _objImprovementManager);
-					}
-				}
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			TreeNode objNode = treWeapons.SelectedNode;
+			_objFunctions.RemoveNodes(lstWeaponIds, treWeapons);
+			objNode.Remove();
+			TreeNode objMountNode = _objFunctions.FindNode(objMount.InternalId, treVehicles);
+			_objFunctions.CreateWeaponTreeNode(objWeapon, objMountNode, _objVehicleTree.WeaponMenus).Expand();
+			objMountNode.Expand();
+			ShowWeaponChange();
 		}
 
 		private void cmdArmorBIncrease_Click(object sender, EventArgs e)
@@ -16864,25 +16504,6 @@ namespace Chummer
 			// Look through any children and add their Improvements as well.
 			foreach (Cyberware objChild in objCyberware.Children)
 				CopyCyberwareImprovements(objSource, objDestination, objChild);
-		}
-
-		/// <summary>
-		/// Recursive method to add a Gear's Improvements to a character when moving them from a Vehicle.
-		/// </summary>
-		/// <param name="objGear">Gear to create Improvements for.
-		/// </param>
-		private void AddGearImprovements(Gear objGear)
-		{
-			string strForce = "";
-			if (objGear.Bonus != null)
-			{
-				if (objGear.Extra != string.Empty)
-					strForce = objGear.Extra;
-				_objImprovementManager.ForcedValue = strForce;
-				_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, true, objGear.Rating, objGear.DisplayNameShort);
-			}
-			foreach (Gear objChild in objGear.Children)
-				AddGearImprovements(objChild);
 		}
 
 		/// <summary>
