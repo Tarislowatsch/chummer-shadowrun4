@@ -116,7 +116,7 @@ jobs:
           done
           echo "::error::No release candidate run for $HEAD_SHA succeeded."; exit 1
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: chummer-release
           run-id: ${{ steps.candidate.outputs.run || github.run_id }}
