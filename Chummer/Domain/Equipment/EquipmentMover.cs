@@ -173,14 +173,12 @@ namespace Chummer
 			return CommonFunctions.GearOf(new[] { objWeapon });
 		}
 
-		// A Focus gives its bonus once it is bonded.
+		// Gear that is not equipped gives no bonus, nor do the plugins in it.
 		private void AddBonuses(Gear objGear)
 		{
-			if (objGear.Bonus != null && !objGear.Category.EndsWith("Foci"))
-			{
-				_objImprovementManager.ForcedValue = objGear.Extra;
-				_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, true, objGear.Rating, objGear.DisplayNameShort);
-			}
+			if (!objGear.Equipped)
+				return;
+			_objFunctions.AddGearBonus(objGear, _objImprovementManager);
 			foreach (Gear objChild in objGear.Children)
 				AddBonuses(objChild);
 		}

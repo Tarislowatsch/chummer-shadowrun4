@@ -792,12 +792,7 @@ namespace Chummer
 
 							if (objStack.Bonded)
 							{
-								foreach (Gear objFociGear in objStack.Gear)
-								{
-									if (objFociGear.Extra != string.Empty)
-										_objImprovementManager.ForcedValue = objFociGear.Extra;
-									_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId, objFociGear.Bonus, false, objFociGear.Rating, objFociGear.DisplayNameShort);
-								}
+								CommonFunctions.AddStackedFocusBonus(objStack, _objImprovementManager);
 								objNode.Checked = true;
 							}
 
@@ -976,45 +971,7 @@ namespace Chummer
 		public void ChangeGearEquippedStatus(Gear objGear, bool blnEquipped)
 		{
 			if (blnEquipped)
-			{
-				// Add any Improvements from the Gear.
-				if (objGear.Bonus != null)
-				{
-					bool blnAddImprovement = true;
-					// If this is a Focus which is not bonded, don't do anything.
-					if (objGear.Category != "Stacked Focus")
-					{
-						if (objGear.Category.EndsWith("Foci"))
-							blnAddImprovement = objGear.Bonded;
-
-						if (blnAddImprovement)
-						{
-							if (objGear.Extra != string.Empty)
-								_objImprovementManager.ForcedValue = objGear.Extra;
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-						}
-					}
-					else
-					{
-						// Stacked Foci need to be handled a little differently.
-						foreach (StackedFocus objStack in _objCharacter.StackedFoci)
-						{
-							if (objStack.GearId == objGear.InternalId)
-							{
-								if (objStack.Bonded)
-								{
-									foreach (Gear objFociGear in objStack.Gear)
-									{
-										if (objFociGear.Extra != string.Empty)
-											_objImprovementManager.ForcedValue = objFociGear.Extra;
-										_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId, objFociGear.Bonus, false, objFociGear.Rating, objFociGear.DisplayNameShort);
-									}
-								}
-							}
-						}
-					}
-				}
-			}
+				_objFunctions.AddGearBonus(objGear, _objImprovementManager);
 			else
 			{
 				// Remove any Improvements from the Gear.
