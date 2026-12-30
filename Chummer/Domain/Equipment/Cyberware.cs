@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// A piece of Cyberware.
 	/// </summary>
-	public class Cyberware : CatalogEntity
+	public class Cyberware : DiscountableEntity
 	{
 		private string _strCategory = "";
 		private string _strLimbSlot = "";
@@ -35,7 +35,6 @@ namespace Chummer
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
 		private string _strForceGrade = "";
-		private bool _blnDiscountCost = false;
 		private Cyberware _objParent;
 
 		#region Helper Methods
@@ -410,9 +409,7 @@ namespace Chummer
 				}
 			}
 
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
+			LoadNotesAndDiscount(objNode);
 
 			if (blnCopy)
 			{
@@ -862,24 +859,6 @@ namespace Chummer
 			get
 			{
 				return _lstGear;
-			}
-		}
-
-		/// <summary>
-		/// Whether or not the Cyberware's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
 			}
 		}
 

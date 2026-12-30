@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// Standard Character Gear.
 	/// </summary>
-	public class Gear : CatalogEntity
+	public class Gear : DiscountableEntity
 	{
 		protected string _strCategory = "";
 		protected int _intMaxRating = 0;
@@ -47,7 +47,6 @@ namespace Chummer
 		private int _intChildCostMultiplier = 1;
 		private int _intChildAvailModifier = 0;
 		protected Gear _objParent = null;
-		protected bool _blnDiscountCost = false;
 		protected string _strGearName = "";
 		protected bool _blnIncludedInParent = false;
 
@@ -652,8 +651,7 @@ namespace Chummer
 			OptionalField.Read(objNode, "page", ref _strPage);
 			OptionalField.Read(objNode, "gearname", ref _strGearName);
 			OptionalField.Read(objNode, "location", ref _strLocation);
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
+			LoadNotesAndDiscount(objNode);
 		}
 
 		/// <summary>
@@ -1351,24 +1349,6 @@ namespace Chummer
 			set
 			{
 				_objParent = value;
-			}
-		}
-
-		/// <summary>
-		/// Whether or not the Gear's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
 			}
 		}
 

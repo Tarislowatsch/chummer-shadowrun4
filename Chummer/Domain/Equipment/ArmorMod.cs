@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// A piece of Armor Modification.
 	/// </summary>
-	public class ArmorMod : CatalogEntity
+	public class ArmorMod : DiscountableEntity
 	{
 		private string _strCategory = "";
 		private string _strArmorCapacity = "[0]";
@@ -28,7 +28,6 @@ namespace Chummer
 		private string _strAltName = "";
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
-		private bool _blnDiscountCost = false;
 		private Armor _objParent;
 
 		#region Constructor, Create, Save, Load, and Print Methods
@@ -163,9 +162,7 @@ namespace Chummer
 			OptionalField.Read(objNode, "equipped", ref _blnEquipped);
 			OptionalField.Read(objNode, "extra", ref _strExtra);
 			OptionalField.Read(objNode, "weaponguid", ref _guiWeaponID);
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
+			LoadNotesAndDiscount(objNode);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -505,24 +502,6 @@ namespace Chummer
 			set
 			{
 				_strExtra = value;
-			}
-		}
-
-		/// <summary>
-		/// Whether or not the Armor Mod's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
 			}
 		}
 

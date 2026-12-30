@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// Vehicle.
 	/// </summary>
-	public class Vehicle : CatalogEntity
+	public class Vehicle : DiscountableEntity
 	{
 		private string _strCategory = "";
 		private int _intHandling = 0;
@@ -33,7 +33,6 @@ namespace Chummer
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
 		private List<string> _lstLocations = new List<string>();
-		private bool _blnDiscountCost = false;
 
 		// Condition Monitor Progress.
 		private int _intPhysicalCMFilled = 0;
@@ -377,9 +376,7 @@ namespace Chummer
 				}
 			}
 
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
+			LoadNotesAndDiscount(objNode);
 
 			if (objNode["locations"] != null)
 			{
@@ -1046,23 +1043,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
-			}
-		}
 		#endregion
 
 		#region Complex Properties

@@ -14,9 +14,9 @@ namespace Chummer.GoldenMaster.Tests
 		private const string NoId = "00000000-0000-0000-0000-000000000000";
 
 		// An item without any data: its save holds the values it starts with.
-		private static (Action<XmlTextWriter> Save, Action<XmlNode> Load) NewItem(string type)
+		private static (Action<XmlTextWriter> Save, Action<XmlNode> Load) NewItem(string type, bool created = false)
 		{
-			Character character = new Character();
+			Character character = new Character { Created = created };
 			switch (type)
 			{
 				case "Armor":
@@ -158,6 +158,27 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.NotEqual(Guid.Empty, Guid.Parse(first));
 			Assert.NotEqual(first, Reloaded("Lifestyle", ("guid", id))["guid"].InnerText);
+		}
+
+		[Theory]
+		[InlineData("Armor")]
+		[InlineData("ArmorMod")]
+		[InlineData("Commlink")]
+		[InlineData("Cyberware")]
+		[InlineData("Gear")]
+		[InlineData("OperatingSystem")]
+		[InlineData("Vehicle")]
+		[InlineData("VehicleMod")]
+		[InlineData("Weapon")]
+		[InlineData("WeaponAccessory")]
+		[InlineData("WeaponMod")]
+		public void ADiscountEndsWithTheCreation(string type)
+		{
+			XmlNode saved = Reloaded(type, ("discountedcost", "True"));
+			(Action<XmlTextWriter> save, Action<XmlNode> load) = NewItem(type, created: true);
+			load(saved);
+
+			Assert.Equal("False", ProbeObjects.Saved(save).DocumentElement["discountedcost"].InnerText);
 		}
 
 		[Fact]

@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// Weapon Modification.
 	/// </summary>
-	public class WeaponMod : CatalogEntity
+	public class WeaponMod : DiscountableEntity
 	{
 		private int _intSlots = 0;
 		private string _strCost = "";
@@ -35,7 +35,6 @@ namespace Chummer
 		private string _strAltName = "";
 		private string _strAltPage = "";
 		private string _strExtra = "";
-		private bool _blnDiscountCost = false;
 		private Weapon _objParent;
 
 		#region Constructor, Create, Save, Load, and Print Methods
@@ -159,8 +158,7 @@ namespace Chummer
 			OptionalField.Read(objNode, "accessorycostmultiplier", ref _intAccessoryCostMultiplier);
 			OptionalField.Read(objNode, "modcostmultiplier", ref _intModCostMultiplier);
 			OptionalField.Read(objNode, "addmode", ref _strAddMode);
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
+			LoadNotesAndDiscount(objNode);
 			OptionalField.Read(objNode, "fullburst", ref _intFullBurst);
 			OptionalField.Read(objNode, "suppressive", ref _intSuppressive);
 			OptionalField.Read(objNode, "dvbonus", ref _intDVBonus);
@@ -512,24 +510,6 @@ namespace Chummer
 			set
 			{
 				_strExtra = value;
-			}
-		}
-
-		/// <summary>
-		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
 			}
 		}
 

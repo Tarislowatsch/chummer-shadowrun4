@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// Weapon Accessory.
 	/// </summary>
-	public class WeaponAccessory : CatalogEntity
+	public class WeaponAccessory : DiscountableEntity
 	{
 		private string _strMount = "";
 		private string _strRC = "";
@@ -24,7 +24,6 @@ namespace Chummer
 		private string _strAltPage = "";
 		private XmlNode _nodAllowGear;
 		private List<Gear> _lstGear = new List<Gear>();
-		private bool _blnDiscountCost = false;
 		private Weapon _objParent;
 		private string _strDicePool = "";
 
@@ -170,9 +169,7 @@ namespace Chummer
 				}
 			}
 
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
+			LoadNotesAndDiscount(objNode);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -457,24 +454,6 @@ namespace Chummer
 			get
 			{
 				return _lstGear;
-			}
-		}
-
-		/// <summary>
-		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
 			}
 		}
 

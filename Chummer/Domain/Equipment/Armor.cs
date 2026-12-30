@@ -11,7 +11,7 @@ namespace Chummer
 	/// <summary>
 	/// A specific piece of Armor.
 	/// </summary>
-	public class Armor : CatalogEntity
+	public class Armor : DiscountableEntity
 	{
 		private string _strCategory = "";
 		private string _strB = "0";
@@ -31,7 +31,6 @@ namespace Chummer
 		private string _strAltName = "";
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
-		private bool _blnDiscountCost = false;
 
 		#region Constructor, Create, Save, Load, and Print Methods
 		public Armor(Character objCharacter) : base(objCharacter)
@@ -284,9 +283,7 @@ namespace Chummer
 
 			OptionalField.Read(objNode, "location", ref _strLocation);
 
-			OptionalField.Read(objNode, "notes", ref _strNotes);
-
-			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
+			LoadNotesAndDiscount(objNode);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -726,23 +723,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
-			}
-		}
 		#endregion
 
 		#region Complex Properties
