@@ -340,7 +340,7 @@ CI uses it to split the net across parallel jobs.
 
 The tests of one collection run one after another, so
 [`tools/ci/GoldenMaster.ps1`](../tools/ci/GoldenMaster.ps1) runs everything
-outside the form net in nine processes at once. CI spreads them over three jobs
+outside the form net in eleven processes at once. CI spreads them over three jobs
 per configuration:
 
 ```
@@ -368,6 +368,8 @@ per configuration:
   115 s, and `limits` took 304 s and 240 s. `limits`, a part of four classes,
   was the slowest one in both Debug runs.
 - **When a part grows well past the others,** move classes to another part.
+  On 30.12.2026 `rest` took 20 minutes of the 25 a job has, so the additions
+  of gear, weapons and vehicles became parts of their own.
   `'--logger', 'trx'` added to the script's arguments records the time of each
   test in `net48-<part>-results`.
 - **To change the number of shards,** change the table and the matrix of the
