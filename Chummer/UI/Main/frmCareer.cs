@@ -14233,7 +14233,7 @@ namespace Chummer
 							lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
 
 							cmsVehicleAmmoSingleShot.Enabled = objWeapon.AllowMode("SS") || objWeapon.AllowMode("SA");
-							cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF");
+							cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF") || objWeapon.AllowMode("FA");
 							cmsVehicleAmmoLongBurst.Enabled = objWeapon.AllowMode("FA");
 							cmsVehicleAmmoFullBurst.Enabled = objWeapon.AllowMode("FA");
 							cmsVehicleAmmoSuppressiveFire.Enabled = objWeapon.AllowMode("FA");
@@ -14439,7 +14439,7 @@ namespace Chummer
 							lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
 
 							cmsVehicleAmmoSingleShot.Enabled = objWeapon.AllowMode("SS") || objWeapon.AllowMode("SA");
-							cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF");
+							cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF") || objWeapon.AllowMode("FA");
 							cmsVehicleAmmoLongBurst.Enabled = objWeapon.AllowMode("FA");
 							cmsVehicleAmmoFullBurst.Enabled = objWeapon.AllowMode("FA");
 							cmsVehicleAmmoSuppressiveFire.Enabled = objWeapon.AllowMode("FA");
@@ -14773,7 +14773,7 @@ namespace Chummer
 								lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
 
 								cmsVehicleAmmoSingleShot.Enabled = objWeapon.AllowMode("SS") || objWeapon.AllowMode("SA");
-								cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF");
+								cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF") || objWeapon.AllowMode("FA");
 								cmsVehicleAmmoLongBurst.Enabled = objWeapon.AllowMode("FA");
 								cmsVehicleAmmoFullBurst.Enabled = objWeapon.AllowMode("FA");
 								cmsVehicleAmmoSuppressiveFire.Enabled = objWeapon.AllowMode("FA");

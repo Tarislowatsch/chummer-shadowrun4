@@ -202,6 +202,7 @@ Unreleased
 - in the vehicle list, removing or using up gear no longer hides a weapon that another vehicle still has; older saves can hold such gear
 - in career mode, a weapon that gear brought into a vehicle can be fired and its ammunition slot can be changed; it was always out of ammunition
 - in career mode, "Buy Ammo" for an underbarrel weapon buys ammunition for that weapon; it asked for a category
+- in career mode, a weapon in a vehicle with full auto but no burst fire can fire a short burst, as a carried one
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

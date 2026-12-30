@@ -21,10 +21,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"FA",
-				"carried, underbarrel: Fire+Reload (Short Burst (3 bullets), Long Burst (6 bullets), Full Burst (10 "
-				+ "bullets), Suppressive Fire (20 bullets)) 0; Slot 1 Empty -> 1 / mounted, mounted underbarrel, built "
-				+ "in: Fire+Reload (Long Burst (6 bullets), Full Burst (10 bullets), Suppressive Fire (20 bullets)) 0; "
-				+ "Slot 1 Empty -> 1"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Short Burst (3 bullets), "
+				+ "Long Burst (6 bullets), Full Burst (10 bullets), Suppressive Fire (20 bullets)) 0; Slot 1 Empty -> 1"
 			},
 			{
 				"SA",
@@ -210,7 +208,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"SA/BF/FA | carried, underbarrel, mounted, mounted underbarrel, built in: uses 1",
 				"BF | carried, underbarrel, mounted, mounted underbarrel, built in: uses 3",
-				"FA | carried, underbarrel: uses 3 / mounted, mounted underbarrel, built in: uses 6",
+				"FA | carried, underbarrel, mounted, mounted underbarrel, built in: uses 3",
 			}, outcomes);
 		}
 
