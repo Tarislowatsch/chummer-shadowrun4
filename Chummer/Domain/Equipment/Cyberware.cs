@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// A piece of Cyberware.
 	/// </summary>
-	public class Cyberware : CatalogEntity
+	public class Cyberware : DiscountableEntity
 	{
 		private string _strCategory = "";
 		private string _strLimbSlot = "";
@@ -35,7 +35,6 @@ namespace Chummer
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
 		private string _strForceGrade = "";
-		private bool _blnDiscountCost = false;
 		private Cyberware _objParent;
 
 		#region Helper Methods
@@ -315,73 +314,25 @@ namespace Chummer
 			_guiID = LoadGuid(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
-			try
-			{
-				_strLimbSlot = objNode["limbslot"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "limbslot", ref _strLimbSlot);
 			_strESS = objNode["ess"].InnerText;
 			_strCapacity = objNode["capacity"].InnerText;
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
 
 			_intRating = Convert.ToInt32(objNode["rating"].InnerText);
-			try
-			{
-				_intMinRating = Convert.ToInt32(objNode["minrating"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "minrating", ref _intMinRating);
 			_intMaxRating = Convert.ToInt32(objNode["maxrating"].InnerText);
 			_strSubsystems = objNode["subsystems"].InnerText;
 			_objGrade = ConvertToCyberwareGrade(objNode["grade"].InnerText, _objImprovementSource);
-			try
-			{
-				_strLocation = objNode["location"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnSuite = Convert.ToBoolean(objNode["suite"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intEssenceDiscount = Convert.ToInt32(objNode["essdiscount"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strForceGrade = objNode["forcegrade"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "location", ref _strLocation);
+			OptionalField.Read(objNode, "suite", ref _blnSuite);
+			OptionalField.Read(objNode, "essdiscount", ref _intEssenceDiscount);
+			OptionalField.Read(objNode, "forcegrade", ref _strForceGrade);
 			_nodBonus = objNode["bonus"];
-			try
-			{
-				_nodAllowGear = objNode["allowgear"];
-			}
-			catch
-			{
-			}
+			_nodAllowGear = objNode["allowgear"];
 			_objImprovementSource = objImprovement.ConvertToImprovementSource(objNode["improvementsource"].InnerText);
 			foreach (XmlNode objWeaponId in objNode.SelectNodes("weaponguid"))
 				WeaponIDs.Add(objWeaponId.InnerText);
@@ -458,21 +409,7 @@ namespace Chummer
 				}
 			}
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			LoadNotesAndDiscount(objNode);
 
 			if (blnCopy)
 			{
@@ -922,24 +859,6 @@ namespace Chummer
 			get
 			{
 				return _lstGear;
-			}
-		}
-
-		/// <summary>
-		/// Whether or not the Cyberware's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
 			}
 		}
 

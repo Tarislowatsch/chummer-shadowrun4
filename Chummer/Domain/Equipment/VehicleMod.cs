@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// Vehicle Modification.
 	/// </summary>
-	public class VehicleMod : CatalogEntity
+	public class VehicleMod : DiscountableEntity
 	{
 		private string _strCategory = "";
 		private string _strLimit = "";
@@ -34,7 +34,6 @@ namespace Chummer
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
 		private string _strExtra = "";
-		private bool _blnDiscountCost = false;
 
 		// Variables used to calculate the Mod's cost from the Vehicle.
 		private int _intVehicleCost = 0;
@@ -172,49 +171,19 @@ namespace Chummer
 			_strSlots = objNode["slots"].InnerText;
 			_intRating = Convert.ToInt32(objNode["rating"].InnerText);
 			_strMaxRating = objNode["maxrating"].InnerText;
-			try
-			{
-				_intResponse = Convert.ToInt32(objNode["response"].InnerText);
-				_intSystem = Convert.ToInt32(objNode["system"].InnerText);
-				_intFirewall = Convert.ToInt32(objNode["firewall"].InnerText);
-				_intSignal = Convert.ToInt32(objNode["signal"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intPilot = Convert.ToInt32(objNode["pilot"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "response", ref _intResponse);
+			OptionalField.Read(objNode, "system", ref _intSystem);
+			OptionalField.Read(objNode, "firewall", ref _intFirewall);
+			OptionalField.Read(objNode, "signal", ref _intSignal);
+			OptionalField.Read(objNode, "pilot", ref _intPilot);
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
 
 			_blnIncludeInVehicle = Convert.ToBoolean(objNode["included"].InnerText);
-			try
-			{
-				_blnInstalled = Convert.ToBoolean(objNode["installed"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strSubsystems = objNode["subsystems"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "installed", ref _blnInstalled);
+			OptionalField.Read(objNode, "subsystems", ref _strSubsystems);
 
 			if (objNode.InnerXml.Contains("<weapons>"))
 			{
@@ -236,34 +205,9 @@ namespace Chummer
 					_lstCyberware.Add(objCyberware);
 				}
 			}
-			try
-			{
-				_nodBonus = objNode["bonus"];
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strExtra = objNode["extra"].InnerText;
-			}
-			catch
-			{
-			}
+			_nodBonus = objNode["bonus"];
+			LoadNotesAndDiscount(objNode);
+			OptionalField.Read(objNode, "extra", ref _strExtra);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -706,23 +650,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
-			}
-		}
 		#endregion
 
 		#region Complex Properties

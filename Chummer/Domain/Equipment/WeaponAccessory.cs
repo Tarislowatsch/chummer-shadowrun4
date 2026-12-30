@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// Weapon Accessory.
 	/// </summary>
-	public class WeaponAccessory : CatalogEntity
+	public class WeaponAccessory : DiscountableEntity
 	{
 		private string _strMount = "";
 		private string _strRC = "";
@@ -24,7 +24,6 @@ namespace Chummer
 		private string _strAltPage = "";
 		private XmlNode _nodAllowGear;
 		private List<Gear> _lstGear = new List<Gear>();
-		private bool _blnDiscountCost = false;
 		private Weapon _objParent;
 		private string _strDicePool = "";
 
@@ -131,52 +130,16 @@ namespace Chummer
 			_strName = objNode["name"].InnerText;
 			_strMount = objNode["mount"].InnerText;
 			_strRC = objNode["rc"].InnerText;
-			try
-			{
-				_intRCGroup = Convert.ToInt32(objNode["rcgroup"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intConceal = Convert.ToInt32(objNode["conceal"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "rcgroup", ref _intRCGroup);
+			OptionalField.Read(objNode, "conceal", ref _intConceal);
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
 			_blnIncludedInWeapon = Convert.ToBoolean(objNode["included"].InnerText);
-			try
-			{
-				_blnInstalled = Convert.ToBoolean(objNode["installed"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_nodAllowGear = objNode["allowgear"];
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "installed", ref _blnInstalled);
+			_nodAllowGear = objNode["allowgear"];
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strDicePool = objNode["dicepool"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "dicepool", ref _strDicePool);
 
 			if (objNode.InnerXml.Contains("<gears>"))
 			{
@@ -206,21 +169,7 @@ namespace Chummer
 				}
 			}
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			LoadNotesAndDiscount(objNode);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -505,24 +454,6 @@ namespace Chummer
 			get
 			{
 				return _lstGear;
-			}
-		}
-
-		/// <summary>
-		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
 			}
 		}
 
