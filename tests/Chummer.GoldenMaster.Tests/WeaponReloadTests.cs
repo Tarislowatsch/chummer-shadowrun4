@@ -33,7 +33,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mounted | cancelled", "4 of rounds, 20 rounds -> offers rounds x20 | 10, 15; 4 of rounds; clean" },
 			{
 				"mounted | external source as well",
-				"0, 20 rounds -> offers rounds x20, External Source x1 | 10; 10 of unknown"
+				"0, 20 rounds -> offers rounds x20, External Source x1 | 10, 100; 100 of unknown"
 			},
 			{ "mounted | external source only", "0 -> 100 of unknown" },
 			{ "mounted | for another weapon", "0, 9 rounds, 1 pack [9 rounds] -> 0; clean" },
@@ -410,8 +410,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "10", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
 			{
 				"10(battery) or external",
-				"carried, underbarrel, mounted, mounted underbarrel, built in: offers 10, external; 0; clean; throws "
-				+ "FormatException"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: offers 10, 100; 100 of unknown"
 			},
 			{ "10(c)", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
 			{ "10(c) + Energy", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
@@ -430,8 +429,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"10(c) or external source",
-				"carried, underbarrel: offers 10, 100; 100 of unknown / mounted, mounted underbarrel, built in: 10 "
-				+ "of unknown"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: offers 10, 100; 100 of unknown"
 			},
 			{ "10(c)/15(c)", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
 			{ "15(c)x2", "carried, underbarrel, mounted, mounted underbarrel, built in: 15 of unknown" },
@@ -440,8 +438,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "2x10(c)", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
 			{
 				"2x10(c) or external source",
-				"carried, underbarrel: offers 10, 100; 100 of unknown / mounted, mounted underbarrel, built in: 10 "
-				+ "of unknown"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: offers 10, 100; 100 of unknown"
 			},
 			{
 				"2x10(d) or 2x15(d)",
@@ -455,10 +452,7 @@ namespace Chummer.GoldenMaster.Tests
 				+ "of unknown"
 			},
 			{ "Special", "carried, underbarrel, mounted, mounted underbarrel, built in: 100 of unknown" },
-			{
-				"belt",
-				"carried, underbarrel, mounted, mounted underbarrel, built in: 0; clean; throws FormatException"
-			},
+			{ "belt", "carried, underbarrel, mounted, mounted underbarrel, built in: 250 of unknown" },
 			{ "external source", "carried, underbarrel, mounted, mounted underbarrel, built in: 100 of unknown" },
 		};
 

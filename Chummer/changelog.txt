@@ -203,6 +203,9 @@ Unreleased
 - in career mode, a weapon that gear brought into a vehicle can be fired and its ammunition slot can be changed; it was always out of ammunition
 - in career mode, "Buy Ammo" for an underbarrel weapon buys ammunition for that weapon; it asked for a category
 - in career mode, a weapon in a vehicle with full auto but no burst fire can fire a short burst, as a carried one
+- in career mode, reloading a weapon that takes a belt only, such as an M-2HB, loads 250 rounds; it crashed
+- in career mode, reloading a Welding Laser from its external source loads 100 rounds; it crashed
+- in career mode, a weapon in a vehicle with a clip or an external source offers both sizes when it is reloaded; the external source loaded one clip
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

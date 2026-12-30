@@ -9398,10 +9398,11 @@ namespace Chummer
 			if (objWeapon.CalculatedAmmo(true).Contains(" or ") || objWeapon.CalculatedAmmo(true).Contains("x") || objWeapon.CalculatedAmmo(true).Contains("Special") || objWeapon.CalculatedAmmo(true).Contains("+"))
 			{
 				string strWeaponAmmo = objWeapon.CalculatedAmmo(true).ToLower();
-				if (strWeaponAmmo.Contains("external source"))
+				if (strWeaponAmmo.Contains("external"))
 					blnExternalSource = true;
 				// Get rid of external source, special, or belt, and + energy.
 				strWeaponAmmo = strWeaponAmmo.Replace("external source", "100");
+				strWeaponAmmo = strWeaponAmmo.Replace("external", "100");
 				strWeaponAmmo = strWeaponAmmo.Replace("special", "100");
 				strWeaponAmmo = strWeaponAmmo.Replace(" + energy", "");
 				strWeaponAmmo = strWeaponAmmo.Replace(" or belt", " or 250(belt)");
@@ -9429,7 +9430,7 @@ namespace Chummer
 				string strAmmo = objWeapon.CalculatedAmmo(true);
 				if (strAmmo.Contains("("))
 					strAmmo = strAmmo.Substring(0, strAmmo.IndexOf("("));
-				lstCount.Add(strAmmo);
+				lstCount.Add(strAmmo == "belt" ? "250" : strAmmo);
 			}
 
 			// Find all of the Ammo for the current Weapon that the character is carrying.
@@ -10185,13 +10186,14 @@ namespace Chummer
 			Weapon objWeapon = SelectedVehicleWeapon(out Vehicle objVehicle);
 
 			// Determine which loading methods are available to the Weapon.
-			if (objWeapon.CalculatedAmmo().Contains(" or ") || objWeapon.CalculatedAmmo().Contains("x") || objWeapon.CalculatedAmmo().Contains("Special") || objWeapon.CalculatedAmmo().Contains("+"))
+			if (objWeapon.CalculatedAmmo(true).Contains(" or ") || objWeapon.CalculatedAmmo(true).Contains("x") || objWeapon.CalculatedAmmo(true).Contains("Special") || objWeapon.CalculatedAmmo(true).Contains("+"))
 			{
-				string strWeaponAmmo = objWeapon.CalculatedAmmo().ToLower();
-				if (strWeaponAmmo.Contains("external source"))
+				string strWeaponAmmo = objWeapon.CalculatedAmmo(true).ToLower();
+				if (strWeaponAmmo.Contains("external"))
 					blnExternalSource = true;
 				// Get rid of external source, special, or belt, and + energy.
 				strWeaponAmmo = strWeaponAmmo.Replace("external source", "100");
+				strWeaponAmmo = strWeaponAmmo.Replace("external", "100");
 				strWeaponAmmo = strWeaponAmmo.Replace("special", "100");
 				strWeaponAmmo = strWeaponAmmo.Replace(" + energy", "");
 				strWeaponAmmo = strWeaponAmmo.Replace(" or belt", "");
@@ -10216,10 +10218,10 @@ namespace Chummer
 			else
 			{
 				// Nothing weird in the ammo string, so just use the number given.
-				string strAmmo = objWeapon.CalculatedAmmo();
+				string strAmmo = objWeapon.CalculatedAmmo(true);
 				if (strAmmo.Contains("("))
 					strAmmo = strAmmo.Substring(0, strAmmo.IndexOf("("));
-				lstCount.Add(strAmmo);
+				lstCount.Add(strAmmo == "belt" ? "250" : strAmmo);
 			}
 
 			// Find all of the Ammo for the current Weapon that the character is carrying.
