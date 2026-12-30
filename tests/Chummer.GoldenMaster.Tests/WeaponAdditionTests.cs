@@ -639,39 +639,18 @@ namespace Chummer.GoldenMaster.Tests
 			},
 		};
 
-		private sealed class Case : Addition
-		{
-			internal bool Enforced = true;
-			internal int Rating;
-		}
-
-		private static Case Gun(Action<Form, Character> holder = null, string handler = AddWeapon)
+		private static Addition Gun(Action<Form, Character> holder = null, string handler = AddWeapon)
 		{
 			return With(Part(handler, "Ares Predator IV", holder), addition => addition.Category = "Heavy Pistols");
 		}
 
 		// Another weapon than its holder: the selected node tells them apart.
-		private static Case Underbarrel(Action<Form, Character> holder, string handler = AddUnderbarrel)
+		private static Addition Underbarrel(Action<Form, Character> holder, string handler = AddUnderbarrel)
 		{
 			return With(Part(handler, "Colt America L36", holder), addition => addition.Category = "Light Pistols");
 		}
 
-		private static Case Part(string handler, string item, Action<Form, Character> holder)
-		{
-			return new Case { Handler = handler, Item = item, Holder = holder };
-		}
-
-		private static Case With(Case addition, Action<Case> change)
-		{
-			change(addition);
-			return addition;
-		}
-
-		private static readonly Action<Case> Poor = addition => addition.Nuyen = 0;
-		private static readonly Action<Case> Twice = addition => addition.Buttons = AddTwo;
-		private static readonly Action<Case> Cancelled = addition => addition.Buttons = CancelThenAccept;
-
-		private static readonly Dictionary<string, Func<Case>> Cases = new Dictionary<string, Func<Case>>
+		private static readonly Dictionary<string, Func<Addition>> Cases = new Dictionary<string, Func<Addition>>
 		{
 			{ "weapon", () => Gun() },
 			{ "weapon, add more", () => With(Gun(), Twice) },
@@ -756,13 +735,7 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(Additions))]
 		public void AnAdditionInAForm(string fixture, string part)
 		{
-			Func<string, bool> belongs = name => name.Split(',')[0] == part;
-			string prefix = AdditionProbe.Case(fixture);
-			Dictionary<string, string> actual = Cases.Where(pair => belongs(pair.Key))
-				.ToDictionary(pair => AdditionProbe.Case(fixture, pair.Key), pair => Add(fixture, pair.Value()));
-
-			PinnedLines.AssertEqual("additions", Pinned.Where(pair => pair.Key.StartsWith(prefix) && belongs(pair.Key.Substring(prefix.Length)))
-				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+			AssertPart(fixture, part, Pinned, Cases, addition => Add(fixture, addition));
 		}
 
 		// The forms ask before they show the dialog: here the domain refuses on its own.
@@ -900,19 +873,14 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(parts, weapon.TotalCost);
 		}
 
-		private static string Add(string fixture, Case addition)
+		private static string Add(string fixture, Addition addition)
 		{
 			addition.Tree = addition.Handler.StartsWith("tsVehicle") ? "treVehicles" : "treWeapons";
 			return AdditionProbe.Add(fixture, addition,
 				(dialog, button) => EquipmentForm.PickWeapon(dialog, addition.Category, addition.Item, false, button)
 					|| EquipmentForm.PickWeaponAccessory(dialog, addition.Item, false, button)
-					|| EquipmentForm.PickMod(dialog, addition.Item, false, button, () =>
-					{
-						if (addition.Rating > 0)
-							FormHost.ControlField<NumericUpDown>(dialog, "nudRating").Value = addition.Rating;
-					}),
-				dialog => false,
-				character => character.Options.EnforceCapacity = addition.Enforced);
+					|| PickMod(dialog, addition, button),
+				dialog => false);
 		}
 
 		private static bool PickPistol(Form dialog)
@@ -930,7 +898,7 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
-		private static Action<Form, Character> MountedPistol(Action<Weapon> change = null)
+		internal static Action<Form, Character> MountedPistol(Action<Weapon> change = null)
 		{
 			return (form, character) =>
 			{
@@ -987,7 +955,7 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().WeaponMods.First().InternalId);
 		}
 
-		private static void MountedPartSelected(Form form, Character character)
+		internal static void MountedPartSelected(Form form, Character character)
 		{
 			MountedPistol()(form, character);
 			KarmaUndoTests.Pick(form, "treVehicles", MountedWeapon(character).WeaponMods.First().InternalId);
@@ -1008,11 +976,6 @@ namespace Chummer.GoldenMaster.Tests
 			UnderbarrelSelected(form, character);
 			Buy(form, AddAccessory, dialog => EquipmentForm.PickWeaponAccessory(dialog, "Imaging Scope", true));
 			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().UnderbarrelWeapons.Last().WeaponAccessories.Last().InternalId);
-		}
-
-		private static Action<Form, Character> Nothing(string tree)
-		{
-			return (form, character) => FormHost.ControlField<TreeView>(form, tree).SelectedNode = null;
 		}
 
 		// Older saves can hold one, the forms no longer add it.

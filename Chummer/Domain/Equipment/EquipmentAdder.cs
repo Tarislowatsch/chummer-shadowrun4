@@ -61,19 +61,11 @@ namespace Chummer
 			if (IsCancelled(objMod))
 				return new EquipmentAddition<ArmorMod>(AdditionRefusal.ChoiceCancelled);
 
-			int intOriginalCost = objArmor.TotalCost;
-			objArmor.ArmorMods.Add(objMod);
-			AdditionRefusal enmRefusal = AdditionRefusal.None;
-			if (EnforcesCapacity && objArmor.CapacityRemaining < 0)
-				enmRefusal = AdditionRefusal.CapacityReached;
-			else if (!Pay(objArmor.TotalCost - intOriginalCost, objMod.TotalAvail, intMarkup, blnFree, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorMod") + " " + objMod.DisplayNameShort,
-				NuyenExpenseType.AddArmorMod, objMod))
-				enmRefusal = AdditionRefusal.NotEnoughNuyen;
-			if (enmRefusal != AdditionRefusal.None)
-			{
-				_objRemover.RemoveArmor(objMod.InternalId);
-				return new EquipmentAddition<ArmorMod>(enmRefusal);
-			}
+			EquipmentAddition<ArmorMod> objAddition = AddPart(objMod, objArmor.ArmorMods, () => objArmor.TotalCost, objMod.TotalAvail, intMarkup, blnFree,
+				LanguageManager.Instance.GetString("String_ExpensePurchaseArmorMod") + " " + objMod.DisplayNameShort, NuyenExpenseType.AddArmorMod, () => objArmor.CapacityRemaining < 0,
+				() => _objRemover.RemoveArmor(objMod.InternalId));
+			if (objAddition.Refusal != AdditionRefusal.None)
+				return objAddition;
 
 			return Added(objMod, lstWeapons);
 		}
@@ -202,7 +194,7 @@ namespace Chummer
 			string strReason = blnOnVehicle
 				? LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponAccessory")
 				: LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponAccessory");
-			return AddPart(objAccessory, objHolder.WeaponAccessories, objHolder, objAccessory.TotalAvail, intMarkup, blnFree, strReason + " " + objAccessory.DisplayNameShort,
+			return AddPart(objAccessory, objHolder.WeaponAccessories, () => objHolder.TotalCost, objAccessory.TotalAvail, intMarkup, blnFree, strReason + " " + objAccessory.DisplayNameShort,
 				blnOnVehicle ? NuyenExpenseType.AddVehicleWeaponAccessory : NuyenExpenseType.AddWeaponAccessory);
 		}
 
@@ -239,25 +231,140 @@ namespace Chummer
 			string strReason = blnOnVehicle
 				? LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponMod")
 				: LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponMod");
-			return AddPart(objMod, objHolder.WeaponMods, objHolder, objMod.TotalAvail, intMarkup, blnFree, strReason + " " + objMod.DisplayNameShort,
+			return AddPart(objMod, objHolder.WeaponMods, () => objHolder.TotalCost, objMod.TotalAvail, intMarkup, blnFree, strReason + " " + objMod.DisplayNameShort,
 				blnOnVehicle ? NuyenExpenseType.AddVehicleWeaponMod : NuyenExpenseType.AddWeaponMod);
 		}
 
-		// A part can change the price of the others: the character pays what the Weapon costs more.
-		private EquipmentAddition<T> AddPart<T>(T objPart, List<T> lstParts, Weapon objHolder, string strAvail, int intMarkup, bool blnFree, string strReason, NuyenExpenseType enmType) where T : CatalogEntity
+		// - a part can change the price of the others: the character pays what the holder costs more
+		// - a part can add room as well: whether the holder is overfull shows only with the part in it
+		// - a part that brought bonuses needs its own way back
+		private EquipmentAddition<T> AddPart<T>(T objPart, List<T> lstParts, Func<int> funcHolderCost, string strAvail, int intMarkup, bool blnFree, string strReason, NuyenExpenseType enmType, Func<bool> funcIsOverfull = null, Action actTakeBack = null) where T : CatalogEntity
 		{
-			int intOriginalCost = objHolder.TotalCost;
+			int intOriginalCost = funcHolderCost();
 			lstParts.Add(objPart);
-			if (Pay(objHolder.TotalCost - intOriginalCost, strAvail, intMarkup, blnFree, strReason, enmType, objPart))
+			AdditionRefusal enmRefusal = AdditionRefusal.None;
+			if (EnforcesCapacity && funcIsOverfull != null && funcIsOverfull())
+				enmRefusal = AdditionRefusal.CapacityReached;
+			else if (!Pay(funcHolderCost() - intOriginalCost, strAvail, intMarkup, blnFree, strReason, enmType, objPart))
+				enmRefusal = AdditionRefusal.NotEnoughNuyen;
+			if (enmRefusal == AdditionRefusal.None)
 				return new EquipmentAddition<T>(objPart);
 
-			lstParts.Remove(objPart);
-			return new EquipmentAddition<T>(AdditionRefusal.NotEnoughNuyen);
+			if (actTakeBack == null)
+				lstParts.Remove(objPart);
+			else
+				actTakeBack();
+			return new EquipmentAddition<T>(enmRefusal);
 		}
 
 		private static XmlNode DataOf(Weapon objWeapon)
 		{
 			return CatalogLookup.Find("weapons.xml", "weapons/weapon", objWeapon.Name);
+		}
+
+		/// <summary>
+		/// Add a new Vehicle.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="intMarkup">Markup in percent.</param>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		public EquipmentAddition<Vehicle> AddVehicle(string strName, int intMarkup, bool blnFree)
+		{
+			return AddVehicle(NewVehicle(strName), intMarkup, blnFree);
+		}
+
+		/// <summary>
+		/// Add a used Vehicle.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="strAvail">Its Availability, as the data writes it.</param>
+		/// <param name="intCost">Its price before the markup.</param>
+		/// <param name="intMarkup">Markup in percent.</param>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		public EquipmentAddition<Vehicle> AddUsedVehicle(string strName, string strAvail, int intCost, int intMarkup, bool blnFree)
+		{
+			Vehicle objVehicle = NewVehicle(strName);
+			objVehicle.Avail = strAvail;
+			objVehicle.Cost = intCost.ToString();
+			return AddVehicle(objVehicle, intMarkup, blnFree);
+		}
+
+		private Vehicle NewVehicle(string strName)
+		{
+			Vehicle objVehicle = new Vehicle(_objCharacter);
+			objVehicle.Create(CatalogLookup.Find("vehicles.xml", "vehicles/vehicle", strName));
+			return objVehicle;
+		}
+
+		private EquipmentAddition<Vehicle> AddVehicle(Vehicle objVehicle, int intMarkup, bool blnFree)
+		{
+			if (!Pay(objVehicle.TotalCost, objVehicle.CalculatedAvail, intMarkup, blnFree, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicle") + " " + objVehicle.DisplayNameShort,
+				NuyenExpenseType.AddVehicle, objVehicle))
+				return new EquipmentAddition<Vehicle>(AdditionRefusal.NotEnoughNuyen);
+
+			_objCharacter.Vehicles.Add(objVehicle);
+			return new EquipmentAddition<Vehicle>(objVehicle);
+		}
+
+		/// <summary>
+		/// Add a mod to a Vehicle.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="intRating">Wanted Rating, 0 if it has none. Armor stops at what the Vehicle can hold.</param>
+		/// <param name="intMarkup">Markup in percent.</param>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		public EquipmentAddition<VehicleMod> AddVehicleMod(string strName, int intRating, int intMarkup, bool blnFree, Vehicle objVehicle)
+		{
+			VehicleMod objMod = NewVehicleMod(strName, intRating);
+			if (objMod.Name.StartsWith("Armor"))
+				objMod.Rating = Math.Min(objMod.Rating, objVehicle.MaxArmor);
+			if (objMod.Bonus?["selecttext"] != null)
+			{
+				if (!SelectionPrompt.Default.TryPickText(LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", objMod.DisplayNameShort), "", out string strText))
+					return new EquipmentAddition<VehicleMod>(AdditionRefusal.ChoiceCancelled);
+				objMod.Extra = strText;
+			}
+
+			EquipmentAddition<VehicleMod> objAddition = AddPart(objMod, objVehicle.Mods, () => objVehicle.TotalCost, objMod.TotalAvail, intMarkup, blnFree,
+				LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleMod") + " " + objMod.DisplayNameShort, NuyenExpenseType.AddVehicleMod, () => objVehicle.Slots < objVehicle.SlotsUsed);
+			if (objAddition.Refusal != AdditionRefusal.None)
+				return objAddition;
+
+			if (objMod.Bonus?["improvesensor"] != null)
+				objAddition.ChangedSensor = VehicleSensor.Improve(objVehicle, _objCharacter);
+			return objAddition;
+		}
+
+		private VehicleMod NewVehicleMod(string strName, int intRating)
+		{
+			VehicleMod objMod = new VehicleMod(_objCharacter);
+			objMod.Create(CatalogLookup.Find("vehicles.xml", "mods/mod", strName), intRating);
+			return objMod;
+		}
+
+		/// <summary>
+		/// Whether a mod of a Vehicle stands for its age, so that only a retrofit takes it away.
+		/// </summary>
+		public bool NeedsRetrofit(VehicleMod objMod)
+		{
+			return objMod.Name == "Obsolete" || (objMod.Name == "Obsolescent" && _objCharacter.Options.AllowObsolescentUpgrade);
+		}
+
+		/// <summary>
+		/// Replace the mod that stands for the age of a Vehicle. After creation the character pays, without an undo.
+		/// </summary>
+		/// <param name="intPercent">Price in percent of the Vehicle's.</param>
+		public EquipmentAddition<VehicleMod> Retrofit(VehicleMod objMod, Vehicle objVehicle, int intPercent)
+		{
+			int intCost = Convert.ToInt32(Convert.ToInt32(objVehicle.Cost) * (intPercent / 100.0));
+			if (_objCharacter.Created && !NuyenPurchase.TryBook(_objCharacter, intCost, LanguageManager.Instance.GetString("String_ExpenseVehicleRetrofit").Replace("{0}", objVehicle.DisplayName), null))
+				return new EquipmentAddition<VehicleMod>(AdditionRefusal.NotEnoughNuyen);
+
+			VehicleMod objRetrofit = NewVehicleMod("Retrofit", 0);
+			objRetrofit.Cost = intCost.ToString();
+			objVehicle.Mods.Add(objRetrofit);
+			_objRemover.RemoveVehicle(objMod.InternalId);
+			return new EquipmentAddition<VehicleMod>(objRetrofit);
 		}
 
 		/// <summary>

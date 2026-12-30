@@ -227,6 +227,39 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(expected, armor.AllowedModCategories);
 		}
 
+		// Strength Upgrade fills the armor, any further mod is too much.
+		[Fact]
+		public void ARefusedModLeavesNothingAndIsNotBooked()
+		{
+			Character character = new Character { Created = true, Nuyen = 1000000 };
+			character.Options.EnforceCapacity = true;
+			character.Options.ArmorSuitCapacity = true;
+			EquipmentAdder adder = AdditionProbe.AdderFor(character);
+			Armor armor = adder.AddArmor("Light Military Armor", 0, true).Item;
+			armor.ArmorCapacity = "1";
+
+			Assert.Equal(AdditionRefusal.None, adder.AddArmorMod(armor, "Strength Upgrade", 1, 0, false).Refusal);
+			int mods = armor.ArmorMods.Count;
+			int bonuses = character.Improvements.Count;
+			Assert.Equal(AdditionRefusal.CapacityReached, adder.AddArmorMod(armor, "Mobility Upgrade", 1, 0, false).Refusal);
+
+			Assert.Equal(mods, armor.ArmorMods.Count);
+			Assert.Equal(bonuses, character.Improvements.Count);
+			ExpenseLogEntry entry = Assert.Single(character.ExpenseEntries);
+			Assert.Equal("Purchased Armor Mod Strength Upgrade AddArmorMod", entry.Reason + " " + entry.Undo.NuyenType);
+		}
+
+		[Fact]
+		public void AWeaponModGivesItsWeapon()
+		{
+			Character character = new Character();
+			EquipmentAdder adder = AdditionProbe.AdderFor(character);
+
+			adder.AddArmorMod(adder.AddArmor("Light Military Armor", 0, true).Item, "Integrated Weapon: Light Pistol", 0, 0, true);
+
+			Assert.Equal("Light Pistol", Assert.Single(character.Weapons).Name);
+		}
+
 		private static string Add(string fixture, Case addition)
 		{
 			string added = null;

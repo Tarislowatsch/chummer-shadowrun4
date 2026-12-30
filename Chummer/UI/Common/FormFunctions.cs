@@ -705,6 +705,143 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Let the user pick Vehicles for the character.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the Vehicles to the character.</param>
+		/// <param name="objVehicleTree">Vehicle list to append the Nodes to.</param>
+		/// <param name="actAdded">Updates the form after a Vehicle was added.</param>
+		public void PickVehicles(IWin32Window frmOwner, EquipmentAdder objAdder, FormVehicleTree objVehicleTree, Action actAdded)
+		{
+			PickWhileWanted(() =>
+			{
+				frmSelectVehicle frmPickVehicle = new frmSelectVehicle(_objCharacter, _objCharacter.Created);
+				if (frmPickVehicle.ShowDialog(frmOwner) == DialogResult.Cancel)
+					return false;
+
+				EquipmentAddition<Vehicle> objAdded = frmPickVehicle.UsedVehicle
+					? objAdder.AddUsedVehicle(frmPickVehicle.SelectedVehicle, frmPickVehicle.UsedAvail, frmPickVehicle.UsedCost, frmPickVehicle.Markup, frmPickVehicle.FreeCost)
+					: objAdder.AddVehicle(frmPickVehicle.SelectedVehicle, frmPickVehicle.Markup, frmPickVehicle.FreeCost);
+				return ShowAddition(objAdded, frmPickVehicle.AddAgain, objAddition =>
+				{
+					objVehicleTree.SelectedNode = CreateVehicleTreeNode(objAddition.Item, objVehicleTree);
+					actAdded();
+				});
+			});
+		}
+
+		/// <summary>
+		/// Let the user pick mods for the Vehicle that the selected item belongs to, or tell them to select one.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objAdder">Adds the mods to the Vehicle.</param>
+		/// <param name="objVehicleTree">Vehicle list that holds the Vehicle.</param>
+		/// <param name="actAdded">Updates the form after a mod was added.</param>
+		public void PickVehicleMods(IWin32Window frmOwner, EquipmentAdder objAdder, FormVehicleTree objVehicleTree, Action actAdded)
+		{
+			Vehicle objVehicle = SelectVehicleOfPart(objVehicleTree);
+			if (objVehicle == null)
+			{
+				ShowRefusal(LanguageManager.Instance.GetString("Message_SelectVehicle"), LanguageManager.Instance.GetString("MessageTitle_SelectVehicle"));
+				return;
+			}
+
+			TreeNode objVehicleNode = objVehicleTree.SelectedNode;
+			PickWhileWanted(() =>
+			{
+				frmSelectVehicleMod frmPickMod = new frmSelectVehicleMod(_objCharacter, _objCharacter.Created)
+				{
+					VehicleCost = Convert.ToInt32(objVehicle.Cost),
+					Body = objVehicle.Body,
+					Speed = objVehicle.Speed,
+					AccelRunning = objVehicle.AccelRunning,
+					AccelWalking = objVehicle.AccelWalking,
+					DeviceRating = objVehicle.DeviceRating,
+					HasModularElectronics = objVehicle.HasModularElectronics(),
+				};
+				if (frmPickMod.ShowDialog(frmOwner) == DialogResult.Cancel)
+					return false;
+
+				return ShowAddition(objAdder.AddVehicleMod(frmPickMod.SelectedMod, frmPickMod.SelectedRating, frmPickMod.Markup, frmPickMod.FreeCost, objVehicle), frmPickMod.AddAgain, objAddition =>
+				{
+					CreateVehicleModTreeNode(objAddition.Item, objVehicleNode, objVehicleTree);
+					ShowSensor(objAddition.ChangedSensor, objVehicleNode.TreeView);
+					actAdded();
+				});
+			});
+		}
+
+		// Null if no Vehicle or part of one is selected.
+		private Vehicle SelectVehicleOfPart(FormVehicleTree objVehicleTree)
+		{
+			TreeNode objNode = objVehicleTree.SelectedNode;
+			while (objNode?.Level > 1)
+				objNode = objNode.Parent;
+			objVehicleTree.SelectedNode = objNode;
+			return FindVehicle(objNode?.Tag.ToString(), _objCharacter.Vehicles);
+		}
+
+		/// <summary>
+		/// Delete what is selected in the Vehicle list, if the user confirms it. An outdated Vehicle gets a retrofit.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objRemover">Removes the item from the character.</param>
+		/// <param name="objAdder">Retrofits the Vehicle.</param>
+		/// <param name="objVehicleTree">Vehicle list that holds the item.</param>
+		/// <returns>Whether anything changed.</returns>
+		public bool DeleteFromVehicles(IWin32Window frmOwner, EquipmentRemover objRemover, EquipmentAdder objAdder, FormVehicleTree objVehicleTree)
+		{
+			TreeNode objNode = objVehicleTree.SelectedNode;
+			if (objNode == null || objNode.Level == 0)
+				return false;
+
+			string strId = objNode.Tag.ToString();
+			if (ShowRefusal(objRemover.RefusalFor(strId)))
+				return false;
+
+			// Anything else has an InternalId for its Tag. After a renaming, only the text is right.
+			Vehicle objVehicle = FindVehicle(objNode.Parent.Tag.ToString(), _objCharacter.Vehicles);
+			if (objVehicle != null && !Guid.TryParse(strId, out _))
+			{
+				if (!ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicleLocation")))
+					return false;
+
+				objRemover.RemoveVehicleLocation(objNode.Text, objVehicle);
+				DissolveLocation(objNode, objNode.Parent);
+				return true;
+			}
+
+			if (!ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicle")))
+				return false;
+
+			VehicleMod objMod = FindVehicleMod(strId, _objCharacter.Vehicles, out objVehicle);
+			return objMod != null && objAdder.NeedsRetrofit(objMod)
+				? PickRetrofit(frmOwner, objAdder, objMod, objVehicle, objVehicleTree)
+				: ShowRemoval(objRemover.RemoveVehicle(strId), objNode.TreeView, objNode.TreeView);
+		}
+
+		private bool PickRetrofit(IWin32Window frmOwner, EquipmentAdder objAdder, VehicleMod objMod, Vehicle objVehicle, FormVehicleTree objVehicleTree)
+		{
+			frmSelectNumber frmPickPercent = new frmSelectNumber
+			{
+				Minimum = 0,
+				Maximum = 1000,
+				Description = LanguageManager.Instance.GetString("String_Retrofit"),
+			};
+			if (frmPickPercent.ShowDialog(frmOwner) == DialogResult.Cancel)
+				return false;
+
+			EquipmentAddition<VehicleMod> objRetrofit = objAdder.Retrofit(objMod, objVehicle, frmPickPercent.SelectedValue);
+			if (ShowRefusal(objRetrofit.Refusal))
+				return false;
+
+			TreeNode objNode = objVehicleTree.SelectedNode;
+			CreateVehicleModTreeNode(objRetrofit.Item, objNode.Parent, objVehicleTree);
+			objNode.Remove();
+			return true;
+		}
+
+		/// <summary>
 		/// Let the user pick Weapons for the selected mount of a Vehicle.
 		/// </summary>
 		/// <param name="frmOwner">Form that owns the dialog.</param>
