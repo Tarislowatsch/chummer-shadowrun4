@@ -28,6 +28,11 @@ namespace Chummer.GoldenMaster.Tests
 			{ "reduce, the last in a location", "carried: 1 kit on the shelf; weapons: gun of kit; bonus: kit -> ; dirty" },
 			{ "reduce, bound focus", "carried: 1 kit bonded; weapons: gun of kit; bonus: kit; bound: kit -> ; dirty" },
 			{ "reduce, stacked focus", "carried: 1 kit; bonus: stack; bound: kit -> ; dirty" },
+			{
+				"reduce, the last beside another stack",
+				"carried: 1 kit, 3 kit; weapons: gun of kit; bonus: kit -> carried: 3 kit; weapons: gun of kit; bonus: "
+				+ "twin 2; dirty"
+			},
 			{ "reduce stowed, some left", "van: 3 kit -> van: 2 kit; dirty" },
 			{ "reduce stowed, the last", "van: 1 kit; van weapons: gun of kit -> ; dirty" },
 			{ "reduce stowed, the last plugin", "van: 1 kit [1 part]; van weapons: gun of part -> van: 1 kit; dirty" },
@@ -51,12 +56,13 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"merge, all",
 				"carried: 5 kit, 3 kit; weapons: gun of kit; bonus: kit -> frmSelectNumber 'Enter the number of items to "
-				+ "move to the stack.' 1 to 5; carried: 8 kit; dirty"
+				+ "move to the stack.' 1 to 5; carried: 8 kit; weapons: gun of kit; bonus: twin 2; dirty"
 			},
 			{
 				"merge, all with a plugin",
 				"carried: 5 kit [1 part], 3 kit [1 part]; weapons: gun of part; bonus: part -> frmSelectNumber 'Enter the "
-				+ "number of items to move to the stack.' 1 to 5; carried: 8 kit [1 part]; dirty"
+				+ "number of items to move to the stack.' 1 to 5; carried: 8 kit [1 part]; weapons: gun of part; bonus: "
+				+ "part; dirty"
 			},
 			{
 				"merge, all into a location",
@@ -86,7 +92,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"merge, bound focus",
 				"carried: 1 kit bonded, 1 kit; weapons: gun of kit; bonus: kit; bound: kit -> frmSelectNumber 'Enter the "
-				+ "number of items to move to the stack.' 1 to 1; carried: 2 kit; dirty"
+				+ "number of items to move to the stack.' 1 to 1; carried: 2 kit; weapons: gun of kit; dirty"
 			},
 			{
 				"merge, stacked focus",
@@ -229,6 +235,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "reduce, the last in a location", Case(Reduce, 0, scene => scene.At(scene.Giving(scene.Carried("kit", 1)))) },
 			{ "reduce, bound focus", Case(Reduce, 0, scene => scene.Bound(scene.Carried("kit", 1))) },
 			{ "reduce, stacked focus", Case(Reduce, 0, scene => scene.BoundStack(scene.Carried("kit", 1))) },
+			{ "reduce, the last beside another stack", Case(Reduce, 0, scene => scene.Twin(scene.Giving(scene.Carried("kit", 1)), 3)) },
 
 			{ "reduce stowed, some left", Case(ReduceStowed, 0, scene => scene.Stowed("kit", 3)) },
 			{ "reduce stowed, the last", Case(ReduceStowed, 0, scene => scene.Giving(scene.Stowed("kit", 1))) },

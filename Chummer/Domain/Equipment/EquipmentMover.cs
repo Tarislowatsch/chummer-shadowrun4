@@ -28,7 +28,7 @@ namespace Chummer
 		/// <returns>What went with the last piece, null if some are left.</returns>
 		public EquipmentRemoval Reduce(Gear objGear)
 		{
-			return Take(objGear, 1, _objRemover.RemoveGear);
+			return TakeCarried(objGear, 1);
 		}
 
 		/// <summary>
@@ -37,7 +37,7 @@ namespace Chummer
 		/// <returns>What went with the last piece, null if some are left.</returns>
 		public EquipmentRemoval ReduceInVehicle(Gear objGear)
 		{
-			return Take(objGear, 1, _objRemover.RemoveVehicle);
+			return TakeStowed(objGear, 1);
 		}
 
 		/// <summary>
@@ -67,7 +67,7 @@ namespace Chummer
 		public EquipmentRemoval Merge(Gear objGear, Gear objStack, int intQuantity)
 		{
 			objStack.Quantity += intQuantity;
-			return Take(objGear, intQuantity, _objRemover.RemoveGear);
+			return TakeCarried(objGear, intQuantity, objStack);
 		}
 
 		/// <summary>
@@ -75,7 +75,7 @@ namespace Chummer
 		/// </summary>
 		public GearMove MoveToVehicle(Gear objGear, Vehicle objVehicle, int intQuantity)
 		{
-			return Move(objGear, objVehicle.Gear, intQuantity, _objRemover.RemoveGear);
+			return Move(objGear, objVehicle.Gear, intQuantity, TakeCarried);
 		}
 
 		/// <summary>
@@ -83,7 +83,7 @@ namespace Chummer
 		/// </summary>
 		public GearMove MoveToInventory(Gear objGear, int intQuantity)
 		{
-			GearMove objMove = Move(objGear, _objCharacter.Gear, intQuantity, _objRemover.RemoveVehicle);
+			GearMove objMove = Move(objGear, _objCharacter.Gear, intQuantity, TakeStowed);
 			if (!objMove.JoinedStack)
 				AddBonuses(objMove.Item);
 			return objMove;
@@ -137,7 +137,7 @@ namespace Chummer
 			return RemovalRefusal.None;
 		}
 
-		private GearMove Move(Gear objGear, List<Gear> lstTarget, int intQuantity, Func<string, EquipmentRemoval> funcRemove)
+		private GearMove Move(Gear objGear, List<Gear> lstTarget, int intQuantity, Func<Gear, int, EquipmentRemoval> funcTake)
 		{
 			Gear objStack = lstTarget.LastOrDefault(objOther => objOther.IsSameStack(objGear) && objOther.GearName == objGear.GearName
 				&& objOther.Notes == objGear.Notes);
@@ -150,16 +150,66 @@ namespace Chummer
 				objItem.Location = "";
 				lstTarget.Add(objItem);
 			}
-			return new GearMove(objItem, objStack != null, Take(objGear, intQuantity, funcRemove));
+			return new GearMove(objItem, objStack != null, funcTake(objGear, intQuantity));
 		}
 
-		// Only the original is bonded.
+		// Only the original is bonded and keeps the weapons it brought.
 		private static Gear CopyOf(Gear objGear, int intQuantity)
 		{
 			Gear objCopy = objGear.Copy();
 			objCopy.Quantity = intQuantity;
 			objCopy.Bonded = false;
+			ForgetWeapons(objCopy);
 			return objCopy;
+		}
+
+		private static void ForgetWeapons(Gear objGear)
+		{
+			objGear.WeaponID = Guid.Empty.ToString();
+			foreach (Gear objChild in objGear.Children)
+				ForgetWeapons(objChild);
+		}
+
+		private EquipmentRemoval TakeCarried(Gear objGear, int intQuantity)
+		{
+			return TakeCarried(objGear, intQuantity, StacksFor(objGear).FirstOrDefault());
+		}
+
+		private EquipmentRemoval TakeCarried(Gear objGear, int intQuantity, Gear objRest)
+		{
+			if (objGear.Quantity <= intQuantity && objRest != null)
+				HandOver(objGear, objRest);
+			return Take(objGear, intQuantity, _objRemover.RemoveGear);
+		}
+
+		private EquipmentRemoval TakeStowed(Gear objGear, int intQuantity)
+		{
+			return Take(objGear, intQuantity, _objRemover.RemoveVehicle);
+		}
+
+		// - a stack split off has no weapons and bonuses of its own
+		// - older saves have both stacks refer to the same weapon
+		// - the bond of a Focus ends with it
+		private void HandOver(Gear objGear, Gear objRest)
+		{
+			if (objRest.WeaponID == Guid.Empty.ToString() || objRest.WeaponID == objGear.WeaponID)
+			{
+				objRest.WeaponID = objGear.WeaponID;
+				objGear.WeaponID = Guid.Empty.ToString();
+			}
+			if (objRest.Equipped && !objGear.Bonded && !BonusesOf(objRest).Any())
+			{
+				foreach (Improvement objImprovement in BonusesOf(objGear))
+					objImprovement.SourceName = objRest.InternalId;
+			}
+			foreach (var objPair in objGear.Children.Zip(objRest.Children, (objChild, objOther) => new { objChild, objOther }))
+				HandOver(objPair.objChild, objPair.objOther);
+		}
+
+		private List<Improvement> BonusesOf(Gear objGear)
+		{
+			return _objCharacter.Improvements.Where(objImprovement => objImprovement.ImproveSource == Improvement.ImprovementSource.Gear
+				&& objImprovement.SourceName == objGear.InternalId).ToList();
 		}
 
 		private static EquipmentRemoval Take(Gear objGear, int intQuantity, Func<string, EquipmentRemoval> funcRemove)

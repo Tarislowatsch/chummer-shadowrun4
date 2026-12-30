@@ -18,6 +18,70 @@ namespace Chummer.GoldenMaster.Tests
 			mover = new EquipmentMover(character, improvements, new EquipmentRemover(character, improvements));
 		}
 
+		// Saves from before the fix hold split stacks that share a weapon.
+		[Theory]
+		[InlineData("merge", false)]
+		[InlineData("merge", true)]
+		[InlineData("use up the original", false)]
+		[InlineData("use up the original", true)]
+		[InlineData("use up the copy", false)]
+		[InlineData("use up the copy", true)]
+		[InlineData("stow the original", false)]
+		[InlineData("stow the original", true)]
+		public void TheRestOfASplitStackKeepsWeaponsAndBonuses(string way, bool shared)
+		{
+			Gear kit = Bought(2, character.Gear, character.Weapons);
+			Gear copy = mover.Split(kit, 1);
+			if (shared)
+			{
+				copy.WeaponID = kit.WeaponID;
+				copy.Children[0].WeaponID = kit.Children[0].WeaponID;
+			}
+
+			EquipmentRemoval removal = way == "merge" ? mover.Merge(kit, copy, 1)
+				: way == "stow the original" ? mover.MoveToVehicle(kit, NewVan(), 1).Removal
+				: mover.Reduce(way == "use up the copy" ? copy : kit);
+
+			Assert.Empty(removal.WeaponIds);
+			AssertComplete(Assert.Single(character.Gear));
+		}
+
+		[Fact]
+		public void MergingTwoBoughtStacksLeavesOneSetOfWeaponsAndBonuses()
+		{
+			Gear kit = Bought(1, character.Gear, character.Weapons), other = Bought(1, character.Gear, character.Weapons);
+
+			Assert.Equal(2, mover.Merge(kit, other, 1).WeaponIds.Count);
+
+			AssertComplete(other);
+		}
+
+		[Fact]
+		public void AStackThatIsNotEquippedTakesOverTheWeaponsOnly()
+		{
+			Gear kit = Bought(2, character.Gear, character.Weapons);
+			Gear copy = mover.Split(kit, 1);
+			copy.Equipped = copy.Children[0].Equipped = false;
+
+			mover.Merge(kit, copy, 1);
+
+			Assert.Equal(new[] { copy.WeaponID, copy.Children[0].WeaponID }, character.Weapons.Select(weapon => weapon.InternalId));
+			Assert.Empty(Sources());
+		}
+
+		[Fact]
+		public void ACopyInAnotherVehicleDoesNotReferToTheWeapon()
+		{
+			Vehicle first = NewVan(), second = NewVan();
+			Gear kit = Bought(2, first.Gear, first.Weapons);
+			Gear carried = mover.MoveToInventory(kit, 1).Item;
+			Gear copy = mover.MoveToVehicle(carried, second, 1).Item;
+
+			Assert.Empty(mover.ReduceInVehicle(copy).WeaponIds);
+
+			Assert.Equal(2, first.Weapons.Count);
+		}
+
 		// Unequipped gear gives nothing, nor do the plugins in it.
 		[Theory]
 		[InlineData(true, true, 2)]
@@ -114,6 +178,12 @@ namespace Chummer.GoldenMaster.Tests
 				gear.WeaponID = weapons.Last().InternalId;
 			}
 			return gear;
+		}
+
+		private void AssertComplete(Gear kit)
+		{
+			Assert.Equal(new[] { kit.WeaponID, kit.Children[0].WeaponID }, character.Weapons.Select(weapon => weapon.InternalId));
+			Assert.Equal(new[] { kit.InternalId, kit.Children[0].InternalId }, Sources());
 		}
 
 		private string[] Sources()
