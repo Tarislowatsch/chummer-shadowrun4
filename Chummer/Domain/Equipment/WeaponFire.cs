@@ -26,6 +26,14 @@ namespace Chummer
 		private const int LongBurstRounds = 6;
 
 		/// <summary>
+		/// Whether the Weapon is loaded with rounds.
+		/// </summary>
+		public static bool UsesRounds(Weapon objWeapon)
+		{
+			return objWeapon.WeaponType == "Ranged" || objWeapon.Ammo != "0";
+		}
+
+		/// <summary>
 		/// Whether the Weapon can fire that way at all.
 		/// </summary>
 		public static bool Allows(Weapon objWeapon, FireMode enmMode)

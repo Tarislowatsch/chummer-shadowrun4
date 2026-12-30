@@ -207,6 +207,8 @@ Unreleased
 - in career mode, reloading a Welding Laser from its external source loads 100 rounds; it crashed
 - in career mode, a weapon in a vehicle with a clip or an external source offers both sizes when it is reloaded; the external source loaded one clip
 - in career mode, reloading a weapon shows the new quantity of ammunition in a gear or vehicle location; the list kept the old one
+- in career mode, fire and reload are off for a vehicle, its gear and its mods, and for a weapon without ammunition; they stayed on after selecting a weapon, and reloading crashed
+- in career mode, an underbarrel weapon loaded from an external source says so in the list of its slots; it said Empty
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

@@ -42,16 +42,10 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"four slots",
-				"carried, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) 2; Slot 1 "
-				+ "rounds [chip, tracer], Slot 2 inside, Slot 3 External Source, Slot 4 Empty -> 2 / underbarrel: "
-				+ "Fire+Reload (Single Shot (1 bullet)) 2; Slot 1 rounds [chip, tracer], Slot 2 inside, Slot 3 Empty, "
-				+ "Slot 4 Empty -> 2"
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
+				+ "2; Slot 1 rounds [chip, tracer], Slot 2 inside, Slot 3 External Source, Slot 4 Empty -> 2"
 			},
-			{
-				"melee",
-				"carried: nothing / underbarrel: Fire+Reload; Slot 1 Empty -> 1 / mounted, mounted underbarrel, "
-				+ "built in: Fire+Reload (Single Shot (1 bullet)) 0; Slot 1 Empty -> 1"
-			},
+			{ "melee", "carried, underbarrel, mounted, mounted underbarrel, built in: nothing" },
 			{
 				"melee with rounds",
 				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
@@ -146,6 +140,46 @@ namespace Chummer.GoldenMaster.Tests
 			return (buttons.Length == 0 ? "nothing" : string.Join("+", buttons))
 				+ (modes.Length == 0 ? "" : " (" + string.Join(", ", modes) + ") " + WeaponRack.Shown(form, place))
 				+ (slots.Enabled ? "; " + string.Join(", ", FormHost.ListItems(slots).Select(slot => slot.Name)) + " -> " + slots.SelectedValue : "");
+		}
+
+		// Without a weapon there is nothing to fire or to reload.
+		[Fact]
+		public void WhatIsNoWeaponOffersNothing()
+		{
+			Dictionary<string, string> actual = new Dictionary<string, string>();
+			WeaponRack rack = null;
+			Weapon carried = null;
+			Weapon mounted = null;
+			Gear stowed = null;
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				EquipmentOutfit.ShowTrees(form);
+				Dictionary<string, string> nodes = new Dictionary<string, string>
+				{
+					{ "mod", carried.WeaponMods[0].InternalId },
+					{ "van", rack.Van.InternalId },
+					{ "mount", rack.Van.Mods[0].InternalId },
+					{ "gear", stowed.InternalId },
+					{ "mounted mod", mounted.WeaponMods[0].InternalId },
+				};
+				foreach (KeyValuePair<string, string> node in nodes)
+				{
+					string place = node.Key == "mod" ? WeaponRack.Carried : WeaponRack.Mounted;
+					WeaponRack.Select(form, place, node.Key == "mod" ? carried : mounted);
+					KarmaUndoTests.Pick(form, WeaponRack.InVehicle(place) ? "treVehicles" : "treWeapons", node.Value);
+					actual.Add(node.Key, Offered(form, place));
+				}
+			}, null, character =>
+			{
+				rack = new WeaponRack(character);
+				carried = rack.Add(WeaponRack.Carried, "rifle", "10(c)");
+				mounted = rack.Add(WeaponRack.Mounted, "turret", "10(c)");
+				foreach (Weapon weapon in new[] { carried, mounted })
+					weapon.WeaponMods.Add(new WeaponMod(character) { Name = "stock of " + weapon.Name, Avail = "0", Cost = "0", Parent = weapon });
+				stowed = rack.NewGear("box", 1, rack.Van.Gear);
+			});
+
+			PinnedLines.AssertEqual("buttons", actual.Keys.ToDictionary(name => name, name => "nothing"), actual);
 		}
 
 		// The list of the slots changes the weapon it is shown for.

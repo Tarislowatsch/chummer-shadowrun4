@@ -6,8 +6,8 @@ using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// - frmCareer enables its ammo menus through Weapon.AllowMode with the codes SS, SA, BF and FA
-	// - the menus cannot run here: this pins what AllowMode answers them in each language
+	// - AmmoPanel enables the menus to fire through Weapon.AllowMode with the codes SS, SA, BF and FA
+	// - this pins what AllowMode answers in each language, WeaponButtonTests what the menus make of it
 	[Collection(AppHost.Collection)]
 	public class FireModeTests
 	{

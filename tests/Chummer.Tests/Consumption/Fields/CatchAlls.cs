@@ -70,7 +70,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "TechProgram", 11 },
 				{ "TechProgramOption", 7 },
 				{ "Weapon", 4 },
-				{ "frmCareer", 107 },
+				{ "frmCareer", 105 },
 				{ "frmCreate", 101 },
 				{ "frmHistory", 1 },
 				{ "frmMain", 4 },

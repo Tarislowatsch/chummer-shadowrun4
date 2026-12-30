@@ -72,9 +72,10 @@ namespace Chummer
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
 			_objGearPicker = new GearPicker(this, _objCharacter, _objFunctions, _objAdder, treGear, cmsGear, _objWeaponTree, ShowChange);
 			WeaponLoader objLoader = new WeaponLoader(_objCharacter);
-			_objAmmoPanel = new AmmoPanel(this, objLoader, new[] { cmsAmmoSingleShot, cmsAmmoShortBurst, cmsAmmoLongBurst, cmsAmmoFullBurst, cmsAmmoSuppressiveFire },
+			_objAmmoPanel = new AmmoPanel(this, objLoader, new Control[] { cmdFireWeapon, cmdReloadWeapon, cmdWeaponBuyAmmo }, lblWeaponAmmoRemaining, cboWeaponAmmo,
+				new[] { cmsAmmoSingleShot, cmsAmmoShortBurst, cmsAmmoLongBurst, cmsAmmoFullBurst, cmsAmmoSuppressiveFire },
 				objReload => ShowReload(objReload, treGear), ShowWeaponChange);
-			_objVehicleAmmoPanel = new AmmoPanel(this, objLoader,
+			_objVehicleAmmoPanel = new AmmoPanel(this, objLoader, new Control[] { cmdFireVehicleWeapon, cmdReloadVehicleWeapon }, lblVehicleWeaponAmmoRemaining, cboVehicleWeaponAmmo,
 				new[] { cmsVehicleAmmoSingleShot, cmsVehicleAmmoShortBurst, cmsVehicleAmmoLongBurst, cmsVehicleAmmoFullBurst, cmsVehicleAmmoSuppressiveFire },
 				objReload => ShowReload(objReload, treVehicles), ShowVehicleChange);
 			CreateExpenseCharts();
@@ -9337,25 +9338,7 @@ namespace Chummer
 
 		private void cboWeaponAmmo_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			try
-			{
-				if (treWeapons.SelectedNode.Level == 0)
-					return;
-			}
-			catch
-			{
-				return;
-			}
-
-			if (_blnSkipRefresh)
-				return;
-
-			Weapon objWeapon = SelectedWeapon();
-			objWeapon.ActiveAmmoSlot = Convert.ToInt32(cboWeaponAmmo.SelectedValue.ToString());
-			RefreshSelectedWeapon();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objAmmoPanel.ChooseSlot(SelectedWeapon());
 		}
 
 		private void chkGearHomeNode_CheckedChanged(object sender, EventArgs e)
@@ -9665,27 +9648,7 @@ namespace Chummer
 
 		private void cboVehicleWeaponAmmo_SelectedIndexChanged(object sender, EventArgs e)
 		{
-
-			try
-			{
-				if (treVehicles.SelectedNode.Level < 2)
-					return;
-			}
-			catch
-			{
-				return;
-			}
-
-			if (_blnSkipRefresh)
-				return;
-
-			Weapon objWeapon = SelectedVehicleWeapon(out _);
-
-			objWeapon.ActiveAmmoSlot = Convert.ToInt32(cboVehicleWeaponAmmo.SelectedValue.ToString());
-			RefreshSelectedVehicle();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objVehicleAmmoPanel.ChooseSlot(SelectedVehicleWeapon(out _));
 		}
 
 		private void chkVehicleHomeNode_CheckedChanged(object sender, EventArgs e)
@@ -12192,6 +12155,7 @@ namespace Chummer
 		/// </summary>
 		public void RefreshSelectedWeapon()
 		{
+			_objAmmoPanel.Clear();
 			bool blnClear = false;
 			try
 			{
@@ -12216,17 +12180,10 @@ namespace Chummer
 				lblWeaponMode.Text = "";
 				lblWeaponAmmo.Text = "";
 				lblWeaponSource.Text = "";
-				cboWeaponAmmo.Enabled = false;
 				tipTooltip.SetToolTip(lblWeaponSource, null);
 				chkWeaponAccessoryInstalled.Enabled = false;
 				chkIncludedInWeapon.Enabled = false;
 				chkIncludedInWeapon.Checked = false;
-
-				// Disable the fire button.
-				cmdFireWeapon.Enabled = false;
-				cmdReloadWeapon.Enabled = false;
-				cmdWeaponBuyAmmo.Enabled = false;
-				cboWeaponAmmo.Enabled = false;
 
 				// Hide Weapon Ranges.
 				lblWeaponRangeShort.Text = "";
@@ -12267,84 +12224,7 @@ namespace Chummer
 						cmdWeaponMoveToVehicle.Enabled = false;
 				}
 
-				// Enable the fire button if the Weapon is Ranged.
-				if (objWeapon.WeaponType == "Ranged" || (objWeapon.WeaponType == "Melee" && objWeapon.Ammo != "0"))
-				{
-					cmdFireWeapon.Enabled = true;
-					cmdReloadWeapon.Enabled = true;
-					cmdWeaponBuyAmmo.Enabled = true;
-					lblWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-					//lblWeaponAmmoType.Text = "External Source";
-
-					cmsAmmoSingleShot.Enabled = objWeapon.AllowMode("SS") || objWeapon.AllowMode("SA");
-					cmsAmmoShortBurst.Enabled = objWeapon.AllowMode("BF") || objWeapon.AllowMode("FA");
-					cmsAmmoLongBurst.Enabled = objWeapon.AllowMode("FA");
-					cmsAmmoFullBurst.Enabled = objWeapon.AllowMode("FA");
-					cmsAmmoSuppressiveFire.Enabled = objWeapon.AllowMode("FA");
-
-					// Melee Weapons with Ammo are considered to be Single Shot.
-					if (objWeapon.WeaponType == "Melee" && objWeapon.Ammo != "0")
-						cmsAmmoSingleShot.Enabled = true;
-
-					if (cmsAmmoFullBurst.Enabled)
-						cmsAmmoFullBurst.Text = LanguageManager.Instance.GetString("String_FullBurst").Replace("{0}", objWeapon.FullBurst.ToString());
-					if (cmsAmmoSuppressiveFire.Enabled)
-						cmsAmmoSuppressiveFire.Text = LanguageManager.Instance.GetString("String_SuppressiveFire").Replace("{0}", objWeapon.Suppressive.ToString());
-
-					List<ListItem> lstAmmo = new List<ListItem>();
-					int intCurrentSlot = objWeapon.ActiveAmmoSlot;
-					for (int i = 1; i <= objWeapon.AmmoSlots; i++)
-					{
-						Gear objGear = new Gear(_objCharacter);
-						ListItem objAmmo = new ListItem();
-						objWeapon.ActiveAmmoSlot = i;
-						objGear = _objFunctions.FindGear(objWeapon.AmmoLoaded, _objCharacter.Gear);
-						objAmmo.Value = i.ToString();
-
-						string strPlugins = "";
-						if (objGear != null)
-						{
-							foreach (Gear objChild in objGear.Children)
-							{
-								strPlugins += objChild.DisplayNameShort + ", ";
-							}
-						}
-						// Remove the trailing comma.
-						if (strPlugins != "")
-							strPlugins = strPlugins.Substring(0, strPlugins.Length - 2);
-
-						if (objGear == null)
-						{
-							if (objWeapon.AmmoRemaining == 0)
-								objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_Empty");
-							else
-								objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_ExternalSource");
-						}
-						else
-							objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + objGear.DisplayNameShort;
-						if (strPlugins != "")
-							objAmmo.Name += " [" + strPlugins + "]";
-						lstAmmo.Add(objAmmo);
-					}
-					_blnSkipRefresh = true;
-					objWeapon.ActiveAmmoSlot = intCurrentSlot;
-					cboWeaponAmmo.Enabled = true;
-					cboWeaponAmmo.ValueMember = "Value";
-					cboWeaponAmmo.DisplayMember = "Name";
-					cboWeaponAmmo.DataSource = lstAmmo;
-					cboWeaponAmmo.SelectedValue = objWeapon.ActiveAmmoSlot.ToString();
-					if (cboWeaponAmmo.SelectedIndex == -1)
-						cboWeaponAmmo.SelectedIndex = 0;
-					_blnSkipRefresh = false;
-				}
-				else
-				{
-					cmdFireWeapon.Enabled = false;
-					cmdReloadWeapon.Enabled = false;
-					cmdWeaponBuyAmmo.Enabled = false;
-					lblWeaponAmmoRemaining.Text = "";
-					cboWeaponAmmo.Enabled = false;
-				}
+				_objAmmoPanel.Show(objWeapon, null);
 
 				// Show the Weapon Ranges.
 				lblWeaponRangeShort.Text = objWeapon.RangeShort;
@@ -12375,10 +12255,6 @@ namespace Chummer
 				Weapon objWeapon = _objFunctions.FindWeapon(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
 				if (objWeapon != null)
 				{
-					cmdFireWeapon.Enabled = true;
-					cmdReloadWeapon.Enabled = true;
-					cmdWeaponBuyAmmo.Enabled = true;
-
 					lblWeaponAvail.Text = objWeapon.TotalAvail;
 					lblWeaponCost.Text = String.Format("{0:###,###,##0¥}", objWeapon.TotalCost);
 					lblWeaponConceal.Text = "+4";
@@ -12393,67 +12269,14 @@ namespace Chummer
 					tipTooltip.SetToolTip(lblWeaponDicePool, objWeapon.DicePoolTooltip);
 					UpdateCharacterInfo();
 
-					cmsAmmoSingleShot.Enabled = objWeapon.AllowMode("SS") || objWeapon.AllowMode("SA");
-					cmsAmmoShortBurst.Enabled = objWeapon.AllowMode("BF") || objWeapon.AllowMode("FA");
-					cmsAmmoLongBurst.Enabled = objWeapon.AllowMode("FA");
-					cmsAmmoFullBurst.Enabled = objWeapon.AllowMode("FA");
-					cmsAmmoSuppressiveFire.Enabled = objWeapon.AllowMode("FA");
-
-					// Melee Weapons with Ammo are considered to be Single Shot.
-					if (objWeapon.WeaponType == "Melee" && objWeapon.Ammo != "0")
-						cmsAmmoSingleShot.Enabled = true;
-
-					if (cmsAmmoFullBurst.Enabled)
-						cmsAmmoFullBurst.Text = LanguageManager.Instance.GetString("String_FullBurst").Replace("{0}", objWeapon.FullBurst.ToString());
-					if (cmsAmmoSuppressiveFire.Enabled)
-						cmsAmmoSuppressiveFire.Text = LanguageManager.Instance.GetString("String_SuppressiveFire").Replace("{0}", objWeapon.Suppressive.ToString());
-
-					List<ListItem> lstAmmo = new List<ListItem>();
-					int intCurrentSlot = objWeapon.ActiveAmmoSlot;
-					for (int i = 1; i <= objWeapon.AmmoSlots; i++)
-					{
-						Gear objGear = new Gear(_objCharacter);
-						ListItem objAmmo = new ListItem();
-						objWeapon.ActiveAmmoSlot = i;
-						objGear = _objFunctions.FindGear(objWeapon.AmmoLoaded, _objCharacter.Gear);
-						objAmmo.Value = i.ToString();
-
-						string strPlugins = "";
-						if (objGear != null)
-						{
-							foreach (Gear objChild in objGear.Children)
-							{
-								strPlugins += objChild.DisplayNameShort + ", ";
-							}
-						}
-						// Remove the trailing comma.
-						if (strPlugins != string.Empty)
-							strPlugins = strPlugins.Substring(0, strPlugins.Length - 2);
-
-						if (objGear == null)
-							objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_Empty");
-						else
-							objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + objGear.DisplayNameShort;
-						if (strPlugins != "")
-							objAmmo.Name += " [" + strPlugins + "]";
-						lstAmmo.Add(objAmmo);
-					}
+					_objAmmoPanel.Show(objWeapon, null);
 					_blnSkipRefresh = true;
 					chkWeaponAccessoryInstalled.Enabled = true;
 					chkWeaponAccessoryInstalled.Checked = objWeapon.Installed;
 					chkIncludedInWeapon.Enabled = false;
 					chkIncludedInWeapon.Checked = objWeapon.IncludedInWeapon;
-					objWeapon.ActiveAmmoSlot = intCurrentSlot;
-					cboWeaponAmmo.Enabled = true;
-					cboWeaponAmmo.ValueMember = "Value";
-					cboWeaponAmmo.DisplayMember = "Name";
-					cboWeaponAmmo.DataSource = lstAmmo;
-					cboWeaponAmmo.SelectedValue = objWeapon.ActiveAmmoSlot.ToString();
-					if (cboWeaponAmmo.SelectedIndex == -1)
-						cboWeaponAmmo.SelectedIndex = 0;
 
 					// Show the Weapon Ranges.
-					lblWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
 					lblWeaponRangeShort.Text = objWeapon.RangeShort;
 					lblWeaponRangeMedium.Text = objWeapon.RangeMedium;
 					lblWeaponRangeLong.Text = objWeapon.RangeLong;
@@ -12463,11 +12286,6 @@ namespace Chummer
 				}
 				else
 				{
-					cmdFireWeapon.Enabled = false;
-					cmdReloadWeapon.Enabled = false;
-					cmdWeaponBuyAmmo.Enabled = false;
-					cboWeaponAmmo.Enabled = false;
-
 					bool blnAccessory = false;
 					Weapon objSelectedWeapon = new Weapon(_objCharacter);
 					WeaponAccessory objSelectedAccessory = _objFunctions.FindWeaponAccessory(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons);
@@ -13176,6 +12994,7 @@ namespace Chummer
 		/// </summary>
 		private void RefreshSelectedVehicle()
 		{
+			_objVehicleAmmoPanel.Clear();
 			bool blnClear = false;
 			try
 			{
@@ -13188,15 +13007,12 @@ namespace Chummer
 			}
 			if (blnClear)
 			{
-				lblVehicleWeaponAmmoRemaining.Text = "";
 				lblVehicleWeaponName.Text = "";
 				lblVehicleWeaponCategory.Text = "";
 				lblVehicleWeaponAP.Text = "";
 				lblVehicleWeaponDamage.Text = "";
 				lblVehicleWeaponMode.Text = "";
 				lblVehicleWeaponAmmo.Text = "";
-				cmdFireVehicleWeapon.Enabled = false;
-				cmdReloadVehicleWeapon.Enabled = false;
 
 				lblVehicleWeaponRangeShort.Text = "";
 				lblVehicleWeaponRangeMedium.Text = "";
@@ -13205,7 +13021,6 @@ namespace Chummer
 
 				lblVehicleGearQty.Text = "";
 				cmdVehicleGearReduceQty.Enabled = false;
-				cboVehicleWeaponAmmo.Enabled = false;
 				return;
 			}
 			chkVehicleHomeNode.Visible = false;
@@ -13462,80 +13277,7 @@ namespace Chummer
 						lblVehicleWeaponAP.Text = objWeapon.TotalAP;
 						lblVehicleWeaponAmmo.Text = objWeapon.CalculatedAmmo();
 						lblVehicleWeaponMode.Text = objWeapon.CalculatedMode;
-						if (objWeapon.WeaponType == "Ranged" || (objWeapon.WeaponType == "Melee" && objWeapon.Ammo != "0"))
-						{
-							cmdFireVehicleWeapon.Enabled = true;
-							cmdReloadVehicleWeapon.Enabled = true;
-							lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-
-							cmsVehicleAmmoSingleShot.Enabled = objWeapon.AllowMode("SS") || objWeapon.AllowMode("SA");
-							cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF") || objWeapon.AllowMode("FA");
-							cmsVehicleAmmoLongBurst.Enabled = objWeapon.AllowMode("FA");
-							cmsVehicleAmmoFullBurst.Enabled = objWeapon.AllowMode("FA");
-							cmsVehicleAmmoSuppressiveFire.Enabled = objWeapon.AllowMode("FA");
-
-							// Melee Weapons with Ammo are considered to be Single Shot.
-							if (objWeapon.WeaponType == "Melee" && objWeapon.Ammo != "0")
-								cmsVehicleAmmoSingleShot.Enabled = true;
-
-							if (cmsVehicleAmmoFullBurst.Enabled)
-								cmsVehicleAmmoFullBurst.Text = LanguageManager.Instance.GetString("String_FullBurst").Replace("{0}", objWeapon.FullBurst.ToString());
-							if (cmsVehicleAmmoSuppressiveFire.Enabled)
-								cmsVehicleAmmoSuppressiveFire.Text = LanguageManager.Instance.GetString("String_SuppressiveFire").Replace("{0}", objWeapon.Suppressive.ToString());
-
-							List<ListItem> lstAmmo = new List<ListItem>();
-							int intCurrentSlot = objWeapon.ActiveAmmoSlot;
-							for (int i = 1; i <= objWeapon.AmmoSlots; i++)
-							{
-								Gear objVehicleGear = new Gear(_objCharacter);
-								ListItem objAmmo = new ListItem();
-								objWeapon.ActiveAmmoSlot = i;
-								objVehicleGear = _objFunctions.FindGear(objWeapon.AmmoLoaded, objCurrentVehicle.Gear);
-								objAmmo.Value = i.ToString();
-
-								string strPlugins = "";
-								foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-								{
-									foreach (Gear objCurrentAmmo in objVehicle.Gear)
-									{
-										if (objCurrentAmmo.InternalId == objWeapon.AmmoLoaded)
-										{
-											foreach (Gear objChild in objCurrentAmmo.Children)
-											{
-												strPlugins += objChild.DisplayNameShort + ", ";
-											}
-										}
-									}
-								}
-								// Remove the trailing comma.
-								if (strPlugins != "")
-									strPlugins = strPlugins.Substring(0, strPlugins.Length - 2);
-
-								if (objVehicleGear == null)
-								{
-									if (objWeapon.AmmoRemaining == 0)
-										objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_Empty");
-									else
-										objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_ExternalSource");
-								}
-								else
-									objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + objVehicleGear.DisplayNameShort;
-
-								if (strPlugins != "")
-									objAmmo.Name += " [" + strPlugins + "]";
-								lstAmmo.Add(objAmmo);
-							}
-							_blnSkipRefresh = true;
-							objWeapon.ActiveAmmoSlot = intCurrentSlot;
-							cboVehicleWeaponAmmo.Enabled = true;
-							cboVehicleWeaponAmmo.ValueMember = "Value";
-							cboVehicleWeaponAmmo.DisplayMember = "Name";
-							cboVehicleWeaponAmmo.DataSource = lstAmmo;
-							cboVehicleWeaponAmmo.SelectedValue = objWeapon.ActiveAmmoSlot.ToString();
-							if (cboVehicleWeaponAmmo.SelectedIndex == -1)
-								cboVehicleWeaponAmmo.SelectedIndex = 0;
-							_blnSkipRefresh = false;
-						}
+						_objVehicleAmmoPanel.Show(objWeapon, objCurrentVehicle);
 
 						lblVehicleWeaponRangeShort.Text = objWeapon.RangeShort;
 						lblVehicleWeaponRangeMedium.Text = objWeapon.RangeMedium;
@@ -13668,74 +13410,7 @@ namespace Chummer
 						lblVehicleWeaponAP.Text = objWeapon.TotalAP;
 						lblVehicleWeaponAmmo.Text = objWeapon.CalculatedAmmo();
 						lblVehicleWeaponMode.Text = objWeapon.CalculatedMode;
-						if (objWeapon.WeaponType == "Ranged")
-						{
-							cmdFireVehicleWeapon.Enabled = true;
-							cmdReloadVehicleWeapon.Enabled = true;
-							lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-
-							cmsVehicleAmmoSingleShot.Enabled = objWeapon.AllowMode("SS") || objWeapon.AllowMode("SA");
-							cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF") || objWeapon.AllowMode("FA");
-							cmsVehicleAmmoLongBurst.Enabled = objWeapon.AllowMode("FA");
-							cmsVehicleAmmoFullBurst.Enabled = objWeapon.AllowMode("FA");
-							cmsVehicleAmmoSuppressiveFire.Enabled = objWeapon.AllowMode("FA");
-							if (cmsVehicleAmmoFullBurst.Enabled)
-								cmsVehicleAmmoFullBurst.Text = LanguageManager.Instance.GetString("String_FullBurst").Replace("{0}", objWeapon.FullBurst.ToString());
-							if (cmsVehicleAmmoSuppressiveFire.Enabled)
-								cmsVehicleAmmoSuppressiveFire.Text = LanguageManager.Instance.GetString("String_SuppressiveFire").Replace("{0}", objWeapon.Suppressive.ToString());
-
-							List<ListItem> lstAmmo = new List<ListItem>();
-							int intCurrentSlot = objWeapon.ActiveAmmoSlot;
-							for (int i = 1; i <= objWeapon.AmmoSlots; i++)
-							{
-								Gear objVehicleGear = new Gear(_objCharacter);
-								ListItem objAmmo = new ListItem();
-								objWeapon.ActiveAmmoSlot = i;
-								objVehicleGear = _objFunctions.FindGear(objWeapon.AmmoLoaded, objCurrentVehicle.Gear);
-								objAmmo.Value = i.ToString();
-
-								string strPlugins = "";
-								foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-								{
-									foreach (Gear objCurrentAmmo in objVehicle.Gear)
-									{
-										if (objCurrentAmmo.InternalId == objWeapon.AmmoLoaded)
-										{
-											foreach (Gear objChild in objCurrentAmmo.Children)
-											{
-												strPlugins += objChild.DisplayNameShort + ", ";
-											}
-										}
-									}
-								}
-								// Remove the trailing comma.
-								if (strPlugins != "")
-									strPlugins = strPlugins.Substring(0, strPlugins.Length - 2);
-
-								if (objVehicleGear == null)
-								{
-									if (objWeapon.AmmoRemaining == 0)
-										objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_Empty");
-									else
-										objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_ExternalSource");
-								}
-								else
-									objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + objVehicleGear.DisplayNameShort;
-								if (strPlugins != "")
-									objAmmo.Name += " [" + strPlugins + "]";
-								lstAmmo.Add(objAmmo);
-							}
-							_blnSkipRefresh = true;
-							objWeapon.ActiveAmmoSlot = intCurrentSlot;
-							cboVehicleWeaponAmmo.Enabled = true;
-							cboVehicleWeaponAmmo.ValueMember = "Value";
-							cboVehicleWeaponAmmo.DisplayMember = "Name";
-							cboVehicleWeaponAmmo.DataSource = lstAmmo;
-							cboVehicleWeaponAmmo.SelectedValue = objWeapon.ActiveAmmoSlot.ToString();
-							if (cboVehicleWeaponAmmo.SelectedIndex == -1)
-								cboVehicleWeaponAmmo.SelectedIndex = 0;
-							_blnSkipRefresh = false;
-						}
+						_objVehicleAmmoPanel.Show(objWeapon, objCurrentVehicle);
 
 						lblVehicleWeaponRangeShort.Text = objWeapon.RangeShort;
 						lblVehicleWeaponRangeMedium.Text = objWeapon.RangeMedium;
@@ -13939,9 +13614,6 @@ namespace Chummer
 						lblVehicleWeaponRangeLong.Text = objWeapon.RangeLong;
 						lblVehicleWeaponRangeExtreme.Text = objWeapon.RangeExtreme;
 
-						cmdFireVehicleWeapon.Enabled = false;
-						cmdReloadVehicleWeapon.Enabled = false;
-						cboVehicleWeaponAmmo.Enabled = false;
 					}
 					else
 					{
@@ -13986,9 +13658,6 @@ namespace Chummer
 							lblVehicleWeaponRangeLong.Text = objWeapon.RangeLong;
 							lblVehicleWeaponRangeExtreme.Text = objWeapon.RangeExtreme;
 
-							cmdFireVehicleWeapon.Enabled = false;
-							cmdReloadVehicleWeapon.Enabled = false;
-							cboVehicleWeaponAmmo.Enabled = false;
 						}
 						else
 						{
@@ -14002,75 +13671,7 @@ namespace Chummer
 							lblVehicleWeaponAP.Text = objWeapon.TotalAP;
 							lblVehicleWeaponAmmo.Text = objWeapon.CalculatedAmmo();
 							lblVehicleWeaponMode.Text = objWeapon.CalculatedMode;
-							if (objWeapon.WeaponType == "Ranged")
-							{
-								cmdFireVehicleWeapon.Enabled = true;
-								cmdReloadVehicleWeapon.Enabled = true;
-								lblVehicleWeaponAmmoRemaining.Text = objWeapon.AmmoRemaining.ToString();
-
-								cmsVehicleAmmoSingleShot.Enabled = objWeapon.AllowMode("SS") || objWeapon.AllowMode("SA");
-								cmsVehicleAmmoShortBurst.Enabled = objWeapon.AllowMode("BF") || objWeapon.AllowMode("FA");
-								cmsVehicleAmmoLongBurst.Enabled = objWeapon.AllowMode("FA");
-								cmsVehicleAmmoFullBurst.Enabled = objWeapon.AllowMode("FA");
-								cmsVehicleAmmoSuppressiveFire.Enabled = objWeapon.AllowMode("FA");
-								if (cmsVehicleAmmoFullBurst.Enabled)
-									cmsVehicleAmmoFullBurst.Text = LanguageManager.Instance.GetString("String_FullBurst").Replace("{0}", objWeapon.FullBurst.ToString());
-								if (cmsVehicleAmmoSuppressiveFire.Enabled)
-									cmsVehicleAmmoSuppressiveFire.Text = LanguageManager.Instance.GetString("String_SuppressiveFire").Replace("{0}", objWeapon.Suppressive.ToString());
-							}
-
-							List<ListItem> lstAmmo = new List<ListItem>();
-							int intCurrentSlot = objWeapon.ActiveAmmoSlot;
-							for (int i = 1; i <= objWeapon.AmmoSlots; i++)
-							{
-								Gear objVehicleGear = new Gear(_objCharacter);
-								ListItem objAmmo = new ListItem();
-								objWeapon.ActiveAmmoSlot = i;
-								objVehicleGear = _objFunctions.FindGear(objWeapon.AmmoLoaded, objCurrentVehicle.Gear);
-								objAmmo.Value = i.ToString();
-
-								string strPlugins = "";
-								foreach (Vehicle objVehicle in _objCharacter.Vehicles)
-								{
-									foreach (Gear objCurrentAmmo in objVehicle.Gear)
-									{
-										if (objCurrentAmmo.InternalId == objWeapon.AmmoLoaded)
-										{
-											foreach (Gear objChild in objCurrentAmmo.Children)
-											{
-												strPlugins += objChild.DisplayNameShort + ", ";
-											}
-										}
-									}
-								}
-								// Remove the trailing comma.
-								if (strPlugins != "")
-									strPlugins = strPlugins.Substring(0, strPlugins.Length - 2);
-
-								if (objVehicleGear == null)
-								{
-									if (objWeapon.AmmoRemaining == 0)
-										objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_Empty");
-									else
-										objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LanguageManager.Instance.GetString("String_ExternalSource");
-								}
-								else
-									objAmmo.Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + objVehicleGear.DisplayNameShort;
-
-								if (strPlugins != "")
-									objAmmo.Name += " [" + strPlugins + "]";
-								lstAmmo.Add(objAmmo);
-							}
-							_blnSkipRefresh = true;
-							objWeapon.ActiveAmmoSlot = intCurrentSlot;
-							cboVehicleWeaponAmmo.Enabled = true;
-							cboVehicleWeaponAmmo.ValueMember = "Value";
-							cboVehicleWeaponAmmo.DisplayMember = "Name";
-							cboVehicleWeaponAmmo.DataSource = lstAmmo;
-							cboVehicleWeaponAmmo.SelectedValue = objWeapon.ActiveAmmoSlot.ToString();
-							if (cboVehicleWeaponAmmo.SelectedIndex == -1)
-								cboVehicleWeaponAmmo.SelectedIndex = 0;
-							_blnSkipRefresh = false;
+							_objVehicleAmmoPanel.Show(objWeapon, objCurrentVehicle);
 
 							lblVehicleWeaponRangeShort.Text = objWeapon.RangeShort;
 							lblVehicleWeaponRangeMedium.Text = objWeapon.RangeMedium;
@@ -14188,9 +13789,6 @@ namespace Chummer
 					lblVehicleWeaponRangeLong.Text = objWeapon.RangeLong;
 					lblVehicleWeaponRangeExtreme.Text = objWeapon.RangeExtreme;
 
-					cmdFireVehicleWeapon.Enabled = false;
-					cmdReloadVehicleWeapon.Enabled = false;
-					cboVehicleWeaponAmmo.Enabled = false;
 				}
 				else
 				{
@@ -14234,9 +13832,6 @@ namespace Chummer
 						lblVehicleWeaponRangeLong.Text = objWeapon.RangeLong;
 						lblVehicleWeaponRangeExtreme.Text = objWeapon.RangeExtreme;
 
-						cmdFireVehicleWeapon.Enabled = false;
-						cmdReloadVehicleWeapon.Enabled = false;
-						cboVehicleWeaponAmmo.Enabled = false;
 					}
 					else
 					{

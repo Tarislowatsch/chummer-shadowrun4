@@ -13,12 +13,45 @@ namespace Chummer
 		private const int BeltRounds = 250;
 		private const int OtherSourceRounds = 100;
 		private readonly Character _objCharacter;
+		private readonly CommonFunctions _objFunctions;
 		private readonly Gear _objExternalSource;
 
 		public WeaponLoader(Character objCharacter)
 		{
 			_objCharacter = objCharacter;
+			_objFunctions = new CommonFunctions(objCharacter);
 			_objExternalSource = new Gear(objCharacter) { Name = "External Source" };
+		}
+
+		/// <summary>
+		/// The slots of the Weapon by number, named after what is loaded in them.
+		/// </summary>
+		/// <param name="objVehicle">Vehicle that has the Weapon, null if the character carries it.</param>
+		public List<ListItem> SlotsOf(Weapon objWeapon, Vehicle objVehicle)
+		{
+			List<ListItem> lstSlots = new List<ListItem>();
+			int intActive = objWeapon.ActiveAmmoSlot;
+			for (int i = 1; i <= objWeapon.AmmoSlots; i++)
+			{
+				objWeapon.ActiveAmmoSlot = i;
+				lstSlots.Add(new ListItem
+				{
+					Value = i.ToString(),
+					Name = LanguageManager.Instance.GetString("String_SlotNumber").Replace("{0}", i.ToString()) + " " + LoadedIn(objWeapon, objVehicle),
+				});
+			}
+			objWeapon.ActiveAmmoSlot = intActive;
+			return lstSlots;
+		}
+
+		// Of the active slot.
+		private string LoadedIn(Weapon objWeapon, Vehicle objVehicle)
+		{
+			Gear objAmmo = _objFunctions.FindGear(objWeapon.AmmoLoaded, objVehicle == null ? _objCharacter.Gear : objVehicle.Gear);
+			if (objAmmo == null)
+				return objWeapon.AmmoRemaining == 0 ? LanguageManager.Instance.GetString("String_Empty") : LanguageManager.Instance.GetString("String_ExternalSource");
+			return objAmmo.DisplayNameShort
+				+ (objAmmo.Children.Count == 0 ? "" : " [" + string.Join(", ", objAmmo.Children.Select(objPlugin => objPlugin.DisplayNameShort)) + "]");
 		}
 
 		/// <summary>

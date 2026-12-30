@@ -12,21 +12,87 @@ namespace Chummer
 	{
 		private readonly IWin32Window _frmOwner;
 		private readonly WeaponLoader _objLoader;
+		private readonly IReadOnlyList<Control> _lstButtons;
+		private readonly Label _lblRemaining;
+		private readonly ComboBox _cboSlots;
 		private readonly IReadOnlyList<ToolStripMenuItem> _lstModes;
 		private readonly Action<WeaponReload> _actReloaded;
 		private readonly Action _actChanged;
+		private bool _blnFilling;
 
 		/// <param name="frmOwner">Form that owns the dialogs.</param>
+		/// <param name="lstButtons">Buttons that need a Weapon with rounds.</param>
+		/// <param name="lblRemaining">Shows the rounds in the active slot.</param>
+		/// <param name="cboSlots">Lists the slots of the Weapon.</param>
 		/// <param name="lstModes">A menu item for each FireMode, in their order.</param>
 		/// <param name="actReloaded">Shows the Gear that reloading changed.</param>
 		/// <param name="actChanged">Updates the form once the Weapon has changed.</param>
-		public AmmoPanel(IWin32Window frmOwner, WeaponLoader objLoader, IReadOnlyList<ToolStripMenuItem> lstModes, Action<WeaponReload> actReloaded, Action actChanged)
+		public AmmoPanel(IWin32Window frmOwner, WeaponLoader objLoader, IReadOnlyList<Control> lstButtons, Label lblRemaining, ComboBox cboSlots,
+			IReadOnlyList<ToolStripMenuItem> lstModes, Action<WeaponReload> actReloaded, Action actChanged)
 		{
 			_frmOwner = frmOwner;
 			_objLoader = objLoader;
+			_lstButtons = lstButtons;
+			_lblRemaining = lblRemaining;
+			_cboSlots = cboSlots;
 			_lstModes = lstModes;
 			_actReloaded = actReloaded;
 			_actChanged = actChanged;
+		}
+
+		/// <summary>
+		/// Offer nothing: no Weapon is selected.
+		/// </summary>
+		public void Clear()
+		{
+			Enable(false);
+			_lblRemaining.Text = "";
+		}
+
+		private void Enable(bool blnEnabled)
+		{
+			foreach (Control objControl in _lstButtons.Append(_cboSlots))
+				objControl.Enabled = blnEnabled;
+		}
+
+		/// <summary>
+		/// Offer what the Weapon can do.
+		/// </summary>
+		/// <param name="objVehicle">Vehicle that has the Weapon, null if the character carries it.</param>
+		public void Show(Weapon objWeapon, Vehicle objVehicle)
+		{
+			if (!WeaponFire.UsesRounds(objWeapon))
+			{
+				Clear();
+				return;
+			}
+
+			Enable(true);
+			_lblRemaining.Text = objWeapon.AmmoRemaining.ToString();
+			for (int i = 0; i < _lstModes.Count; i++)
+				_lstModes[i].Enabled = WeaponFire.Allows(objWeapon, (FireMode)i);
+			_lstModes[(int)FireMode.FullBurst].Text = LanguageManager.Instance.GetString("String_FullBurst").Replace("{0}", objWeapon.FullBurst.ToString());
+			_lstModes[(int)FireMode.SuppressiveFire].Text = LanguageManager.Instance.GetString("String_SuppressiveFire").Replace("{0}", objWeapon.Suppressive.ToString());
+
+			_blnFilling = true;
+			_cboSlots.ValueMember = "Value";
+			_cboSlots.DisplayMember = "Name";
+			_cboSlots.DataSource = _objLoader.SlotsOf(objWeapon, objVehicle);
+			_cboSlots.SelectedValue = objWeapon.ActiveAmmoSlot.ToString();
+			if (_cboSlots.SelectedIndex == -1)
+				_cboSlots.SelectedIndex = 0;
+			_blnFilling = false;
+		}
+
+		/// <summary>
+		/// Fire from the slot the user chose in the list.
+		/// </summary>
+		public void ChooseSlot(Weapon objWeapon)
+		{
+			if (_blnFilling || objWeapon == null)
+				return;
+			objWeapon.ActiveAmmoSlot = Convert.ToInt32(_cboSlots.SelectedValue);
+			_actChanged();
 		}
 
 		/// <summary>
