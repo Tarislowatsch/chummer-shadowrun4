@@ -200,6 +200,19 @@ namespace Chummer.GoldenMaster.Tests
 			AssertComplete(unloaded.Item);
 		}
 
+		[Fact]
+		public void AStackThatIsNotUsedUpHandsNothingToAnother()
+		{
+			Gear kit = Bought(4, character.Gear, character.Weapons);
+			mover.Split(kit, 1);
+
+			mover.MoveToVehicle(kit, NewVan(), 1);
+			AssertComplete(kit);
+
+			mover.Reduce(kit);
+			AssertComplete(kit);
+		}
+
 		// Gear bought for a vehicle refers to a weapon that is nowhere.
 		[Theory]
 		[InlineData(true, "none", true)]
