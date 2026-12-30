@@ -23,7 +23,7 @@ jobs:
           cp "tests/fixtures/characters/examples/Combat Mage.chum" Chummer/bin/Debug/create.chum
           cp "tests/fixtures/characters/10 Mercs/Team Zero/Team Zero Operator.chum" Chummer/bin/Debug/career.chum
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: chummer-mono
           path: Chummer/bin/Debug
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: chummer-mono
           path: Chummer/bin/Debug
@@ -108,7 +108,7 @@ jobs:
         run: |
           for f in out/*.xwd; do [ -e "$f" ] && { xwdtopnm "$f" | pnmtopng > "${f%.xwd}.png" || true; }; done; true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: mono-results-${{ runner.os }}
