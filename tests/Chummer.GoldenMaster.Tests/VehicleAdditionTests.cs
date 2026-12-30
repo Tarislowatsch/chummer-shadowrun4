@@ -433,8 +433,15 @@ namespace Chummer.GoldenMaster.Tests
 				Retrofit("Obsolete").Holder(form, character);
 				character.Nuyen = 45000;
 
-				Buy(form, "cmdDeleteVehicle_Click", dialog => EquipmentForm.EnterNumber(dialog, 1000));
+				string asked = null;
+				Buy(form, "cmdDeleteVehicle_Click", dialog =>
+				{
+					NumericUpDown number = FormHost.ControlField<NumericUpDown>(dialog, "nudNumber");
+					asked = FormHost.ControlField<Label>(dialog, "lblDescription").Text + " " + number.Minimum + " to " + number.Maximum;
+					return EquipmentForm.EnterNumber(dialog, 1000);
+				});
 
+				Assert.Equal(KarmaRaiseTests.Title("String_Retrofit") + " 0 to 1000", asked);
 				Vehicle drone = character.Vehicles.Last();
 				VehicleMod retrofit = drone.Mods.Single(mod => mod.Name == "Retrofit");
 				Assert.Equal("45000", retrofit.Cost);
