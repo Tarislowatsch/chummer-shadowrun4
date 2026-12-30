@@ -291,51 +291,15 @@ namespace Chummer
 			_intBody = Convert.ToInt32(objNode["body"].InnerText);
 			_intArmor = Convert.ToInt32(objNode["armor"].InnerText);
 			_intSensor = Convert.ToInt32(objNode["sensor"].InnerText);
-			try
-			{
-				_intDeviceRating = Convert.ToInt32(objNode["devicerating"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "devicerating", ref _intDeviceRating);
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
-			try
-			{
-				_intAddSlots = Convert.ToInt32(objNode["addslots"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "addslots", ref _intAddSlots);
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intPhysicalCMFilled = Convert.ToInt32(objNode["physicalcmfilled"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strVehicleName = objNode["vehiclename"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnHomeNode = Convert.ToBoolean(objNode["homenode"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "physicalcmfilled", ref _intPhysicalCMFilled);
+			OptionalField.Read(objNode, "vehiclename", ref _strVehicleName);
+			OptionalField.Read(objNode, "homenode", ref _blnHomeNode);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -413,21 +377,9 @@ namespace Chummer
 				}
 			}
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "notes", ref _strNotes);
 
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
 
 			if (objNode["locations"] != null)
 			{

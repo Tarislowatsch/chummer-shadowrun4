@@ -123,82 +123,29 @@ namespace Chummer
 		/// <param name="objNode">XmlNode to load.</param>
 		public void Load(XmlNode objNode, bool blnCopy = false)
 		{
-			try
-			{
+			if (Guid.TryParse(objNode["guid"]?.InnerText, out _))
 				_guiID = LoadGuid(objNode);
-			}
-			catch
-			{
-			}
 			_strName = objNode["name"].InnerText;
 			_intCost = Convert.ToInt32(objNode["cost"].InnerText);
 			_intDice = Convert.ToInt32(objNode["dice"].InnerText);
 			_intMultiplier = Convert.ToInt32(objNode["multiplier"].InnerText);
 			_intMonths = Convert.ToInt32(objNode["months"].InnerText);
-			try
-			{
-				_intRoommates = Convert.ToInt32(objNode["roommates"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intPercentage = Convert.ToInt32(objNode["percentage"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strLifestyleName = objNode["lifestylename"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "roommates", ref _intRoommates);
+			OptionalField.Read(objNode, "percentage", ref _intPercentage);
+			OptionalField.Read(objNode, "lifestylename", ref _strLifestyleName);
 			_blnPurchased = Convert.ToBoolean(objNode["purchased"].InnerText);
-			try
-			{
-				_strComforts = objNode["comforts"].InnerText;
-				_strEntertainment = objNode["entertainment"].InnerText;
-				_strNecessities = objNode["necessities"].InnerText;
-				_strNeighborhood = objNode["neighborhood"].InnerText;
-				_strSecurity = objNode["security"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "comforts", ref _strComforts);
+			OptionalField.Read(objNode, "entertainment", ref _strEntertainment);
+			OptionalField.Read(objNode, "necessities", ref _strNecessities);
+			OptionalField.Read(objNode, "neighborhood", ref _strNeighborhood);
+			OptionalField.Read(objNode, "security", ref _strSecurity);
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				foreach (XmlNode objXmlQuality in objNode.SelectNodes("qualities/quality"))
-					_lstQualities.Add(objXmlQuality.InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			foreach (XmlNode objXmlQuality in objNode.SelectNodes("qualities/quality"))
+				_lstQualities.Add(objXmlQuality.InnerText);
+			OptionalField.Read(objNode, "notes", ref _strNotes);
 
-			try
-			{
-				_objType = ConverToLifestyleType(objNode["type"].InnerText);
-			}
-			catch
-			{
-			}
+			_objType = ConverToLifestyleType(objNode["type"]?.InnerText);
 
 			if (blnCopy)
 			{

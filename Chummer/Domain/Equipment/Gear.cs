@@ -540,169 +540,43 @@ namespace Chummer
 			_strCategory = objNode["category"].InnerText;
 			AdoptOnlyNamesake();
 			_strCapacity = objNode["capacity"].InnerText;
-			try
-			{
-				_strArmorCapacity = objNode["armorcapacity"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intMinRating = Convert.ToInt32(objNode["minrating"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "armorcapacity", ref _strArmorCapacity);
+			OptionalField.Read(objNode, "minrating", ref _intMinRating);
 			_intMaxRating = Convert.ToInt32(objNode["maxrating"].InnerText);
 			_intRating = Convert.ToInt32(objNode["rating"].InnerText);
 			_intQty = Convert.ToInt32(objNode["qty"].InnerText);
 			_strAvail = objNode["avail"].InnerText;
-			try
-			{
-				_strAvail3 = objNode["avail3"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strAvail6 = objNode["avail6"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strAvail10 = objNode["avail10"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intCostFor = Convert.ToInt32(objNode["costfor"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "avail3", ref _strAvail3);
+			OptionalField.Read(objNode, "avail6", ref _strAvail6);
+			OptionalField.Read(objNode, "avail10", ref _strAvail10);
+			OptionalField.Read(objNode, "costfor", ref _intCostFor);
 			_strCost = objNode["cost"].InnerText;
 			_strCost3 = objNode["cost3"].InnerText;
 			_strCost6 = objNode["cost6"].InnerText;
-			try
-			{
-				_strCost10 = objNode["cost10"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "cost10", ref _strCost10);
 			if (objNode["extra"].InnerText == "Hold-Outs")
 				objNode["extra"].InnerText = "Holdouts";
 			_strExtra = objNode["extra"].InnerText;
-			try
-			{
-				_blnBonded = Convert.ToBoolean(objNode["bonded"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnEquipped = Convert.ToBoolean(objNode["equipped"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnHomeNode = Convert.ToBoolean(objNode["homenode"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "bonded", ref _blnBonded);
+			OptionalField.Read(objNode, "equipped", ref _blnEquipped);
+			OptionalField.Read(objNode, "homenode", ref _blnHomeNode);
 			_nodBonus = objNode["bonus"];
-			try
-			{
-				_nodWeaponBonus = objNode["weaponbonus"];
-			}
-			catch
-			{
-			}
+			_nodWeaponBonus = objNode["weaponbonus"];
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSignal = Convert.ToInt32(objNode["signal"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSystem = Convert.ToInt32(objNode["system"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intFirewall = Convert.ToInt32(objNode["firewall"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intResponse = Convert.ToInt32(objNode["response"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "signal", ref _intSignal);
+			OptionalField.Read(objNode, "system", ref _intSystem);
+			OptionalField.Read(objNode, "firewall", ref _intFirewall);
+			OptionalField.Read(objNode, "response", ref _intResponse);
 
-			try
-			{
-				_guiWeaponID = Guid.Parse(objNode["weaponguid"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "weaponguid", ref _guiWeaponID);
 
-			try
-			{
-				_intChildCostMultiplier = Convert.ToInt32(objNode["childcostmultiplier"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intChildAvailModifier = Convert.ToInt32(objNode["childavailmodifier"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "childcostmultiplier", ref _intChildCostMultiplier);
+			OptionalField.Read(objNode, "childavailmodifier", ref _intChildAvailModifier);
 
-			try
-			{
-				_strGearName = objNode["gearname"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "gearname", ref _strGearName);
 
-			try
-			{
-				_blnIncludedInParent = Convert.ToBoolean(objNode["includedinparent"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "includedinparent", ref _blnIncludedInParent);
 
 			if (objNode.InnerXml.Contains("<gear>"))
 			{
@@ -735,29 +609,11 @@ namespace Chummer
 				}
 			}
 
-			try
-			{
-				_strLocation = objNode["location"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "location", ref _strLocation);
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "notes", ref _strNotes);
 
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{

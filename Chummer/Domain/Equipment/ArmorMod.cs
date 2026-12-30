@@ -151,75 +151,21 @@ namespace Chummer
 			_strCategory = objNode["category"].InnerText;
 			_intB = Convert.ToInt32(objNode["b"].InnerText);
 			_intI = Convert.ToInt32(objNode["i"].InnerText);
-			try
-			{
-				_strArmorCapacity = objNode["armorcapacity"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "armorcapacity", ref _strArmorCapacity);
 			_intMaxRating = Convert.ToInt32(objNode["maxrating"].InnerText);
 			_intRating = Convert.ToInt32(objNode["rating"].InnerText);
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
-			try
-			{
-				_nodBonus = objNode["bonus"];
-			}
-			catch
-			{
-			}
+			_nodBonus = objNode["bonus"];
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnIncludedInArmor = Convert.ToBoolean(objNode["included"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnEquipped = Convert.ToBoolean(objNode["equipped"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strExtra = objNode["extra"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_guiWeaponID = Guid.Parse(objNode["weaponguid"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "included", ref _blnIncludedInArmor);
+			OptionalField.Read(objNode, "equipped", ref _blnEquipped);
+			OptionalField.Read(objNode, "extra", ref _strExtra);
+			OptionalField.Read(objNode, "weaponguid", ref _guiWeaponID);
+			OptionalField.Read(objNode, "notes", ref _strNotes);
 
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{

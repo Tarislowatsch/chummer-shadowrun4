@@ -171,5 +171,17 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.Equal("Holdouts", Reloaded("Weapon", ("range", "Hold-Outs"))["range"].InnerText);
 		}
+
+		// A broken field says nothing about the ones saved next to it.
+		[Theory]
+		[InlineData("VehicleMod", "x", "response", "system firewall signal")]
+		[InlineData("Lifestyle", null, "comforts", "entertainment necessities neighborhood security")]
+		public void AFieldThatIsNoValueLeavesTheOthersAlone(string type, string text, string broken, string others)
+		{
+			string[] names = others.Split(' ');
+			XmlNode loaded = Reloaded(type, names.Select(name => (name, "7")).Concat(new[] { (broken, text) }).ToArray());
+
+			Assert.All(names, name => Assert.Equal("7", loaded[name].InnerText));
+		}
 	}
 }

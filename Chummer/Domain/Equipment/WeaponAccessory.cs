@@ -131,52 +131,16 @@ namespace Chummer
 			_strName = objNode["name"].InnerText;
 			_strMount = objNode["mount"].InnerText;
 			_strRC = objNode["rc"].InnerText;
-			try
-			{
-				_intRCGroup = Convert.ToInt32(objNode["rcgroup"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intConceal = Convert.ToInt32(objNode["conceal"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "rcgroup", ref _intRCGroup);
+			OptionalField.Read(objNode, "conceal", ref _intConceal);
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
 			_blnIncludedInWeapon = Convert.ToBoolean(objNode["included"].InnerText);
-			try
-			{
-				_blnInstalled = Convert.ToBoolean(objNode["installed"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_nodAllowGear = objNode["allowgear"];
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "installed", ref _blnInstalled);
+			_nodAllowGear = objNode["allowgear"];
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strDicePool = objNode["dicepool"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "dicepool", ref _strDicePool);
 
 			if (objNode.InnerXml.Contains("<gears>"))
 			{
@@ -206,21 +170,9 @@ namespace Chummer
 				}
 			}
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "notes", ref _strNotes);
 
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{

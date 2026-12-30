@@ -145,149 +145,29 @@ namespace Chummer
 			_strName = objNode["name"].InnerText;
 			_intSlots = Convert.ToInt32(objNode["slots"].InnerText);
 			_strAvail = objNode["avail"].InnerText;
-			try
-			{
-				_strRC = objNode["rc"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intRCGroup = Convert.ToInt32(objNode["rcgroup"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intConceal = Convert.ToInt32(objNode["conceal"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "rc", ref _strRC);
+			OptionalField.Read(objNode, "rcgroup", ref _intRCGroup);
+			OptionalField.Read(objNode, "conceal", ref _intConceal);
 			_strCost = objNode["cost"].InnerText;
 			_blnIncludedInWeapon = Convert.ToBoolean(objNode["included"].InnerText);
-			try
-			{
-				_blnInstalled = Convert.ToBoolean(objNode["installed"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intRating = Convert.ToInt32(objNode["rating"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "installed", ref _blnInstalled);
+			OptionalField.Read(objNode, "rating", ref _intRating);
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAmmoBonus = Convert.ToInt32(objNode["ammobonus"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strAmmoReplace = objNode["ammoreplace"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAccessoryCostMultiplier = Convert.ToInt32(objNode["accessorycostmultiplier"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intModCostMultiplier = Convert.ToInt32(objNode["modcostmultiplier"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strAddMode = objNode["addmode"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intFullBurst = Convert.ToInt32(objNode["fullburst"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSuppressive = Convert.ToInt32(objNode["suppressive"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intDVBonus = Convert.ToInt32(objNode["dvbonus"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAPBonus = Convert.ToInt32(objNode["apbonus"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intRangeBonus = Convert.ToInt32(objNode["rangebonus"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strExtra = objNode["extra"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strDicePool = objNode["dicepool"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "ammobonus", ref _intAmmoBonus);
+			OptionalField.Read(objNode, "ammoreplace", ref _strAmmoReplace);
+			OptionalField.Read(objNode, "accessorycostmultiplier", ref _intAccessoryCostMultiplier);
+			OptionalField.Read(objNode, "modcostmultiplier", ref _intModCostMultiplier);
+			OptionalField.Read(objNode, "addmode", ref _strAddMode);
+			OptionalField.Read(objNode, "notes", ref _strNotes);
+			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
+			OptionalField.Read(objNode, "fullburst", ref _intFullBurst);
+			OptionalField.Read(objNode, "suppressive", ref _intSuppressive);
+			OptionalField.Read(objNode, "dvbonus", ref _intDVBonus);
+			OptionalField.Read(objNode, "apbonus", ref _intAPBonus);
+			OptionalField.Read(objNode, "rangebonus", ref _intRangeBonus);
+			OptionalField.Read(objNode, "extra", ref _strExtra);
+			OptionalField.Read(objNode, "dicepool", ref _strDicePool);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{

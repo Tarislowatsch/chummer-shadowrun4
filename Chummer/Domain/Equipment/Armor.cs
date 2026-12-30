@@ -227,62 +227,20 @@ namespace Chummer
 			_strCategory = objNode["category"].InnerText;
 			_strB = objNode["b"].InnerText;
 			_strI = objNode["i"].InnerText;
-			try
-			{
-				_strArmorCapacity = objNode["armorcapacity"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "armorcapacity", ref _strArmorCapacity);
 			_strAvail = objNode["avail"].InnerText;
 			_intCost = Convert.ToInt32(objNode["cost"].InnerText);
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
 
-			try
-			{
-				_strArmorName = objNode["armorname"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "armorname", ref _strArmorName);
 
-			try
-			{
-				_blnEquipped = Convert.ToBoolean(objNode["equipped"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "equipped", ref _blnEquipped);
 
-			try
-			{
-				_strExtra = objNode["extra"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "extra", ref _strExtra);
 
-			try
-			{
-				_intBDamage = Convert.ToInt32(objNode["bdamage"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intIDamage = Convert.ToInt32(objNode["idamage"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "bdamage", ref _intBDamage);
+			OptionalField.Read(objNode, "idamage", ref _intIDamage);
 
 			if (objNode.InnerXml.Contains("armormods"))
 			{
@@ -322,37 +280,13 @@ namespace Chummer
 					}
 				}
 			}
-			try
-			{
-				_nodBonus = objNode["bonus"];
-			}
-			catch
-			{
-			}
+			_nodBonus = objNode["bonus"];
 
-			try
-			{
-				_strLocation = objNode["location"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "location", ref _strLocation);
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "notes", ref _strNotes);
 
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{

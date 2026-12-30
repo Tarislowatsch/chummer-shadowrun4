@@ -270,152 +270,32 @@ namespace Chummer
 			_strMode = objNode["mode"].InnerText;
 			_strRC = objNode["rc"].InnerText;
 			_strAmmo = objNode["ammo"].InnerText;
-			try
-			{
-				_strAmmoCategory = objNode["ammocategory"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAmmoRemaining = Convert.ToInt32(objNode["ammoremaining"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAmmoRemaining2 = Convert.ToInt32(objNode["ammoremaining2"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAmmoRemaining3 = Convert.ToInt32(objNode["ammoremaining3"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intAmmoRemaining4 = Convert.ToInt32(objNode["ammoremaining4"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_guiAmmoLoaded = Guid.Parse(objNode["ammoloaded"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_guiAmmoLoaded2 = Guid.Parse(objNode["ammoloaded2"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_guiAmmoLoaded3 = Guid.Parse(objNode["ammoloaded3"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_guiAmmoLoaded4 = Guid.Parse(objNode["ammoloaded4"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intConceal = Convert.ToInt32(objNode["conceal"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "ammocategory", ref _strAmmoCategory);
+			OptionalField.Read(objNode, "ammoremaining", ref _intAmmoRemaining);
+			OptionalField.Read(objNode, "ammoremaining2", ref _intAmmoRemaining2);
+			OptionalField.Read(objNode, "ammoremaining3", ref _intAmmoRemaining3);
+			OptionalField.Read(objNode, "ammoremaining4", ref _intAmmoRemaining4);
+			OptionalField.Read(objNode, "ammoloaded", ref _guiAmmoLoaded);
+			OptionalField.Read(objNode, "ammoloaded2", ref _guiAmmoLoaded2);
+			OptionalField.Read(objNode, "ammoloaded3", ref _guiAmmoLoaded3);
+			OptionalField.Read(objNode, "ammoloaded4", ref _guiAmmoLoaded4);
+			OptionalField.Read(objNode, "conceal", ref _intConceal);
 			_strAvail = objNode["avail"].InnerText;
 			_intCost = Convert.ToInt32(objNode["cost"].InnerText);
-			try
-			{
-				_intFullBurst = Convert.ToInt32(objNode["fullburst"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intSuppressive = Convert.ToInt32(objNode["suppressive"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "fullburst", ref _intFullBurst);
+			OptionalField.Read(objNode, "suppressive", ref _intSuppressive);
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strWeaponName = objNode["weaponname"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				if (objNode["range"].InnerText == "Hold-Outs")
-					objNode["range"].InnerText = "Holdouts";
-				_strRange = objNode["range"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strUseSkill = objNode["useskill"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_dblRangeMultiplier = Convert.ToDouble(objNode["rangemultiply"].InnerText, GlobalOptions.Instance.CultureInfo);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "weaponname", ref _strWeaponName);
+			OptionalField.Read(objNode, "range", ref _strRange);
+			if (_strRange == "Hold-Outs")
+				_strRange = "Holdouts";
+			OptionalField.Read(objNode, "useskill", ref _strUseSkill);
+			OptionalField.Read(objNode, "rangemultiply", ref _dblRangeMultiplier, GlobalOptions.Instance.CultureInfo);
 
-			try
-			{
-				_blnIncludedInWeapon = Convert.ToBoolean(objNode["included"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnInstalled = Convert.ToBoolean(objNode["installed"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnRequireAmmo = Convert.ToBoolean(objNode["requireammo"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "included", ref _blnIncludedInWeapon);
+			OptionalField.Read(objNode, "installed", ref _blnInstalled);
+			OptionalField.Read(objNode, "requireammo", ref _blnRequireAmmo);
 
 			bool blnTranslated = GlobalOptions.Instance.Language != "en-us";
 			// A save from before a data fix keeps the empty range its weapon was bought with.
@@ -482,28 +362,10 @@ namespace Chummer
 				}
 			}
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strLocation = objNode["location"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "notes", ref _strNotes);
+			OptionalField.Read(objNode, "location", ref _strLocation);
 
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "discountedcost", ref _blnDiscountCost);
 
 			if (blnCopy)
 			{
