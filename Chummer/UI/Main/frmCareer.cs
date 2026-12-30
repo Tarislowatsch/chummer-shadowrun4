@@ -4467,6 +4467,12 @@ namespace Chummer
 			RefreshSelectedWeapon();
 		}
 
+		private void ShowVehicleChange()
+		{
+			ShowChange();
+			RefreshSelectedVehicle();
+		}
+
 		private void cmdAddWeapon_Click(object sender, EventArgs e)
 		{
 			_objFunctions.PickWeapons(this, _objAdder, _objWeaponTree, ShowChange);
@@ -4605,50 +4611,7 @@ namespace Chummer
 
 		private void cmdAddVehicle_Click(object sender, EventArgs e)
 		{
-			frmSelectVehicle frmPickVehicle = new frmSelectVehicle(_objCharacter, true);
-			frmPickVehicle.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickVehicle.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Open the Vehicles XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("vehicles.xml");
-
-			XmlNode objXmlVehicle = objXmlDocument.SelectSingleNode("/chummer/vehicles/vehicle[name = \"" + frmPickVehicle.SelectedVehicle + "\"]");
-
-			Vehicle objVehicle = new Vehicle(_objCharacter);
-			objVehicle.Create(objXmlVehicle);
-			// Update the Used Vehicle information if applicable.
-			if (frmPickVehicle.UsedVehicle)
-			{
-				objVehicle.Avail = frmPickVehicle.UsedAvail;
-				objVehicle.Cost = frmPickVehicle.UsedCost.ToString();
-			}
-
-			int intCost = NuyenPurchase.Price(_objOptions, objVehicle.TotalCost, objVehicle.CalculatedAvail, frmPickVehicle.Markup);
-
-			// Check the item's Cost and make sure the character can afford it.
-			if (!frmPickVehicle.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicle") + " " + objVehicle.DisplayNameShort,
-				NuyenExpenseType.AddVehicle, objVehicle.InternalId))
-			{
-				if (frmPickVehicle.AddAgain)
-					cmdAddVehicle_Click(sender, e);
-				return;
-			}
-
-			_objCharacter.Vehicles.Add(objVehicle);
-
-			treVehicles.SelectedNode = _objFunctions.CreateVehicleTreeNode(objVehicle, _objVehicleTree);
-
-			UpdateCharacterInfo();
-			RefreshSelectedVehicle();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickVehicle.AddAgain)
-				cmdAddVehicle_Click(sender, e);
+			_objFunctions.PickVehicles(this, _objAdder, _objVehicleTree, ShowVehicleChange);
 		}
 
 		private void cmdDeleteVehicle_Click(object sender, EventArgs e)
@@ -7256,107 +7219,7 @@ namespace Chummer
 
 		private void tsVehicleAddMod_Click(object sender, EventArgs e)
 		{
-			// Make sure a parent items is selected, then open the Select Vehicle Mod window.
-			try
-			{
-				if (treVehicles.SelectedNode.Level == 0)
-				{
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectVehicle"), LanguageManager.Instance.GetString("MessageTitle_SelectVehicle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-			catch
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_SelectVehicle"), LanguageManager.Instance.GetString("MessageTitle_SelectVehicle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			if (treVehicles.SelectedNode.Level > 1)
-				treVehicles.SelectedNode = treVehicles.SelectedNode.Parent;
-
-			Vehicle objSelectedVehicle = _objFunctions.FindVehicle(treVehicles.SelectedNode.Tag.ToString(), _objCharacter.Vehicles);
-
-			frmSelectVehicleMod frmPickVehicleMod = new frmSelectVehicleMod(_objCharacter, true);
-			// Set the Vehicle properties for the window.
-			frmPickVehicleMod.VehicleCost = Convert.ToInt32(objSelectedVehicle.Cost);
-			frmPickVehicleMod.Body = objSelectedVehicle.Body;
-			frmPickVehicleMod.Speed = objSelectedVehicle.Speed;
-			frmPickVehicleMod.AccelRunning = objSelectedVehicle.AccelRunning;
-			frmPickVehicleMod.AccelWalking = objSelectedVehicle.AccelWalking;
-			frmPickVehicleMod.DeviceRating = objSelectedVehicle.DeviceRating;
-			frmPickVehicleMod.HasModularElectronics = objSelectedVehicle.HasModularElectronics();
-
-			frmPickVehicleMod.ShowDialog(this);
-
-			// Make sure the dialogue window was not canceled.
-			if (frmPickVehicleMod.DialogResult == DialogResult.Cancel)
-				return;
-
-			// Open the Vehicles XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("vehicles.xml");
-			
-			XmlNode objXmlMod = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + frmPickVehicleMod.SelectedMod + "\"]");
-
-			VehicleMod objMod = new VehicleMod(_objCharacter);
-			objMod.Create(objXmlMod, frmPickVehicleMod.SelectedRating);
-
-			// Make sure that the Armor Rating does not exceed the maximum allowed by the Vehicle.
-			if (objMod.Name.StartsWith("Armor"))
-			{
-				if (objMod.Rating > objSelectedVehicle.MaxArmor)
-					objMod.Rating = objSelectedVehicle.MaxArmor;
-			}
-
-			// Check the item's Cost and make sure the character can afford it.
-			int intOriginalCost = objSelectedVehicle.TotalCost;
-			objSelectedVehicle.Mods.Add(objMod);
-
-			// Do not allow the user to add a new Vehicle Mod if the Vehicle's Capacity has been reached.
-			if (_objOptions.EnforceCapacity && objSelectedVehicle.Slots < objSelectedVehicle.SlotsUsed)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CapacityReached"), LanguageManager.Instance.GetString("MessageTitle_CapacityReached"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				objSelectedVehicle.Mods.Remove(objMod);
-				if (frmPickVehicleMod.AddAgain)
-					tsVehicleAddMod_Click(sender, e);
-				return;
-			}
-
-			int intCost = NuyenPurchase.Price(_objOptions, objSelectedVehicle.TotalCost - intOriginalCost, objMod.TotalAvail, frmPickVehicleMod.Markup);
-
-			if (!frmPickVehicleMod.FreeCost && !PayNuyen(intCost, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleMod") + " " + objMod.DisplayNameShort,
-				NuyenExpenseType.AddVehicleMod, objMod.InternalId))
-			{
-				objSelectedVehicle.Mods.Remove(objMod);
-				if (frmPickVehicleMod.AddAgain)
-					tsVehicleAddMod_Click(sender, e);
-				return;
-			}
-
-			TreeNode objNode = _objFunctions.CreateVehicleModTreeNode(objMod, treVehicles.SelectedNode, _objVehicleTree);
-			RefreshSelectedVehicle();
-
-			// Check for Improved Sensor bonus.
-			if (objMod.Bonus != null)
-			{
-				if (objMod.Bonus["selecttext"] != null)
-				{
-					frmSelectText frmPickText = new frmSelectText();
-					frmPickText.Description = LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", objMod.DisplayNameShort);
-					frmPickText.ShowDialog(this);
-					objMod.Extra = frmPickText.SelectedValue;
-					objNode.Text = objMod.DisplayName;
-				}
-				if (objMod.Bonus["improvesensor"] != null)
-				{
-					_objFunctions.ShowSensor(VehicleSensor.Improve(objSelectedVehicle, _objCharacter), treVehicles);
-				}
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
-
-			if (frmPickVehicleMod.AddAgain)
-				tsVehicleAddMod_Click(sender, e);
+			_objFunctions.PickVehicleMods(this, _objAdder, _objVehicleTree, ShowVehicleChange);
 		}
 
 		private void tsVehicleAddWeaponWeapon_Click(object sender, EventArgs e)

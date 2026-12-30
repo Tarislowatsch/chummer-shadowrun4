@@ -1,4 +1,6 @@
 Unreleased
+- adding a mod to a vehicle with one of its weapons or a part of a weapon selected adds it to the vehicle; it crashed
+- a mod that improves the sensor of a vehicle shows the new sensor value at once; the old one stayed until the vehicle was selected again
 - in creation, closing the character after adding an accessory, a mod or an underbarrel weapon, or any weapon in a vehicle, asks whether to save; it was lost without a question
 - adding an accessory or a mod with a part of a weapon selected asks for the weapon; it crashed
 - in the vehicle list, adding an accessory, a mod or an underbarrel weapon with nothing selected asks for a weapon; it crashed

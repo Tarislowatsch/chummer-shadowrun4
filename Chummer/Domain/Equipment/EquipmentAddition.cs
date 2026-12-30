@@ -53,5 +53,10 @@ namespace Chummer
 		/// Weapons the character got with the item.
 		/// </summary>
 		public IReadOnlyList<Weapon> Weapons { get; }
+
+		/// <summary>
+		/// Sensor of the Vehicle that the item improved, null if there is none.
+		/// </summary>
+		public Gear ChangedSensor { get; internal set; }
 	}
 }

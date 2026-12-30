@@ -37,7 +37,7 @@ namespace Chummer.Tests.Consumption.Bonus
 		}
 
 		// - the Vehicle getters sum these themselves, bypassing CreateImprovements
-		// - the forms read improvesensor and selecttext (tsVehicleAddMod_Click)
+		// - EquipmentAdder.AddVehicleMod reads improvesensor and selecttext
 		// - hand-written: the reads are scattered over three files
 		public static readonly IReadOnlyCollection<string> VehicleModTags =
 			new HashSet<string>(StringComparer.Ordinal)
@@ -265,7 +265,7 @@ namespace Chummer.Tests.Consumption.Bonus
 			return VehicleModTags
 				.Where(tag =>
 				{
-					Regex read = new Regex(@"\.Bonus(?:\[""" + Regex.Escape(tag)
+					Regex read = new Regex(@"\.Bonus(?:\??\[""" + Regex.Escape(tag)
 						+ @"""\]|\.InnerXml\.Contains\(""<" + Regex.Escape(tag) + @">""\))");
 					return !sources.Any(source => read.IsMatch(source));
 				})

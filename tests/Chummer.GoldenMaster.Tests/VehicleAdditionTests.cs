@@ -15,6 +15,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Creation = DeleteButtonTests.MagicianInCreation;
 		private const string Career = KarmaRaiseTests.Magician;
 		private const string AddMod = "tsVehicleAddMod_Click";
+		private const string FordDrone = "Ford LEBD-1 (Medium)";
 		private const int Percent = 30;
 
 		// - the case ends with what it changes, whether the form asks for saving, and the selected node
@@ -79,14 +80,22 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a "
 				+ "Vehicle to add a modification to.] -> OK"
 			},
-			{ "career | mod, part of a weapon selected", "NullReferenceException" },
+			{
+				"career | mod, part of a weapon selected",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200, Nuyen 999800, entries 1; "
+				+ "dirty; on Ford LEBD-1 (Medium)"
+			},
 			{
 				"career | mod, text cancelled",
 				"vehicle mod Extreme Environment Mod 0 on Ford LEBD-1 (Medium), cost 2000, Nuyen "
 				+ "998000, entries 1; dirty; on Ford LEBD-1 (Medium); 'Select a Value' [Cancel] [Enter "
 				+ "a value for Extreme Environment Mod.] [OK] -> WM_CLOSE"
 			},
-			{ "career | mod, weapon selected", "NullReferenceException" },
+			{
+				"career | mod, weapon selected",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200, Nuyen 999800, entries 1; "
+				+ "dirty; on Ford LEBD-1 (Medium)"
+			},
 			{
 				"career | mod, with a text",
 				"vehicle mod Extreme Environment Mod 0 (Test) on Ford LEBD-1 (Medium), cost 2000, "
@@ -208,14 +217,22 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a "
 				+ "Vehicle to add a modification to.] -> OK"
 			},
-			{ "creation | mod, part of a weapon selected", "NullReferenceException" },
+			{
+				"creation | mod, part of a weapon selected",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200; dirty; on Ford LEBD-1 "
+				+ "(Medium)"
+			},
 			{
 				"creation | mod, text cancelled",
 				"vehicle mod Extreme Environment Mod 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on "
 				+ "Ford LEBD-1 (Medium); 'Select a Value' [Cancel] [Enter a value for Extreme "
 				+ "Environment Mod.] [OK] -> WM_CLOSE"
 			},
-			{ "creation | mod, weapon selected", "NullReferenceException" },
+			{
+				"creation | mod, weapon selected",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200; dirty; on Ford LEBD-1 "
+				+ "(Medium)"
+			},
 			{
 				"creation | mod, with a text",
 				"vehicle mod Extreme Environment Mod 0 (Test) on Ford LEBD-1 (Medium), cost 2000; "
@@ -360,11 +377,59 @@ namespace Chummer.GoldenMaster.Tests
 
 				Buy(form, AddMod, dialog => EquipmentForm.PickMod(dialog, "Improved Sensor Array", true));
 
-				Assert.Equal("3 (Signal: 4)", sensor.Text);
-				Group("treVehicles")(form, character);
-				KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().InternalId);
 				Assert.Equal("3 (Signal: 5)", sensor.Text);
 			}, AnswerPurchase);
+		}
+
+		[Fact]
+		public void APurchaseIsBookedWithItsUndo()
+		{
+			Character character = new Character { Created = true, Nuyen = 1000000 };
+			EquipmentAdder adder = AdderFor(character);
+
+			Vehicle drone = adder.AddVehicle(FordDrone, 10, false).Item;
+			adder.AddUsedVehicle(FordDrone, "10R", 3000, 10, false);
+			adder.AddVehicleMod("Ammo Bins", 0, 10, false, drone);
+
+			Assert.Equal(new[]
+			{
+				"-4950 Purchased Vehicle Ford LEBD-1 (Medium) AddVehicle",
+				"-3300 Purchased Vehicle Ford LEBD-1 (Medium) AddVehicle",
+				"-220 Purchased Vehicle Mod Ammo Bins AddVehicleMod",
+			}, character.ExpenseEntries.Select(entry => entry.Amount + " " + entry.Reason + " " + entry.Undo?.NuyenType));
+		}
+
+		[Theory]
+		[InlineData("Armor, Normal", 20, 9)]
+		[InlineData("Armor, Normal", 3, 3)]
+		[InlineData("Turbocharger", 20, 20)]
+		public void OnlyArmorStopsAtTheMaximumOfTheVehicle(string name, int wanted, int rating)
+		{
+			Character character = new Character();
+			EquipmentAdder adder = AdderFor(character);
+			Vehicle drone = adder.AddVehicle(FordDrone, 0, true).Item;
+
+			Assert.Equal(rating, adder.AddVehicleMod(name, wanted, 0, true, drone).Item.Rating);
+		}
+
+		// The sidecar takes the last slot and adds Body, which adds slots.
+		[Theory]
+		[InlineData(true, "Sidecar", AdditionRefusal.None)]
+		[InlineData(true, "Ammo Bins", AdditionRefusal.CapacityReached)]
+		[InlineData(false, "Ammo Bins", AdditionRefusal.None)]
+		public void AModCanBringTheRoomItTakes(bool created, string name, AdditionRefusal refusal)
+		{
+			Character character = new Character { Created = created, Nuyen = 1000000 };
+			character.Options.EnforceCapacity = true;
+			EquipmentAdder adder = AdderFor(character);
+			Vehicle scooter = adder.AddVehicle("Dodge Scoot (Scooter)", 0, true).Item;
+			VehicleMod full = new VehicleMod(character) { Name = "Probe", Slots = scooter.Slots.ToString(), Cost = "0" };
+			scooter.Mods.Add(full);
+
+			Assert.Equal(refusal, adder.AddVehicleMod(name, 0, 0, false, scooter).Refusal);
+
+			Assert.Equal(refusal == AdditionRefusal.None ? name : "Probe", scooter.Mods.Last().Name);
+			Assert.Equal(created && refusal == AdditionRefusal.None ? 1 : 0, character.ExpenseEntries.Count);
 		}
 
 		private static string Add(string fixture, Addition addition, bool used)
