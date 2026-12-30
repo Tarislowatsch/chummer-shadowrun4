@@ -66,7 +66,7 @@ namespace Chummer
 			InitializeComponent();
 			_objWeaponTree = new FormWeaponTree(treWeapons, new WeaponMenus(cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear));
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
-			_objGearPicker = new GearPicker(this, _objCharacter, _objFunctions, _objAdder, treGear, cmsGear, _objWeaponTree);
+			_objGearPicker = new GearPicker(this, _objCharacter, _objFunctions, _objAdder, treGear, cmsGear, _objWeaponTree, ShowChange);
 			CreateExpenseCharts();
 
 			// Add EventHandlers for the MAG and RES enabled events and tab enabled events.
@@ -4475,24 +4475,6 @@ namespace Chummer
 			RefreshSelectedVehicle();
 		}
 
-		private void ShowGearChange()
-		{
-			ShowChange();
-			RefreshSelectedGear();
-		}
-
-		private void ShowArmorChange()
-		{
-			ShowChange();
-			RefreshSelectedArmor();
-		}
-
-		private void ShowCyberwareChange()
-		{
-			ShowChange();
-			RefreshSelectedCyberware();
-		}
-
 		private void cmdAddWeapon_Click(object sender, EventArgs e)
 		{
 			_objFunctions.PickWeapons(this, _objAdder, _objWeaponTree, ShowChange);
@@ -4586,7 +4568,7 @@ namespace Chummer
 
 		private void cmdAddGear_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickGear(ShowGearChange);
+			_objGearPicker.PickGear(RefreshSelectedGear);
 			_objController.PopulateFocusList(treFoci);
 		}
 
@@ -5819,7 +5801,7 @@ namespace Chummer
 		
 		private void cmdGearIncreaseQty_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickMore(ShowGearChange);
+			_objGearPicker.PickMore(RefreshSelectedGear);
 			_objController.PopulateFocusList(treFoci);
 		}
 
@@ -7069,7 +7051,7 @@ namespace Chummer
 
 		private void tsGearAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickPlugins(ShowGearChange);
+			_objGearPicker.PickPlugins(RefreshSelectedGear);
 		}
 
 		private void tsVehicleAddMod_Click(object sender, EventArgs e)
@@ -7159,12 +7141,12 @@ namespace Chummer
 
 		private void tsVehicleAddGear_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickVehicleGear(_objVehicleTree, ShowVehicleChange);
+			_objGearPicker.PickVehicleGear(_objVehicleTree, RefreshSelectedVehicle);
 		}
 
 		private void tsVehicleSensorAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickVehiclePlugins(_objVehicleTree, ShowVehicleChange);
+			_objGearPicker.PickVehiclePlugins(_objVehicleTree, RefreshSelectedVehicle);
 		}
 
 		private void tsVehicleGearAddAsPlugin_Click(object sender, EventArgs e)
@@ -8027,7 +8009,7 @@ namespace Chummer
 
 		private void tsGearAddNexus_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickNexus(ShowGearChange);
+			_objGearPicker.PickNexus(RefreshSelectedGear);
 		}
 
 		private void tsGearButtonAddAccessory_Click(object sender, EventArgs e)
@@ -8037,7 +8019,7 @@ namespace Chummer
 
 		private void tsVehicleAddNexus_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickNexus(_objVehicleTree, ShowVehicleChange);
+			_objGearPicker.PickNexus(_objVehicleTree, RefreshSelectedVehicle);
 		}
 
 		private void tsUndoKarmaExpense_Click(object sender, EventArgs e)
@@ -8227,12 +8209,12 @@ namespace Chummer
 
 		private void tsAddArmorGear_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickArmorGear(treArmor, cmsArmorGear, ShowArmorChange);
+			_objGearPicker.PickArmorGear(treArmor, cmsArmorGear, RefreshSelectedArmor);
 		}
 
 		private void tsArmorGearAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickArmorPlugins(treArmor, cmsArmorGear, ShowArmorChange);
+			_objGearPicker.PickArmorPlugins(treArmor, cmsArmorGear, RefreshSelectedArmor);
 		}
 
 		private void tsArmorNotes_Click(object sender, EventArgs e)
@@ -9364,22 +9346,22 @@ namespace Chummer
 
 		private void tsCyberwareAddGear_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickImplantGear(treCyberware, cmsCyberwareGear, ShowCyberwareChange);
+			_objGearPicker.PickImplantGear(treCyberware, cmsCyberwareGear, RefreshSelectedCyberware);
 		}
 
 		private void tsCyberwareGearMenuAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickImplantPlugins(treCyberware, cmsCyberwareGear, ShowCyberwareChange);
+			_objGearPicker.PickImplantPlugins(treCyberware, cmsCyberwareGear, RefreshSelectedCyberware);
 		}
 
 		private void tsWeaponAccessoryAddGear_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickAccessoryGear(ShowWeaponChange);
+			_objGearPicker.PickAccessoryGear(RefreshSelectedWeapon);
 		}
 
 		private void tsWeaponAccessoryGearMenuAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickAccessoryPlugins(ShowWeaponChange);
+			_objGearPicker.PickAccessoryPlugins(RefreshSelectedWeapon);
 		}
 
 		private void tsVehicleRenameLocation_Click(object sender, EventArgs e)
@@ -9502,12 +9484,12 @@ namespace Chummer
 
 		private void tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickAccessoryPlugins(_objVehicleTree, ShowVehicleChange);
+			_objGearPicker.PickAccessoryPlugins(_objVehicleTree, RefreshSelectedVehicle);
 		}
 
 		private void tsVehicleWeaponAccessoryAddGear_Click(object sender, EventArgs e)
 		{
-			_objGearPicker.PickAccessoryGear(_objVehicleTree, ShowVehicleChange);
+			_objGearPicker.PickAccessoryGear(_objVehicleTree, RefreshSelectedVehicle);
 		}
 		#endregion
 
@@ -10552,7 +10534,7 @@ namespace Chummer
 				}
 			}
 
-			_objGearPicker.PickAmmunition(objWeapon.AmmoCategory, ShowGearChange);
+			_objGearPicker.PickAmmunition(objWeapon.AmmoCategory, RefreshSelectedGear);
 		}
 
 		private void cmdWeaponMoveToVehicle_Click(object sender, EventArgs e)

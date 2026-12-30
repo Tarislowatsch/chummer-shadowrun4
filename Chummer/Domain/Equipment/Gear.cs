@@ -239,7 +239,7 @@ namespace Chummer
 					if (_objCharacter.Options.AutomaticRegistration && !blnInherent)
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Registration\"]"), 0);
 
-					if (objCharacter.CanHaveInherentPrograms && blnInherent)
+					if (objCharacter.IsDigitalBeing && blnInherent)
 					{
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Ergonomic\"]"), 0);
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Optimization\" and category = \"Program Options\"]"), intAtLeastOne);

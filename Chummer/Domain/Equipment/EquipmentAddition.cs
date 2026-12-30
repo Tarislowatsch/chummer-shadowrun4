@@ -52,7 +52,7 @@ namespace Chummer
 		public T Item { get; }
 
 		/// <summary>
-		/// Whether the character had the Item before, and has more of it now.
+		/// Whether the Item is a stack the character already had.
 		/// </summary>
 		public bool JoinedStack { get; internal set; }
 

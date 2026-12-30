@@ -7,8 +7,6 @@ using static Chummer.GoldenMaster.Tests.AdditionProbe;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// - adding gear in both forms, to the character and to everything that holds gear
-	// - what is refused, and what stays behind
 	[Collection(AppHost.Collection)]
 	public class GearAdditionTests
 	{
@@ -30,7 +28,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const string AddNexus = "tsGearAddNexus_Click";
 		private const string AddVehicleNexus = "tsVehicleAddNexus_Click";
 
-		// - the case ends with what it changes, whether the form asks for saving, and the selected node
+		// Each case ends with: changes; saved or not; selected node.
 		private static readonly Dictionary<string, string> Pinned = new Dictionary<string, string>
 		{
 			{
@@ -199,22 +197,26 @@ namespace Chummer.GoldenMaster.Tests
 				"carried gear Meta Link active, Nuyen 999900, entries 1; dirty; on Meta Link"
 			},
 			{
-				"career | gear, joins a stack",
+				"career | gear, no Nuyen, add more",
+				"; clean; on ; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] "
+				+ "-> OK, 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
+			},
+			{
+				"career | gear, the same is carried",
 				"carried gear Grenade: Flash x2, Nuyen 999970, entries 1; dirty; on 2 Grenade: Flash"
 			},
 			{
-				"career | gear, joins a stack with a bonus",
-				"carried gear Smartlink x2, Nuyen 999500, entries 1; dirty; on 2 Smartlink"
+				"career | gear, the same is carried without a node",
+				"carried gear Grenade: Flash x2, Nuyen 999970, entries 1; dirty; on Selected Gear"
 			},
 			{
-				"career | gear, joins no stack",
+				"career | gear, the same is carried, not stacked",
 				"carried gear Grenade: Flash (2), weapon Grenade: Flash (2), Nuyen 999970, entries 1; "
 				+ "dirty; on Grenade: Flash"
 			},
 			{
-				"career | gear, no Nuyen, add more",
-				"; clean; on ; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] "
-				+ "-> OK, 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
+				"career | gear, the same with a bonus is carried",
+				"carried gear Smartlink x2, Nuyen 999500, entries 1; dirty; on 2 Smartlink"
 			},
 			{
 				"career | gear, with a weapon",
@@ -687,21 +689,25 @@ namespace Chummer.GoldenMaster.Tests
 			{ "creation | gear, dialog cancelled", "; clean; on " },
 			{ "creation | gear, first commlink", "carried gear Meta Link active; dirty; on Meta Link" },
 			{
-				"creation | gear, joins a stack",
-				"carried gear Grenade: Flash (2), weapon Grenade: Flash (2); dirty; on Grenade: Flash"
-			},
-			{
-				"creation | gear, joins a stack with a bonus",
-				"carried gear Smartlink (2), bonus Gear Smartlink (2); dirty; on Smartlink"
-			},
-			{
-				"creation | gear, joins no stack",
-				"carried gear Grenade: Flash (2), weapon Grenade: Flash (2); dirty; on Grenade: Flash"
-			},
-			{
 				"creation | gear, no Nuyen, add more",
 				"carried gear Smartlink, carried gear Smartlink (2), bonus Gear Smartlink, bonus Gear "
 				+ "Smartlink (2); dirty; on Smartlink"
+			},
+			{
+				"creation | gear, the same is carried",
+				"carried gear Grenade: Flash (2), weapon Grenade: Flash (2); dirty; on Grenade: Flash"
+			},
+			{
+				"creation | gear, the same is carried without a node",
+				"carried gear Grenade: Flash (2), weapon Grenade: Flash (2); dirty; on Grenade: Flash"
+			},
+			{
+				"creation | gear, the same is carried, not stacked",
+				"carried gear Grenade: Flash (2), weapon Grenade: Flash (2); dirty; on Grenade: Flash"
+			},
+			{
+				"creation | gear, the same with a bonus is carried",
+				"carried gear Smartlink (2), bonus Gear Smartlink (2); dirty; on Smartlink"
 			},
 			{
 				"creation | gear, with a weapon",
@@ -991,8 +997,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static readonly string[] Glasses = { "Vision Enhancers", "Glasses" };
 		private static readonly string[] Smartlink = { "Vision Enhancements", "Smartlink" };
-		private static readonly string[] LowLight = { "Vision Enhancements", "Low Light" };
-		private static readonly string[] MetaLink = { "Commlink", "Meta Link" };
+		internal static readonly string[] LowLight = { "Vision Enhancements", "Low Light" };
+		internal static readonly string[] MetaLink = { "Commlink", "Meta Link" };
 		private static readonly string[] StunGas = { "Commlink Option", "Stun Gas Deployment" };
 		private static readonly string[] Ammo = { "Ammunition", "Ammo: Regular Ammo" };
 		private static readonly string[] Flash = { "Ammunition", "Grenade: Flash" };
@@ -1009,9 +1015,10 @@ namespace Chummer.GoldenMaster.Tests
 			{ "gear, choice cancelled, add more", () => With(Item(AddGear, Knowsoft, null), CancelledChoice + Twice) },
 			{ "gear, first commlink", () => Item(AddGear, MetaLink, null) },
 			{ "gear, with a weapon", () => Item(AddGear, Flash, null) },
-			{ "gear, joins a stack", () => Item(AddGear, Flash, Carried(Flash)) },
-			{ "gear, joins a stack with a bonus", () => Item(AddGear, Smartlink, Carried(Smartlink)) },
-			{ "gear, joins no stack", () => With(Item(AddGear, Flash, Carried(Flash)), Unstacked) },
+			{ "gear, the same is carried", () => Item(AddGear, Flash, Carried(Flash)) },
+			{ "gear, the same is carried without a node", () => Item(AddGear, Flash, Then(Carried(Flash), Hidden)) },
+			{ "gear, the same with a bonus is carried", () => Item(AddGear, Smartlink, Carried(Smartlink)) },
+			{ "gear, the same is carried, not stacked", () => With(Item(AddGear, Flash, Carried(Flash)), Unstacked) },
 			{ "plugin", () => Item(AddPlugin, Smartlink, Carried(Glasses)) },
 			{ "plugin, add more", () => With(Item(AddPlugin, Smartlink, Carried(MetaLink)), Twice + Lax) },
 			{ "plugin, no Nuyen, add more", () => With(Item(AddPlugin, Smartlink, Carried(Glasses)), Poor + Twice) },
@@ -1072,7 +1079,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "vehicle gear, sensor", () => Item(AddVehicleGear, new[] { "Sensors", "Vehicle Sensor" }, Drone) },
 			{ "vehicle gear, with a bonus", () => Item(AddVehicleGear, new[] { "Tools", "Tool Shop" }, Drone) },
 			{ "vehicle gear, with a weapon", () => Item(AddVehicleGear, Flash, Drone) },
-			{ "vehicle gear, joins a stack", () => Item(AddVehicleGear, Ammo, Then(Drone, form => Buy(form, AddVehicleGear, PickFree(Ammo)))) },
+			{ "vehicle gear, joins a stack", () => Item(AddVehicleGear, Ammo, Then(Drone, (form, character) => Buy(form, AddVehicleGear, PickFree(Ammo)))) },
 			{ "vehicle gear, mod selected", () => Item(AddVehicleGear, MetaLink, (form, character) => SelectMod(form, character, "Weapon Mount")) },
 			{ "vehicle gear, weapon selected", () => Item(AddVehicleGear, MetaLink, WeaponAdditionTests.MountedPistol()) },
 			{ "vehicle gear, part of a weapon selected", () => Item(AddVehicleGear, MetaLink, WeaponAdditionTests.MountedPartSelected) },
@@ -1158,8 +1165,7 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Empty(character.ExpenseEntries);
 		}
 
-		// - one that costs a fifth of its holder
-		// - then one with its own price, for each of two holders
+		// The agent costs a fifth of its holder.
 		[Theory]
 		[InlineData(GearPlace.Carried)]
 		[InlineData(GearPlace.Armor)]
@@ -1180,6 +1186,160 @@ namespace Chummer.GoldenMaster.Tests
 			AdderFor(character).AddGear(OrderOf(LowLight), inside);
 			Assert.Equal(700, character.Nuyen);
 			Assert.Equal(2, holder.Children.Count);
+		}
+
+		[Fact]
+		public void MoreInTwoHoldersIsPaidForBoth()
+		{
+			Character character = new Character { Created = true, Nuyen = 1000 };
+			Gear holder = new Gear(character) { Name = "Probe", Cost = "0", Capacity = "5", Quantity = 2 };
+			GearHolder inside = GearHolder.For(character).Inside(holder);
+			EquipmentAdder adder = AdderFor(character);
+			Gear stack = adder.AddGear(OrderOf(LowLight), inside).Item;
+			GearOrder more = OrderOf(LowLight);
+			more.Stack = true;
+			more.MoreOf = stack;
+
+			Assert.True(adder.AddGear(more, inside).JoinedStack);
+
+			Assert.Equal(2, stack.Quantity);
+			Assert.Equal(600, character.Nuyen);
+		}
+
+		[Fact]
+		public void MoreOfAnotherKindStaysInItsLocation()
+		{
+			Character character = new Character();
+			GearOrder more = Rounds("Ammo: Gel Rounds");
+			more.Stack = true;
+			more.MoreOf = new Gear(character) { Location = "Backpack" };
+
+			Assert.Equal("Backpack", AdderFor(character).AddGear(more, GearHolder.For(character)).Item.Location);
+		}
+
+		// Only a loose one joins without being asked for.
+		[Theory]
+		[InlineData(GearPlace.Carried)]
+		[InlineData(GearPlace.Vehicle)]
+		public void AmmunitionAsAPluginJoinsNoStack(GearPlace place)
+		{
+			Character character = new Character();
+			Gear holder = new Gear(character) { Name = "Probe", Cost = "0" };
+			GearHolder inside = Holders[place](character).Inside(holder);
+			EquipmentAdder adder = AdderFor(character);
+			GearOrder order = Rounds(Ammo[1]);
+			order.Stack = true;
+
+			adder.AddGear(order, inside);
+			adder.AddGear(order, inside);
+
+			Assert.Equal(2, holder.Children.Count);
+		}
+
+		private static GearOrder Rounds(string name)
+		{
+			GearOrder order = OrderOf("Ammunition", name);
+			order.ForcedValue = "Blades";
+			return order;
+		}
+
+		// The Spyball is the only sensor with a price.
+		[Theory]
+		[InlineData(GearPlace.Vehicle, false, "0")]
+		[InlineData(GearPlace.Vehicle, true, "5000")]
+		[InlineData(GearPlace.Carried, false, "5000")]
+		public void AVehicleIncludesItsSensors(GearPlace place, bool plugin, string expected)
+		{
+			Character character = new Character();
+			GearHolder holder = Holders[place](character);
+			if (plugin)
+				holder = holder.Inside(new Gear(character));
+
+			Assert.Equal(expected, AdderFor(character).AddGear(OrderOf("Sensors", "Spyball"), holder).Item.Cost);
+		}
+
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void OnlyTheFirstCommlinkIsActive(bool created)
+		{
+			Character character = new Character { Created = created, Nuyen = 1000000 };
+			EquipmentAdder adder = AdderFor(character);
+			GearHolder holder = GearHolder.For(character);
+			string[][] order = { new[] { "Commlink Upgrade", "Response 2" }, MetaLink, MetaLink };
+
+			// The upgrade is a commlink by type.
+			Assert.False(((Commlink)adder.AddGear(OrderOf(order[0]), holder).Item).IsActive);
+			character.Gear.Clear();
+
+			Assert.Equal(new[] { true, false }, order.Skip(1).Select(item => ((Commlink)adder.AddGear(OrderOf(item), holder).Item).IsActive));
+		}
+
+		// A Smartlink takes 2.
+		[Theory]
+		[InlineData("2", AdditionRefusal.None)]
+		[InlineData("1", AdditionRefusal.CapacityReached)]
+		public void AnArmorCanBeFilledUp(string capacity, AdditionRefusal expected)
+		{
+			Character character = Enforced();
+			Armor armor = new Armor(character) { Name = "Probe", ArmorCapacity = capacity };
+
+			Assert.Equal(expected, AdderFor(character).AddGear(OrderOf(Smartlink), GearHolder.For(armor)).Refusal);
+		}
+
+		[Theory]
+		[InlineData(GearPlace.Carried, AdditionRefusal.CapacityReached)]
+		[InlineData(GearPlace.Armor, AdditionRefusal.CapacityReached)]
+		[InlineData(GearPlace.Implant, AdditionRefusal.None)]
+		[InlineData(GearPlace.Vehicle, AdditionRefusal.None)]
+		public void OverfullGearTakesNoPlugin(GearPlace place, AdditionRefusal expected)
+		{
+			Character character = Enforced();
+			Gear holder = new Gear(character) { Name = "Probe", Cost = "0", Capacity = "1" };
+			holder.Children.Add(new Gear(character) { Name = "Probe", Cost = "0", Capacity = "[2]" });
+
+			Assert.Equal(expected, AdderFor(character).RefusalForGear(Holders[place](character).Inside(holder)));
+		}
+
+		private static Character Enforced()
+		{
+			Character character = new Character { Created = true, Nuyen = 1000000 };
+			character.Options.EnforceCapacity = true;
+			character.Options.ArmorSuitCapacity = true;
+			return character;
+		}
+
+		[Fact]
+		public void APluginInAnImplantTakesItsWeaponAlong()
+		{
+			Character character = new Character();
+			Cyberware implant = new Cyberware(character);
+			Gear commlink = new Gear(character) { Name = "Probe", Cost = "0" };
+			implant.Gear.Add(commlink);
+			character.Cyberware.Add(implant);
+			Gear plugin = AdderFor(character).AddGear(OrderOf(StunGas), GearHolder.For(implant).Inside(commlink)).Item;
+			Assert.Single(character.Weapons);
+
+			new EquipmentRemover(character, new ImprovementManager(character)).RemoveCyberware(plugin.InternalId);
+
+			Assert.Empty(commlink.Children);
+			Assert.Empty(character.Weapons);
+		}
+
+		// No commlink or operating system in the data has a price for each range of ratings.
+		[Theory]
+		[InlineData("Commlink")]
+		[InlineData("Commlink Operating System")]
+		public void EveryPriceIsKept(string category)
+		{
+			System.Xml.XmlDocument data = new System.Xml.XmlDocument();
+			data.LoadXml("<gear><name>Probe</name><category>" + category + "</category><rating>0</rating><avail>0</avail><cost>1</cost><cost3>3</cost3>"
+				+ "<cost6>6</cost6><cost10>10</cost10><response>1</response><signal>1</signal><firewall>1</firewall><system>1</system>"
+				+ "<source>SR4</source><page>1</page></gear>");
+
+			Gear gear = Gear.CreateByCategory(data.DocumentElement, new Character(), 0, new List<Weapon>());
+
+			Assert.Equal("1 3 6 10", string.Join(" ", gear.Cost, gear.Cost3, gear.Cost6, gear.Cost10));
 		}
 
 		[Theory]
@@ -1216,31 +1376,168 @@ namespace Chummer.GoldenMaster.Tests
 			return new GearOrder { Category = item[0], Name = item[1] };
 		}
 
-		// The next two steps after Response 1 and Signal 2 of the commlink, wherever it is.
+		// - upgrades of a commlink and of an operating system start above what it has
+		// - a vehicle hides what takes up capacity, more of the ammunition offers nothing else
 		[Theory]
 		[InlineData(Creation)]
 		[InlineData(Career)]
-		public void TheDialogOffersUpgradesForItsCommlink(string fixture)
+		public void TheDialogOffersWhatTheHolderTakes(string fixture)
 		{
+			string[] system = { "Commlink Operating System", "Vector Xim" };
+			string[] upgrade = { "Commlink Upgrade", "Response 2" };
+			string[] electronics = { "Miscellaneous Electronics", "Voice Mask" };
+			string[] optics = { "Vision Enhancers", "Binoculars" };
+			string[] firewall = { "Commlink Operating System Upgrade", "Firewall 2" };
 			List<string> offers = new List<string>();
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
-				Action<string, string, Action<Form, Character>> look = (tree, handler, holder) =>
+				Action<string, string, string[], Action<Form, Character>> look = (tree, handler, item, holder) =>
 				{
 					KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, tree));
 					holder(form, character);
-					Buy(form, handler, dialog => EquipmentForm.PickGear(dialog, "Commlink Upgrade", "Response 2", false,
-						() => offers.Add(string.Join(", ", FormHost.ListItems(FormHost.ControlField<ListBox>(dialog, "lstGear")).Select(item => item.Value))),
-						"cmdCancel_Click"));
+					Buy(form, handler, dialog => EquipmentForm.PickGear(dialog, item[0], item[1], false,
+						() => offers.Add(handler + ": " + Offer(dialog)), "cmdCancel_Click"));
 				};
 
-				look("treGear", AddPlugin, Carried(MetaLink));
-				look("treArmor", AddArmorPlugin, InArmor(MetaLink));
-				look("treCyberware", AddImplantPlugin, InImplant(MetaLink));
-				look("treVehicles", AddVehiclePlugin, InVehicle(MetaLink));
-			}, AnswerPurchase);
+				look("treGear", AddPlugin, upgrade, Carried(MetaLink));
+				look("treGear", AddPlugin, firewall, Carried(system));
+				look("treArmor", AddArmorGear, electronics, Armor);
+				look("treArmor", AddArmorPlugin, upgrade, InArmor(MetaLink));
+				look("treCyberware", AddImplantGear, MetaLink, Implant);
+				look("treCyberware", AddImplantPlugin, upgrade, InImplant(MetaLink));
+				look("treWeapons", AddAccessoryGear, Smartlink, Smartgun);
+				look("treVehicles", AddVehicleGear, optics, Drone);
+				look("treVehicles", AddVehiclePlugin, optics, InVehicle(Glasses));
+				look("treVehicles", AddVehiclePlugin, upgrade, InVehicle(MetaLink));
+				look("treVehicles", AddVehiclePlugin, new[] { "Program Options", "Ergonomic" }, InVehicle(Autosoft));
+				if (fixture == Career)
+					look("treGear", AddMore, Ammo, Then(Carried(Autosoft), Inside(Ammo)));
+			}, AnswerPurchase, character => character.Options.EnforceCapacity = false);
 
-			Assert.Equal(Enumerable.Repeat("Response 2, Response 3, Signal 3, Signal 4", 4), offers);
+			PinnedLines.AssertEqual("offers", Case(fixture), Offers, offers.Select((offer, i) => new { offer, i })
+				.ToDictionary(line => Case(fixture, (line.i + 1).ToString("00")), line => line.offer));
+		}
+
+		private static readonly Dictionary<string, string> Offers = new Dictionary<string, string>
+		{
+			{
+				"career | 01",
+				"tsGearAddAsPlugin_Click: all | 4: Response 2, Response 3, Signal 3, Signal 4 | free"
+			},
+			{
+				"career | 02",
+				"tsGearAddAsPlugin_Click: all | 18: Firewall 10, Firewall 2, Firewall 3, Firewall 4 | "
+				+ "free"
+			},
+			{
+				"career | 03",
+				"tsAddArmorGear_Click: all | 3: Audio Enhancement, Select Sound Filter, Spatial "
+				+ "Recognizer | free"
+			},
+			{
+				"career | 04",
+				"tsArmorGearAddAsPlugin_Click: all | 4: Response 2, Response 3, Signal 3, Signal 4 | free"
+			},
+			{
+				"career | 05",
+				"tsCyberwareAddGear_Click: Commlink | 16: CMT Clip, Custom Commlink, Disposable "
+				+ "Commlink, Erika Elite | free"
+			},
+			{
+				"career | 06",
+				"tsCyberwareGearMenuAddAsPlugin_Click: all | 4: Response 2, Response 3, Signal 3, Signal "
+				+ "4 | free"
+			},
+			{
+				"career | 07",
+				"tsWeaponAccessoryAddGear_Click: Peripherals, Vision Enhancements | 14: Cryptochromic, "
+				+ "Flare Compensation, HyperSpectrum, Image Link | free"
+			},
+			{
+				"career | 08",
+				"tsVehicleAddGear_Click: all | 7: Binoculars, Binoculars, Optical, Contact Lenses, "
+				+ "Endoscope | free"
+			},
+			{
+				"career | 09",
+				"tsVehicleSensorAddAsPlugin_Click: all | 11: Binoculars, Binoculars, Optical, Camera, "
+				+ "Micro, Camera, Trideo | free"
+			},
+			{
+				"career | 10",
+				"tsVehicleSensorAddAsPlugin_Click: all | 4: Response 2, Response 3, Signal 3, Signal 4 | "
+				+ "free"
+			},
+			{
+				"career | 11",
+				"tsVehicleSensorAddAsPlugin_Click: all | 24: Adaptive Scale, Addictive, Area, Armor "
+				+ "Piercing | free"
+			},
+			{
+				"career | 12",
+				"cmdGearIncreaseQty_Click: Ammunition | 242: Ammo Drum/Box, Ammo: Anti-Tank Rounds, "
+				+ "Ammo: APDS, Ammo: Armor-Piercing Flechette | free"
+			},
+			{
+				"creation | 01",
+				"tsGearAddAsPlugin_Click: all | 4: Response 2, Response 3, Signal 3, Signal 4"
+			},
+			{
+				"creation | 02",
+				"tsGearAddAsPlugin_Click: all | 18: Firewall 10, Firewall 2, Firewall 3, Firewall 4"
+			},
+			{
+				"creation | 03",
+				"tsAddArmorGear_Click: all | 3: Audio Enhancement, Select Sound Filter, Spatial "
+				+ "Recognizer"
+			},
+			{
+				"creation | 04",
+				"tsArmorGearAddAsPlugin_Click: all | 4: Response 2, Response 3, Signal 3, Signal 4"
+			},
+			{
+				"creation | 05",
+				"tsCyberwareAddGear_Click: Commlink | 16: CMT Clip, Custom Commlink, Disposable "
+				+ "Commlink, Erika Elite"
+			},
+			{
+				"creation | 06",
+				"tsCyberwareGearMenuAddAsPlugin_Click: all | 4: Response 2, Response 3, Signal 3, Signal "
+				+ "4"
+			},
+			{
+				"creation | 07",
+				"tsWeaponAccessoryAddGear_Click: Peripherals, Vision Enhancements | 14: Cryptochromic, "
+				+ "Flare Compensation, HyperSpectrum, Image Link"
+			},
+			{
+				"creation | 08",
+				"tsVehicleAddGear_Click: all | 7: Binoculars, Binoculars, Optical, Contact Lenses, "
+				+ "Endoscope"
+			},
+			{
+				"creation | 09",
+				"tsVehicleSensorAddAsPlugin_Click: all | 11: Binoculars, Binoculars, Optical, Camera, "
+				+ "Micro, Camera, Trideo"
+			},
+			{
+				"creation | 10",
+				"tsVehicleSensorAddAsPlugin_Click: all | 4: Response 2, Response 3, Signal 3, Signal 4"
+			},
+			{
+				"creation | 11",
+				"tsVehicleSensorAddAsPlugin_Click: all | 24: Adaptive Scale, Addictive, Area, Armor "
+				+ "Piercing"
+			},
+		};
+
+		// The categories, if the holder limits them, and the first items of the selected one.
+		private static string Offer(Form dialog)
+		{
+			string[] categories = FormHost.ListItems(FormHost.ControlField<ComboBox>(dialog, "cboCategory")).Select(item => item.Value).ToArray();
+			string[] items = FormHost.ListItems(FormHost.ControlField<ListBox>(dialog, "lstGear")).Select(item => item.Value).ToArray();
+			return (categories.Length > 9 ? "all" : string.Join(", ", categories)) + " | " + items.Length + ": " + string.Join(", ", items.Take(4))
+				+ (FormHost.ControlField<CheckBox>(dialog, "chkFreeItem").Visible ? " | free" : "");
 		}
 
 		private static readonly Action<Addition> Lax = addition => addition.Enforced = false;
@@ -1281,32 +1578,14 @@ namespace Chummer.GoldenMaster.Tests
 			return dialog => EquipmentForm.PickGear(dialog, item[0], item[1], true) || Choose(dialog);
 		}
 
-		private static Action<Form, Character> Then(params Action<Form, Character>[] steps)
-		{
-			return (form, character) => Array.ForEach(steps, step => step(form, character));
-		}
-
-		private static Action<Form, Character> Then(Action<Form, Character> first, Action<Form> then)
-		{
-			return Then(first, (form, character) => then(form));
-		}
-
 		private static Action<Form, Character> Carried(string[] item)
 		{
-			return (form, character) =>
-			{
-				Buy(form, AddGear, PickFree(item));
-				KarmaUndoTests.Pick(form, "treGear", character.Gear.Last().InternalId);
-			};
+			return Bought(AddGear, PickFree(item), "treGear", character => character.Gear.Last().InternalId);
 		}
 
 		private static Action<Form, Character> Inside(string[] item)
 		{
-			return (form, character) =>
-			{
-				Buy(form, AddPlugin, PickFree(item));
-				KarmaUndoTests.Pick(form, "treGear", character.Gear.Last().Children.Last().InternalId);
-			};
+			return Bought(AddPlugin, PickFree(item), "treGear", character => character.Gear.Last().Children.Last().InternalId);
 		}
 
 		private static void Overfill(Form form, Character character)
@@ -1315,11 +1594,14 @@ namespace Chummer.GoldenMaster.Tests
 				character.Gear.Last().Children.Add(new Gear(character) { Name = "Probe", Capacity = "[1]", Cost = "0", Parent = character.Gear.Last() });
 		}
 
-		private static void Armor(Form form, Character character)
+		// As if its location was gone.
+		private static void Hidden(Form form, Character character)
 		{
-			Buy(form, "cmdAddArmor_Click", dialog => EquipmentForm.PickArmor(dialog, "Military Grade Armor", "Light Military Armor", true));
-			KarmaUndoTests.Pick(form, "treArmor", character.Armor.Last().InternalId);
+			FormHost.ControlField<TreeView>(form, "treGear").SelectedNode.Remove();
 		}
+
+		private static readonly Action<Form, Character> Armor = Bought("cmdAddArmor_Click",
+			dialog => EquipmentForm.PickArmor(dialog, "Military Grade Armor", "Light Military Armor", true), "treArmor", character => character.Armor.Last().InternalId);
 
 		private static void FullArmor(Form form, Character character)
 		{
@@ -1329,94 +1611,61 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Action<Form, Character> InArmor(string[] item)
 		{
-			return Then(Armor, (form, character) =>
-			{
-				Buy(form, AddArmorGear, PickFree(item));
-				KarmaUndoTests.Pick(form, "treArmor", character.Armor.Last().Gear.Last().InternalId);
-			});
+			return Then(Armor, Bought(AddArmorGear, PickFree(item), "treArmor", character => character.Armor.Last().Gear.Last().InternalId));
 		}
 
 		private static Action<Form, Character> Ware(string category, string item)
 		{
-			return (form, character) =>
-			{
-				Buy(form, "cmdAddCyberware_Click", dialog => EquipmentForm.PickCyberware(dialog, category, item, true));
-				KarmaUndoTests.Pick(form, "treCyberware", character.Cyberware.Last().InternalId);
-			};
+			return Bought("cmdAddCyberware_Click", dialog => EquipmentForm.PickCyberware(dialog, category, item, true),
+				"treCyberware", character => character.Cyberware.Last().InternalId);
 		}
 
 		private static readonly Action<Form, Character> Implant = Ware("Headware", "Commlink");
 		private static readonly Action<Form, Character> Eyes = Ware("Eyeware", "Cybereyes Basic System");
 
-		private static Action<Form, Character> InImplant(string[] item)
+		internal static Action<Form, Character> InImplant(string[] item)
 		{
-			return Then(Implant, (form, character) =>
-			{
-				Buy(form, AddImplantGear, PickFree(item));
-				KarmaUndoTests.Pick(form, "treCyberware", character.Cyberware.Last().Gear.Last().InternalId);
-			});
+			return Then(Implant, Bought(AddImplantGear, PickFree(item), "treCyberware", character => character.Cyberware.Last().Gear.Last().InternalId));
 		}
 
 		private static Action<Form, Character> Scope(string accessory)
 		{
-			return Then(WeaponAdditionTests.Pistol(), (form, character) =>
-			{
-				Buy(form, "tsWeaponAddAccessory_Click", dialog => EquipmentForm.PickWeaponAccessory(dialog, accessory, true));
-				KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().WeaponAccessories.Last().InternalId);
-			});
+			return Then(WeaponAdditionTests.Pistol(), Bought("tsWeaponAddAccessory_Click",
+				dialog => EquipmentForm.PickWeaponAccessory(dialog, accessory, true), "treWeapons", character => character.Weapons.Last().WeaponAccessories.Last().InternalId));
 		}
 
-		private static void Smartgun(Form form, Character character)
-		{
-			Scope("Smartgun System, External")(form, character);
-		}
+		private const string ExternalSmartgun = "Smartgun System, External";
+		private static readonly Action<Form, Character> Smartgun = Scope(ExternalSmartgun);
 
-		private static Action<Form, Character> InAccessory(string[] item)
+		internal static Action<Form, Character> InAccessory(string[] item, string accessory = ExternalSmartgun)
 		{
-			return Then(Smartgun, (form, character) =>
-			{
-				Buy(form, AddAccessoryGear, PickFree(item));
-				KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().WeaponAccessories.Last().Gear.Last().InternalId);
-			});
+			return Then(Scope(accessory), Bought(AddAccessoryGear, PickFree(item), "treWeapons",
+				character => character.Weapons.Last().WeaponAccessories.Last().Gear.Last().InternalId));
 		}
 
 		private static Action<Form, Character> InVehicle(string[] item)
 		{
-			return Then(Drone, (form, character) =>
-			{
-				Buy(form, AddVehicleGear, PickFree(item));
-				KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().Gear.Last().InternalId);
-			});
+			return Then(Drone, Bought(AddVehicleGear, PickFree(item), "treVehicles", character => character.Vehicles.Last().Gear.Last().InternalId));
 		}
 
-		private static void Deeper(Form form, Character character)
+		private static readonly Action<Form, Character> Deeper = Bought(AddVehiclePlugin, PickFree(LowLight), "treVehicles", character =>
 		{
-			Buy(form, AddVehiclePlugin, PickFree(LowLight));
 			Gear deepest = character.Vehicles.Last().Gear.Last();
 			while (deepest.Children.Count > 0)
 				deepest = deepest.Children.Last();
-			KarmaUndoTests.Pick(form, "treVehicles", deepest.InternalId);
-		}
+			return deepest.InternalId;
+		});
 
 		private static Action<Form, Character> MountedScope(string accessory)
 		{
-			return Then(WeaponAdditionTests.MountedPistol(), (form, character) =>
-			{
-				Buy(form, "tsVehicleAddWeaponAccessory_Click", dialog => EquipmentForm.PickWeaponAccessory(dialog, accessory, true));
-				KarmaUndoTests.Pick(form, "treVehicles", WeaponAdditionTests.MountedWeapon(character).WeaponAccessories.Last().InternalId);
-			});
+			return Then(WeaponAdditionTests.MountedPistol(), Bought("tsVehicleAddWeaponAccessory_Click",
+				dialog => EquipmentForm.PickWeaponAccessory(dialog, accessory, true), "treVehicles",
+				character => WeaponAdditionTests.MountedWeapon(character).WeaponAccessories.Last().InternalId));
 		}
 
-		private static void MountedSmartgun(Form form, Character character)
-		{
-			MountedScope("Smartgun System, External")(form, character);
-		}
+		private static readonly Action<Form, Character> MountedSmartgun = MountedScope(ExternalSmartgun);
 
-		private static void InMountedAccessory(Form form, Character character)
-		{
-			MountedSmartgun(form, character);
-			Buy(form, AddMountedGear, PickFree(LowLight));
-			KarmaUndoTests.Pick(form, "treVehicles", WeaponAdditionTests.MountedWeapon(character).WeaponAccessories.Last().Gear.Last().InternalId);
-		}
+		private static readonly Action<Form, Character> InMountedAccessory = Then(MountedSmartgun, Bought(AddMountedGear, PickFree(LowLight),
+			"treVehicles", character => WeaponAdditionTests.MountedWeapon(character).WeaponAccessories.Last().Gear.Last().InternalId));
 	}
 }

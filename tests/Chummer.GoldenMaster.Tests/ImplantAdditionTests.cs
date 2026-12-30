@@ -425,12 +425,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "plugin, nothing selected", new Case { Handler = AddPlugin, Holder = Group("treCyberware") } },
 			{ "plugin, bioware selected", new Case { Handler = AddPlugin, Holder = (form, character) =>
 				Buy(form, AddBioware, dialog => EquipmentForm.PickCyberware(dialog, "Basic", "Orthoskin", true)) } },
-			{ "plugin, gear selected", new Case { Handler = AddPlugin, Holder = (form, character) =>
-				{
-					Implant(form, character, "Headware", "Commlink", null);
-					Buy(form, "tsCyberwareAddGear_Click", dialog => EquipmentForm.PickGear(dialog, "Commlink", "Meta Link", true));
-					KarmaUndoTests.Pick(form, "treCyberware", character.Cyberware.Last().Gear.Single().InternalId);
-				} } },
+			{ "plugin, gear selected", new Case { Handler = AddPlugin, Holder = GearAdditionTests.InImplant(GearAdditionTests.MetaLink) } },
 			{ "vehicle", new Case { Handler = AddToVehicle, Category = "Bodyware", Item = "Retractable Climbing Claws", Holder = DroneArm } },
 			{ "vehicle, free", new Case { Handler = AddToVehicle, Category = "Bodyware", Item = "Retractable Climbing Claws", Nuyen = 0, Free = true,
 				Holder = DroneArm } },

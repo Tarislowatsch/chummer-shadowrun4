@@ -5176,9 +5176,9 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Whether Programs can be part of the character, as for an A.I.
+		/// Whether it is an A.I., a Technocritter or a Protosapient. A Metasapient A.I. is none.
 		/// </summary>
-		public bool CanHaveInherentPrograms => Metatype == "A.I." || MetatypeCategory == "Technocritters" || MetatypeCategory == "Protosapients";
+		public bool IsDigitalBeing => Metatype == "A.I." || MetatypeCategory == "Technocritters" || MetatypeCategory == "Protosapients";
 
 		/// <summary>
 		/// The number of Skill points the Critter had before it became a Mutant Critter.

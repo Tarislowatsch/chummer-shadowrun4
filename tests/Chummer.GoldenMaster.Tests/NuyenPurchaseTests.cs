@@ -543,7 +543,6 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Empty(unanswered);
 		}
 
-		// Three of a kind: the entry notes all of them, the undo takes them back.
 		[Theory]
 		[InlineData("Gear")]
 		[InlineData("ArmorGear")]

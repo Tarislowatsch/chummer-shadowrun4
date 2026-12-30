@@ -116,6 +116,21 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Click(form, handler);
 		}
 
+		// A step that buys an item and selects it, or what else the next one goes into.
+		internal static Action<Form, Character> Bought(string handler, Func<Form, bool> pick, string tree, Func<Character, string> id)
+		{
+			return (form, character) =>
+			{
+				Buy(form, handler, pick);
+				KarmaUndoTests.Pick(form, tree, id(character));
+			};
+		}
+
+		internal static Action<Form, Character> Then(params Action<Form, Character>[] steps)
+		{
+			return (form, character) => Array.ForEach(steps, step => step(form, character));
+		}
+
 		// Answers the dialogs of Buy, for a test that opens the form itself.
 		internal static bool AnswerPurchase(Form dialog)
 		{

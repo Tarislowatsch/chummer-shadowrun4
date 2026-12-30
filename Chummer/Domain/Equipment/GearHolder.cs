@@ -18,45 +18,56 @@ namespace Chummer
 	}
 
 	/// <summary>
-	/// What new Gear goes into: the character, an item that holds Gear, or other Gear inside one of them.
+	/// What new Gear goes into.
 	/// </summary>
 	public sealed class GearHolder
 	{
-		private readonly XmlNode _objAllowGear;
+		private XmlNode _objAllowGear;
+		private readonly string _strReason;
 
-		private GearHolder(GearPlace enmPlace, List<Gear> lstGear, XmlNode objAllowGear = null, Armor objArmor = null, Gear objParent = null)
+		private GearHolder(GearPlace enmPlace, List<Gear> lstGear, NuyenExpenseType enmExpenseType, string strReason)
 		{
 			Place = enmPlace;
 			Gear = lstGear;
-			_objAllowGear = objAllowGear;
-			Armor = objArmor;
-			Parent = objParent;
+			ExpenseType = enmExpenseType;
+			_strReason = strReason;
 		}
 
 		public static GearHolder For(Character objCharacter)
 		{
-			return new GearHolder(GearPlace.Carried, objCharacter.Gear);
+			return new GearHolder(GearPlace.Carried, objCharacter.Gear, NuyenExpenseType.AddGear, LanguageManager.Instance.GetString("String_ExpensePurchaseGear"));
 		}
 
 		public static GearHolder For(Armor objArmor)
 		{
-			return new GearHolder(GearPlace.Armor, objArmor.Gear, objArmor: objArmor);
+			return new GearHolder(GearPlace.Armor, objArmor.Gear, NuyenExpenseType.AddArmorGear, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorGear"))
+			{
+				Armor = objArmor,
+			};
 		}
 
 		public static GearHolder For(Cyberware objImplant)
 		{
-			return new GearHolder(GearPlace.Implant, objImplant.Gear, objImplant.AllowGear);
+			return new GearHolder(GearPlace.Implant, objImplant.Gear, NuyenExpenseType.AddCyberwareGear, LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear"))
+			{
+				_objAllowGear = objImplant.AllowGear,
+				Refusal = objImplant.AllowGear == null ? AdditionRefusal.ImplantTakesNoGear : AdditionRefusal.None,
+			};
 		}
 
 		/// <param name="blnOnVehicle">Whether a Vehicle carries the Weapon.</param>
 		public static GearHolder For(WeaponAccessory objAccessory, bool blnOnVehicle)
 		{
-			return new GearHolder(blnOnVehicle ? GearPlace.VehicleAccessory : GearPlace.Accessory, objAccessory.Gear, objAccessory.AllowGear);
+			return new GearHolder(blnOnVehicle ? GearPlace.VehicleAccessory : GearPlace.Accessory, objAccessory.Gear, NuyenExpenseType.AddWeaponGear, LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear"))
+			{
+				_objAllowGear = objAccessory.AllowGear,
+				Refusal = objAccessory.AllowGear == null ? AdditionRefusal.AccessoryTakesNoGear : AdditionRefusal.None,
+			};
 		}
 
 		public static GearHolder For(Vehicle objVehicle)
 		{
-			return new GearHolder(GearPlace.Vehicle, objVehicle.Gear);
+			return new GearHolder(GearPlace.Vehicle, objVehicle.Gear, NuyenExpenseType.AddVehicleGear, LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear"));
 		}
 
 		/// <summary>
@@ -64,7 +75,11 @@ namespace Chummer
 		/// </summary>
 		public GearHolder Inside(Gear objParent)
 		{
-			return new GearHolder(Place, objParent.Children, objArmor: Armor, objParent: objParent);
+			return new GearHolder(Place, objParent.Children, ExpenseType, _strReason)
+			{
+				Armor = Armor,
+				Parent = objParent,
+			};
 		}
 
 		public GearPlace Place { get; }
@@ -72,12 +87,12 @@ namespace Chummer
 		/// <summary>
 		/// Gear that gets a plugin, null if the new Gear is not a plugin.
 		/// </summary>
-		public Gear Parent { get; }
+		public Gear Parent { get; private set; }
 
 		/// <summary>
 		/// Armor that holds the Gear, null if it is somewhere else.
 		/// </summary>
-		public Armor Armor { get; }
+		public Armor Armor { get; private set; }
 
 		internal List<Gear> Gear { get; }
 
@@ -114,65 +129,13 @@ namespace Chummer
 		/// <summary>
 		/// Why it takes no Gear at all, None if it does.
 		/// </summary>
-		internal AdditionRefusal Refusal
-		{
-			get
-			{
-				if (Parent != null || _objAllowGear != null)
-					return AdditionRefusal.None;
-				switch (Place)
-				{
-					case GearPlace.Implant:
-						return AdditionRefusal.ImplantTakesNoGear;
-					case GearPlace.Accessory:
-					case GearPlace.VehicleAccessory:
-						return AdditionRefusal.AccessoryTakesNoGear;
-					default:
-						return AdditionRefusal.None;
-				}
-			}
-		}
+		internal AdditionRefusal Refusal { get; private set; }
 
-		internal NuyenExpenseType ExpenseType
-		{
-			get
-			{
-				switch (Place)
-				{
-					case GearPlace.Armor:
-						return NuyenExpenseType.AddArmorGear;
-					case GearPlace.Implant:
-						return NuyenExpenseType.AddCyberwareGear;
-					case GearPlace.Accessory:
-					case GearPlace.VehicleAccessory:
-						return NuyenExpenseType.AddWeaponGear;
-					case GearPlace.Vehicle:
-						return NuyenExpenseType.AddVehicleGear;
-					default:
-						return NuyenExpenseType.AddGear;
-				}
-			}
-		}
+		internal NuyenExpenseType ExpenseType { get; }
 
-		internal string ExpenseReason
+		internal string ReasonFor(Gear objGear)
 		{
-			get
-			{
-				switch (Place)
-				{
-					case GearPlace.Armor:
-						return LanguageManager.Instance.GetString("String_ExpensePurchaseArmorGear");
-					case GearPlace.Implant:
-						return LanguageManager.Instance.GetString("String_ExpensePurchaseCyberwearGear");
-					case GearPlace.Accessory:
-					case GearPlace.VehicleAccessory:
-						return LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponGear");
-					case GearPlace.Vehicle:
-						return LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleGear");
-					default:
-						return LanguageManager.Instance.GetString("String_ExpensePurchaseGear");
-				}
-			}
+			return _strReason + " " + objGear.DisplayNameShort;
 		}
 	}
 }

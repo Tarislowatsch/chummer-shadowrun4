@@ -535,6 +535,8 @@ namespace Chummer
 			if (objStack != null)
 				return JoinStack(objGear, objStack, objOrder, objHolder);
 
+			if (objHolder.Parent == null)
+				objGear.Location = objOrder.MoreOf?.Location ?? "";
 			if (objHolder.Place == GearPlace.Carried && objGear is Commlink objCommlink && objGear.Category == "Commlink")
 				objCommlink.IsActive = new CommonFunctions(_objCharacter).FindCharacterCommlinks(_objCharacter.Gear).Count == 0;
 			EquipmentAddition<Gear> objAddition = AddGear(objGear, objHolder, objOrder.Markup, objOrder.Free);
@@ -558,7 +560,7 @@ namespace Chummer
 			objGear.Parent = objParent;
 			bool blnFits = objHolder.Place != GearPlace.Carried || objParent == null || objParent.CapacityRemaining >= objGear.PluginCapacity;
 			return AddPart(objGear, objHolder.Gear, () => objHolder.Gear.Contains(objGear) ? objGear.TotalCost * (objParent?.Quantity ?? 1) : 0, objGear.TotalAvail(), intMarkup, blnFree,
-				objHolder.ExpenseReason + " " + objGear.DisplayNameShort, objHolder.ExpenseType,
+				objHolder.ReasonFor(objGear), objHolder.ExpenseType,
 				() => !blnFits || objHolder.Armor?.CapacityRemaining < 0,
 				() => _objRemover.RemoveGear(objGear, objHolder.Gear));
 		}
@@ -599,7 +601,7 @@ namespace Chummer
 			}
 		}
 
-		// The stack has its own bonuses and Weapons: those of the new Gear would stay behind without it.
+		// The new Gear is taken back: its bonuses would stay on the character without it.
 		private EquipmentAddition<Gear> JoinStack(Gear objGear, Gear objStack, GearOrder objOrder, GearHolder objHolder)
 		{
 			objGear.Parent = objStack.Parent;
@@ -607,7 +609,7 @@ namespace Chummer
 			int intCost = (objGear.TotalCost + objStack.Children.Sum(objPlugin => objPlugin.TotalCost) * objGear.Quantity) * (objStack.Parent?.Quantity ?? 1);
 			// The undo of Armor Gear would not find it.
 			NuyenExpenseType enmType = objHolder.Place == GearPlace.Armor ? NuyenExpenseType.AddGear : objHolder.ExpenseType;
-			if (!Pay(intCost, objGear.TotalAvail(), objOrder.Markup, objOrder.Free, objHolder.ExpenseReason + " " + objGear.DisplayNameShort, enmType, objStack, objGear.Quantity))
+			if (!Pay(intCost, objGear.TotalAvail(), objOrder.Markup, objOrder.Free, objHolder.ReasonFor(objGear), enmType, objStack, objGear.Quantity))
 				return new EquipmentAddition<Gear>(AdditionRefusal.NotEnoughNuyen);
 
 			objStack.Quantity += objGear.Quantity;

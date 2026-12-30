@@ -781,7 +781,7 @@ namespace Chummer
 					strCategory = cboCategory.SelectedValue.ToString();
 				}
 
-				if (_objCharacter.CanHaveInherentPrograms)
+				if (_objCharacter.IsDigitalBeing)
 				{
 					if ((strCategory == "Matrix Programs" || strCategory == "Skillsofts" || strCategory == "Autosofts" || strCategory == "Autosofts, Agent" || strCategory == "Autosofts, Drone") && _objCharacter.Options.BookEnabled("UN") && !lstGear.SelectedValue.ToString().StartsWith("Suite:"))
 						chkInherentProgram.Visible = true;
