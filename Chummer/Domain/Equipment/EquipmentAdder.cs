@@ -61,19 +61,11 @@ namespace Chummer
 			if (IsCancelled(objMod))
 				return new EquipmentAddition<ArmorMod>(AdditionRefusal.ChoiceCancelled);
 
-			int intOriginalCost = objArmor.TotalCost;
-			objArmor.ArmorMods.Add(objMod);
-			AdditionRefusal enmRefusal = AdditionRefusal.None;
-			if (EnforcesCapacity && objArmor.CapacityRemaining < 0)
-				enmRefusal = AdditionRefusal.CapacityReached;
-			else if (!Pay(objArmor.TotalCost - intOriginalCost, objMod.TotalAvail, intMarkup, blnFree, LanguageManager.Instance.GetString("String_ExpensePurchaseArmorMod") + " " + objMod.DisplayNameShort,
-				NuyenExpenseType.AddArmorMod, objMod))
-				enmRefusal = AdditionRefusal.NotEnoughNuyen;
-			if (enmRefusal != AdditionRefusal.None)
-			{
-				_objRemover.RemoveArmor(objMod.InternalId);
-				return new EquipmentAddition<ArmorMod>(enmRefusal);
-			}
+			EquipmentAddition<ArmorMod> objAddition = AddPart(objMod, objArmor.ArmorMods, () => objArmor.TotalCost, objMod.TotalAvail, intMarkup, blnFree,
+				LanguageManager.Instance.GetString("String_ExpensePurchaseArmorMod") + " " + objMod.DisplayNameShort, NuyenExpenseType.AddArmorMod, () => objArmor.CapacityRemaining < 0,
+				() => _objRemover.RemoveArmor(objMod.InternalId));
+			if (objAddition.Refusal != AdditionRefusal.None)
+				return objAddition;
 
 			return Added(objMod, lstWeapons);
 		}
@@ -245,7 +237,8 @@ namespace Chummer
 
 		// - a part can change the price of the others: the character pays what the holder costs more
 		// - a part can add room as well: whether the holder is overfull shows only with the part in it
-		private EquipmentAddition<T> AddPart<T>(T objPart, List<T> lstParts, Func<int> funcHolderCost, string strAvail, int intMarkup, bool blnFree, string strReason, NuyenExpenseType enmType, Func<bool> funcIsOverfull = null) where T : CatalogEntity
+		// - a part that brought bonuses needs its own way back
+		private EquipmentAddition<T> AddPart<T>(T objPart, List<T> lstParts, Func<int> funcHolderCost, string strAvail, int intMarkup, bool blnFree, string strReason, NuyenExpenseType enmType, Func<bool> funcIsOverfull = null, Action actTakeBack = null) where T : CatalogEntity
 		{
 			int intOriginalCost = funcHolderCost();
 			lstParts.Add(objPart);
@@ -257,7 +250,10 @@ namespace Chummer
 			if (enmRefusal == AdditionRefusal.None)
 				return new EquipmentAddition<T>(objPart);
 
-			lstParts.Remove(objPart);
+			if (actTakeBack == null)
+				lstParts.Remove(objPart);
+			else
+				actTakeBack();
 			return new EquipmentAddition<T>(enmRefusal);
 		}
 

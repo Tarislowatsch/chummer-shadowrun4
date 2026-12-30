@@ -406,12 +406,11 @@ namespace Chummer.GoldenMaster.Tests
 		public void ARefusedRetrofitLeavesTheVehicleAsItIs(int nuyen, AdditionRefusal refusal, int left, string mod)
 		{
 			Character character = new Character { Created = true, Nuyen = nuyen };
-			EquipmentAdder adder = AdderFor(character);
-			Vehicle drone = adder.AddVehicle(FordDrone, 0, true).Item;
+			Vehicle drone = Owned(character, FordDrone);
 			drone.Mods.Clear();
 			drone.Mods.Add(new VehicleMod(character) { Name = "Obsolete" });
 
-			Assert.Equal(refusal, adder.Retrofit(drone.Mods.Single(), drone, Percent).Refusal);
+			Assert.Equal(refusal, AdderFor(character).Retrofit(drone.Mods.Single(), drone, Percent).Refusal);
 
 			Assert.Equal(left, character.Nuyen);
 			Assert.Equal(mod, drone.Mods.Single().Name);
@@ -424,10 +423,9 @@ namespace Chummer.GoldenMaster.Tests
 		public void OnlyArmorStopsAtTheMaximumOfTheVehicle(string name, int wanted, int rating)
 		{
 			Character character = new Character();
-			EquipmentAdder adder = AdderFor(character);
-			Vehicle drone = adder.AddVehicle(FordDrone, 0, true).Item;
+			Vehicle drone = Owned(character, FordDrone);
 
-			Assert.Equal(rating, adder.AddVehicleMod(name, wanted, 0, true, drone).Item.Rating);
+			Assert.Equal(rating, AdderFor(character).AddVehicleMod(name, wanted, 0, true, drone).Item.Rating);
 		}
 
 		// The sidecar takes the last slot and adds Body, which adds slots.
@@ -439,12 +437,10 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Character character = new Character { Created = created, Nuyen = 1000000 };
 			character.Options.EnforceCapacity = true;
-			EquipmentAdder adder = AdderFor(character);
-			Vehicle scooter = adder.AddVehicle("Dodge Scoot (Scooter)", 0, true).Item;
-			VehicleMod full = new VehicleMod(character) { Name = "Probe", Slots = scooter.Slots.ToString(), Cost = "0" };
-			scooter.Mods.Add(full);
+			Vehicle scooter = Owned(character, "Dodge Scoot (Scooter)");
+			Fill(scooter, character, scooter.Slots);
 
-			Assert.Equal(refusal, adder.AddVehicleMod(name, 0, 0, false, scooter).Refusal);
+			Assert.Equal(refusal, AdderFor(character).AddVehicleMod(name, 0, 0, false, scooter).Refusal);
 
 			Assert.Equal(refusal == AdditionRefusal.None ? name : "Probe", scooter.Mods.Last().Name);
 			Assert.Equal(created && refusal == AdditionRefusal.None ? 1 : 0, character.ExpenseEntries.Count);
@@ -469,8 +465,18 @@ namespace Chummer.GoldenMaster.Tests
 			return (form, character) =>
 			{
 				Drone(form, character);
-				character.Vehicles.Last().Mods.Add(new VehicleMod(character) { Name = "Probe", Slots = slots.ToString(), Cost = "0" });
+				Fill(character.Vehicles.Last(), character, slots);
 			};
+		}
+
+		private static void Fill(Vehicle vehicle, Character character, int slots)
+		{
+			vehicle.Mods.Add(new VehicleMod(character) { Name = "Probe", Slots = slots.ToString(), Cost = "0" });
+		}
+
+		private static Vehicle Owned(Character character, string name)
+		{
+			return AdderFor(character).AddVehicle(name, 0, true).Item;
 		}
 	}
 }
