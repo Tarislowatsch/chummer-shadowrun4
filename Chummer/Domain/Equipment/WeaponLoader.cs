@@ -150,10 +150,10 @@ namespace Chummer
 
 		private static int Take(Gear objAmmo, int intRounds, ICollection<Gear> lstChanged)
 		{
-			if (objAmmo.Quantity == intRounds && objAmmo.Parent != null)
+			// A full clip is used up as a whole.
+			if (objAmmo.Quantity == intRounds && IsInClip(objAmmo))
 			{
-				// A full clip is used up as a whole.
-				if (IsInClip(objAmmo) && objAmmo.Parent.Quantity > 0)
+				if (objAmmo.Parent.Quantity > 0)
 				{
 					objAmmo.Parent.Quantity--;
 					lstChanged.Add(objAmmo.Parent);

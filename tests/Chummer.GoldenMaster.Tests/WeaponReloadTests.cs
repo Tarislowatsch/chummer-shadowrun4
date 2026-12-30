@@ -122,7 +122,7 @@ namespace Chummer.GoldenMaster.Tests
 				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 3 Spare Clip [20 rounds]"
 			},
 			{ "carried | in a clip, none of them left", "0, 0 Spare Clip [10 rounds] -> 10 of rounds" },
-			{ "carried | in a pack, as many as needed", "0, 1 pack [10 rounds] -> 10 of rounds" },
+			{ "carried | in a pack, as many as needed", "0, 1 pack [10 rounds] -> 10 of rounds, 1 pack [0 rounds]" },
 			{ "carried | in a pack, fewer", "0, 1 pack [4 rounds] -> 4 of rounds, 1 pack [0 rounds]" },
 			{ "carried | in a pack, more than needed", "0, 1 pack [30 rounds] -> 10 of rounds, 1 pack [20 rounds]" },
 			{ "carried | loose, as many as needed", "0, 10 rounds -> 10 of rounds, 0 rounds" },
