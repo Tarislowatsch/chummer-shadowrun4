@@ -376,7 +376,70 @@ namespace Chummer.GoldenMaster.Tests
 				Buy(form, AddMod, dialog => EquipmentForm.PickMod(dialog, "Improved Sensor Array", true));
 
 				Assert.Equal("3 (Signal: 5)", sensor.Text);
+				Vehicle drone = character.Vehicles.Last();
+				Assert.Equal("Vehicle Sensor", KarmaUndoTests.Node(form, "treVehicles", drone.Gear[0].InternalId).Text);
+				Assert.Equal(drone.InternalId, KarmaUndoTests.Node(form, "treVehicles", drone.Mods.Last().InternalId).Parent.Tag);
 			}, AnswerPurchase);
+		}
+
+		// - each price needs another value of the vehicle
+		// - the upgrades on offer depend on its device rating
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void TheDialogKnowsTheVehicle(string fixture)
+		{
+			List<string> prices = new List<string>();
+			List<string> signals = new List<string>();
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				Action<Action<Form>> look = then => Buy(form, AddMod, dialog => EquipmentForm.PickMod(dialog, "Ammo Bins", false, "cmdCancel_Click", () =>
+				{
+					signals.Add(string.Join(", ", FormHost.ListItems(FormHost.ControlField<ListBox>(dialog, "lstMod")).Select(item => item.Value)
+						.Where(name => name.StartsWith("Signal ") && name.Length < 10)));
+					then(dialog);
+				}));
+				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treVehicles"));
+				Drone(form, character);
+				look(dialog =>
+				{
+					foreach (string name in new[] { "Off-Road Suspension", "Lighter Than Air", "Engine Customization, Speed", "Improved Economy",
+						"Engine Customization, Acceleration" })
+					{
+						FormHost.ControlField<ListBox>(dialog, "lstMod").SelectedValue = name;
+						prices.Add(name + " " + new string(FormHost.ControlField<Label>(dialog, "lblCost").Text.Where(char.IsDigit).ToArray()));
+					}
+				});
+				character.Vehicles.Last().Mods.Add(new VehicleMod(character) { Name = "Modular Electronics" });
+				look(dialog => { });
+			}, AnswerPurchase);
+
+			Assert.Equal(new[]
+			{
+				"Off-Road Suspension 1125", "Lighter Than Air 1200", "Engine Customization, Speed 1200", "Improved Economy 8000",
+				"Engine Customization, Acceleration 375",
+			}, prices);
+			Assert.Equal(new[] { "Signal 4, Signal 5", "Signal 10, Signal 4, Signal 5, Signal 6, Signal 7, Signal 8, Signal 9" }, signals);
+		}
+
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void ARetrofitCostsUpToTenTimesTheVehicle(string fixture)
+		{
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treVehicles"));
+				Retrofit("Obsolete").Holder(form, character);
+				character.Nuyen = 45000;
+
+				Buy(form, "cmdDeleteVehicle_Click", dialog => EquipmentForm.EnterNumber(dialog, 1000));
+
+				Vehicle drone = character.Vehicles.Last();
+				VehicleMod retrofit = drone.Mods.Single(mod => mod.Name == "Retrofit");
+				Assert.Equal("45000", retrofit.Cost);
+				Assert.Equal(drone.InternalId, KarmaUndoTests.Node(form, "treVehicles", retrofit.InternalId).Parent.Tag);
+			}, AnswerPurchase, buttons: new[] { FormHost.IDYES, FormHost.IDOK });
 		}
 
 		[Fact]
