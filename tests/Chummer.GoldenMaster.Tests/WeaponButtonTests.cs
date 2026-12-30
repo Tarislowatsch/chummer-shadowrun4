@@ -1,0 +1,239 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using Xunit;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// What frmCareer offers for the ammunition of the selected weapon.
+	[Collection(AppHost.Collection)]
+	public class WeaponButtonTests
+	{
+		private static readonly string[] Modes = { "SingleShot", "ShortBurst", "LongBurst", "FullBurst", "SuppressiveFire" };
+
+		private static readonly Dictionary<string, string> Pinned = new Dictionary<string, string>
+		{
+			{
+				"BF",
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Short Burst (3 bullets)) "
+				+ "0; Slot 1 Empty -> 1"
+			},
+			{
+				"FA",
+				"carried, underbarrel: Fire+Reload (Short Burst (3 bullets), Long Burst (6 bullets), Full Burst (10 "
+				+ "bullets), Suppressive Fire (20 bullets)) 0; Slot 1 Empty -> 1 / mounted, mounted underbarrel, built "
+				+ "in: Fire+Reload (Long Burst (6 bullets), Full Burst (10 bullets), Suppressive Fire (20 bullets)) 0; "
+				+ "Slot 1 Empty -> 1"
+			},
+			{
+				"SA",
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
+				+ "0; Slot 1 Empty -> 1"
+			},
+			{
+				"SA/BF/FA",
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet), "
+				+ "Short Burst (3 bullets), Long Burst (6 bullets), Full Burst (10 bullets), Suppressive Fire (20 "
+				+ "bullets)) 0; Slot 1 Empty -> 1"
+			},
+			{
+				"SS",
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
+				+ "0; Slot 1 Empty -> 1"
+			},
+			{
+				"four slots",
+				"carried, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) 2; Slot 1 "
+				+ "rounds [chip, tracer], Slot 2 inside, Slot 3 External Source, Slot 4 Empty -> 2 / underbarrel: "
+				+ "Fire+Reload (Single Shot (1 bullet)) 2; Slot 1 rounds [chip, tracer], Slot 2 inside, Slot 3 Empty, "
+				+ "Slot 4 Empty -> 2"
+			},
+			{
+				"melee",
+				"carried: nothing / underbarrel: Fire+Reload; Slot 1 Empty -> 1 / mounted, mounted underbarrel, "
+				+ "built in: Fire+Reload (Single Shot (1 bullet)) 0; Slot 1 Empty -> 1"
+			},
+			{
+				"melee with rounds",
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
+				+ "0; Slot 1 Empty -> 1"
+			},
+			{
+				"no rounds",
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
+				+ "0; Slot 1 Empty -> 1"
+			},
+			{
+				"no rounds, but a clip for them",
+				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
+				+ "0; Slot 1 Empty -> 1"
+			},
+		};
+
+		// Type, modes, ammo, and what is loaded.
+		private static readonly Dictionary<string, Func<WeaponRack, string, string, Weapon>> Weapons
+			= new Dictionary<string, Func<WeaponRack, string, string, Weapon>>
+		{
+			{ "SS", (rack, place, name) => rack.Add(place, name, "10(c)", "SS") },
+			{ "SA", (rack, place, name) => rack.Add(place, name, "10(c)", "SA") },
+			{ "BF", (rack, place, name) => rack.Add(place, name, "10(c)", "BF") },
+			{ "FA", (rack, place, name) => rack.Add(place, name, "10(c)", "FA") },
+			{ "SA/BF/FA", (rack, place, name) => rack.Add(place, name, "10(c)", "SA/BF/FA") },
+			{ "no rounds", (rack, place, name) => rack.Add(place, name, "0", "SS") },
+			{ "no rounds, but a clip for them", (rack, place, name) =>
+			{
+				Weapon weapon = rack.Add(place, name, "0", "SS");
+				weapon.WeaponMods.Add(new WeaponMod(rack.Character) { Name = "clip", Avail = "0", Cost = "0", AmmoReplace = "8(cy)", Parent = weapon });
+				return weapon;
+			} },
+			{ "melee", (rack, place, name) => rack.Add(place, name, "0", "", "Melee") },
+			{ "melee with rounds", (rack, place, name) => rack.Add(place, name, "10", "", "Melee") },
+			{ "four slots", (rack, place, name) =>
+			{
+				Weapon weapon = rack.Add(place, name, "4x10(c)");
+				Gear loaded = rack.NewGear("rounds", 5, rack.GearFor(place));
+				Gear holder = rack.NewGear("holder", 1, rack.GearFor(place));
+				Gear inside = rack.NewGear("inside", 5, holder.Children, holder);
+				rack.NewGear("chip", 1, loaded.Children, loaded);
+				rack.NewGear("tracer", 1, loaded.Children, loaded);
+				string[] ids = { loaded.InternalId, inside.InternalId, Guid.NewGuid().ToString() };
+				for (int i = 0; i < ids.Length; i++)
+				{
+					weapon.ActiveAmmoSlot = i + 1;
+					weapon.AmmoLoaded = ids[i];
+					weapon.AmmoRemaining = i + 1;
+				}
+				weapon.ActiveAmmoSlot = 2;
+				return weapon;
+			} },
+		};
+
+		[Fact]
+		public void WhatASelectedWeaponOffers()
+		{
+			Dictionary<string, string> actual = new Dictionary<string, string>();
+			Dictionary<string, Weapon> weapons = null;
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				EquipmentOutfit.ShowTrees(form);
+				foreach (string kind in Weapons.Keys)
+					actual.Add(kind, WeaponRack.PerPlace(WeaponRack.Places, place =>
+					{
+						// What this one leaves behind must not count.
+						WeaponRack.Select(form, place, weapons[place + "SS"]);
+						WeaponRack.Select(form, place, weapons[place + kind]);
+						return Offered(form, place);
+					}));
+			}, null, character =>
+			{
+				WeaponRack rack = new WeaponRack(character);
+				weapons = Weapons.Keys.SelectMany(kind => WeaponRack.Places.Select(place => new { kind, place }))
+					.ToDictionary(own => own.place + own.kind, own => Weapons[own.kind](rack, own.place, own.kind + " at " + own.place));
+			});
+
+			PinnedLines.AssertEqual("buttons", Pinned, actual);
+		}
+
+		private static string Offered(Form form, string place)
+		{
+			string[] buttons = new[] { "Fire", "Reload" }.Where(button =>
+				FormHost.ControlField<Button>(form, WeaponRack.For(place, "cmd" + button + "Weapon")).Enabled).ToArray();
+			if (!WeaponRack.InVehicle(place))
+				Assert.Equal(buttons.Length > 0, FormHost.ControlField<Button>(form, "cmdWeaponBuyAmmo").Enabled);
+			ComboBox slots = FormHost.ControlField<ComboBox>(form, WeaponRack.For(place, "cboWeaponAmmo"));
+			string[] modes = !buttons.Contains("Fire") ? new string[0] : Modes
+				.Select(mode => FormHost.ControlField<ToolStripMenuItem>(form, WeaponRack.For(place, "cmsAmmo" + mode)))
+				.Where(item => item.Enabled).Select(item => item.Text).ToArray();
+			return (buttons.Length == 0 ? "nothing" : string.Join("+", buttons))
+				+ (modes.Length == 0 ? "" : " (" + string.Join(", ", modes) + ") " + WeaponRack.Shown(form, place))
+				+ (slots.Enabled ? "; " + string.Join(", ", FormHost.ListItems(slots).Select(slot => slot.Name)) + " -> " + slots.SelectedValue : "");
+		}
+
+		// The list of the slots changes the weapon it is shown for.
+		[Fact]
+		public void AChosenSlotIsTheActiveOne()
+		{
+			Dictionary<string, Weapon> weapons = null;
+			string outcome = null;
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				EquipmentOutfit.ShowTrees(form);
+				outcome = WeaponRack.PerPlace(WeaponRack.Places, place =>
+				{
+					WeaponRack.Select(form, place, weapons[place]);
+					FormHost.ControlField<ComboBox>(form, WeaponRack.For(place, "cboWeaponAmmo")).SelectedValue = "2";
+					return "slot " + weapons[place].ActiveAmmoSlot + ", " + WeaponRack.Shown(form, place) + " rounds"
+						+ (FormHost.IsDirty(form) ? "" : ", clean");
+				});
+			}, null, character =>
+			{
+				WeaponRack rack = new WeaponRack(character);
+				weapons = WeaponRack.Places.ToDictionary(place => place, place => rack.Add(place, "gun at " + place, "2x10(c)"));
+				foreach (Weapon weapon in weapons.Values)
+				{
+					weapon.ActiveAmmoSlot = 2;
+					weapon.AmmoRemaining = 7;
+					weapon.ActiveAmmoSlot = 1;
+				}
+			});
+
+			PinnedLines.AssertEqual("slot", new[] { "carried, underbarrel, mounted, mounted underbarrel: slot 2, 7 rounds / built in: slot 1, 0 rounds" }, new[] { outcome });
+		}
+
+		// The fire button takes the first mode of the menu.
+		[Fact]
+		public void TheFireButtonTakesTheFirstMode()
+		{
+			Dictionary<string, Weapon> weapons = null;
+			string[] modes = { "SA/BF/FA", "BF", "FA" };
+			string[] outcomes = null;
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				EquipmentOutfit.ShowTrees(form);
+				outcomes = modes.Select(mode => mode + " | " + WeaponRack.PerPlace(WeaponRack.Places, place =>
+				{
+					WeaponRack.Select(form, place, weapons[place + mode]);
+					FormHost.Click(form, WeaponRack.For(place, "cmdFireWeapon_Click"));
+					return "uses " + (30 - weapons[place + mode].AmmoRemaining);
+				})).ToArray();
+			}, dialog => false, character =>
+			{
+				WeaponRack rack = new WeaponRack(character);
+				weapons = modes.SelectMany(mode => WeaponRack.Places.Select(place => new { mode, place }))
+					.ToDictionary(own => own.place + own.mode, own => rack.Add(own.place, own.mode + " at " + own.place, "30(c)", own.mode));
+				foreach (Weapon weapon in weapons.Values)
+					weapon.AmmoRemaining = 30;
+			});
+
+			PinnedLines.AssertEqual("fire button", new[]
+			{
+				"SA/BF/FA | carried, underbarrel, mounted, mounted underbarrel: uses 1 / built in: uses 0",
+				"BF | carried, underbarrel, mounted, mounted underbarrel: uses 3 / built in: uses 0",
+				"FA | carried, underbarrel: uses 3 / mounted, mounted underbarrel: uses 6 / built in: uses 0",
+			}, outcomes);
+		}
+
+		// The window asks for the category if the given one is not a category of weapons.
+		[Theory]
+		[InlineData(WeaponRack.Carried, "Shotguns")]
+		[InlineData(WeaponRack.Under, "Blades")]
+		public void AmmunitionIsBoughtForTheSelectedWeapon(string place, string category)
+		{
+			Weapon weapon = null;
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				EquipmentOutfit.ShowTrees(form);
+				WeaponRack.Select(form, place, weapon);
+				FormHost.Click(form, "cmdWeaponBuyAmmo_Click");
+
+				Assert.Equal(category, character.Gear.Single().Extra);
+			}, dialog => EquipmentForm.PickGear(dialog, "Ammunition", "Ammo: Regular Ammo", true)
+				|| FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { }), character =>
+			{
+				weapon = new WeaponRack(character).Add(place, "gun", "10(c)");
+				weapon.Category = "Shotguns";
+			});
+		}
+	}
+}
