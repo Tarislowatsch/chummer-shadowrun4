@@ -183,6 +183,7 @@ Unreleased
 - in German and French, the message about the file name of a bioware suite names the right ending; it always asked for _cyberware.xml
 - in French, the question for the side of an implant names the implant
 - in Japanese, the tooltip of a power above the metatype maximum shows the number of points; it showed {1}
+- in career mode, reducing the quantity of gear to 0 or merging all of it into another stack removes it as deleting does; a bonded focus stayed bonded, its bonus and the bonuses and weapons of plugins stayed on the character
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

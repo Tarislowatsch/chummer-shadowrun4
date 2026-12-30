@@ -4469,6 +4469,13 @@ namespace Chummer
 			RefreshSelectedWeapon();
 		}
 
+		private void ShowGearChange()
+		{
+			_objController.PopulateFocusList(treFoci);
+			ShowChange();
+			RefreshSelectedGear();
+		}
+
 		private void ShowVehicleChange()
 		{
 			ShowChange();
@@ -4595,12 +4602,7 @@ namespace Chummer
 
 					_objFunctions.ShowRemoval(_objRemover.RemoveGear(treGear.SelectedNode.Tag.ToString()), treGear, treWeapons);
 				}
-				_objController.PopulateFocusList(treFoci);
-				UpdateCharacterInfo();
-				RefreshSelectedGear();
-
-				_blnIsDirty = true;
-				UpdateWindowTitle();
+				ShowGearChange();
 			}
 			catch
 			{
@@ -5320,56 +5322,14 @@ namespace Chummer
 		private void cmdGearReduceQty_Click(object sender, EventArgs e)
 		{
 			Gear objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-			Gear objParent = _objFunctions.FindGear(treGear.SelectedNode.Parent.Tag.ToString(), _objCharacter.Gear);
 
 			if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_ReduceQty")))
 				return;
-				
+
 			objGear.Quantity -= 1;
-
-			if (objGear.Quantity > 0)
-			{
-				treGear.SelectedNode.Text = objGear.DisplayName;
-				RefreshSelectedGear();
-			}
-			else
-			{
-				// Remove the Gear if its quantity has been reduced to 0.
-				if (objParent == null)
-				{
-					_objCharacter.Gear.Remove(objGear);
-					treGear.SelectedNode.Remove();
-				}
-				else
-				{
-					objParent.Children.Remove(objGear);
-					treGear.SelectedNode.Remove();
-				}
-
-				// Remove any Weapons that came with it.
-				if (objGear.WeaponID != Guid.Empty.ToString())
-				{
-					foreach (Weapon objWeapon in _objCharacter.Weapons)
-					{
-						if (objWeapon.InternalId == objGear.WeaponID)
-						{
-							_objCharacter.Weapons.Remove(objWeapon);
-							break;
-						}
-					}
-				}
-				foreach (TreeNode nodWeapon in treWeapons.Nodes[0].Nodes)
-				{
-					if (nodWeapon.Tag.ToString() == objGear.WeaponID)
-					{
-						nodWeapon.Remove();
-						break;
-					}
-				}
-			}
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			if (objGear.Quantity <= 0)
+				_objFunctions.ShowRemoval(_objRemover.RemoveGear(objGear.InternalId), treGear, treWeapons);
+			ShowGearChange();
 		}
 
 		private void cmdGearSplitQty_Click(object sender, EventArgs e)
@@ -5495,42 +5455,9 @@ namespace Chummer
 
 			// Reduce the quantity for the selected item.
 			objGear.Quantity -= frmPickNumber.SelectedValue;
-			// If the quantity has reached 0, delete the item and any Weapons it created.
 			if (objGear.Quantity == 0)
-			{
-				// Remove the Gear Weapon created by the Gear if applicable.
-				if (objGear.WeaponID != Guid.Empty.ToString())
-				{
-					// Remove the Weapon from the TreeView.
-					TreeNode objRemoveNode = new TreeNode();
-					foreach (TreeNode objWeaponNode in treWeapons.Nodes[0].Nodes)
-					{
-						if (objWeaponNode.Tag.ToString() == objGear.WeaponID)
-							objRemoveNode = objWeaponNode;
-					}
-					treWeapons.Nodes.Remove(objRemoveNode);
-
-					// Remove the Weapon from the Character.
-					Weapon objRemoveWeapon = new Weapon(_objCharacter);
-					foreach (Weapon objWeapon in _objCharacter.Weapons)
-					{
-						if (objWeapon.InternalId == objGear.WeaponID)
-							objRemoveWeapon = objWeapon;
-					}
-					_objCharacter.Weapons.Remove(objRemoveWeapon);
-				}
-
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-
-				// Remove the Gear from the character.
-				_objCharacter.Gear.Remove(objGear);
-				treGear.SelectedNode.Remove();
-			}
-			else
-				treGear.SelectedNode.Text = objGear.DisplayName;
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+				_objFunctions.ShowRemoval(_objRemover.RemoveGear(objGear.InternalId), treGear, treWeapons);
+			ShowGearChange();
 		}
 
 		private void cmdGearMoveToVehicle_Click(object sender, EventArgs e)

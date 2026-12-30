@@ -272,7 +272,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Contains(Title(refusal), result.DialogTexts.Single());
 		}
 
-		// - using up a focus leaves its entry in the list
+		// - saves still hold entries of foci that were used up
 		// - a bonded one must not stop the next, one never bonded stays unchecked
 		[Fact]
 		public void AFocusThatIsGone()
@@ -281,12 +281,8 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(Magician, (form, character) =>
 			{
 				FocusNode(form, bonded.InternalId).Checked = true;
-				foreach (Gear focus in new[] { bonded, unbonded })
-				{
-					KarmaUndoTests.Pick(form, "treGear", focus.InternalId);
-					FormHost.Click(form, "cmdGearReduceQty_Click");
-					Assert.DoesNotContain(focus, character.Gear);
-				}
+				character.Gear.Remove(bonded);
+				character.Gear.Remove(unbonded);
 
 				FocusNode(form, next.InternalId).Checked = true;
 				Assert.True(next.Bonded);

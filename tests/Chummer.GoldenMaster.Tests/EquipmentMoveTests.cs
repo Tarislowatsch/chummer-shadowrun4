@@ -22,30 +22,12 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Dictionary<string, string> Pinned = new Dictionary<string, string>
 		{
 			{ "reduce, some left", "carried: 3 kit -> carried: 2 kit; dirty" },
-			{ "reduce, the last", "carried: 1 kit; weapons: gun of kit; bonus: kit -> bonus: kit (gone); dirty" },
-			{
-				"reduce, the last with a plugin",
-				"carried: 1 kit [1 part]; weapons: gun of part; bonus: part -> weapons: gun of part; bonus: part (gone); "
-				+ "dirty"
-			},
-			{
-				"reduce, the last plugin",
-				"carried: 2 kit [1 part]; weapons: gun of part; bonus: part -> carried: 2 kit; bonus: part (gone); dirty"
-			},
-			{
-				"reduce, the last in a location",
-				"carried: 1 kit on the shelf; weapons: gun of kit; bonus: kit -> bonus: kit (gone); dirty"
-			},
-			{
-				"reduce, bound focus",
-				"carried: 1 kit bonded; weapons: gun of kit; bonus: kit; bound: kit -> bonus: kit (gone); bound: kit "
-				+ "(gone); shown wrong: focus kit; dirty"
-			},
-			{
-				"reduce, stacked focus",
-				"carried: 1 kit; bonus: stack; bound: kit -> bonus: stack; bound: kit (gone); shown wrong: focus Stacked "
-				+ "Focus: inside; dirty"
-			},
+			{ "reduce, the last", "carried: 1 kit; weapons: gun of kit; bonus: kit -> ; dirty" },
+			{ "reduce, the last with a plugin", "carried: 1 kit [1 part]; weapons: gun of part; bonus: part -> ; dirty" },
+			{ "reduce, the last plugin", "carried: 2 kit [1 part]; weapons: gun of part; bonus: part -> carried: 2 kit; dirty" },
+			{ "reduce, the last in a location", "carried: 1 kit on the shelf; weapons: gun of kit; bonus: kit -> ; dirty" },
+			{ "reduce, bound focus", "carried: 1 kit bonded; weapons: gun of kit; bonus: kit; bound: kit -> ; dirty" },
+			{ "reduce, stacked focus", "carried: 1 kit; bonus: stack; bound: kit -> ; dirty" },
 			{ "reduce stowed, some left", "van: 3 kit -> van: 2 kit; dirty" },
 			{ "reduce stowed, the last", "van: 1 kit; van weapons: gun of kit -> van weapons: gun of kit; dirty" },
 			{
@@ -77,8 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"merge, all with a plugin",
 				"carried: 5 kit [1 part], 3 kit [1 part]; weapons: gun of part; bonus: part -> frmSelectNumber 'Enter the "
-				+ "number of items to move to the stack.' 1 to 5; carried: 8 kit [1 part]; weapons: gun of part; bonus: "
-				+ "part (gone); dirty"
+				+ "number of items to move to the stack.' 1 to 5; carried: 8 kit [1 part]; dirty"
 			},
 			{
 				"merge, all into a location",
@@ -104,14 +85,12 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"merge, bound focus",
 				"carried: 1 kit bonded, 1 kit; weapons: gun of kit; bonus: kit; bound: kit -> frmSelectNumber 'Enter the "
-				+ "number of items to move to the stack.' 1 to 1; carried: 2 kit; bound: kit (gone); shown wrong: focus "
-				+ "kit; dirty"
+				+ "number of items to move to the stack.' 1 to 1; carried: 2 kit; dirty"
 			},
 			{
 				"merge, stacked focus",
 				"carried: 1 kit, 1 kit; bonus: stack; bound: kit -> frmSelectNumber 'Enter the number of items to move to "
-				+ "the stack.' 1 to 1; carried: 2 kit; bonus: stack; bound: kit (gone); shown wrong: focus Stacked Focus: "
-				+ "inside; dirty"
+				+ "the stack.' 1 to 1; carried: 2 kit; dirty"
 			},
 			{
 				"stow, some",
