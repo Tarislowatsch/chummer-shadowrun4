@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
@@ -248,6 +249,35 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(bonuses, character.Improvements.Count);
 			ExpenseLogEntry entry = Assert.Single(character.ExpenseEntries);
 			Assert.Equal("Purchased Armor Mod Strength Upgrade AddArmorMod", entry.Reason + " " + entry.Undo.NuyenType);
+		}
+
+		// - the helmet comes with a Smartlink
+		// - the dialog creates it as well, to show its availability
+		[Fact]
+		public void OnlyAnOwnedArmorGivesTheBonusOfItsGear()
+		{
+			const string Helmet = "SWAT Helmet";
+			const string Kit = "Helmet Kit";
+			List<int> bonuses = new List<int>();
+			string button = "cmdCancel_Click";
+			KitForm.With("<pack><name>" + Kit + "</name><category>Attribute Kits</category><armors><armor><name>" + Helmet + "</name></armor></armors></pack>",
+				kit => FormHost.Shared.OpenChecked(Creation, (form, character) =>
+				{
+					character.Improvements.Clear();
+					Action<Action> count = add =>
+					{
+						add();
+						bonuses.Add(character.Improvements.Count(bonus => bonus.ImproveType == Improvement.ImprovementType.Smartlink));
+					};
+
+					count(() => FormHost.Click(form, AddArmor));
+					button = "cmdOK_Click";
+					count(() => FormHost.Click(form, AddArmor));
+					count(((frmCreate)form).AddPACKSKit);
+				}, dialog => EquipmentForm.PickArmor(dialog, "Helmets and Shields", Helmet, false, button)
+					|| FormHost.Confirm<frmSelectPACKSKit>(dialog, () => KitForm.Select(dialog, "Attribute Kits", Kit))));
+
+			Assert.Equal(new[] { 0, 1, 2 }, bonuses);
 		}
 
 		[Fact]

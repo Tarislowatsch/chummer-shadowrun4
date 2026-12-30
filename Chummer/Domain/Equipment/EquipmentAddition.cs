@@ -16,6 +16,8 @@ namespace Chummer
 		WeaponTakesNoAccessory,
 		WeaponTakesNoMod,
 		NoWeaponMount,
+		ImplantTakesNoGear,
+		AccessoryTakesNoGear,
 	}
 
 	/// <summary>
@@ -45,9 +47,14 @@ namespace Chummer
 		public AdditionRefusal Refusal { get; }
 
 		/// <summary>
-		/// The new item, null if it was refused.
+		/// The new item, or the stack it joined. Null if it was refused.
 		/// </summary>
 		public T Item { get; }
+
+		/// <summary>
+		/// Whether the character had the Item before, and has more of it now.
+		/// </summary>
+		public bool JoinedStack { get; internal set; }
 
 		/// <summary>
 		/// Weapons the character got with the item.

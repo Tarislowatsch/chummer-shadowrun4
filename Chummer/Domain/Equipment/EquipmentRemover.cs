@@ -272,7 +272,10 @@ namespace Chummer
 				objChangedSensor);
 		}
 
-		private IEnumerable<string> RemoveGear(Gear objGear, List<Gear> lstHolder)
+		/// <summary>
+		/// Remove Gear from its holder, with its bonuses. The character does not need to have it.
+		/// </summary>
+		internal IEnumerable<string> RemoveGear(Gear objGear, List<Gear> lstHolder)
 		{
 			if (objGear == null)
 				return new string[0];

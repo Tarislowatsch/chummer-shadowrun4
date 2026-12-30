@@ -19,6 +19,18 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// The entry with this name in a category, null if the data has none.
+		/// </summary>
+		/// <param name="strFileName">Data file, such as gear.xml.</param>
+		/// <param name="strPath">Collection and tag of the entry, such as gears/gear.</param>
+		/// <param name="strName">English name of the entry.</param>
+		/// <param name="strCategory">English name of its category.</param>
+		public static XmlNode Find(string strFileName, string strPath, string strName, string strCategory)
+		{
+			return Find(strFileName, strPath + "[category = " + XPathLiteral.Of(strCategory) + "]", strName);
+		}
+
+		/// <summary>
 		/// All entries with this name: some differ only in their category.
 		/// </summary>
 		/// <param name="strFileName">Data file, such as gear.xml.</param>

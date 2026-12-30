@@ -245,7 +245,7 @@ namespace Chummer
 			AdditionRefusal enmRefusal = AdditionRefusal.None;
 			if (EnforcesCapacity && funcIsOverfull != null && funcIsOverfull())
 				enmRefusal = AdditionRefusal.CapacityReached;
-			else if (!Pay(funcHolderCost() - intOriginalCost, strAvail, intMarkup, blnFree, strReason, enmType, objPart))
+			else if (!Pay(funcHolderCost() - intOriginalCost, strAvail, intMarkup, blnFree, strReason, enmType, objPart, (objPart as Gear)?.Quantity ?? 0))
 				enmRefusal = AdditionRefusal.NotEnoughNuyen;
 			if (enmRefusal == AdditionRefusal.None)
 				return new EquipmentAddition<T>(objPart);
@@ -505,6 +505,118 @@ namespace Chummer
 			return objSource == Improvement.ImprovementSource.Bioware ? "bioware" : "cyberware";
 		}
 
+		/// <summary>
+		/// Why nothing can be added to a holder of Gear, None if it can.
+		/// </summary>
+		public AdditionRefusal RefusalForGear(GearHolder objHolder)
+		{
+			if (objHolder.Refusal != AdditionRefusal.None)
+				return objHolder.Refusal;
+			Gear objParent = objHolder.Parent;
+			return EnforcesCapacity && objHolder.IsOnPerson && objParent != null && objParent.GrantsCapacity && objParent.CapacityRemaining < 0
+				? AdditionRefusal.CapacityReached : AdditionRefusal.None;
+		}
+
+		/// <summary>
+		/// Add Gear. In or on a Vehicle, the character gets no bonus and no Weapon from it.
+		/// </summary>
+		public EquipmentAddition<Gear> AddGear(GearOrder objOrder, GearHolder objHolder)
+		{
+			AdditionRefusal enmRefusal = RefusalForGear(objHolder);
+			if (enmRefusal != AdditionRefusal.None)
+				return new EquipmentAddition<Gear>(enmRefusal);
+
+			List<Weapon> lstWeapons = new List<Weapon>();
+			Gear objGear = CreateGear(objOrder, objHolder, lstWeapons);
+			if (IsCancelled(objGear))
+				return new EquipmentAddition<Gear>(AdditionRefusal.ChoiceCancelled);
+
+			Gear objStack = StackFor(objGear, objOrder, objHolder);
+			if (objStack != null)
+				return JoinStack(objGear, objStack, objOrder, objHolder, lstWeapons);
+
+			if (!_objCharacter.Created && objHolder.Place == GearPlace.Carried && objGear is Commlink objCommlink && objGear.Category == "Commlink")
+				objCommlink.IsActive = new CommonFunctions(_objCharacter).FindCharacterCommlinks(_objCharacter.Gear).Count == 0;
+			EquipmentAddition<Gear> objAddition = AddGear(objGear, objHolder, objOrder.Markup, objOrder.Free);
+			return objAddition.Refusal != AdditionRefusal.None || objHolder.IsOnVehicle || (objHolder.Parent != null && !objHolder.IsOnPerson) ? objAddition : Added(objGear, lstWeapons);
+		}
+
+		/// <summary>
+		/// Add a Nexus that the user has put together.
+		/// </summary>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		public EquipmentAddition<Gear> AddNexus(Gear objNexus, bool blnFree, GearHolder objHolder)
+		{
+			foreach (Gear objModule in objNexus.Children)
+				objModule.Parent = objNexus;
+			return AddGear(objNexus, objHolder, 0, blnFree);
+		}
+
+		private EquipmentAddition<Gear> AddGear(Gear objGear, GearHolder objHolder, int intMarkup, bool blnFree)
+		{
+			Gear objParent = objHolder.Parent;
+			objGear.Parent = objParent;
+			bool blnFits = objHolder.Place != GearPlace.Carried || objParent == null || objParent.CapacityRemaining >= objGear.PluginCapacity;
+			return AddPart(objGear, objHolder.Gear, () => objHolder.Gear.Contains(objGear) ? objGear.TotalCost * (objParent?.Quantity ?? 1) : 0, objGear.TotalAvail(), intMarkup, blnFree,
+				objHolder.ExpenseReason + " " + objGear.DisplayNameShort, objHolder.ExpenseType,
+				() => !blnFits || objHolder.Armor?.CapacityRemaining < 0,
+				() => _objRemover.RemoveGear(objGear, objHolder.Gear));
+		}
+
+		private Gear CreateGear(GearOrder objOrder, GearHolder objHolder, List<Weapon> lstWeapons)
+		{
+			Gear objGear = Gear.CreateByCategory(CatalogLookup.Find("gear.xml", "gears/gear", objOrder.Name, objOrder.Category), _objCharacter, objOrder.Rating, lstWeapons,
+				objOrder.ForcedValue, objOrder.Hacked, objOrder.Inherent, !objHolder.IsOnVehicle, true, objOrder.Aerodynamic);
+			if (IsCancelled(objGear))
+				return objGear;
+
+			objGear.Quantity = objOrder.Quantity;
+			objGear.ApplyPurchaseDiscounts(objOrder.DoItYourself, objOrder.Hacked);
+			// - after creation, Gear on the person keeps its value for a sale
+			// - the price of a Vehicle includes its Sensors
+			if ((objOrder.Free && !(_objCharacter.Created && objHolder.IsOnPerson))
+				|| (objHolder.Place == GearPlace.Vehicle && objHolder.Parent == null && objGear.Category == "Sensors"))
+				objGear.MakeFree();
+			return objGear;
+		}
+
+		// Ammunition for a Weapon is the character's own, even if it is bought for an Armor.
+		private Gear StackFor(Gear objGear, GearOrder objOrder, GearHolder objHolder)
+		{
+			switch (objHolder.Place)
+			{
+				case GearPlace.Carried:
+					if (!objOrder.Stack)
+						return null;
+					return (objOrder.MoreOf == null ? null : objGear.FindStack(new[] { objOrder.MoreOf }))
+						?? (objHolder.Parent == null ? objGear.FindStack(objHolder.Gear) : null);
+				case GearPlace.Armor:
+					return objGear.Category == "Ammunition" ? objGear.FindStack(_objCharacter.Gear) : null;
+				case GearPlace.Vehicle:
+					return objHolder.Parent == null && objGear.Category == "Ammunition" ? objGear.FindStack(objHolder.Gear) : null;
+				default:
+					return null;
+			}
+		}
+
+		// The stack has its own bonuses and Weapons: those of the new Gear would stay behind without it.
+		private EquipmentAddition<Gear> JoinStack(Gear objGear, Gear objStack, GearOrder objOrder, GearHolder objHolder, List<Weapon> lstWeapons)
+		{
+			objGear.Parent = objStack.Parent;
+			_objRemover.RemoveGear(objGear, objHolder.Gear);
+			int intCost = (objGear.TotalCost + objStack.Children.Sum(objPlugin => objPlugin.TotalCost) * objGear.Quantity) * (objStack.Parent?.Quantity ?? 1);
+			// The undo of Armor Gear would not find it.
+			NuyenExpenseType enmType = objHolder.Place == GearPlace.Armor ? NuyenExpenseType.AddGear : objHolder.ExpenseType;
+			if (!Pay(intCost, objGear.TotalAvail(), objOrder.Markup, objOrder.Free, objHolder.ExpenseReason + " " + objGear.DisplayNameShort, enmType, objStack, objGear.Quantity))
+				return new EquipmentAddition<Gear>(AdditionRefusal.NotEnoughNuyen);
+
+			objStack.Quantity += objGear.Quantity;
+			if (objHolder.Place != GearPlace.Armor)
+				lstWeapons.Clear();
+			_objCharacter.Weapons.AddRange(lstWeapons);
+			return new EquipmentAddition<Gear>(objStack, lstWeapons) { JoinedStack = true };
+		}
+
 		// Creation checks the Capacity once, at its end.
 		private bool EnforcesCapacity
 		{
@@ -524,10 +636,10 @@ namespace Chummer
 			return Pay(objCyberware.TotalCost, objCyberware.TotalAvail, 0, blnFree, strReason + " " + objCyberware.DisplayNameShort, enmType, objCyberware);
 		}
 
-		private bool Pay(int intCost, string strAvail, int intMarkup, bool blnFree, string strReason, NuyenExpenseType enmType, CatalogEntity objItem)
+		private bool Pay(int intCost, string strAvail, int intMarkup, bool blnFree, string strReason, NuyenExpenseType enmType, CatalogEntity objItem, int intQuantity = 0)
 		{
 			return !_objCharacter.Created || blnFree
-				|| NuyenPurchase.TryBook(_objCharacter, NuyenPurchase.Price(_objCharacter.Options, intCost, strAvail, intMarkup), strReason, enmType, objItem.InternalId);
+				|| NuyenPurchase.TryBook(_objCharacter, NuyenPurchase.Price(_objCharacter.Options, intCost, strAvail, intMarkup), strReason, enmType, objItem.InternalId, intQuantity);
 		}
 
 		private EquipmentAddition<T> Added<T>(T objItem, IReadOnlyList<Weapon> lstWeapons) where T : CatalogEntity

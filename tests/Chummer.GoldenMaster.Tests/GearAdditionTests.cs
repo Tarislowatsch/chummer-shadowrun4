@@ -49,18 +49,26 @@ namespace Chummer.GoldenMaster.Tests
 				+ "Nuyen 999800, entries 2; dirty; on Smartgun System, External"
 			},
 			{ "career | accessory gear, dialog cancelled", "; clean; on Smartgun System, External" },
-			{ "career | accessory gear, group selected", "NullReferenceException" },
+			{
+				"career | accessory gear, group selected",
+				"; clean; on Selected Weapons; 'Cannot Add Gear' [OK] [Gear cannot be added to this "
+				+ "Weapon Accessory.] -> OK"
+			},
 			{
 				"career | accessory gear, no Nuyen, add more",
 				"; clean; on Smartgun System, External; 'Not Enough Nuyen' [OK] [You do not have enough "
 				+ "Nuyen for this expense.] -> OK, 'Not Enough Nuyen' [OK] [You do not have enough Nuyen "
 				+ "for this expense.] -> OK"
 			},
-			{ "career | accessory gear, nothing selected", "NullReferenceException" },
+			{
+				"career | accessory gear, nothing selected",
+				"; clean; on ; 'Cannot Add Gear' [OK] [Gear cannot be added to this Weapon Accessory.] "
+				+ "-> OK"
+			},
 			{
 				"career | accessory plugin",
 				"plugin of Low Light Smartlink, bonus Gear Smartlink (2), Nuyen 999500, entries 1; "
-				+ "clean; on Low Light"
+				+ "dirty; on Low Light"
 			},
 			{
 				"career | accessory plugin, accessory selected",
@@ -70,36 +78,41 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | accessory plugin, add more",
 				"plugin of Low Light Low Light, plugin of Low Light Low Light (2), Nuyen 999800, entries "
-				+ "2; clean; on Low Light"
+				+ "2; dirty; on Low Light"
 			},
-			{ "career | accessory plugin, nothing selected", "NullReferenceException" },
+			{
+				"career | accessory plugin, nothing selected",
+				"; clean; on ; 'Select Gear' [OK] [You must first select a piece of Gear to modify.] -> "
+				+ "OK"
+			},
 			{
 				"career | accessory plugin, with a weapon",
-				"plugin of Low Light Grenade: Flash, Nuyen 999970, entries 1; clean; on Low Light"
+				"plugin of Low Light Grenade: Flash, Nuyen 999970, entries 1; dirty; on Low Light"
 			},
 			{
 				"career | ammunition for a weapon",
-				"carried gear Ammo: Regular Ammo (Heavy Pistols) x10 with another parent, Nuyen 999980, "
-				+ "entries 1; dirty; on Ares Predator IV"
+				"carried gear Ammo: Regular Ammo (Heavy Pistols) x10, Nuyen 999980, entries 1; dirty; on "
+				+ "Ares Predator IV"
 			},
 			{
 				"career | ammunition for a weapon, joins its stack",
-				"carried gear Ammo: Regular Ammo (Heavy Pistols) x20 with another parent, Nuyen 999960, "
-				+ "entries 2; dirty; on Ares Predator IV"
+				"carried gear Ammo: Regular Ammo (Heavy Pistols) x20, Nuyen 999960, entries 2; dirty; on "
+				+ "Ares Predator IV"
 			},
 			{
 				"career | ammunition for a weapon, other gear selected",
-				"carried gear Ammo: Regular Ammo (Heavy Pistols) x10 with another parent, Nuyen 999980, "
-				+ "entries 1; dirty; on Ares Predator IV"
+				"carried gear Ammo: Regular Ammo (Heavy Pistols) x10, Nuyen 999980, entries 1; dirty; on "
+				+ "Ares Predator IV"
 			},
 			{
 				"career | armor gear",
-				"gear Smartlink, bonus Gear Smartlink (2), Nuyen 999500, entries 1; dirty; on Smartlink"
+				"gear Smartlink, bonus Gear Smartlink (2), Nuyen 999500, entries 1; dirty; on Light "
+				+ "Military Armor"
 			},
 			{
 				"career | armor gear, add more",
-				"gear Low Light, Nuyen 999900, entries 1; dirty; on Low Light; 'Select Armor' [OK] [You "
-				+ "must first select a piece of Armor to modify.] -> OK"
+				"gear Low Light, gear Low Light (2), Nuyen 999800, entries 2; dirty; on Light Military "
+				+ "Armor"
 			},
 			{ "career | armor gear, dialog cancelled", "; clean; on Light Military Armor" },
 			{
@@ -115,8 +128,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | armor gear, no room, add more",
-				"gear Smartlink, bonus Gear Smartlink (2), Nuyen 999500, entries 1; dirty; on Smartlink; "
-				+ "'Select Armor' [OK] [You must first select a piece of Armor to modify.] -> OK"
+				"; clean; on Light Military Armor; 'Capacity Reached' [OK] [This item has reached its "
+				+ "Capacity limit.] -> OK, 'Capacity Reached' [OK] [This item has reached its Capacity "
+				+ "limit.] -> OK"
 			},
 			{
 				"career | armor gear, nothing selected",
@@ -125,17 +139,17 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | armor gear, overfull",
-				"bonus Gear Smartlink (2); clean; on Light Military Armor; 'Capacity Reached' [OK] [This "
-				+ "item has reached its Capacity limit.] -> OK"
+				"; clean; on Light Military Armor; 'Capacity Reached' [OK] [This item has reached its "
+				+ "Capacity limit.] -> OK"
 			},
 			{
 				"career | armor plugin",
-				"plugin of Meta Link Low Light, Nuyen 999900, entries 1; dirty; on Low Light"
+				"plugin of Meta Link Low Light, Nuyen 999900, entries 1; dirty; on Meta Link"
 			},
 			{
 				"career | armor plugin, add more",
-				"plugin of Meta Link Low Light, plugin of Low Light Low Light, Nuyen 999800, entries 2; "
-				+ "dirty; on Low Light"
+				"plugin of Meta Link Low Light, plugin of Meta Link Low Light (2), Nuyen 999800, entries "
+				+ "2; dirty; on Meta Link"
 			},
 			{
 				"career | armor plugin, armor selected",
@@ -155,7 +169,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | armor plugin, no room",
-				"plugin of Smartlink Low Light, Nuyen 999900, entries 1; dirty; on Low Light"
+				"plugin of Smartlink Low Light, Nuyen 999900, entries 1; dirty; on Smartlink"
 			},
 			{
 				"career | armor plugin, nothing selected",
@@ -165,7 +179,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | armor plugin, with a weapon",
 				"plugin of Meta Link Stun Gas Deployment, weapon Commlink: Stun Gas Deployment, Nuyen "
-				+ "999950, entries 1; dirty; on Stun Gas Deployment"
+				+ "999950, entries 1; dirty; on Meta Link"
 			},
 			{
 				"career | gear",
@@ -177,10 +191,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | gear, choice cancelled, add more",
-				"; clean; on Selected Gear; 'Select a Value' [Cancel] [Enter a value for Knowsoft.] [OK] "
-				+ "-> WM_CLOSE"
+				"; clean; on ; 'Select a Value' [Cancel] [Enter a value for Knowsoft.] [OK] -> WM_CLOSE"
 			},
-			{ "career | gear, dialog cancelled", "; clean; on Selected Gear" },
+			{ "career | gear, dialog cancelled", "; clean; on " },
 			{
 				"career | gear, first commlink",
 				"carried gear Meta Link, Nuyen 999900, entries 1; dirty; on Meta Link"
@@ -191,8 +204,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | gear, joins a stack with a bonus",
-				"carried gear Smartlink x2, bonus Gear Smartlink (3), Nuyen 999500, entries 1; dirty; on "
-				+ "2 Smartlink"
+				"carried gear Smartlink x2, Nuyen 999500, entries 1; dirty; on 2 Smartlink"
 			},
 			{
 				"career | gear, joins no stack",
@@ -201,9 +213,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | gear, no Nuyen, add more",
-				"; clean; on Selected Gear; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for "
-				+ "this expense.] -> OK, 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this "
-				+ "expense.] -> OK"
+				"; clean; on ; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] "
+				+ "-> OK, 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
 			},
 			{
 				"career | gear, with a weapon",
@@ -223,8 +234,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "career | implant gear, dialog cancelled", "; clean; on Commlink" },
 			{
 				"career | implant gear, gear selected",
-				"; clean; on Meta Link; 'Cannot Add Gear' [OK] [Gear cannot be added to this piece of "
-				+ "Cyberware.] -> OK"
+				"; clean; on Meta Link; 'Select Cyberware' [OK] [You must first select a piece of "
+				+ "Cyberware to add a plugin to.] -> OK"
 			},
 			{
 				"career | implant gear, group selected",
@@ -250,12 +261,12 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | implant plugin",
 				"plugin of Meta Link Smartlink, Commlink (Headware, Standard, ESS 0.2, cost 2500), bonus "
-				+ "Gear Smartlink (2), Nuyen 999500, entries 1; clean; on Meta Link"
+				+ "Gear Smartlink (2), Nuyen 999500, entries 1; dirty; on Meta Link"
 			},
 			{
 				"career | implant plugin, add more",
 				"plugin of Meta Link Low Light, plugin of Meta Link Low Light (2), Commlink (Headware, "
-				+ "Standard, ESS 0.2, cost 2200), Nuyen 999800, entries 2; clean; on Meta Link"
+				+ "Standard, ESS 0.2, cost 2200), Nuyen 999800, entries 2; dirty; on Meta Link"
 			},
 			{
 				"career | implant plugin, implant selected",
@@ -276,7 +287,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | implant plugin, with a weapon",
 				"plugin of Meta Link Stun Gas Deployment, Commlink (Headware, Standard, ESS 0.2, cost "
-				+ "2050), Nuyen 999950, entries 1; clean; on Meta Link"
+				+ "2050), Nuyen 999950, entries 1; dirty; on Meta Link"
 			},
 			{
 				"career | more",
@@ -286,27 +297,28 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | more, inside other gear",
 				"plugin of Meta Link Ammo: Regular Ammo (Blades) x20, Nuyen 999980, entries 1; dirty; on "
-				+ "Meta Link"
+				+ "20 Ammo: Regular Ammo (Blades)"
 			},
 			{
 				"career | more, inside other gear, not stacked",
-				"plugin of Ammo: Regular Ammo Ammo: Regular Ammo (Blades) x10, Nuyen 999980, entries 1; "
-				+ "dirty; on Meta Link"
+				"plugin of Meta Link Ammo: Regular Ammo (Blades) x10 (2), Nuyen 999980, entries 1; "
+				+ "dirty; on 10 Ammo: Regular Ammo (Blades)"
 			},
 			{
 				"career | more, no Nuyen, add more",
-				"; clean; on ; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] "
-				+ "-> OK, 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] -> OK"
+				"; clean; on 10 Ammo: Regular Ammo (Blades); 'Not Enough Nuyen' [OK] [You do not have "
+				+ "enough Nuyen for this expense.] -> OK, 'Not Enough Nuyen' [OK] [You do not have enough "
+				+ "Nuyen for this expense.] -> OK"
 			},
 			{
 				"career | more, not stacked",
-				"carried gear Ammo: Regular Ammo (Blades) x10 with another parent, Nuyen 999980, entries "
-				+ "1; dirty; on 10 Ammo: Regular Ammo (Blades)"
+				"carried gear Ammo: Regular Ammo (Blades) x10 (2), Nuyen 999980, entries 1; dirty; on 10 "
+				+ "Ammo: Regular Ammo (Blades)"
 			},
 			{
 				"career | more, of another kind",
-				"carried gear Ammo: Regular Ammo (Blades) x20, Nuyen 999970, entries 1; dirty; on 20 "
-				+ "Ammo: Regular Ammo (Blades)"
+				"carried gear Ammo: Gel Rounds (Blades) x10, Nuyen 999970, entries 1; dirty; on 10 Ammo: "
+				+ "Gel Rounds (Blades)"
 			},
 			{
 				"career | mounted gear",
@@ -329,10 +341,14 @@ namespace Chummer.GoldenMaster.Tests
 				+ "Nuyen for this expense.] -> OK, 'Not Enough Nuyen' [OK] [You do not have enough Nuyen "
 				+ "for this expense.] -> OK"
 			},
-			{ "career | mounted gear, nothing selected", "NullReferenceException" },
+			{
+				"career | mounted gear, nothing selected",
+				"; clean; on Selected Vehicles; 'Cannot Add Gear' [OK] [Gear cannot be added to this "
+				+ "Weapon Accessory.] -> OK"
+			},
 			{
 				"career | mounted plugin",
-				"plugin of Low Light Smartlink, Nuyen 999500, entries 1; clean; on Low Light"
+				"plugin of Low Light Smartlink, Nuyen 999500, entries 1; dirty; on Low Light"
 			},
 			{
 				"career | mounted plugin, accessory selected",
@@ -342,23 +358,26 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | mounted plugin, add more",
 				"plugin of Low Light Low Light, plugin of Low Light Low Light (2), Nuyen 999800, entries "
-				+ "2; clean; on Low Light"
+				+ "2; dirty; on Low Light"
 			},
-			{ "career | mounted plugin, nothing selected", "NullReferenceException" },
+			{
+				"career | mounted plugin, nothing selected",
+				"; clean; on Selected Vehicles; 'Select Gear' [OK] [You must first select a piece of "
+				+ "Gear to modify.] -> OK"
+			},
 			{
 				"career | nexus",
-				"carried gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1) "
-				+ "with another parent, plugin of Nexus (Processor 10) Signal (Rating 3) with another "
-				+ "parent, plugin of Nexus (Processor 10) System (Rating 1) with another parent, plugin of "
-				+ "Nexus (Processor 10) Firewall (Rating 1) with another parent, plugin of Nexus "
-				+ "(Processor 10) Persona Limit (3) with another parent, Nuyen 999025, entries 1; dirty; "
-				+ "on Selected Gear"
+				"carried gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3), Nuyen 999025, entries 1; dirty; on Nexus (Processor "
+				+ "10)"
 			},
-			{ "career | nexus, dialog cancelled", "; clean; on Selected Gear" },
+			{ "career | nexus, dialog cancelled", "; clean; on " },
 			{
 				"career | nexus, no Nuyen",
-				"; clean; on Selected Gear; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for "
-				+ "this expense.] -> OK"
+				"; clean; on ; 'Not Enough Nuyen' [OK] [You do not have enough Nuyen for this expense.] "
+				+ "-> OK"
 			},
 			{
 				"career | plugin",
@@ -388,13 +407,13 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | plugin, no room, add more",
-				"carried gear Smartlink x3, bonus Gear Smartlink (3), bonus Gear Smartlink (4), Nuyen "
-				+ "998500, entries 2; dirty; on 3 Smartlink"
+				"; clean; on Smartlink; 'Capacity Reached' [OK] [This item has reached its Capacity "
+				+ "limit.] -> OK, 'Capacity Reached' [OK] [This item has reached its Capacity limit.] -> OK"
 			},
 			{
 				"career | plugin, no room, not enforced",
-				"carried gear Smartlink x2, bonus Gear Smartlink (3), Nuyen 999500, entries 1; dirty; on "
-				+ "2 Smartlink"
+				"plugin of Smartlink Smartlink, bonus Gear Smartlink (3), Nuyen 999500, entries 1; "
+				+ "dirty; on Smartlink"
 			},
 			{
 				"career | plugin, nothing selected",
@@ -408,8 +427,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | plugin, the same is carried",
-				"carried gear Smartlink x2, bonus Gear Smartlink (3), Nuyen 999500, entries 1; dirty; on "
-				+ "2 Smartlink"
+				"plugin of Glasses Smartlink, bonus Gear Smartlink (3), Nuyen 999500, entries 1; dirty; "
+				+ "on Glasses (Rating 1)"
 			},
 			{
 				"career | plugin, with a weapon",
@@ -451,12 +470,18 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a Vehicle "
 				+ "to add Gear to.] -> OK"
 			},
-			{ "career | vehicle gear, part of a weapon selected", "NullReferenceException" },
+			{
+				"career | vehicle gear, part of a weapon selected",
+				"vehicle gear Meta Link, Nuyen 999900, entries 1; dirty; on Ford LEBD-1 (Medium)"
+			},
 			{
 				"career | vehicle gear, sensor",
 				"vehicle gear Vehicle Sensor, entries 1; dirty; on Ford LEBD-1 (Medium)"
 			},
-			{ "career | vehicle gear, weapon selected", "NullReferenceException" },
+			{
+				"career | vehicle gear, weapon selected",
+				"vehicle gear Meta Link, Nuyen 999900, entries 1; dirty; on Ford LEBD-1 (Medium)"
+			},
 			{
 				"career | vehicle gear, with a bonus",
 				"vehicle gear Tool Shop (Test), Nuyen 995000, entries 1; dirty; on Ford LEBD-1 (Medium)"
@@ -467,12 +492,11 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | vehicle nexus",
-				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1) "
-				+ "with another parent, plugin of Nexus (Processor 10) Signal (Rating 3) with another "
-				+ "parent, plugin of Nexus (Processor 10) System (Rating 1) with another parent, plugin of "
-				+ "Nexus (Processor 10) Firewall (Rating 1) with another parent, plugin of Nexus "
-				+ "(Processor 10) Persona Limit (3) with another parent, Nuyen 999025, entries 1; dirty; "
-				+ "on Ford LEBD-1 (Medium)"
+				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3), Nuyen 999025, entries 1; dirty; on Ford LEBD-1 "
+				+ "(Medium)"
 			},
 			{
 				"career | vehicle nexus, group selected",
@@ -481,12 +505,11 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | vehicle nexus, mod selected",
-				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1) "
-				+ "with another parent, plugin of Nexus (Processor 10) Signal (Rating 3) with another "
-				+ "parent, plugin of Nexus (Processor 10) System (Rating 1) with another parent, plugin of "
-				+ "Nexus (Processor 10) Firewall (Rating 1) with another parent, plugin of Nexus "
-				+ "(Processor 10) Persona Limit (3) with another parent, Nuyen 999025, entries 1; dirty; "
-				+ "on Ford LEBD-1 (Medium)"
+				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3), Nuyen 999025, entries 1; dirty; on Ford LEBD-1 "
+				+ "(Medium)"
 			},
 			{
 				"career | vehicle nexus, no Nuyen",
@@ -498,14 +521,17 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a Vehicle "
 				+ "to add Gear to.] -> OK"
 			},
-			{ "career | vehicle nexus, weapon selected", "NullReferenceException" },
+			{
+				"career | vehicle nexus, weapon selected",
+				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3), Nuyen 999025, entries 1; dirty; on Ford LEBD-1 "
+				+ "(Medium)"
+			},
 			{
 				"career | vehicle plugin",
 				"plugin of Meta Link Smartlink, Nuyen 999500, entries 1; dirty; on Meta Link"
-			},
-			{
-				"career | vehicle plugin priced by its holder",
-				"plugin of Cascading Unrestricted Agent, entries 1; dirty; on Cascading (Rating 1)"
 			},
 			{
 				"career | vehicle plugin, add more",
@@ -548,16 +574,24 @@ namespace Chummer.GoldenMaster.Tests
 				+ "dirty; on Smartgun System, External"
 			},
 			{ "creation | accessory gear, dialog cancelled", "; clean; on Smartgun System, External" },
-			{ "creation | accessory gear, group selected", "NullReferenceException" },
+			{
+				"creation | accessory gear, group selected",
+				"; clean; on Selected Weapons; 'Cannot Add Gear' [OK] [Gear cannot be added to this "
+				+ "Weapon Accessory.] -> OK"
+			},
 			{
 				"creation | accessory gear, no Nuyen, add more",
 				"Smartgun System, External gear Smartlink, Smartgun System, External gear Smartlink (2), "
 				+ "bonus Gear Smartlink, bonus Gear Smartlink (2); dirty; on Smartgun System, External"
 			},
-			{ "creation | accessory gear, nothing selected", "NullReferenceException" },
+			{
+				"creation | accessory gear, nothing selected",
+				"; clean; on ; 'Cannot Add Gear' [OK] [Gear cannot be added to this Weapon Accessory.] "
+				+ "-> OK"
+			},
 			{
 				"creation | accessory plugin",
-				"plugin of Low Light Smartlink, bonus Gear Smartlink; clean; on Low Light"
+				"plugin of Low Light Smartlink, bonus Gear Smartlink; dirty; on Low Light"
 			},
 			{
 				"creation | accessory plugin, accessory selected",
@@ -566,12 +600,16 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | accessory plugin, add more",
-				"plugin of Low Light Low Light, plugin of Low Light Low Light (2); clean; on Low Light"
+				"plugin of Low Light Low Light, plugin of Low Light Low Light (2); dirty; on Low Light"
 			},
-			{ "creation | accessory plugin, nothing selected", "NullReferenceException" },
+			{
+				"creation | accessory plugin, nothing selected",
+				"; clean; on ; 'Select Gear' [OK] [You must first select a piece of Gear to modify.] -> "
+				+ "OK"
+			},
 			{
 				"creation | accessory plugin, with a weapon",
-				"plugin of Low Light Grenade: Flash; clean; on Low Light"
+				"plugin of Low Light Grenade: Flash; dirty; on Low Light"
 			},
 			{
 				"creation | armor gear",
@@ -643,10 +681,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | gear, choice cancelled, add more",
-				"; clean; on Selected Gear; 'Select a Value' [Cancel] [Enter a value for Knowsoft.] [OK] "
-				+ "-> WM_CLOSE"
+				"; clean; on ; 'Select a Value' [Cancel] [Enter a value for Knowsoft.] [OK] -> WM_CLOSE"
 			},
-			{ "creation | gear, dialog cancelled", "; clean; on Selected Gear" },
+			{ "creation | gear, dialog cancelled", "; clean; on " },
 			{ "creation | gear, first commlink", "carried gear Meta Link active; dirty; on Meta Link" },
 			{
 				"creation | gear, joins a stack",
@@ -682,8 +719,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "creation | implant gear, dialog cancelled", "; clean; on Commlink" },
 			{
 				"creation | implant gear, gear selected",
-				"; clean; on Meta Link; 'Cannot Add Gear' [OK] [Gear cannot be added to this piece of "
-				+ "Cyberware.] -> OK"
+				"; clean; on Meta Link; 'Select Cyberware' [OK] [You must first select a piece of "
+				+ "Cyberware to add a plugin to.] -> OK"
 			},
 			{
 				"creation | implant gear, group selected",
@@ -708,12 +745,12 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | implant plugin",
 				"plugin of Meta Link Smartlink, Commlink (Headware, Standard, ESS 0.40, cost 500), bonus "
-				+ "Gear Smartlink; clean; on Meta Link"
+				+ "Gear Smartlink; dirty; on Meta Link"
 			},
 			{
 				"creation | implant plugin, add more",
 				"plugin of Meta Link Low Light, plugin of Meta Link Low Light (2), Commlink (Headware, "
-				+ "Standard, ESS 0.40, cost 200); clean; on Meta Link"
+				+ "Standard, ESS 0.40, cost 200); dirty; on Meta Link"
 			},
 			{
 				"creation | implant plugin, implant selected",
@@ -723,7 +760,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | implant plugin, no Nuyen, add more",
 				"plugin of Meta Link Smartlink, plugin of Meta Link Smartlink (2), Commlink (Headware, "
-				+ "Standard, ESS 0.40, cost 1000), bonus Gear Smartlink, bonus Gear Smartlink (2); clean; "
+				+ "Standard, ESS 0.40, cost 1000), bonus Gear Smartlink, bonus Gear Smartlink (2); dirty; "
 				+ "on Meta Link"
 			},
 			{
@@ -734,7 +771,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | implant plugin, with a weapon",
 				"plugin of Meta Link Stun Gas Deployment, Commlink (Headware, Standard, ESS 0.40, cost "
-				+ "50); clean; on Meta Link"
+				+ "50); dirty; on Meta Link"
 			},
 			{
 				"creation | mounted gear",
@@ -755,8 +792,12 @@ namespace Chummer.GoldenMaster.Tests
 				"Smartgun System, External gear Smartlink, Smartgun System, External gear Smartlink (2); "
 				+ "dirty; on Smartgun System, External"
 			},
-			{ "creation | mounted gear, nothing selected", "NullReferenceException" },
-			{ "creation | mounted plugin", "plugin of Low Light Smartlink; clean; on Low Light" },
+			{
+				"creation | mounted gear, nothing selected",
+				"; clean; on Selected Vehicles; 'Cannot Add Gear' [OK] [Gear cannot be added to this "
+				+ "Weapon Accessory.] -> OK"
+			},
+			{ "creation | mounted plugin", "plugin of Low Light Smartlink; dirty; on Low Light" },
 			{
 				"creation | mounted plugin, accessory selected",
 				"; clean; on Smartgun System, External; 'Select Gear' [OK] [You must first select a "
@@ -764,25 +805,27 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | mounted plugin, add more",
-				"plugin of Low Light Low Light, plugin of Low Light Low Light (2); clean; on Low Light"
+				"plugin of Low Light Low Light, plugin of Low Light Low Light (2); dirty; on Low Light"
 			},
-			{ "creation | mounted plugin, nothing selected", "NullReferenceException" },
+			{
+				"creation | mounted plugin, nothing selected",
+				"; clean; on Selected Vehicles; 'Select Gear' [OK] [You must first select a piece of "
+				+ "Gear to modify.] -> OK"
+			},
 			{
 				"creation | nexus",
-				"carried gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1) "
-				+ "with another parent, plugin of Nexus (Processor 10) Signal (Rating 3) with another "
-				+ "parent, plugin of Nexus (Processor 10) System (Rating 1) with another parent, plugin of "
-				+ "Nexus (Processor 10) Firewall (Rating 1) with another parent, plugin of Nexus "
-				+ "(Processor 10) Persona Limit (3) with another parent; clean; on Selected Gear"
+				"carried gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3); dirty; on Nexus (Processor 10)"
 			},
-			{ "creation | nexus, dialog cancelled", "; clean; on Selected Gear" },
+			{ "creation | nexus, dialog cancelled", "; clean; on " },
 			{
 				"creation | nexus, no Nuyen",
-				"carried gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1) "
-				+ "with another parent, plugin of Nexus (Processor 10) Signal (Rating 3) with another "
-				+ "parent, plugin of Nexus (Processor 10) System (Rating 1) with another parent, plugin of "
-				+ "Nexus (Processor 10) Firewall (Rating 1) with another parent, plugin of Nexus "
-				+ "(Processor 10) Persona Limit (3) with another parent; clean; on Selected Gear"
+				"carried gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3); dirty; on Nexus (Processor 10)"
 			},
 			{
 				"creation | plugin",
@@ -862,12 +905,18 @@ namespace Chummer.GoldenMaster.Tests
 				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a Vehicle "
 				+ "to add Gear to.] -> OK"
 			},
-			{ "creation | vehicle gear, part of a weapon selected", "NullReferenceException" },
+			{
+				"creation | vehicle gear, part of a weapon selected",
+				"vehicle gear Meta Link; dirty; on Ford LEBD-1 (Medium)"
+			},
 			{
 				"creation | vehicle gear, sensor",
 				"vehicle gear Vehicle Sensor; dirty; on Ford LEBD-1 (Medium)"
 			},
-			{ "creation | vehicle gear, weapon selected", "NullReferenceException" },
+			{
+				"creation | vehicle gear, weapon selected",
+				"vehicle gear Meta Link; dirty; on Ford LEBD-1 (Medium)"
+			},
 			{
 				"creation | vehicle gear, with a bonus",
 				"vehicle gear Tool Shop (Test); dirty; on Ford LEBD-1 (Medium)"
@@ -878,11 +927,10 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | vehicle nexus",
-				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1) "
-				+ "with another parent, plugin of Nexus (Processor 10) Signal (Rating 3) with another "
-				+ "parent, plugin of Nexus (Processor 10) System (Rating 1) with another parent, plugin of "
-				+ "Nexus (Processor 10) Firewall (Rating 1) with another parent, plugin of Nexus "
-				+ "(Processor 10) Persona Limit (3) with another parent; clean; on Ford LEBD-1 (Medium)"
+				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3); dirty; on Ford LEBD-1 (Medium)"
 			},
 			{
 				"creation | vehicle nexus, group selected",
@@ -891,38 +939,38 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | vehicle nexus, mod selected",
-				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1) "
-				+ "with another parent, plugin of Nexus (Processor 10) Signal (Rating 3) with another "
-				+ "parent, plugin of Nexus (Processor 10) System (Rating 1) with another parent, plugin of "
-				+ "Nexus (Processor 10) Firewall (Rating 1) with another parent, plugin of Nexus "
-				+ "(Processor 10) Persona Limit (3) with another parent; clean; on Ford LEBD-1 (Medium)"
+				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3); dirty; on Ford LEBD-1 (Medium)"
 			},
 			{
 				"creation | vehicle nexus, no Nuyen",
-				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1) "
-				+ "with another parent, plugin of Nexus (Processor 10) Signal (Rating 3) with another "
-				+ "parent, plugin of Nexus (Processor 10) System (Rating 1) with another parent, plugin of "
-				+ "Nexus (Processor 10) Firewall (Rating 1) with another parent, plugin of Nexus "
-				+ "(Processor 10) Persona Limit (3) with another parent; clean; on Ford LEBD-1 (Medium)"
+				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3); dirty; on Ford LEBD-1 (Medium)"
 			},
 			{
 				"creation | vehicle nexus, nothing selected",
 				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a Vehicle "
 				+ "to add Gear to.] -> OK"
 			},
-			{ "creation | vehicle nexus, weapon selected", "NullReferenceException" },
-			{ "creation | vehicle plugin", "plugin of Meta Link Smartlink; clean; on Meta Link" },
 			{
-				"creation | vehicle plugin priced by its holder",
-				"plugin of Cascading Unrestricted Agent; clean; on Cascading (Rating 1)"
+				"creation | vehicle nexus, weapon selected",
+				"vehicle gear Nexus (Processor 10), plugin of Nexus (Processor 10) Response (Rating 1), "
+				+ "plugin of Nexus (Processor 10) Signal (Rating 3), plugin of Nexus (Processor 10) System "
+				+ "(Rating 1), plugin of Nexus (Processor 10) Firewall (Rating 1), plugin of Nexus "
+				+ "(Processor 10) Persona Limit (3); dirty; on Ford LEBD-1 (Medium)"
 			},
+			{ "creation | vehicle plugin", "plugin of Meta Link Smartlink; dirty; on Meta Link" },
 			{
 				"creation | vehicle plugin, add more",
-				"plugin of Meta Link Low Light, plugin of Meta Link Low Light (2); clean; on Meta Link"
+				"plugin of Meta Link Low Light, plugin of Meta Link Low Light (2); dirty; on Meta Link"
 			},
 			{
 				"creation | vehicle plugin, no Nuyen, add more",
-				"plugin of Meta Link Smartlink, plugin of Meta Link Smartlink (2); clean; on Meta Link"
+				"plugin of Meta Link Smartlink, plugin of Meta Link Smartlink (2); dirty; on Meta Link"
 			},
 			{
 				"creation | vehicle plugin, nothing selected",
@@ -931,7 +979,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | vehicle plugin, plugin of a plugin selected",
-				"plugin of Low Light Low Light (2); clean; on Low Light"
+				"plugin of Low Light Low Light (2); dirty; on Low Light"
 			},
 			{
 				"creation | vehicle plugin, vehicle selected",
@@ -1032,7 +1080,6 @@ namespace Chummer.GoldenMaster.Tests
 			{ "vehicle plugin", () => Item(AddVehiclePlugin, Smartlink, InVehicle(MetaLink)) },
 			{ "vehicle plugin, add more", () => With(Item(AddVehiclePlugin, LowLight, InVehicle(MetaLink)), Twice) },
 			{ "vehicle plugin, no Nuyen, add more", () => With(Item(AddVehiclePlugin, Smartlink, InVehicle(MetaLink)), Poor + Twice) },
-			{ "vehicle plugin priced by its holder", () => Item(AddVehiclePlugin, Agent, InVehicle(Autosoft)) },
 			{ "vehicle plugin, plugin of a plugin selected", () => Item(AddVehiclePlugin, LowLight, Then(InVehicle(MetaLink), Deeper, Deeper)) },
 			{ "vehicle plugin, vehicle selected", () => Item(AddVehiclePlugin, LowLight, Drone) },
 			{ "vehicle plugin, nothing selected", () => Item(AddVehiclePlugin, LowLight, Nothing("treVehicles")) },
@@ -1084,6 +1131,115 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			AssertPart(fixture, part, Pinned, Cases.Concat(CareerCases).ToDictionary(pair => pair.Key, pair => pair.Value),
 				addition => Add(fixture, addition));
+		}
+
+		private static readonly Dictionary<GearPlace, Func<Character, GearHolder>> Holders = new Dictionary<GearPlace, Func<Character, GearHolder>>
+		{
+			{ GearPlace.Carried, character => GearHolder.For(character) },
+			{ GearPlace.Armor, character => GearHolder.For(new Armor(character)) },
+			{ GearPlace.Implant, character => GearHolder.For(new Cyberware(character)) },
+			{ GearPlace.Accessory, character => GearHolder.For(new WeaponAccessory(character), false) },
+			{ GearPlace.VehicleAccessory, character => GearHolder.For(new WeaponAccessory(character), true) },
+			{ GearPlace.Vehicle, character => GearHolder.For(new Vehicle(character)) },
+		};
+
+		[Theory]
+		[InlineData(GearPlace.Implant, AdditionRefusal.ImplantTakesNoGear)]
+		[InlineData(GearPlace.Accessory, AdditionRefusal.AccessoryTakesNoGear)]
+		[InlineData(GearPlace.VehicleAccessory, AdditionRefusal.AccessoryTakesNoGear)]
+		public void AHolderThatTakesNoGearGetsNone(GearPlace place, AdditionRefusal expected)
+		{
+			Character character = new Character { Created = true, Nuyen = 1000000 };
+
+			Assert.Equal(expected, AdderFor(character).AddGear(OrderOf(Smartlink), Holders[place](character)).Refusal);
+
+			Assert.Empty(character.Improvements);
+			Assert.Empty(character.ExpenseEntries);
+		}
+
+		// - one that costs a fifth of its holder
+		// - then one with its own price, for each of two holders
+		[Theory]
+		[InlineData(GearPlace.Carried)]
+		[InlineData(GearPlace.Armor)]
+		[InlineData(GearPlace.Implant)]
+		[InlineData(GearPlace.Accessory)]
+		[InlineData(GearPlace.VehicleAccessory)]
+		[InlineData(GearPlace.Vehicle)]
+		public void ThePriceOfAPlugin(GearPlace place)
+		{
+			Character character = new Character { Created = true, Nuyen = 1000 };
+			Gear holder = new Gear(character) { Name = "Probe", Category = "Probe", Cost = "500", Capacity = "5" };
+			GearHolder inside = Holders[place](character).Inside(holder);
+
+			Assert.Same(holder, AdderFor(character).AddGear(OrderOf(Agent), inside).Item.Parent);
+			Assert.Equal(900, character.Nuyen);
+
+			holder.Quantity = 2;
+			AdderFor(character).AddGear(OrderOf(LowLight), inside);
+			Assert.Equal(700, character.Nuyen);
+			Assert.Equal(2, holder.Children.Count);
+		}
+
+		[Theory]
+		[InlineData(GearPlace.Carried)]
+		[InlineData(GearPlace.Armor)]
+		public void AnInherentProgramOfAnAI(GearPlace place)
+		{
+			Character character = new Character { Metatype = "A.I." };
+			ProbeObjects.EnableUnwired(character);
+			GearOrder order = OrderOf("Matrix Programs", "Analyze");
+			order.Inherent = true;
+
+			Gear program = AdderFor(character).AddGear(order, Holders[place](character)).Item;
+
+			Assert.Equal(new[] { "Ergonomic", "Optimization" }, program.Children.Select(plugin => plugin.Name));
+		}
+
+		// Without its parent, a module could not be deleted.
+		[Fact]
+		public void TheModulesOfANexusKnowIt()
+		{
+			Character character = new Character();
+			Gear nexus = new Gear(character);
+			nexus.Children.Add(new Gear(character));
+
+			AdderFor(character).AddNexus(nexus, true, GearHolder.For(character));
+
+			Assert.Same(nexus, Assert.Single(character.Gear));
+			Assert.Same(nexus, nexus.Children[0].Parent);
+		}
+
+		private static GearOrder OrderOf(params string[] item)
+		{
+			return new GearOrder { Category = item[0], Name = item[1] };
+		}
+
+		// The next two steps after Response 1 and Signal 2 of the commlink, wherever it is.
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void TheDialogOffersUpgradesForItsCommlink(string fixture)
+		{
+			List<string> offers = new List<string>();
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				Action<string, string, Action<Form, Character>> look = (tree, handler, holder) =>
+				{
+					KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, tree));
+					holder(form, character);
+					Buy(form, handler, dialog => EquipmentForm.PickGear(dialog, "Commlink Upgrade", "Response 2", false,
+						() => offers.Add(string.Join(", ", FormHost.ListItems(FormHost.ControlField<ListBox>(dialog, "lstGear")).Select(item => item.Value))),
+						"cmdCancel_Click"));
+				};
+
+				look("treGear", AddPlugin, Carried(MetaLink));
+				look("treArmor", AddArmorPlugin, InArmor(MetaLink));
+				look("treCyberware", AddImplantPlugin, InImplant(MetaLink));
+				look("treVehicles", AddVehiclePlugin, InVehicle(MetaLink));
+			}, AnswerPurchase);
+
+			Assert.Equal(Enumerable.Repeat("Response 2, Response 3, Signal 3, Signal 4", 4), offers);
 		}
 
 		private static readonly Action<Addition> Lax = addition => addition.Enforced = false;

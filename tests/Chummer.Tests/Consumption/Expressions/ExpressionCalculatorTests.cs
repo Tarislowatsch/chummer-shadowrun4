@@ -48,12 +48,12 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "Cyberware.CapacityRemaining", "3E1126783C1CA4C5" },
 				{ "Gear.CalculatedArmorCapacity", "506740D6A9C105DF" },
 				{ "Gear.CalculatedCapacity", "B8C2BF6F731973A3" },
-				{ "Gear.CapacityRemaining", "E13B93D7C5ED3311" },
+				{ "Gear.CapacityRemaining", "7BE91951D8B2C9AE" },
 				{ "Gear.PluginArmorCapacity", "50CE0B08188A0A17" },
 				{ "Gear.PluginCapacity", "036495AAEAB2A853" },
 				{ "TechProgram.CalculatedCapacity", "F76FF5137B9CBB95" },
 				{ "frmSelectArmorMod.UpdateSelectedArmor", "4CDE8691C715E37F" },
-				{ "frmSelectGear.UpdateGearInfo", "773D3E5FE7CFE380" },
+				{ "frmSelectGear.UpdateGearInfo", "79734B6D6EB3527B" },
 			};
 
 		[Fact]

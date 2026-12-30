@@ -239,7 +239,7 @@ namespace Chummer
 					if (_objCharacter.Options.AutomaticRegistration && !blnInherent)
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Registration\"]"), 0);
 
-					if ((objCharacter.Metatype == "A.I." || objCharacter.MetatypeCategory == "Technocritters" || objCharacter.MetatypeCategory == "Protosapients") && blnInherent)
+					if (objCharacter.CanHaveInherentPrograms && blnInherent)
 					{
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Ergonomic\"]"), 0);
 						actInclude(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Optimization\" and category = \"Program Options\"]"), intAtLeastOne);
@@ -2054,6 +2054,11 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether it only grants Capacity. Brackets mark Capacity it takes up itself.
+		/// </summary>
+		public bool GrantsCapacity => !_strCapacity.Contains("[");
+
+		/// <summary>
 		/// The Gear's Capacity cost if used as a plugin.
 		/// </summary>
 		public int PluginCapacity
@@ -2109,7 +2114,7 @@ namespace Chummer
 			get
 			{
 				int intCapacity = 0;
-				if (!_strCapacity.Contains("[") || _strCapacity.Contains("/["))
+				if (GrantsCapacity || _strCapacity.Contains("/["))
 				{
 					// Get the Gear base Capacity.
 					if (_strCapacity.Contains("/["))

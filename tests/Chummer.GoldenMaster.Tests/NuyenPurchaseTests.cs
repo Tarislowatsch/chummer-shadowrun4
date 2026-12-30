@@ -543,20 +543,19 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Empty(unanswered);
 		}
 
-		// - three of a kind: how many of them the entry notes, the undo takes back all
-		// - gear put straight into cyberware or an accessory notes one
+		// Three of a kind: the entry notes all of them, the undo takes them back.
 		[Theory]
-		[InlineData("Gear", 3)]
-		[InlineData("ArmorGear", 3)]
-		[InlineData("VehicleGear", 3)]
-		[InlineData("VehicleSensorPlugin", 3)]
-		[InlineData("CyberwareGear", 1)]
-		[InlineData("CyberwareGearPlugin", 3)]
-		[InlineData("WeaponAccessoryGear", 1)]
-		[InlineData("WeaponAccessoryGearPlugin", 3)]
-		[InlineData("VehicleWeaponAccessoryGear", 1)]
-		[InlineData("VehicleWeaponAccessoryGearPlugin", 3)]
-		public void AQuantity(string name, int noted)
+		[InlineData("Gear")]
+		[InlineData("ArmorGear")]
+		[InlineData("VehicleGear")]
+		[InlineData("VehicleSensorPlugin")]
+		[InlineData("CyberwareGear")]
+		[InlineData("CyberwareGearPlugin")]
+		[InlineData("WeaponAccessoryGear")]
+		[InlineData("WeaponAccessoryGearPlugin")]
+		[InlineData("VehicleWeaponAccessoryGear")]
+		[InlineData("VehicleWeaponAccessoryGearPlugin")]
+		public void AQuantity(string name)
 		{
 			Purchase purchase = Purchases[name];
 			BuyGear("Career", purchase, character => character.Nuyen = 1000000, (form, character, gear) =>
@@ -564,7 +563,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(3, gear.Quantity);
 				ExpenseUndo undo = character.ExpenseEntries.Last().Undo;
 				Assert.Equal(gear.InternalId, undo.ObjectId);
-				Assert.Equal(noted, undo.Qty);
+				Assert.Equal(3, undo.Qty);
 
 				KarmaUndoTests.UndoLastExpense(form, character);
 

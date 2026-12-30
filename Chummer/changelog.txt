@@ -1,4 +1,21 @@
 Unreleased
+- adding gear or a nexus to a vehicle with one of its weapons or a part of a weapon selected adds it to the vehicle; it crashed
+- adding gear to a weapon accessory or a plugin to its gear with nothing or a group selected shows a message; it crashed
+- "Add Gear" with a piece of gear selected inside cyberware asks for cyberware; it said that the gear cannot be added
+- closing the character after adding a plugin to gear in an implant or a weapon accessory asks whether to save; the plugin was lost without a question
+- in creation, closing the character after adding a nexus, or a plugin to gear in a vehicle, asks whether to save; it was lost without a question
+- in career mode, gear that exceeds the capacity of an armor is refused; it was added, and only the next piece was refused
+- in career mode, gear that is refused for lack of capacity or joins a stack no longer leaves its bonus on the character
+- in career mode, "Add & More" for gear in an armor asks again for the same armor or gear; it asked for an armor or added to the new gear
+- in career mode, a plugin is added to the selected gear even if the character carries the same gear loose; it joined the loose gear
+- in career mode, ammunition of another kind than the selected gets its own stack; it raised the quantity of the selected one
+- in career mode, more of the ammunition inside other gear is added there; it became a plugin of that ammunition
+- in career mode, a plugin whose price depends on its holder is paid for in an armor, an implant, a weapon accessory or a vehicle as well; it was free
+- in career mode, a plugin for several pieces of gear in an armor, an implant, a weapon accessory or a vehicle is paid for each of them; it was paid for once
+- in career mode, a nexus for the character can be free, as one for a vehicle
+- an Inherent Program of an A.I. in an armor brings Ergonomic and Optimization; it had Copy Protection and Registration
+- deleting a module of a new nexus removes it for good; it was back when the character was opened again
+- "Add as Plugin" for a commlink in an implant or a vehicle offers only the upgrades that suit it, as for a carried one
 - the plugins that come with gear added to a vehicle or an implant, such as those of a program, have their context menu at once; it was missing until the character was opened again
 - in career mode, gear added to the gear in a weapon accessory has the menu for weapons or vehicles at once; it had the one for implants until the character was opened again
 - a plugin added to a plugin of gear in an implant has its context menu at once; it was missing until the character was opened again
