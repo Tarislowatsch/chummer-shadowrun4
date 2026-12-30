@@ -197,6 +197,7 @@ Unreleased
 - in career mode, a bonus with a chosen value of gear moved out of a vehicle goes when the gear is moved again or removed; it stayed on the character, once more for each move
 - in career mode, gear that is not equipped no longer gives its bonus after it was moved out of a vehicle
 - in career mode, using up, merging or moving one part of a split stack of gear leaves the other part the weapons and bonuses; they were lost
+- in the vehicle list, removing or using up gear no longer hides a weapon that another vehicle still has; older saves can hold such gear
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

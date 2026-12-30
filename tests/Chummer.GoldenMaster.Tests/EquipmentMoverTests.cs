@@ -102,6 +102,18 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(new[] { equipped.InternalId, equipped.Children[0].InternalId }, Sources());
 		}
 
+		// As in a save from before the fix.
+		[Fact]
+		public void AWeaponThatIsStillInAnotherVehicleIsNotReportedAsGone()
+		{
+			Vehicle first = NewVan();
+			Gear kit = Bought(1, first.Gear, first.Weapons), copy = Bought(1, NewVan().Gear, null);
+			copy.WeaponID = kit.WeaponID;
+
+			Assert.Empty(mover.ReduceInVehicle(copy).WeaponIds);
+			Assert.Equal(2, mover.ReduceInVehicle(kit).WeaponIds.Count);
+		}
+
 		[Fact]
 		public void ACopyInAnotherVehicleDoesNotReferToTheWeapon()
 		{

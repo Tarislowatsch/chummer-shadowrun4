@@ -268,8 +268,11 @@ namespace Chummer
 		private EquipmentRemoval Remove(string strId, Func<IEnumerable<string>> funcRemove, Gear objChangedSensor = null)
 		{
 			RemovalRefusal enmRefusal = RefusalFor(strId);
-			return new EquipmentRemoval(enmRefusal, enmRefusal == RemovalRefusal.None ? funcRemove().ToList() : new List<string>(),
-				objChangedSensor);
+			List<string> lstWeaponIds = enmRefusal == RemovalRefusal.None ? funcRemove().ToList() : new List<string>();
+			// Older saves have split stacks refer to the same Weapon, even from different Vehicles.
+			HashSet<string> lstLeft = new HashSet<string>(_objCharacter.Vehicles.SelectMany(CommonFunctions.WeaponsOf)
+				.Concat(_objCharacter.Weapons).Select(objWeapon => objWeapon.InternalId));
+			return new EquipmentRemoval(enmRefusal, lstWeaponIds.Where(strWeaponId => !lstLeft.Contains(strWeaponId)).ToList(), objChangedSensor);
 		}
 
 		/// <summary>
