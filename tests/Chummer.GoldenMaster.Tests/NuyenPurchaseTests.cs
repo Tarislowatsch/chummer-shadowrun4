@@ -362,7 +362,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Theory]
 		[InlineData(Career, "500 500 0")]
 		[InlineData(Creation, "0 0 0")]
-		public void FreeGearHasNoPrice(string fixture, string expected)
+		public void ThePriceOfFreeGear(string fixture, string expected)
 		{
 			string prices = null;
 			Picker pick = Smartlink;
