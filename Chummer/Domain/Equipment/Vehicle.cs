@@ -10,7 +10,7 @@ namespace Chummer
 	/// <summary>
 	/// Vehicle.
 	/// </summary>
-	public class Vehicle : CatalogEntity
+	public class Vehicle : DiscountableEntity
 	{
 		private string _strCategory = "";
 		private int _intHandling = 0;
@@ -33,7 +33,6 @@ namespace Chummer
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
 		private List<string> _lstLocations = new List<string>();
-		private bool _blnDiscountCost = false;
 
 		// Condition Monitor Progress.
 		private int _intPhysicalCMFilled = 0;
@@ -291,51 +290,15 @@ namespace Chummer
 			_intBody = Convert.ToInt32(objNode["body"].InnerText);
 			_intArmor = Convert.ToInt32(objNode["armor"].InnerText);
 			_intSensor = Convert.ToInt32(objNode["sensor"].InnerText);
-			try
-			{
-				_intDeviceRating = Convert.ToInt32(objNode["devicerating"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "devicerating", ref _intDeviceRating);
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
-			try
-			{
-				_intAddSlots = Convert.ToInt32(objNode["addslots"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "addslots", ref _intAddSlots);
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intPhysicalCMFilled = Convert.ToInt32(objNode["physicalcmfilled"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strVehicleName = objNode["vehiclename"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnHomeNode = Convert.ToBoolean(objNode["homenode"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
+			OptionalField.Read(objNode, "physicalcmfilled", ref _intPhysicalCMFilled);
+			OptionalField.Read(objNode, "vehiclename", ref _strVehicleName);
+			OptionalField.Read(objNode, "homenode", ref _blnHomeNode);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -413,21 +376,7 @@ namespace Chummer
 				}
 			}
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			LoadNotesAndDiscount(objNode);
 
 			if (objNode["locations"] != null)
 			{
@@ -1094,23 +1043,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
-			}
-		}
 		#endregion
 
 		#region Complex Properties

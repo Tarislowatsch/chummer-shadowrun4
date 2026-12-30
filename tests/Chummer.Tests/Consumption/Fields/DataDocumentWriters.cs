@@ -279,7 +279,7 @@ namespace Chummer.Tests.Consumption.Fields
 				// - every caller passes a save or clipboard node
 				{ "Gear.Load", new Pin(Target.SaveFile, 1, "77561952BAEAFA2D") },
 				{ "Skill.Load", new Pin(Target.SaveFile, 1, "C832F1F736A45D3E") },
-				{ "Weapon.Load", new Pin(Target.SaveFile, 3, "36D8704A18F4F516") },
+				{ "Weapon.Load", new Pin(Target.SaveFile, 2, "B954B6E06A899D23") },
 
 				{ "frmCreate.cmdDeleteQuality_Click", new Pin(Target.Clone, 1, "C8A32E47C452E21F") },
 				{ "frmSelectQuality.frmSelectQuality_Load", new Pin(Target.Clone, 1, "6A35F0ABAEC842D7") },

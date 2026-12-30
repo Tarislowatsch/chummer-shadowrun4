@@ -155,6 +155,7 @@ namespace Chummer
 		public new void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);
+			LoadOptionalFields(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
 			_intMaxRating = Convert.ToInt32(objNode["maxrating"].InnerText);
@@ -163,36 +164,8 @@ namespace Chummer
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
 			_strExtra = objNode["extra"].InnerText;
-			try
-			{
-				_blnBonded = Convert.ToBoolean(objNode["bonded"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnEquipped = Convert.ToBoolean(objNode["equipped"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnHomeNode = Convert.ToBoolean(objNode["homenode"].InnerText);
-			}
-			catch
-			{
-			}
 			_nodBonus = objNode["bonus"];
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
 			_intFirewall = Convert.ToInt32(objNode["firewall"].InnerText);
 			_intSystem = Convert.ToInt32(objNode["system"].InnerText);
 
@@ -225,38 +198,6 @@ namespace Chummer
 							break;
 					}
 				}
-			}
-
-			try
-			{
-				_strLocation = objNode["location"].InnerText;
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_strGearName = objNode["gearname"].InnerText;
-			}
-			catch
-			{
 			}
 
 			if (GlobalOptions.Instance.Language != "en-us")

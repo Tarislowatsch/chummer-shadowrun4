@@ -183,61 +183,20 @@ namespace Chummer
 		public new void Load(XmlNode objNode, bool blnCopy = false)
 		{
 			_guiID = LoadGuid(objNode);
+			LoadOptionalFields(objNode);
 			_strName = objNode["name"].InnerText;
 			_strCategory = objNode["category"].InnerText;
-			try
-			{
-				_strArmorCapacity = objNode["armorcapacity"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "armorcapacity", ref _strArmorCapacity);
 			_intMaxRating = Convert.ToInt32(objNode["maxrating"].InnerText);
 			_intRating = Convert.ToInt32(objNode["rating"].InnerText);
 			_intQty = Convert.ToInt32(objNode["qty"].InnerText);
 			_strAvail = objNode["avail"].InnerText;
 			_strCost = objNode["cost"].InnerText;
 			_strExtra = objNode["extra"].InnerText;
-			try
-			{
-				_blnBonded = Convert.ToBoolean(objNode["bonded"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnEquipped = Convert.ToBoolean(objNode["equipped"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnHomeNode = Convert.ToBoolean(objNode["homenode"].InnerText);
-			}
-			catch
-			{
-			}
 			_nodBonus = objNode["bonus"];
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
 			_intResponse = Convert.ToInt32(objNode["response"].InnerText);
 			_intSignal = Convert.ToInt32(objNode["signal"].InnerText);
-
-			try
-			{
-				_strGearName = objNode["gearname"].InnerText;
-			}
-			catch
-			{
-			}
 
 			if (objNode.InnerXml.Contains("<gear>"))
 			{
@@ -270,36 +229,7 @@ namespace Chummer
 				}
 			}
 
-			try
-			{
-				_strLocation = objNode["location"].InnerText;
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_blnActiveCommlink = Convert.ToBoolean(objNode["active"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "active", ref _blnActiveCommlink);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{

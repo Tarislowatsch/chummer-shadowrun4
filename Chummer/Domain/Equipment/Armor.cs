@@ -11,7 +11,7 @@ namespace Chummer
 	/// <summary>
 	/// A specific piece of Armor.
 	/// </summary>
-	public class Armor : CatalogEntity
+	public class Armor : DiscountableEntity
 	{
 		private string _strCategory = "";
 		private string _strB = "0";
@@ -31,7 +31,6 @@ namespace Chummer
 		private string _strAltName = "";
 		private string _strAltCategory = "";
 		private string _strAltPage = "";
-		private bool _blnDiscountCost = false;
 
 		#region Constructor, Create, Save, Load, and Print Methods
 		public Armor(Character objCharacter) : base(objCharacter)
@@ -227,62 +226,20 @@ namespace Chummer
 			_strCategory = objNode["category"].InnerText;
 			_strB = objNode["b"].InnerText;
 			_strI = objNode["i"].InnerText;
-			try
-			{
-				_strArmorCapacity = objNode["armorcapacity"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "armorcapacity", ref _strArmorCapacity);
 			_strAvail = objNode["avail"].InnerText;
 			_intCost = Convert.ToInt32(objNode["cost"].InnerText);
 			_strSource = objNode["source"].InnerText;
-			try
-			{
-				_strPage = objNode["page"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "page", ref _strPage);
 
-			try
-			{
-				_strArmorName = objNode["armorname"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "armorname", ref _strArmorName);
 
-			try
-			{
-				_blnEquipped = Convert.ToBoolean(objNode["equipped"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "equipped", ref _blnEquipped);
 
-			try
-			{
-				_strExtra = objNode["extra"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "extra", ref _strExtra);
 
-			try
-			{
-				_intBDamage = Convert.ToInt32(objNode["bdamage"].InnerText);
-			}
-			catch
-			{
-			}
-			try
-			{
-				_intIDamage = Convert.ToInt32(objNode["idamage"].InnerText);
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "bdamage", ref _intBDamage);
+			OptionalField.Read(objNode, "idamage", ref _intIDamage);
 
 			if (objNode.InnerXml.Contains("armormods"))
 			{
@@ -322,37 +279,11 @@ namespace Chummer
 					}
 				}
 			}
-			try
-			{
-				_nodBonus = objNode["bonus"];
-			}
-			catch
-			{
-			}
+			_nodBonus = objNode["bonus"];
 
-			try
-			{
-				_strLocation = objNode["location"].InnerText;
-			}
-			catch
-			{
-			}
+			OptionalField.Read(objNode, "location", ref _strLocation);
 
-			try
-			{
-				_strNotes = objNode["notes"].InnerText;
-			}
-			catch
-			{
-			}
-
-			try
-			{
-				_blnDiscountCost = Convert.ToBoolean(objNode["discountedcost"].InnerText);
-			}
-			catch
-			{
-			}
+			LoadNotesAndDiscount(objNode);
 
 			if (GlobalOptions.Instance.Language != "en-us")
 			{
@@ -792,23 +723,6 @@ namespace Chummer
 			}
 		}
 
-		/// <summary>
-		/// Whether or not the Armor's cost should be discounted by 10% through the Black Market Pipeline Quality.
-		/// </summary>
-		public bool DiscountCost
-		{
-			get
-			{
-				if (_objCharacter.Created)
-					return false;
-				else
-					return _blnDiscountCost;
-			}
-			set
-			{
-				_blnDiscountCost = value;
-			}
-		}
 		#endregion
 
 		#region Complex Properties
