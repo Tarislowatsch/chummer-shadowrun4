@@ -44,7 +44,7 @@ namespace Chummer.GoldenMaster.Tests
 			if (ungrouped)
 			{
 				Assert.True(manager.CreateImprovements(Improvement.ImprovementSource.Custom, "other",
-					Bonus("<specificskill><name>" + Skill + "</name><bonus>1</bonus></specificskill>")));
+					ProbeObjects.Bonus("<specificskill><name>" + Skill + "</name><bonus>1</bonus></specificskill>")));
 			}
 
 			return skill.DicePoolModifiers.ToString();
@@ -57,14 +57,7 @@ namespace Chummer.GoldenMaster.Tests
 				.SelectSingleNode("/chummer/" + collection + "[name = \"" + name + "\"]/bonus/specificskill");
 			Assert.NotNull(node);
 			Assert.Equal("2", node.Attributes["precedence"].InnerText);
-			return Bonus(node.OuterXml);
-		}
-
-		private static XmlNode Bonus(string content)
-		{
-			XmlDocument document = new XmlDocument();
-			document.LoadXml("<bonus>" + content + "</bonus>");
-			return document.DocumentElement;
+			return ProbeObjects.Bonus(node.OuterXml);
 		}
 	}
 }

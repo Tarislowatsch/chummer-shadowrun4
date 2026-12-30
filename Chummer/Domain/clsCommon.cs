@@ -822,6 +822,40 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Create the Improvements of a piece of Gear without its plugins, of a Focus only while bonded.
+		/// </summary>
+		public void AddGearBonus(Gear objGear, ImprovementManager objImprovementManager)
+		{
+			if (objGear.Bonus == null)
+				return;
+
+			if (objGear.Category == "Stacked Focus")
+			{
+				foreach (StackedFocus objStack in _objCharacter.StackedFoci.Where(objStack => objStack.GearId == objGear.InternalId && objStack.Bonded))
+					AddStackedFocusBonus(objStack, objImprovementManager);
+			}
+			else if (objGear.Bonded || !objGear.Category.EndsWith("Foci"))
+				AddBonus(objGear, Improvement.ImprovementSource.Gear, objGear.InternalId, objImprovementManager);
+		}
+
+		/// <summary>
+		/// Create the Improvements of all the Foci in a Stacked Focus.
+		/// </summary>
+		public static void AddStackedFocusBonus(StackedFocus objStack, ImprovementManager objImprovementManager)
+		{
+			foreach (Gear objFocus in objStack.Gear)
+				AddBonus(objFocus, Improvement.ImprovementSource.StackedFocus, objStack.InternalId, objImprovementManager);
+		}
+
+		// The source name stays the plain InternalId: removing the Improvements looks for that.
+		private static void AddBonus(Gear objGear, Improvement.ImprovementSource enmSource, string strSourceId, ImprovementManager objImprovementManager)
+		{
+			if (objGear.Extra != "")
+				objImprovementManager.ForcedValue = objGear.Extra;
+			objImprovementManager.CreateImprovements(enmSource, strSourceId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
+		}
+
+		/// <summary>
 		/// Recursive method to delete a piece of Gear and its Improvements from the character.
 		/// </summary>
 		/// <param name="objGear">Gear to delete.</param>

@@ -42,10 +42,8 @@ namespace Chummer
 		/// <param name="strXmlFile">Data file of the mentors: mentors.xml or paragons.xml.</param>
 		bool TryPickMentor(Character objCharacter, string strXmlFile, out MentorChoice objMentor);
 
-		/// <summary>
-		/// Not meant to be cancelled: the caller takes false as 0.
-		/// </summary>
-		bool TryPickNumber(string strDescription, int intMinimum, int intMaximum, out int intNumber);
+		/// <param name="blnMayCancel">Whether the user is offered to cancel.</param>
+		bool TryPickNumber(string strDescription, int intMinimum, int intMaximum, bool blnMayCancel, out int intNumber);
 
 		/// <param name="strForced">Answers the question without the user, unless it is empty.</param>
 		bool TryPickWeaponCategory(string strDescription, string strForced, out string strCategory);

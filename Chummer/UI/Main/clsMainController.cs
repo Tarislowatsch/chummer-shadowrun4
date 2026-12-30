@@ -750,7 +750,7 @@ namespace Chummer
 					TreeNode objNode = new TreeNode();
 					objNode.Text = objGear.DisplayName.Replace(LanguageManager.Instance.GetString("String_Rating"), LanguageManager.Instance.GetString("String_Force"));
 					objNode.Tag = objGear.InternalId;
-					foreach (Focus objFocus in _objCharacter.Foci)
+					foreach (Focus objFocus in _objCharacter.Foci.ToList())
 					{
 						if (objFocus.GearId == objGear.InternalId)
 						{
@@ -760,21 +760,14 @@ namespace Chummer
 							// Do not let the number of BP spend on bonded Foci exceed MAG * 5.
 							if (intFociTotal > _objCharacter.MAG.TotalValue * 5 && !_objCharacter.IgnoreRules)
 							{
-								// Mark the Gear a Bonded.
-								foreach (Gear objCharacterGear in _objCharacter.Gear)
-								{
-									if (objCharacterGear.InternalId == objFocus.GearId)
-										objCharacterGear.Bonded = false;
-								}
-
-								_objCharacter.Foci.Remove(objFocus);
+								_objFunctions.UnbindFocus(objGear.InternalId, _objImprovementManager);
+								objNode.Checked = false;
 								if (!blnWarned)
 								{
-									objNode.Checked = false;
 									MessageBox.Show(LanguageManager.Instance.GetString("Message_FocusMaximumForce"), LanguageManager.Instance.GetString("MessageTitle_FocusMaximum"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 									blnWarned = true;
-									break;
 								}
+								break;
 							}
 						}
 					}
@@ -799,12 +792,7 @@ namespace Chummer
 
 							if (objStack.Bonded)
 							{
-								foreach (Gear objFociGear in objStack.Gear)
-								{
-									if (objFociGear.Extra != string.Empty)
-										_objImprovementManager.ForcedValue = objFociGear.Extra;
-									_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId, objFociGear.Bonus, false, objFociGear.Rating, objFociGear.DisplayNameShort);
-								}
+								CommonFunctions.AddStackedFocusBonus(objStack, _objImprovementManager);
 								objNode.Checked = true;
 							}
 
@@ -983,45 +971,7 @@ namespace Chummer
 		public void ChangeGearEquippedStatus(Gear objGear, bool blnEquipped)
 		{
 			if (blnEquipped)
-			{
-				// Add any Improvements from the Gear.
-				if (objGear.Bonus != null)
-				{
-					bool blnAddImprovement = true;
-					// If this is a Focus which is not bonded, don't do anything.
-					if (objGear.Category != "Stacked Focus")
-					{
-						if (objGear.Category.EndsWith("Foci"))
-							blnAddImprovement = objGear.Bonded;
-
-						if (blnAddImprovement)
-						{
-							if (objGear.Extra != string.Empty)
-								_objImprovementManager.ForcedValue = objGear.Extra;
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-						}
-					}
-					else
-					{
-						// Stacked Foci need to be handled a little differently.
-						foreach (StackedFocus objStack in _objCharacter.StackedFoci)
-						{
-							if (objStack.GearId == objGear.InternalId)
-							{
-								if (objStack.Bonded)
-								{
-									foreach (Gear objFociGear in objStack.Gear)
-									{
-										if (objFociGear.Extra != string.Empty)
-											_objImprovementManager.ForcedValue = objFociGear.Extra;
-										_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId, objFociGear.Bonus, false, objFociGear.Rating, objFociGear.DisplayNameShort);
-									}
-								}
-							}
-						}
-					}
-				}
-			}
+				_objFunctions.AddGearBonus(objGear, _objImprovementManager);
 			else
 			{
 				// Remove any Improvements from the Gear.

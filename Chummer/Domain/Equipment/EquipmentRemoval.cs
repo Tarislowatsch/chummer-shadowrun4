@@ -35,7 +35,7 @@ namespace Chummer
 		public RemovalRefusal Refusal { get; }
 
 		/// <summary>
-		/// InternalIds of the Weapons the item and its parts refer to, whether or not they were still there.
+		/// InternalIds of the Weapons the item and its parts brought, except those the character still has.
 		/// </summary>
 		public IReadOnlyList<string> WeaponIds { get; }
 

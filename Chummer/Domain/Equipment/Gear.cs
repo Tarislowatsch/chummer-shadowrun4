@@ -319,7 +319,21 @@ namespace Chummer
 		/// </summary>
 		public Gear FindStack(IEnumerable<Gear> lstGear)
 		{
-			return lstGear.FirstOrDefault(objGear => objGear.Name == Name && objGear.Category == Category && objGear.Rating == Rating && objGear.Extra == Extra);
+			return lstGear.FirstOrDefault(IsSameItem);
+		}
+
+		/// <summary>
+		/// Whether another stack is of the same item with the same plugins.
+		/// </summary>
+		public bool IsSameStack(Gear objGear)
+		{
+			return IsSameItem(objGear) && objGear.Children.Count == Children.Count
+				&& objGear.Children.Zip(Children, (objOther, objChild) => objOther.Name == objChild.Name && objOther.Extra == objChild.Extra && objOther.Rating == objChild.Rating).All(blnSame => blnSame);
+		}
+
+		private bool IsSameItem(Gear objGear)
+		{
+			return objGear.Name == Name && objGear.Category == Category && objGear.Rating == Rating && objGear.Extra == Extra;
 		}
 
 		private static string Tenth(string strCost)

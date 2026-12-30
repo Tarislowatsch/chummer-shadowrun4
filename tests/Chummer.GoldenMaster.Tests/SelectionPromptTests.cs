@@ -275,7 +275,7 @@ namespace Chummer.GoldenMaster.Tests
 				throw new NotSupportedException();
 			}
 
-			public bool TryPickNumber(string description, int minimum, int maximum, out int number)
+			public bool TryPickNumber(string description, int minimum, int maximum, bool mayCancel, out int number)
 			{
 				throw new NotSupportedException();
 			}
