@@ -387,7 +387,6 @@ namespace Chummer.GoldenMaster.Tests
 			internal bool Free;
 			internal bool Transgenic;
 			internal int Discount;
-			internal bool CancelsChoice;
 		}
 
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>

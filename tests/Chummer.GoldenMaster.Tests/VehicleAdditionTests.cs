@@ -1,0 +1,393 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using Xunit;
+using static Chummer.GoldenMaster.Tests.AdditionProbe;
+
+namespace Chummer.GoldenMaster.Tests
+{
+	// - adding vehicles and their mods in both forms, and the retrofit of an obsolete one
+	// - what is refused, and what stays behind
+	[Collection(AppHost.Collection)]
+	public class VehicleAdditionTests
+	{
+		private const string Creation = DeleteButtonTests.MagicianInCreation;
+		private const string Career = KarmaRaiseTests.Magician;
+		private const string AddMod = "tsVehicleAddMod_Click";
+		private const int Percent = 30;
+
+		// - the case ends with what it changes, whether the form asks for saving, and the selected node
+		private static readonly Dictionary<string, string> Pinned = new Dictionary<string, string>
+		{
+			{
+				"career | mod",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200, Nuyen 999800, entries 1; "
+				+ "dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"career | mod, add more",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200, vehicle mod Ammo Bins 0 "
+				+ "on Ford LEBD-1 (Medium), cost 200 (2), Nuyen 999600, entries 2; dirty; on Ford "
+				+ "LEBD-1 (Medium)"
+			},
+			{
+				"career | mod, another mod selected",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200, Nuyen 999800, entries 1; "
+				+ "dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"career | mod, armor above the maximum",
+				"vehicle mod Armor, Normal 20 on Ford LEBD-1 (Medium), cost Rating * 200, Nuyen "
+				+ "996000, entries 1; dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"career | mod, armor up to the maximum",
+				"vehicle mod Armor, Normal 9 on Ford LEBD-1 (Medium), cost Rating * 200, Nuyen "
+				+ "998200, entries 1; dirty; on Ford LEBD-1 (Medium)"
+			},
+			{ "career | mod, dialog cancelled", "; clean; on Ford LEBD-1 (Medium)" },
+			{
+				"career | mod, fills the vehicle",
+				"vehicle mod Improved Sensor Array 0 on Ford LEBD-1 (Medium), cost 1000, vehicle "
+				+ "gear Large Drone Sensor, Nuyen 999000, entries 1; dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"career | mod, group selected",
+				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a "
+				+ "Vehicle to add a modification to.] -> OK"
+			},
+			{
+				"career | mod, no Nuyen, add more",
+				"; clean; on Ford LEBD-1 (Medium); 'Not Enough Nuyen' [OK] [You do not have enough "
+				+ "Nuyen for this expense.] -> OK, 'Not Enough Nuyen' [OK] [You do not have enough "
+				+ "Nuyen for this expense.] -> OK"
+			},
+			{
+				"career | mod, no room, add more",
+				"; clean; on Ford LEBD-1 (Medium); 'Capacity Reached' [OK] [This item has reached "
+				+ "its Capacity limit.] -> OK, 'Capacity Reached' [OK] [This item has reached its "
+				+ "Capacity limit.] -> OK"
+			},
+			{
+				"career | mod, no room, not enforced",
+				"vehicle mod Improved Sensor Array 0 on Ford LEBD-1 (Medium), cost 1000, vehicle "
+				+ "gear Large Drone Sensor, Nuyen 999000, entries 1; dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"career | mod, nothing selected",
+				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a "
+				+ "Vehicle to add a modification to.] -> OK"
+			},
+			{ "career | mod, part of a weapon selected", "NullReferenceException" },
+			{
+				"career | mod, text cancelled",
+				"vehicle mod Extreme Environment Mod 0 on Ford LEBD-1 (Medium), cost 2000, Nuyen "
+				+ "998000, entries 1; dirty; on Ford LEBD-1 (Medium); 'Select a Value' [Cancel] [Enter "
+				+ "a value for Extreme Environment Mod.] [OK] -> WM_CLOSE"
+			},
+			{ "career | mod, weapon selected", "NullReferenceException" },
+			{
+				"career | mod, with a text",
+				"vehicle mod Extreme Environment Mod 0 (Test) on Ford LEBD-1 (Medium), cost 2000, "
+				+ "Nuyen 998000, entries 1; dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"career | retrofit",
+				"vehicle mod Retrofit 0 on Ford LEBD-1 (Medium), cost 1350, Nuyen 998650, entries 1, "
+				+ "lost vehicle mod Obsolete 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on Improved "
+				+ "Takeoff and Landing Level 2"
+			},
+			{
+				"career | retrofit, another mod",
+				"lost vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on Improved "
+				+ "Takeoff and Landing Level 2"
+			},
+			{
+				"career | retrofit, dialog cancelled",
+				"; clean; on Weapon Mount (Normal, External, Fixed, Remote)"
+			},
+			{
+				"career | retrofit, no Nuyen",
+				"; clean; on Weapon Mount (Normal, External, Fixed, Remote); 'Not Enough Nuyen' [OK] "
+				+ "[You do not have enough Nuyen for this expense.] -> OK"
+			},
+			{
+				"career | retrofit, obsolescent",
+				"lost vehicle mod Obsolescent 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on "
+				+ "Improved Takeoff and Landing Level 2"
+			},
+			{
+				"career | retrofit, obsolescent, allowed",
+				"vehicle mod Retrofit 0 on Ford LEBD-1 (Medium), cost 1350, Nuyen 998650, entries 1, "
+				+ "lost vehicle mod Obsolescent 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on "
+				+ "Improved Takeoff and Landing Level 2"
+			},
+			{
+				"career | used vehicle",
+				"vehicle Dodge Scoot (Scooter) (4, cost 2250), vehicle mod Improved Economy 0 on "
+				+ "Dodge Scoot (Scooter), cost Accel(Running) * Speed * 5, vehicle gear Vehicle "
+				+ "Sensor, Nuyen 997750, entries 1; dirty; on Dodge Scoot (Scooter)"
+			},
+			{
+				"career | vehicle",
+				"vehicle Dodge Scoot (Scooter) (0, cost 3000), vehicle mod Improved Economy 0 on "
+				+ "Dodge Scoot (Scooter), cost Accel(Running) * Speed * 5, vehicle gear Vehicle "
+				+ "Sensor, Nuyen 997000, entries 1; dirty; on Dodge Scoot (Scooter)"
+			},
+			{
+				"career | vehicle, add more",
+				"vehicle Dodge Scoot (Scooter) (0, cost 3000), vehicle Dodge Scoot (Scooter) (0, "
+				+ "cost 3000) (2), vehicle mod Improved Economy 0 on Dodge Scoot (Scooter), cost "
+				+ "Accel(Running) * Speed * 5, vehicle mod Improved Economy 0 on Dodge Scoot "
+				+ "(Scooter), cost Accel(Running) * Speed * 5 (2), vehicle gear Vehicle Sensor, "
+				+ "vehicle gear Vehicle Sensor (2), Nuyen 994000, entries 2; dirty; on Dodge Scoot "
+				+ "(Scooter)"
+			},
+			{ "career | vehicle, dialog cancelled", "; clean; on Selected Vehicles" },
+			{
+				"career | vehicle, no Nuyen, add more",
+				"; clean; on Selected Vehicles; 'Not Enough Nuyen' [OK] [You do not have enough "
+				+ "Nuyen for this expense.] -> OK, 'Not Enough Nuyen' [OK] [You do not have enough "
+				+ "Nuyen for this expense.] -> OK"
+			},
+			{
+				"creation | mod",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200; dirty; on Ford LEBD-1 "
+				+ "(Medium)"
+			},
+			{
+				"creation | mod, add more",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200, vehicle mod Ammo Bins 0 "
+				+ "on Ford LEBD-1 (Medium), cost 200 (2); dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"creation | mod, another mod selected",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200; dirty; on Ford LEBD-1 "
+				+ "(Medium)"
+			},
+			{
+				"creation | mod, armor above the maximum",
+				"vehicle mod Armor, Normal 9 on Ford LEBD-1 (Medium), cost Rating * 200; dirty; on "
+				+ "Ford LEBD-1 (Medium)"
+			},
+			{
+				"creation | mod, armor up to the maximum",
+				"vehicle mod Armor, Normal 9 on Ford LEBD-1 (Medium), cost Rating * 200; dirty; on "
+				+ "Ford LEBD-1 (Medium)"
+			},
+			{ "creation | mod, dialog cancelled", "; clean; on Ford LEBD-1 (Medium)" },
+			{
+				"creation | mod, fills the vehicle",
+				"vehicle mod Improved Sensor Array 0 on Ford LEBD-1 (Medium), cost 1000, vehicle "
+				+ "gear Large Drone Sensor; dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"creation | mod, group selected",
+				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a "
+				+ "Vehicle to add a modification to.] -> OK"
+			},
+			{
+				"creation | mod, no Nuyen, add more",
+				"vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 200, vehicle mod Ammo Bins 0 "
+				+ "on Ford LEBD-1 (Medium), cost 200 (2); dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"creation | mod, no room, add more",
+				"vehicle mod Improved Sensor Array 0 on Ford LEBD-1 (Medium), cost 1000, vehicle mod "
+				+ "Improved Sensor Array 0 on Ford LEBD-1 (Medium), cost 1000 (2), vehicle gear "
+				+ "Vehicle Sensor; dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"creation | mod, no room, not enforced",
+				"vehicle mod Improved Sensor Array 0 on Ford LEBD-1 (Medium), cost 1000, vehicle "
+				+ "gear Large Drone Sensor; dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"creation | mod, nothing selected",
+				"; clean; on Selected Vehicles; 'Select Vehicle' [OK] [You must first select a "
+				+ "Vehicle to add a modification to.] -> OK"
+			},
+			{ "creation | mod, part of a weapon selected", "NullReferenceException" },
+			{
+				"creation | mod, text cancelled",
+				"vehicle mod Extreme Environment Mod 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on "
+				+ "Ford LEBD-1 (Medium); 'Select a Value' [Cancel] [Enter a value for Extreme "
+				+ "Environment Mod.] [OK] -> WM_CLOSE"
+			},
+			{ "creation | mod, weapon selected", "NullReferenceException" },
+			{
+				"creation | mod, with a text",
+				"vehicle mod Extreme Environment Mod 0 (Test) on Ford LEBD-1 (Medium), cost 2000; "
+				+ "dirty; on Ford LEBD-1 (Medium)"
+			},
+			{
+				"creation | retrofit",
+				"vehicle mod Retrofit 0 on Ford LEBD-1 (Medium), cost 1350, lost vehicle mod "
+				+ "Obsolete 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on Improved Takeoff and "
+				+ "Landing Level 2"
+			},
+			{
+				"creation | retrofit, another mod",
+				"lost vehicle mod Ammo Bins 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on Improved "
+				+ "Takeoff and Landing Level 2"
+			},
+			{
+				"creation | retrofit, dialog cancelled",
+				"; clean; on Weapon Mount (Normal, External, Fixed, Remote)"
+			},
+			{
+				"creation | retrofit, no Nuyen",
+				"vehicle mod Retrofit 0 on Ford LEBD-1 (Medium), cost 1350, lost vehicle mod "
+				+ "Obsolete 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on Improved Takeoff and "
+				+ "Landing Level 2"
+			},
+			{
+				"creation | retrofit, obsolescent",
+				"lost vehicle mod Obsolescent 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on "
+				+ "Improved Takeoff and Landing Level 2"
+			},
+			{
+				"creation | retrofit, obsolescent, allowed",
+				"vehicle mod Retrofit 0 on Ford LEBD-1 (Medium), cost 1350, lost vehicle mod "
+				+ "Obsolescent 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on Improved Takeoff and "
+				+ "Landing Level 2"
+			},
+			{
+				"creation | used vehicle",
+				"vehicle Dodge Scoot (Scooter) (4, cost 2250), vehicle mod Improved Economy 0 on "
+				+ "Dodge Scoot (Scooter), cost Accel(Running) * Speed * 5, vehicle gear Vehicle "
+				+ "Sensor; dirty; on Dodge Scoot (Scooter)"
+			},
+			{
+				"creation | vehicle",
+				"vehicle Dodge Scoot (Scooter) (0, cost 3000), vehicle mod Improved Economy 0 on "
+				+ "Dodge Scoot (Scooter), cost Accel(Running) * Speed * 5, vehicle gear Vehicle "
+				+ "Sensor; dirty; on Dodge Scoot (Scooter)"
+			},
+			{
+				"creation | vehicle, add more",
+				"vehicle Dodge Scoot (Scooter) (0, cost 3000), vehicle Dodge Scoot (Scooter) (0, "
+				+ "cost 3000) (2), vehicle mod Improved Economy 0 on Dodge Scoot (Scooter), cost "
+				+ "Accel(Running) * Speed * 5, vehicle mod Improved Economy 0 on Dodge Scoot "
+				+ "(Scooter), cost Accel(Running) * Speed * 5 (2), vehicle gear Vehicle Sensor, "
+				+ "vehicle gear Vehicle Sensor (2); dirty; on Dodge Scoot (Scooter)"
+			},
+			{ "creation | vehicle, dialog cancelled", "; clean; on Selected Vehicles" },
+			{
+				"creation | vehicle, no Nuyen, add more",
+				"vehicle Dodge Scoot (Scooter) (0, cost 3000), vehicle Dodge Scoot (Scooter) (0, "
+				+ "cost 3000) (2), vehicle mod Improved Economy 0 on Dodge Scoot (Scooter), cost "
+				+ "Accel(Running) * Speed * 5, vehicle mod Improved Economy 0 on Dodge Scoot "
+				+ "(Scooter), cost Accel(Running) * Speed * 5 (2), vehicle gear Vehicle Sensor, "
+				+ "vehicle gear Vehicle Sensor (2); dirty; on Dodge Scoot (Scooter)"
+			},
+		};
+
+		private static Addition Car()
+		{
+			return With(Part("cmdAddVehicle_Click", "Dodge Scoot (Scooter)", null), addition => addition.Category = "Bikes");
+		}
+
+		private static Addition Retrofit(string mod, Action<Form, Character> change = null)
+		{
+			return With(Part("cmdDeleteVehicle_Click", null, (form, character) =>
+			{
+				SelectMod(form, character, "Weapon Mount");
+				character.Vehicles.Last().Mods.First(part => part.Name.StartsWith("Weapon Mount")).Name = mod;
+				change?.Invoke(form, character);
+			}), addition => addition.MessageButtons = new[] { FormHost.IDYES, FormHost.IDOK });
+		}
+
+		private static readonly Dictionary<string, Func<Addition>> Cases = new Dictionary<string, Func<Addition>>
+		{
+			{ "vehicle", Car },
+			{ "vehicle, add more", () => With(Car(), Twice) },
+			{ "vehicle, no Nuyen, add more", () => With(Car(), Poor + Twice) },
+			{ "vehicle, dialog cancelled", () => With(Car(), Cancelled) },
+			{ "used vehicle", Car },
+			{ "mod", () => Part(AddMod, "Ammo Bins", Drone) },
+			{ "mod, add more", () => With(Part(AddMod, "Ammo Bins", Drone), Twice) },
+			{ "mod, no Nuyen, add more", () => With(Part(AddMod, "Ammo Bins", Drone), Poor + Twice) },
+			{ "mod, dialog cancelled", () => With(Part(AddMod, "Ammo Bins", Drone), Cancelled) },
+			{ "mod, fills the vehicle", () => Part(AddMod, "Improved Sensor Array", Used(3)) },
+			{ "mod, no room, add more", () => With(Part(AddMod, "Improved Sensor Array", Used(4)), Twice) },
+			{ "mod, no room, not enforced", () => With(Part(AddMod, "Improved Sensor Array", Used(4)), addition => addition.Enforced = false) },
+			{ "mod, armor up to the maximum", () => With(Part(AddMod, "Armor, Normal", Drone), addition => addition.Rating = 9) },
+			{ "mod, armor above the maximum", () => With(Part(AddMod, "Armor, Normal", Drone), addition => addition.Rating = 20) },
+			{ "mod, with a text", () => Part(AddMod, "Extreme Environment Mod", Drone) },
+			{ "mod, text cancelled", () => With(Part(AddMod, "Extreme Environment Mod", Drone), addition => addition.CancelsChoice = true) },
+			{ "mod, group selected", () => Part(AddMod, "Ammo Bins", Group("treVehicles")) },
+			{ "mod, nothing selected", () => Part(AddMod, "Ammo Bins", Nothing("treVehicles")) },
+			{ "mod, another mod selected", () => Part(AddMod, "Ammo Bins", (form, character) => SelectMod(form, character, "Weapon Mount")) },
+			{ "mod, weapon selected", () => Part(AddMod, "Ammo Bins", WeaponAdditionTests.MountedPistol()) },
+			{ "mod, part of a weapon selected", () => Part(AddMod, "Ammo Bins", WeaponAdditionTests.MountedPartSelected) },
+			{ "retrofit", () => Retrofit("Obsolete") },
+			{ "retrofit, no Nuyen", () => With(Retrofit("Obsolete"), Poor) },
+			{ "retrofit, dialog cancelled", () => With(Retrofit("Obsolete"), Cancelled) },
+			{ "retrofit, obsolescent", () => Retrofit("Obsolescent") },
+			{ "retrofit, obsolescent, allowed", () => Retrofit("Obsolescent", (form, character) => character.Options.AllowObsolescentUpgrade = true) },
+			{ "retrofit, another mod", () => Retrofit("Ammo Bins") },
+		};
+
+		public static IEnumerable<object[]> Additions()
+		{
+			return from fixture in new[] { Creation, Career }
+				from part in new[] { "vehicle", "used vehicle", "mod", "retrofit" }
+				select new object[] { fixture, part };
+		}
+
+		[Theory]
+		[MemberData(nameof(Additions))]
+		public void AnAdditionInAForm(string fixture, string part)
+		{
+			AssertPart(fixture, part, Pinned, Cases, addition => Add(fixture, addition, part == "used vehicle"));
+		}
+
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnImprovedSensorIsShownAtOnce(string fixture)
+		{
+			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			{
+				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treVehicles"));
+				Drone(form, character);
+				// The next step has a better Signal.
+				character.Vehicles.Last().Gear[0].Name = "Large Drone Sensor";
+				Label sensor = FormHost.ControlField<Label>(form, "lblVehicleSensor");
+				Assert.Equal("3 (Signal: 4)", sensor.Text);
+
+				Buy(form, AddMod, dialog => EquipmentForm.PickMod(dialog, "Improved Sensor Array", true));
+
+				Assert.Equal("3 (Signal: 4)", sensor.Text);
+				Group("treVehicles")(form, character);
+				KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().InternalId);
+				Assert.Equal("3 (Signal: 5)", sensor.Text);
+			}, AnswerPurchase);
+		}
+
+		private static string Add(string fixture, Addition addition, bool used)
+		{
+			addition.Tree = "treVehicles";
+			return AdditionProbe.Add(fixture, addition,
+				(dialog, button) => EquipmentForm.PickVehicle(dialog, addition.Category, addition.Item, false, button, () =>
+					{
+						FormHost.ControlField<CheckBox>(dialog, "chkUsedVehicle").Checked = used;
+						FormHost.ControlField<NumericUpDown>(dialog, "nudUsedVehicleDiscount").Value = 25;
+					})
+					|| PickMod(dialog, addition, button)
+					|| EquipmentForm.EnterNumber(dialog, Percent, button),
+				dialog => !addition.CancelsChoice && KarmaUndoTests.EnterText(dialog));
+		}
+
+		private static Action<Form, Character> Used(int slots)
+		{
+			return (form, character) =>
+			{
+				Drone(form, character);
+				character.Vehicles.Last().Mods.Add(new VehicleMod(character) { Name = "Probe", Slots = slots.ToString(), Cost = "0" });
+			};
+		}
+	}
+}

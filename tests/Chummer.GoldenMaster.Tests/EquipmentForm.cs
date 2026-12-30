@@ -71,14 +71,15 @@ namespace Chummer.GoldenMaster.Tests
 			return PickVehicle(dialog, "Drones: Medium", "Ford LEBD-1 (Medium)", true);
 		}
 
-		internal static bool PickVehicle(Form dialog, string category, string item, bool free)
+		internal static bool PickVehicle(Form dialog, string category, string item, bool free,
+			string button = "cmdOK_Click", Action then = null)
 		{
-			return FormHost.Confirm<frmSelectVehicle>(dialog, () => Pick(dialog, "lstVehicle", category, item, 0, free));
+			return FormHost.Confirm<frmSelectVehicle>(dialog, () => Pick(dialog, "lstVehicle", category, item, 0, free, then), button);
 		}
 
-		internal static bool EnterNumber(Form dialog, int number)
+		internal static bool EnterNumber(Form dialog, int number, string button = "cmdOK_Click")
 		{
-			return FormHost.Confirm<frmSelectNumber>(dialog, () => ((frmSelectNumber)dialog).SelectedValue = number);
+			return FormHost.Confirm<frmSelectNumber>(dialog, () => ((frmSelectNumber)dialog).SelectedValue = number, button);
 		}
 
 		// Left, the side the dialog starts with.

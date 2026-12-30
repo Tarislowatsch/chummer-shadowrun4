@@ -28,12 +28,56 @@ namespace Chummer.GoldenMaster.Tests
 			internal Action<Form, Character> Holder;
 			// One per dialog: a further one is left open and reported.
 			internal string[] Buttons = { "cmdOK_Click" };
+			internal bool Enforced = true;
+			// 0 stays as the dialog set it.
+			internal int Rating;
+			internal bool CancelsChoice;
+			// Null leaves the message boxes to the host, which answers no.
+			internal int[] MessageButtons;
+		}
+
+		internal static readonly Action<Addition> Poor = addition => addition.Nuyen = 0;
+		internal static readonly Action<Addition> Twice = addition => addition.Buttons = AddTwo;
+		internal static readonly Action<Addition> Cancelled = addition => addition.Buttons = CancelThenAccept;
+
+		internal static Addition Part(string handler, string item, Action<Form, Character> holder)
+		{
+			return new Addition { Handler = handler, Item = item, Holder = holder };
+		}
+
+		internal static Addition With(Addition addition, Action<Addition> change)
+		{
+			change(addition);
+			return addition;
+		}
+
+		// The cases whose name starts with the part, up to a comma.
+		internal static void AssertPart(string fixture, string part, IReadOnlyDictionary<string, string> pinned,
+			IReadOnlyDictionary<string, Func<Addition>> cases, Func<Addition, string> add)
+		{
+			Func<string, bool> belongs = name => name.Split(',')[0] == part;
+			string prefix = Case(fixture);
+			Dictionary<string, string> actual = cases.Where(pair => belongs(pair.Key))
+				.ToDictionary(pair => Case(fixture, pair.Key), pair => add(pair.Value()));
+
+			PinnedLines.AssertEqual("additions", pinned.Where(pair => pair.Key.StartsWith(prefix) && belongs(pair.Key.Substring(prefix.Length)))
+				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+		}
+
+		// The mods of weapons and vehicles share a dialog.
+		internal static bool PickMod(Form dialog, Addition addition, string button)
+		{
+			return EquipmentForm.PickMod(dialog, addition.Item, false, button, () =>
+			{
+				if (addition.Rating > 0)
+					FormHost.ControlField<NumericUpDown>(dialog, "nudRating").Value = addition.Rating;
+			});
 		}
 
 		// - pick answers the dialog of the item with the given button
 		// - what the click changes, the selected node, and what the user was told
 		internal static string Add(string fixture, Addition addition, Func<Form, string, bool> pick, Func<Form, bool> other,
-			Action<Character> prepare)
+			Action<Character> prepare = null)
 		{
 			string added = null;
 			int asked = 0;
@@ -55,7 +99,7 @@ namespace Chummer.GoldenMaster.Tests
 				}
 			}, dialog => setUp != null ? setUp(dialog) || EquipmentForm.AcceptSide(dialog)
 				: asked < addition.Buttons.Length && pick(dialog, addition.Buttons[asked]) && ++asked > 0
-				|| other(dialog), prepare);
+				|| other(dialog), prepare ?? (character => character.Options.EnforceCapacity = addition.Enforced), addition.MessageButtons);
 			return added + Told(result);
 		}
 
@@ -86,6 +130,11 @@ namespace Chummer.GoldenMaster.Tests
 			};
 		}
 
+		internal static Action<Form, Character> Nothing(string tree)
+		{
+			return (form, character) => FormHost.ControlField<TreeView>(form, tree).SelectedNode = null;
+		}
+
 		internal static void Drone(Form form, Character character)
 		{
 			Buy(form, "cmdAddVehicle_Click", EquipmentForm.PickDrone);
@@ -113,14 +162,16 @@ namespace Chummer.GoldenMaster.Tests
 
 			string[] after = Contents(character);
 			return string.Join(", ", after.Except(before)
-					.Concat(before.Except(after).Where(line => line.StartsWith("bonus ")).Select(line => "lost " + line)))
+					.Concat(before.Except(after).Where(line => line.StartsWith("bonus ") || line.StartsWith("vehicle mod "))
+						.Select(line => "lost " + line)))
 				+ (FormHost.IsDirty(form) ? "; dirty" : "; clean");
 		}
 
-		// The dialogs the test did not answer itself.
+		// - the dialogs the test did not answer itself
+		// - without the question before a deletion: its buttons follow the Windows language
 		internal static string Told(FormHost.Result result)
 		{
-			string told = string.Join(", ", result.DialogTexts.Where(text => !text.EndsWith("-> answered")));
+			string told = string.Join(", ", result.DialogTexts.Where(text => !text.EndsWith("-> answered") && !text.StartsWith("'Delete Item'")));
 			return told == "" ? "" : "; " + told;
 		}
 
@@ -134,6 +185,10 @@ namespace Chummer.GoldenMaster.Tests
 				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Mods)
 					.SelectMany(mod => Implants(mod.Cyberware, " in " + mod.Name)))
 				.Concat(character.Weapons.Select(weapon => "weapon " + weapon.Name))
+				.Concat(character.Vehicles.Select(vehicle => "vehicle " + vehicle.Name + " (" + vehicle.Avail + ", cost " + vehicle.Cost + ")"))
+				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Mods.Select(mod => "vehicle mod " + mod.Name + " " + mod.Rating
+					+ (mod.Extra == "" ? "" : " (" + mod.Extra + ")") + " on " + vehicle.Name + ", cost " + mod.Cost)))
+				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Gear).Select(gear => "vehicle gear " + gear.Name))
 				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Weapons)
 					.Select(weapon => "vehicle weapon " + weapon.Name + (weapon.VehicleMounted ? " mounted" : "")))
 				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Mods).SelectMany(mod => mod.Weapons.Select(weapon =>
