@@ -119,8 +119,9 @@ namespace Chummer.GoldenMaster.Tests
 				"creation | helmet with gear, no Nuyen",
 				"Military Helmet (Rating 4), gear Camera, gear Flare Compensation, gear Image Link, gear "
 				+ "Smartlink, gear Custom Commlink, gear Firewall 4, gear Response 4, gear Signal 4, gear "
-				+ "System 4, gear Encrypt, bonus Gear Smartlink, bonus ArmorEncumbrance Attribute AGI -1, "
-				+ "bonus ArmorEncumbrance Attribute REA -1; dirty"
+				+ "System 4, gear Encrypt, plugin of Encrypt Copy Protection, plugin of Encrypt "
+				+ "Registration, bonus Gear Smartlink, bonus ArmorEncumbrance Attribute AGI -1, bonus "
+				+ "ArmorEncumbrance Attribute REA -1; dirty"
 			},
 			{ "creation | mod", "mod Strength Upgrade, bonus ArmorMod Attribute STR 1; dirty" },
 			{

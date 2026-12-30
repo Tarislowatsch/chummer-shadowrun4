@@ -32,6 +32,8 @@ namespace Chummer.GoldenMaster.Tests
 			// 0 stays as the dialog set it.
 			internal int Rating;
 			internal bool CancelsChoice;
+			// What else to set in the dialog, once the item is selected.
+			internal Action<Form> Set;
 			// Null leaves the message boxes to the host, which answers no.
 			internal int[] MessageButtons;
 		}
@@ -180,7 +182,10 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			return character.Armor.Select(armor => armor.Name)
 				.Concat(character.Armor.SelectMany(armor => armor.ArmorMods).Select(mod => "mod " + mod.Name))
-				.Concat(character.Armor.SelectMany(armor => armor.Gear).Select(gear => "gear " + gear.Name))
+				.Concat(GearIn("gear ", character.Armor.SelectMany(armor => armor.Gear)))
+				.Concat(GearIn("carried gear ", character.Gear))
+				.Concat(character.Cyberware.SelectMany(implant => implant.Children.Prepend(implant))
+					.SelectMany(implant => GearIn(implant.Name + " gear ", implant.Gear)))
 				.Concat(Implants(character.Cyberware, ""))
 				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Mods)
 					.SelectMany(mod => Implants(mod.Cyberware, " in " + mod.Name)))
@@ -188,7 +193,7 @@ namespace Chummer.GoldenMaster.Tests
 				.Concat(character.Vehicles.Select(vehicle => "vehicle " + vehicle.Name + " (" + vehicle.Avail + ", cost " + vehicle.Cost + ")"))
 				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Mods.Select(mod => "vehicle mod " + mod.Name + " " + mod.Rating
 					+ (mod.Extra == "" ? "" : " (" + mod.Extra + ")") + " on " + vehicle.Name + ", cost " + mod.Cost)))
-				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Gear).Select(gear => "vehicle gear " + gear.Name))
+				.Concat(GearIn("vehicle gear ", character.Vehicles.SelectMany(vehicle => vehicle.Gear)))
 				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Weapons)
 					.Select(weapon => "vehicle weapon " + weapon.Name + (weapon.VehicleMounted ? " mounted" : "")))
 				.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Mods).SelectMany(mod => mod.Weapons.Select(weapon =>
@@ -208,12 +213,20 @@ namespace Chummer.GoldenMaster.Tests
 			Func<Weapon, string> on = parent => " on " + (parent == weapon ? weapon.Name : "nothing");
 			return weapon.WeaponAccessories.Where(part => !part.IncludedInWeapon)
 					.Select(part => "accessory " + part.Name + " at " + part.Mount + on(part.Parent))
+				.Concat(weapon.WeaponAccessories.SelectMany(part => GearIn(part.Name + " gear ", part.Gear)))
 				.Concat(weapon.WeaponMods.Where(part => !part.IncludedInWeapon)
 					.Select(part => "mod " + part.Name + " " + part.Rating + on(part.Parent)))
 				.Concat(weapon.UnderbarrelWeapons.Where(part => !part.IncludedInWeapon)
 					.Select(part => "underbarrel " + part.Name + (part.IsUnderbarrelWeapon ? "" : " as a weapon")
 						+ (part.VehicleMounted ? " mounted" : "") + on(weapon)))
 				.Concat(weapon.UnderbarrelWeapons.SelectMany(BoughtParts));
+		}
+
+		private static IEnumerable<string> GearIn(string place, IEnumerable<Gear> list, Gear holder = null)
+		{
+			return list.SelectMany(gear => GearIn("plugin of " + gear.Name + " ", gear.Children, gear)
+				.Prepend(place + gear.Name + (gear.Extra == "" ? "" : " (" + gear.Extra + ")") + (gear.Quantity == 1 ? "" : " x" + gear.Quantity)
+					+ (gear.Parent == holder ? "" : " with another parent") + (gear is Commlink commlink && commlink.IsActive ? " active" : "")));
 		}
 
 		private static IEnumerable<string> Implants(IEnumerable<Cyberware> implants, string place)

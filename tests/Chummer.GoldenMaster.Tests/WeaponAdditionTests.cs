@@ -888,7 +888,7 @@ namespace Chummer.GoldenMaster.Tests
 			return EquipmentForm.PickWeapon(dialog, "Heavy Pistols", "Ares Predator IV", true);
 		}
 
-		private static Action<Form, Character> Pistol(Action<Weapon> change = null)
+		internal static Action<Form, Character> Pistol(Action<Weapon> change = null)
 		{
 			return (form, character) =>
 			{
