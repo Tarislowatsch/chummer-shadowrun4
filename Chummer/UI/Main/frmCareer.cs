@@ -10207,9 +10207,7 @@ namespace Chummer
 			TreeNode objNode = treWeapons.SelectedNode;
 			_objFunctions.RemoveNodes(lstWeaponIds, treWeapons);
 			objNode.Remove();
-			TreeNode objMountNode = _objFunctions.FindNode(objMount.InternalId, treVehicles);
-			_objFunctions.CreateWeaponTreeNode(objWeapon, objMountNode, _objVehicleTree.WeaponMenus).Expand();
-			objMountNode.Expand();
+			_objFunctions.CreateWeaponTreeNode(objWeapon, _objFunctions.FindNode(objMount.InternalId, treVehicles), _objVehicleTree.WeaponMenus).Expand();
 			ShowWeaponChange();
 		}
 

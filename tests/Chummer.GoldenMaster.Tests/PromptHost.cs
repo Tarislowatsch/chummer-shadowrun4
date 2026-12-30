@@ -44,6 +44,11 @@ namespace Chummer.GoldenMaster.Tests
 			return (dialog.Opacity == 0 ? "hidden " : "") + dialog.GetType().Name;
 		}
 
+		internal static bool CanCancel(Form dialog)
+		{
+			return FormHost.ControlField<Button>(dialog, "cmdCancel").Enabled || dialog.ControlBox;
+		}
+
 		internal static string Question(Form dialog)
 		{
 			Control description = dialog.Controls.Find("lblDescription", true).SingleOrDefault();

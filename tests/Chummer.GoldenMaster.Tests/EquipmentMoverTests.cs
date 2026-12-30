@@ -10,12 +10,14 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		private readonly Character character = new Character();
 		private readonly ImprovementManager improvements;
+		private readonly EquipmentRemover remover;
 		private readonly EquipmentMover mover;
 
 		public EquipmentMoverTests()
 		{
 			improvements = new ImprovementManager(character);
-			mover = new EquipmentMover(character, improvements, new EquipmentRemover(character, improvements));
+			remover = new EquipmentRemover(character, improvements);
+			mover = new EquipmentMover(character, improvements, remover);
 		}
 
 		// Saves from before the fix hold split stacks that share a weapon.
@@ -44,6 +46,42 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Empty(removal.WeaponIds);
 			AssertComplete(Assert.Single(character.Gear));
+		}
+
+		// Deleting hands nothing over, unlike using up.
+		[Fact]
+		public void ADeletedCopyLeavesTheOriginalItsWeaponsAndBonuses()
+		{
+			Gear kit = Bought(2, character.Gear, character.Weapons);
+
+			remover.RemoveGear(mover.Split(kit, 1).InternalId);
+
+			AssertComplete(kit);
+		}
+
+		[Fact]
+		public void TheStackMergedIntoComesFirst()
+		{
+			Gear kit = Bought(3, character.Gear, character.Weapons);
+			mover.Split(kit, 1);
+			Gear chosen = mover.Split(kit, 1);
+
+			mover.Merge(kit, chosen, 1);
+
+			AssertComplete(chosen);
+		}
+
+		[Fact]
+		public void EquippedAgainGearGivesItsBonusesAgain()
+		{
+			Gear kit = Bought(1, character.Gear, character.Weapons);
+			MainController controller = new MainController(character);
+
+			controller.ChangeGearEquippedStatus(kit, false);
+			Assert.Empty(character.Improvements);
+			controller.ChangeGearEquippedStatus(kit, true);
+
+			AssertComplete(kit);
 		}
 
 		[Fact]
@@ -103,15 +141,18 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// As in a save from before the fix.
-		[Fact]
-		public void AWeaponThatIsStillInAnotherVehicleIsNotReportedAsGone()
+		[Theory]
+		[InlineData(true)]
+		[InlineData(false)]
+		public void AWeaponThatIsStillElsewhereIsNotReportedAsGone(bool carried)
 		{
 			Vehicle first = NewVan();
-			Gear kit = Bought(1, first.Gear, first.Weapons), copy = Bought(1, NewVan().Gear, null);
+			Gear kit = carried ? Bought(1, character.Gear, character.Weapons) : Bought(1, first.Gear, first.Weapons);
+			Gear copy = Bought(1, NewVan().Gear, null);
 			copy.WeaponID = kit.WeaponID;
 
 			Assert.Empty(mover.ReduceInVehicle(copy).WeaponIds);
-			Assert.Equal(2, mover.ReduceInVehicle(kit).WeaponIds.Count);
+			Assert.Equal(2, (carried ? mover.Reduce(kit) : mover.ReduceInVehicle(kit)).WeaponIds.Count);
 		}
 
 		[Fact]
@@ -134,7 +175,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(false, true, 0)]
 		public void MountingAndDismountingAWeaponRepeatsNoBonus(bool equipped, bool pluginEquipped, int bonuses)
 		{
-			Weapon rifle = new Weapon(character) { Name = "rifle" };
+			Weapon rifle = new Weapon(character) { Name = "rifle", Location = "shelf" };
 			character.Weapons.Add(rifle);
 			WeaponAccessory scope = new WeaponAccessory(character) { Name = "scope", Parent = rifle };
 			rifle.WeaponAccessories.Add(scope);
@@ -147,6 +188,7 @@ namespace Chummer.GoldenMaster.Tests
 			for (int i = 0; i < 2; i++)
 			{
 				mover.MoveToVehicle(rifle, mount);
+				Assert.Equal("", rifle.Location);
 				Assert.Empty(character.Improvements);
 				Assert.Equal(RemovalRefusal.None, mover.MoveToInventory(rifle));
 			}

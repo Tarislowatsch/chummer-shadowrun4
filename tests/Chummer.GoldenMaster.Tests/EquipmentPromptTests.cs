@@ -92,7 +92,7 @@ namespace Chummer.GoldenMaster.Tests
 			Func<Form, NumericUpDown> number = dialog => FormHost.ControlField<NumericUpDown>(dialog, "nudNumber");
 			Action<Form> choose = dialog => number(dialog).Value = number(dialog).Minimum + 7;
 			return Asked(kind.Record, dialog => Question(dialog) + " " + number(dialog).Minimum + " to " + number(dialog).Maximum
-				+ (FormHost.ControlField<Button>(dialog, "cmdCancel").Enabled || dialog.ControlBox ? ", can be cancelled" : ""),
+				+ (CanCancel(dialog) ? ", can be cancelled" : ""),
 				answered ? choose : null, () => Convert.ToString(kind.Create(node)));
 		}
 

@@ -206,6 +206,11 @@ namespace Chummer.GoldenMaster.Tests
 				"unload weapon from a mount",
 				"mounted: rifle (mounted) -> weapons: rifle; bonus: chip of rifle, chip of under; dirty"
 			},
+			{
+				"unload weapon beside another",
+				"mounted: rifle (mounted), other (mounted) -> weapons: rifle; mounted: other (mounted); bonus: chip of rifle, "
+				+ "chip of under; dirty"
+			},
 			{ "unload weapon from the vehicle", "van weapons: rifle (mounted) -> van weapons: rifle (mounted); clean" },
 			{ "unload underbarrel weapon", "mounted: rifle (mounted) -> mounted: rifle (mounted); clean" },
 			{ "messages | cmdGearSplitQty_Click", "; 'Cannot Split Gear' [OK] [You cannot split a single item.] -> OK" },
@@ -288,6 +293,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mount weapon, no vehicle chosen", Case(Mount, -1, scene => scene.Armed(scene.Character.Weapons)) },
 			{ "mount weapon, no mount chosen", Case(Mount, -2, scene => scene.Armed(scene.Character.Weapons)) },
 			{ "unload weapon from a mount", Case(Unload, 0, scene => scene.Armed(scene.Van.Mods[1].Weapons)) },
+			{ "unload weapon beside another", Case(Unload, 0, scene => scene.Beside(scene.Armed(scene.Van.Mods[1].Weapons), scene.Van.Mods[1].Weapons)) },
 			{ "unload weapon from the vehicle", Case(Unload, 0, scene => scene.Armed(scene.Van.Weapons)) },
 			{ "unload underbarrel weapon", Case(Unload, 0, scene => scene.Armed(scene.Van.Mods[1].Weapons).UnderbarrelWeapons[0]) },
 		};
@@ -325,7 +331,7 @@ namespace Chummer.GoldenMaster.Tests
 					KarmaUndoTests.Pick(form, tree, current.SelectedId);
 					FormHost.SetClean(form);
 					FormHost.Click(form, handler);
-					actual.Add(name, before + " -> " + current.Asked + current.Describe(form) + (FormHost.IsDirty(form) ? "; dirty" : "; clean"));
+					actual.Add(name, before + " -> " + current.Asked + current.Describe(form) + current.FoldedAway(form) + (FormHost.IsDirty(form) ? "; dirty" : "; clean"));
 				}
 			}, dialog => current.Answer(dialog), character =>
 			{
@@ -553,12 +559,20 @@ namespace Chummer.GoldenMaster.Tests
 				return rifle;
 			}
 
+			// The form selects the other one next, with the same boxes checked.
+			internal Weapon Beside(Weapon weapon, List<Weapon> holder)
+			{
+				AddWeapon("other", holder).VehicleMounted = true;
+				return weapon;
+			}
+
 			internal bool Answer(Form dialog)
 			{
 				if (dialog is frmSelectNumber)
 				{
 					NumericUpDown range = FormHost.ControlField<NumericUpDown>(dialog, "nudNumber");
-					Asked += PromptHost.Question(dialog) + " " + range.Minimum + " to " + range.Maximum + "; ";
+					Asked += PromptHost.Question(dialog) + " " + range.Minimum + " to " + range.Maximum
+						+ (PromptHost.CanCancel(dialog) ? "" : ", cannot be cancelled") + "; ";
 					return EquipmentForm.EnterNumber(dialog, Math.Max(number, 1), number == 0 ? "cmdCancel_Click" : "cmdOK_Click");
 				}
 				if (!(dialog is frmSelectItem))
@@ -655,13 +669,30 @@ namespace Chummer.GoldenMaster.Tests
 				foreach (TreeNode focus in Shown(form, "treFoci").Where(node => node.Text.Contains(prefix)
 					&& !there.Contains(Convert.ToString(node.Tag))))
 					yield return "focus " + Short(focus.Text);
-				string[] weapons = Shown(form, "treWeapons").Select(node => Convert.ToString(node.Tag)).ToArray();
-				foreach (string id in labels.Keys.Where(id => labels[id].StartsWith("gun") || labels[id] == "rifle"))
-					if (weapons.Contains(id) != Character.Weapons.Any(weapon => weapon.InternalId == id))
-						yield return labels[id] + " in the weapon tree";
+				foreach (string tree in new[] { "treWeapons", "treVehicles" })
+				{
+					string[] nodes = Shown(form, tree).Select(node => Convert.ToString(node.Tag)).ToArray();
+					IEnumerable<Weapon> weapons = tree == "treWeapons" ? Character.Weapons : Van.Weapons.Concat(Van.Mods.SelectMany(mod => mod.Weapons));
+					foreach (string id in labels.Keys.Where(id => labels[id].StartsWith("gun") || labels[id] == "rifle"))
+						if (nodes.Contains(id) != weapons.Any(weapon => weapon.InternalId == id))
+							yield return labels[id] + " in " + tree;
+				}
+				foreach (string kind in new[] { "Gear", "Vehicle" })
+				{
+					string selected = Convert.ToString(FormHost.ControlField<TreeView>(form, EquipmentOutfit.TreeName(kind)).SelectedNode?.Tag);
+					string quantity = FormHost.ControlField<Label>(form, kind == "Gear" ? "lblGearQty" : "lblVehicleGearQty").Text;
+					foreach (Gear gear in Everything().Where(gear => gear.InternalId == selected && gear.Quantity.ToString() != quantity))
+						yield return "quantity " + quantity + " of " + Describe(gear);
+				}
 				foreach (TreeNode node in Shown(form, "treWeapons").Concat(Shown(form, "treVehicles")).Where(node => node.Text == prefix + "rifle"))
 					if (node.ContextMenuStrip != FormHost.ControlField<ContextMenuStrip>(form, node.TreeView.Name == "treWeapons" ? "cmsWeapon" : "cmsVehicleWeapon"))
 						yield return "rifle with the menu of another tree";
+			}
+
+			// Only after the click: at first the vehicles are closed.
+			internal string FoldedAway(Form form)
+			{
+				return Shown(form, "treVehicles").Any(node => node.Text == prefix + "rifle" && !node.Parent.IsExpanded) ? "; rifle folded away" : "";
 			}
 
 			private static IEnumerable<TreeNode> Shown(Form form, string tree)
