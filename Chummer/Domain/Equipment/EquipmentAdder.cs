@@ -322,16 +322,18 @@ namespace Chummer
 			VehicleMod objMod = NewVehicleMod(strName, intRating);
 			if (objMod.Name.StartsWith("Armor"))
 				objMod.Rating = Math.Min(objMod.Rating, objVehicle.MaxArmor);
+			if (objMod.Bonus?["selecttext"] != null)
+			{
+				if (!SelectionPrompt.Default.TryPickText(LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", objMod.DisplayNameShort), "", out string strText))
+					return new EquipmentAddition<VehicleMod>(AdditionRefusal.ChoiceCancelled);
+				objMod.Extra = strText;
+			}
 
 			EquipmentAddition<VehicleMod> objAddition = AddPart(objMod, objVehicle.Mods, () => objVehicle.TotalCost, objMod.TotalAvail, intMarkup, blnFree,
 				LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleMod") + " " + objMod.DisplayNameShort, NuyenExpenseType.AddVehicleMod, () => objVehicle.Slots < objVehicle.SlotsUsed);
 			if (objAddition.Refusal != AdditionRefusal.None)
 				return objAddition;
 
-			// Without an answer the mod stays, just without a text.
-			if (objMod.Bonus?["selecttext"] != null
-				&& SelectionPrompt.Default.TryPickText(LanguageManager.Instance.GetString("String_Improvement_SelectText").Replace("{0}", objMod.DisplayNameShort), "", out string strText))
-				objMod.Extra = strText;
 			if (objMod.Bonus?["improvesensor"] != null)
 				objAddition.ChangedSensor = VehicleSensor.Improve(objVehicle, _objCharacter);
 			return objAddition;

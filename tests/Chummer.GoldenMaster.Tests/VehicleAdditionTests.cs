@@ -87,9 +87,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | mod, text cancelled",
-				"vehicle mod Extreme Environment Mod 0 on Ford LEBD-1 (Medium), cost 2000, Nuyen "
-				+ "998000, entries 1; dirty; on Ford LEBD-1 (Medium); 'Select a Value' [Cancel] [Enter "
-				+ "a value for Extreme Environment Mod.] [OK] -> WM_CLOSE"
+				"; clean; on Ford LEBD-1 (Medium); 'Select a Value' [Cancel] [Enter a value for "
+				+ "Extreme Environment Mod.] [OK] -> WM_CLOSE"
 			},
 			{
 				"career | mod, weapon selected",
@@ -224,9 +223,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | mod, text cancelled",
-				"vehicle mod Extreme Environment Mod 0 on Ford LEBD-1 (Medium), cost 2000; dirty; on "
-				+ "Ford LEBD-1 (Medium); 'Select a Value' [Cancel] [Enter a value for Extreme "
-				+ "Environment Mod.] [OK] -> WM_CLOSE"
+				"; clean; on Ford LEBD-1 (Medium); 'Select a Value' [Cancel] [Enter a value for "
+				+ "Extreme Environment Mod.] [OK] -> WM_CLOSE"
 			},
 			{
 				"creation | mod, weapon selected",
