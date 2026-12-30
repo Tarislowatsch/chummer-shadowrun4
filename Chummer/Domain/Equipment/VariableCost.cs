@@ -68,7 +68,7 @@ namespace Chummer
 				return false;
 
 			SelectionPrompt.Default.TryPickNumber(
-				LanguageManager.Instance.GetString("String_SelectVariableCost").Replace("{0}", strName), Minimum, Maximum, out intCost);
+				LanguageManager.Instance.GetString("String_SelectVariableCost").Replace("{0}", strName), Minimum, Maximum, false, out intCost);
 			return true;
 		}
 	}

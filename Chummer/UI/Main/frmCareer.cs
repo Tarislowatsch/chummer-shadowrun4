@@ -5342,23 +5342,12 @@ namespace Chummer
 				_objFunctions.CreateGearTreeNode(objMove.Item, objHolderNode, cmsMenu);
 		}
 
-		// 0 if the user cancels.
-		private int PickQuantity(int intMaximum, string strDescription)
+		// A single item moves without a question. False if the user cancels.
+		private static bool TryPickQuantityToMove(Gear objGear, out int intQuantity)
 		{
-			frmSelectNumber frmPickNumber = new frmSelectNumber
-			{
-				Minimum = 1,
-				Maximum = intMaximum,
-				Description = strDescription,
-			};
-			frmPickNumber.ShowDialog(this);
-			return frmPickNumber.DialogResult == DialogResult.Cancel ? 0 : frmPickNumber.SelectedValue;
-		}
-
-		// A single item moves without a question.
-		private int PickQuantityToMove(Gear objGear)
-		{
-			return objGear.Quantity == 1 ? 1 : PickQuantity(objGear.Quantity, LanguageManager.Instance.GetString("String_MoveGear"));
+			intQuantity = 1;
+			return objGear.Quantity == 1
+				|| SelectionPrompt.Default.TryPickNumber(LanguageManager.Instance.GetString("String_MoveGear"), 1, objGear.Quantity, true, out intQuantity);
 		}
 
 		// Null if the user cancels.
@@ -5398,8 +5387,7 @@ namespace Chummer
 				return;
 			}
 
-			int intQuantity = PickQuantity(objSelectedGear.Quantity - 1, LanguageManager.Instance.GetString("String_SplitGear"));
-			if (intQuantity == 0)
+			if (!SelectionPrompt.Default.TryPickNumber(LanguageManager.Instance.GetString("String_SplitGear"), 1, objSelectedGear.Quantity - 1, true, out int intQuantity))
 				return;
 
 			Gear objGear = _objMover.Split(objSelectedGear, intQuantity);
@@ -5423,8 +5411,7 @@ namespace Chummer
 			if (frmPickItem.DialogResult == DialogResult.Cancel)
 				return;
 
-			int intQuantity = PickQuantity(objGear.Quantity, LanguageManager.Instance.GetString("String_MergeGear"));
-			if (intQuantity == 0)
+			if (!SelectionPrompt.Default.TryPickNumber(LanguageManager.Instance.GetString("String_MergeGear"), 1, objGear.Quantity, true, out int intQuantity))
 				return;
 
 			Gear objStack = lstStacks.Single(objOther => objOther.InternalId == frmPickItem.SelectedItem);
@@ -5440,8 +5427,7 @@ namespace Chummer
 				return;
 
 			Gear objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-			int intQuantity = PickQuantityToMove(objGear);
-			if (intQuantity == 0)
+			if (!TryPickQuantityToMove(objGear, out int intQuantity))
 				return;
 
 			GearMove objMove = _objMover.MoveToVehicle(objGear, objVehicle, intQuantity);
@@ -5469,8 +5455,7 @@ namespace Chummer
 			if (objGear == null)
 				return;
 
-			int intQuantity = PickQuantityToMove(objGear);
-			if (intQuantity == 0)
+			if (!TryPickQuantityToMove(objGear, out int intQuantity))
 				return;
 
 			GearMove objMove = _objMover.MoveToInventory(objGear, intQuantity);

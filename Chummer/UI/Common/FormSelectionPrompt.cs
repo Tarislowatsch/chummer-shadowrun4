@@ -107,13 +107,13 @@ namespace Chummer
 			}, out objMentor);
 		}
 
-		public bool TryPickNumber(string strDescription, int intMinimum, int intMaximum, out int intNumber)
+		public bool TryPickNumber(string strDescription, int intMinimum, int intMaximum, bool blnMayCancel, out int intNumber)
 		{
 			frmSelectNumber frmPickNumber = new frmSelectNumber();
 			frmPickNumber.Description = strDescription;
 			frmPickNumber.Minimum = intMinimum;
 			frmPickNumber.Maximum = intMaximum;
-			frmPickNumber.AllowCancel = false;
+			frmPickNumber.AllowCancel = blnMayCancel;
 			return TryShow(frmPickNumber, false, () => frmPickNumber.SelectedValue, out intNumber);
 		}
 
