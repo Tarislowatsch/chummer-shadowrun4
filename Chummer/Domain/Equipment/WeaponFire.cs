@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Chummer
 {
@@ -26,11 +27,11 @@ namespace Chummer
 		private const int LongBurstRounds = 6;
 
 		/// <summary>
-		/// Whether the Weapon is loaded with rounds.
+		/// Whether the Weapon is loaded with rounds: a grenade is not.
 		/// </summary>
 		public static bool UsesRounds(Weapon objWeapon)
 		{
-			return objWeapon.WeaponType == "Ranged" || objWeapon.Ammo != "0";
+			return WeaponLoader.SizesFor(objWeapon, null).Any(intRounds => intRounds > 0);
 		}
 
 		/// <summary>

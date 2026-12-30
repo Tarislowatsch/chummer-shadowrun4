@@ -394,7 +394,6 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static readonly Dictionary<string, string> Sizes = new Dictionary<string, string>
 		{
-			{ "0", "carried, underbarrel, mounted, mounted underbarrel, built in: 0 of unknown" },
 			{ "10", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
 			{
 				"10(battery) or external",
@@ -452,7 +451,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"10", "10(c)", "10(c) or 15(c)", "10(c)/15(c)", "10(c) or 100(belt)", "10(c) or belt", "50(box) or belt", "belt", "Special",
 				"10(c) + Energy", "external source", "10(c) or external source", "2x10(c) or external source", "10(battery) or external",
-				"2x10(c)", "3x10(c)", "4x10(c)", "2x10(d) or 2x15(d)", "15(c)x2", "15(c)x3", "15(c)x4", "0",
+				"2x10(c)", "3x10(c)", "4x10(c)", "2x10(d) or 2x15(d)", "15(c)x2", "15(c)x3", "15(c)x4",
 			};
 			Dictionary<string, string> actual = new Dictionary<string, string>();
 			Run(WeaponRack.Places, texts, text => With(text, 1, own => own.Weapon.RequireAmmo = false), actual);

@@ -125,7 +125,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				FormHost.Click(form, "cmdAddGear_Click");
 				KarmaPurchaseTests.OpenAndPick(form, "treWeapons", character.Weapons.Last().InternalId);
-				Assert.True(FormHost.ControlField<Button>(form, "cmdWeaponBuyAmmo").Enabled);
+				// The button is off, a custom weapon of the category still gets here.
+				Assert.False(FormHost.ControlField<Button>(form, "cmdWeaponBuyAmmo").Enabled);
 
 				FormHost.Click(form, "cmdWeaponBuyAmmo_Click");
 

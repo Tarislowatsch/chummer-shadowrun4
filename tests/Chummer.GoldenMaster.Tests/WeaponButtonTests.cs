@@ -51,11 +51,7 @@ namespace Chummer.GoldenMaster.Tests
 				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
 				+ "0; Slot 1 Empty -> 1"
 			},
-			{
-				"no rounds",
-				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
-				+ "0; Slot 1 Empty -> 1"
-			},
+			{ "no rounds", "carried, underbarrel, mounted, mounted underbarrel, built in: nothing" },
 			{
 				"no rounds, but a clip for them",
 				"carried, underbarrel, mounted, mounted underbarrel, built in: Fire+Reload (Single Shot (1 bullet)) "
