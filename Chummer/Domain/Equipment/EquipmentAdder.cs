@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Xml;
 
 namespace Chummer
@@ -75,6 +76,188 @@ namespace Chummer
 			}
 
 			return Added(objMod, lstWeapons);
+		}
+
+		/// <summary>
+		/// Add a Weapon.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="intMarkup">Markup in percent.</param>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		public EquipmentAddition<Weapon> AddWeapon(string strName, int intMarkup, bool blnFree)
+		{
+			return AddWeapon(NewWeapon(strName, false), _objCharacter.Weapons, intMarkup, blnFree);
+		}
+
+		/// <summary>
+		/// Why a Vehicle Mod takes no Weapon, None if it does.
+		/// </summary>
+		public AdditionRefusal RefusalForWeapon(VehicleMod objMod)
+		{
+			return objMod.AllowWeapons ? AdditionRefusal.None : AdditionRefusal.NoWeaponMount;
+		}
+
+		/// <summary>
+		/// Add a Weapon to a mod of a Vehicle.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="intMarkup">Markup in percent.</param>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		public EquipmentAddition<Weapon> AddVehicleWeapon(string strName, int intMarkup, bool blnFree, VehicleMod objMod)
+		{
+			AdditionRefusal enmRefusal = RefusalForWeapon(objMod);
+			return enmRefusal == AdditionRefusal.None
+				? AddWeapon(NewWeapon(strName, true), objMod.Weapons, intMarkup, blnFree)
+				: new EquipmentAddition<Weapon>(enmRefusal);
+		}
+
+		/// <summary>
+		/// Why a Weapon takes no Underbarrel Weapon, None if it does.
+		/// </summary>
+		/// <param name="blnOnVehicle">Whether a Vehicle carries the Weapon.</param>
+		public AdditionRefusal RefusalForUnderbarrel(Weapon objHolder, bool blnOnVehicle)
+		{
+			return !blnOnVehicle && objHolder.IsCyberweapon ? AdditionRefusal.NoUnderbarrelOnCyberweapon : AdditionRefusal.None;
+		}
+
+		/// <summary>
+		/// Add an Underbarrel Weapon to a Weapon.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="intMarkup">Markup in percent.</param>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		/// <param name="blnOnVehicle">Whether a Vehicle carries the Weapon.</param>
+		public EquipmentAddition<Weapon> AddUnderbarrelWeapon(string strName, int intMarkup, bool blnFree, Weapon objHolder, bool blnOnVehicle)
+		{
+			AdditionRefusal enmRefusal = RefusalForUnderbarrel(objHolder, blnOnVehicle);
+			if (enmRefusal != AdditionRefusal.None)
+				return new EquipmentAddition<Weapon>(enmRefusal);
+
+			Weapon objWeapon = NewWeapon(strName, blnOnVehicle);
+			objWeapon.IsUnderbarrelWeapon = true;
+			return AddWeapon(objWeapon, objHolder.UnderbarrelWeapons, intMarkup, blnFree);
+		}
+
+		private Weapon NewWeapon(string strName, bool blnOnVehicle)
+		{
+			Weapon objWeapon = new Weapon(_objCharacter);
+			objWeapon.Create(CatalogLookup.Find("weapons.xml", "weapons/weapon", strName));
+			objWeapon.VehicleMounted = blnOnVehicle;
+			return objWeapon;
+		}
+
+		private EquipmentAddition<Weapon> AddWeapon(Weapon objWeapon, List<Weapon> lstWeapons, int intMarkup, bool blnFree)
+		{
+			string strReason = objWeapon.VehicleMounted
+				? LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeapon")
+				: LanguageManager.Instance.GetString("String_ExpensePurchaseWeapon");
+			if (!Pay(objWeapon.TotalCost, objWeapon.TotalAvail, intMarkup, blnFree, strReason + " " + objWeapon.DisplayNameShort,
+				objWeapon.VehicleMounted ? NuyenExpenseType.AddVehicleWeapon : NuyenExpenseType.AddWeapon, objWeapon))
+				return new EquipmentAddition<Weapon>(AdditionRefusal.NotEnoughNuyen);
+
+			lstWeapons.Add(objWeapon);
+			return new EquipmentAddition<Weapon>(objWeapon);
+		}
+
+		/// <summary>
+		/// Why a Weapon takes no Accessory, None if it does.
+		/// </summary>
+		/// <param name="blnOnVehicle">Whether a Vehicle carries the Weapon.</param>
+		public AdditionRefusal RefusalForAccessory(Weapon objHolder, bool blnOnVehicle)
+		{
+			if (!blnOnVehicle && objHolder.IsCyberweapon)
+				return AdditionRefusal.NoAccessoryOnCyberweapon;
+			return Convert.ToBoolean(DataOf(objHolder)?["allowaccessory"].InnerText) ? AdditionRefusal.None : AdditionRefusal.WeaponTakesNoAccessory;
+		}
+
+		/// <summary>
+		/// The mounts of a Weapon an Accessory can go on.
+		/// </summary>
+		/// <remarks>Only a Weapon on a Vehicle leaves out the used ones.</remarks>
+		/// <param name="blnOnVehicle">Whether a Vehicle carries the Weapon.</param>
+		public IEnumerable<string> AccessoryMounts(Weapon objHolder, bool blnOnVehicle)
+		{
+			return DataOf(objHolder).SelectNodes("accessorymounts/mount").Cast<XmlNode>().Select(objMount => objMount.InnerText)
+				.Where(strMount => !blnOnVehicle || objHolder.WeaponAccessories.All(objAccessory => objAccessory.Mount != strMount));
+		}
+
+		/// <summary>
+		/// Add an Accessory to a Weapon.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="strMount">Mount it takes up.</param>
+		/// <param name="intMarkup">Markup in percent.</param>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		/// <param name="blnOnVehicle">Whether a Vehicle carries the Weapon.</param>
+		public EquipmentAddition<WeaponAccessory> AddWeaponAccessory(string strName, string strMount, int intMarkup, bool blnFree, Weapon objHolder, bool blnOnVehicle)
+		{
+			AdditionRefusal enmRefusal = RefusalForAccessory(objHolder, blnOnVehicle);
+			if (enmRefusal != AdditionRefusal.None)
+				return new EquipmentAddition<WeaponAccessory>(enmRefusal);
+
+			WeaponAccessory objAccessory = new WeaponAccessory(_objCharacter);
+			objAccessory.Create(CatalogLookup.Find("weapons.xml", "accessories/accessory", strName), strMount);
+			objAccessory.Parent = objHolder;
+
+			string strReason = blnOnVehicle
+				? LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponAccessory")
+				: LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponAccessory");
+			return AddPart(objAccessory, objHolder.WeaponAccessories, objHolder, objAccessory.TotalAvail, intMarkup, blnFree, strReason + " " + objAccessory.DisplayNameShort,
+				blnOnVehicle ? NuyenExpenseType.AddVehicleWeaponAccessory : NuyenExpenseType.AddWeaponAccessory);
+		}
+
+		/// <summary>
+		/// Why a Weapon takes no Mod, None if it does.
+		/// </summary>
+		public AdditionRefusal RefusalForMod(Weapon objHolder)
+		{
+			XmlNode objXmlWeapon = DataOf(objHolder);
+			return objXmlWeapon == null || objXmlWeapon["allowmod"]?.InnerText == "false" ? AdditionRefusal.WeaponTakesNoMod : AdditionRefusal.None;
+		}
+
+		/// <summary>
+		/// Add a Mod to a Weapon.
+		/// </summary>
+		/// <param name="strName">Name in the data.</param>
+		/// <param name="intRating">Rating, 0 if it has none.</param>
+		/// <param name="intMarkup">Markup in percent.</param>
+		/// <param name="blnFree">Whether the character gets it without paying.</param>
+		/// <param name="blnOnVehicle">Whether a Vehicle carries the Weapon.</param>
+		public EquipmentAddition<WeaponMod> AddWeaponMod(string strName, int intRating, int intMarkup, bool blnFree, Weapon objHolder, bool blnOnVehicle)
+		{
+			AdditionRefusal enmRefusal = RefusalForMod(objHolder);
+			if (enmRefusal != AdditionRefusal.None)
+				return new EquipmentAddition<WeaponMod>(enmRefusal);
+
+			WeaponMod objMod = new WeaponMod(_objCharacter);
+			objMod.Create(CatalogLookup.Find("weapons.xml", "mods/mod", strName));
+			objMod.Rating = intRating;
+			objMod.Parent = objHolder;
+			if (EnforcesCapacity && objHolder.SlotsRemaining < objMod.Slots)
+				return new EquipmentAddition<WeaponMod>(AdditionRefusal.CapacityReached);
+
+			string strReason = blnOnVehicle
+				? LanguageManager.Instance.GetString("String_ExpensePurchaseVehicleWeaponMod")
+				: LanguageManager.Instance.GetString("String_ExpensePurchaseWeaponMod");
+			return AddPart(objMod, objHolder.WeaponMods, objHolder, objMod.TotalAvail, intMarkup, blnFree, strReason + " " + objMod.DisplayNameShort,
+				blnOnVehicle ? NuyenExpenseType.AddVehicleWeaponMod : NuyenExpenseType.AddWeaponMod);
+		}
+
+		// A part can change the price of the others: the character pays what the Weapon costs more.
+		private EquipmentAddition<T> AddPart<T>(T objPart, List<T> lstParts, Weapon objHolder, string strAvail, int intMarkup, bool blnFree, string strReason, NuyenExpenseType enmType) where T : CatalogEntity
+		{
+			int intOriginalCost = objHolder.TotalCost;
+			lstParts.Add(objPart);
+			if (Pay(objHolder.TotalCost - intOriginalCost, strAvail, intMarkup, blnFree, strReason, enmType, objPart))
+				return new EquipmentAddition<T>(objPart);
+
+			lstParts.Remove(objPart);
+			return new EquipmentAddition<T>(AdditionRefusal.NotEnoughNuyen);
+		}
+
+		private static XmlNode DataOf(Weapon objWeapon)
+		{
+			return CatalogLookup.Find("weapons.xml", "weapons/weapon", objWeapon.Name);
 		}
 
 		/// <summary>

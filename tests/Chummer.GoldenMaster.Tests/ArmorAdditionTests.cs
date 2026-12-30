@@ -24,6 +24,16 @@ namespace Chummer.GoldenMaster.Tests
 				+ "ArmorEncumbrance Attribute REA -3, bonus ArmorEncumbrance Attribute AGI -2, bonus "
 				+ "ArmorEncumbrance Attribute REA -2, Nuyen 985000, entries 1; dirty"
 			},
+			{
+				"career | armor, add more",
+				"Bunker Gear Helmet, Bunker Gear Helmet (2), mod Chemical Protection, mod Chemical "
+				+ "Protection (2), mod Fire Resistance, mod Fire Resistance (2), gear Thermographic, gear "
+				+ "Thermographic (2), gear Low Light, gear Low Light (2), gear Flare Compensation, gear "
+				+ "Flare Compensation (2), gear Gas Mask, gear Gas Mask (2), bonus ArmorEncumbrance "
+				+ "Attribute AGI -1, bonus ArmorEncumbrance Attribute AGI -1 (2), bonus ArmorEncumbrance "
+				+ "Attribute REA -1, bonus ArmorEncumbrance Attribute REA -1 (2), Nuyen 998500, entries 2; "
+				+ "dirty"
+			},
 			{ "career | armor, dialog cancelled", "; clean" },
 			{
 				"career | armor, no Nuyen",
@@ -87,6 +97,15 @@ namespace Chummer.GoldenMaster.Tests
 				+ "bonus ArmorMod ArmorEncumbrancePenalty, bonus ArmorEncumbrance Attribute AGI -3, bonus "
 				+ "ArmorEncumbrance Attribute REA -3, bonus ArmorEncumbrance Attribute AGI -2, bonus "
 				+ "ArmorEncumbrance Attribute REA -2; dirty"
+			},
+			{
+				"creation | armor, add more",
+				"Bunker Gear Helmet, Bunker Gear Helmet (2), mod Chemical Protection, mod Chemical "
+				+ "Protection (2), mod Fire Resistance, mod Fire Resistance (2), gear Thermographic, gear "
+				+ "Thermographic (2), gear Low Light, gear Low Light (2), gear Flare Compensation, gear "
+				+ "Flare Compensation (2), gear Gas Mask, gear Gas Mask (2), bonus ArmorEncumbrance "
+				+ "Attribute AGI -1, bonus ArmorEncumbrance Attribute AGI -1 (2), bonus ArmorEncumbrance "
+				+ "Attribute REA -1, bonus ArmorEncumbrance Attribute REA -1 (2); dirty"
 			},
 			{ "creation | armor, dialog cancelled", "; clean" },
 			{
@@ -165,6 +184,8 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>
 		{
 			{ "armor", new Case { Handler = AddArmor, Category = "Military Grade Armor", Item = "Red Samurai Armor", Nuyen = 1000000 } },
+			{ "armor, add more", new Case { Handler = AddArmor, Category = "Helmets and Shields", Item = "Bunker Gear Helmet",
+				Nuyen = 1000000, Buttons = AdditionProbe.AddTwo } },
 			{ "armor, no Nuyen", new Case { Handler = AddArmor, Category = "Military Grade Armor", Item = "Red Samurai Armor" } },
 			{ "helmet with gear, no Nuyen", new Case { Handler = AddArmor, Category = "Helmets and Shields",
 				Item = "Military Helmet (Rating 4)" } },

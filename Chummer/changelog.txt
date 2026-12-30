@@ -1,4 +1,14 @@
 Unreleased
+- in creation, closing the character after adding an accessory, a mod or an underbarrel weapon, or any weapon in a vehicle, asks whether to save; it was lost without a question
+- adding an accessory or a mod with a part of a weapon selected asks for the weapon; it crashed
+- in the vehicle list, adding an accessory, a mod or an underbarrel weapon with nothing selected asks for a weapon; it crashed
+- in career mode, adding an underbarrel weapon without a weapon selected asks for a weapon for it; the text spoke of an accessory
+- in career mode, adding an underbarrel weapon with a part of another underbarrel weapon selected adds it to the carried weapon; it crashed
+- adding an underbarrel weapon with gear in an accessory selected adds it to the weapon; nothing happened
+- in the vehicle list, adding an underbarrel weapon with a part of a weapon selected adds it to the weapon; it was refused
+- in the vehicle list, an underbarrel weapon no longer goes on another underbarrel weapon; selecting it crashed
+- in career mode, an underbarrel weapon that an older save holds on another one can be selected; it crashed
+- in creation, a new underbarrel weapon is selected at once, as in career mode
 - dragging a weapon location to another place no longer leaves it in the character twice, or removes a gear location of the same name
 - the mods of a weapon that comes with gear, such as the Monofilament Chainsaw, have their context menu at once; it was missing until the character was opened again
 - with custom data, the weapon of a quality that another quality brings along is added in creation as well, and in career mode when swapping qualities; it was lost

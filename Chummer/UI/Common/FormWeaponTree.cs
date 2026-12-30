@@ -17,6 +17,12 @@ namespace Chummer
 
 		public TreeNode Root => _treWeapons.Nodes[0];
 
+		public TreeNode SelectedNode
+		{
+			get => _treWeapons.SelectedNode;
+			set => _treWeapons.SelectedNode = value;
+		}
+
 		public WeaponMenus Menus { get; }
 	}
 }

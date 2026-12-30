@@ -40,7 +40,7 @@ namespace Chummer
 			Weapon objCarried = _objCharacter.Weapons.Find(objWeapon => objWeapon.InternalId == strId);
 			if (objCarried == null)
 				return RemovalRefusal.None;
-			if (objCarried.Category.StartsWith("Cyberware"))
+			if (objCarried.IsCyberweapon)
 				return RemovalRefusal.Cyberweapon;
 			if (objCarried.Category.StartsWith("Quality"))
 				return RemovalRefusal.QualityWeapon;
