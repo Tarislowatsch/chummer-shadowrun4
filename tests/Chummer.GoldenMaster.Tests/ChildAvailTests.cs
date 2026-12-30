@@ -83,7 +83,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			XmlNode node = XmlManager.Instance.Load("gear.xml").SelectSingleNode("/chummer/gears/gear[name = \"" + name + "\"]");
 			Gear gear = new Gear(character);
-			gear.Create(node, character, new TreeNode(), rating, new List<Weapon>(),
+			gear.Create(node, character, rating, new List<Weapon>(),
 				blnAddImprovements: false, blnCreateChildren: false);
 			return gear;
 		}

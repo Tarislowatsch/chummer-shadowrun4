@@ -9,11 +9,10 @@ namespace Chummer.GoldenMaster.Tests
 {
 	internal static class ProbeObjects
 	{
-		internal static Gear NewGear(Character character, XmlNode node, TreeNode treeNode = null, string forced = "")
+		internal static Gear NewGear(Character character, XmlNode node, string forced = "")
 		{
 			Gear gear = new Gear(character);
-			gear.Create(node, character, treeNode ?? new TreeNode(), 0,
-				new List<Weapon>(), forced);
+			gear.Create(node, character, 0, new List<Weapon>(), forced);
 			return gear;
 		}
 

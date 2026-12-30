@@ -302,6 +302,100 @@ namespace Chummer.GoldenMaster.Tests
 				"qualities.xml", "/chummer/qualities"), "qualities.xml", "/chummer/qualities");
 		}
 
+		// The programs bring plugins along: these get the menu and the text as well.
+		[Theory]
+		[InlineData(Creation)]
+		[InlineData(Career)]
+		public void AnAddedGearLooksAsAfterReopening(string fixture)
+		{
+			Selection wanted = new Selection();
+			bool hacked = false;
+			const string analyze = "Analyze (Rating 1), Copy Protection (Rating 1), Registration";
+			Action<Form, string, string, string, string, string> to = (form, tree, holder, handler, category, item) =>
+			{
+				KarmaUndoTests.Pick(form, tree, holder);
+				wanted.Click(form, handler, category, item);
+			};
+			Func<Form, Vehicle> vehicle = form => KarmaUndoTests.Of(form).Vehicles.Last();
+			Func<Form, Cyberware> head = form => KarmaUndoTests.Of(form).Cyberware.Last();
+			Func<Weapon, WeaponAccessory> smartgun = weapon => weapon.WeaponAccessories.Last();
+			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
+			{
+				{ "program", form => wanted.Click(form, "cmdAddGear_Click", "Matrix Programs", "Analyze") },
+				{ "hacked program", form =>
+				{
+					hacked = true;
+					wanted.Click(form, "cmdAddGear_Click", "Matrix Programs", "Stealth");
+					hacked = false;
+				} },
+				{ "commlink", form => wanted.Click(form, "cmdAddGear_Click", "Commlink", "Meta Link") },
+				{ "plugin", form => to(form, "treGear", KarmaUndoTests.Of(form).Gear.Last().InternalId,
+					"tsGearAddAsPlugin_Click", "Matrix Programs", "Edit") },
+				{ "vehicle", form => wanted.Click(form, "cmdAddVehicle_Click", "Drones: Medium", "Ford LEBD-1 (Medium)") },
+				{ "vehicle gear", form => to(form, "treVehicles", vehicle(form).InternalId,
+					"tsVehicleAddGear_Click", "Commlink", "Meta Link") },
+				{ "vehicle gear plugin", form => to(form, "treVehicles", vehicle(form).Gear.Last().InternalId,
+					"tsVehicleSensorAddAsPlugin_Click", "Matrix Programs", "Analyze") },
+				{ "implant", form => wanted.Click(form, "cmdAddCyberware_Click", "Headware", "Commlink") },
+				{ "implant gear", form => to(form, "treCyberware", head(form).InternalId,
+					"tsCyberwareAddGear_Click", "Commlink", "Meta Link") },
+				{ "implant gear plugin", form => to(form, "treCyberware", head(form).Gear.Last().InternalId,
+					"tsCyberwareGearMenuAddAsPlugin_Click", "Matrix Programs", "Analyze") },
+				{ "weapon", form => wanted.Click(form, "cmdAddWeapon_Click", "Heavy Pistols", "Ares Predator IV") },
+				{ "accessory", form => to(form, "treWeapons", KarmaUndoTests.Of(form).Weapons.Last().InternalId,
+					"tsWeaponAddAccessory_Click", null, "Smartgun System, External") },
+				{ "accessory gear", form => to(form, "treWeapons", smartgun(KarmaUndoTests.Of(form).Weapons.Last()).InternalId,
+					"tsWeaponAccessoryAddGear_Click", "Vision Enhancements", "Low Light") },
+				{ "accessory gear plugin", form => to(form, "treWeapons",
+					smartgun(KarmaUndoTests.Of(form).Weapons.Last()).Gear.Last().InternalId,
+					"tsWeaponAccessoryGearMenuAddAsPlugin_Click", "Vision Enhancements", "Smartlink") },
+				{ "mounted weapon", form => to(form, "treVehicles",
+					vehicle(form).Mods.First(mod => mod.Name.StartsWith("Weapon Mount")).InternalId,
+					"tsVehicleAddWeaponWeapon_Click", "Heavy Pistols", "Ares Predator IV") },
+				{ "its accessory", form => to(form, "treVehicles", Mounted(form).InternalId,
+					"tsVehicleAddWeaponAccessory_Click", null, "Smartgun System, External") },
+				{ "its gear", form => to(form, "treVehicles", smartgun(Mounted(form)).InternalId,
+					"tsVehicleWeaponAccessoryAddGear_Click", "Vision Enhancements", "Low Light") },
+				{ "its gear plugin", form => to(form, "treVehicles", smartgun(Mounted(form)).Gear.Last().InternalId,
+					"tsVehicleWeaponAccessoryGearMenuAddAsPlugin_Click", "Vision Enhancements", "Smartlink") },
+			};
+			Dictionary<string, string> pinned = new Dictionary<string, string>
+			{
+				{ "program", analyze },
+				{ "hacked program", "Stealth (Rating 1) (Hacked)" },
+				{ "commlink", "Meta Link" },
+				{ "plugin", "Edit (Rating 1), Copy Protection (Rating 1), Registration" },
+				{ "vehicle", "Ford LEBD-1 (Medium), Improved Takeoff and Landing Level 2, Mechanical Arm, "
+					+ "Medium Drone Sensor, Weapon Mount (Normal, External, Fixed, Remote)" },
+				{ "vehicle gear", "Meta Link" },
+				{ "vehicle gear plugin", analyze },
+				{ "implant", "Commlink, Headware: Commlink" },
+				{ "implant gear", "Meta Link" },
+				{ "implant gear plugin", analyze },
+				{ "weapon", "Ares Predator IV, Smartgun System" },
+				{ "accessory", "Smartgun System, External" },
+				{ "accessory gear", "Low Light" },
+				{ "accessory gear plugin", "Smartlink" },
+				{ "mounted weapon", "Ares Predator IV, Smartgun System" },
+				{ "its accessory", "Smartgun System, External" },
+				{ "its gear", "Low Light" },
+				{ "its gear plugin", "Smartlink" },
+			};
+
+			AssertAdded(fixture, pinned, ways, dialog =>
+				EquipmentForm.PickGear(dialog, wanted.Category, wanted.Item, true,
+					() => FormHost.ControlField<CheckBox>(dialog, "chkHacked").Checked = hacked)
+				|| EquipmentForm.PickVehicle(dialog, wanted.Category, wanted.Item, true)
+				|| EquipmentForm.PickCyberware(dialog, wanted.Category, wanted.Item, true)
+				|| EquipmentForm.PickWeapon(dialog, wanted.Category, wanted.Item, true)
+				|| EquipmentForm.PickWeaponAccessory(dialog, wanted.Item, true), "treGear", "treVehicles", "treCyberware");
+		}
+
+		private static Weapon Mounted(Form form)
+		{
+			return KarmaUndoTests.Of(form).Vehicles.Last().Mods.SelectMany(mod => mod.Weapons).Last();
+		}
+
 		[Theory]
 		[InlineData(Creation)]
 		[InlineData(Career)]
@@ -608,7 +702,9 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<lifestyle><name>Den</name><months>1</months><cost>1000</cost><dice>3</dice><multiplier>50</multiplier>"
 				+ "<comforts>Low</comforts><entertainment>Low</entertainment><necessities>Low</necessities>"
 				+ "<neighborhood>Low</neighborhood><security>Low</security></lifestyle></lifestyles>"
-				+ "<gears><gear><name>Monofilament Chainsaw</name></gear></gears>"
+				+ "<gears><gear><name>Monofilament Chainsaw</name></gear>"
+				+ "<gear><name>Meta Link</name><gears><gear><name>Renraku Ichi</name>"
+				+ "<gears><gear><name>Response 5</name></gear></gears></gear></gears></gear></gears>"
 				+ "<weapons><weapon><name>Ares HVAR</name>"
 				+ "<accessories><accessory><name>Imaging Scope</name><mount>Top</mount><gears><gear><name>Low Light</name></gear></gears></accessory></accessories>"
 				+ "<mods><mod><name>Laser Sight</name></mod></mods><underbarrel>HK XM30 Shotgun</underbarrel></weapon></weapons>"
@@ -640,7 +736,8 @@ namespace Chummer.GoldenMaster.Tests
 				{ "kit", "Light Military Armor, Biomonitor, Integrated Weapon: Light Pistol, Low Light, "
 					+ "Knowsoft (Rating 4) (Music), Armor Piercing (Rating 2), Limitation (Weekends), "
 					+ "Bone Lacing (Aluminum), Cybereyes Basic System (Rating 2), Orthoskin (Rating 1), "
-					+ "Eye Laser Designator, Eye Recording Unit, Image Link, Den, Low, Aikido, Boxing, Clinch, "
+					+ "Eye Laser Designator, Eye Recording Unit, Image Link, Meta Link, Monofilament Chainsaw, "
+					+ "Renraku Ichi, Response 5, Den, Low, Aikido, Boxing, Clinch, "
 					+ "+1 die for Full Dodge, Clout, Dodge Scoot (Scooter), Improved Economy, "
 					+ "Medkit (Rating 2), Vehicle Sensor, Weapon Mount (Normal, External, Fixed, Remote), "
 					+ "Ares HVAR, Low Light, Imaging Scope, Laser Sight, Shock Pad, Smartgun System, Stock, "
@@ -654,7 +751,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					KitForm.Select(dialog, KitCategory, Kit);
 					kit.InnerXml = head + entries;
-				}), "treCyberware", "treVehicles"));
+				}), "treGear", "treCyberware", "treVehicles"));
 		}
 
 		// Finishing the creation without a lifestyle.

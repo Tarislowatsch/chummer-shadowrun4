@@ -115,7 +115,7 @@ namespace Chummer.GoldenMaster.Tests
 					// Only a holder saves its parts as what they are.
 					Gear holder = new Gear(character);
 					holder.Children.Add(list == "gear" ? ProbeObjects.NewGear(character, record)
-						: CreateBaseline.NewGear(record, character, new TreeNode(), new List<Weapon>()));
+						: CreateBaseline.NewGear(record, character, new List<Weapon>()));
 					return ProbeObjects.Saved(holder.Save).DocumentElement["children"]["gear"];
 				default:
 					return ProbeObjects.Saved(CreateBaseline.NewVehicleMod(record, character).Save).DocumentElement;

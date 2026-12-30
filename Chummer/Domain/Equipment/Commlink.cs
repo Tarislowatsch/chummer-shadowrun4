@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -24,53 +22,22 @@ namespace Chummer
 		{
 		}
 
-		/// Create a Commlink from an XmlNode and return the TreeNodes for it.
+		/// Create a Commlink from an XmlNode.
 		/// <param name="objXmlGear">XmlNode to create the object from.</param>
 		/// <param name="objCharacter">Character the Gear is being added to.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="intRating">Gear Rating.</param>
 		/// <param name="blnAddImprovements">Whether or not Improvements should be added to the character.</param>
 		/// <param name="blnCreateChildren">Whether or not child Gear should be created.</param>
-		public void Create(XmlNode objXmlGear, Character objCharacter, TreeNode objNode, int intRating, bool blnAddImprovements = true, bool blnCreateChildren = true)
+		public void Create(XmlNode objXmlGear, Character objCharacter, int intRating, bool blnAddImprovements = true, bool blnCreateChildren = true)
 		{
 			_strName = objXmlGear["name"].InnerText;
 			_strCategory = objXmlGear["category"].InnerText;
 			_strAvail = objXmlGear["avail"].InnerText;
-			try
-			{
-				_strCost = objXmlGear["cost"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strCost3 = objXmlGear["cost3"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strCost6 = objXmlGear["cost6"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strCost10 = objXmlGear["cost10"].InnerText;
-			}
-			catch
-			{
-			}
-			try
-			{
-				_strArmorCapacity = objXmlGear["armorcapacity"].InnerText;
-			}
-			catch
-			{
-			}
+			_strCost = objXmlGear["cost"]?.InnerText ?? "";
+			_strCost3 = objXmlGear["cost3"]?.InnerText ?? "";
+			_strCost6 = objXmlGear["cost6"]?.InnerText ?? "";
+			_strCost10 = objXmlGear["cost10"]?.InnerText ?? "";
+			_strArmorCapacity = objXmlGear["armorcapacity"]?.InnerText ?? "";
 			_nodBonus = objXmlGear["bonus"];
 			_intMaxRating = Convert.ToInt32(objXmlGear["rating"].InnerText);
 			_intRating = intRating;
@@ -107,9 +74,6 @@ namespace Chummer
 
 			string strSource = _guiID.ToString();
 
-			objNode.Text = DisplayNameShort;
-			objNode.Tag = _guiID.ToString();
-
 			// If the item grants a bonus, pass the information to the Improvement Manager.
 			if (objXmlGear["bonus"] != null)
 			{
@@ -125,10 +89,7 @@ namespace Chummer
 					return;
 				}
 				if (objImprovementManager.SelectedValue != "")
-				{
 					_strExtra = objImprovementManager.SelectedValue;
-					objNode.Text += " (" + objImprovementManager.SelectedValue + ")";
-				}
 			}
 
 			// Check to see if there are any child elements.
@@ -138,7 +99,6 @@ namespace Chummer
 				foreach (XmlNode objXmlChild in objXmlGear.SelectNodes("gears/gear"))
 				{
 					Gear objChild = new Gear(_objCharacter);
-					TreeNode objChildNode = new TreeNode();
 					objChild.Name = objXmlChild["name"].InnerText;
 					objChild.Category = objXmlChild["category"].InnerText;
 					objChild.Avail = "0";
@@ -147,160 +107,18 @@ namespace Chummer
 					objChild.Page = _strPage;
 					objChild.Parent = this;
 					_objChildren.Add(objChild);
-
-					objChildNode.Text = objChild.DisplayName;
-					objChildNode.Tag = objChild.InternalId;
-					objNode.Nodes.Add(objChildNode);
-					objNode.Expand();
 				}
 
 				XmlDocument objXmlGearDocument = XmlManager.Instance.Load("gear.xml");
 				// A commlink is never hacked: frmSelectGear hides that box for its categories.
-				CreateChildren(objXmlGearDocument, objXmlGear, this, objNode, objCharacter, false);
-			}
-
-			// Add the Copy Protection and Registration plugins to the Matrix program. This does not apply if Unwired is not enabled, Hacked is selected, or this is a Suite being added (individual programs will add it to themselves).
-			if (blnCreateChildren)
-			{
-				if ((_strCategory == "Matrix Programs" || _strCategory == "Skillsofts" || _strCategory == "Autosofts" || _strCategory == "Autosofts, Agent" || _strCategory == "Autosofts, Drone") && objCharacter.Options.BookEnabled("UN") && !_strName.StartsWith("Suite:"))
-				{
-					XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-
-					if (_objCharacter.Options.AutomaticCopyProtection)
-					{
-						Gear objPlugin1 = new Gear(_objCharacter);
-						TreeNode objPlugin1Node = new TreeNode();
-						objPlugin1.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Copy Protection\"]"), objCharacter, objPlugin1Node, _intRating, null);
-						if (_intRating == 0)
-							objPlugin1.Rating = 1;
-						objPlugin1.Avail = "0";
-						objPlugin1.Cost = "0";
-						objPlugin1.Cost3 = "0";
-						objPlugin1.Cost6 = "0";
-						objPlugin1.Cost10 = "0";
-						objPlugin1.Capacity = "[0]";
-						objPlugin1.Parent = this;
-						_objChildren.Add(objPlugin1);
-						objNode.Nodes.Add(objPlugin1Node);
-					}
-
-					if (_objCharacter.Options.AutomaticRegistration)
-					{
-						Gear objPlugin2 = new Gear(_objCharacter);
-						TreeNode objPlugin2Node = new TreeNode();
-						objPlugin2.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Registration\"]"), objCharacter, objPlugin2Node, 0, null);
-						objPlugin2.Avail = "0";
-						objPlugin2.Cost = "0";
-						objPlugin2.Cost3 = "0";
-						objPlugin2.Cost6 = "0";
-						objPlugin2.Cost10 = "0";
-						objPlugin2.Capacity = "[0]";
-						objPlugin2.Parent = this;
-						_objChildren.Add(objPlugin2);
-						objNode.Nodes.Add(objPlugin2Node);
-						objNode.Expand();
-					}
-
-					if ((objCharacter.Metatype == "A.I." || objCharacter.MetatypeCategory == "Technocritters" || objCharacter.MetatypeCategory == "Protosapients"))
-					{
-						Gear objPlugin3 = new Gear(_objCharacter);
-						TreeNode objPlugin3Node = new TreeNode();
-						objPlugin3.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Ergonomic\"]"), objCharacter, objPlugin3Node, 0, null);
-						objPlugin3.Avail = "0";
-						objPlugin3.Cost = "0";
-						objPlugin3.Cost3 = "0";
-						objPlugin3.Cost6 = "0";
-						objPlugin3.Cost10 = "0";
-						objPlugin3.Capacity = "[0]";
-						objPlugin3.Parent = this;
-						_objChildren.Add(objPlugin3);
-						objNode.Nodes.Add(objPlugin3Node);
-
-						Gear objPlugin4 = new Gear(_objCharacter);
-						TreeNode objPlugin4Node = new TreeNode();
-						objPlugin4.Create(objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"Optimization\" and category = \"Program Options\"]"), objCharacter, objPlugin4Node, _intRating, null);
-						if (_intRating == 0)
-							objPlugin4.Rating = 1;
-						objPlugin4.Avail = "0";
-						objPlugin4.Cost = "0";
-						objPlugin4.Cost3 = "0";
-						objPlugin4.Cost6 = "0";
-						objPlugin4.Cost10 = "0";
-						objPlugin4.Capacity = "[0]";
-						objPlugin4.Parent = this;
-						_objChildren.Add(objPlugin4);
-						objNode.Nodes.Add(objPlugin4Node);
-						objNode.Expand();
-					}
-				}
+				CreateChildren(objXmlGearDocument, objXmlGear, this, objCharacter, false);
 			}
 		}
 
-		/// <summary>
-		/// Copy a piece of Gear.
-		/// </summary>
-		/// <param name="objGear">Gear object to copy.</param>
-		/// <param name="objNode">TreeNode created by copying the item.</param>
-		public void Copy(Commlink objGear, TreeNode objNode)
+		/// <inheritdoc/>
+		public override Gear Copy()
 		{
-			_strName = objGear.Name;
-			_strCategory = objGear.Category;
-			_intMaxRating = objGear.MaxRating;
-			_intMinRating = objGear.MinRating;
-			_intRating = objGear.Rating;
-			_intQty = objGear.Quantity;
-			_strCapacity = objGear.Capacity;
-			_strArmorCapacity = objGear.ArmorCapacity;
-			_strAvail = objGear.Avail;
-			_strAvail3 = objGear.Avail3;
-			_strAvail6 = objGear.Avail6;
-			_strAvail10 = objGear.Avail10;
-			_intCostFor = objGear.CostFor;
-			_intSignal = objGear.Signal;
-			_strCost = objGear.Cost;
-			_strCost3 = objGear.Cost3;
-			_strCost6 = objGear.Cost6;
-			_strCost10 = objGear.Cost10;
-			_strSource = objGear.Source;
-			_strPage = objGear.Page;
-			_strExtra = objGear.Extra;
-			_blnBonded = objGear.Bonded;
-			_blnEquipped = objGear.Equipped;
-			_blnHomeNode = objGear.HomeNode;
-			_nodBonus = objGear.Bonus;
-			_nodWeaponBonus = objGear.WeaponBonus;
-			_guiWeaponID = Guid.Parse(objGear.WeaponID);
-			_strNotes = objGear.Notes;
-			_strLocation = objGear.Location;
-			_intResponse = objGear.Response;
-			_intSignal = objGear.Signal;
-
-			objNode.Text = DisplayName;
-			objNode.Tag = _guiID.ToString();
-
-			foreach (Gear objGearChild in objGear.Children)
-			{
-				TreeNode objChildNode = new TreeNode();
-				Gear objChild = new Gear(_objCharacter);
-				if (objGearChild.GetType() == typeof(Commlink))
-				{
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Copy(objGearChild, objChildNode);
-					objChild = objCommlink;
-				}
-				else if (objGearChild.GetType() == typeof(OperatingSystem))
-				{
-					OperatingSystem objOS = new OperatingSystem(_objCharacter);
-					objOS.Copy(objGearChild, objChildNode);
-					objChild = objOS;
-				}
-				else
-					objChild.Copy(objGearChild, objChildNode);
-				_objChildren.Add(objChild);
-
-				objNode.Nodes.Add(objChildNode);
-				objNode.Expand();
-			}
+			return CopyInto(new Commlink(_objCharacter) { Response = Response, Signal = Signal });
 		}
 
 		/// <summary>

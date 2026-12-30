@@ -6114,57 +6114,16 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Open the Gear XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			TreeNode objNode = new TreeNode();
-			Gear objGear = new Gear(_objCharacter);
-
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, false);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-
-					objGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, false);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-
-					objGear = objOperatingSystem;
-					break;
-				default:
-					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
-					objNewGear.Quantity = frmPickGear.SelectedQty;
-
-					objGear = objNewGear;
-					break;
-			}
-
-			if (objGear.InternalId == Guid.Empty.ToString())
+			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
+			if (objGear == null)
 				return;
 
-			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objGear.Cost = "0";
-				objGear.Cost3 = "0";
-				objGear.Cost6 = "0";
-				objGear.Cost10 = "0";
-			}
+				objGear.MakeFree();
 
-			objGear.Quantity = frmPickGear.SelectedQty;
-			objNode.Text = objGear.DisplayName;
 			try
 			{
 				nudVehicleRating.Increment = objGear.CostFor;
@@ -6176,14 +6135,7 @@ namespace Chummer
 
 			// Change the cost of the Sensor itself to 0.
 			if (frmPickGear.SelectedCategory == "Sensors")
-			{
-				objGear.Cost = "0";
-				objGear.Cost3 = "0";
-				objGear.Cost6 = "0";
-				objGear.Cost10 = "0";
-			}
-
-			objNode.ContextMenuStrip = cmsVehicleGear;
+				objGear.MakeFree();
 
 			// If this is Ammunition, see if the Vehicle already has it.
 			Gear objStackWith = null;
@@ -6206,8 +6158,7 @@ namespace Chummer
 			}
 			else
 			{
-				treVehicles.SelectedNode.Nodes.Add(objNode);
-				treVehicles.SelectedNode.Expand();
+				_objFunctions.CreateGearTreeNode(objGear, treVehicles.SelectedNode, cmsVehicleGear);
 
 				// Add the Gear to the Vehicle.
 				objSelectedVehicle.Gear.Add(objGear);
@@ -6279,58 +6230,15 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Open the Gear XML file and locate the selected piece.
-			objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			TreeNode objNode = new TreeNode();
-			Gear objGear = new Gear(_objCharacter);
-
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, false);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objCommlink.DisplayName;
-
-					objGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, false);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objOperatingSystem.DisplayName;
-
-					objGear = objOperatingSystem;
-					break;
-				default:
-					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
-					objNewGear.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objNewGear.DisplayName;
-
-					objGear = objNewGear;
-					break;
-			}
-
-			if (objGear.InternalId == Guid.Empty.ToString())
+			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
+			if (objGear == null)
 				return;
 
-			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objGear.Cost = "0";
-				objGear.Cost3 = "0";
-				objGear.Cost6 = "0";
-				objGear.Cost10 = "0";
-			}
-
-			objNode.Text = objGear.DisplayName;
+				objGear.MakeFree();
 
 			try
 			{
@@ -6344,10 +6252,8 @@ namespace Chummer
 			}
 
 			objGear.Parent = objSensor;
-			objNode.ContextMenuStrip = cmsVehicleGear;
 
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			_objFunctions.CreateGearTreeNode(objGear, treVehicles.SelectedNode, cmsVehicleGear);
 
 			objSensor.Children.Add(objGear);
 
@@ -7837,96 +7743,24 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return;
 
-			TreeNode objNode = new TreeNode();
-
-			// Open the Gear XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = new Gear(_objCharacter);
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objCommlink.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objCommlink.DisplayName;
-
-					objNewGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objOperatingSystem.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objOperatingSystem.DisplayName;
-
-					objNewGear = objOperatingSystem;
-					break;
-				default:
-					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
-					objGear.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objGear.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objGear.DisplayName;
-
-					objNewGear = objGear;
-					break;
-			}
-
-			if (objNewGear.InternalId == Guid.Empty.ToString())
+			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
+			if (objNewGear == null)
 				return;
 
-			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
+			nudGearQty.Increment = objNewGear.CostFor;
+
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objNewGear.Cost = "0";
-				objNewGear.Cost3 = "0";
-				objNewGear.Cost6 = "0";
-				objNewGear.Cost10 = "0";
-			}
+				objNewGear.MakeFree();
 
 			// Create any Weapons that came with this Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			objCyberware.Gear.Add(objNewGear);
 
-			objNode.ContextMenuStrip = cmsCyberwareGear;
-			treCyberware.SelectedNode.Nodes.Add(objNode);
-			treCyberware.SelectedNode.Expand();
+			_objFunctions.CreateGearTreeNode(objNewGear, treCyberware.SelectedNode, cmsCyberwareGear);
 
 			UpdateCharacterInfo();
 
@@ -7996,64 +7830,17 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Open the Gear XML file and locate the selected piece.
-			objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			TreeNode objNode = new TreeNode();
-			Gear objGear = new Gear(_objCharacter);
-
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objCommlink.DisplayName;
-
-					objGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objOperatingSystem.DisplayName;
-
-					objGear = objOperatingSystem;
-					break;
-				default:
-					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
-					objNewGear.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objNewGear.DisplayName;
-
-					objGear = objNewGear;
-					break;
-			}
-
-			if (objGear.InternalId == Guid.Empty.ToString())
+			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
+			if (objGear == null)
 				return;
 
-			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objGear.Cost = "0";
-				objGear.Cost3 = "0";
-				objGear.Cost6 = "0";
-				objGear.Cost10 = "0";
-			}
+				objGear.MakeFree();
 
-			objNode.Text = objGear.DisplayName;
-
-			if (treCyberware.SelectedNode.Level < 3)
-				objNode.ContextMenuStrip = cmsCyberwareGear;
-
-			treCyberware.SelectedNode.Nodes.Add(objNode);
-			treCyberware.SelectedNode.Expand();
+			_objFunctions.CreateGearTreeNode(objGear, treCyberware.SelectedNode, cmsCyberwareGear);
 
 			objGear.Parent = objSensor;
 			objSensor.Children.Add(objGear);
@@ -8086,96 +7873,24 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return;
 
-			TreeNode objNode = new TreeNode();
-
-			// Open the Gear XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = new Gear(_objCharacter);
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objCommlink.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objCommlink.DisplayName;
-
-					objNewGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objOperatingSystem.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objOperatingSystem.DisplayName;
-
-					objNewGear = objOperatingSystem;
-					break;
-				default:
-					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
-					objGear.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objGear.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objGear.DisplayName;
-
-					objNewGear = objGear;
-					break;
-			}
-
-			if (objNewGear.InternalId == Guid.Empty.ToString())
+			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
+			if (objNewGear == null)
 				return;
 
-			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
+			nudGearQty.Increment = objNewGear.CostFor;
+
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objNewGear.Cost = "0";
-				objNewGear.Cost3 = "0";
-				objNewGear.Cost6 = "0";
-				objNewGear.Cost10 = "0";
-			}
+				objNewGear.MakeFree();
 
 			// Create any Weapons that came with this Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
 
 			objAccessory.Gear.Add(objNewGear);
 
-			objNode.ContextMenuStrip = cmsWeaponAccessoryGear;
-			treWeapons.SelectedNode.Nodes.Add(objNode);
-			treWeapons.SelectedNode.Expand();
+			_objFunctions.CreateGearTreeNode(objNewGear, treWeapons.SelectedNode, cmsWeaponAccessoryGear);
 
 			UpdateCharacterInfo();
 
@@ -8227,63 +7942,17 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Open the Gear XML file and locate the selected piece.
-			objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			TreeNode objNode = new TreeNode();
-			Gear objGear = new Gear(_objCharacter);
-
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objCommlink.DisplayName;
-
-					objGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objOperatingSystem.DisplayName;
-
-					objGear = objOperatingSystem;
-					break;
-				default:
-					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
-					objNewGear.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objNewGear.DisplayName;
-
-					objGear = objNewGear;
-					break;
-			}
-
-			if (objGear.InternalId == Guid.Empty.ToString())
+			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
+			if (objGear == null)
 				return;
 
-			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objGear.Cost = "0";
-				objGear.Cost3 = "0";
-				objGear.Cost6 = "0";
-				objGear.Cost10 = "0";
-			}
+				objGear.MakeFree();
 
-			objNode.Text = objGear.DisplayName;
-
-			objNode.ContextMenuStrip = cmsWeaponAccessoryGear;
-
-			treWeapons.SelectedNode.Nodes.Add(objNode);
-			treWeapons.SelectedNode.Expand();
+			_objFunctions.CreateGearTreeNode(objGear, treWeapons.SelectedNode, cmsWeaponAccessoryGear);
 
 			objGear.Parent = objSensor;
 			objSensor.Children.Add(objGear);
@@ -8454,63 +8123,17 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Open the Gear XML file and locate the selected piece.
-			objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			TreeNode objNode = new TreeNode();
-			Gear objGear = new Gear(_objCharacter);
-
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, false);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objCommlink.DisplayName;
-
-					objGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, false);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objOperatingSystem.DisplayName;
-
-					objGear = objOperatingSystem;
-					break;
-				default:
-					Gear objNewGear = new Gear(_objCharacter);
-					objNewGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
-					objNewGear.Quantity = frmPickGear.SelectedQty;
-					objNode.Text = objNewGear.DisplayName;
-
-					objGear = objNewGear;
-					break;
-			}
-
-			if (objGear.InternalId == Guid.Empty.ToString())
+			Gear objGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
+			if (objGear == null)
 				return;
 
-			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objGear.Cost = "0";
-				objGear.Cost3 = "0";
-				objGear.Cost6 = "0";
-				objGear.Cost10 = "0";
-			}
+				objGear.MakeFree();
 
-			objNode.Text = objGear.DisplayName;
-
-			objNode.ContextMenuStrip = cmsVehicleWeaponAccessoryGear;
-
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			_objFunctions.CreateGearTreeNode(objGear, treVehicles.SelectedNode, cmsVehicleWeaponAccessoryGear);
 
 			objGear.Parent = objSensor;
 			objSensor.Children.Add(objGear);
@@ -8543,93 +8166,21 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return;
 
-			TreeNode objNode = new TreeNode();
-
-			// Open the Gear XML file and locate the selected piece.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("gear.xml");
-			XmlNode objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = new Gear(_objCharacter);
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, false);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objCommlink.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objCommlink.DisplayName;
-
-					objNewGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, false);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objOperatingSystem.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objOperatingSystem.DisplayName;
-
-					objNewGear = objOperatingSystem;
-					break;
-				default:
-					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, false, true, frmPickGear.Aerodynamic);
-					objGear.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objGear.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objGear.DisplayName;
-
-					objNewGear = objGear;
-					break;
-			}
-
-			if (objNewGear.InternalId == Guid.Empty.ToString())
+			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, false);
+			if (objNewGear == null)
 				return;
 
-			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
+			nudGearQty.Increment = objNewGear.CostFor;
+
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objNewGear.Cost = "0";
-				objNewGear.Cost3 = "0";
-				objNewGear.Cost6 = "0";
-				objNewGear.Cost10 = "0";
-			}
+				objNewGear.MakeFree();
 
 			objAccessory.Gear.Add(objNewGear);
 
-			objNode.ContextMenuStrip = cmsVehicleWeaponAccessoryGear;
-			treVehicles.SelectedNode.Nodes.Add(objNode);
-			treVehicles.SelectedNode.Expand();
+			_objFunctions.CreateGearTreeNode(objNewGear, treVehicles.SelectedNode, cmsVehicleWeaponAccessoryGear);
 
 			UpdateCharacterInfo();
 
@@ -12910,91 +12461,21 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return false;
 
-			TreeNode objNode = new TreeNode();
-
-			// Open the Cyberware XML file and locate the selected piece.
-			objXmlDocument = XmlManager.Instance.Load("gear.xml");
-			objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = new Gear(_objCharacter);
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objCommlink.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objCommlink.DisplayName;
-
-					// If a Commlink has just been added, see if the character already has one. If not, make it the active Commlink.
-					if (_objFunctions.FindCharacterCommlinks(_objCharacter.Gear).Count == 0 && frmPickGear.SelectedCategory == "Commlink")
-						objCommlink.IsActive = true;
-
-					objNewGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objOperatingSystem.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objOperatingSystem.DisplayName;
-
-					objNewGear = objOperatingSystem;
-					break;
-				default:
-					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, frmPickGear.InherentProgram, true, true, frmPickGear.Aerodynamic);
-					objGear.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						_blnSkipRefresh = true;
-						nudGearQty.Increment = objGear.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-						_blnSkipRefresh = false;
-					}
-					catch
-					{
-					}
-					objNode.Text = objGear.DisplayName;
-
-					objNewGear = objGear;
-					break;
-			}
-
-			if (objNewGear.InternalId == Guid.Empty.ToString())
+			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons);
+			if (objNewGear == null)
 				return false;
 
-			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
+			nudGearQty.Increment = objNewGear.CostFor;
+
+			// If a Commlink has just been added, see if the character already has one. If not, make it the active Commlink.
+			if (frmPickGear.SelectedCategory == "Commlink" && _objFunctions.FindCharacterCommlinks(_objCharacter.Gear).Count == 0)
+				((Commlink)objNewGear).IsActive = true;
+
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objNewGear.Cost = "0";
-				objNewGear.Cost3 = "0";
-				objNewGear.Cost6 = "0";
-				objNewGear.Cost10 = "0";
-			}
+				objNewGear.MakeFree();
 
 			// Create any Weapons that came with this Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
@@ -13003,29 +12484,9 @@ namespace Chummer
 			if (blnNullParent)
 				objNewGear.Parent = null;
 
-			try
-			{
-				if (treGear.SelectedNode.Level > 0)
-				{
-					objNode.ContextMenuStrip = cmsGear;
-					treGear.SelectedNode.Nodes.Add(objNode);
-					treGear.SelectedNode.Expand();
-					objSelectedGear.Children.Add(objNewGear);
-				}
-				else
-				{
-					objNode.ContextMenuStrip = cmsGear;
-					treGear.Nodes[0].Nodes.Add(objNode);
-					treGear.Nodes[0].Expand();
-					_objCharacter.Gear.Add(objNewGear);
-				}
-			}
-			catch
-			{
-				treGear.Nodes[0].Nodes.Add(objNode);
-				treGear.Nodes[0].Expand();
-				_objCharacter.Gear.Add(objNewGear);
-			}
+			bool blnPlugin = treGear.SelectedNode?.Level > 0;
+			(blnPlugin ? objSelectedGear.Children : _objCharacter.Gear).Add(objNewGear);
+			TreeNode objNode = _objFunctions.CreateGearTreeNode(objNewGear, blnPlugin ? treGear.SelectedNode : treGear.Nodes[0], cmsGear);
 
 			// Select the node that was just added.
 			if (objNode.Level < 2)
@@ -13131,82 +12592,20 @@ namespace Chummer
 			if (frmPickGear.DialogResult == DialogResult.Cancel)
 				return false;
 
-			TreeNode objNode = new TreeNode();
-
-			// Open the Cyberware XML file and locate the selected piece.
-			objXmlDocument = XmlManager.Instance.Load("gear.xml");
-			objXmlGear = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
-
 			// Create the new piece of Gear.
 			List<Weapon> objWeapons = new List<Weapon>();
-			Gear objNewGear = new Gear(_objCharacter);
-			switch (frmPickGear.SelectedCategory)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objCommlink.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						nudGearQty.Increment = objCommlink.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-					}
-					catch
-					{
-					}
-
-					objNewGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating);
-					objOperatingSystem.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						nudGearQty.Increment = objOperatingSystem.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-					}
-					catch
-					{
-					}
-
-					objNewGear = objOperatingSystem;
-					break;
-				default:
-					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGear, _objCharacter, objNode, frmPickGear.SelectedRating, objWeapons, "", frmPickGear.Hacked, false, true, true, frmPickGear.Aerodynamic);
-					objGear.Quantity = frmPickGear.SelectedQty;
-					try
-					{
-						nudGearQty.Increment = objGear.CostFor;
-						//nudGearQty.Minimum = nudGearQty.Increment;
-					}
-					catch
-					{
-					}
-
-					objNewGear = objGear;
-					break;
-			}
-
-			if (objNewGear.InternalId == Guid.Empty.ToString())
+			Gear objNewGear = _objFunctions.CreatePickedGear(frmPickGear, objWeapons, blnMayBeInherent: false);
+			if (objNewGear == null)
 				return false;
+
+			nudGearQty.Increment = objNewGear.CostFor;
 
 			if (!blnNullParent)
 				objNewGear.Parent = objSelectedGear;
 
-			objNewGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
-			objNode.Text = objNewGear.DisplayName;
 			// If the item was marked as free, change its cost.
 			if (frmPickGear.FreeCost)
-			{
-				objNewGear.Cost = "0";
-				objNewGear.Cost3 = "0";
-				objNewGear.Cost6 = "0";
-				objNewGear.Cost10 = "0";
-			}
+				objNewGear.MakeFree();
 
 			// Create any Weapons that came with this Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
@@ -13233,24 +12632,12 @@ namespace Chummer
 			}
 			else
 			{
-				// Add the Gear.
 				if (objSelectedGear.Name == string.Empty)
-				{
-					objNode.ContextMenuStrip = cmsArmorGear;
-					treArmor.SelectedNode.Nodes.Add(objNode);
-					treArmor.SelectedNode.Expand();
 					objSelectedArmor.Gear.Add(objNewGear);
-				}
 				else
-				{
-					objNode.ContextMenuStrip = cmsArmorGear;
-					treArmor.SelectedNode.Nodes.Add(objNode);
-					treArmor.SelectedNode.Expand();
 					objSelectedGear.Children.Add(objNewGear);
-				}
 
-				// Select the node that was just added.
-				treGear.SelectedNode = objNode;
+				_objFunctions.CreateGearTreeNode(objNewGear, treArmor.SelectedNode, cmsArmorGear);
 			}
 
 			UpdateCharacterInfo();
@@ -15088,7 +14475,7 @@ namespace Chummer
 							XmlDocument objXmlGearDocument = XmlManager.Instance.Load("gear.xml");
 							// These Nodes are not shown: the Weapon brings its own at the end.
 							foreach (XmlNode objXmlGear in objXmlAccessory.SelectNodes("gears/gear"))
-								AddPACKSGear(objXmlGearDocument, objXmlGear, new TreeNode(), objMod, null, blnCreateChildren);
+								AddPACKSGear(objXmlGearDocument, objXmlGear, null, objMod, null, blnCreateChildren);
 						}
 					}
 
@@ -15320,7 +14707,7 @@ namespace Chummer
 								intQty = Convert.ToInt32(objXmlGear["qty"].InnerText);
 
 							XmlNode objXmlGearNode = objXmlGearDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlGear["name"].InnerText + "\"]");
-							objGear.Create(objXmlGearNode, _objCharacter, new TreeNode(), intRating, objWeapons, strForceValue, false, false, false, blnCreateChildren, false);
+							objGear.Create(objXmlGearNode, _objCharacter, intRating, objWeapons, strForceValue, false, false, false, blnCreateChildren, false);
 							objGear.KeepWithoutChoice();
 							objGear.Quantity = intQty;
 							objVehicle.Gear.Add(objGear);
@@ -15330,7 +14717,7 @@ namespace Chummer
 							{
 								foreach (XmlNode objXmlChild in objXmlGear.SelectNodes("gears/gear"))
 								{
-									AddPACKSGear(objXmlGearDocument, objXmlChild, new TreeNode(), objGear, null, blnCreateChildren);
+									AddPACKSGear(objXmlGearDocument, objXmlChild, null, objGear, null, blnCreateChildren);
 								}
 							}
 
@@ -16635,37 +16022,13 @@ namespace Chummer
 				objXmlGearNode = objXmlGearDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlGear["name"].InnerText + "\"]");
 
 			List<Weapon> objWeapons = new List<Weapon>();
-			TreeNode objNode = new TreeNode();
 			string strForceValue = "";
 			if (objXmlGear["name"].Attributes["select"] != null)
 				strForceValue = objXmlGear["name"].Attributes["select"].InnerText;
 
-			Gear objNewGear = new Gear(_objCharacter);
-			switch (objXmlGearNode["category"].InnerText)
-			{
-				case "Commlink":
-				case "Commlink Upgrade":
-					Commlink objCommlink = new Commlink(_objCharacter);
-					objCommlink.Create(objXmlGearNode, _objCharacter, objNode, intRating, true, blnCreateChildren);
-					objCommlink.Quantity = intQty;
-					objNewGear = objCommlink;
-					break;
-				case "Commlink Operating System":
-				case "Commlink Operating System Upgrade":
-					OperatingSystem objOperatingSystem = new OperatingSystem(_objCharacter);
-					objOperatingSystem.Create(objXmlGearNode, _objCharacter, objNode, intRating, true, blnCreateChildren);
-					objOperatingSystem.Quantity = intQty;
-					objNewGear = objOperatingSystem;
-					break;
-				default:
-					Gear objGear = new Gear(_objCharacter);
-					objGear.Create(objXmlGearNode, _objCharacter, objNode, intRating, objWeapons, strForceValue, false, false, true, blnCreateChildren);
-					objGear.Quantity = intQty;
-					objNode.Text = objGear.DisplayName;
-					objNewGear = objGear;
-					break;
-			}
-			objNewGear.KeepWithoutChoice(objNode);
+			Gear objNewGear = Gear.CreateByCategory(objXmlGearNode, _objCharacter, intRating, objWeapons, strForceValue, false, false, true, blnCreateChildren);
+			objNewGear.Quantity = intQty;
+			objNewGear.KeepWithoutChoice();
 
 			if (objParentObject.GetType() == typeof(Character))
 				((Character)objParentObject).Gear.Add(objNewGear);
@@ -16686,15 +16049,13 @@ namespace Chummer
 			{
 				foreach (XmlNode objXmlChild in objXmlGear.SelectNodes("gears/gear"))
 				{
-					AddPACKSGear(objXmlGearDocument, objXmlChild, objNode, objNewGear, cmsContextMenu, blnCreateChildren);
+					AddPACKSGear(objXmlGearDocument, objXmlChild, null, objNewGear, null, blnCreateChildren);
 				}
 			}
 
-			objParent.Nodes.Add(objNode);
-			objParent.Expand();
-
-			objNode.ContextMenuStrip = cmsContextMenu;
-			objNode.Text = objNewGear.DisplayName;
+			// The node of the holder shows its plugins.
+			if (objParent != null)
+				_objFunctions.CreateGearTreeNode(objNewGear, objParent, cmsContextMenu);
 
 			// Add any Weapons created by the Gear.
 			_objFunctions.AddWeapons(objWeapons, _objWeaponTree);

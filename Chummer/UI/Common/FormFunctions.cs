@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using System.Xml;
 
 namespace Chummer
 {
@@ -511,15 +512,37 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Create what the user picked in the dialog for Gear. Null if the user cancelled a choice it needs.
+		/// </summary>
+		/// <param name="frmPickGear">Dialog that was accepted.</param>
+		/// <param name="lstWeapons">Takes the Weapons that the Gear brings along.</param>
+		/// <param name="blnAddImprovements">Whether the character gets the bonuses.</param>
+		/// <param name="blnMayBeInherent">Whether the box for the Inherent Programs of an A.I. counts.</param>
+		/// <param name="strForceValue">Answer to the question for a choice.</param>
+		public Gear CreatePickedGear(frmSelectGear frmPickGear, List<Weapon> lstWeapons, bool blnAddImprovements = true, bool blnMayBeInherent = true, string strForceValue = "")
+		{
+			XmlNode objXmlGear = XmlManager.Instance.Load("gear.xml").SelectSingleNode("/chummer/gears/gear[name = \"" + frmPickGear.SelectedGear + "\" and category = \"" + frmPickGear.SelectedCategory + "\"]");
+			Gear objGear = Gear.CreateByCategory(objXmlGear, _objCharacter, frmPickGear.SelectedRating, lstWeapons, strForceValue, frmPickGear.Hacked, blnMayBeInherent && frmPickGear.InherentProgram, blnAddImprovements, true, frmPickGear.Aerodynamic);
+			if (objGear.InternalId == Guid.Empty.ToString())
+				return null;
+
+			objGear.Quantity = frmPickGear.SelectedQty;
+			objGear.ApplyPurchaseDiscounts(frmPickGear.DoItYourself, frmPickGear.Hacked);
+			return objGear;
+		}
+
+		/// <summary>
 		/// Add a piece of Gear and everything in it to the Node of the item that holds it.
 		/// </summary>
 		/// <param name="objGear">Gear to add.</param>
 		/// <param name="objParentNode">Node of the item that holds the Gear.</param>
 		/// <param name="cmsGear">ContextMenuStrip for the Gear Nodes.</param>
-		private void CreateGearTreeNode(Gear objGear, TreeNode objParentNode, ContextMenuStrip cmsGear)
+		/// <returns>The new Node.</returns>
+		public TreeNode CreateGearTreeNode(Gear objGear, TreeNode objParentNode, ContextMenuStrip cmsGear)
 		{
 			TreeNode objNode = AddBelow(objParentNode, NewNode(objGear.DisplayName, objGear.InternalId, objGear.Notes, cmsGear));
 			BuildGearTree(objGear, objNode, cmsGear);
+			return objNode;
 		}
 
 		/// <summary>
