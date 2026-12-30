@@ -159,8 +159,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | armor plugin, joins the carried stack",
-				"carried gear Grenade: Flash x2, weapon Grenade: Flash (2), Nuyen 999970, entries 1; "
-				+ "dirty; on Meta Link"
+				"carried gear Grenade: Flash x2, Nuyen 999970, entries 1; dirty; on Meta Link"
 			},
 			{
 				"career | armor plugin, no Nuyen, add more",
@@ -658,7 +657,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | armor plugin, joins the carried stack",
-				"carried gear Grenade: Flash x2, weapon Grenade: Flash (2); dirty; on Meta Link"
+				"carried gear Grenade: Flash x2; dirty; on Meta Link"
 			},
 			{
 				"creation | armor plugin, no Nuyen, add more",

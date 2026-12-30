@@ -533,7 +533,7 @@ namespace Chummer
 
 			Gear objStack = StackFor(objGear, objOrder, objHolder);
 			if (objStack != null)
-				return JoinStack(objGear, objStack, objOrder, objHolder, lstWeapons);
+				return JoinStack(objGear, objStack, objOrder, objHolder);
 
 			if (!_objCharacter.Created && objHolder.Place == GearPlace.Carried && objGear is Commlink objCommlink && objGear.Category == "Commlink")
 				objCommlink.IsActive = new CommonFunctions(_objCharacter).FindCharacterCommlinks(_objCharacter.Gear).Count == 0;
@@ -600,7 +600,7 @@ namespace Chummer
 		}
 
 		// The stack has its own bonuses and Weapons: those of the new Gear would stay behind without it.
-		private EquipmentAddition<Gear> JoinStack(Gear objGear, Gear objStack, GearOrder objOrder, GearHolder objHolder, List<Weapon> lstWeapons)
+		private EquipmentAddition<Gear> JoinStack(Gear objGear, Gear objStack, GearOrder objOrder, GearHolder objHolder)
 		{
 			objGear.Parent = objStack.Parent;
 			_objRemover.RemoveGear(objGear, objHolder.Gear);
@@ -611,10 +611,7 @@ namespace Chummer
 				return new EquipmentAddition<Gear>(AdditionRefusal.NotEnoughNuyen);
 
 			objStack.Quantity += objGear.Quantity;
-			if (objHolder.Place != GearPlace.Armor)
-				lstWeapons.Clear();
-			_objCharacter.Weapons.AddRange(lstWeapons);
-			return new EquipmentAddition<Gear>(objStack, lstWeapons) { JoinedStack = true };
+			return new EquipmentAddition<Gear>(objStack) { JoinedStack = true };
 		}
 
 		// Creation checks the Capacity once, at its end.
