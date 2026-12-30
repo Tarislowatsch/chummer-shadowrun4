@@ -345,6 +345,31 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Whether a mod of a Vehicle stands for its age, so that only a retrofit takes it away.
+		/// </summary>
+		public bool NeedsRetrofit(VehicleMod objMod)
+		{
+			return objMod.Name == "Obsolete" || (objMod.Name == "Obsolescent" && _objCharacter.Options.AllowObsolescentUpgrade);
+		}
+
+		/// <summary>
+		/// Replace the mod that stands for the age of a Vehicle. After creation the character pays, without an undo.
+		/// </summary>
+		/// <param name="intPercent">Price in percent of the Vehicle's.</param>
+		public EquipmentAddition<VehicleMod> Retrofit(VehicleMod objMod, Vehicle objVehicle, int intPercent)
+		{
+			int intCost = Convert.ToInt32(Convert.ToInt32(objVehicle.Cost) * (intPercent / 100.0));
+			if (_objCharacter.Created && !NuyenPurchase.TryBook(_objCharacter, intCost, LanguageManager.Instance.GetString("String_ExpenseVehicleRetrofit").Replace("{0}", objVehicle.DisplayName), null))
+				return new EquipmentAddition<VehicleMod>(AdditionRefusal.NotEnoughNuyen);
+
+			VehicleMod objRetrofit = NewVehicleMod("Retrofit", 0);
+			objRetrofit.Cost = intCost.ToString();
+			objVehicle.Mods.Add(objRetrofit);
+			_objRemover.RemoveVehicle(objMod.InternalId);
+			return new EquipmentAddition<VehicleMod>(objRetrofit);
+		}
+
+		/// <summary>
 		/// Why a piece of Cyberware takes no further plugin, None if it does.
 		/// </summary>
 		public AdditionRefusal RefusalForPlugin(Cyberware objHolder)

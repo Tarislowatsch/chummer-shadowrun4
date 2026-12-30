@@ -4744,76 +4744,8 @@ namespace Chummer
 
 		private void cmdDeleteVehicle_Click(object sender, EventArgs e)
 		{
-			// Delete the selected Vehicle.
-			try
-			{
-				if (treVehicles.SelectedNode.Level == 0)
-					return;
-			}
-			catch
-			{
-				return;
-			}
-
-			string strId = treVehicles.SelectedNode.Tag.ToString();
-			if (_objFunctions.ShowRefusal(_objRemover.RefusalFor(strId)))
-				return;
-
-			// Anything else has an InternalId for its Tag. After a renaming, only the text is right.
-			Vehicle objFoundVehicle = _objFunctions.FindVehicle(treVehicles.SelectedNode.Parent.Tag.ToString(), _objCharacter.Vehicles);
-			Guid guiItem;
-			if (objFoundVehicle != null && !Guid.TryParse(strId, out guiItem))
-			{
-				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicleLocation")))
-					return;
-
-				_objRemover.RemoveVehicleLocation(treVehicles.SelectedNode.Text, objFoundVehicle);
-				_objFunctions.DissolveLocation(treVehicles.SelectedNode, treVehicles.SelectedNode.Parent);
-			}
-			else
-			{
-				if (!_objFunctions.ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicle")))
-					return;
-
-				VehicleMod objMod = _objFunctions.FindVehicleMod(strId, _objCharacter.Vehicles, out objFoundVehicle);
-				if (objMod != null)
-				{
-					// If this is the Obsolete Mod, the user must select a percentage. This will create an Expense that costs X% of the Vehicle's base cost to remove the special Obsolete Mod.
-					if (objMod.Name == "Obsolete" || (objMod.Name == "Obsolescent" && _objOptions.AllowObsolescentUpgrade))
-					{
-						frmSelectNumber frmModPercent = new frmSelectNumber();
-						frmModPercent.Minimum = 0;
-						frmModPercent.Maximum = 1000;
-						frmModPercent.Description = LanguageManager.Instance.GetString("String_Retrofit");
-						frmModPercent.ShowDialog(this);
-
-						if (frmModPercent.DialogResult == DialogResult.Cancel)
-							return;
-
-						int intPercentage = frmModPercent.SelectedValue;
-						int intVehicleCost = Convert.ToInt32(objFoundVehicle.Cost);
-
-						// Make sure the character has enough Nuyen for the expense.
-						int intCost = Convert.ToInt32(Convert.ToDouble(intVehicleCost, GlobalOptions.Instance.CultureInfo) * (Convert.ToDouble(intPercentage, GlobalOptions.Instance.CultureInfo) / 100.0), GlobalOptions.Instance.CultureInfo);
-						VehicleMod objRetrofit = new VehicleMod(_objCharacter);
-
-						XmlDocument objVehiclesDoc = XmlManager.Instance.Load("vehicles.xml");
-						XmlNode objXmlNode = objVehiclesDoc.SelectSingleNode("/chummer/mods/mod[name = \"Retrofit\"]");
-						objRetrofit.Create(objXmlNode, 0);
-						objRetrofit.Cost = intCost.ToString();
-						objFoundVehicle.Mods.Add(objRetrofit);
-						_objFunctions.CreateVehicleModTreeNode(objRetrofit, treVehicles.SelectedNode.Parent, _objVehicleTree);
-					}
-				}
-
-				_objFunctions.ShowRemoval(_objRemover.RemoveVehicle(strId), treVehicles, treVehicles);
-			}
-
-			UpdateCharacterInfo();
-			RefreshSelectedVehicle();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			if (_objFunctions.DeleteFromVehicles(this, _objRemover, _objAdder, _objVehicleTree))
+				ShowVehicleChange();
 		}
 
 		private void cmdAddMartialArt_Click(object sender, EventArgs e)

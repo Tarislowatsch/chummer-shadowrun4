@@ -782,6 +782,66 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Delete what is selected in the Vehicle list, if the user confirms it. An outdated Vehicle gets a retrofit.
+		/// </summary>
+		/// <param name="frmOwner">Form that owns the dialog.</param>
+		/// <param name="objRemover">Removes the item from the character.</param>
+		/// <param name="objAdder">Retrofits the Vehicle.</param>
+		/// <param name="objVehicleTree">Vehicle list that holds the item.</param>
+		/// <returns>Whether anything changed.</returns>
+		public bool DeleteFromVehicles(IWin32Window frmOwner, EquipmentRemover objRemover, EquipmentAdder objAdder, FormVehicleTree objVehicleTree)
+		{
+			TreeNode objNode = objVehicleTree.SelectedNode;
+			if (objNode == null || objNode.Level == 0)
+				return false;
+
+			string strId = objNode.Tag.ToString();
+			if (ShowRefusal(objRemover.RefusalFor(strId)))
+				return false;
+
+			// Anything else has an InternalId for its Tag. After a renaming, only the text is right.
+			Vehicle objVehicle = FindVehicle(objNode.Parent.Tag.ToString(), _objCharacter.Vehicles);
+			if (objVehicle != null && !Guid.TryParse(strId, out _))
+			{
+				if (!ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicleLocation")))
+					return false;
+
+				objRemover.RemoveVehicleLocation(objNode.Text, objVehicle);
+				DissolveLocation(objNode, objNode.Parent);
+				return true;
+			}
+
+			if (!ConfirmDelete(LanguageManager.Instance.GetString("Message_DeleteVehicle")))
+				return false;
+
+			VehicleMod objMod = FindVehicleMod(strId, _objCharacter.Vehicles, out objVehicle);
+			return objMod != null && objAdder.NeedsRetrofit(objMod)
+				? PickRetrofit(frmOwner, objAdder, objMod, objVehicle, objVehicleTree)
+				: ShowRemoval(objRemover.RemoveVehicle(strId), objNode.TreeView, objNode.TreeView);
+		}
+
+		private bool PickRetrofit(IWin32Window frmOwner, EquipmentAdder objAdder, VehicleMod objMod, Vehicle objVehicle, FormVehicleTree objVehicleTree)
+		{
+			frmSelectNumber frmPickPercent = new frmSelectNumber
+			{
+				Minimum = 0,
+				Maximum = 1000,
+				Description = LanguageManager.Instance.GetString("String_Retrofit"),
+			};
+			if (frmPickPercent.ShowDialog(frmOwner) == DialogResult.Cancel)
+				return false;
+
+			EquipmentAddition<VehicleMod> objRetrofit = objAdder.Retrofit(objMod, objVehicle, frmPickPercent.SelectedValue);
+			if (ShowRefusal(objRetrofit.Refusal))
+				return false;
+
+			TreeNode objNode = objVehicleTree.SelectedNode;
+			CreateVehicleModTreeNode(objRetrofit.Item, objNode.Parent, objVehicleTree);
+			objNode.Remove();
+			return true;
+		}
+
+		/// <summary>
 		/// Let the user pick Weapons for the selected mount of a Vehicle.
 		/// </summary>
 		/// <param name="frmOwner">Form that owns the dialog.</param>

@@ -32,11 +32,20 @@ namespace Chummer
 		/// <param name="intQty">How many of it an undo takes back.</param>
 		public static bool TryBook(Character objCharacter, int intPrice, string strReason, NuyenExpenseType objType, string strObjectId, int intQty = 0)
 		{
+			ExpenseUndo objUndo = new ExpenseUndo();
+			objUndo.CreateNuyen(objType, strObjectId, intQty);
+			return TryBook(objCharacter, intPrice, strReason, objUndo);
+		}
+
+		/// <summary>
+		/// Take the price from the character's Nuyen and log it. False if the character cannot afford it.
+		/// </summary>
+		/// <param name="objUndo">Null: it cannot be undone.</param>
+		public static bool TryBook(Character objCharacter, int intPrice, string strReason, ExpenseUndo objUndo)
+		{
 			if (intPrice > objCharacter.Nuyen)
 				return false;
 
-			ExpenseUndo objUndo = new ExpenseUndo();
-			objUndo.CreateNuyen(objType, strObjectId, intQty);
 			ExpenseLogEntry.Log(objCharacter, intPrice, strReason, ExpenseType.Nuyen, objUndo);
 			objCharacter.Nuyen -= intPrice;
 			return true;

@@ -389,14 +389,34 @@ namespace Chummer.GoldenMaster.Tests
 
 			Vehicle drone = adder.AddVehicle(FordDrone, 10, false).Item;
 			adder.AddUsedVehicle(FordDrone, "10R", 3000, 10, false);
-			adder.AddVehicleMod("Ammo Bins", 0, 10, false, drone);
+			VehicleMod bins = adder.AddVehicleMod("Ammo Bins", 0, 10, false, drone).Item;
+			adder.Retrofit(bins, drone, 10);
 
 			Assert.Equal(new[]
 			{
 				"-4950 Purchased Vehicle Ford LEBD-1 (Medium) AddVehicle",
 				"-3300 Purchased Vehicle Ford LEBD-1 (Medium) AddVehicle",
 				"-220 Purchased Vehicle Mod Ammo Bins AddVehicleMod",
+				"-450 Retrofitted Ford LEBD-1 (Medium) ",
 			}, character.ExpenseEntries.Select(entry => entry.Amount + " " + entry.Reason + " " + entry.Undo?.NuyenType));
+		}
+
+		// The last Nuyen is enough, a missing one is not.
+		[Theory]
+		[InlineData(1350, AdditionRefusal.None, 0, "Retrofit")]
+		[InlineData(1349, AdditionRefusal.NotEnoughNuyen, 1349, "Obsolete")]
+		public void ARefusedRetrofitLeavesTheVehicleAsItIs(int nuyen, AdditionRefusal refusal, int left, string mod)
+		{
+			Character character = new Character { Created = true, Nuyen = nuyen };
+			EquipmentAdder adder = AdderFor(character);
+			Vehicle drone = adder.AddVehicle(FordDrone, 0, true).Item;
+			drone.Mods.Clear();
+			drone.Mods.Add(new VehicleMod(character) { Name = "Obsolete" });
+
+			Assert.Equal(refusal, adder.Retrofit(drone.Mods.Single(), drone, Percent).Refusal);
+
+			Assert.Equal(left, character.Nuyen);
+			Assert.Equal(mod, drone.Mods.Single().Name);
 		}
 
 		[Theory]
