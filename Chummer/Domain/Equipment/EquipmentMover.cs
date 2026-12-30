@@ -79,7 +79,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Move some pieces of Gear out of a Vehicle, so that the character carries them and gets their bonuses.
+		/// Move some pieces of Gear out of a Vehicle. The character gets their bonuses.
 		/// </summary>
 		public GearMove MoveToInventory(Gear objGear, int intQuantity)
 		{
@@ -106,7 +106,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Mount a Weapon the character carries. The Gear in its accessories no longer gives them its bonuses.
+		/// Mount a Weapon the character carries. The Gear in its accessories gives no more bonuses.
 		/// </summary>
 		/// <returns>InternalIds of the Weapons that Gear brought along.</returns>
 		public IReadOnlyList<string> MoveToVehicle(Weapon objWeapon, VehicleMod objMount)
@@ -119,7 +119,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Take a Weapon off its mount, so that the character carries it and gets the bonuses of the Gear in its accessories.
+		/// Take a Weapon off its mount. The Gear in its accessories gives its bonuses again.
 		/// </summary>
 		/// <returns>Why it stays in the Vehicle, None if it was moved.</returns>
 		public RemovalRefusal MoveToInventory(Weapon objWeapon)

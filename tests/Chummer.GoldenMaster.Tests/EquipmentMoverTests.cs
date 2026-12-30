@@ -152,7 +152,8 @@ namespace Chummer.GoldenMaster.Tests
 			return van;
 		}
 
-		// With a plugin. Each brings a weapon if there is a list for it, and gives a bonus with a chosen value if carried.
+		// - with a plugin, both bring a weapon into the given list
+		// - carried gear gives its bonuses, with a chosen value
 		private Gear Bought(int quantity, List<Gear> holder, List<Weapon> weapons)
 		{
 			Gear kit = NewGear("kit", quantity, weapons);
@@ -171,12 +172,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		private Gear NewGear(string name, int quantity, List<Weapon> weapons)
 		{
-			Gear gear = new Gear(character) { Name = name, Category = "Tools", Extra = "Pistols", Quantity = quantity, Bonus = ProbeObjects.Bonus("<selecttext />") };
-			if (weapons != null)
-			{
-				weapons.Add(new Weapon(character) { Name = "gun of " + name });
-				gear.WeaponID = weapons.Last().InternalId;
-			}
+			Gear gear = ProbeObjects.NewGear(character, name, weapons);
+			gear.Category = "Tools";
+			gear.Extra = "Pistols";
+			gear.Quantity = quantity;
+			gear.Bonus = ProbeObjects.Bonus("<selecttext />");
 			return gear;
 		}
 

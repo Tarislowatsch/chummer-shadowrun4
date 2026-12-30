@@ -822,7 +822,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Create the Improvements of a piece of Gear, without its plugins. A Focus gives them only while it is bonded.
+		/// Create the Improvements of a piece of Gear without its plugins, of a Focus only while bonded.
 		/// </summary>
 		public void AddGearBonus(Gear objGear, ImprovementManager objImprovementManager)
 		{

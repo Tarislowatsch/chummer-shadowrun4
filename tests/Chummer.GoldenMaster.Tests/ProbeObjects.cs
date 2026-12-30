@@ -16,6 +16,19 @@ namespace Chummer.GoldenMaster.Tests
 			return gear;
 		}
 
+		// With weapons given, the gear brings one named after it.
+		internal static Gear NewGear(Character character, string name, ICollection<Weapon> weapons)
+		{
+			Gear gear = new Gear(character) { Name = name };
+			if (weapons != null)
+			{
+				Weapon weapon = new Weapon(character) { Name = name + " weapon" };
+				weapons.Add(weapon);
+				gear.WeaponID = weapon.InternalId;
+			}
+			return gear;
+		}
+
 		// The book with the plugins of programs.
 		internal static void EnableUnwired(Character character)
 		{

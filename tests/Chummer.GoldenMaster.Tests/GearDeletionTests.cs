@@ -120,18 +120,12 @@ namespace Chummer.GoldenMaster.Tests
 				_functions.DeleteVehicleGear(stowed, vehicle, _improvements).Select(id => _names[id]));
 		}
 
-		// With weapons given, the gear brings one named after it.
 		private Gear NewGear(string name, ICollection<Weapon> weapons = null)
 		{
-			Gear gear = new Gear(_character) { Name = name };
+			Gear gear = ProbeObjects.NewGear(_character, name, weapons);
 			_names.Add(gear.InternalId, name);
 			if (weapons != null)
-			{
-				Weapon weapon = new Weapon(_character) { Name = name + " weapon" };
-				_names.Add(weapon.InternalId, weapon.Name);
-				weapons.Add(weapon);
-				gear.WeaponID = weapon.InternalId;
-			}
+				_names.Add(gear.WeaponID, weapons.Last().Name);
 			return gear;
 		}
 
