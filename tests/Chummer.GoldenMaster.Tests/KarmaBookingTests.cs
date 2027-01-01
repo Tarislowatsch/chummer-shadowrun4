@@ -1,7 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.KarmaPurchaseTests;
+using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
+using static Chummer.GoldenMaster.Tests.KarmaUndoTests;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -9,7 +14,6 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class KarmaBookingTests
 	{
-		private const string Career = @"Another Rainy Night\Thomas McAllister.chum";
 		private const string ItemId = "item";
 		private const int Price = 10;
 
@@ -67,70 +71,186 @@ namespace Chummer.GoldenMaster.Tests
 			}
 		}
 
-		[Fact]
-		public void AMetamagicRefusedAfterItsChoiceLeavesNoBonus()
+		// A purchase whose karma is gone before the booking.
+		private sealed class Refusal
 		{
-			AssertNothingKept("cmdAddMetamagic_Click", character =>
-			{
-				character.Metamagics.Clear();
-				for (int i = 0; i < character.InitiateGrade; i++)
-					character.Metamagics.Add(new Metamagic(character));
-				character.Options.KarmaMetamagic = Price;
-			}, (dialog, spend) => FormHost.Confirm<frmSelectMetamagic>(dialog, () =>
-			{
-				FormHost.ControlField<ListBox>(dialog, "lstMetamagic").SelectedValue = "Quickening";
-				spend();
-			}));
+			internal string Fixture = Magician;
+			internal Action<Character> Prepare = character => { };
+			internal Action<Form> Buy;
+			// Null: no dialog but the question.
+			internal Func<Form, bool> Choose;
+			// - the dialog that is open when the karma goes
+			// - null: the question that follows every choice
+			internal Type SpentIn;
 		}
 
-		// The option asks for a text after the price was checked.
-		[Fact]
-		public void AnOptionRefusedAfterItsTextLeavesNoBonus()
+		private static readonly Dictionary<string, Refusal> Refusals = new Dictionary<string, Refusal>
 		{
-			AssertNothingKept("tsAddComplexFormOption_Click", character =>
-			{
-				character.TechPrograms.Clear();
-				character.TechPrograms.Add(new TechProgram(character) { Name = "Attack", Category = "Hacking", Capacity = "4", Rating = 4 });
-				character.Options.KarmaComplexFormOption = Price;
-			}, (dialog, spend) => FormHost.Confirm<frmSelectProgramOption>(dialog,
-				() => FormHost.ControlField<ListBox>(dialog, "lstOptions").SelectedValue = "Limitation")
-				|| FormHost.Confirm<frmSelectText>(dialog, () =>
+			{ "attribute", new Refusal { Buy = form => FormHost.Click(form, "cmdImproveBOD_Click") } },
+			// Only the technomancer has a group that is still whole.
+			{ "grouped skill", new Refusal { Fixture = Technomancer, Buy = form => FormHost.Click(Active(form, "Computer"), "cmdImproveSkill_Click") } },
+			{ "knowledge skill", new Refusal { Buy = form => FormHost.Click(Knowledge(form, "Gaming"), "cmdImproveSkill_Click") } },
+			{ "grouped specialization", new Refusal { Fixture = Technomancer, Buy = form => Specialize(Active(form, "Computer"), "Astral") } },
+			{ "skill group", new Refusal { Buy = form => FormHost.Click(GroupControl(form, "Animal Husbandry"), "cmdImproveSkill_Click") } },
+			{ "spell", new Refusal
 				{
-					FormHost.ControlField<TextBox>(dialog, "txtValue").Text = "Test";
-					spend();
-				}));
+					Buy = form => FormHost.Click(form, "cmdAddSpell_Click"),
+					Choose = dialog => PickSpell(dialog, "Manabolt"),
+				} },
+			{ "quickening", new Refusal
+				{
+					Prepare = character => AddSpell(character),
+					Buy = form =>
+					{
+						Pick(form, "treSpells", Of(form).Spells.Last().InternalId);
+						FormHost.Click(form, "cmdQuickenSpell_Click");
+					},
+					Choose = dialog => EquipmentForm.EnterNumber(dialog, 7),
+				} },
+			{ "complex form", new Refusal
+				{
+					Buy = form => FormHost.Click(form, "cmdAddComplexForm_Click"),
+					Choose = dialog => PickProgram(dialog, "Empathy Software"),
+				} },
+			{ "complex form raise", new Refusal
+				{
+					Prepare = character => AddComplexForm(character, true),
+					Buy = form => RaiseComplexForm(form, program => program.InternalId),
+				} },
+			{ "option raise", new Refusal
+				{
+					Prepare = character => AddComplexForm(character, true),
+					Buy = form => RaiseComplexForm(form, program => program.Options.Single().InternalId),
+				} },
+			// The option asks for its text after the question.
+			{ "option", new Refusal
+				{
+					Prepare = character => AddComplexForm(character, false),
+					Buy = ClickAddOption,
+					Choose = dialog => Pick<frmSelectProgramOption>(dialog, "lstOptions", "Limitation") || EnterText(dialog),
+					SpentIn = typeof(frmSelectText),
+				} },
+			{ "martial art", new Refusal
+				{
+					Prepare = character => character.MartialArts.Clear(),
+					Buy = form => FormHost.Click(form, "cmdAddMartialArt_Click"),
+					Choose = dialog => Pick<frmSelectMartialArt>(dialog, "lstMartialArts", "Arnis De Mano"),
+					SpentIn = typeof(frmSelectMartialArt),
+				} },
+			{ "martial art raise", new Refusal
+				{
+					Prepare = character => AddMartialArt(character, 1),
+					Buy = form =>
+					{
+						OpenAndPick(form, "treMartialArts", "Arnis De Mano");
+						FormHost.Click(form, "cmdImproveMartialArtsRating_Click");
+					},
+				} },
+			{ "maneuver", new Refusal
+				{
+					Prepare = character => AddMartialArtWithManeuvers(character, 1, 0),
+					Buy = form => FormHost.Click(form, "cmdAddManeuver_Click"),
+					Choose = dialog => Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch"),
+					SpentIn = typeof(frmSelectMartialArtManeuver),
+				} },
+			{ "metamagic", new Refusal
+				{
+					Prepare = character => MagicKarmaTests.AddMetamagics(character, character.InitiateGrade),
+					Buy = form => FormHost.Click(form, "cmdAddMetamagic_Click"),
+					Choose = dialog => Pick<frmSelectMetamagic>(dialog, "lstMetamagic", "Quickening"),
+					SpentIn = typeof(frmSelectMetamagic),
+				} },
+			{ "quality", new Refusal
+				{
+					Buy = form => FormHost.Click(form, "cmdAddQuality_Click"),
+					Choose = dialog => PickQuality(dialog, "Toughness", "Positive"),
+				} },
+			{ "quality bought off", new Refusal
+				{
+					Prepare = character => OnlyQuality(character, "Weak Immune System"),
+					Buy = form => BuyOff(form, Of(form).Qualities.Single().InternalId),
+				} },
+			{ "quality swap", new Refusal
+				{
+					Prepare = character => OnlyQuality(character, "Ambidextrous"),
+					Buy = form => Swap(form, Of(form).Qualities.Single().InternalId),
+					Choose = dialog => PickQuality(dialog, "Toughness", "Positive"),
+				} },
+			{ "focus", new Refusal
+				{
+					Prepare = character => AddFocus(character),
+					Buy = form => Node(form, "treFoci", Of(form).Gear.Last().InternalId).Checked = true,
+				} },
+			{ "grade", new Refusal { Buy = form => FormHost.Click(form, "cmdImproveInitiation_Click") } },
+			{ "group", new Refusal
+				{
+					Prepare = character => character.GroupMember = false,
+					Buy = form => FormHost.ControlField<CheckBox>(form, "chkJoinGroup").Checked = true,
+				} },
+		};
+
+		public static IEnumerable<object[]> RefusedPurchases()
+		{
+			return Refusals.Keys.Select(name => new object[] { name });
 		}
 
-		// Spending the karma while a dialog is open gets past the form's own check.
-		private static void AssertNothingKept(string handler, Action<Character> prepare, Func<Form, Action, bool> answer)
+		// - the form's own check has passed by then: only the booking can refuse
+		// - the whole save is compared, without what the purchase should touch being named
+		[Theory]
+		[MemberData(nameof(RefusedPurchases))]
+		public void ARefusedBookingChangesNothing(string name)
 		{
-			Character buyer = null;
+			Refusal refusal = Refusals[name];
+			string folder = Scratch.Fresh("KarmaBooking");
+			Form form = null;
 			bool spent = false;
-			FormHost.Shared.OpenChecked(Career, (form, character) =>
+			Action spend = () =>
 			{
-				TreeView programs = FormHost.ControlField<TreeView>(form, "treComplexForms");
-				programs.SelectedNode = FormHost.Nodes(programs.Nodes).SingleOrDefault(node => node.Level == 1);
-				int entries = character.ExpenseEntries.Count, metamagics = character.Metamagics.Count;
-				string[] improvements = character.Improvements.Select(improvement => improvement.SourceName).ToArray();
-
-				FormHost.Click(form, handler);
+				Of(form).Karma = 0;
+				spent = true;
+			};
+			FormHost.Result result = FormHost.Shared.OpenChecked(refusal.Fixture, (opened, character) =>
+			{
+				form = opened;
+				character.Karma = 0;
+				string before = Saved(character, folder);
+				character.Karma = 1000;
+				// Posted: the next window to open runs it.
+				if (refusal.Choose == null)
+					form.BeginInvoke(spend);
+				refusal.Buy(form);
 
 				Assert.True(spent);
-				Assert.Equal(0, character.Karma);
-				Assert.Equal(entries, character.ExpenseEntries.Count);
-				Assert.Equal(metamagics, character.Metamagics.Count);
-				Assert.Empty(character.TechPrograms.SelectMany(program => program.Options));
-				Assert.Equal(improvements, character.Improvements.Select(improvement => improvement.SourceName));
-			}, dialog => answer(dialog, () =>
+				Assert.Equal(before, Saved(character, folder));
+			}, dialog =>
 			{
-				buyer.Karma = 0;
-				spent = true;
-			}), character =>
+				if (dialog.GetType() == refusal.SpentIn)
+					spend();
+				bool answered = refusal.Choose != null && refusal.Choose(dialog);
+				if (answered && refusal.SpentIn == null)
+					form.BeginInvoke(spend);
+				return answered;
+			}, character =>
 			{
-				buyer = character;
-				character.Karma = Price;
-				prepare(character);
+				character.Options.ConfirmKarmaExpense = true;
+				character.Options.ConfirmDelete = false;
+				refusal.Prepare(character);
 			}, new[] { FormHost.IDYES });
+
+			Assert.DoesNotContain(Title("MessageTitle_NotEnoughKarma"), result.DialogTitles);
+		}
+
+		private static void RaiseComplexForm(Form form, Func<TechProgram, string> id)
+		{
+			Pick(form, "treComplexForms", id(Of(form).TechPrograms.Single()));
+			FormHost.Click(form, "cmdImproveComplexForm_Click");
+		}
+
+		private static string Saved(Character character, string folder)
+		{
+			string path = Path.Combine(folder, "refused.chum");
+			Fixtures.Save(character, path);
+			return File.ReadAllText(path);
 		}
 	}
 }
