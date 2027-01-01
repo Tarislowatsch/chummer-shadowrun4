@@ -695,7 +695,7 @@ namespace Chummer
 				if (GlobalOptions.Instance.Language != "en-us")
 				{
 					XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/categories/category[. = \"" + _strCategory + "\"]");
+					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/categories/category[. = " + XPathLiteral.Of(AmmoCategory) + "]");
 					if (objNode != null)
 					{
 						if (objNode.Attributes["translate"] != null)

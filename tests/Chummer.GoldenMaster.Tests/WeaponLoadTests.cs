@@ -9,17 +9,21 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class WeaponLoadTests
 	{
-		// - "<language> | <weapon> | range, name, page, category" after a save with an empty range
+		// - "<language> | <weapon> | range, name, page, category, ammunition" after a save with an empty range
 		private static readonly string[] Pinned =
 		{
-			"en-us | Hammerli 620S | Heavy Pistols, Hammerli 620S, 317, Light Pistols",
-			"en-us | Ares Predator IV | , Ares Predator IV, 317, Heavy Pistols",
-			"en-us | Unknown Blaster | , Unknown Blaster, 317, Unknown Pistols",
-			"en-us | Say \"Hi\" | , Say \"Hi\", 317, Say \"Pistols\"",
-			"de | Hammerli 620S | Heavy Pistols, Hammerli 620S, 362, Leichte Pistolen",
-			"de | Ares Predator IV | , Ares Predator IV, 362, Schwere Pistolen",
-			"de | Unknown Blaster | , Unknown Blaster, 317, Unknown Pistols",
-			"de | Say \"Hi\" | , Say \"Hi\", 317, Say \"Pistols\"",
+			"en-us | Hammerli 620S | Heavy Pistols, Hammerli 620S, 317, Light Pistols, Light Pistols",
+			"en-us | Ares Predator IV | , Ares Predator IV, 317, Heavy Pistols, Heavy Pistols",
+			"en-us | Esprit RMM-6 | Missile Launchers, Esprit RMM-6, 173, Vehicle Weapons, Missile Launchers",
+			"en-us | FA XM-407 | Missile Launchers, FA XM-407, 173, Vehicle Weapons, Grenade Launchers",
+			"en-us | Unknown Blaster | , Unknown Blaster, 317, Unknown Pistols, Unknown Pistols",
+			"en-us | Say \"Hi\" | , Say \"Hi\", 317, Say \"Pistols\", Say \"Pistols\"",
+			"de | Hammerli 620S | Heavy Pistols, Hammerli 620S, 362, Leichte Pistolen, Leichte Pistolen",
+			"de | Ares Predator IV | , Ares Predator IV, 362, Schwere Pistolen, Schwere Pistolen",
+			"de | Esprit RMM-6 | Missile Launchers, Esprit RMM-6, 190, Fahrzeugwaffen, Raketenwerfer",
+			"de | FA XM-407 | Missile Launchers, FA XM-407, 190, Fahrzeugwaffen, Granatwerfer",
+			"de | Unknown Blaster | , Unknown Blaster, 317, Unknown Pistols, Unknown Pistols",
+			"de | Say \"Hi\" | , Say \"Hi\", 317, Say \"Pistols\", Say \"Pistols\"",
 		};
 
 		[Fact]
@@ -64,6 +68,8 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Loaded("Hammerli 620S", null, null),
 					Loaded("Ares Predator IV", null, null),
+					Loaded("Esprit RMM-6", null, null),
+					Loaded("FA XM-407", null, null),
 					// - a custom weapon gone from the data: neither the item nor its category resolves
 					Loaded("Ares Predator IV", "Unknown Blaster", "Unknown Pistols"),
 					// - custom data or an edited save may put a quote into a name
@@ -94,7 +100,7 @@ namespace Chummer.GoldenMaster.Tests
 				string range = ProbeObjects.Saved(loaded.Save)
 					.SelectSingleNode("weapon/range").InnerText;
 				return (savedName ?? dataName) + " | " + range
-					+ ", " + loaded.DisplayNameShort + ", " + loaded.Page + ", " + loaded.DisplayCategory;
+					+ ", " + loaded.DisplayNameShort + ", " + loaded.Page + ", " + loaded.DisplayCategory + ", " + loaded.DisplayAmmoCategory;
 			}
 		}
 	}
