@@ -509,13 +509,8 @@ namespace Chummer.GoldenMaster.Tests
 				.Concat(weapons.SelectMany(weapon => weapon.WeaponMods))
 				.Concat(character.Cyberware)
 				.Concat(character.Cyberware.SelectMany(cyberware => cyberware.Children))
-				.Concat(WithPlugins(character.Gear.Concat(character.Armor.SelectMany(armor => armor.Gear))
+				.Concat(CommonFunctions.WithPlugins(character.Gear.Concat(character.Armor.SelectMany(armor => armor.Gear))
 					.Concat(character.Vehicles.SelectMany(vehicle => vehicle.Gear))));
-		}
-
-		internal static IEnumerable<Gear> WithPlugins(IEnumerable<Gear> gears)
-		{
-			return gears.SelectMany(gear => new[] { gear }.Concat(WithPlugins(gear.Children)));
 		}
 
 		private static bool IsShown(Form form, string id)

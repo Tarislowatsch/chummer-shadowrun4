@@ -72,9 +72,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | focus, at the limit in other gear and another bound",
-				"combat SpellCategory Combat 45; power SkillAttribute MAG 2; power bonded; combat "
-				+ "bonded; bound Spellcasting Focus (Combat) (Force 45); bound Power Focus (Force 2); "
-				+ "listed Power Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); dirty"
+				"combat SpellCategory Combat 45; combat bonded; bound Spellcasting Focus (Combat) (Force "
+				+ "45); listed Power Focus (Force 2); listed Spellcasting Focus (Health) (Force 1); listed "
+				+ "Spellcasting Focus (Combat) (Force 45) x; dirty; told Cannot Bond Focus"
 			},
 			{
 				"career | focus, bound",
@@ -97,19 +97,24 @@ namespace Chummer.GoldenMaster.Tests
 				"career | focus, dragged into other gear",
 				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
 				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
-				+ "dirty"
+				+ "listed Power Focus (Force 2) x; dirty"
 			},
 			{
 				"career | focus, dragged into other gear and freed",
-				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
-				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
-				+ "dirty"
+				"listed Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force "
+				+ "5); listed Power Focus (Force 2); dirty"
 			},
 			{
 				"career | focus, dragged into other gear, taken off and put on",
 				"bag Skill Disguise 1; power SkillAttribute MAG 2; power bonded; bound Power Focus "
 				+ "(Force 2); listed Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus "
-				+ "(Combat) (Force 5); dirty"
+				+ "(Combat) (Force 5); listed Power Focus (Force 2) x; dirty"
+			},
+			{
+				"career | focus, in other gear after adding plugins",
+				"inner SkillAttribute MAG 3; listed Power Focus (Force 2); listed Spellcasting Focus "
+				+ "(Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); listed Power Focus "
+				+ "(Force 3); clean"
 			},
 			{
 				"career | gear, taken off and put on with a plugin that is off",
@@ -215,22 +220,27 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | stack, dragged into other gear",
 				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
-				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); dirty"
+				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); listed Stacked Focus: "
+				+ "Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1) x; dirty"
 			},
 			{
 				"career | stack, dragged into other gear and freed",
-				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
-				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); dirty"
+				"power bonded; health bonded; stack of 2; listed Spellcasting Focus (Combat) (Force 5); "
+				+ "listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1); "
+				+ "dirty"
 			},
 			{
 				"career | stack, dragged into other gear that is taken off",
 				"power bonded; health bonded; stack of 2 bonded; listed Spellcasting Focus (Combat) "
-				+ "(Force 5); dirty"
+				+ "(Force 5); listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) "
+				+ "(Rating 1) x; dirty"
 			},
 			{
 				"career | stack, dragged into other gear, taken off and put on",
-				"bag Skill Disguise 1; power bonded; health bonded; stack of 2 bonded; listed "
-				+ "Spellcasting Focus (Combat) (Force 5); dirty"
+				"bag Skill Disguise 1; stack SkillAttribute MAG 2; stack SpellCategory Health 1; power "
+				+ "bonded; health bonded; stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); "
+				+ "listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1) x; "
+				+ "dirty"
 			},
 			{
 				"career | stack, of two",
@@ -315,9 +325,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | focus, at the limit in other gear and another bound",
-				"combat SpellCategory Combat 25; power SkillAttribute MAG 2; power bonded; combat "
-				+ "bonded; bound Spellcasting Focus (Combat) (Force 25); bound Power Focus (Force 2); "
-				+ "listed Power Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); dirty"
+				"combat SpellCategory Combat 25; combat bonded; bound Spellcasting Focus (Combat) (Force "
+				+ "25); listed Power Focus (Force 2); listed Spellcasting Focus (Health) (Force 1); listed "
+				+ "Spellcasting Focus (Combat) (Force 25) x; dirty; told Cannot Bond Focus"
 			},
 			{
 				"creation | focus, bound",
@@ -340,19 +350,24 @@ namespace Chummer.GoldenMaster.Tests
 				"creation | focus, dragged into other gear",
 				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
 				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
-				+ "dirty"
+				+ "listed Power Focus (Force 2) x; dirty"
 			},
 			{
 				"creation | focus, dragged into other gear and freed",
-				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
-				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
-				+ "dirty"
+				"listed Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force "
+				+ "5); listed Power Focus (Force 2); dirty"
 			},
 			{
 				"creation | focus, dragged into other gear, taken off and put on",
 				"bag Skill Disguise 1; power SkillAttribute MAG 2; power bonded; bound Power Focus "
 				+ "(Force 2); listed Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus "
-				+ "(Combat) (Force 5); dirty"
+				+ "(Combat) (Force 5); listed Power Focus (Force 2) x; dirty"
+			},
+			{
+				"creation | focus, in other gear after adding plugins",
+				"inner SkillAttribute MAG 3; listed Power Focus (Force 2); listed Spellcasting Focus "
+				+ "(Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); listed Power Focus "
+				+ "(Force 3); clean"
 			},
 			{ "creation | gear, rated", "case Skill Disguise 1; dirty" },
 			{
@@ -476,22 +491,27 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | stack, dragged into other gear",
 				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
-				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); dirty"
+				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); listed Stacked Focus: "
+				+ "Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1) x; dirty"
 			},
 			{
 				"creation | stack, dragged into other gear and freed",
-				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
-				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); dirty"
+				"power bonded; health bonded; stack of 2; listed Spellcasting Focus (Combat) (Force 5); "
+				+ "listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1); "
+				+ "dirty"
 			},
 			{
 				"creation | stack, dragged into other gear that is taken off",
 				"power bonded; health bonded; stack of 2 bonded; listed Spellcasting Focus (Combat) "
-				+ "(Force 5); dirty"
+				+ "(Force 5); listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) "
+				+ "(Rating 1) x; dirty"
 			},
 			{
 				"creation | stack, dragged into other gear, taken off and put on",
-				"bag Skill Disguise 1; power bonded; health bonded; stack of 2 bonded; listed "
-				+ "Spellcasting Focus (Combat) (Force 5); dirty"
+				"bag Skill Disguise 1; stack SkillAttribute MAG 2; stack SpellCategory Health 1; power "
+				+ "bonded; health bonded; stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); "
+				+ "listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1) x; "
+				+ "dirty"
 			},
 			{
 				"creation | stack, of two",
@@ -894,6 +914,12 @@ namespace Chummer.GoldenMaster.Tests
 			{ "stack, bound and taken off", Of(Foci, kit => { StackAndBind(kit); kit.Check("chkGearEquipped", false); }) },
 			{ "stack, bound, taken off and put on", Of(Foci, kit => { StackAndBind(kit); kit.Check("chkGearEquipped", false); kit.Check("chkGearEquipped", true); }) },
 			{ "focus, dragged into other gear and freed", Of(Foci, kit => { kit.Bind("power", true); kit.DragInto("power", "bag"); kit.Free("power"); }) },
+			{ "focus, in other gear after adding plugins", Of(Foci, kit =>
+				{
+					kit.AddGear("inner", "Power Focus", 3, kit.Get<Gear>("bag"));
+					kit.Select("treGear", "bag");
+					FormHost.Click(kit.Form, "tsGearAddAsPlugin_Click");
+				}) },
 			{ "focus, at the limit in other gear and another bound", Of(kit =>
 				{
 					Foci(kit);
@@ -979,6 +1005,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static bool Answer(Form dialog, Kit kit)
 		{
+			if (dialog is frmSelectGear)
+				return FormHost.CancelIfLeftOpen(dialog);
 			if (!(dialog is frmSelectItem))
 			{
 				kit.Asked.Add("asked by " + PromptHost.Window(dialog));

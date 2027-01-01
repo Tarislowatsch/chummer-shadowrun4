@@ -13,11 +13,13 @@ namespace Chummer
 	{
 		private readonly Character _objCharacter;
 		private readonly ImprovementManager _objImprovementManager;
+		private readonly CommonFunctions _objFunctions;
 
 		public EquipmentBonuses(Character objCharacter, ImprovementManager objImprovementManager)
 		{
 			_objCharacter = objCharacter;
 			_objImprovementManager = objImprovementManager;
+			_objFunctions = new CommonFunctions(objCharacter);
 		}
 
 		/// <summary>
@@ -87,7 +89,8 @@ namespace Chummer
 		public void Renew(StackedFocus objStack)
 		{
 			_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId);
-			if (objStack.Bonded && _objCharacter.Gear.Any(objGear => objGear.InternalId == objStack.GearId && objGear.Equipped))
+			Gear objStackItem = _objFunctions.FindGear(objStack.GearId, _objCharacter.Gear);
+			if (objStack.Bonded && objStackItem != null && IsInUse(objStackItem))
 				CommonFunctions.AddStackedFocusBonus(objStack, _objImprovementManager);
 		}
 

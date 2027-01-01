@@ -5312,6 +5312,7 @@ namespace Chummer
 		private void tsGearAddAsPlugin_Click(object sender, EventArgs e)
 		{
 			_objGearPicker.PickPlugins(RefreshSelectedGear);
+			_objController.PopulateFocusList(treFoci);
 		}
 
 		private void tsVehicleAddMod_Click(object sender, EventArgs e)
@@ -8148,7 +8149,7 @@ namespace Chummer
 				if (objNode.Checked)
 				{
 					intFociCount++;
-					foreach (Gear objCharacterFocus in _objCharacter.Gear)
+					foreach (Gear objCharacterFocus in CommonFunctions.WithPlugins(_objCharacter.Gear))
 					{
 						if (objNode.Tag.ToString() == objCharacterFocus.InternalId)
 						{

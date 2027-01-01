@@ -172,7 +172,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static IEnumerable<Gear> All(Gear gear)
 		{
-			return NuyenUndoTests.WithPlugins(new[] { gear });
+			return CommonFunctions.WithPlugins(new[] { gear });
 		}
 
 		private static void AssertShown(Gear copied, TreeNode node)

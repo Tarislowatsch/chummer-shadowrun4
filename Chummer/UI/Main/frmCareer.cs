@@ -6058,6 +6058,7 @@ namespace Chummer
 		private void tsGearAddAsPlugin_Click(object sender, EventArgs e)
 		{
 			_objGearPicker.PickPlugins(RefreshSelectedGear);
+			_objController.PopulateFocusList(treFoci);
 		}
 
 		private void tsVehicleAddMod_Click(object sender, EventArgs e)
@@ -9068,7 +9069,7 @@ namespace Chummer
 		private bool FindFocus(TreeNode objFocusNode, out int intForce, out int intPrice, out string strName)
 		{
 			string strId = objFocusNode.Tag.ToString();
-			Gear objFocus = _objCharacter.Gear.Find(objGear => objGear.InternalId == strId);
+			Gear objFocus = _objFunctions.FindGear(strId, _objCharacter.Gear);
 			StackedFocus objStack = _objCharacter.StackedFoci.Find(objStacked => objStacked.InternalId == strId);
 			intForce = 0;
 			intPrice = 0;

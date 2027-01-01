@@ -746,8 +746,10 @@ namespace Chummer
 			treFoci.Nodes.Clear();
 			int intFociTotal = 0;
 			bool blnWarned = false;
+			// A Focus inside other Gear is bonded all the same and counts towards the limits.
+			List<Gear> lstGear = CommonFunctions.WithPlugins(_objCharacter.Gear).ToList();
 
-			foreach (Gear objGear in _objCharacter.Gear)
+			foreach (Gear objGear in lstGear)
 			{
 				if (objGear.IsFocus)
 				{
@@ -780,7 +782,7 @@ namespace Chummer
 			}
 
 			// Add Stacked Foci.
-			foreach (Gear objGear in _objCharacter.Gear)
+			foreach (Gear objGear in lstGear)
 			{
 				if (objGear.Category == "Stacked Focus")
 				{

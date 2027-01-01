@@ -969,6 +969,14 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// The Gear and everything inside it, at any depth.
+		/// </summary>
+		public static IEnumerable<Gear> WithPlugins(IEnumerable<Gear> lstGear)
+		{
+			return lstGear.SelectMany(objGear => new[] { objGear }.Concat(WithPlugins(objGear.Children)));
+		}
+
+		/// <summary>
 		/// Gear in the accessories of the Weapons and their underbarrel Weapons.
 		/// </summary>
 		internal static IEnumerable<Gear> GearOf(IEnumerable<Weapon> lstWeapons)

@@ -355,7 +355,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			private IEnumerable<Gear> Everything()
 			{
-				return NuyenUndoTests.WithPlugins(rack.GearFor(place));
+				return CommonFunctions.WithPlugins(rack.GearFor(place));
 			}
 
 			private Gear[] Added()
