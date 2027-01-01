@@ -180,9 +180,11 @@ namespace Chummer
 			if (!_objCharacter.IgnoreRules)
 				_objCharacter.NuyenBP = Math.Min(_objCharacter.NuyenBP, _objCharacter.NuyenMaximumBP);
 
-			if (_objCharacter.RESEnabled)
+			foreach (TechProgram objProgram in _objCharacter.TechPrograms)
 			{
-				foreach (TechProgram objProgram in _objCharacter.TechPrograms)
+				objProgram.KeepWithinMaximum();
+				// Off for a critter: some have a Complex Form above their RES.
+				if (_objCharacter.RESEnabled)
 					objProgram.Rating = Math.Min(objProgram.Rating, _objCharacter.RES.TotalValue);
 			}
 		}
