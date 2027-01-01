@@ -58,6 +58,11 @@ namespace Chummer.GoldenMaster.Tests
 				} },
 			{ "groups 3", character => SetGroups(character, 1) },
 			{ "groups 4", character => SetGroups(character, 2) },
+			{ "no firearms group", character =>
+				{
+					SetGroups(character, 2);
+					character.SkillGroups.Remove(SkillForms.Group(character, "Firearms"));
+				} },
 			{ "notorious", character => { character.StreetCred = 1; character.Notoriety = 2; } },
 			{ "known", character => { character.StreetCred = 2; character.Notoriety = 2; } },
 			{ "implant", character => AddImplant(character, "Implant", "Left") },
@@ -89,6 +94,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "essence 3 | <required><allof><ess>3.0</ess></allof></required>", "accepted" },
 			{ "groups 3 | <required><allof><skillgrouptotal><skillgroups>Athletics+Firearms</skillgroups><val>4</val></skillgrouptotal></allof></required>", "'Quality Requirement' [OK] [ All of:] -> OK" },
 			{ "groups 4 | <required><allof><skillgrouptotal><skillgroups>Athletics+Firearms</skillgroups><val>4</val></skillgrouptotal></allof></required>", "accepted" },
+			{ "no firearms group | <required><allof><skillgrouptotal><skillgroups>Athletics+Firearms</skillgroups><val>4</val></skillgrouptotal></allof></required>", "'Quality Requirement' [OK] [ All of:] -> OK" },
 			{ "has it | ", "'Quality Limit' [OK] [This Quality cannot be taken more than once.] -> OK" },
 			{ "has it | <limit>no</limit>", "accepted" },
 			{ "human | <forbidden><oneof><quality>Adept</quality><metatype>Ork</metatype><metavariant>Oni</metavariant><metagenetic /></oneof></forbidden>", "accepted" },
@@ -176,6 +182,7 @@ namespace Chummer.GoldenMaster.Tests
 			All("body 3 + 2 resistance", "<damageresistance>6</damageresistance>"),
 			All("groups 3", "<skillgrouptotal><skillgroups>Athletics+Firearms</skillgroups><val>4</val></skillgrouptotal>"),
 			All("groups 4", "<skillgrouptotal><skillgroups>Athletics+Firearms</skillgroups><val>4</val></skillgrouptotal>"),
+			All("no firearms group", "<skillgrouptotal><skillgroups>Athletics+Firearms</skillgroups><val>4</val></skillgrouptotal>"),
 			All("notorious", "<streetcredvsnotoriety />"),
 			All("known", "<streetcredvsnotoriety />"),
 			All("implant", Implants(1, "<cyberware>Implant</cyberware>")),
