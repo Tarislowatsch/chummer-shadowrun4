@@ -10,7 +10,7 @@ namespace Chummer
 	public class MainController
 	{
 		private Character _objCharacter;
-		private CommonFunctions _objFunctions;
+		private FormFunctions _objFunctions;
 		private ImprovementManager _objImprovementManager;
 		private readonly EquipmentBonuses _objBonuses;
 
@@ -19,7 +19,7 @@ namespace Chummer
 			_objCharacter = objCharacter;
 			_objImprovementManager = new ImprovementManager(_objCharacter);
 			_objBonuses = new EquipmentBonuses(_objCharacter, _objImprovementManager);
-			_objFunctions = new CommonFunctions(_objCharacter);
+			_objFunctions = new FormFunctions(_objCharacter);
 		}
 
 		#region Enums
@@ -991,6 +991,19 @@ namespace Chummer
 			else
 				_objBonuses.SetEquipped(objGear, blnEquipped);
 			return true;
+		}
+
+		/// <summary>
+		/// Renew the bonuses of everything the character has from the data files, and the names in the trees.
+		/// </summary>
+		public void ReapplyImprovements(params TreeView[] lstTrees)
+		{
+			foreach (KeyValuePair<string, string> objName in new BonusRefresh(_objCharacter, _objImprovementManager).Run())
+			{
+				TreeNode objNode = lstTrees.Select(treTree => _objFunctions.FindNode(objName.Key, treTree)).FirstOrDefault(objFound => objFound != null);
+				if (objNode != null)
+					objNode.Text = objName.Value;
+			}
 		}
 	}
 }

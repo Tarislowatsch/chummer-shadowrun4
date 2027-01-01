@@ -114,40 +114,37 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | re-applied, armor",
-				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Test "
-				+ "0; spare Skill Climbing 1; suit Skill Climbing 1; upgrade Attribute STR 1; feywear "
-				+ "chose Test as Feywear (Inspired) (Rating 1) (Test); asked by frmSelectText; dirty"
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
+				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
+				+ "(Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
 			},
 			{
 				"career | re-applied, armor with parts that are off",
-				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Test "
-				+ "0; suit Skill Climbing 1; upgrade Attribute STR 1; feywear chose Test as Feywear "
-				+ "(Inspired) (Rating 1) (Test); asked by frmSelectText; dirty"
+				"feywear Skill Artisan 2; feywear Text Harp 0; suit Skill Climbing 1; feywear chose Harp "
+				+ "as Feywear (Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
 			},
 			{
 				"career | re-applied, foci",
-				"bag Skill Disguise 1; combat SpellCategory Combat 5; health SpellCategory Health 1; "
-				+ "power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed Power "
-				+ "Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); listed Spellcasting "
-				+ "Focus (Combat) (Force 5); dirty"
+				"bag Skill Disguise 1; power SkillAttribute MAG 2; power bonded; bound Power Focus "
+				+ "(Force 2); listed Power Focus (Force 2) x; listed Spellcasting Focus (Health) (Force "
+				+ "1); listed Spellcasting Focus (Combat) (Force 5); dirty"
 			},
 			{
 				"career | re-applied, gear",
-				"case Skill Disguise 2; chip Text Birds 0; off Skill Disguise 1; soft Text Fish 0; soft "
-				+ "chose Fish as Datasoft (Rating 1) (Fish); chip chose Birds as Datasoft (Rating 2) "
-				+ "(Birds); asked by hidden frmSelectText; asked by hidden frmSelectText; dirty"
+				"case Skill Disguise 2; chip Text Birds 0; soft Text Fish 0; soft chose Fish as Datasoft "
+				+ "(Rating 1) (Fish); chip chose Birds as Datasoft (Rating 2) (Birds); asked by hidden "
+				+ "frmSelectText; asked by hidden frmSelectText; dirty"
 			},
 			{
 				"career | re-applied, implants",
-				"arm PhysicalCM  1; recorder Skill Animal Handling 1; toner Attribute AGI 2; arm chose "
-				+ "Left as Obvious Full Arm (Left); recorder chose Animal Handling as Reflex Recorder "
-				+ "(Skill) (Animal Handling); regulator chose Animal Handling as Sleep Regulator (Animal "
-				+ "Handling); asked by frmSelectSide; asked by frmSelectSkill; dirty"
+				"arm PhysicalCM  1; recorder Skill Pistols 1; toner Attribute AGI 2; arm chose Right as "
+				+ "Obvious Full Arm (Right); recorder chose Pistols as Reflex Recorder (Skill) (Pistols); "
+				+ "asked by hidden frmSelectSkill; dirty"
 			},
 			{
 				"career | re-applied, talents with their choices",
 				"advantage WeaponCategoryDV Clubs 1; critter armor BallisticArmor  4; critter attack "
-				+ "Text Saved 0; echo Skillwire  1; metamagic QuickeningMetamagic  0; option Text Saved 0; "
+				+ "Text Saved 0; echo Skillwire  3; metamagic QuickeningMetamagic  0; option Text Saved 0; "
 				+ "power UnarmedDV  2; program SkillCategory Social Active 3; quality Text Saved 0; spell "
 				+ "Text Saved 0; quality chose Saved as Allergy (Common, Mild) (Saved); spell chose Saved "
 				+ "as [Element] Grenade (Saved); option chose Saved as Limitation (Saved); critter armor "
@@ -160,13 +157,13 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | re-applied, talents without a choice",
 				"advantage WeaponCategoryDV Clubs 1; critter armor BallisticArmor  4; critter attack "
-				+ "Text Test 0; echo Skillwire  1; metamagic QuickeningMetamagic  0; option Text Test 0; "
+				+ "Text Test 0; echo Skillwire  3; metamagic QuickeningMetamagic  0; option Text Test 0; "
 				+ "power UnarmedDV  2; program SkillCategory Social Active 3; quality Text Test 0; spell "
 				+ "Text Test 0; quality chose Test as Allergy (Common, Mild) (Test); spell chose Test as "
-				+ "[Element] Grenade (Test); option chose Test as Limitation; critter armor chose 4 as "
-				+ "Armor (Ballistic) (4); critter attack chose Test as Elemental Attack (Test); asked by "
-				+ "frmSelectText; asked by frmSelectText; asked by frmSelectText; asked by frmSelectText; "
-				+ "dirty"
+				+ "[Element] Grenade (Test); option chose Test as Limitation (Test); critter armor chose 4 "
+				+ "as Armor (Ballistic) (4); critter attack chose Test as Elemental Attack (Test); asked "
+				+ "by frmSelectText; asked by frmSelectText; asked by frmSelectText; asked by "
+				+ "frmSelectText; dirty"
 			},
 			{
 				"career | stack, bound",
@@ -341,40 +338,37 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | re-applied, armor",
-				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Test "
-				+ "0; spare Skill Climbing 1; suit Skill Climbing 1; upgrade Attribute STR 1; feywear "
-				+ "chose Test as Feywear (Inspired) (Rating 1) (Test); asked by frmSelectText; dirty"
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
+				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
+				+ "(Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
 			},
 			{
 				"creation | re-applied, armor with parts that are off",
-				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Test "
-				+ "0; suit Skill Climbing 1; upgrade Attribute STR 1; feywear chose Test as Feywear "
-				+ "(Inspired) (Rating 1) (Test); asked by frmSelectText; dirty"
+				"feywear Skill Artisan 2; feywear Text Harp 0; suit Skill Climbing 1; feywear chose Harp "
+				+ "as Feywear (Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
 			},
 			{
 				"creation | re-applied, foci",
-				"bag Skill Disguise 1; combat SpellCategory Combat 5; health SpellCategory Health 1; "
-				+ "power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed Power "
-				+ "Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); listed Spellcasting "
-				+ "Focus (Combat) (Force 5); dirty"
+				"bag Skill Disguise 1; power SkillAttribute MAG 2; power bonded; bound Power Focus "
+				+ "(Force 2); listed Power Focus (Force 2) x; listed Spellcasting Focus (Health) (Force "
+				+ "1); listed Spellcasting Focus (Combat) (Force 5); dirty"
 			},
 			{
 				"creation | re-applied, gear",
-				"case Skill Disguise 2; chip Text Birds 0; off Skill Disguise 1; soft Text Fish 0; soft "
-				+ "chose Fish as Datasoft (Rating 1) (Fish); chip chose Birds as Datasoft (Rating 2) "
-				+ "(Birds); asked by hidden frmSelectText; asked by hidden frmSelectText; dirty"
+				"case Skill Disguise 2; chip Text Birds 0; soft Text Fish 0; soft chose Fish as Datasoft "
+				+ "(Rating 1) (Fish); chip chose Birds as Datasoft (Rating 2) (Birds); asked by hidden "
+				+ "frmSelectText; asked by hidden frmSelectText; dirty"
 			},
 			{
 				"creation | re-applied, implants",
-				"arm PhysicalCM  1; recorder Skill Animal Handling 1; toner Attribute AGI 2; arm chose "
-				+ "Left as Obvious Full Arm (Left); recorder chose Animal Handling as Reflex Recorder "
-				+ "(Skill) (Animal Handling); regulator chose Animal Handling as Sleep Regulator (Animal "
-				+ "Handling); asked by frmSelectSide; asked by frmSelectSkill; dirty"
+				"arm PhysicalCM  1; recorder Skill Pistols 1; toner Attribute AGI 2; arm chose Right as "
+				+ "Obvious Full Arm (Right); recorder chose Pistols as Reflex Recorder (Skill) (Pistols); "
+				+ "asked by hidden frmSelectSkill; dirty"
 			},
 			{
 				"creation | re-applied, talents with their choices",
 				"advantage WeaponCategoryDV Clubs 1; critter armor BallisticArmor  4; critter attack "
-				+ "Text Saved 0; echo Skillwire  1; metamagic QuickeningMetamagic  0; option Text Saved 0; "
+				+ "Text Saved 0; echo Skillwire  3; metamagic QuickeningMetamagic  0; option Text Saved 0; "
 				+ "power UnarmedDV  2; program SkillCategory Social Active 3; quality Text Saved 0; spell "
 				+ "Text Saved 0; quality chose Saved as Allergy (Common, Mild) (Saved); spell chose Saved "
 				+ "as [Element] Grenade (Saved); option chose Saved as Limitation (Saved); critter armor "
@@ -387,13 +381,13 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"creation | re-applied, talents without a choice",
 				"advantage WeaponCategoryDV Clubs 1; critter armor BallisticArmor  4; critter attack "
-				+ "Text Test 0; echo Skillwire  1; metamagic QuickeningMetamagic  0; option Text Test 0; "
+				+ "Text Test 0; echo Skillwire  3; metamagic QuickeningMetamagic  0; option Text Test 0; "
 				+ "power UnarmedDV  2; program SkillCategory Social Active 3; quality Text Test 0; spell "
 				+ "Text Test 0; quality chose Test as Allergy (Common, Mild) (Test); spell chose Test as "
-				+ "[Element] Grenade (Test); option chose Test as Limitation; critter armor chose 4 as "
-				+ "Armor (Ballistic) (4); critter attack chose Test as Elemental Attack; asked by "
-				+ "frmSelectText; asked by frmSelectText; asked by frmSelectText; asked by frmSelectText; "
-				+ "dirty"
+				+ "[Element] Grenade (Test); option chose Test as Limitation (Test); critter armor chose 4 "
+				+ "as Armor (Ballistic) (4); critter attack chose Test as Elemental Attack (Test); asked "
+				+ "by frmSelectText; asked by frmSelectText; asked by frmSelectText; asked by "
+				+ "frmSelectText; dirty"
 			},
 			{
 				"creation | stack, bound",
