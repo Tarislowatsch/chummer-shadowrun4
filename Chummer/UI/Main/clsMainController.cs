@@ -807,24 +807,29 @@ namespace Chummer
 		/// <summary>
 		/// Bind the Focus of the entry when it is ticked, otherwise free it.
 		/// </summary>
-		public void SetFocusBound(TreeNode objFocusNode)
+		/// <param name="actChanged">Updates the form once something has changed.</param>
+		public void SetFocusBound(TreeNode objFocusNode, Action actChanged)
 		{
 			string strId = objFocusNode.Tag.ToString();
 			if (objFocusNode.Checked)
 				_objBinder.Bind(strId, objFocusNode.Text);
 			else
 				_objFunctions.UnbindFocus(strId, _objImprovementManager);
+			actChanged();
 		}
 
 		/// <summary>
 		/// Let the user combine free Foci into a Stacked Focus.
 		/// </summary>
-		/// <returns>False if no stack was made.</returns>
-		public bool CreateStackedFocus(IWin32Window frmOwner, TreeView treGear, TreeView treFoci)
+		/// <param name="actChanged">Updates the form once the stack is made.</param>
+		public void CreateStackedFocus(IWin32Window frmOwner, TreeView treGear, TreeView treFoci, Action actChanged)
 		{
 			List<Gear> lstFree = _objBinder.FreeFoci;
 			if (lstFree.Count < 2)
-				return RefuseStack(LanguageManager.Instance.GetString("Message_CannotStackFoci"));
+			{
+				RefuseStack(LanguageManager.Instance.GetString("Message_CannotStackFoci"));
+				return;
+			}
 
 			List<Gear> lstStack = new List<Gear>();
 			using (frmSelectItem frmPickItem = new frmSelectItem())
@@ -843,21 +848,26 @@ namespace Chummer
 			}
 
 			if (lstStack.Count < 2)
-				return RefuseStack(LanguageManager.Instance.GetString("Message_StackedFocusMinimum"));
+			{
+				RefuseStack(LanguageManager.Instance.GetString("Message_StackedFocusMinimum"));
+				return;
+			}
 			if (!_objBinder.CanStack(lstStack))
-				return RefuseStack(LanguageManager.Instance.GetString("Message_StackedFocusForce"));
+			{
+				RefuseStack(LanguageManager.Instance.GetString("Message_StackedFocusForce"));
+				return;
+			}
 
 			Gear objStackItem = _objBinder.Stack(lstStack);
 			_objFunctions.RemoveNodes(lstStack.Select(objFocus => objFocus.InternalId), treGear);
 			treGear.Nodes[0].Nodes.Add(new TreeNode { Text = objStackItem.DisplayNameShort, Tag = objStackItem.InternalId });
 			PopulateFocusList(treFoci);
-			return true;
+			actChanged();
 		}
 
-		private static bool RefuseStack(string strMessage)
+		private static void RefuseStack(string strMessage)
 		{
 			MessageBox.Show(strMessage, LanguageManager.Instance.GetString("MessageTitle_CannotStackFoci"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-			return false;
 		}
 
 		/// <summary>
@@ -1023,26 +1033,34 @@ namespace Chummer
 		/// <summary>
 		/// Put all of the Armor in the selected group on or off.
 		/// </summary>
-		public void SetArmorEquipped(TreeView treArmor, bool blnEquipped)
+		/// <param name="actRefresh">Shows the selected item.</param>
+		/// <param name="actChanged">Updates the form.</param>
+		public void SetArmorEquipped(TreeView treArmor, bool blnEquipped, Action actRefresh, Action actChanged)
 		{
 			string strLocation = treArmor.SelectedNode == treArmor.Nodes[0] ? "" : treArmor.SelectedNode.Tag.ToString();
 			foreach (Armor objArmor in _objCharacter.Armor.Where(objArmor => objArmor.Location == strLocation))
 				_objBonuses.SetEquipped(objArmor, blnEquipped);
+			actRefresh();
+			actChanged();
 		}
 
 		/// <summary>
 		/// Put the selected Armor, mod or Gear on or off.
 		/// </summary>
-		/// <returns>False if it already was.</returns>
-		// - selecting an item ticks the box too, that is no change
-		public bool SetArmorItemEquipped(TreeView treArmor, bool blnEquipped)
+		/// <param name="actRefresh">Shows the selected item.</param>
+		/// <param name="actChanged">Updates the form.</param>
+		public void SetArmorItemEquipped(TreeView treArmor, bool blnEquipped, Action actRefresh, Action actChanged)
 		{
+			if (treArmor.SelectedNode == null || treArmor.SelectedNode.Level == 0)
+				return;
+
 			string strId = treArmor.SelectedNode.Tag.ToString();
 			Armor objArmor = _objFunctions.FindArmor(strId, _objCharacter.Armor);
 			ArmorMod objMod = _objFunctions.FindArmorMod(strId, _objCharacter.Armor);
 			Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out _);
+			// Selecting an item ticks the box too, that is no change.
 			if ((objArmor?.Equipped ?? objMod?.Equipped ?? objGear.Equipped) == blnEquipped)
-				return false;
+				return;
 
 			if (objArmor != null)
 				_objBonuses.SetEquipped(objArmor, blnEquipped);
@@ -1050,7 +1068,8 @@ namespace Chummer
 				_objBonuses.SetEquipped(objMod, blnEquipped);
 			else
 				_objBonuses.SetEquipped(objGear, blnEquipped);
-			return true;
+			actRefresh();
+			actChanged();
 		}
 
 		/// <summary>

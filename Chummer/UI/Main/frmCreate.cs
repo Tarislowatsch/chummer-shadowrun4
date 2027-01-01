@@ -5118,12 +5118,7 @@ namespace Chummer
 
 		private void cmdCreateStackedFocus_Click(object sender, EventArgs e)
 		{
-			if (!_objController.CreateStackedFocus(this, treGear, treFoci))
-				return;
-
-			_blnIsDirty = true;
-			UpdateCharacterInfo();
-			UpdateWindowTitle();
+			_objController.CreateStackedFocus(this, treGear, treFoci, ShowChange);
 		}
 
 		private void cmdAddArmorBundle_Click(object sender, EventArgs e)
@@ -5149,25 +5144,14 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
-		// All of the Armor in the selected group.
-		private void SetArmorEquipped(bool blnEquipped)
-		{
-			_objController.SetArmorEquipped(treArmor, blnEquipped);
-			RefreshSelectedArmor();
-
-			_blnIsDirty = true;
-			UpdateCharacterInfo();
-			UpdateWindowTitle();
-		}
-
 		private void cmdArmorEquipAll_Click(object sender, EventArgs e)
 		{
-			SetArmorEquipped(true);
+			_objController.SetArmorEquipped(treArmor, true, RefreshSelectedArmor, ShowChange);
 		}
 
 		private void cmdArmorUnEquipAll_Click(object sender, EventArgs e)
 		{
-			SetArmorEquipped(false);
+			_objController.SetArmorEquipped(treArmor, false, RefreshSelectedArmor, ShowChange);
 		}
 
 		private void cmdAddVehicleLocation_Click(object sender, EventArgs e)
@@ -7343,15 +7327,8 @@ namespace Chummer
 
 		private void chkArmorEquipped_CheckedChanged(object sender, EventArgs e)
 		{
-			if (_blnSkipRefresh || treArmor.SelectedNode == null || treArmor.SelectedNode.Level == 0
-				|| !_objController.SetArmorItemEquipped(treArmor, chkArmorEquipped.Checked))
-				return;
-
-			RefreshSelectedArmor();
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			if (!_blnSkipRefresh)
+				_objController.SetArmorItemEquipped(treArmor, chkArmorEquipped.Checked, RefreshSelectedArmor, ShowChange);
 		}
 
 		private void chkWeaponAccessoryInstalled_CheckedChanged(object sender, EventArgs e)
@@ -8105,11 +8082,7 @@ namespace Chummer
 
 		private void treFoci_AfterCheck(object sender, TreeViewEventArgs e)
 		{
-			_objController.SetFocusBound(e.Node);
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objController.SetFocusBound(e.Node, ShowChange);
 		}
 
 		private void treFoci_BeforeCheck(object sender, TreeViewCancelEventArgs e)
