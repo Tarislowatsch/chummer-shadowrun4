@@ -27,6 +27,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "armor.xml <formfitting />", 6 },
 				{ "gear.xml <ammocontainer />", 2 },
 				{ "gear.xml <ammofor select=\"weaponcategory\" />", 45 },
+				{ "gear.xml <ammofor><category>Flamethrowers</category></ammofor>", 1 },
 				{ "gear.xml <ammofor><category>Grenade Launchers</category></ammofor>", 21 },
 				{ "gear.xml <ammofor><category>Missile Launchers</category></ammofor>", 51 },
 				{ "gear.xml <ammofor><category>Mortar Launchers</category></ammofor>", 17 },

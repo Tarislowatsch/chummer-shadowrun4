@@ -14,7 +14,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "Ammo Drum/Box", "1: none" },
 			{ "Battery Pack", "3: none" },
 			{ "Cruise Missile", "9: none" },
-			{ "Flamethrower Tank", "1: none" },
+			{ "Flamethrower Tank", "1: Aztechnology F3a, Shiawase Blazer" },
 			{ "Grenade", "22: none" },
 			{ "Grenade Plugin", "1: none" },
 			{ "Gyrojet Rocket", "5: FN-AAL Gyrojet Pistol" },

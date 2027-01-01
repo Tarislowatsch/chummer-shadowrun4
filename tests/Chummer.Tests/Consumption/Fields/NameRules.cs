@@ -78,6 +78,8 @@ namespace Chummer.Tests.Consumption.Fields
 					return "<category>Missile Launchers</category>";
 				case "Mortar Round":
 					return "<category>Mortar Launchers</category>";
+				case "Flamethrower Tank":
+					return "<category>Flamethrowers</category>";
 				case "Gyrojet Rocket":
 					return "<weapon>FN-AAL Gyrojet Pistol</weapon>";
 				case "Howitzer Round":

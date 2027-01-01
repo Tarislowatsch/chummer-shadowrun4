@@ -9111,6 +9111,10 @@
 			<avail>0</avail>
 			<costfor>1</costfor>
 			<cost>Rating * 10</cost>
+			<ammotank />
+			<ammofor>
+				<category>Flamethrowers</category>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>

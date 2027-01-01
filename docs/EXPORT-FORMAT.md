@@ -233,6 +233,8 @@ the weapon. `2x50(d) or belt` gives two of them.
   ammunition. A full `Spare Clip` is different: the `qty` of the clip goes down by
   one, and the `qty` of the ammunition in it stays, as it counts per clip. The
   `guid` of the slot still names the ammunition.
+  A `Flamethrower Tank` goes down by one for a full load, whatever the number of
+  `rounds`. Only a tank that is still full is put back.
 
 ## Parts of a weapon
 
@@ -342,6 +344,7 @@ does not repeat them: find the entry with its `sourceid`.
 | --- | --- | --- |
 | `formfitting` | `armor.xml` | form-fitting body armor, see [Armor worn together](#armor-worn-together) |
 | `ammocontainer` | `gear.xml` | a clip for ammunition, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
+| `ammotank` | `gear.xml` | one of it fills the weapon, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
 | `ammofor` | `gear.xml` | the weapons this ammunition can be loaded into, see [Ammunition and weapons](#ammunition-and-weapons) |
 | `smartlink` | `weapons.xml` | an `accessory` or `mod` that makes the weapon a smartgun |
 

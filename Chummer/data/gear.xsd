@@ -353,6 +353,9 @@
 					<xs:element name="ammocontainer" minOccurs="0" maxOccurs="1">
 					  <xs:complexType />
 					</xs:element>
+					<xs:element name="ammotank" minOccurs="0" maxOccurs="1">
+					  <xs:complexType />
+					</xs:element>
 					<xs:element name="ammofor" minOccurs="0" maxOccurs="1">
 					  <xs:complexType>
 					    <xs:sequence>

@@ -142,18 +142,19 @@ namespace Chummer
 			List<Gear> lstChanged = new List<Gear>();
 			Gear objLeftOver = null;
 			Gear objLoaded = Within(objVehicle).FirstOrDefault(objGear => objGear.InternalId == objWeapon.AmmoLoaded);
-			if (objLoaded != null && objWeapon.AmmoRemaining > 0)
+			int intLeft = objLoaded == null ? 0 : LeftOf(objLoaded, objWeapon, objVehicle);
+			if (intLeft > 0)
 			{
 				// The quantity in a clip counts for each clip, so the rounds cannot go back into it.
 				if (IsInClip(objLoaded))
 				{
 					objLeftOver = objLoaded.Copy();
-					objLeftOver.Quantity = objWeapon.AmmoRemaining;
+					objLeftOver.Quantity = intLeft;
 					_objCharacter.Gear.Add(objLeftOver);
 				}
 				else
 				{
-					objLoaded.Quantity += objWeapon.AmmoRemaining;
+					objLoaded.Quantity += intLeft;
 					lstChanged.Add(objLoaded);
 				}
 			}
@@ -163,8 +164,29 @@ namespace Chummer
 			return new WeaponReload(lstChanged, objLeftOver);
 		}
 
+		// A tank that has been used cannot be put back.
+		private static int LeftOf(Gear objLoaded, Weapon objWeapon, Vehicle objVehicle)
+		{
+			if (!IsTank(objLoaded))
+				return objWeapon.AmmoRemaining;
+			return SizesFor(objWeapon, objVehicle).Contains(objWeapon.AmmoRemaining) ? 1 : 0;
+		}
+
+		// One tank fills the Weapon.
+		private static bool IsTank(Gear objAmmo)
+		{
+			return EntryOf(objAmmo)?["ammotank"] != null;
+		}
+
 		private static int Take(Gear objAmmo, int intRounds, ICollection<Gear> lstChanged)
 		{
+			if (IsTank(objAmmo))
+			{
+				objAmmo.Quantity--;
+				lstChanged.Add(objAmmo);
+				return intRounds;
+			}
+
 			// A full clip is used up as a whole.
 			if (objAmmo.Quantity == intRounds && IsInClip(objAmmo))
 			{
