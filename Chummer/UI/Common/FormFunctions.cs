@@ -376,7 +376,7 @@ namespace Chummer
 		/// </summary>
 		public void RemoveNodes(IEnumerable<string> lstIds, TreeView treTree)
 		{
-			// The selected one goes last: the TreeView selects its neighbour, which may be about to go as well.
+			// The selected one goes last: the TreeView selects its neighbour, maybe one that goes too.
 			foreach (TreeNode objNode in lstIds.Select(strId => FindNode(strId, treTree)).Where(objNode => objNode != null).OrderBy(objNode => objNode.IsSelected).ToList())
 				objNode.Remove();
 		}

@@ -62,7 +62,7 @@ namespace Chummer
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
 			_objGearPicker = new GearPicker(this, _objCharacter, _objFunctions, _objAdder, treGear, cmsGear, _objWeaponTree, ShowChange);
 			_objQualityEditor = new QualityEditor(_objCharacter, _objImprovementManager);
-			_objQualityPicker = new QualityPicker(this, _objCharacter, _objFunctions, _objQualityEditor, treQualities, cmsQuality, treCritterPowers, cmsCritterPowers, _objWeaponTree, ShowQualityChange);
+			_objQualityPicker = new QualityPicker(this, _objCharacter, _objFunctions, _objQualityEditor, treQualities, cmsQuality, treCritterPowers, cmsCritterPowers, _objWeaponTree, UpdateMentorSpirits + (Action)ShowChange);
 
 			// Add EventHandlers for the MAG and RES enabled events and tab enabled events.
 			_objCharacter.MAGEnabledChanged += objCharacter_MAGEnabledChanged;
@@ -4652,12 +4652,6 @@ namespace Chummer
 			Quality objQuality = _objQualityPicker.Selected;
 			if (objQuality != null && _objQualityPicker.ConfirmRemoval(objQuality, LanguageManager.Instance.GetString("Message_DeleteQuality")))
 				_objQualityPicker.Show(objQuality.OriginSource == QualitySource.Selected ? _objQualityEditor.Remove(objQuality) : _objQualityEditor.BuyOff(objQuality));
-		}
-
-		private void ShowQualityChange()
-		{
-			UpdateMentorSpirits();
-			ShowChange();
 		}
 
 		private void cmdImproveInitiation_Click(object sender, EventArgs e)

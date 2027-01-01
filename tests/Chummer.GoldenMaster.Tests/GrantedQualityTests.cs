@@ -16,7 +16,8 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Creation = Fixtures.MagicianInCreation;
 		private const string Career = Fixtures.Magician;
 
-		// - "+X" adds, "-X" deletes, "X > Y" swaps, "undo" takes the last karma entry back, a bare name is there from the start
+		// - "+X" adds, "-X" deletes, "X > Y" swaps, "undo" takes the last karma entry back
+		// - a bare name is there from the start
 		// - after the steps: the qualities, then the number of critter powers
 		public static readonly TheoryData<string, string, string> Histories = new TheoryData<string, string, string>
 		{

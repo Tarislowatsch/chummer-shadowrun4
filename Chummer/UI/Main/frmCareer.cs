@@ -76,7 +76,7 @@ namespace Chummer
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
 			_objGearPicker = new GearPicker(this, _objCharacter, _objFunctions, _objAdder, treGear, cmsGear, _objWeaponTree, ShowChange);
 			_objQualityEditor = new QualityEditor(_objCharacter, _objImprovementManager);
-			_objQualityPicker = new QualityPicker(this, _objCharacter, _objFunctions, _objQualityEditor, treQualities, cmsQuality, treCritterPowers, cmsCritterPowers, _objWeaponTree, ShowQualityChange);
+			_objQualityPicker = new QualityPicker(this, _objCharacter, _objFunctions, _objQualityEditor, treQualities, cmsQuality, treCritterPowers, cmsCritterPowers, _objWeaponTree, UpdateMentorSpirits + (Action)ShowChange);
 			WeaponLoader objLoader = new WeaponLoader(_objCharacter);
 			_objAmmoPanel = new AmmoPanel(this, objLoader, () => _objFunctions.SelectedWeapon(_objWeaponTree), new Control[] { cmdFireWeapon, cmdReloadWeapon, cmdWeaponBuyAmmo }, lblWeaponAmmoRemaining, cboWeaponAmmo,
 				new[] { cmsAmmoSingleShot, cmsAmmoShortBurst, cmsAmmoLongBurst, cmsAmmoFullBurst, cmsAmmoSuppressiveFire },
@@ -5018,12 +5018,6 @@ namespace Chummer
 			int intKarmaCost = KarmaCost.QualitySwap(_objOptions, objOld, objNew);
 			return KarmaPurchase.IsTradingDown(objNew, intKarmaCost)
 				|| ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objOld.DisplayNameShort).Replace("{1}", objNew.DisplayNameShort));
-		}
-
-		private void ShowQualityChange()
-		{
-			UpdateMentorSpirits();
-			ShowChange();
 		}
 
 		private void cmdAddLocation_Click(object sender, EventArgs e)
