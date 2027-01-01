@@ -118,7 +118,30 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("points above the new maximum", Human, "CHA 6", "Metahuman/Troll/None")]
 		public void AMetatypeReplacesTheOldOne(string name, string fixture, params string[] steps)
 		{
-			PinnedLines.AssertEqual(name, Pinned[name], Change(fixture, steps));
+			PinnedLines.AssertEqual(name, Pinned[name], Change(fixture, steps, out FormHost.Result _));
+		}
+
+		// - the fixture Human ignores the rules, the step "rules" switches them on
+		// - BOD 6 and CHA 4 of a human are both at the maximum of a troll
+		// - CHA 4 costs a troll 15 BP more, half of 370 BP does not cover that
+		[Theory]
+		[InlineData("BOD 9, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
+			"You cannot have more than one Attribute at its maximum value during character creation.",
+			Human, "BuildPoints 1000", "BOD 6", "CHA 4", "rules", "Metahuman/Troll/None")]
+		[InlineData("BOD 7, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
+			"You cannot spend more than 185 BP on Attributes.",
+			Human, "rules", "CHA 4", "BuildPoints 370", "Metahuman/Troll/None")]
+		[InlineData("BOD 10, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1", "",
+			Human, "BOD 6", "CHA 4", "Metahuman/Troll/None")]
+		[InlineData("BOD 4, AGI 4, REA 5, STR 4, CHA 3, INT 4, LOG 5, WIL 5, EDG 3, MAG 6, RES 0", "",
+			Fixtures.MagicianInCreation, "Special/Free Spirit/None")]
+		public void TheRulesHoldForTheKeptPoints(string attributes, string limit, string fixture, params string[] steps)
+		{
+			string[] state = Change(fixture, steps, out FormHost.Result result);
+
+			string rule = limit == "" ? "" : "'Attribute Rule' [OK] [" + limit + "] -> OK";
+			PinnedLines.AssertEqual(string.Join(", ", steps), new[] { attributes, rule },
+				new[] { state[1], string.Join(" | ", result.DialogTexts.Where(text => text.StartsWith("'Attribute Rule'"))) });
 		}
 
 		[Theory]
@@ -155,11 +178,11 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(title.StartsWith("Message"), string.Concat(result.DialogTexts).Contains(quality));
 		}
 
-		private static string[] Change(string fixture, string[] steps)
+		private static string[] Change(string fixture, string[] steps, out FormHost.Result result)
 		{
 			string[] state = null;
 			string step = null;
-			FormHost.Shared.OpenChecked(fixture, (form, character) =>
+			result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				string[] before = character.Weapons.Select(weapon => weapon.InternalId).ToArray();
 				foreach (string next in steps)
@@ -167,8 +190,12 @@ namespace Chummer.GoldenMaster.Tests
 					step = next;
 					if (step.Contains("/"))
 						((frmCreate)form).ChangeMetatype();
-					else if (step.StartsWith("CHA "))
-						FormHost.ControlField<NumericUpDown>(form, "nudCHA").Value = int.Parse(step.Substring(4));
+					else if (step == "rules")
+						character.IgnoreRules = false;
+					else if (step.StartsWith("BuildPoints "))
+						character.BuildPoints = int.Parse(step.Substring(12));
+					else if (BuildPointCalculator.AllAttributes.Contains(step.Split(' ')[0]))
+						FormHost.ControlField<NumericUpDown>(form, "nud" + step.Split(' ')[0]).Value = int.Parse(step.Split(' ')[1]);
 					else
 						CritterPower.Add(character, step);
 				}

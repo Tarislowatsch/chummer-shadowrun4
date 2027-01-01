@@ -96,8 +96,8 @@ namespace Chummer
 		/// <returns>What came and what went.</returns>
 		public QualityChange Replace(MetatypeChoice objChoice)
 		{
-			Dictionary<Attribute, int> dicPoints = BuildPointCalculator.AllAttributes.Select(_objCharacter.GetAttribute)
-				.ToDictionary(objAttribute => objAttribute, objAttribute => objAttribute.Value - objAttribute.MetatypeMinimum);
+			Dictionary<string, int> dicPoints = BuildPointCalculator.AllAttributes.ToDictionary(strAttribute => strAttribute,
+				strAttribute => _objCharacter.GetAttribute(strAttribute).Value - _objCharacter.GetAttribute(strAttribute).MetatypeMinimum);
 			List<Quality> lstQualities = _objCharacter.Qualities.Where(IsOfMetatype).ToList();
 			List<string> lstRemovedPowers = RemovePowers();
 			List<Improvement> lstBonuses = SetBonusesAside();
@@ -111,10 +111,30 @@ namespace Chummer
 				objChange.RemovedIds.AddRange(_objQualityEditor.Remove(objQuality).RemovedIds);
 			objChange.RemovedIds.AddRange(lstRemovedPowers);
 
-			// DependentValues lowers what is above the new maximum.
-			foreach (KeyValuePair<Attribute, int> objPoints in dicPoints)
-				objPoints.Key.Value = objPoints.Key.MetatypeMinimum + objPoints.Value;
+			objChange.MetLimits.AddRange(SpendPoints(dicPoints));
 			return objChange;
+		}
+
+		private IEnumerable<CreationLimit> SpendPoints(Dictionary<string, int> dicPoints)
+		{
+			foreach (KeyValuePair<string, int> objPoints in dicPoints)
+			{
+				Attribute objAttribute = _objCharacter.GetAttribute(objPoints.Key);
+				objAttribute.Value = objAttribute.MetatypeMinimum + objPoints.Value;
+			}
+			// Before the bounds of the others: MAG is the maximum of a Free Spirit's Attributes.
+			_objCharacter.MAG.Value = _objCharacter.MAG.WithinBounds(_objCharacter.MAG.Value);
+			_objCharacter.FollowFreeSpiritMaxima();
+
+			// The bounds of some Attributes follow from others, such as the EDG of an A.I.
+			DependentValues objDependentValues = new DependentValues(_objCharacter);
+			objDependentValues.Update();
+
+			// A value within its new bounds can still break a rule about all Attributes together.
+			CreationLimits objLimits = new CreationLimits(_objCharacter);
+			return BuildPointCalculator.AllAttributes
+				.Select(strAttribute => objLimits.AssignAttribute(strAttribute, _objCharacter.GetAttribute(strAttribute).Value)).ToList()
+				.Concat(objDependentValues.MetLimits).Where(enmLimit => enmLimit != CreationLimit.None).Distinct();
 		}
 
 		// The new bonuses can have the same source: a name of their own keeps the old ones apart.

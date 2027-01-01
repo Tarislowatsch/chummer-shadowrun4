@@ -2935,22 +2935,11 @@ namespace Chummer
 			if (_blnLoading)
 				return;
 
-			CreationLimits objLimits = new CreationLimits(_objCharacter);
 			IReadOnlyList<CreationLimit> lstLimits = new CreationLimit[0];
-			if (!_blnShowingAttribute && !_blnSkipUpdate)
+			if (!_blnShowingAttribute)
 			{
 				// UpdateCharacterInfo shows the outcome.
 				lstLimits = new CreationEditor(_objCharacter).ChangeAttribute(strAttribute, Convert.ToInt32(nudAttribute.Value));
-			}
-			else if (!_blnShowingAttribute)
-			{
-				// A new Metatype sets one field after the other: the dependent values wait for the last one.
-				lstLimits = new[] { objLimits.AssignAttribute(strAttribute, Convert.ToInt32(nudAttribute.Value)) };
-				Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
-				// - raises this event again if the rules changed the value
-				// - the control may still have the bounds of the last Metatype
-				nudAttribute.Value = Math.Max(nudAttribute.Minimum, objAttribute.Value);
-				objAttribute.Value = Convert.ToInt32(nudAttribute.Value);
 			}
 			if (actFollow != null)
 				actFollow();
@@ -2958,8 +2947,7 @@ namespace Chummer
 
 			_blnIsDirty = true;
 			UpdateWindowTitle();
-			foreach (CreationLimit enmLimit in lstLimits)
-				ShowLimit(enmLimit, objLimits);
+			ShowLimits(lstLimits);
 		}
 
 		// - new bounds clamp the field, and its event passes that on
@@ -8598,6 +8586,12 @@ namespace Chummer
 		#endregion
 
 		#region Custom Methods
+		private void ShowLimits(IEnumerable<CreationLimit> lstLimits)
+		{
+			foreach (CreationLimit enmLimit in lstLimits)
+				ShowLimit(enmLimit, new CreationLimits(_objCharacter));
+		}
+
 		/// <summary>
 		/// Tell the user which limit was reached.
 		/// </summary>
@@ -9365,8 +9359,7 @@ namespace Chummer
 				// If the Viewer window is open for this character, call its RefreshView method which updates it asynchronously
 				_objPrintWindow.Refresh();
 
-				foreach (CreationLimit enmLimit in objDependentValues.MetLimits)
-					ShowLimit(enmLimit, new CreationLimits(_objCharacter));
+				ShowLimits(objDependentValues.MetLimits);
 			}
 			RefreshImprovements();
 			UpdateReputation();
@@ -12481,6 +12474,7 @@ namespace Chummer
 			ShowMetatype();
 			UpdateAttributeLocks();
 			_objQualityPicker.Show(frmSelectMetatype.Change);
+			ShowLimits(frmSelectMetatype.Change.MetLimits);
 		}
 
 		/// <summary>

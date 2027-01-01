@@ -3,7 +3,7 @@
 namespace Chummer
 {
 	/// <summary>
-	/// What came to a character and what left it with a Quality.
+	/// What came to a character and what left it with a Quality or a Metatype.
 	/// </summary>
 	public sealed class QualityChange
 	{
@@ -26,5 +26,10 @@ namespace Chummer
 		/// InternalIds of the Qualities, Critter Powers and Weapons that left.
 		/// </summary>
 		public List<string> RemovedIds { get; } = new List<string>();
+
+		/// <summary>
+		/// The limits that took points from the Attributes, each one once.
+		/// </summary>
+		public List<CreationLimit> MetLimits { get; } = new List<CreationLimit>();
 	}
 }
