@@ -15,32 +15,48 @@ namespace Chummer.Tests.Rulebook
 				SpellData.Files.SelectMany(file => SpellElements.MismatchesIn(file.Document)).ToArray());
 		}
 
-		// - 28 spells: a changed number needs a look into the book
-		private static readonly IReadOnlyDictionary<string, int> PinnedFields =
-			new Dictionary<string, int>(StringComparer.Ordinal)
+		// - from the books: a changed value needs a look into them
+		// - empty where the user types the element
+		private static readonly IReadOnlyDictionary<string, string> PinnedElements =
+			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				{ "<element>ACID</element>", 5 },
-				{ "<element>BLAST</element>", 2 },
-				{ "<element>ELECTRICITY</element>", 2 },
-				{ "<element>FIRE</element>", 2 },
-				{ "<element>FIRE</element><element>WATER</element>", 2 },
-				{ "<element>ICE</element>", 2 },
-				{ "<element>LIGHT</element>", 2 },
-				{ "<element>METAL</element>", 2 },
-				{ "<element>SAND</element>", 2 },
-				{ "<element>SMOKE</element>", 2 },
-				{ "<element>SOUND</element>", 2 },
-				{ "<element>WATER</element>", 2 },
-				{ SpellElements.ChosenByTheUser, 1 },
+				{ "Acid Stream", "ACID" },
+				{ "Ball Lightning", "ELECTRICITY" },
+				{ "Blizzard", "ICE" },
+				{ "Boom", "BLAST" },
+				{ "Corrode [Object]", "ACID" },
+				{ "Dust Devil", "SAND" },
+				{ "Fireball", "FIRE" },
+				{ "Firewater", "FIRE, WATER" },
+				{ "Flamethrower", "FIRE" },
+				{ "Frag", "METAL" },
+				{ "Frost", "ICE" },
+				{ "Hose", "WATER" },
+				{ "Laser", "LIGHT" },
+				{ "Lightning Bolt", "ELECTRICITY" },
+				{ "Melt [Object]", "ACID" },
+				{ "Napalm", "FIRE, WATER" },
+				{ "Nova", "LIGHT" },
+				{ "Sandstorm", "SAND" },
+				{ "Screech", "SOUND" },
+				{ "Shockwave", "BLAST" },
+				{ "Shred", "METAL" },
+				{ "Sludge [Object]", "ACID" },
+				{ "Smoke Cloud", "SMOKE" },
+				{ "Soundwave", "SOUND" },
+				{ "Steam", "SMOKE" },
+				{ "Toxic Wave", "ACID" },
+				{ "Tsunami", "WATER" },
+				{ "[Element] Grenade", "" },
 			};
 
 		[Fact]
-		public void EveryElementReachesItsMeasuredSpells()
+		public void EverySpellHasTheElementOfItsBook()
 		{
-			PinReport.AssertEqual("Spells per element", PinnedFields,
-				SpellData.Files.SelectMany(file => SpellElements.FieldsIn(file.Document))
-					.GroupBy(field => field, StringComparer.Ordinal)
-					.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal));
+			PinReport.AssertEqual("Elements per spell", PinnedElements,
+				SpellData.Files.SelectMany(file => SpellElements.ElementsIn(file.Document))
+					.GroupBy(spell => spell.Key, spell => spell.Value, StringComparer.Ordinal)
+					.ToDictionary(group => group.Key, group => string.Join(" | ", group), StringComparer.Ordinal));
 		}
 	}
 }

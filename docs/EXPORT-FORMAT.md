@@ -329,8 +329,9 @@ character may not have it.
   such as `Detect Enemies, Extended`. Its descriptors have `Extended Area`.
 - **A spell with `extended` = `True`** already has its changes in the print: 2 more in
   `drainoffset` and `dv_english`, and `Extended Area` in the descriptors.
-- **`Elemental`** in the descriptors does not say which element. The print does not
-  have it, the data files do, see [Element of a spell](#element-of-a-spell).
+- **`Elemental`** in the descriptors does not say which element. The data files do, see
+  [Element of a spell](#element-of-a-spell). The print has it only where the user
+  types it, in `extra_english`.
 - **A health spell the user built** in a translated program can have the words
   `Damage Value` in that language, if it was saved by an older version.
 
@@ -459,7 +460,8 @@ Every spell in `spells.xml` with the descriptor `Elemental` has at least one
 - **A spell can have two elements.** `Firewater` and `Napalm` have one `element` for
   `FIRE` and one for `WATER`. Their order has no meaning.
 - **`select="text"`**: the user types the element when learning the spell, as for
-  `[Element] Grenade`. It is free text, so there is no code for it.
+  `[Element] Grenade`. It is the `extra_english` of the `spell` in the print, as
+  free text without a code.
 - **Spells without the descriptor** have no `element`, even if the user types one,
   as for `[Elemental] Wall`.
 

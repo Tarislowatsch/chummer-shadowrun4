@@ -26,9 +26,13 @@ namespace Chummer.Tests.Rulebook
 					+ ", found " + (FieldOf(spell) == "" ? "nothing" : FieldOf(spell)));
 		}
 
-		public static IEnumerable<string> FieldsIn(XmlDocument spells)
+		// - name of each spell with the field, and its codes
+		public static IEnumerable<KeyValuePair<string, string>> ElementsIn(XmlDocument spells)
 		{
-			return SpellData.SpellsIn(spells).Select(FieldOf).Where(field => field != "");
+			return SpellData.SpellsIn(spells)
+				.Where(spell => FieldOf(spell) != "")
+				.Select(spell => new KeyValuePair<string, string>(SpellData.NameOf(spell),
+					string.Join(", ", spell.SelectNodes("element").Cast<XmlNode>().Select(field => field.InnerText))));
 		}
 
 		private static bool IsKnown(XmlNode spell)
