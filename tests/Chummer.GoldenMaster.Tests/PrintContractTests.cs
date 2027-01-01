@@ -302,6 +302,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// - the default settings leave expenses out
 		// - no fixture is a technocritter, whose Matrix attributes print as well
+		// - the baselines leave the data state out
 		private static XmlDocument PrintNoFixtureGives(CultureInfo culture)
 		{
 			return Fixtures.InCulture(culture, () =>
@@ -312,9 +313,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.ExpenseEntries.Clear();
 				Expenses.Book(character, ExpenseType.Karma, 12345, "a reason", new DateTime(2026, 3, 4, 13, 30, 0), null);
 
-				XmlDocument print = new XmlDocument();
-				print.LoadXml(Fixtures.PrintLoaded(character));
-				return print;
+				return CharacterPrint.ToDocument(new[] { character });
 			});
 		}
 

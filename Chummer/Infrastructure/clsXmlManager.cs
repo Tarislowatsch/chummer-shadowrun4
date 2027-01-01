@@ -102,8 +102,7 @@ namespace Chummer
 		/// <param name="strFileName">Name of the XML file to load.</param>
 		public XmlDocument Load(string strFileName)
 		{
-			string strPath = Path.Combine(Application.StartupPath, "data");
-			strPath = Path.Combine(strPath, strFileName);
+			string strPath = Path.Combine(DataDirectory, strFileName);
 			DateTime datDate = File.GetLastWriteTime(strPath);
 			string[] lstOverrideFiles = MergedFiles("override", strFileName);
 			string[] lstCustomFiles = MergedFiles("custom", strFileName);
@@ -436,7 +435,7 @@ namespace Chummer
 			// <results>
 			objWriter.WriteStartElement("results");
 
-			string strPath = Path.Combine(Application.StartupPath, "data");
+			string strPath = DataDirectory;
 			foreach (string strFile in BaseFiles())
 			{
 				string strPathReplace = strPath + Path.DirectorySeparatorChar;

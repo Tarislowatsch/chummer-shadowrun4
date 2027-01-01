@@ -15,7 +15,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void TheDataStateIsPinned()
 		{
-			Baselines.AssertMatches(Pinned, InAppDirectory().OuterXml);
+			Baselines.AssertMatches(Pinned, Printed().OuterXml);
 		}
 
 		[Fact]
@@ -66,18 +66,10 @@ namespace Chummer.GoldenMaster.Tests
 			Directory.CreateDirectory(data);
 			foreach (KeyValuePair<string, string> file in files)
 				File.WriteAllText(Path.Combine(data, file.Key), file.Value);
-			try
-			{
-				AppHost.SetStartupPath(Path.GetDirectoryName(data));
-				return InAppDirectory();
-			}
-			finally
-			{
-				AppHost.RedirectStartupPath();
-			}
+			return AppHost.InStartupPath(Path.GetDirectoryName(data), Printed);
 		}
 
-		private static XmlElement InAppDirectory()
+		private static XmlElement Printed()
 		{
 			return CharacterPrint.ToDocument(new Character[0]).DocumentElement["datastate"];
 		}

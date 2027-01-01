@@ -54,21 +54,13 @@ namespace Chummer.GoldenMaster.Tests
 		private FormHost.Result WarnFrom(string startupPath, params int[] buttons)
 		{
 			LanguageManager.Instance.Load(GlobalOptions.Instance.Language, null);
-			AppHost.SetStartupPath(startupPath);
-			try
+			return AppHost.InStartupPath(startupPath, () => FormHost.Shared.Run(nameof(InstallFolder.WarnIfReadOnly), result =>
 			{
-				return FormHost.Shared.Run(nameof(InstallFolder.WarnIfReadOnly), result =>
-				{
-					if (buttons.Length > 0)
-						result.Buttons = buttons;
-					InstallFolder.WarnIfReadOnly();
-					return null;
-				}).Checked();
-			}
-			finally
-			{
-				AppHost.RedirectStartupPath();
-			}
+				if (buttons.Length > 0)
+					result.Buttons = buttons;
+				InstallFolder.WarnIfReadOnly();
+				return null;
+			}).Checked());
 		}
 
 		[Fact]

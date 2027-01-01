@@ -359,8 +359,9 @@ of the program that wrote the document:
   category. A changed price or damage does not change it.
 - **`ranges.xml`** has no keys. Its `keyhash` is that of an empty text.
 - **`mergedfile`** is a file of the user in `data/`, whose name starts with `custom`
-  or `override`. Its entries are not in any `keyhash`, so an entry of the character
-  can be missing in the data files of the tool.
+  or `override`. Only files that Chummer merges into a data file are listed, so none
+  for `improvements.xml`. Their entries are not in any `keyhash`, so an entry of the
+  character can be missing in the data files of the tool.
 
 ## Fields of the data files for external tools
 

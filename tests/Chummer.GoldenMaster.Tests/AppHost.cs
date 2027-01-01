@@ -50,7 +50,20 @@ namespace Chummer.GoldenMaster.Tests
 			SetStartupPath(AppDirectory);
 		}
 
-		internal static void SetStartupPath(string directory)
+		internal static T InStartupPath<T>(string directory, Func<T> body)
+		{
+			SetStartupPath(directory);
+			try
+			{
+				return body();
+			}
+			finally
+			{
+				RedirectStartupPath();
+			}
+		}
+
+		private static void SetStartupPath(string directory)
 		{
 			FieldInfo field = typeof(Application).GetField("startupPath", BindingFlags.NonPublic | BindingFlags.Static);
 			if (field == null)
