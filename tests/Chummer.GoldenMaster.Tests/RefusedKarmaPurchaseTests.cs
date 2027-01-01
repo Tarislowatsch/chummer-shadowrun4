@@ -134,8 +134,7 @@ namespace Chummer.GoldenMaster.Tests
 				AssertUnpaidUnlessAccepted(character, outcome);
 				check(form, character, before);
 			}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
-				() => FormHost.ControlField<ListBox>(dialog, "lstQualities").SelectedValue
-					= outcome == Outcome.ChoiceCancelled ? QualityWithChoice : NewQuality));
+				() => Choose(dialog, "lstQualities", outcome == Outcome.ChoiceCancelled ? QualityWithChoice : NewQuality)));
 		}
 
 		// - the default buttons answer No: only Declined gets as far as the confirmation

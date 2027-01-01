@@ -120,7 +120,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(true, 0)]
 		public void ArmorAboveBodyLowersAgilityAndReaction(bool ignored, int expected)
 		{
-			Character character = Updated(TrollSamurai, c => c.Options.IgnoreArmorEncumbrance = ignored);
+			Character character = Updated(TrollSamuraiInCreation, c => c.Options.IgnoreArmorEncumbrance = ignored);
 
 			Assert.Equal(expected, Sum(character, Improvement.ImprovementSource.ArmorEncumbrance, "AGI", e => e.Augmented));
 			Assert.Equal(expected, Sum(character, Improvement.ImprovementSource.ArmorEncumbrance, "REA", e => e.Augmented));

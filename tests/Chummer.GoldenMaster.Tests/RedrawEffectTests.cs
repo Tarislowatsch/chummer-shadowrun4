@@ -28,8 +28,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		// Both wear more than their BOD carries.
 		[Theory]
-		[InlineData(TrollSamurai, false, Encumbered)]
-		[InlineData(TrollSamurai, true, "")]
+		[InlineData(TrollSamuraiInCreation, false, Encumbered)]
+		[InlineData(TrollSamuraiInCreation, true, "")]
 		[InlineData(Bandril, false, "Ballistic Encumbrance AGI/REA aug -1")]
 		[InlineData(Bandril, true, "")]
 		public void ArmorAboveBodyLowersAgilityAndReaction(string fixture, bool ignored, string expected)
@@ -41,8 +41,8 @@ namespace Chummer.GoldenMaster.Tests
 		// - Troll Samurai has cyberware, Bandril none
 		// - a lower BOD carries less armor
 		[Theory]
-		[InlineData(TrollSamurai, 0, Zombie + ", " + Encumbered)]
-		[InlineData(TrollSamurai, -3, Zombie + " max 3, " + Encumbered)]
+		[InlineData(TrollSamuraiInCreation, 0, Zombie + ", " + Encumbered)]
+		[InlineData(TrollSamuraiInCreation, -3, Zombie + " max 3, " + Encumbered)]
 		[InlineData(Bandril, 0,
 			Zombie + " max -6, Ballistic Encumbrance AGI/REA aug -3, Impact Encumbrance AGI/REA aug -2")]
 		[InlineData(Bandril, -3,

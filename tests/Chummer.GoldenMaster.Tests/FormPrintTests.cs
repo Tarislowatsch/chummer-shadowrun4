@@ -31,7 +31,7 @@ namespace Chummer.GoldenMaster.Tests
 			@"Runner's Companion Contacts\High Stakes Negotiator.chum",
 			@"Runner's Companion Contacts\Simsense Star.chum",
 			@"Runner's Companion Contacts\Troll Street Dealer.chum",
-			Fixtures.TrollSamurai,
+			Fixtures.TrollSamuraiInCreation,
 		};
 
 		internal static readonly Dictionary<string, Type> KnownOpenFailures =
