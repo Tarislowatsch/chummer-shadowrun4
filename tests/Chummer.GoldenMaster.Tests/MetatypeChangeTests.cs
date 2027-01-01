@@ -158,6 +158,36 @@ namespace Chummer.GoldenMaster.Tests
 				new[] { state[1], string.Join(" | ", result.DialogTexts.Where(text => text.StartsWith("'Attribute Rule'"))) });
 		}
 
+		// Each quality with its choice and its source, then the bonuses of all of them.
+		[Theory]
+		[InlineData("metatypes.xml", "Metahuman", "Troll", "Minotaur",
+			"Goring Horns () Metatype", "Metagenetic Improvement (BOD) Metatype", "Thermographic Vision () Metatype",
+			"Distinctive Style () Metatype", "Attribute BOD")]
+		[InlineData("metatypes.xml", "Metahuman", "Elf", "Night One",
+			"Keen-Eared () Metatype", "Low-Light Vision () Metatype", "Allergy (Common, Mild) (Sunlight) Metatype",
+			"Distinctive Style () Metatype", "Nocturnal () Metatype", "Unusual Hair () Metatype", "Text Sunlight")]
+		[InlineData("metatypes.xml", "Sapient Critter", "Centaur", "None",
+			"Distinctive Style () Metatype", "Uncouth () MetatypeRemovable", "Uneducated () MetatypeRemovable",
+			"Uncouth ", "Notoriety ", "Uneducated ", "Notoriety ")]
+		[InlineData("critters.xml", "Protosapients", "Cyberwerewolf", "None",
+			"Authority () Metatype", "Codivore () Metatype", "Designer () Metatype", "Intuitive Hacking (Exploit) Metatype",
+			"Persnickety Renter (Cyberware) Metatype", "POKEr () Metatype", "Real World Naivete () Metatype",
+			"Text Exploit", "Text Cyberware")]
+		[InlineData("critters.xml", "Spirits", "Free Spirit", "None",
+			"Magician () Metatype", "Distinctive Style () Metatype", "Attribute MAG", "SpecialTab Magician")]
+		public void ANewCharacterGetsTheQualitiesOfItsMetatype(string file, string category, string metatype, string metavariant,
+			params string[] expected)
+		{
+			Character character = new Character();
+
+			MetatypeForm.Choose(character, file, category, metatype, metavariant);
+
+			PinnedLines.AssertEqual(metatype + " " + metavariant, expected, character.Qualities
+				.Select(quality => quality.Name + " (" + quality.Extra + ") " + quality.OriginSource)
+				.Concat(character.Improvements.Where(bonus => bonus.ImproveSource == Improvement.ImprovementSource.Quality)
+					.Select(bonus => bonus.ImproveType + " " + bonus.ImprovedName)));
+		}
+
 		[Theory]
 		[InlineData("Metahuman/Ork/Hobgoblin", "Ork (Hobgoblin) | RC 49 | Runner's Companion page 49 | 20 BP | BOD True")]
 		[InlineData("Special/A.I./None", "A.I. | RC 88 | Runner's Companion page 88 | 110 BP | BOD False")]
