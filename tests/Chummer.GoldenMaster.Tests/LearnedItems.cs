@@ -91,5 +91,12 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Null(echo.Bonus);
 			return echo;
 		}
+
+		internal static string OnlyQuality(Character character, string name,
+			QualitySource source = QualitySource.Selected, string text = "")
+		{
+			character.Qualities.Clear();
+			return AddQuality(character, name, source, text).InternalId;
+		}
 	}
 }

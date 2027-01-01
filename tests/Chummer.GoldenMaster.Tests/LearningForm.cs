@@ -39,5 +39,17 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Pick(form, "treComplexForms", FormHost.CharacterOf(form).TechPrograms.Single().InternalId);
 			FormHost.Click(form, "tsAddComplexFormOption_Click");
 		}
+
+		internal static void BuyOff(Form form, string id)
+		{
+			FormHost.Pick(form, "treQualities", id);
+			FormHost.Click(form, "cmdDeleteQuality_Click");
+		}
+
+		internal static void Swap(Form form, string id)
+		{
+			FormHost.Pick(form, "treQualities", id);
+			FormHost.Click(form, "cmdSwapQuality_Click");
+		}
 	}
 }

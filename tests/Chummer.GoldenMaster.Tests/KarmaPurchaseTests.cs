@@ -600,25 +600,6 @@ namespace Chummer.GoldenMaster.Tests
 			options.AlternateComplexFormCost = false;
 		}
 
-		private static string OnlyQuality(Character character, string name,
-			QualitySource source = QualitySource.Selected, string text = "")
-		{
-			character.Qualities.Clear();
-			return AddQuality(character, name, source, text).InternalId;
-		}
-
-		private static void BuyOff(Form form, string id)
-		{
-			Pick(form, "treQualities", id);
-			FormHost.Click(form, "cmdDeleteQuality_Click");
-		}
-
-		private static void Swap(Form form, string id)
-		{
-			Pick(form, "treQualities", id);
-			FormHost.Click(form, "cmdSwapQuality_Click");
-		}
-
 		// The dialog opens with the category used last.
 		internal static bool PickQuality(Form dialog, string name, string kind, bool free = false)
 		{
