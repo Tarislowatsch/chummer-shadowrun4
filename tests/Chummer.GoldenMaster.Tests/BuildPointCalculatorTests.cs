@@ -210,6 +210,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.IsType<ReadOnlyCollection<string>>(BuildPointCalculator.PrimaryAttributes);
 			Assert.IsType<ReadOnlyCollection<string>>(BuildPointCalculator.SpecialAttributes);
+			Assert.IsType<ReadOnlyCollection<string>>(BuildPointCalculator.AllAttributes);
 		}
 
 		// In Karma the minimum subtracts twice the metatype.

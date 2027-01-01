@@ -78,7 +78,7 @@ namespace Chummer.Tests.Consumption.Fields
 			XmlDocument document = Xml.Parse("<chummer><metamagics><metamagic><name>M</name><required>"
 				+ "<oneof><quality>Q</quality></oneof></required></metamagic></metamagics></chummer>");
 			FieldReaders.RequirementReader powers = new FieldReaders.RequirementReader(
-				"powers.xml", "powers/power", "required/oneof", AnyConsumer, FieldReaders.ReadStyle.PathLiterals);
+				"powers.xml", "powers/power", "required/oneof", AnyConsumer, AnyConsumer);
 
 			FieldReaders.RequirementUse unread = Assert.Single(FieldReaders.UnreadRequirements(
 				FieldReaders.RequirementUsesIn("metamagic.xml", "metamagic.xml", document),
@@ -93,7 +93,7 @@ namespace Chummer.Tests.Consumption.Fields
 			XmlDocument document = Xml.Parse("<chummer><powers><power><name>P</name><required>"
 				+ "<oneof><quality>Q</quality></oneof></required></power></powers></chummer>");
 			FieldReaders.RequirementReader powers = new FieldReaders.RequirementReader(
-				"powers.xml", "powers/power", "required/oneof", AnyConsumer, FieldReaders.ReadStyle.PathLiterals);
+				"powers.xml", "powers/power", "required/oneof", AnyConsumer, AnyConsumer);
 
 			Assert.Empty(FieldReaders.UnreadRequirements(
 				FieldReaders.RequirementUsesIn("custom content/pack/custom_powers.xml", "powers.xml", document),
@@ -101,53 +101,21 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		[Fact]
-		public void PathLiteralsYieldTheStepAfterTheGroupOnly()
+		public void TheTagsAreTheCasesOfTheSwitch()
 		{
-			FieldReaders.RequirementReader reader = Reader("required/allof", FieldReaders.ReadStyle.PathLiterals);
-
-			Assert.Equal(new[] { "metatype", "quality" }, FieldReaders.TagsReadBy(reader, SourceLines.Of(new[]
+			Assert.Equal(new[] { "ess", "metagenetic", "quality" }, FieldReaders.TagsReadBy(SourceLines.Of(new[]
 			{
-				"a.SelectNodes(\"required/allof/quality\");",
-				"a.SelectNodes(\"required/allof/metatype[. = \\\"\" + x + \"\\\"]\");",
-				"a.SelectNodes(\"required/oneof/echo\");",
-				"// a.SelectNodes(\"required/allof/power\");",
-			})).OrderBy(tag => tag));
-		}
-
-		[Fact]
-		public void NameDispatchReadsOnlyTheLoopAfterTheGroupLiteral()
-		{
-			FieldReaders.RequirementReader reader = Reader("required/oneof", FieldReaders.ReadStyle.NameDispatch);
-
-			Assert.Equal(new[] { "ess", "quality" }, FieldReaders.TagsReadBy(reader, SourceLines.Of(new[]
-			{
-				"list = node.SelectNodes(\"required/oneof\");",
-				"foreach (XmlNode group in list)",
+				"switch (strOther) { case \"skill\": return; }",
+				"switch (Kind)",
 				"{",
-				"	foreach (XmlNode child in group.ChildNodes)",
-				"	{",
-				"		if (child.Name == \"quality\") { }",
-				"		else if (child.Name == \"ess\") { }",
-				"		// else if (child.Name == \"skill\") { }",
-				"	}",
+				"	case \"quality\":",
+				"	case \"metagenetic\": return true;",
+				"	// case \"echo\":",
+				"	case \"ess\":",
+				"		return Read(\"val\");",
 				"}",
-				"list = node.SelectNodes(\"required/allof\");",
-				"foreach (XmlNode group in list)",
-				"{",
-				"	if (group.Name == \"metatype\") { }",
-				"}",
-			})).OrderBy(tag => tag));
-		}
-
-		// - a longer literal like "required/oneof[contains(...)]" is no group selection
-		[Theory]
-		[InlineData("x = \"required/oneof[contains(., 'A')]\";")]
-		[InlineData("x = \"required/oneof\"; y = \"required/oneof\";")]
-		public void NameDispatchNeedsExactlyOneGroupLiteral(string line)
-		{
-			FieldReaders.RequirementReader reader = Reader("required/oneof", FieldReaders.ReadStyle.NameDispatch);
-
-			Assert.Throws<System.InvalidOperationException>(() => FieldReaders.TagsReadBy(reader, SourceLines.Of(new[] { line })));
+				"switch (strOther) { case \"metatype\": return; }",
+			}), 1).OrderBy(tag => tag));
 		}
 
 		[Theory]
@@ -194,8 +162,7 @@ namespace Chummer.Tests.Consumption.Fields
 				new NameLookups.Literal("clsLog.cs:51", "required/allof/x"),
 			};
 			FieldReaders.RequirementReader metamagic = new FieldReaders.RequirementReader("metamagic.xml",
-				"metamagics/metamagic", "required/allof", new SourceAnchor("frmSelectMetamagic.RequirementMet", "Read()"),
-				FieldReaders.ReadStyle.PathLiterals);
+				"metamagics/metamagic", "required/allof", new SourceAnchor("frmSelectMetamagic.RequirementMet", "Read()"), AnyConsumer);
 
 			// - the type is the file's stem here
 			Assert.Equal(
@@ -236,8 +203,7 @@ namespace Chummer.Tests.Consumption.Fields
 			SourceCorpus.SourceFile file = new SourceCorpus.SourceFile("x.cs", source);
 			string[] types = SourceMembers.OutermostTypes(source);
 			FieldReaders.RequirementReader reader = new FieldReaders.RequirementReader("qualities.xml",
-				"qualities/quality", "required/oneof", new SourceAnchor("Inner.Read", "Check(objXmlQuality)"),
-				FieldReaders.ReadStyle.NameDispatch);
+				"qualities/quality", "required/oneof", new SourceAnchor("Inner.Read", "Check(objXmlQuality)"), AnyConsumer);
 
 			Assert.Empty(FieldReaders.UnlistedRequirementLiterals(NameLookups.LiteralsIn("x.cs", source), new[] { reader },
 				new Dictionary<string, string>(),
@@ -271,8 +237,7 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			FieldReaders.RequirementReader reader = new FieldReaders.RequirementReader("qualities.xml",
 				"qualities/quality", "required/oneof",
-				new SourceAnchor("frmSelectQuality.RequirementMet", snippet),
-				FieldReaders.ReadStyle.NameDispatch);
+				new SourceAnchor("frmSelectQuality.RequirementMet", snippet), AnyConsumer);
 
 			string actual = FieldReaders.ConsumerFailure(reader,
 				new[] { new SourceCorpus.SourceFile("frmSelectQuality.cs", SourceLines.Of(ConsumerSource)) });
@@ -289,8 +254,7 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			FieldReaders.RequirementReader reader = new FieldReaders.RequirementReader("qualities.xml",
 				"qualities/quality", "required/oneof",
-				new SourceAnchor("frmSelectQuality.RequirementMet", "SelectNodes(\"required/oneof\")"),
-				FieldReaders.ReadStyle.NameDispatch);
+				new SourceAnchor("frmSelectQuality.RequirementMet", "SelectNodes(\"required/oneof\")"), AnyConsumer);
 			SourceCorpus.SourceFile other = new SourceCorpus.SourceFile("clsOther.cs",
 				SourceLines.Of(new[] { "public class Other", "{", "}" }));
 
@@ -679,10 +643,5 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		private static readonly SourceAnchor AnyConsumer = new SourceAnchor("X.Read", "Read()");
-
-		private static FieldReaders.RequirementReader Reader(string group, FieldReaders.ReadStyle style)
-		{
-			return new FieldReaders.RequirementReader("qualities.xml", "qualities/quality", group, AnyConsumer, style);
-		}
 	}
 }

@@ -25,7 +25,7 @@ namespace Chummer.Tests.Consumption.Fields
 			};
 
 		// - key "file | item | group/tag": the item stays selectable without the requirement
-		// - metamagic.xml: frmSelectMetamagic reads required/allof only
+		// - metamagic.xml: RequirementCheck.OfMetamagic reads required/allof only
 		// - spells.xml and vehicles.xml: no consumer reads required at all
 		private static readonly IReadOnlyDictionary<string, int> KnownUnreadRequirements =
 			new Dictionary<string, int>(StringComparer.Ordinal)
@@ -81,13 +81,13 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly IReadOnlyDictionary<string, int> PinnedTagCounts =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
-				{ "echoes.xml required/allof", 4 },
-				{ "metamagic.xml required/allof", 4 },
-				{ "powers.xml required/allof", 1 },
-				{ "powers.xml required/oneof", 1 },
+				{ "echoes.xml required/allof", 16 },
+				{ "metamagic.xml required/allof", 16 },
+				{ "powers.xml required/allof", 16 },
+				{ "powers.xml required/oneof", 16 },
 				{ "qualities.xml forbidden/oneof", 5 },
-				{ "qualities.xml required/allof", 14 },
-				{ "qualities.xml required/oneof", 14 },
+				{ "qualities.xml required/allof", 16 },
+				{ "qualities.xml required/oneof", 16 },
 			};
 
 		[Fact]

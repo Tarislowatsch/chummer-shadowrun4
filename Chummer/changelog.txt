@@ -235,6 +235,12 @@ Unreleased
 - "Re-apply Improvements" shows a new choice for a critter power in creation and for an option of a complex form at once
 - choosing a single focus for a Stacked Focus and cancelling no longer leaves it bonded; it could not be stacked anymore
 - a focus or Stacked Focus inside other gear stays in the list of foci, can be freed there and counts towards the limits; it was missing once the character was opened again
+- the reasons why a quality cannot be chosen are complete; a metatype category or a Karma requirement hid the ones before it
+- the metamagic Dragonspeech names the quality it needs to a character without qualities as well; the reason was empty
+- with custom data, a quality that requires a total of attributes with Logic no longer crashes the quality window
+- the quality window opens for a character with a quality that is no longer in the data, such as one from a removed custom file; it crashed
+- in another language than English, the window for adept powers shows the needed quality in that language; its name was English
+- with custom data, refusing a quality that needs something the data does not have shows its English name; it crashed
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

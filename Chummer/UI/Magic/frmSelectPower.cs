@@ -245,58 +245,11 @@ namespace Chummer
             // Check to see if the user needs to select anything for the Power.
 			XmlNode objXmlPower = _objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + lstPowers.SelectedValue + "\"]");
 
-			// Make sure the character meets the Quality requirements if any.
-			if (objXmlPower.InnerXml.Contains("<required>"))
+			RequirementCheck objCheck = RequirementCheck.OfPower(_objCharacter, objXmlPower);
+			if (!objCheck.Passed)
 			{
-				string strRequirement = "";
-				bool blnRequirementMet = true;
-
-				// Quality requirements.
-				foreach (XmlNode objXmlQuality in objXmlPower.SelectNodes("required/allof/quality"))
-				{
-					bool blnFound = false;
-					foreach (Quality objQuality in _objCharacter.Qualities)
-					{
-						if (objQuality.Name == objXmlQuality.InnerText)
-						{
-							blnFound = true;
-							break;
-						}
-					}
-
-					if (!blnFound)
-					{
-						blnRequirementMet = false;
-						strRequirement += "\n\t" + objXmlQuality.InnerText;
-					}
-				}
-
-				foreach (XmlNode objXmlQuality in objXmlPower.SelectNodes("required/oneof/quality"))
-				{
-					blnRequirementMet = false;
-					foreach (Quality objQuality in _objCharacter.Qualities)
-					{
-						if (objQuality.Name == objXmlQuality.InnerText)
-						{
-							blnRequirementMet = true;
-							break;
-						}
-					}
-
-					if (!blnRequirementMet)
-						strRequirement += "\n\t" + objXmlQuality.InnerText;
-					else
-						break;
-				}
-
-				if (!blnRequirementMet)
-				{
-					string strMessage = LanguageManager.Instance.GetString("Message_SelectPower_PowerRequirement");
-					strMessage += strRequirement;
-
-					MessageBox.Show(strMessage, LanguageManager.Instance.GetString("MessageTitle_SelectPower_PowerRequirement"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
+				RequirementMessage.Show(LanguageManager.Instance.GetString("Message_SelectPower_PowerRequirement"), LanguageManager.Instance.GetString("MessageTitle_SelectPower_PowerRequirement"), string.Concat(objCheck.Missing.Select(RequirementMessage.Lines)));
+				return;
 			}
 
             // Retrieve the Power Level information.

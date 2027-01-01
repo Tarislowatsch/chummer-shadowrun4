@@ -19,10 +19,6 @@ namespace Chummer
 
 		private XmlDocument _objXmlDocument = new XmlDocument();
 
-		private readonly XmlDocument _objMetatypeDocument = new XmlDocument();
-		private readonly XmlDocument _objCritterDocument = new XmlDocument();
-		private readonly XmlDocument _objQualityDocument = new XmlDocument();
-
 		public enum Mode
 		{
 			Metamagic = 0,
@@ -35,10 +31,6 @@ namespace Chummer
 			InitializeComponent();
 			LanguageManager.Instance.Load(GlobalOptions.Instance.Language, this);
 			_objCharacter = objCharacter;
-
-			_objMetatypeDocument = XmlManager.Instance.Load("metatypes.xml");
-			_objCritterDocument = XmlManager.Instance.Load("critters.xml");
-			_objQualityDocument = XmlManager.Instance.Load("qualities.xml");
 		}
 
 		private void frmSelectMetamagic_Load(object sender, EventArgs e)
@@ -189,7 +181,7 @@ namespace Chummer
 
 			foreach (XmlNode objXmlMetamagic in objXmlMetamagicList)
 			{
-				if (!chkLimitList.Checked || (chkLimitList.Checked && RequirementMet(objXmlMetamagic, false)))
+				if (!chkLimitList.Checked || RequirementCheck.OfMetamagic(_objCharacter, objXmlMetamagic).Passed)
 				{
 					ListItem objItem = new ListItem();
 					objItem.Value = objXmlMetamagic["name"].InnerText;
@@ -225,177 +217,17 @@ namespace Chummer
 			else
 				objXmlMetamagic = _objXmlDocument.SelectSingleNode("/chummer/echoes/echo[name = \"" + lstMetamagic.SelectedValue + "\"]");
 
-			if (!RequirementMet(objXmlMetamagic, true))
+			RequirementCheck objCheck = RequirementCheck.OfMetamagic(_objCharacter, objXmlMetamagic);
+			if (!objCheck.Passed)
+			{
+				if (_objMode == Mode.Metamagic)
+					RequirementMessage.Show(LanguageManager.Instance.GetString("Message_SelectMetamagic_MetamagicRequirement"), LanguageManager.Instance.GetString("MessageTitle_SelectMetamagic_MetamagicRequirement"), RequirementMessage.Groups(objCheck));
+				else
+					RequirementMessage.Show(LanguageManager.Instance.GetString("Message_SelectMetamagic_EchoRequirement"), LanguageManager.Instance.GetString("MessageTitle_SelectMetamagic_EchoRequirement"), RequirementMessage.Groups(objCheck));
 				return;
+			}
 
 			this.DialogResult = DialogResult.OK;
-		}
-
-		/// <summary>
-		/// Check if the Metamagic's requirements/restrictions are being met.
-		/// </summary>
-		/// <param name="objXmlCheckMetamagic">XmlNode of the Metamagic.</param>
-		/// <param name="blnShowMessage">Whether or not a message should be shown if the requirements are not met.</param>
-		private bool RequirementMet(XmlNode objXmlCheckMetamagic, bool blnShowMessage)
-		{
-			// Ignore the rules.
-			if (_objCharacter.IgnoreRules)
-				return true;
-
-			string strParent = "";
-			string strChild = "";
-			if (_objMode == Mode.Metamagic)
-			{
-				strParent = "metamagics";
-				strChild = "metamagic";
-			}
-			else
-			{
-				strParent = "echoes";
-				strChild = "echo";
-			}
-
-			if (objXmlCheckMetamagic.InnerXml.Contains("<required>"))
-			{
-				string strRequirement = "\n" + LanguageManager.Instance.GetString("Message_SelectQuality_AllOf");
-				bool blnRequirementMet = true;
-
-				// Metamagic requirements.
-				foreach (XmlNode objXmlMetamagic in objXmlCheckMetamagic.SelectNodes("required/allof/metamagic"))
-				{
-					bool blnFound = false;
-					foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-					{
-						if (objMetamagic.Name == objXmlMetamagic.InnerText)
-						{
-							blnFound = true;
-							break;
-						}
-					}
-
-					if (!blnFound)
-					{
-						blnRequirementMet = false;
-						XmlNode objNode = _objXmlDocument.SelectSingleNode("/chummer/" + strParent + "/" + strChild + "[name = \"" + objXmlMetamagic.InnerText + "\"]");
-						if (objNode["translate"] != null)
-							strRequirement += "\n\t" + objNode["translate"].InnerText;
-						else
-							strRequirement += "\n\t" + objXmlMetamagic.InnerText;
-					}
-				}
-
-				// Echo requirements.
-				foreach (XmlNode objXmlEcho in objXmlCheckMetamagic.SelectNodes("required/allof/echo"))
-				{
-					bool blnFound = false;
-					foreach (Metamagic objEcho in _objCharacter.Metamagics)
-					{
-						if (objEcho.Name == objXmlEcho.InnerText)
-						{
-							blnFound = true;
-							break;
-						}
-					}
-
-					if (!blnFound)
-					{
-						blnRequirementMet = false;
-						XmlNode objNode = _objXmlDocument.SelectSingleNode("/chummer/" + strParent + "/" + strChild + "[name = \"" + objXmlEcho.InnerText + "\"]");
-						if (objNode["translate"] != null)
-							strRequirement += "\n\t" + objNode["translate"].InnerText;
-						else
-							strRequirement += "\n\t" + objXmlEcho.InnerText;
-					}
-				}
-
-				// Metatype requirements.
-				bool blnMetatypeFound = false;
-				string strMetatypeRequirement = "";
-				if (objXmlCheckMetamagic.SelectNodes("required/allof/metatype").Count == 0)
-					blnMetatypeFound = true;
-				else
-				{
-					foreach (XmlNode objXmlMetatype in objXmlCheckMetamagic.SelectNodes("required/allof/metatype"))
-					{
-						if (_objCharacter.Metatype == objXmlMetatype.InnerText)
-						{
-							blnMetatypeFound = true;
-							break;
-						}
-
-						XmlNode objNode =
-							_objMetatypeDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + objXmlMetatype.InnerText + "\"]");
-						if (objNode == null)
-							objNode =
-								_objCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + objXmlMetatype.InnerText + "\"]");
-						if (objNode["translate"] != null)
-							strMetatypeRequirement += "\n\t" + objNode["translate"].InnerText;
-						else
-							strMetatypeRequirement += "\n\t" + objXmlMetatype.InnerText;
-					}
-					if (!blnMetatypeFound)
-					{
-						blnRequirementMet = false;
-						strRequirement += strMetatypeRequirement;
-					}
-				}
-
-				// Quality requirements.
-				bool blnQualityFound = false;
-				string strQualityRequirement = "";
-				if (objXmlCheckMetamagic.SelectNodes("required/allof/quality").Count == 0)
-					blnQualityFound = true;
-				else
-				{
-					foreach (XmlNode objXmlQuality in objXmlCheckMetamagic.SelectNodes("required/allof/quality"))
-					{
-						foreach (Quality objQuality in _objCharacter.Qualities)
-						{
-							if (objQuality.Name == objXmlQuality.InnerText)
-							{
-								blnQualityFound = true;
-								break;
-							}
-
-							XmlNode objNode =
-								_objQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQuality.InnerText + "\"]");
-							if (objNode["translate"] != null)
-								strQualityRequirement += "\n\t" + objNode["translate"].InnerText;
-							else
-								strQualityRequirement += "\n\t" + objXmlQuality.InnerText;
-						}
-					}
-					if (!blnQualityFound)
-					{
-						blnRequirementMet = false;
-						strRequirement += strQualityRequirement;
-					}
-				}
-
-				if (!blnRequirementMet)
-				{
-					string strMessage = "";
-					string strTitle = "";
-
-					if (_objMode == Mode.Metamagic)
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_SelectMetamagic_MetamagicRequirement");
-						strTitle = LanguageManager.Instance.GetString("MessageTitle_SelectMetamagic_MetamagicRequirement");
-					}
-					else
-					{
-						strMessage = LanguageManager.Instance.GetString("Message_SelectMetamagic_EchoRequirement");
-						strTitle = LanguageManager.Instance.GetString("MessageTitle_SelectMetamagic_EchoRequirement");
-					}
-					strMessage += strRequirement;
-
-					if (blnShowMessage)
-						MessageBox.Show(strMessage, strTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return false;
-				}
-			}
-
-			return true;
 		}
 		#endregion
 	}
