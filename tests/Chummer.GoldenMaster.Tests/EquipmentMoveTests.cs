@@ -435,10 +435,7 @@ namespace Chummer.GoldenMaster.Tests
 				Character = character;
 				prefix = name + ": ";
 				this.number = number;
-				Van = new Vehicle(character) { Name = prefix + "van", Avail = "0", Cost = "0", Accel = "0/0" };
-				foreach (string mod in new[] { "Ammo Bins ", "Weapon Mount ", "Mechanical Arm " })
-					Van.Mods.Add(new VehicleMod(character) { Name = mod + prefix, Avail = "0", Cost = "0" });
-				character.Vehicles.Add(Van);
+				Van = ProbeObjects.AddPlainVehicle(character, prefix + "van", "Ammo Bins " + prefix, "Weapon Mount " + prefix, "Mechanical Arm " + prefix);
 				SelectedId = IdOf(prepare(this));
 			}
 
@@ -459,9 +456,8 @@ namespace Chummer.GoldenMaster.Tests
 
 			private Gear Add(string name, int quantity, List<Gear> holder)
 			{
-				Gear gear = new Gear(Character) { Name = prefix + name, Category = "Tools", Avail = "0", Cost = "0", Capacity = "0", Quantity = quantity };
+				Gear gear = ProbeObjects.AddPlainGear(Character, prefix + name, quantity, holder);
 				labels.Add(gear.InternalId, name);
-				holder.Add(gear);
 				return gear;
 			}
 
@@ -493,8 +489,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			private Weapon AddWeapon(string name, List<Weapon> holder)
 			{
-				Weapon weapon = new Weapon(Character)
-					{ Name = prefix + name, Category = "Gear", Avail = "0", RC = "0", AP = "0", Damage = "1P", Ammo = "1", Mode = "SS" };
+				Weapon weapon = ProbeObjects.PlainWeapon(Character, prefix + name, "Gear");
 				labels.Add(weapon.InternalId, name);
 				holder.Add(weapon);
 				return weapon;

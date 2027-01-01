@@ -232,7 +232,7 @@ the weapon. `2x50(d) or belt` gives two of them.
 - **Loaded rounds and `qty`.** Reloading takes the rounds out of the `qty` of the
   ammunition. A full `Spare Clip` is different: the `qty` of the clip goes down by
   one, and the `qty` of the ammunition in it stays, as it counts per clip. The
-  `guid` of the slot still names the ammunition. See also the known exceptions.
+  `guid` of the slot still names the ammunition.
 
 ## Parts of a weapon
 
@@ -725,8 +725,6 @@ loaded with this gear, also unchanged.
 - **`dicepool` of an exotic weapon** can be too low if the specialization of the
   skill was saved in a program language that is neither English nor the one of the
   print. The weapon then does not find its skill.
-- **Loaded rounds can be counted twice.** If ammunition lies in a container other
-  than a `Spare Clip` and all of it is loaded at once, its `qty` does not go down.
 - **Two feeds separated by `/`**, such as `10(c)/15(c)`: a modification that
   changes the number of rounds changes the first one only. `Additional Clip`
   changes the `count` of the first one only, also with `or`: `2x30(c) or 45(c)`.

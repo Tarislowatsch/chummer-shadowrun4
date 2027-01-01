@@ -200,6 +200,20 @@ Unreleased
 - in career mode, gear that is not equipped no longer gives its bonus after it was moved out of a vehicle
 - in career mode, using up, merging or moving one part of a split stack of gear leaves the other part the weapons and bonuses; they were lost
 - in the vehicle list, removing or using up gear no longer hides a weapon that another vehicle still has; older saves can hold such gear
+- in career mode, a weapon that gear brought into a vehicle can be fired and its ammunition slot can be changed; it was always out of ammunition
+- in career mode, "Buy Ammo" for an underbarrel weapon buys ammunition for that weapon; it asked for a category
+- in career mode, a weapon in a vehicle with full auto but no burst fire can fire a short burst, as a carried one
+- in career mode, reloading a weapon that takes a belt only, such as an M-2HB, loads 250 rounds; it crashed
+- in career mode, reloading a Welding Laser from its external source loads 100 rounds; it crashed
+- in career mode, a weapon in a vehicle with a clip or an external source offers both sizes when it is reloaded; the external source loaded one clip
+- in career mode, reloading a weapon shows the new quantity of ammunition in a gear or vehicle location; the list kept the old one
+- in career mode, fire and reload are off for a vehicle, its gear and its mods, and for a weapon without ammunition; they stayed on after selecting a weapon, and reloading crashed
+- in career mode, an underbarrel weapon loaded from an external source says so in the list of its slots; it said Empty
+- in career mode, loading all of the ammunition in a container other than a spare clip uses it up; the rounds were in the weapon and still in the container
+- in career mode, fire, reload and "Buy Ammo" are off for grenades and other weapons without rounds; ammunition was bought that never fits
+- an underbarrel weapon with a single shot keeps it when it is added to a weapon; it had no rounds, as half of them were cut off
+- in career mode, a weapon with "Additional Clip" loads the right number of rounds from a belt or several barrels; it crashed
+- in the printed data, several barrels with "Additional Clip" have their number of rounds
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases
