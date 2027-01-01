@@ -12,10 +12,10 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class SpiritForceLimitTests
 	{
-		private const string Creation = @"examples\Combat Mage.chum";
-		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
-		private const string SpriteCreation = @"examples\Technomancer.chum";
-		private const string SpriteCareer = @"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Bandril;
+		private const string SpriteCreation = Fixtures.TechnomancerInCreation;
+		private const string SpriteCareer = Fixtures.Technomancer;
 		private const int NoShare = SpiritForms.NoShare;
 
 		private readonly string scratchDirectory = Scratch.Fresh("SpiritForceLimit");

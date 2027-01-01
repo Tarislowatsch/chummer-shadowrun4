@@ -59,7 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static string ArmorWithGear(string gearName, int gearRating)
 		{
 			Character character = new Character();
-			XmlNode node = XmlManager.Instance.Load("armor.xml").SelectSingleNode("/chummer/armors/armor[name = \"Armor Jacket\"]");
+			XmlNode node = ProbeObjects.Data("armor.xml", "/chummer/armors/armor", "Armor Jacket");
 			Armor armor = new Armor(character);
 			armor.Create(node, false, false);
 			armor.Gear.Add(NewGear(character, gearName, gearRating));
@@ -81,7 +81,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Gear NewGear(Character character, string name, int rating)
 		{
-			XmlNode node = XmlManager.Instance.Load("gear.xml").SelectSingleNode("/chummer/gears/gear[name = \"" + name + "\"]");
+			XmlNode node = ProbeObjects.Data("gear.xml", "/chummer/gears/gear", name);
 			Gear gear = new Gear(character);
 			gear.Create(node, character, rating, new List<Weapon>(),
 				blnAddImprovements: false, blnCreateChildren: false);

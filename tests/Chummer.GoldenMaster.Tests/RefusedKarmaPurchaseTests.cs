@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.FormHost;
 using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
-using static Chummer.GoldenMaster.Tests.KarmaUndoTests;
+using static Chummer.GoldenMaster.Tests.LearnedItems;
+using static Chummer.GoldenMaster.Tests.LearningForm;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -12,7 +14,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class RefusedKarmaPurchaseTests
 	{
-		private const string Career = @"Another Rainy Night\Thomas McAllister.chum";
+		private const string Career = Fixtures.Magician;
 		private const int Karma = 100;
 		// - KarmaQuality and KarmaNewComplexForm both default to 2
 		// - distinct rates show a price read from the wrong option
@@ -132,8 +134,7 @@ namespace Chummer.GoldenMaster.Tests
 				AssertUnpaidUnlessAccepted(character, outcome);
 				check(form, character, before);
 			}, dialog => FormHost.Confirm<frmSelectQuality>(dialog,
-				() => FormHost.ControlField<ListBox>(dialog, "lstQualities").SelectedValue
-					= outcome == Outcome.ChoiceCancelled ? QualityWithChoice : NewQuality));
+				() => Choose(dialog, "lstQualities", outcome == Outcome.ChoiceCancelled ? QualityWithChoice : NewQuality)));
 		}
 
 		// - the default buttons answer No: only Declined gets as far as the confirmation

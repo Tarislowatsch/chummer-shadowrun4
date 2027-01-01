@@ -18,8 +18,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("3", "2", 3, 2)]
 		public void ABrokenRatingCountsAsNone(string rating, string minimum, int highest, int lowest)
 		{
-			XmlNode node = XmlManager.Instance.Load("cyberware.xml")
-				.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"Image Link\"]").CloneNode(true);
+			XmlNode node = ProbeObjects.Data("cyberware.xml", "/chummer/cyberwares/cyberware", "Image Link").CloneNode(true);
 			ProbeObjects.SetField(node, "rating", rating);
 			ProbeObjects.SetField(node, "minrating", minimum);
 			Character character = new Character();

@@ -70,7 +70,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AnUndoneItemTakesAlongWhatIsInsideIt(string kind)
 		{
 			Dictionary<string, ExpenseLogEntry> entries = new Dictionary<string, ExpenseLogEntry>();
-			Dictionary<string, string> undos = OutcomePerCase(KarmaRaiseTests.Magician, DeletableIn(kind), (character, item) =>
+			Dictionary<string, string> undos = OutcomePerCase(Fixtures.Magician, DeletableIn(kind), (character, item) =>
 			{
 				EquipmentOutfit outfit = new EquipmentOutfit(character, kind);
 				entries.Add(item, NuyenUndoTests.Book(character, TypeOf(item).ToString(), outfit.Ids[item], -outfit.Prices[item]));
@@ -129,7 +129,7 @@ namespace Chummer.GoldenMaster.Tests
 			string type = entry.Undo.NuyenType.ToString();
 			try
 			{
-				KarmaUndoTests.UndoExpense(form, entry);
+				Expenses.UndoExpense(form, entry);
 			}
 			catch (TargetInvocationException exception)
 			{

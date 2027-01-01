@@ -126,7 +126,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Dictionary<string, Weapon> weapons = null;
 			string outcome = null;
-			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				outcome = WeaponRack.PerPlace(WeaponRack.Places, place => string.Join(", ", Rounds.Select(rounds =>
 				{

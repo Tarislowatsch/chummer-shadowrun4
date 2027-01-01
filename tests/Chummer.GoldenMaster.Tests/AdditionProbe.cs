@@ -122,7 +122,7 @@ namespace Chummer.GoldenMaster.Tests
 			return (form, character) =>
 			{
 				Buy(form, handler, pick);
-				KarmaUndoTests.Pick(form, tree, id(character));
+				FormHost.Pick(form, tree, id(character));
 			};
 		}
 
@@ -155,19 +155,19 @@ namespace Chummer.GoldenMaster.Tests
 		internal static void Drone(Form form, Character character)
 		{
 			Buy(form, "cmdAddVehicle_Click", EquipmentForm.PickDrone);
-			KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().InternalId);
+			FormHost.Pick(form, "treVehicles", character.Vehicles.Last().InternalId);
 		}
 
 		internal static void SelectMod(Form form, Character character, string name)
 		{
 			Drone(form, character);
-			KarmaUndoTests.Pick(form, "treVehicles", character.Vehicles.Last().Mods.First(mod => mod.Name.StartsWith(name)).InternalId);
+			FormHost.Pick(form, "treVehicles", character.Vehicles.Last().Mods.First(mod => mod.Name.StartsWith(name)).InternalId);
 		}
 
 		// The key of a pinned case, or the prefix of all cases of a fixture.
 		internal static string Case(string fixture, string name = "")
 		{
-			return (fixture == DeleteButtonTests.MagicianInCreation ? "creation" : "career") + " | " + name;
+			return (fixture == Fixtures.MagicianInCreation ? "creation" : "career") + " | " + name;
 		}
 
 		internal static string Click(Form form, Character character, string handler)

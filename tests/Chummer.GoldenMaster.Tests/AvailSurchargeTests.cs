@@ -138,7 +138,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			private static Character NewMage()
 			{
-				return Fixtures.Load(@"examples\Combat Mage.chum", new RecordingMugshotStore());
+				return Fixtures.Load(Fixtures.MagicianInCreation, new RecordingMugshotStore());
 			}
 
 			private static string PrintedAvail(Character character, string name)
@@ -179,8 +179,7 @@ namespace Chummer.GoldenMaster.Tests
 			private static Cyberware NewModification(Character character)
 			{
 				Cyberware modification = new Cyberware(character);
-				modification.Create(XmlManager.Instance.Load("cyberware.xml")
-						.SelectSingleNode("/chummer/cyberwares/cyberware[name = '" + Modification + "']"),
+				modification.Create(ProbeObjects.Data("cyberware.xml", "/chummer/cyberwares/cyberware", Modification),
 					character, GlobalOptions.CyberwareGrades.GetGrade("Standard"), Improvement.ImprovementSource.Cyberware,
 					0, new List<Weapon>());
 				return modification;

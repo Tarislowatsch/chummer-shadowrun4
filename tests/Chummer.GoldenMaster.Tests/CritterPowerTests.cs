@@ -27,14 +27,13 @@ namespace Chummer.GoldenMaster.Tests
 				character.CritterPowers.Add(new CritterPower(character) { Name = owned.Split('/')[0], Extra = owned.Split('/')[1] });
 			string[] results = null;
 
-			FormHost.Result result = FormHost.Shared.Run("cyberzombie", run =>
+			PromptHost.Run("cyberzombie", run =>
 			{
 				results = Enumerable.Range(0, 2)
 					.Select(i => Names(CritterPower.AddCyberzombiePowers(character).Select(power => power.DisplayName))).ToArray();
 				return null;
 			});
 
-			Assert.Null(result.Error);
 			Assert.Equal(new[] { added, "" }, results);
 			Assert.Equal(added, Names(character.CritterPowers.Skip(owned == "" ? 0 : 1).Select(power => power.DisplayName)));
 		}
@@ -72,13 +71,12 @@ namespace Chummer.GoldenMaster.Tests
 			XmlDocument owner = new XmlDocument();
 			owner.LoadXml("<owner>" + entries + "</owner>");
 
-			FormHost.Result result = FormHost.Shared.Run("granted entries", run =>
+			PromptHost.Run("granted entries", run =>
 			{
 				grant(character, owner.DocumentElement);
 				return null;
 			});
 
-			Assert.Null(result.Error);
 			return character;
 		}
 
@@ -113,7 +111,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Character character = new Character();
 
-			FormHost.Result result = MetatypeForm.Choose(character, "critters.xml", category, metatype, metavariant, form =>
+			MetatypeForm.Choose(character, "critters.xml", category, metatype, metavariant, form =>
 			{
 				// Above 1: the lowest rating of a complex form is 1 as well.
 				FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = 6;
@@ -121,7 +119,6 @@ namespace Chummer.GoldenMaster.Tests
 					FormHost.ControlField<CheckBox>(form, option).Checked = true;
 			});
 
-			Assert.Null(result.Error);
 			PinnedLines.AssertEqual(metatype, new[] { powers, forms }, new[]
 			{
 				Names(character.CritterPowers.Select(power => power.DisplayName)),

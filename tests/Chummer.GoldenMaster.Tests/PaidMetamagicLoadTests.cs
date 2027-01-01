@@ -12,7 +12,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void TheExpenseTellsWhichOneWasPaid()
 		{
-			Character character = Fixtures.Load(KarmaRaiseTests.Magician, new RecordingMugshotStore());
+			Character character = Fixtures.Load(Fixtures.Magician, new RecordingMugshotStore());
 			MagicKarmaTests.AddMetamagics(character, 3, 1);
 			character.ExpenseEntries.Clear();
 			character.ExpenseEntries.Add(new ExpenseLogEntry());

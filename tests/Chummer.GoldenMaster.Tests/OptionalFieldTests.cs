@@ -76,14 +76,13 @@ namespace Chummer.GoldenMaster.Tests
 		public void AFieldThatIsNoValueKeepsTheDefault(string list, string name, string fields)
 		{
 			Dictionary<string, string> values = null;
-			FormHost.Result result = FormHost.Shared.Run(list, run =>
+			PromptHost.Run(list, run =>
 			{
 				values = fields.Split(' ').ToDictionary(field => list + " " + field, field => string.Join(", ",
 					Written.Select(text => (Saved(list, With(CreateBaseline.Record(list == "commlink" || list == "operating system" ? "gear" : list, name), field, text))[field]?.InnerText ?? "not saved"))));
 				return null;
 			});
 
-			Assert.Null(result.Error);
 			PinnedLines.AssertEqual(list, Pinned.Where(entry => entry.Key.StartsWith(list + " "))
 				.ToDictionary(entry => entry.Key, entry => entry.Value), values);
 		}

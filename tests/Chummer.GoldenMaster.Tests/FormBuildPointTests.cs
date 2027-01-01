@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using System.Text;
 using System.Windows.Forms;
 using System.Xml;
@@ -47,9 +46,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void TheBuildPointLabelsMatchTheirBaseline(string relativePath)
 		{
 			FormHost.Result result = FormHost.Shared.Open(relativePath,
-				(form, character) => Read(form));
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
+				(form, character) => Read(form)).Checked();
 			Baselines.AssertMatches(
 				Baselines.PathFor(Baselines.BuildPointRoot, relativePath, Fixtures.Baseline),
 				result.Output);

@@ -12,8 +12,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class WeaponAdditionTests
 	{
-		private const string Creation = DeleteButtonTests.MagicianInCreation;
-		private const string Career = KarmaRaiseTests.Magician;
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Magician;
 		private const string AddWeapon = "cmdAddWeapon_Click";
 		private const string AddAccessory = "tsWeaponAddAccessory_Click";
 		private const string AddMod = "tsWeaponAddModification_Click";
@@ -819,9 +819,9 @@ namespace Chummer.GoldenMaster.Tests
 				Buy(form, AddAccessory, dialog => EquipmentForm.PickWeaponAccessory(dialog, "Imaging Scope", true));
 
 				Assert.Equal("6 (4 remaining)", slots.Text);
-				TreeNode node = KarmaUndoTests.Node(form, "treWeapons", weapon.InternalId);
-				Assert.Same(node, KarmaUndoTests.Node(form, "treWeapons", weapon.WeaponMods.Last().InternalId).Parent);
-				Assert.Same(node, KarmaUndoTests.Node(form, "treWeapons", weapon.WeaponAccessories.Last().InternalId).Parent);
+				TreeNode node = FormHost.Node(form, "treWeapons", weapon.InternalId);
+				Assert.Same(node, FormHost.Node(form, "treWeapons", weapon.WeaponMods.Last().InternalId).Parent);
+				Assert.Same(node, FormHost.Node(form, "treWeapons", weapon.WeaponAccessories.Last().InternalId).Parent);
 			}, AnswerPurchase);
 		}
 
@@ -893,7 +893,7 @@ namespace Chummer.GoldenMaster.Tests
 			return (form, character) =>
 			{
 				Buy(form, AddWeapon, PickPistol);
-				KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().InternalId);
+				FormHost.Pick(form, "treWeapons", character.Weapons.Last().InternalId);
 				change?.Invoke(character.Weapons.Last());
 			};
 		}
@@ -905,7 +905,7 @@ namespace Chummer.GoldenMaster.Tests
 				Mount(form, character);
 				Buy(form, MountWeapon, PickPistol);
 				Weapon weapon = MountedWeapon(character);
-				KarmaUndoTests.Pick(form, "treVehicles", weapon.InternalId);
+				FormHost.Pick(form, "treVehicles", weapon.InternalId);
 				change?.Invoke(weapon);
 			};
 		}
@@ -946,19 +946,19 @@ namespace Chummer.GoldenMaster.Tests
 		private static void SelectUnderbarrel(Form form, string handler, string tree, Weapon holder)
 		{
 			Buy(form, handler, dialog => EquipmentForm.PickWeapon(dialog, "Assault Rifles", "Ares Alpha", true));
-			KarmaUndoTests.Pick(form, tree, holder.UnderbarrelWeapons.Last().InternalId);
+			FormHost.Pick(form, tree, holder.UnderbarrelWeapons.Last().InternalId);
 		}
 
 		private static void PartSelected(Form form, Character character)
 		{
 			Pistol()(form, character);
-			KarmaUndoTests.Pick(form, "treWeapons", character.Weapons.Last().WeaponMods.First().InternalId);
+			FormHost.Pick(form, "treWeapons", character.Weapons.Last().WeaponMods.First().InternalId);
 		}
 
 		internal static void MountedPartSelected(Form form, Character character)
 		{
 			MountedPistol()(form, character);
-			KarmaUndoTests.Pick(form, "treVehicles", MountedWeapon(character).WeaponMods.First().InternalId);
+			FormHost.Pick(form, "treVehicles", MountedWeapon(character).WeaponMods.First().InternalId);
 		}
 
 		private static readonly Action<Form, Character> UnderbarrelPartSelected = Then(UnderbarrelSelected, Bought(AddAccessory,
@@ -975,7 +975,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treWeapons"));
-				KarmaUndoTests.Pick(form, "treWeapons", pistol.InternalId);
+				FormHost.Pick(form, "treWeapons", pistol.InternalId);
 
 				Assert.Equal(pistol.CalculatedDamage(), FormHost.ControlField<Label>(form, "lblWeaponDamage").Text);
 			}, loaded: character =>

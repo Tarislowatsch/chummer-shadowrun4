@@ -11,8 +11,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class ArmorAdditionTests
 	{
-		private const string Creation = DeleteButtonTests.MagicianInCreation;
-		private const string Career = KarmaRaiseTests.Magician;
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Magician;
 		private const string AddArmor = "cmdAddArmor_Click";
 		private const string AddMod = "tsAddArmorMod_Click";
 
@@ -331,7 +331,7 @@ namespace Chummer.GoldenMaster.Tests
 					&& (EquipmentForm.PickArmor(dialog, addition.Category, addition.Item, false, addition.Buttons[asked])
 						|| EquipmentForm.PickArmorMod(dialog, addition.Item, false, addition.Buttons[asked]))
 					&& ++asked > 0
-				|| !addition.CancelsChoice && KarmaUndoTests.EnterText(dialog),
+				|| !addition.CancelsChoice && FormHost.EnterText(dialog),
 			character =>
 			{
 				character.Options.EnforceCapacity = true;

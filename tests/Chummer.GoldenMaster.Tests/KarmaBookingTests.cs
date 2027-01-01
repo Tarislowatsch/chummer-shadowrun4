@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
+using static Chummer.GoldenMaster.Tests.FormHost;
 using static Chummer.GoldenMaster.Tests.KarmaPurchaseTests;
-using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
-using static Chummer.GoldenMaster.Tests.KarmaUndoTests;
+using static Chummer.GoldenMaster.Tests.LearnedItems;
+using static Chummer.GoldenMaster.Tests.LearningForm;
+using static Chummer.GoldenMaster.Tests.SkillForms;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -101,7 +104,7 @@ namespace Chummer.GoldenMaster.Tests
 					Prepare = character => AddSpell(character),
 					Buy = form =>
 					{
-						Pick(form, "treSpells", Of(form).Spells.Last().InternalId);
+						Pick(form, "treSpells", CharacterOf(form).Spells.Last().InternalId);
 						FormHost.Click(form, "cmdQuickenSpell_Click");
 					},
 					Choose = dialog => EquipmentForm.EnterNumber(dialog, 7),
@@ -167,18 +170,18 @@ namespace Chummer.GoldenMaster.Tests
 			{ "quality bought off", new Refusal
 				{
 					Prepare = character => OnlyQuality(character, "Weak Immune System"),
-					Buy = form => BuyOff(form, Of(form).Qualities.Single().InternalId),
+					Buy = form => BuyOff(form, CharacterOf(form).Qualities.Single().InternalId),
 				} },
 			{ "quality swap", new Refusal
 				{
 					Prepare = character => OnlyQuality(character, "Ambidextrous"),
-					Buy = form => Swap(form, Of(form).Qualities.Single().InternalId),
+					Buy = form => Swap(form, CharacterOf(form).Qualities.Single().InternalId),
 					Choose = dialog => PickQuality(dialog, "Toughness", "Positive"),
 				} },
 			{ "focus", new Refusal
 				{
 					Prepare = character => AddFocus(character),
-					Buy = form => Node(form, "treFoci", Of(form).Gear.Last().InternalId).Checked = true,
+					Buy = form => Node(form, "treFoci", CharacterOf(form).Gear.Last().InternalId).Checked = true,
 				} },
 			{ "grade", new Refusal { Buy = form => FormHost.Click(form, "cmdImproveInitiation_Click") } },
 			{ "group", new Refusal
@@ -204,7 +207,7 @@ namespace Chummer.GoldenMaster.Tests
 			bool spent = false;
 			Action spend = () =>
 			{
-				Of(form).Karma = 0;
+				CharacterOf(form).Karma = 0;
 				spent = true;
 			};
 			FormHost.Result result = FormHost.Shared.OpenChecked(refusal.Fixture, (opened, character) =>
@@ -240,7 +243,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static void RaiseComplexForm(Form form, Func<TechProgram, string> id)
 		{
-			Pick(form, "treComplexForms", id(Of(form).TechPrograms.Single()));
+			Pick(form, "treComplexForms", id(CharacterOf(form).TechPrograms.Single()));
 			FormHost.Click(form, "cmdImproveComplexForm_Click");
 		}
 	}

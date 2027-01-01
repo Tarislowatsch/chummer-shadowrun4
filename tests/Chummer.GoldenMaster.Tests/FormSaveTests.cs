@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using System.Xml;
 using Xunit;
 
@@ -43,13 +42,11 @@ namespace Chummer.GoldenMaster.Tests
 			string saved = Path.Combine(scratchDirectory, Guid.NewGuid().ToString("N") + ".chum");
 			try
 			{
-				FormHost.Result result = FormHost.Shared.Open(relativePath, (form, character) =>
+				FormHost.Shared.Open(relativePath, (form, character) =>
 				{
 					Fixtures.Save(character, saved);
 					return null;
-				});
-				if (result.Error != null)
-					ExceptionDispatchInfo.Capture(result.Error).Throw();
+				}).Checked();
 
 				string[] original = SpiritNames(Path.Combine(Fixtures.CharactersDir, relativePath));
 				string[] kept = SpiritNames(saved);

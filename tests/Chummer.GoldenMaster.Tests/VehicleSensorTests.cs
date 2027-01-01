@@ -38,8 +38,8 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation)]
-		[InlineData(KarmaRaiseTests.Magician)]
+		[InlineData(Fixtures.MagicianInCreation)]
+		[InlineData(Fixtures.Magician)]
 		public void AnAddedModImprovesTheSensor(string fixture)
 		{
 			EquipmentOutfit outfit = null;
@@ -49,7 +49,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal("Improved Sensor Array", character.Vehicles.Last().Mods.Last().Name);
 				Assert.Equal("Vehicle Sensor", character.Vehicles.Last().Gear[0].Name);
-				Assert.StartsWith("Vehicle Sensor", KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/gear"]).Text);
+				Assert.StartsWith("Vehicle Sensor", FormHost.Node(form, "treVehicles", outfit.Ids["van/gear"]).Text);
 			}, dialog => EquipmentForm.PickMod(dialog, "Improved Sensor Array", true), character =>
 			{
 				outfit = new EquipmentOutfit(character, "Vehicle");

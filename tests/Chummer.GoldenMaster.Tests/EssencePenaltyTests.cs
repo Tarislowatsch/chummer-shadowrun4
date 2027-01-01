@@ -177,7 +177,7 @@ namespace Chummer.GoldenMaster.Tests
 			int essenceMaxBonus = 0)
 		{
 			XmlDocument save = new XmlDocument();
-			save.Load(Path.Combine(Fixtures.CharactersDir, "examples", "Combat Mage.chum"));
+			save.Load(Path.Combine(Fixtures.CharactersDir, Fixtures.MagicianInCreation));
 			XmlNode character = save.SelectSingleNode("/character");
 			character["created"].InnerText = created.ToString();
 			character["magenabled"].InnerText = (!resonance).ToString();

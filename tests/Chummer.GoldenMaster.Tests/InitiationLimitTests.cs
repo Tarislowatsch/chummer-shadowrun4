@@ -9,16 +9,16 @@ namespace Chummer.GoldenMaster.Tests
 		// - a metamagic marked as paid leaves the free ones alone
 		// - grade 2 and an attribute of 2: the fifth is one too many
 		[Theory]
-		[InlineData(KarmaRaiseTests.Magician, 1, 0, "Select a Metamagic")]
-		[InlineData(KarmaRaiseTests.Magician, 1, 2, "Select a Metamagic")]
-		[InlineData(KarmaRaiseTests.Magician, 2, 1, "Add Metamagic, Select a Metamagic")]
-		[InlineData(KarmaRaiseTests.Magician, 3, 0, "Add Metamagic, Select a Metamagic")]
-		[InlineData(KarmaRaiseTests.Magician, 4, 0, "Add Metamagic")]
-		[InlineData(KarmaRaiseTests.Magician, 2, 2, "Add Metamagic")]
-		[InlineData(KarmaRaiseTests.Technomancer, 1, 0, "Select an Echo")]
-		[InlineData(KarmaRaiseTests.Technomancer, 2, 1, "Add Echo, Select an Echo")]
-		[InlineData(KarmaRaiseTests.Technomancer, 4, 0, "Cannot Select Echo")]
-		[InlineData(KarmaRaiseTests.Technomancer, 2, 2, "Cannot Select Echo")]
+		[InlineData(Fixtures.Magician, 1, 0, "Select a Metamagic")]
+		[InlineData(Fixtures.Magician, 1, 2, "Select a Metamagic")]
+		[InlineData(Fixtures.Magician, 2, 1, "Add Metamagic, Select a Metamagic")]
+		[InlineData(Fixtures.Magician, 3, 0, "Add Metamagic, Select a Metamagic")]
+		[InlineData(Fixtures.Magician, 4, 0, "Add Metamagic")]
+		[InlineData(Fixtures.Magician, 2, 2, "Add Metamagic")]
+		[InlineData(Fixtures.Technomancer, 1, 0, "Select an Echo")]
+		[InlineData(Fixtures.Technomancer, 2, 1, "Add Echo, Select an Echo")]
+		[InlineData(Fixtures.Technomancer, 4, 0, "Cannot Select Echo")]
+		[InlineData(Fixtures.Technomancer, 2, 2, "Cannot Select Echo")]
 		public void AddingAMetamagicInTheCareer(string fixture, int unmarked, int paid, string dialogs)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture,

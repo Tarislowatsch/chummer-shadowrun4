@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -10,16 +11,10 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class DependentValuesTests
 	{
-		private const string Mage = RedrawEffectTests.Mage;
-		private const string Technomancer = RedrawEffectTests.Technomancer;
-		private const string TrollSamurai = RedrawEffectTests.TrollSamurai;
-		private const string CareerMage = RedrawEffectTests.CareerMage;
-		private const string CareerTechnomancer = RedrawEffectTests.CareerTechnomancer;
-
 		[Theory]
-		[InlineData(Mage, 0, 0)]
-		[InlineData(Mage, -1, -1)]
-		[InlineData(CareerMage, -2, -2)]
+		[InlineData(MagicianInCreation, 0, 0)]
+		[InlineData(MagicianInCreation, -1, -1)]
+		[InlineData(Bandril, -2, -2)]
 		public void EssenceLossLowersTheMaximum(string fixture, int essence, int expected)
 		{
 			Character character = Updated(fixture, c => Lose(c, essence));
@@ -29,12 +24,12 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(CareerMage, -5, false, 6, 6, true, 0)]
-		[InlineData(CareerMage, -6, false, 0, 0, false, 5)]
-		[InlineData(CareerMage, -6, true, 0, 0, false, 5)]
-		[InlineData(CareerTechnomancer, -7, false, 8, 6, true, 0)]
-		[InlineData(CareerTechnomancer, -8, false, 0, 0, false, 3)]
-		[InlineData(CareerTechnomancer, -8, true, 0, 0, false, 3)]
+		[InlineData(Bandril, -5, false, 6, 6, true, 0)]
+		[InlineData(Bandril, -6, false, 0, 0, false, 5)]
+		[InlineData(Bandril, -6, true, 0, 0, false, 5)]
+		[InlineData(Technomancer, -7, false, 8, 6, true, 0)]
+		[InlineData(Technomancer, -8, false, 0, 0, false, 3)]
+		[InlineData(Technomancer, -8, true, 0, 0, false, 3)]
 		public void BurnsOutOnceTheLossReachesTheAttribute(
 			string fixture, int essence, bool maximumOnly, int value, int maximum, bool enabled, int skills)
 		{
@@ -43,7 +38,7 @@ namespace Chummer.GoldenMaster.Tests
 			Lose(character, essence);
 			IReadOnlyList<Skill> gained = new DependentValues(character).Update();
 
-			Attribute attribute = fixture == CareerMage ? character.MAG : character.RES;
+			Attribute attribute = fixture == Bandril ? character.MAG : character.RES;
 			Assert.Equal(value, attribute.Value);
 			Assert.Equal(maximum, attribute.MetatypeMaximum);
 			Assert.Equal(enabled, character.MAGEnabled || character.RESEnabled);
@@ -56,7 +51,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void ABurnedOutSkillKeepsItsRatingUpToTheKnowledgeMaximum()
 		{
-			Character character = Load(CareerMage);
+			Character character = Load(Bandril);
 			Skill[] linked = character.Skills.Where(skill => skill.Attribute == "MAG" && skill.Rating > 0).ToArray();
 			linked[0].Rating = 7;
 			string expected = string.Join(", ", linked.Select(skill => skill.Name + " " + Math.Min(6, skill.Rating)));
@@ -75,7 +70,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(true, 2)]
 		public void TheLossIsWhatNoLongerFits(bool maximumOnly, int expected)
 		{
-			Character character = Updated(CareerMage, c =>
+			Character character = Updated(Bandril, c =>
 			{
 				c.Options.ESSLossReducesMaximumOnly = maximumOnly;
 				Lose(c, -2);
@@ -95,7 +90,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("Metahuman", "Human", 6)]
 		public void TheEdgeOfAnAIEndsAtItsRating(string category, string metatype, int expected)
 		{
-			Character character = Updated(Mage, c =>
+			Character character = Updated(MagicianInCreation, c =>
 			{
 				c.MetatypeCategory = category;
 				c.Metatype = metatype;
@@ -110,7 +105,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(-3, -3)]
 		public void ACyberzombieFollowsItsEssence(int essence, int expected)
 		{
-			Character character = Updated(CareerMage, c =>
+			Character character = Updated(Bandril, c =>
 			{
 				c.MetatypeCategory = "Cyberzombie";
 				Lose(c, essence);
@@ -125,7 +120,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(true, 0)]
 		public void ArmorAboveBodyLowersAgilityAndReaction(bool ignored, int expected)
 		{
-			Character character = Updated(TrollSamurai, c => c.Options.IgnoreArmorEncumbrance = ignored);
+			Character character = Updated(TrollSamuraiInCreation, c => c.Options.IgnoreArmorEncumbrance = ignored);
 
 			Assert.Equal(expected, Sum(character, Improvement.ImprovementSource.ArmorEncumbrance, "AGI", e => e.Augmented));
 			Assert.Equal(expected, Sum(character, Improvement.ImprovementSource.ArmorEncumbrance, "REA", e => e.Augmented));
@@ -144,7 +139,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(6, 0, 3, -1)]
 		public void DamageCreatesAPenalty(int physical, int stun, int offset, int expected)
 		{
-			Character character = Updated(CareerMage, c =>
+			Character character = Updated(Bandril, c =>
 			{
 				c.PhysicalCMFilled = physical;
 				c.StunCMFilled = stun;
@@ -161,7 +156,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Improvement.ImprovementType.IgnoreCMPenaltyStun, -2)]
 		public void AnIgnoredMonitorGivesNoPenalty(Improvement.ImprovementType type, int expected)
 		{
-			Character character = Updated(CareerMage, c =>
+			Character character = Updated(Bandril, c =>
 			{
 				c.PhysicalCMFilled = 6;
 				c.StunCMFilled = 3;
@@ -174,7 +169,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void DamageCountsOnlyInCareer()
 		{
-			Assert.Equal(0, Updated(Mage, c => c.PhysicalCMFilled = 6).WoundModifiers);
+			Assert.Equal(0, Updated(MagicianInCreation, c => c.PhysicalCMFilled = 6).WoundModifiers);
 		}
 
 		[Theory]
@@ -183,7 +178,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(CharacterBuildMethod.Karma, true, 21)]
 		public void KnowledgePointsFollowIntuitionAndLogic(CharacterBuildMethod method, bool free, int expected)
 		{
-			Character character = Updated(Mage, c =>
+			Character character = Updated(MagicianInCreation, c =>
 			{
 				c.BuildMethod = method;
 				c.Options.FreeKarmaKnowledge = free;
@@ -197,7 +192,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(4, 0, 5, 27)]
 		public void NewBoundsMoveAnAttributeAndItsPoints(int minimum, int maximum, int value, int points)
 		{
-			Character character = Updated(Mage, c => new ImprovementManager(c).CreateImprovement("INT",
+			Character character = Updated(MagicianInCreation, c => new ImprovementManager(c).CreateImprovement("INT",
 				Improvement.ImprovementSource.Custom, "probe", Improvement.ImprovementType.Attribute, "",
 				0, 1, minimum, maximum));
 
@@ -215,7 +210,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void ALimitOfTheRulesHoldsForNewBounds(
 			int logic, int budget, bool ignoreRules, int value, int points, string limits)
 		{
-			Character character = Load(Mage);
+			Character character = Load(MagicianInCreation);
 			character.BuildPoints = budget;
 			character.IgnoreRules = ignoreRules;
 			ChangeMaximum(character, "INT", -4);
@@ -237,7 +232,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void ABrokenLimitAloneChangesNothing()
 		{
-			Assert.Equal(3, Updated(Mage, c => c.BuildPoints = 20).INT.Value);
+			Assert.Equal(3, Updated(MagicianInCreation, c => c.BuildPoints = 20).INT.Value);
 		}
 
 		[Theory]
@@ -245,7 +240,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("Human", 6)]
 		public void AFreeSpiritFollowsMagicThatEssenceTook(string metatype, int expected)
 		{
-			Character character = Updated(Mage, c =>
+			Character character = Updated(MagicianInCreation, c =>
 			{
 				c.Metatype = metatype;
 				Lose(c, -3);
@@ -260,7 +255,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(3, true, 4)]
 		public void NuyenStayWithinTheirMaximum(int maximum, bool ignoreRules, int expected)
 		{
-			Character character = Updated(Mage, c =>
+			Character character = Updated(MagicianInCreation, c =>
 			{
 				c.IgnoreRules = ignoreRules;
 				c.NuyenMaximumBP = maximum;
@@ -274,7 +269,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(-3, 3)]
 		public void ComplexFormsStayWithinResonance(int essence, int expected)
 		{
-			Character character = Updated(Technomancer, c => Lose(c, essence));
+			Character character = Updated(TechnomancerInCreation, c => Lose(c, essence));
 
 			Assert.Equal(expected, character.TechPrograms.Max(program => program.Rating));
 		}
@@ -285,7 +280,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(6, -1, 5, 0)]
 		public void AMysticAdeptSplitsWhatEssenceLeaves(int share, int essence, int magician, int adept)
 		{
-			Character character = Updated(CareerMage, c =>
+			Character character = Updated(Bandril, c =>
 			{
 				SpiritForms.MysticAdept(c, share);
 				Lose(c, essence);
@@ -308,7 +303,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(0, 5, 0, 2, 3, 2)]
 		public void AMutantCritterPaysWithEssence(int body, int skills, int quality, int bought, int essence, int magic)
 		{
-			Character character = Updated(Mage, c =>
+			Character character = Updated(MagicianInCreation, c =>
 			{
 				Mutate(c);
 				c.MAG.MetatypeMinimum -= bought;
@@ -325,7 +320,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AMutantCritterPaysForAttributesTogether()
 		{
-			Character character = Updated(Mage, c =>
+			Character character = Updated(MagicianInCreation, c =>
 			{
 				Mutate(c);
 				c.BOD.Value += 2;
@@ -341,7 +336,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(QualitySource.Selected, 4)]
 		public void QualitiesOfTheMetatypeCostAMutantCritterNothing(QualitySource source, int expected)
 		{
-			Character character = Updated(Mage, c =>
+			Character character = Updated(MagicianInCreation, c =>
 			{
 				Mutate(c);
 				Quality quality = Mutation(c, 2);
@@ -355,7 +350,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AMagicianHasNoAdeptShare()
 		{
-			Character character = Updated(Mage, c => { });
+			Character character = Updated(MagicianInCreation, c => { });
 
 			Assert.True(character.MagicianEnabled);
 			Assert.Equal(0, character.MAGAdept);

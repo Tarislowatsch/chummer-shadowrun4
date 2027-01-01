@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -10,22 +11,15 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class RedrawEffectTests
 	{
-		internal const string Mage = @"examples\Combat Mage.chum";
-		internal const string Technomancer = @"examples\Technomancer.chum";
-		internal const string TrollSamurai = @"The Way of the Samurai\Troll Samurai.chum";
-		internal const string CareerMage = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
-		internal const string CareerTechnomancer =
-			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
-
 		private const string Encumbered =
 			"Ballistic Encumbrance AGI/REA aug -1, Impact Encumbrance AGI/REA aug -2";
 		private const string Zombie = "Cyberzombie Attributes BOD/AGI/REA/STR/CHA/INT/LOG/WIL";
 
 		[Theory]
-		[InlineData(Mage, 0, "")]
-		[InlineData(Mage, -1, "Essence Loss MAG/RES max -1")]
-		[InlineData(CareerMage, 0, "")]
-		[InlineData(CareerMage, -2, "Essence Loss MAG/RES max -2")]
+		[InlineData(MagicianInCreation, 0, "")]
+		[InlineData(MagicianInCreation, -1, "Essence Loss MAG/RES max -1")]
+		[InlineData(Bandril, 0, "")]
+		[InlineData(Bandril, -2, "Essence Loss MAG/RES max -2")]
 		public void EssenceLossLowersTheMaximumOfMagicAndResonance(string fixture, int essence, string expected)
 		{
 			AssertRedraw(expected, fixture, character => ChangeEssence(character, essence),
@@ -34,10 +28,10 @@ namespace Chummer.GoldenMaster.Tests
 
 		// Both wear more than their BOD carries.
 		[Theory]
-		[InlineData(TrollSamurai, false, Encumbered)]
-		[InlineData(TrollSamurai, true, "")]
-		[InlineData(CareerMage, false, "Ballistic Encumbrance AGI/REA aug -1")]
-		[InlineData(CareerMage, true, "")]
+		[InlineData(TrollSamuraiInCreation, false, Encumbered)]
+		[InlineData(TrollSamuraiInCreation, true, "")]
+		[InlineData(Bandril, false, "Ballistic Encumbrance AGI/REA aug -1")]
+		[InlineData(Bandril, true, "")]
 		public void ArmorAboveBodyLowersAgilityAndReaction(string fixture, bool ignored, string expected)
 		{
 			AssertRedraw(expected, fixture, character => character.Options.IgnoreArmorEncumbrance = ignored,
@@ -47,11 +41,11 @@ namespace Chummer.GoldenMaster.Tests
 		// - Troll Samurai has cyberware, Bandril none
 		// - a lower BOD carries less armor
 		[Theory]
-		[InlineData(TrollSamurai, 0, Zombie + ", " + Encumbered)]
-		[InlineData(TrollSamurai, -3, Zombie + " max 3, " + Encumbered)]
-		[InlineData(CareerMage, 0,
+		[InlineData(TrollSamuraiInCreation, 0, Zombie + ", " + Encumbered)]
+		[InlineData(TrollSamuraiInCreation, -3, Zombie + " max 3, " + Encumbered)]
+		[InlineData(Bandril, 0,
 			Zombie + " max -6, Ballistic Encumbrance AGI/REA aug -3, Impact Encumbrance AGI/REA aug -2")]
-		[InlineData(CareerMage, -3,
+		[InlineData(Bandril, -3,
 			Zombie + " max -3, Ballistic Encumbrance AGI/REA aug -1")]
 		public void ACyberzombieFollowsItsEssence(string fixture, int essence, string expected)
 		{
@@ -65,14 +59,14 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(Mage, "Technocritters", "Free Sprite", "Rating 4, 2 in 1/4 (6)")]
-		[InlineData(Mage, "Protosapients", "Protosapient", "Rating 4, 2 in 1/4 (6)")]
-		[InlineData(Mage, "A.I.s", "Metasapient A.I.", "Rating 4, 2 in 1/4 (6)")]
-		[InlineData(Mage, "Metahuman", "Human", "Rating 4, 2 in 1/6 (6)")]
-		[InlineData(CareerMage, "Technocritters", "Free Sprite", "Rating 5, 3 in 2/5 (7)")]
-		[InlineData(CareerMage, "Protosapients", "Protosapient", "Rating 5, 3 in 2/5 (7)")]
-		[InlineData(CareerMage, "A.I.s", "Metasapient A.I.", "Rating 5, 3 in 2/5 (7)")]
-		[InlineData(CareerMage, "Metahuman", "Human", "Rating 5, 3 in 2/7 (7)")]
+		[InlineData(MagicianInCreation, "Technocritters", "Free Sprite", "Rating 4, 2 in 1/4 (6)")]
+		[InlineData(MagicianInCreation, "Protosapients", "Protosapient", "Rating 4, 2 in 1/4 (6)")]
+		[InlineData(MagicianInCreation, "A.I.s", "Metasapient A.I.", "Rating 4, 2 in 1/4 (6)")]
+		[InlineData(MagicianInCreation, "Metahuman", "Human", "Rating 4, 2 in 1/6 (6)")]
+		[InlineData(Bandril, "Technocritters", "Free Sprite", "Rating 5, 3 in 2/5 (7)")]
+		[InlineData(Bandril, "Protosapients", "Protosapient", "Rating 5, 3 in 2/5 (7)")]
+		[InlineData(Bandril, "A.I.s", "Metasapient A.I.", "Rating 5, 3 in 2/5 (7)")]
+		[InlineData(Bandril, "Metahuman", "Human", "Rating 5, 3 in 2/7 (7)")]
 		public void TheEdgeOfAnAIEndsAtItsRating(string fixture, string category, string metatype, string expected)
 		{
 			AssertRedraw(expected, fixture, character =>
@@ -86,18 +80,18 @@ namespace Chummer.GoldenMaster.Tests
 		// - Bandril has MAG 6, Nahimana RES 8
 		// - magic or resonance ends once the loss reaches it
 		[Theory]
-		[InlineData(CareerMage, -5, false,
+		[InlineData(Bandril, -5, false,
 			"MAG 6 in 1/6 (6), RES 1 in 1/6 (6), enabled: MAG magician")]
-		[InlineData(CareerMage, -6, false, "MAG 0 in 0/0 (0), RES 1 in 1/6 (6), enabled:")]
-		[InlineData(CareerMage, -5, true,
+		[InlineData(Bandril, -6, false, "MAG 0 in 0/0 (0), RES 1 in 1/6 (6), enabled:")]
+		[InlineData(Bandril, -5, true,
 			"MAG 6 in 1/6 (6), RES 1 in 1/6 (6), enabled: MAG magician")]
-		[InlineData(CareerMage, -6, true, "MAG 0 in 0/0 (0), RES 1 in 1/6 (6), enabled:")]
-		[InlineData(CareerTechnomancer, -7, false,
+		[InlineData(Bandril, -6, true, "MAG 0 in 0/0 (0), RES 1 in 1/6 (6), enabled:")]
+		[InlineData(Technomancer, -7, false,
 			"MAG 1 in 1/6 (6), RES 8 in 1/6 (6), enabled: RES technomancer")]
-		[InlineData(CareerTechnomancer, -8, false, "MAG 1 in 1/6 (6), RES 0 in 0/0 (0), enabled:")]
-		[InlineData(CareerTechnomancer, -7, true,
+		[InlineData(Technomancer, -8, false, "MAG 1 in 1/6 (6), RES 0 in 0/0 (0), enabled:")]
+		[InlineData(Technomancer, -7, true,
 			"MAG 1 in 1/6 (6), RES 8 in 1/6 (6), enabled: RES technomancer")]
-		[InlineData(CareerTechnomancer, -8, true, "MAG 1 in 1/6 (6), RES 0 in 0/0 (0), enabled:")]
+		[InlineData(Technomancer, -8, true, "MAG 1 in 1/6 (6), RES 0 in 0/0 (0), enabled:")]
 		public void BurnsOutInCareer(string fixture, int essence, bool maximumOnly, string expected)
 		{
 			AssertRedraw(expected, fixture, character =>
@@ -112,9 +106,9 @@ namespace Chummer.GoldenMaster.Tests
 		// - a knowledge skill ends at 6: a rating of 7 loses a point
 		// - each new skill gets its row in the form
 		[Theory]
-		[InlineData(CareerMage, -6, "MAG", 5,
+		[InlineData(Bandril, -6, "MAG", 5,
 			"Banishing 6/6, Binding 5/6, Counterspelling 3/6, Spellcasting 5/6, Summoning 5/6")]
-		[InlineData(CareerTechnomancer, -8, "RES", 3, "Compiling 6/6, Decompiling 4/6, Registering 4/6")]
+		[InlineData(Technomancer, -8, "RES", 3, "Compiling 6/6, Decompiling 4/6, Registering 4/6")]
 		public void BurningOutTurnsTheSkillsIntoKnowledge(
 			string fixture, int essence, string attribute, int rows, string expected)
 		{
@@ -153,7 +147,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(14, 12, "14/10, 10/10: value -6")]
 		public void DamageCreatesAPenaltyInCareer(int physical, int stun, string expected)
 		{
-			AssertRedraw(expected, CareerMage, character => Hurt(character, physical, stun), Wounds);
+			AssertRedraw(expected, Bandril, character => Hurt(character, physical, stun), Wounds);
 		}
 
 		[Theory]
@@ -163,7 +157,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(Improvement.ImprovementType.IgnoreCMPenaltyStun, 0, "6/10, 3/10: value -2")]
 		public void ABonusEasesThePenaltyInCareer(Improvement.ImprovementType type, int value, string expected)
 		{
-			AssertRedraw(expected, CareerMage, character =>
+			AssertRedraw(expected, Bandril, character =>
 				{
 					Hurt(character, 6, 3);
 					new ImprovementManager(character).CreateImprovement("", Improvement.ImprovementSource.Custom,
@@ -177,7 +171,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(CharacterBuildMethod.Karma, true, "3 + 4: 21")]
 		public void KnowledgePointsFollowIntuitionAndLogic(CharacterBuildMethod method, bool free, string expected)
 		{
-			AssertRedraw(expected, Mage, character =>
+			AssertRedraw(expected, MagicianInCreation, character =>
 				{
 					character.BuildMethod = method;
 					character.Options.FreeKarmaKnowledge = free;
@@ -189,11 +183,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		// Career leaves a value outside its bounds alone.
 		[Theory]
-		[InlineData(Mage, 0, 0, "3 in 1/6, 21 knowledge points")]
-		[InlineData(Mage, 0, -4, "2 in 1/2, 18 knowledge points")]
-		[InlineData(Mage, 4, 0, "5 in 5/6, 27 knowledge points")]
-		[InlineData(CareerMage, 0, -4, "5 in 1/2, 27 knowledge points")]
-		[InlineData(CareerMage, 5, 0, "5 in 6/6, 27 knowledge points")]
+		[InlineData(MagicianInCreation, 0, 0, "3 in 1/6, 21 knowledge points")]
+		[InlineData(MagicianInCreation, 0, -4, "2 in 1/2, 18 knowledge points")]
+		[InlineData(MagicianInCreation, 4, 0, "5 in 5/6, 27 knowledge points")]
+		[InlineData(Bandril, 0, -4, "5 in 1/2, 27 knowledge points")]
+		[InlineData(Bandril, 5, 0, "5 in 6/6, 27 knowledge points")]
 		public void NewBoundsMoveAnAttributeInCreation(string fixture, int minimum, int maximum, string expected)
 		{
 			AssertRedraw(expected, fixture, character => new ImprovementManager(character).CreateImprovement("INT",
@@ -206,7 +200,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void EachFieldFollowsTheBoundsOfItsAttribute()
 		{
-			FormHost.Shared.OpenChecked(Mage, (form, character) =>
+			FormHost.Shared.OpenChecked(MagicianInCreation, (form, character) =>
 			{
 				string[] names = BuildPointCalculator.PrimaryAttributes
 					.Concat(BuildPointCalculator.SpecialAttributes).ToArray();
@@ -235,7 +229,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void ALimitOfTheRulesHoldsForNewBounds(int logic, int budget, bool ignoreRules, string expected)
 		{
 			string seen = null;
-			FormHost.Result result = FormHost.Shared.OpenChecked(Mage, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(MagicianInCreation, (form, character) =>
 			{
 				character.BuildPoints = budget;
 				character.IgnoreRules = ignoreRules;
@@ -257,7 +251,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(3, true, "4 of 3")]
 		public void NuyenStayWithinTheirMaximumInCreation(int maximum, bool ignoreRules, string expected)
 		{
-			AssertRedraw(expected, Mage, character =>
+			AssertRedraw(expected, MagicianInCreation, character =>
 				{
 					character.IgnoreRules = ignoreRules;
 					character.NuyenMaximumBP = maximum;
@@ -265,7 +259,7 @@ namespace Chummer.GoldenMaster.Tests
 				character => character.NuyenBP + " of " + character.NuyenMaximumBP);
 		}
 
-		// Technomancer has RES 5.
+		// The technomancer has RES 5.
 		[Theory]
 		[InlineData(0, "5 in 1/6 (6): 2 3 3 4 3 5 3 3 5 4")]
 		[InlineData(-1, "5 in 1/6 (6): 2 3 3 4 3 5 3 3 5 4")]
@@ -273,18 +267,18 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(-5, "1 in 1/6 (6): 1 1 1 1 1 1 1 1 1 1")]
 		public void ComplexFormsStayWithinResonanceInCreation(int essence, string expected)
 		{
-			AssertRedraw(expected, Technomancer, character => ChangeEssence(character, essence),
+			AssertRedraw(expected, TechnomancerInCreation, character => ChangeEssence(character, essence),
 				character => Limits(character.RES) + ": "
 					+ string.Join(" ", character.TechPrograms.Select(program => program.Rating)));
 		}
 
 		[Theory]
-		[InlineData(Mage, 3, 0, "MAG 5 (5): magician 3, adept 2")]
-		[InlineData(Mage, 3, -1, "MAG 5 (5): magician 3, adept 2")]
-		[InlineData(Mage, 5, -2, "MAG 4 (4): magician 4, adept 0")]
-		[InlineData(CareerMage, 3, 0, "MAG 6 (6): magician 3, adept 3")]
-		[InlineData(CareerMage, 3, -1, "MAG 6 (5): magician 3, adept 2")]
-		[InlineData(CareerMage, 6, -1, "MAG 6 (5): magician 5, adept 0")]
+		[InlineData(MagicianInCreation, 3, 0, "MAG 5 (5): magician 3, adept 2")]
+		[InlineData(MagicianInCreation, 3, -1, "MAG 5 (5): magician 3, adept 2")]
+		[InlineData(MagicianInCreation, 5, -2, "MAG 4 (4): magician 4, adept 0")]
+		[InlineData(Bandril, 3, 0, "MAG 6 (6): magician 3, adept 3")]
+		[InlineData(Bandril, 3, -1, "MAG 6 (5): magician 3, adept 2")]
+		[InlineData(Bandril, 6, -1, "MAG 6 (5): magician 5, adept 0")]
 		public void AMysticAdeptSplitsWhatEssenceLeaves(string fixture, int share, int essence, string expected)
 		{
 			string seen = null;
@@ -309,7 +303,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AMutantCritterPaysWithEssence(int body, int skillPoints, string expected)
 		{
 			string seen = null;
-			FormHost.Shared.OpenChecked(Mage, (form, character) =>
+			FormHost.Shared.OpenChecked(MagicianInCreation, (form, character) =>
 			{
 				FormHost.Click(form, "mnuSpecialMutantCritter_Click");
 				character.BOD.Value += body;
@@ -324,12 +318,12 @@ namespace Chummer.GoldenMaster.Tests
 		// - the mutation is paid from the bought points: some of them do not survive it
 		// - the field must show what the character has left
 		[Theory]
-		[InlineData(Mage, "MAG", 5, 6, 0, "field 5, MAG 5, ESS 6")]
-		[InlineData(Mage, "MAG", 2, 6, 0, "field 4, MAG 4, ESS 5")]
-		[InlineData(Mage, "MAG", 3, 6, 2, "field 3, MAG 3, ESS 5")]
-		[InlineData(Technomancer, "RES", 5, 6, 0, "field 5, RES 5, ESS 6")]
-		[InlineData(Technomancer, "RES", 2, 6, 0, "field 4, RES 4, ESS 5")]
-		[InlineData(Technomancer, "RES", 3, 6, 2, "field 3, RES 3, ESS 5")]
+		[InlineData(MagicianInCreation, "MAG", 5, 6, 0, "field 5, MAG 5, ESS 6")]
+		[InlineData(MagicianInCreation, "MAG", 2, 6, 0, "field 4, MAG 4, ESS 5")]
+		[InlineData(MagicianInCreation, "MAG", 3, 6, 2, "field 3, MAG 3, ESS 5")]
+		[InlineData(TechnomancerInCreation, "RES", 5, 6, 0, "field 5, RES 5, ESS 6")]
+		[InlineData(TechnomancerInCreation, "RES", 2, 6, 0, "field 4, RES 4, ESS 5")]
+		[InlineData(TechnomancerInCreation, "RES", 3, 6, 2, "field 3, RES 3, ESS 5")]
 		public void AMutantCritterShowsThePointsItKeeps(
 			string fixture, string name, int start, int wanted, int skillPoints, string expected)
 		{

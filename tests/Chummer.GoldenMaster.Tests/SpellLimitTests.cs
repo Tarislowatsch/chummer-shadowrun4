@@ -18,7 +18,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("tsCreateSpell_Click", 4, true, "Create Spell")]
 		public void AddingASpell(string handler, int spells, bool ignoreRules, string shown)
 		{
-			FormHost.Result result = FormHost.Shared.Open(@"examples\Combat Mage.chum", (form, character) =>
+			FormHost.Result result = FormHost.Shared.Open(Fixtures.MagicianInCreation, (form, character) =>
 			{
 				typeof(frmCreate).GetMethod(handler, BindingFlags.Instance | BindingFlags.NonPublic)
 					.Invoke(form, new object[] { form, EventArgs.Empty });
@@ -31,9 +31,8 @@ namespace Chummer.GoldenMaster.Tests
 				character.Spells.Clear();
 				for (int i = 0; i < spells; i++)
 					character.Spells.Add(new Spell(character) { Name = "Manabolt", Category = "Combat" });
-			});
+			}).Checked();
 
-			Assert.Null(result.Error);
 			Assert.Equal(shown, string.Join(" | ", result.DialogTitles));
 		}
 

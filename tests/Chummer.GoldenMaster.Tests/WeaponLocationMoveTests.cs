@@ -17,7 +17,7 @@ namespace Chummer.GoldenMaster.Tests
 			string[] locations = { "Belt", "Car", "Home" };
 			string[] saved = null, shown = null, gear = null;
 
-			FormHost.Result result = FormHost.Shared.Run("weapon locations", run =>
+			PromptHost.Run("weapon locations", run =>
 			{
 				Character character = new Character();
 				character.WeaponLocations.AddRange(locations);
@@ -38,7 +38,6 @@ namespace Chummer.GoldenMaster.Tests
 				return null;
 			});
 
-			Assert.Null(result.Error);
 			Assert.Equal(expected, string.Join(", ", saved));
 			Assert.Equal("Weapons, " + expected, string.Join(", ", shown));
 			Assert.Equal(locations, gear);

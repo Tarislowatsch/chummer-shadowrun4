@@ -58,6 +58,14 @@ namespace Chummer.GoldenMaster.Tests
 				get { lock (gate) return texts.ToArray(); }
 			}
 
+			// Rethrows what the run threw.
+			internal Result Checked()
+			{
+				if (Error != null)
+					ExceptionDispatchInfo.Capture(Error).Throw();
+				return this;
+			}
+
 			internal void AddDialog(string title, string text)
 			{
 				lock (gate)
@@ -95,9 +103,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				whileOpen(form, character);
 				return null;
-			}, answer, loaded, buttons);
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
+			}, answer, loaded, buttons).Checked();
 			if (answer == null)
 				Assert.Empty(result.DialogTexts);
 			return result;
@@ -383,6 +389,62 @@ namespace Chummer.GoldenMaster.Tests
 					dialog.DialogResult = DialogResult.Cancel;
 			}))));
 			return true;
+		}
+
+		internal static Character CharacterOf(Form form)
+		{
+			return ControlField<Character>(form, "_objCharacter");
+		}
+
+		internal static void Choose(Form dialog, string list, string name)
+		{
+			ControlField<ListBox>(dialog, list).SelectedValue = name;
+		}
+
+		// A null category leaves the dialog's own.
+		internal static void Choose(Form dialog, string list, string category, string name)
+		{
+			if (category != null)
+				ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = category;
+			Choose(dialog, list, name);
+		}
+
+		internal static bool Pick<T>(Form dialog, string list, string name) where T : Form
+		{
+			return Confirm<T>(dialog, () => Choose(dialog, list, name));
+		}
+
+		internal static void Pick(Form dialog, string tree, string tag)
+		{
+			ControlField<TreeView>(dialog, tree).SelectedNode = Node(dialog, tree, tag);
+		}
+
+		internal static TreeNode Node(Form form, string tree, string tag)
+		{
+			return Nodes(ControlField<TreeView>(form, tree).Nodes)
+				.Single(node => Convert.ToString(node.Tag) == tag);
+		}
+
+		// A power of a quality brings its text along.
+		internal static bool EnterText(Form dialog)
+		{
+			return Confirm<frmSelectText>(dialog, () =>
+			{
+				TextBox text = ControlField<TextBox>(dialog, "txtValue");
+				if (text.Text == "")
+					text.Text = "Test";
+			});
+		}
+
+		internal static string Text(string key, params object[] values)
+		{
+			return string.Format(Title(key), values);
+		}
+
+		// A text of the program, as the current language has it.
+		internal static string Title(string key)
+		{
+			return LanguageManager.Instance.GetString(key);
 		}
 
 		// Searched upwards: the Quiet subclasses declare no members of their own.
