@@ -12,6 +12,7 @@ namespace Chummer
 	{
 		private readonly IWin32Window _frmOwner;
 		private readonly WeaponLoader _objLoader;
+		private readonly Func<WeaponHolder> _funcSelected;
 		private readonly IReadOnlyList<Control> _lstButtons;
 		private readonly Label _lblRemaining;
 		private readonly ComboBox _cboSlots;
@@ -21,32 +22,25 @@ namespace Chummer
 		private bool _blnFilling;
 
 		/// <param name="frmOwner">Form that owns the dialogs.</param>
+		/// <param name="funcSelected">Finds the Weapon the user has selected.</param>
 		/// <param name="lstButtons">Buttons that need a Weapon with rounds.</param>
 		/// <param name="lblRemaining">Shows the rounds in the active slot.</param>
 		/// <param name="cboSlots">Lists the slots of the Weapon.</param>
 		/// <param name="lstModes">A menu item for each FireMode, in their order.</param>
 		/// <param name="actReloaded">Shows the Gear that reloading changed.</param>
 		/// <param name="actChanged">Updates the form once the Weapon has changed.</param>
-		public AmmoPanel(IWin32Window frmOwner, WeaponLoader objLoader, IReadOnlyList<Control> lstButtons, Label lblRemaining, ComboBox cboSlots,
-			IReadOnlyList<ToolStripMenuItem> lstModes, Action<WeaponReload> actReloaded, Action actChanged)
+		public AmmoPanel(IWin32Window frmOwner, WeaponLoader objLoader, Func<WeaponHolder> funcSelected, IReadOnlyList<Control> lstButtons, Label lblRemaining,
+			ComboBox cboSlots, IReadOnlyList<ToolStripMenuItem> lstModes, Action<WeaponReload> actReloaded, Action actChanged)
 		{
 			_frmOwner = frmOwner;
 			_objLoader = objLoader;
+			_funcSelected = funcSelected;
 			_lstButtons = lstButtons;
 			_lblRemaining = lblRemaining;
 			_cboSlots = cboSlots;
 			_lstModes = lstModes;
 			_actReloaded = actReloaded;
 			_actChanged = actChanged;
-		}
-
-		/// <summary>
-		/// Offer nothing: no Weapon is selected.
-		/// </summary>
-		public void Clear()
-		{
-			Enable(false);
-			_lblRemaining.Text = "";
 		}
 
 		private void Enable(bool blnEnabled)
@@ -56,18 +50,21 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Offer what the Weapon can do.
+		/// Offer what the selected Weapon can do, nothing if there is none.
 		/// </summary>
-		/// <param name="objVehicle">Vehicle that has the Weapon, null if the character carries it.</param>
-		public void Show(Weapon objWeapon, Vehicle objVehicle)
+		public void Show()
 		{
-			if (!WeaponFire.UsesRounds(objWeapon))
+			WeaponHolder objSelected = _funcSelected();
+			Weapon objWeapon = objSelected.Weapon;
+			bool blnUsesRounds = objWeapon != null && WeaponFire.UsesRounds(objWeapon);
+			// Only once: a button that goes off in between loses the focus.
+			Enable(blnUsesRounds);
+			if (!blnUsesRounds)
 			{
-				Clear();
+				_lblRemaining.Text = "";
 				return;
 			}
 
-			Enable(true);
 			_lblRemaining.Text = objWeapon.AmmoRemaining.ToString();
 			for (int i = 0; i < _lstModes.Count; i++)
 				_lstModes[i].Enabled = WeaponFire.Allows(objWeapon, (FireMode)i);
@@ -77,7 +74,7 @@ namespace Chummer
 			_blnFilling = true;
 			_cboSlots.ValueMember = "Value";
 			_cboSlots.DisplayMember = "Name";
-			_cboSlots.DataSource = _objLoader.SlotsOf(objWeapon, objVehicle);
+			_cboSlots.DataSource = _objLoader.SlotsOf(objWeapon, objSelected.Vehicle);
 			_cboSlots.SelectedValue = objWeapon.ActiveAmmoSlot.ToString();
 			if (_cboSlots.SelectedIndex == -1)
 				_cboSlots.SelectedIndex = 0;
@@ -87,8 +84,9 @@ namespace Chummer
 		/// <summary>
 		/// Fire from the slot the user chose in the list.
 		/// </summary>
-		public void ChooseSlot(Weapon objWeapon)
+		public void ChooseSlot()
 		{
+			Weapon objWeapon = _funcSelected().Weapon;
 			if (_blnFilling || objWeapon == null)
 				return;
 			objWeapon.ActiveAmmoSlot = Convert.ToInt32(_cboSlots.SelectedValue);
@@ -98,13 +96,14 @@ namespace Chummer
 		/// <summary>
 		/// Fire in the first mode the menu offers.
 		/// </summary>
-		public void Fire(Weapon objWeapon)
+		public void Fire()
 		{
-			Fire(objWeapon, Enum.GetValues(typeof(FireMode)).Cast<FireMode>().First(enmMode => _lstModes[(int)enmMode].Enabled || enmMode == FireMode.LongBurst));
+			Fire(Enum.GetValues(typeof(FireMode)).Cast<FireMode>().First(enmMode => _lstModes[(int)enmMode].Enabled || enmMode == FireMode.LongBurst));
 		}
 
-		public void Fire(Weapon objWeapon, FireMode enmMode)
+		public void Fire(FireMode enmMode)
 		{
+			Weapon objWeapon = _funcSelected().Weapon;
 			FireLimit enmLimit = WeaponFire.LimitOf(objWeapon, enmMode);
 			if (enmLimit == FireLimit.OutOfAmmo)
 			{
@@ -148,9 +147,11 @@ namespace Chummer
 			}
 		}
 
-		/// <param name="objVehicle">Vehicle that has the Weapon, null if the character carries it.</param>
-		public void Reload(Weapon objWeapon, Vehicle objVehicle)
+		public void Reload()
 		{
+			WeaponHolder objSelected = _funcSelected();
+			Weapon objWeapon = objSelected.Weapon;
+			Vehicle objVehicle = objSelected.Vehicle;
 			IReadOnlyList<Gear> lstAmmo = _objLoader.AmmunitionFor(objWeapon, objVehicle);
 			if (lstAmmo.Count == 0)
 			{

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using System.Xml;
@@ -27,6 +28,27 @@ namespace Chummer.GoldenMaster.Tests
 				gear.WeaponID = weapon.InternalId;
 			}
 			return gear;
+		}
+
+		// Equipment with every field the forms read, added to the holder.
+		internal static Gear AddPlainGear(Character character, string name, int quantity, List<Gear> holder)
+		{
+			Gear gear = new Gear(character) { Name = name, Category = "Tools", Avail = "0", Cost = "0", Capacity = "0", Quantity = quantity };
+			holder.Add(gear);
+			return gear;
+		}
+
+		internal static Weapon PlainWeapon(Character character, string name, string category, string ammo = "1", string mode = "SS")
+		{
+			return new Weapon(character) { Name = name, Category = category, Avail = "0", RC = "0", AP = "0", Damage = "1P", Ammo = ammo, Mode = mode };
+		}
+
+		internal static Vehicle AddPlainVehicle(Character character, string name, params string[] mods)
+		{
+			Vehicle vehicle = new Vehicle(character) { Name = name, Avail = "0", Cost = "0", Accel = "0/0" };
+			vehicle.Mods.AddRange(mods.Select(mod => new VehicleMod(character) { Name = mod, Avail = "0", Cost = "0" }));
+			character.Vehicles.Add(vehicle);
+			return vehicle;
 		}
 
 		// The book with the plugins of programs.

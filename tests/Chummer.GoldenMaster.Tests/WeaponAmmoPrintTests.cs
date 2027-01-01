@@ -52,6 +52,10 @@ namespace Chummer.GoldenMaster.Tests
 			Weapon weapon = new Weapon(character) { Ammo = "40(c) or belt" };
 			weapon.WeaponMods.Add(Mod(weapon, character, "name = \"Additional Clip\""));
 			Assert.Equal("2 40 c|1  belt", Options(weapon));
+			weapon.Ammo = "4x10(ml)";
+			Assert.Equal("8 10 ml", Options(weapon));
+			weapon.Ammo = "belt";
+			Assert.Equal("2  belt", Options(weapon));
 
 			weapon.WeaponMods.Add(Mod(weapon, character, "ammoreplace = \"100(d)\""));
 			Assert.Equal("2 100 d", Options(weapon));

@@ -491,16 +491,12 @@ namespace Chummer
 		private void PrintAmmoOptions(XmlTextWriter objWriter)
 		{
 			objWriter.WriteStartElement("ammooptions");
-			foreach (string strOption in Regex.Split(CalculatedAmmo(true), @" or | \+ |/").Where(strOption => strOption != "" && strOption != "0"))
+			foreach (AmmoOption objOption in AmmoOption.AllIn(CalculatedAmmo(true)).Where(objOption => objOption.Rounds > 0 || objOption.Feed != ""))
 			{
-				// - old saves have the number of clips at the end: 10(ml)x4
-				// - a feed without a number has no parentheses: belt
-				Match objOption = Regex.Match(strOption, @"^(?:(?<count>\d+)x)?(?:(?<rounds>\d+)(?:\((?<feed>\w+)\))?|(?<feed>.+?))(?:x(?<count>\d+))?$");
-				string strFeed = objOption.Groups["feed"].Value;
 				objWriter.WriteStartElement("ammooption");
-				objWriter.WriteElementString("count", objOption.Groups["count"].Success ? objOption.Groups["count"].Value : "1");
-				objWriter.WriteElementString("rounds", objOption.Groups["rounds"].Value);
-				objWriter.WriteElementString("feed", strFeed == "external" ? "external source" : strFeed);
+				objWriter.WriteElementString("count", objOption.Count.ToString());
+				objWriter.WriteElementString("rounds", objOption.Rounds.ToString());
+				objWriter.WriteElementString("feed", objOption.Feed);
 				objWriter.WriteEndElement();
 			}
 			objWriter.WriteEndElement();
@@ -1538,9 +1534,10 @@ namespace Chummer
 							strThisAmmo = strThisAmmo.Substring(strThisAmmo.IndexOf("x") + 1, strThisAmmo.Length - (strThisAmmo.IndexOf("x") + 1));
 						}
 
-						// If this is an Underbarrel Weapons that has been added, cut the Ammo capacity in half.
+						// - an added Underbarrel Weapon holds half the rounds
+						// - a single shot cannot be halved
 						if (IsUnderbarrelWeapon && !IncludedInWeapon)
-							intAmmo = Convert.ToInt32(strThisAmmo) / 2;
+							intAmmo = Math.Max(1, Convert.ToInt32(strThisAmmo) / 2);
 						else
 							intAmmo = Convert.ToInt32(strThisAmmo);
 

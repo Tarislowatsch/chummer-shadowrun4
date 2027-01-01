@@ -929,7 +929,8 @@ namespace Chummer
 		public WeaponHolder SelectedWeapon(FormVehicleTree objVehicleTree)
 		{
 			TreeNode objNode = objVehicleTree.SelectedNode;
-			return new WeaponHolder(FindVehicleWeapon(objNode?.Tag.ToString(), _objCharacter.Vehicles, out _), objNode, objVehicleTree.WeaponMenus, true);
+			Weapon objWeapon = FindVehicleWeapon(objNode?.Tag.ToString(), _objCharacter.Vehicles, out Vehicle objVehicle);
+			return new WeaponHolder(objWeapon, objNode, objVehicleTree.WeaponMenus, true, objVehicle);
 		}
 
 		// Tells the user if no Weapon is selected, or why it takes no such part.

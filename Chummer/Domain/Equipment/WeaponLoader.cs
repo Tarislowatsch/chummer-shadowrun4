@@ -66,13 +66,11 @@ namespace Chummer
 			return Regex.Split(strAmmo, " or ").Select(RoundsIn).ToList();
 		}
 
-		// Such as 10(c), 2x10(c), 10(c)x2, 10(m)/15(c), belt, special or external source.
+		// Of 10(m)/15(c) only the first feed counts.
 		private static int RoundsIn(string strSize)
 		{
-			if (strSize == "belt")
-				return BeltRounds;
-			Match objNumber = Regex.Match(strSize, @"^(?:\dx)?(\d+)");
-			return objNumber.Success ? Convert.ToInt32(objNumber.Groups[1].Value) : OtherSourceRounds;
+			AmmoOption objFeed = AmmoOption.AllIn(strSize).First();
+			return objFeed.Rounds ?? (objFeed.Feed == "belt" ? BeltRounds : OtherSourceRounds);
 		}
 
 		/// <summary>
@@ -121,7 +119,7 @@ namespace Chummer
 		/// </summary>
 		/// <param name="objVehicle">Vehicle that has the Weapon, null if the character carries it.</param>
 		/// <param name="objAmmo">One of the entries of AmmunitionFor.</param>
-		/// <param name="intRounds">One of the entries of SizesFor. If there are fewer rounds, all of them are used.</param>
+		/// <param name="intRounds">One of the entries of SizesFor, or fewer if there are not enough.</param>
 		public WeaponReload Load(Weapon objWeapon, Vehicle objVehicle, Gear objAmmo, int intRounds)
 		{
 			List<Gear> lstChanged = new List<Gear>();

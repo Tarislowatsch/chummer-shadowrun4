@@ -204,6 +204,11 @@ namespace Chummer.GoldenMaster.Tests
 				return item;
 			}
 
+			internal void Modify(string mod)
+			{
+				rack.AddMod(Weapon, mod);
+			}
+
 			internal Gear OnTheShelf(Gear gear)
 			{
 				gear.Location = "shelf";
@@ -392,6 +397,8 @@ namespace Chummer.GoldenMaster.Tests
 			return WeaponRack.Messages(result);
 		}
 
+		private const string AnotherClip = ", another clip";
+
 		private static readonly Dictionary<string, string> Sizes = new Dictionary<string, string>
 		{
 			{ "10", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
@@ -431,6 +438,10 @@ namespace Chummer.GoldenMaster.Tests
 				"2x10(d) or 2x15(d)",
 				"carried, underbarrel, mounted, mounted underbarrel, built in: offers 10, 15; 15 of unknown"
 			},
+			{ "10(c)" + AnotherClip, "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
+			{ "4x10(ml)" + AnotherClip, "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
+			{ "belt" + AnotherClip, "carried, underbarrel, mounted, mounted underbarrel, built in: 250 of unknown" },
+			{ "external source" + AnotherClip, "carried, underbarrel, mounted, mounted underbarrel, built in: 100 of unknown" },
 			{ "3x10(c)", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
 			{ "4x10(c)", "carried, underbarrel, mounted, mounted underbarrel, built in: 10 of unknown" },
 			{
@@ -452,9 +463,15 @@ namespace Chummer.GoldenMaster.Tests
 				"10", "10(c)", "10(c) or 15(c)", "10(c)/15(c)", "10(c) or 100(belt)", "10(c) or belt", "50(box) or belt", "belt", "Special",
 				"10(c) + Energy", "external source", "10(c) or external source", "2x10(c) or external source", "10(battery) or external",
 				"2x10(c)", "3x10(c)", "4x10(c)", "2x10(d) or 2x15(d)", "15(c)x2", "15(c)x3", "15(c)x4",
+				"10(c)" + AnotherClip, "4x10(ml)" + AnotherClip, "belt" + AnotherClip, "external source" + AnotherClip,
 			};
 			Dictionary<string, string> actual = new Dictionary<string, string>();
-			Run(WeaponRack.Places, texts, text => With(text, 1, own => own.Weapon.RequireAmmo = false), actual);
+			Run(WeaponRack.Places, texts, text => With(text.Replace(AnotherClip, ""), 1, own =>
+			{
+				own.Weapon.RequireAmmo = false;
+				if (text.EndsWith(AnotherClip))
+					own.Modify("Additional Clip");
+			}), actual);
 
 			PinnedLines.AssertEqual("sizes", Sizes, texts.ToDictionary(text => text,
 				text => WeaponRack.PerPlace(WeaponRack.Places, place =>

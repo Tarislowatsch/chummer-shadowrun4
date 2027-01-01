@@ -25,9 +25,7 @@ namespace Chummer.GoldenMaster.Tests
 			character.Gear.Clear();
 			character.Weapons.Clear();
 			character.Vehicles.Clear();
-			Van = new Vehicle(character) { Name = "van", Avail = "0", Cost = "0", Accel = "0/0" };
-			Van.Mods.Add(new VehicleMod(character) { Name = "Weapon Mount", Avail = "0", Cost = "0" });
-			character.Vehicles.Add(Van);
+			Van = ProbeObjects.AddPlainVehicle(character, "van", "Weapon Mount");
 		}
 
 		internal static bool InVehicle(string place)
@@ -57,10 +55,14 @@ namespace Chummer.GoldenMaster.Tests
 
 		private Weapon New(string name, string ammo, string mode, string type)
 		{
-			return new Weapon(Character)
-			{
-				Name = name, Category = name, Avail = "0", RC = "0", AP = "0", Damage = "1P", Ammo = ammo, Mode = mode, WeaponType = type,
-			};
+			Weapon weapon = ProbeObjects.PlainWeapon(Character, name, name, ammo, mode);
+			weapon.WeaponType = type;
+			return weapon;
+		}
+
+		internal void AddMod(Weapon weapon, string name, string ammoReplace = "")
+		{
+			weapon.WeaponMods.Add(new WeaponMod(Character) { Name = name, Avail = "0", Cost = "0", AmmoReplace = ammoReplace, Parent = weapon });
 		}
 
 		internal List<Gear> GearFor(string place)
@@ -70,8 +72,8 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal Gear NewGear(string name, int quantity, List<Gear> holder, Gear parent = null)
 		{
-			Gear gear = new Gear(Character) { Name = name, Category = "Tools", Avail = "0", Cost = "0", Capacity = "0", Quantity = quantity, Parent = parent };
-			holder.Add(gear);
+			Gear gear = ProbeObjects.AddPlainGear(Character, name, quantity, holder);
+			gear.Parent = parent;
 			return gear;
 		}
 
@@ -98,7 +100,7 @@ namespace Chummer.GoldenMaster.Tests
 		internal static string Messages(FormHost.Result result)
 		{
 			return string.Join(", ", result.DialogTexts.Where(text => !text.EndsWith("-> answered"))
-				.Select(text => text.Substring(text.LastIndexOf('[')).Split(']')[0].Substring(1))
+				.Select(CreationLimitTests.Message)
 				.GroupBy(text => text).Select(same => same.Count() + "x " + same.Key));
 		}
 

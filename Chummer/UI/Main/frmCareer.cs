@@ -72,10 +72,10 @@ namespace Chummer
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
 			_objGearPicker = new GearPicker(this, _objCharacter, _objFunctions, _objAdder, treGear, cmsGear, _objWeaponTree, ShowChange);
 			WeaponLoader objLoader = new WeaponLoader(_objCharacter);
-			_objAmmoPanel = new AmmoPanel(this, objLoader, new Control[] { cmdFireWeapon, cmdReloadWeapon, cmdWeaponBuyAmmo }, lblWeaponAmmoRemaining, cboWeaponAmmo,
+			_objAmmoPanel = new AmmoPanel(this, objLoader, () => _objFunctions.SelectedWeapon(_objWeaponTree), new Control[] { cmdFireWeapon, cmdReloadWeapon, cmdWeaponBuyAmmo }, lblWeaponAmmoRemaining, cboWeaponAmmo,
 				new[] { cmsAmmoSingleShot, cmsAmmoShortBurst, cmsAmmoLongBurst, cmsAmmoFullBurst, cmsAmmoSuppressiveFire },
 				objReload => ShowReload(objReload, treGear), ShowWeaponChange);
-			_objVehicleAmmoPanel = new AmmoPanel(this, objLoader, new Control[] { cmdFireVehicleWeapon, cmdReloadVehicleWeapon }, lblVehicleWeaponAmmoRemaining, cboVehicleWeaponAmmo,
+			_objVehicleAmmoPanel = new AmmoPanel(this, objLoader, () => _objFunctions.SelectedWeapon(_objVehicleTree), new Control[] { cmdFireVehicleWeapon, cmdReloadVehicleWeapon }, lblVehicleWeaponAmmoRemaining, cboVehicleWeaponAmmo,
 				new[] { cmsVehicleAmmoSingleShot, cmsVehicleAmmoShortBurst, cmsVehicleAmmoLongBurst, cmsVehicleAmmoFullBurst, cmsVehicleAmmoSuppressiveFire },
 				objReload => ShowReload(objReload, treVehicles), ShowVehicleChange);
 			CreateExpenseCharts();
@@ -4469,17 +4469,6 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
-		// Null if something else is selected.
-		private Weapon SelectedWeapon()
-		{
-			return _objFunctions.FindWeapon(Convert.ToString(treWeapons.SelectedNode?.Tag), _objCharacter.Weapons);
-		}
-
-		private Weapon SelectedVehicleWeapon(out Vehicle objVehicle)
-		{
-			return _objFunctions.FindVehicleWeapon(Convert.ToString(treVehicles.SelectedNode?.Tag), _objCharacter.Vehicles, out objVehicle);
-		}
-
 		private void ShowReload(WeaponReload objReload, TreeView treItems)
 		{
 			foreach (Gear objGear in objReload.Changed)
@@ -6872,52 +6861,52 @@ namespace Chummer
 
 		private void cmsAmmoSingleShot_Click(object sender, EventArgs e)
 		{
-			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.SingleShot);
+			_objAmmoPanel.Fire(FireMode.SingleShot);
 		}
 
 		private void cmsAmmoShortBurst_Click(object sender, EventArgs e)
 		{
-			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.ShortBurst);
+			_objAmmoPanel.Fire(FireMode.ShortBurst);
 		}
 
 		private void cmsAmmoLongBurst_Click(object sender, EventArgs e)
 		{
-			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.LongBurst);
+			_objAmmoPanel.Fire(FireMode.LongBurst);
 		}
 
 		private void cmsAmmoFullBurst_Click(object sender, EventArgs e)
 		{
-			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.FullBurst);
+			_objAmmoPanel.Fire(FireMode.FullBurst);
 		}
 
 		private void cmsAmmoSuppressiveFire_Click(object sender, EventArgs e)
 		{
-			_objAmmoPanel.Fire(SelectedWeapon(), FireMode.SuppressiveFire);
+			_objAmmoPanel.Fire(FireMode.SuppressiveFire);
 		}
 
 		private void cmsVehicleAmmoSingleShot_Click(object sender, EventArgs e)
 		{
-			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.SingleShot);
+			_objVehicleAmmoPanel.Fire(FireMode.SingleShot);
 		}
 
 		private void cmsVehicleAmmoShortBurst_Click(object sender, EventArgs e)
 		{
-			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.ShortBurst);
+			_objVehicleAmmoPanel.Fire(FireMode.ShortBurst);
 		}
 
 		private void cmsVehicleAmmoLongBurst_Click(object sender, EventArgs e)
 		{
-			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.LongBurst);
+			_objVehicleAmmoPanel.Fire(FireMode.LongBurst);
 		}
 
 		private void cmsVehicleAmmoFullBurst_Click(object sender, EventArgs e)
 		{
-			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.FullBurst);
+			_objVehicleAmmoPanel.Fire(FireMode.FullBurst);
 		}
 
 		private void cmsVehicleAmmoSuppressiveFire_Click(object sender, EventArgs e)
 		{
-			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _), FireMode.SuppressiveFire);
+			_objVehicleAmmoPanel.Fire(FireMode.SuppressiveFire);
 		}
 
 		private void tsCyberwareSell_Click(object sender, EventArgs e)
@@ -9126,12 +9115,12 @@ namespace Chummer
 
 		private void cmdFireWeapon_Click(object sender, EventArgs e)
 		{
-			_objAmmoPanel.Fire(SelectedWeapon());
+			_objAmmoPanel.Fire();
 		}
 
 		private void cmdReloadWeapon_Click(object sender, EventArgs e)
 		{
-			_objAmmoPanel.Reload(SelectedWeapon(), null);
+			_objAmmoPanel.Reload();
 		}
 
 		private void chkWeaponAccessoryInstalled_CheckedChanged(object sender, EventArgs e)
@@ -9338,7 +9327,7 @@ namespace Chummer
 
 		private void cboWeaponAmmo_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			_objAmmoPanel.ChooseSlot(SelectedWeapon());
+			_objAmmoPanel.ChooseSlot();
 		}
 
 		private void chkGearHomeNode_CheckedChanged(object sender, EventArgs e)
@@ -9355,7 +9344,7 @@ namespace Chummer
 
 		private void cmdWeaponBuyAmmo_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedWeapon();
+			Weapon objWeapon = _objFunctions.SelectedWeapon(_objWeaponTree).Weapon;
 
 			_objGearPicker.PickAmmunition(objWeapon.AmmoCategory, RefreshSelectedGear);
 		}
@@ -9596,13 +9585,12 @@ namespace Chummer
 
 		private void cmdFireVehicleWeapon_Click(object sender, EventArgs e)
 		{
-			_objVehicleAmmoPanel.Fire(SelectedVehicleWeapon(out _));
+			_objVehicleAmmoPanel.Fire();
 		}
 
 		private void cmdReloadVehicleWeapon_Click(object sender, EventArgs e)
 		{
-			Weapon objWeapon = SelectedVehicleWeapon(out Vehicle objVehicle);
-			_objVehicleAmmoPanel.Reload(objWeapon, objVehicle);
+			_objVehicleAmmoPanel.Reload();
 		}
 
 		private void chkVehicleWeaponAccessoryInstalled_CheckedChanged(object sender, EventArgs e)
@@ -9648,7 +9636,7 @@ namespace Chummer
 
 		private void cboVehicleWeaponAmmo_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			_objVehicleAmmoPanel.ChooseSlot(SelectedVehicleWeapon(out _));
+			_objVehicleAmmoPanel.ChooseSlot();
 		}
 
 		private void chkVehicleHomeNode_CheckedChanged(object sender, EventArgs e)
@@ -12155,7 +12143,7 @@ namespace Chummer
 		/// </summary>
 		public void RefreshSelectedWeapon()
 		{
-			_objAmmoPanel.Clear();
+			_objAmmoPanel.Show();
 			bool blnClear = false;
 			try
 			{
@@ -12224,8 +12212,6 @@ namespace Chummer
 						cmdWeaponMoveToVehicle.Enabled = false;
 				}
 
-				_objAmmoPanel.Show(objWeapon, null);
-
 				// Show the Weapon Ranges.
 				lblWeaponRangeShort.Text = objWeapon.RangeShort;
 				lblWeaponRangeMedium.Text = objWeapon.RangeMedium;
@@ -12269,7 +12255,6 @@ namespace Chummer
 					tipTooltip.SetToolTip(lblWeaponDicePool, objWeapon.DicePoolTooltip);
 					UpdateCharacterInfo();
 
-					_objAmmoPanel.Show(objWeapon, null);
 					_blnSkipRefresh = true;
 					chkWeaponAccessoryInstalled.Enabled = true;
 					chkWeaponAccessoryInstalled.Checked = objWeapon.Installed;
@@ -12994,7 +12979,7 @@ namespace Chummer
 		/// </summary>
 		private void RefreshSelectedVehicle()
 		{
-			_objVehicleAmmoPanel.Clear();
+			_objVehicleAmmoPanel.Show();
 			bool blnClear = false;
 			try
 			{
@@ -13277,8 +13262,6 @@ namespace Chummer
 						lblVehicleWeaponAP.Text = objWeapon.TotalAP;
 						lblVehicleWeaponAmmo.Text = objWeapon.CalculatedAmmo();
 						lblVehicleWeaponMode.Text = objWeapon.CalculatedMode;
-						_objVehicleAmmoPanel.Show(objWeapon, objCurrentVehicle);
-
 						lblVehicleWeaponRangeShort.Text = objWeapon.RangeShort;
 						lblVehicleWeaponRangeMedium.Text = objWeapon.RangeMedium;
 						lblVehicleWeaponRangeLong.Text = objWeapon.RangeLong;
@@ -13410,8 +13393,6 @@ namespace Chummer
 						lblVehicleWeaponAP.Text = objWeapon.TotalAP;
 						lblVehicleWeaponAmmo.Text = objWeapon.CalculatedAmmo();
 						lblVehicleWeaponMode.Text = objWeapon.CalculatedMode;
-						_objVehicleAmmoPanel.Show(objWeapon, objCurrentVehicle);
-
 						lblVehicleWeaponRangeShort.Text = objWeapon.RangeShort;
 						lblVehicleWeaponRangeMedium.Text = objWeapon.RangeMedium;
 						lblVehicleWeaponRangeLong.Text = objWeapon.RangeLong;
@@ -13671,8 +13652,6 @@ namespace Chummer
 							lblVehicleWeaponAP.Text = objWeapon.TotalAP;
 							lblVehicleWeaponAmmo.Text = objWeapon.CalculatedAmmo();
 							lblVehicleWeaponMode.Text = objWeapon.CalculatedMode;
-							_objVehicleAmmoPanel.Show(objWeapon, objCurrentVehicle);
-
 							lblVehicleWeaponRangeShort.Text = objWeapon.RangeShort;
 							lblVehicleWeaponRangeMedium.Text = objWeapon.RangeMedium;
 							lblVehicleWeaponRangeLong.Text = objWeapon.RangeLong;

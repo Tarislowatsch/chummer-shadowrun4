@@ -72,7 +72,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "no rounds, but a clip for them", (rack, place, name) =>
 			{
 				Weapon weapon = rack.Add(place, name, "0", "SS");
-				weapon.WeaponMods.Add(new WeaponMod(rack.Character) { Name = "clip", Avail = "0", Cost = "0", AmmoReplace = "8(cy)", Parent = weapon });
+				rack.AddMod(weapon, "clip", "8(cy)");
 				return weapon;
 			} },
 			{ "melee", (rack, place, name) => rack.Add(place, name, "0", "", "Melee") },
@@ -171,11 +171,73 @@ namespace Chummer.GoldenMaster.Tests
 				carried = rack.Add(WeaponRack.Carried, "rifle", "10(c)");
 				mounted = rack.Add(WeaponRack.Mounted, "turret", "10(c)");
 				foreach (Weapon weapon in new[] { carried, mounted })
-					weapon.WeaponMods.Add(new WeaponMod(character) { Name = "stock of " + weapon.Name, Avail = "0", Cost = "0", Parent = weapon });
+					rack.AddMod(weapon, "stock of " + weapon.Name);
 				stowed = rack.NewGear("box", 1, rack.Van.Gear);
 			});
 
 			PinnedLines.AssertEqual("buttons", actual.Keys.ToDictionary(name => name, name => "nothing"), actual);
+		}
+
+		// A launcher with a single shot keeps it where half the rounds are left.
+		[Theory]
+		[InlineData("1(m)", "1(m)")]
+		[InlineData("5(m)", "2(m)")]
+		public void AnAddedUnderbarrelWeaponCanBeFired(string ammo, string halved)
+		{
+			Weapon weapon = null;
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				EquipmentOutfit.ShowTrees(form);
+				WeaponRack.Select(form, WeaponRack.Under, weapon);
+
+				Assert.Equal(halved, weapon.CalculatedAmmo(true));
+				Assert.Equal("Fire+Reload (Single Shot (1 bullet)) 0; Slot 1 Empty -> 1", Offered(form, WeaponRack.Under));
+			}, null, character =>
+			{
+				weapon = new WeaponRack(character).Add(WeaponRack.Under, "launcher", ammo);
+				weapon.IncludedInWeapon = false;
+			});
+		}
+
+		// A control that goes off, even for a moment, loses the focus.
+		[Fact]
+		public void FiringAndChoosingASlotLeaveTheControlsOn()
+		{
+			Dictionary<string, Weapon> weapons = null;
+			List<string> switched = new List<string>();
+			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			{
+				EquipmentOutfit.ShowTrees(form);
+				foreach (string place in WeaponRack.Places)
+				{
+					WeaponRack.Select(form, place, weapons[place]);
+					ComboBox slots = FormHost.ControlField<ComboBox>(form, WeaponRack.For(place, "cboWeaponAmmo"));
+					Control[] controls = new[] { "cmdFireWeapon", "cmdReloadWeapon" }
+						.Select(name => (Control)FormHost.ControlField<Button>(form, WeaponRack.For(place, name))).Append(slots).ToArray();
+					EventHandler note = (sender, e) => switched.Add(place + " " + ((Control)sender).Name);
+					foreach (Control control in controls)
+						control.EnabledChanged += note;
+
+					FormHost.Click(form, WeaponRack.For(place, "cmdFireWeapon_Click"));
+					FormHost.Click(form, WeaponRack.For(place, "cmdReloadWeapon_Click"));
+					slots.SelectedValue = "2";
+
+					foreach (Control control in controls)
+						control.EnabledChanged -= note;
+					Assert.Equal(2, weapons[place].ActiveAmmoSlot);
+				}
+			}, dialog => FormHost.Confirm<frmReload>(dialog, () => { }), character =>
+			{
+				WeaponRack rack = new WeaponRack(character);
+				weapons = WeaponRack.Places.ToDictionary(place => place, place => rack.Add(place, "gun at " + place, "2x10(c)"));
+				foreach (Weapon weapon in weapons.Values)
+				{
+					weapon.AmmoRemaining = 5;
+					weapon.RequireAmmo = false;
+				}
+			});
+
+			Assert.Empty(switched);
 		}
 
 		// The list of the slots changes the weapon it is shown for.
