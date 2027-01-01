@@ -1,4 +1,5 @@
 Unreleased
+- Essence above the start value, as from a custom improvement, no longer raises Magic or Resonance; the character could not be opened in creation
 - changing to the same metatype, or to another one with the same metavariant such as from one human shapeshifter to another, keeps the bonuses, Magic and critter powers of the new one; they were lost
 - changing the metatype removes the critter powers of the old one; a shapeshifter had those of both
 - changing the metatype shows the new critter powers at once; they were missing until the character was opened again
