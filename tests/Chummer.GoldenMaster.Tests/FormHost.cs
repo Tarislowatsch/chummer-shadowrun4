@@ -302,7 +302,12 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal static void SetClean(Form form)
 		{
-			Declared(form, "field _blnIsDirty", (type, flags) => type.GetField("_blnIsDirty", flags)).SetValue(form, false);
+			SetField(form, "_blnIsDirty", false);
+		}
+
+		internal static void SetField(Form form, string name, object value)
+		{
+			Declared(form, "field " + name, (type, flags) => type.GetField(name, flags)).SetValue(form, value);
 		}
 
 		internal static T ControlField<T>(Control control, string name)
@@ -338,11 +343,11 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// A private event handler, called as its control would call it.
-		internal static void Click(Control control, string handler, EventArgs e = null)
+		internal static void Click(Control control, string handler, EventArgs e = null, object sender = null)
 		{
 			MethodInfo method = Declared(control, "method " + handler,
 				(type, flags) => type.GetMethod(handler, flags));
-			method.Invoke(control, new object[] { null, e ?? EventArgs.Empty });
+			method.Invoke(control, new object[] { sender, e ?? EventArgs.Empty });
 		}
 
 		// - an Answer for one kind of dialog: choose, then OK, as a user would
