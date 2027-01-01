@@ -261,6 +261,7 @@ namespace Chummer.GoldenMaster.Tests
 				"4 Sensor=Sensor Software to Standardprogramm\\Analyse=Analyze #F3589D69",
 				"1 Exotische Fernkampfwaffe (Lasers)=Exotic Ranged Weapon (Lasers)",
 				"8 Athletik=Athletics to Tierhaltung=Animal Husbandry #8B30B435",
+				"Aztekisch",
 			}, TranslatedLoad.InLanguage<German>("de", worker => worker.Offers()));
 		}
 
@@ -279,8 +280,81 @@ namespace Chummer.GoldenMaster.Tests
 					Offer(() => Searching(new frmSelectProgram(Human()), "analy")),
 					Offer(() => new frmSelectSkill(Gunner()) { OnlySkill = "Exotic Ranged Weapon (Lasers)" }),
 					Offer(() => new frmSelectSkillGroup { ExcludeCategory = "Combat Active, Technical Active" }),
+					TraditionList.Of("traditions.xml", CoreRulesOnly().Options, "Aztec").Single(item => item.Value == "Aztec").Name,
 				};
 			}
+		}
+
+		[Theory]
+		[InlineData("Animal", "Bear", false, false)]
+		[InlineData("Animal", "Cat", true, false)]
+		[InlineData("Other", "Sun", true, true)]
+		public void AMentorShowsTheChoicesItHas(string category, string mentor, bool first, bool second)
+		{
+			Assert.Equal(first + " " + second, PromptHost.Run("choices", run =>
+			{
+				using (Form form = new frmSelectMentorSpirit(Human()))
+				{
+					FormHost.ShowQuietly(form, run);
+					FormHost.Choose(form, "lstMentor", category, mentor);
+					return FormHost.ControlField<ComboBox>(form, "cboChoice1").Visible + " "
+						+ FormHost.ControlField<ComboBox>(form, "cboChoice2").Visible;
+				}
+			}));
+		}
+
+		[Theory]
+		[InlineData("", true)]
+		[InlineData("Ammunition", true)]
+		[InlineData("Tools", false)]
+		[InlineData("Ammunition,Tools", false)]
+		public void OnlyAmmunitionIsBoughtInBulkForAHolder(string categories, bool expected)
+		{
+			Assert.Equal(expected.ToString(), PromptHost.Run("quantity", run =>
+			{
+				using (Form form = Gears(gears => gears.Offer.AllowedCategories = categories.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)))
+				{
+					FormHost.ShowQuietly(form, run);
+					return FormHost.ControlField<NumericUpDown>(form, "nudGearQty").Enabled.ToString();
+				}
+			}));
+		}
+
+		[Theory]
+		[InlineData(true, "[2]")]
+		[InlineData(false, "0")]
+		public void AnArmorHasItsOwnCapacities(bool armor, string expected)
+		{
+			Assert.Equal(expected, PromptHost.Run("capacity", run =>
+			{
+				using (Form form = Gears(gears => gears.Offer.OnlyForArmor = armor))
+				{
+					FormHost.ShowQuietly(form, run);
+					FormHost.Choose(form, "lstGear", "Commlink", "Meta Link");
+					return FormHost.ControlField<Label>(form, "lblCapacity").Text;
+				}
+			}));
+		}
+
+		[Theory]
+		[InlineData("Adrenal Regulator", "Alphaware", "Alphaware of 5")]
+		[InlineData("Carapace", "Standard", "Standard of 5, fixed")]
+		public void TheGradeOfAnAddedImplantFollowsTheOffer(string name, string grade, string expected)
+		{
+			Cyberware implant = null;
+			FormHost.Shared.OpenChecked(Fixtures.MagicianInCreation, (form, character) =>
+			{
+				KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, "treCyberware"));
+				FormHost.Pick(form, "treCyberware", implant.InternalId);
+				ComboBox grades = FormHost.ControlField<ComboBox>(form, "cboCyberwareGrade");
+				Assert.Equal(expected, grades.SelectedValue + " of " + grades.Items.Count + (grades.Enabled ? "" : ", fixed"));
+			}, loaded: character =>
+			{
+				implant = CreateBaseline.NewCyberware(ProbeObjects.Data("bioware.xml", "/chummer/biowares/bioware", name), character,
+					Improvement.ImprovementSource.Bioware, new List<Weapon>());
+				implant.Grade = GlobalOptions.BiowareGrades.GetGrade(grade);
+				character.Cyberware.Add(implant);
+			});
 		}
 
 		[Theory]
