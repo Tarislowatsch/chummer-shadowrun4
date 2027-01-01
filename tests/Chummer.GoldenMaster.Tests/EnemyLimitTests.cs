@@ -227,7 +227,7 @@ namespace Chummer.GoldenMaster.Tests
 			Action<Character> options = null, Func<Form, bool> answer = null)
 		{
 			string seen = "";
-			FormHost.Result result = FormHost.Shared.Open(@"examples\Combat Mage.chum", (form, character) =>
+			FormHost.Result result = FormHost.Shared.Open(Fixtures.MagicianInCreation, (form, character) =>
 			{
 				act(form);
 				seen = string.Join(" ", character.Contacts.Where(contact => contact.EntityType == ContactType.Enemy).Select(Describe))

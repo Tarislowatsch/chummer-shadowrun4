@@ -11,8 +11,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class RowDeleteTests
 	{
-		private const string Career = @"Another Rainy Night\Thomas McAllister.chum";
-		private const string Creation = @"examples\Combat Mage.chum";
+		private const string Career = Fixtures.Magician;
+		private const string Creation = Fixtures.MagicianInCreation;
 		private static readonly string[] All = { "A", "B", "C", "D" };
 
 		// The last row alone never showed the loss: nothing follows it.

@@ -37,7 +37,7 @@ namespace Chummer.GoldenMaster.Tests
 	// Finishes a character in the creation form and tells what the user sees.
 	internal static class FinishProbe
 	{
-		private const string Fixture = @"examples\Combat Mage.chum";
+		private const string Fixture = Fixtures.MagicianInCreation;
 
 		// What finishing did to the character.
 		internal sealed class Outcome
@@ -66,7 +66,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			string[] messages = result.DialogTexts.Select(Complaint).ToArray();
 			Assert.Equal(cases.Count, messages.Length);
-			string oneTooMany = LanguageManager.Instance.GetString("Message_InvalidAvail")
+			string oneTooMany = FormHost.Title("Message_InvalidAvail")
 				.Replace("{0}", "1").Replace("{1}", "12") + " > ";
 			AssertSame(expected, string.Join("\n", cases.Keys.Zip(messages, (name, message) =>
 				(name + ": " + message.Replace(oneTooMany, "above 12: ")).Trim())));
@@ -230,10 +230,10 @@ namespace Chummer.GoldenMaster.Tests
 		// FormHost records a line break as a space.
 		private static string Complaint(string dialog)
 		{
-			string start = "[" + LanguageManager.Instance.GetString("Message_InvalidBeginning");
+			string start = "[" + FormHost.Title("Message_InvalidBeginning");
 			int from = dialog.IndexOf(start, StringComparison.Ordinal);
 			Assert.True(from >= 0, dialog);
-			string noTradition = LanguageManager.Instance.GetString("Message_InvalidNoTradition");
+			string noTradition = FormHost.Title("Message_InvalidNoTradition");
 			Assert.Contains(noTradition, dialog);
 			string text = dialog.Substring(from + start.Length);
 			return text.Substring(0, text.LastIndexOf("] ->", StringComparison.Ordinal))

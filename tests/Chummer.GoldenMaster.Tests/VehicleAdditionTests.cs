@@ -406,7 +406,7 @@ namespace Chummer.GoldenMaster.Tests
 					foreach (string name in new[] { "Off-Road Suspension", "Lighter Than Air", "Engine Customization, Speed", "Improved Economy",
 						"Engine Customization, Acceleration" })
 					{
-						FormHost.ControlField<ListBox>(dialog, "lstMod").SelectedValue = name;
+						FormHost.Choose(dialog, "lstMod", name);
 						prices.Add(name + " " + new string(FormHost.ControlField<Label>(dialog, "lblCost").Text.Where(char.IsDigit).ToArray()));
 					}
 				});

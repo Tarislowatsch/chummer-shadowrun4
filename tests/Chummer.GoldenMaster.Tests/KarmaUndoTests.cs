@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -111,7 +110,7 @@ namespace Chummer.GoldenMaster.Tests
 			Metamagic biowire = null;
 			Undo(Technomancer, character =>
 			{
-				XmlNode echo = Data("echoes.xml", "/chummer/echoes/echo", "Biowire");
+				XmlNode echo = ProbeObjects.Data("echoes.xml", "/chummer/echoes/echo", "Biowire");
 				biowire = new Metamagic(character);
 				biowire.Create(echo, character, Improvement.ImprovementSource.Echo);
 				character.Metamagics.Add(biowire);
@@ -358,7 +357,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(MagicianWithStackedFocus, character =>
 			{
 				stack = character.StackedFoci.Single();
-				stack.Gear[0].Bonus = Data("gear.xml", "/chummer/gears/gear", "Power Focus")["bonus"];
+				stack.Gear[0].Bonus = ProbeObjects.Data("gear.xml", "/chummer/gears/gear", "Power Focus")["bonus"];
 			}, form =>
 			{
 				Node(form, "treFoci", stack.InternalId).Checked = true;
@@ -453,8 +452,7 @@ namespace Chummer.GoldenMaster.Tests
 				ImprovementManager manager = new ImprovementManager(character);
 				manager.SetGradeBonus(magic, 1);
 				string[] before = ProbeObjects.ImprovementLines(character);
-				XmlNode choice = XmlManager.Instance.Load("powers.xml").SelectSingleNode(
-					"/chummer/powers/power[name = \"Improved Ability (Combat)\"]/bonus");
+				XmlNode choice = ProbeObjects.Data("powers.xml", "/chummer/powers/power", "Improved Ability (Combat)")["bonus"];
 
 				Assert.False(manager.CreateImprovements(
 					Improvement.ImprovementSource.Power, "cancelled", choice));
@@ -506,7 +504,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void AddAdvantage(Character character, MartialArt art)
 		{
 			MartialArtAdvantage advantage = new MartialArtAdvantage(character);
-			advantage.Create(Data("martialarts.xml", "/chummer/martialarts/martialart/advantages/advantage",
+			advantage.Create(ProbeObjects.Data("martialarts.xml", "/chummer/martialarts/martialart/advantages/advantage",
 				"+1 DV on Club attacks"), character);
 			art.Advantages.Add(advantage);
 			Assert.Contains(character.Improvements, entry => entry.SourceName == advantage.InternalId);

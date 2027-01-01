@@ -13,7 +13,7 @@ namespace Chummer.GoldenMaster.Tests
 	public class PrintDialogTests
 	{
 		private const string Career = @"examples\Street Samurai.chum";
-		private const string Creation = @"examples\Combat Mage.chum";
+		private const string Creation = Fixtures.MagicianInCreation;
 
 		[Fact]
 		public void ExportGetsTheCharacter()

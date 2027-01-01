@@ -14,7 +14,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class RefusedKarmaPurchaseTests
 	{
-		private const string Career = @"Another Rainy Night\Thomas McAllister.chum";
+		private const string Career = Fixtures.Magician;
 		private const int Karma = 100;
 		// - KarmaQuality and KarmaNewComplexForm both default to 2
 		// - distinct rates show a price read from the wrong option

@@ -4,7 +4,6 @@ using Xunit;
 using static Chummer.GoldenMaster.Tests.Fixtures;
 using static Chummer.GoldenMaster.Tests.FormHost;
 using static Chummer.GoldenMaster.Tests.KarmaPurchaseTests;
-using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
 using static Chummer.GoldenMaster.Tests.LearnedItems;
 
 namespace Chummer.GoldenMaster.Tests

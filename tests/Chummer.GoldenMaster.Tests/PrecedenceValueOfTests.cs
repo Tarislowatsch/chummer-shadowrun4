@@ -102,8 +102,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - only the initiative node: the rest of the bonus would add tabs and attributes
 		private static XmlNode InitiativeOf(string fileName, string collection, string name)
 		{
-			XmlNode initiative = XmlManager.Instance.Load(fileName)
-				.SelectSingleNode("/chummer/" + collection + "[name = \"" + name + "\"]/bonus/initiative");
+			XmlNode initiative = ProbeObjects.Data(fileName, "/chummer/" + collection, name).SelectSingleNode("bonus/initiative");
 			Assert.NotNull(initiative);
 			return Xml("<bonus>" + initiative.OuterXml + "</bonus>");
 		}

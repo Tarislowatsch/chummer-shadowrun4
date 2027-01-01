@@ -99,7 +99,7 @@ namespace Chummer.GoldenMaster.Tests
 		// Without improvements: an arm would ask for its side.
 		private static Cyberware Create(Character character, string name)
 		{
-			XmlNode node = XmlManager.Instance.Load("cyberware.xml").SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + name + "\"]");
+			XmlNode node = ProbeObjects.Data("cyberware.xml", "/chummer/cyberwares/cyberware", name);
 			Cyberware implant = new Cyberware(character);
 			List<Weapon> weapons = new List<Weapon>();
 			Grade grade = implant.ConvertToCyberwareGrade("Standard", Improvement.ImprovementSource.Cyberware);

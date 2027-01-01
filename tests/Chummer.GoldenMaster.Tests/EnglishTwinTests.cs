@@ -94,7 +94,7 @@ namespace Chummer.GoldenMaster.Tests
 			public string[] BuiltByThePrint()
 			{
 				XmlDocument print = new XmlDocument();
-				print.LoadXml(Fixtures.Print(@"examples\Technomancer.chum"));
+				print.LoadXml(Fixtures.Print(Fixtures.TechnomancerInCreation));
 				IEnumerable<string> persona = print.SelectNodes("//gear[ispersona = 'True']/descendant-or-self::gear").Cast<XmlNode>()
 					.Select(gear => gear["name"].InnerText + " | " + gear["category"].InnerText + " | " + gear["source"].InnerText);
 				IEnumerable<string> variants = print.SelectNodes("//skill[contains(name_english, ', ')]").Cast<XmlNode>()

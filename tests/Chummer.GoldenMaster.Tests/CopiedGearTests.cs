@@ -149,7 +149,7 @@ namespace Chummer.GoldenMaster.Tests
 			character.Gear.Clear();
 			character.Vehicles.Clear();
 			character.Vehicles.Add(CreateBaseline.NewVehicle(
-				LearnedItems.Data("vehicles.xml", "/chummer/vehicles/vehicle", "Dodge Scoot (Scooter)"), character));
+				ProbeObjects.Data("vehicles.xml", "/chummer/vehicles/vehicle", "Dodge Scoot (Scooter)"), character));
 			AddStack(character, "Hermes Ikon", "Renraku Ichi", "Response 5", "Biometric Reader");
 			AddStack(character, "Renraku Ichi", "Firewall 4", "Response 5", "Biometric Reader");
 			AddStack(character, "Medkit", "Hermes Ikon", "Renraku Ichi", "Biometric Reader");
@@ -158,7 +158,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void AddStack(Character character, string name, params string[] parts)
 		{
 			Func<string, Gear> create = wanted => CreateBaseline.NewGear(
-				LearnedItems.Data("gear.xml", "/chummer/gears/gear", wanted), character, new List<Weapon>());
+				ProbeObjects.Data("gear.xml", "/chummer/gears/gear", wanted), character, new List<Weapon>());
 			Gear stack = create(name);
 			stack.Quantity = 5;
 			stack.Notes = "note";

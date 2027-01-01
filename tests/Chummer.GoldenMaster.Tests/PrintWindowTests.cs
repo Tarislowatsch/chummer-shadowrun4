@@ -14,7 +14,7 @@ namespace Chummer.GoldenMaster.Tests
 	public class PrintWindowTests
 	{
 		private const string Career = @"10 Mercs\New Assets\Quicksilver.chum";
-		private const string Creation = @"examples\Combat Mage.chum";
+		private const string Creation = Fixtures.MagicianInCreation;
 
 		[Theory]
 		[InlineData(Career)]

@@ -79,7 +79,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal static void UndoExpense(Form form, ExpenseLogEntry entry)
 		{
-			Expenses.Select(form, entry);
+			Select(form, entry);
 			FormHost.Click(form, "tsUndo" + entry.Type + "Expense_Click");
 		}
 	}

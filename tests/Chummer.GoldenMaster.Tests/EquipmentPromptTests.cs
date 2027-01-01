@@ -114,7 +114,7 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			Assert.Equal((answer != null || forced == "" ? "" : "hidden ") + "frmSelectWeaponCategory '"
-				+ LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo") + "' -> " + expected, outcome);
+				+ FormHost.Title("String_SelectWeaponCategoryAmmo") + "' -> " + expected, outcome);
 		}
 
 		// A grenade is a weapon of the category Gear, which the window does not offer.

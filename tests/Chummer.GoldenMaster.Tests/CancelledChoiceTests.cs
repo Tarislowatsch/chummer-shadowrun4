@@ -13,8 +13,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class CancelledChoiceTests
 	{
-		private const string Creation = @"examples\Combat Mage.chum";
-		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Bandril;
 		private const string KitCategory = "Gear Kits";
 		private const string KitOfEveryKind = "Probe Kit";
 
@@ -150,7 +150,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// Older versions saved the empty id after a cancelled choice.
 		[Theory]
-		[InlineData(@"examples\Combat Mage.chum")]
+		[InlineData(Fixtures.MagicianInCreation)]
 		[InlineData(@"examples\Drone Rigger.chum")]
 		[InlineData(@"constructed\Technomancer (complex form option).chum")]
 		[InlineData(@"10 Mercs\New Assets\Azadeh.chum")]

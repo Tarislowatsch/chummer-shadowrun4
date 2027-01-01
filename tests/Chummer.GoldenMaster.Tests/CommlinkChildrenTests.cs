@@ -35,8 +35,7 @@ namespace Chummer.GoldenMaster.Tests
 				Character character = new Character();
 				ProbeObjects.EnableUnwired(character);
 
-				XmlNode node = XmlManager.Instance.Load("gear.xml")
-					.SelectSingleNode("/chummer/gears/gear[name = \"" + CommlinkName + "\"]");
+				XmlNode node = ProbeObjects.Data("gear.xml", "/chummer/gears/gear", CommlinkName);
 				Commlink commlink = new Commlink(character);
 				commlink.Create(node, character, 0);
 

@@ -695,7 +695,7 @@ raised = 2", Fixtures.TechnomancerInCreation);
 				foreach (string[] art in arts.Select(text => text.Split(' ', '/')))
 				{
 					MartialArt added = new MartialArt(Character);
-					added.Create(LearnedItems.Data("martialarts.xml", "/chummer/martialarts/martialart", art[0]), Character);
+					added.Create(ProbeObjects.Data("martialarts.xml", "/chummer/martialarts/martialart", art[0]), Character);
 					added.Rating = int.Parse(art[1]);
 					LearnedItems.SetAdvantages(Character, added, int.Parse(art[2]));
 					Character.MartialArts.Add(added);

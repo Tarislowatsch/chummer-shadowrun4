@@ -10,7 +10,7 @@ namespace Chummer.GoldenMaster.Tests
 	public class AttributeBuildPointTests
 	{
 		// Elf, 180 BP in primary attributes, MAG 5 enabled, RES disabled.
-		private const string Fixture = @"examples\Combat Mage.chum";
+		private const string Fixture = Fixtures.MagicianInCreation;
 
 		// Mundane with an essence penalty of 3.
 		private const string Mundane = @"Contacts and Adventures\Bodyguard (Human).chum";

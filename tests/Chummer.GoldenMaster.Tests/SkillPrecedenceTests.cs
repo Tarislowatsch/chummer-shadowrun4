@@ -53,8 +53,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - only the Disguise node: Jigsaw Skull's condition monitor box is beside the point
 		private static XmlNode SkillBonusOf(string fileName, string collection, string name)
 		{
-			XmlNode node = XmlManager.Instance.Load(fileName)
-				.SelectSingleNode("/chummer/" + collection + "[name = \"" + name + "\"]/bonus/specificskill");
+			XmlNode node = ProbeObjects.Data(fileName, "/chummer/" + collection, name).SelectSingleNode("bonus/specificskill");
 			Assert.NotNull(node);
 			Assert.Equal("2", node.Attributes["precedence"].InnerText);
 			return ProbeObjects.Bonus(node.OuterXml);

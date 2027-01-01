@@ -13,8 +13,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class NuyenPurchaseTests
 	{
-		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
-		private const string Creation = @"examples\Combat Mage.chum";
+		private const string Career = Fixtures.Bandril;
+		private const string Creation = Fixtures.MagicianInCreation;
 		private const int UpgradeCost = 750;
 		private const int ProgramCost = 100;
 		private const int SmartlinkCost = 500;
@@ -873,9 +873,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, step.Handler);
 				return;
 			}
-			TreeView tree = FormHost.ControlField<TreeView>(form, step.Tree);
-			string id = step.Select(character);
-			tree.SelectedNode = FormHost.Nodes(tree.Nodes).Single(node => id.Equals(node.Tag));
+			FormHost.Pick(form, step.Tree, step.Select(character));
 		}
 
 		private static IEnumerable<Weapon> VehicleWeapons(Character character)

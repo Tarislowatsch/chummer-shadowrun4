@@ -47,7 +47,7 @@ namespace Chummer.GoldenMaster.Tests
 				manager.SetGradeBonus(magic, grade);
 
 				follower = new Metamagic(character);
-				follower.Create(LearnedItems.Data("echoes.xml", "/chummer/echoes/echo", "Biowire"), character,
+				follower.Create(ProbeObjects.Data("echoes.xml", "/chummer/echoes/echo", "Biowire"), character,
 					magic ? Improvement.ImprovementSource.Metamagic : Improvement.ImprovementSource.Echo);
 				character.Metamagics.Clear();
 				character.Metamagics.Add(follower);
@@ -69,7 +69,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.InitiationEnabled = true;
 				Metamagic attunement = new Metamagic(character)
 				{
-					Bonus = LearnedItems.Data("metamagic.xml", "/chummer/metamagics/metamagic", "Attunement (Animal)")["bonus"],
+					Bonus = ProbeObjects.Data("metamagic.xml", "/chummer/metamagics/metamagic", "Attunement (Animal)")["bonus"],
 				};
 				character.Metamagics.Add(attunement);
 				character.Improvements.Add(new Improvement

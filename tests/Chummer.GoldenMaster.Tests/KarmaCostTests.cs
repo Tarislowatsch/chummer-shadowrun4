@@ -91,7 +91,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			CharacterOptions options = PurchaseRates();
 			options.AlternateComplexFormCost = likeSpells;
-			string category = LearnedItems.Data("programs.xml", "/chummer/programs/program", name)["category"].InnerText;
+			string category = ProbeObjects.Data("programs.xml", "/chummer/programs/program", name)["category"].InnerText;
 			Assert.Equal(price, KarmaCost.NewComplexForm(options, new TechProgram(new Character()) { Category = category }));
 		}
 

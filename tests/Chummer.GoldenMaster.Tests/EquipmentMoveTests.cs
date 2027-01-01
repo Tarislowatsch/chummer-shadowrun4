@@ -378,7 +378,7 @@ namespace Chummer.GoldenMaster.Tests
 				scene.Van.Mods.RemoveAll(mod => mod.AllowWeapons);
 			});
 
-			Assert.Equal(LanguageManager.Instance.GetString("MessageTitle_CannotMoveWeapons"), Assert.Single(result.DialogTitles));
+			Assert.Equal(FormHost.Title("MessageTitle_CannotMoveWeapons"), Assert.Single(result.DialogTitles));
 		}
 
 		// The bonds are there only after opening: the form checks the limit then as well.
@@ -415,7 +415,7 @@ namespace Chummer.GoldenMaster.Tests
 				scene = new Scene(character, "limit", 0, own => own.Carried("kit", 3));
 			}, new[] { FormHost.IDYES, FormHost.IDOK });
 
-			Assert.Single(result.DialogTitles, LanguageManager.Instance.GetString("MessageTitle_FocusMaximum"));
+			Assert.Single(result.DialogTitles, FormHost.Title("MessageTitle_FocusMaximum"));
 		}
 
 		// The equipment of one case.

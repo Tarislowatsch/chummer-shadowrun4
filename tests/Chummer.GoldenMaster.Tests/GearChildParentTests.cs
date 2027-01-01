@@ -23,8 +23,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void EveryGrandchildPointsToItsHolder(string package)
 		{
 			Character character = new Character();
-			XmlNode node = XmlManager.Instance.Load("gear.xml")
-				.SelectSingleNode("/chummer/gears/gear[name = \"" + package + "\"]");
+			XmlNode node = ProbeObjects.Data("gear.xml", "/chummer/gears/gear", package);
 			Gear gear = ProbeObjects.NewGear(character, node);
 
 			List<string> wrong = new List<string>();

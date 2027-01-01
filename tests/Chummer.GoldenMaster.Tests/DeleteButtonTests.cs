@@ -14,15 +14,15 @@ namespace Chummer.GoldenMaster.Tests
 		// - a complex form takes its option along
 		[Theory]
 		[InlineData(MagicianInCreation, "Spell")]
-		[InlineData(Fixtures.Magician, "Spell")]
+		[InlineData(Magician, "Spell")]
 		[InlineData(MagicianInCreation, "MartialArt")]
-		[InlineData(Fixtures.Magician, "MartialArt")]
+		[InlineData(Magician, "MartialArt")]
 		[InlineData(MagicianInCreation, "Metamagic")]
-		[InlineData(Fixtures.Magician, "Metamagic")]
+		[InlineData(Magician, "Metamagic")]
 		[InlineData(TechnomancerInCreation, "ComplexForm")]
-		[InlineData(Fixtures.Technomancer, "ComplexForm")]
+		[InlineData(Technomancer, "ComplexForm")]
 		[InlineData(TechnomancerInCreation, "ComplexFormOption")]
-		[InlineData(Fixtures.Technomancer, "ComplexFormOption")]
+		[InlineData(Technomancer, "ComplexFormOption")]
 		public void ADeletedItemTakesItsBonusAlong(string fixture, string kind)
 		{
 			string id = null;
@@ -57,11 +57,11 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(MagicianInCreation, 3, 1, false, true)]
 		[InlineData(MagicianInCreation, 3, 4, false, true)]
 		[InlineData(MagicianInCreation, 3, 4, true, false)]
-		[InlineData(Fixtures.Magician, 1, 1, false, true)]
-		[InlineData(Fixtures.Magician, 1, 1, true, true)]
-		[InlineData(Fixtures.Magician, 3, 0, false, false)]
-		[InlineData(Fixtures.Magician, 3, 1, false, true)]
-		[InlineData(Fixtures.Magician, 3, 4, false, true)]
+		[InlineData(Magician, 1, 1, false, true)]
+		[InlineData(Magician, 1, 1, true, true)]
+		[InlineData(Magician, 3, 0, false, false)]
+		[InlineData(Magician, 3, 1, false, true)]
+		[InlineData(Magician, 3, 4, false, true)]
 		public void AMartialArtStaysWhileItsManeuversNeedIt(string fixture, int rating, int maneuvers, bool ignoreRules, bool stays)
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
@@ -84,8 +84,8 @@ namespace Chummer.GoldenMaster.Tests
 		[Theory]
 		[InlineData(MagicianInCreation, false)]
 		[InlineData(MagicianInCreation, true)]
-		[InlineData(Fixtures.Magician, false)]
-		[InlineData(Fixtures.Magician, true)]
+		[InlineData(Magician, false)]
+		[InlineData(Magician, true)]
 		public void AMartialArtKeepsWhatIsNotDeleted(string fixture, bool deleteManeuver)
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
@@ -118,7 +118,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		[Theory]
 		[InlineData(TechnomancerInCreation)]
-		[InlineData(Fixtures.Technomancer)]
+		[InlineData(Technomancer)]
 		public void LosingResonanceTakesTheOptionBonusesAlong(string fixture)
 		{
 			string[] ids = null;
@@ -153,7 +153,7 @@ namespace Chummer.GoldenMaster.Tests
 					return new[] { character.MartialArts.Single().Name, advantage.InternalId };
 				case "Metamagic":
 					Metamagic metamagic = new Metamagic(character);
-					metamagic.Create(LearnedItems.Data("metamagic.xml", "/chummer/metamagics/metamagic", "Quickening"),
+					metamagic.Create(ProbeObjects.Data("metamagic.xml", "/chummer/metamagics/metamagic", "Quickening"),
 						character, Improvement.ImprovementSource.Metamagic);
 					character.InitiationEnabled = true;
 					character.InitiateGrade = Math.Max(1, character.InitiateGrade);

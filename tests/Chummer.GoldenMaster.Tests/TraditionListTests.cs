@@ -12,10 +12,10 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public sealed class TraditionListTests : IDisposable
 	{
-		private const string Creation = @"examples\Combat Mage.chum";
-		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
-		private const string StreamCreation = @"examples\Technomancer.chum";
-		private const string StreamCareer = @"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Bandril;
+		private const string StreamCreation = Fixtures.TechnomancerInCreation;
+		private const string StreamCareer = Fixtures.Technomancer;
 		private const string Tradition = "tradition";
 		private const string Stream = "stream";
 		private const string AllBooks = null;

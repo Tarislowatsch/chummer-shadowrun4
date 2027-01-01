@@ -630,14 +630,14 @@ namespace Chummer.GoldenMaster.Tests
 			internal Armor AddArmor(string name, string dataName)
 			{
 				Armor armor = new Armor(Character);
-				armor.Create(LearnedItems.Data("armor.xml", "/chummer/armors/armor", dataName), false, false);
+				armor.Create(ProbeObjects.Data("armor.xml", "/chummer/armors/armor", dataName), false, false);
 				return Add(name, armor, Character.Armor);
 			}
 
 			internal void AddMod(string name, string dataName, int rating, Armor armor, string extra = "")
 			{
 				ArmorMod mod = new ArmorMod(Character);
-				XmlNode data = LearnedItems.Data("armor.xml", "/chummer/mods/mod", dataName);
+				XmlNode data = ProbeObjects.Data("armor.xml", "/chummer/mods/mod", dataName);
 				mod.Create(data, rating, new List<Weapon>(), true);
 				mod.Extra = extra;
 				mod.Parent = armor;
@@ -655,7 +655,7 @@ namespace Chummer.GoldenMaster.Tests
 			internal Gear AddGear(string name, string dataName, int rating, List<Gear> holder, string extra = "", bool gives = true)
 			{
 				Gear gear = new Gear(Character);
-				XmlNode data = LearnedItems.Data("gear.xml", "/chummer/gears/gear", dataName);
+				XmlNode data = ProbeObjects.Data("gear.xml", "/chummer/gears/gear", dataName);
 				gear.Create(data, Character, rating, new List<Weapon>(), extra, false, false, false);
 				Add(name, gear, holder);
 				if (gives)
@@ -668,7 +668,7 @@ namespace Chummer.GoldenMaster.Tests
 				bool bioware = file == "bioware";
 				Improvement.ImprovementSource source = bioware ? Improvement.ImprovementSource.Bioware : Improvement.ImprovementSource.Cyberware;
 				Cyberware ware = new Cyberware(Character);
-				ware.Create(LearnedItems.Data(file + ".xml", "/chummer/" + file + "s/" + file, dataName), Character,
+				ware.Create(ProbeObjects.Data(file + ".xml", "/chummer/" + file + "s/" + file, dataName), Character,
 					(bioware ? GlobalOptions.BiowareGrades : GlobalOptions.CyberwareGrades).GetGrade("Standard"), source, rating, new List<Weapon>(),
 					true, false, choice);
 				return Add(name, ware, Character.Cyberware);
@@ -807,7 +807,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void Scope(Kit kit)
 		{
 			Weapon pistol = new Weapon(kit.Character);
-			pistol.Create(LearnedItems.Data("weapons.xml", "/chummer/weapons/weapon", "Colt America L36"));
+			pistol.Create(ProbeObjects.Data("weapons.xml", "/chummer/weapons/weapon", "Colt America L36"));
 			kit.Character.Weapons.Add(pistol);
 			WeaponAccessory scope = new WeaponAccessory(kit.Character) { Name = "scope", Avail = "0", Cost = "0", RC = "0", Parent = pistol };
 			pistol.WeaponAccessories.Add(scope);

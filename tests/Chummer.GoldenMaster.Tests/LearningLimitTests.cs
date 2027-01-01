@@ -4,7 +4,6 @@ using System.Windows.Forms;
 using Xunit;
 using static Chummer.GoldenMaster.Tests.Fixtures;
 using static Chummer.GoldenMaster.Tests.FormHost;
-using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
 using static Chummer.GoldenMaster.Tests.LearnedItems;
 using static Chummer.GoldenMaster.Tests.LearningForm;
 

@@ -7,7 +7,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class QualityBuyOffTests
 	{
-		private const string Fixture = @"examples\Combat Mage.chum";
+		private const string Fixture = Fixtures.MagicianInCreation;
 		private const string Removable = "Uneducated";
 
 		private sealed class Outcome
@@ -41,7 +41,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			BuyOff();
 
-			Assert.NotNull(LearnedItems.Data("qualities.xml", "/chummer/qualities/quality", Removable)["bonus"]["notoriety"]);
+			Assert.NotNull(ProbeObjects.Data("qualities.xml", "/chummer/qualities/quality", Removable)["bonus"]["notoriety"]);
 		}
 
 		private static Outcome BuyOff()

@@ -90,8 +90,7 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<name>Cache Test</name><id>cachetest</id></improvement></improvements></chummer>");
 			try
 			{
-				Assert.Null(XmlManager.Instance.Load("improvements.xml")
-					.SelectSingleNode("/chummer/improvements/improvement[name = \"Cache Test\"]"));
+				Assert.Null(ProbeObjects.Data("improvements.xml", "/chummer/improvements/improvement", "Cache Test"));
 			}
 			finally
 			{
@@ -239,7 +238,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static XmlNode Book(string name)
 		{
-			return XmlManager.Instance.Load("books.xml").SelectSingleNode("/chummer/books/book[name = \"" + name + "\"]");
+			return ProbeObjects.Data("books.xml", "/chummer/books/book", name);
 		}
 	}
 }

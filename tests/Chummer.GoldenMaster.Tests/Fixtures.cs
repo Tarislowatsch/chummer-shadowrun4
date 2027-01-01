@@ -22,6 +22,8 @@ namespace Chummer.GoldenMaster.Tests
 		internal const string MagicianWithStackedFocus = @"constructed\Thomas McAllister (stacked focus).chum";
 		internal const string MagicianInCreation = @"examples\Combat Mage.chum";
 		internal const string TechnomancerInCreation = @"examples\Technomancer.chum";
+		internal const string Bandril = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
+		internal const string TrollSamurai = @"The Way of the Samurai\Troll Samurai.chum";
 
 		// Relative paths keep test case names stable across machines.
 		public static IEnumerable<string> RelativePaths()
@@ -40,7 +42,7 @@ namespace Chummer.GoldenMaster.Tests
 		public static readonly string[] GermanSubset =
 		{
 			@"examples\Street Samurai.chum",
-			@"The Way of the Samurai\Troll Samurai.chum",
+			TrollSamurai,
 			@"examples\Gunslinger Adept.chum",
 			@"10 Mercs\Bravo Company\Mystic Adept Combat Medic.chum",
 		};

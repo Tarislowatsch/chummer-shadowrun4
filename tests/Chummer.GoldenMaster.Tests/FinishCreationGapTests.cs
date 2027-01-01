@@ -130,7 +130,7 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 		{
 			string expected = "";
 			string seen = "";
-			FormHost.Shared.OpenChecked(@"examples\Combat Mage.chum", (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.MagicianInCreation, (form, character) =>
 			{
 				int change = confirmed ? -20 : 0;
 				expected = (character.BuildPoints + change) + ", "
@@ -150,7 +150,7 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 		public void TheStatusBarShowsTheRestOnceThereIsABudget()
 		{
 			string seen = "";
-			FormHost.Shared.OpenChecked(@"examples\Combat Mage.chum", (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.MagicianInCreation, (form, character) =>
 			{
 				ToolStripItem rest = FormHost.ControlField<ToolStripItem>(form, "tssBPRemain");
 				seen = rest.Available + " ";
@@ -169,7 +169,7 @@ Karma: 2 Karma over allotted limit; You cannot gain more than 50 Karma from Enem
 		public void TheMenuKeepsWhetherTheRulesAreIgnored(bool ignored)
 		{
 			string seen = "";
-			FormHost.Shared.OpenChecked(@"examples\Combat Mage.chum", (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.MagicianInCreation, (form, character) =>
 			{
 				character.IgnoreRules = ignored;
 				FormHost.Click(form, "mnuSpecialBPAvailLimit_Click");

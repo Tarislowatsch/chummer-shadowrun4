@@ -450,7 +450,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Equal(expected, result.Output);
 			Assert.Contains("Delete it?", Assert.Single(result.DialogTexts));
-			Assert.Equal(LanguageManager.Instance.GetString("MessageTitle_Delete"), Assert.Single(result.DialogTitles));
+			Assert.Equal(FormHost.Title("MessageTitle_Delete"), Assert.Single(result.DialogTitles));
 		}
 
 		[Fact]
