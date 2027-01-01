@@ -114,14 +114,14 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			Assert.Equal((answer != null || forced == "" ? "" : "hidden ") + "frmSelectWeaponCategory '"
-				+ LanguageManager.Instance.GetString("String_SelectWeaponCategoryAmmo") + "' -> " + expected, outcome);
+				+ FormHost.Title("String_SelectWeaponCategoryAmmo") + "' -> " + expected, outcome);
 		}
 
 		// A grenade is a weapon of the category Gear, which the window does not offer.
 		[Fact]
 		public void AmmunitionForAGrenadeAsksForTheCategory()
 		{
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				FormHost.Click(form, "cmdAddGear_Click");
 				KarmaPurchaseTests.OpenAndPick(form, "treWeapons", character.Weapons.Last().InternalId);
@@ -133,7 +133,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal("Heavy Pistols", character.Gear.Single(gear => gear.Name == "Ammo: Regular Ammo").Extra);
 			}, dialog => FormHost.Confirm<frmSelectGear>(dialog, () =>
 			{
-				bool armed = KarmaUndoTests.Of(dialog.Owner).Weapons.Any(weapon => weapon.Name == "Grenade: Fragmentation");
+				bool armed = FormHost.CharacterOf(dialog.Owner).Weapons.Any(weapon => weapon.Name == "Grenade: Fragmentation");
 				EquipmentForm.Pick(dialog, "lstGear", "Ammunition", armed ? "Ammo: Regular Ammo" : "Grenade: Fragmentation", 0, false);
 			}) || FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => ChooseCategory(dialog, "Heavy Pistols")),
 			character => character.Nuyen = 10000);

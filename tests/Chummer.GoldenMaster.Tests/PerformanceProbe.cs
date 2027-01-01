@@ -68,7 +68,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void TheReportCoversEachPart()
 		{
-			string[] fixtures = { @"examples\Street Samurai.chum", @"examples\Combat Mage.chum" };
+			string[] fixtures = { @"examples\Street Samurai.chum", Fixtures.MagicianInCreation };
 			string[] forms = { FormFixtures.Last() };
 
 			string[] report = new Worker().Report("en-us", fixtures, forms);

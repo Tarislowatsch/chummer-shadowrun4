@@ -11,8 +11,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class ImplantAdditionTests
 	{
-		private const string Creation = DeleteButtonTests.MagicianInCreation;
-		private const string Career = KarmaRaiseTests.Magician;
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Magician;
 		private const string AddCyberware = "cmdAddCyberware_Click";
 		private const string AddBioware = "cmdAddBioware_Click";
 		private const string AddPlugin = "tsCyberwareAddAsPlugin_Click";
@@ -507,7 +507,7 @@ namespace Chummer.GoldenMaster.Tests
 			addition.Tree = addition.Handler == AddToVehicle ? "treVehicles" : "treCyberware";
 			return AdditionProbe.Add(fixture, addition,
 				(dialog, button) => EquipmentForm.PickCyberware(dialog, addition.Category, addition.Item, addition.Free, button, () => Refine(dialog, addition)),
-				dialog => !addition.CancelsChoice && KarmaUndoTests.EnterText(dialog),
+				dialog => !addition.CancelsChoice && FormHost.EnterText(dialog),
 				character =>
 				{
 					character.Options.EnforceCapacity = true;
@@ -558,7 +558,7 @@ namespace Chummer.GoldenMaster.Tests
 			Implant(form, character, "Eyeware", "Cybereyes Basic System", grade);
 			string holder = character.Cyberware.Last().InternalId;
 			Implant(form, character, "Bodyware", "Bone Lacing (Aluminum)", another);
-			KarmaUndoTests.Pick(form, "treCyberware", holder);
+			FormHost.Pick(form, "treCyberware", holder);
 		}
 
 		// - the grade comes from the holder, for a vehicle it is always Standard

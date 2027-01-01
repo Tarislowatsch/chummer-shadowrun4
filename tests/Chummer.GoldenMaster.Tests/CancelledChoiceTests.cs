@@ -13,8 +13,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class CancelledChoiceTests
 	{
-		private const string Creation = @"examples\Combat Mage.chum";
-		private const string Career = @"Horizon Adventures\Fistful of Credsticks\Bandril.chum";
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Bandril;
 		private const string KitCategory = "Gear Kits";
 		private const string KitOfEveryKind = "Probe Kit";
 
@@ -28,7 +28,6 @@ namespace Chummer.GoldenMaster.Tests
 			Character character = new Character();
 			FormHost.Result result = MetatypeForm.Choose(character, file, category, metatype, metavariant);
 
-			Assert.Null(result.Error);
 			Assert.NotEmpty(result.DialogTexts);
 			string[] names = character.Qualities.Select(quality => quality.Name)
 				.Concat(character.CritterPowers.Select(power => power.Name)).ToArray();
@@ -87,7 +86,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			AddCancelled(Career, 1, form =>
 			{
-				KarmaUndoTests.UndoExpense(form, Expenses.Book(KarmaUndoTests.Of(form), ExpenseType.Karma, 0, "",
+				Expenses.UndoExpense(form, Expenses.Book(FormHost.CharacterOf(form), ExpenseType.Karma, 0, "",
 					DateTime.Now, Expenses.Undo(KarmaExpenseType.RemoveQuality, "Allergy (Uncommon, Mild)")));
 			}, dialog => false, new[] { FormHost.IDYES });
 		}
@@ -123,8 +122,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					character = Fixtures.LoadFile(path, new RecordingMugshotStore());
 					return null;
-				});
-				Assert.Null(result.Error);
+				}).Checked();
 				Assert.Equal(5, result.DialogTexts.Length);
 				Assert.Equal(5, character.Qualities.Count);
 				AssertEveryIdIsItsOwn(character);
@@ -152,7 +150,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		// Older versions saved the empty id after a cancelled choice.
 		[Theory]
-		[InlineData(@"examples\Combat Mage.chum")]
+		[InlineData(Fixtures.MagicianInCreation)]
 		[InlineData(@"examples\Drone Rigger.chum")]
 		[InlineData(@"constructed\Technomancer (complex form option).chum")]
 		[InlineData(@"10 Mercs\New Assets\Azadeh.chum")]

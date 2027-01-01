@@ -256,9 +256,7 @@ namespace Chummer.GoldenMaster.Tests
 						after(control);
 					}
 					return null;
-				});
-
-				Assert.Null(result.Error);
+				}).Checked();
 				return spirit.Name;
 			}
 		}
@@ -290,7 +288,7 @@ namespace Chummer.GoldenMaster.Tests
 			spirit.EntityType = type;
 			spirit.Name = name;
 			string[] offered = null;
-			FormHost.Result result = new FormHost(Timeout).Run("spirit list " + name, run =>
+			new FormHost(Timeout).Run("spirit list " + name, run =>
 			{
 				using (Form form = new FormHost.QuietForm())
 				using (SpiritControl control = new SpiritControl())
@@ -304,9 +302,8 @@ namespace Chummer.GoldenMaster.Tests
 					offered = FormHost.ListItems(NameBox(control)).Select(item => item.Value).ToArray();
 				}
 				return null;
-			});
+			}).Checked();
 
-			Assert.Null(result.Error);
 			kept = spirit.Name;
 			return offered;
 		}

@@ -59,7 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static string Hacked
 		{
-			get { return KarmaRaiseTests.Title("Label_SelectGear_Hacked"); }
+			get { return FormHost.Title("Label_SelectGear_Hacked"); }
 		}
 
 		private static Gear NewGear(string cost, string cost3, string cost6, string cost10,

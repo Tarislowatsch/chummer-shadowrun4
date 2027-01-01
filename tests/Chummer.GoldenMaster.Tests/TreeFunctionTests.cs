@@ -450,7 +450,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Equal(expected, result.Output);
 			Assert.Contains("Delete it?", Assert.Single(result.DialogTexts));
-			Assert.Equal(LanguageManager.Instance.GetString("MessageTitle_Delete"), Assert.Single(result.DialogTitles));
+			Assert.Equal(FormHost.Title("MessageTitle_Delete"), Assert.Single(result.DialogTitles));
 		}
 
 		[Fact]
@@ -466,13 +466,11 @@ namespace Chummer.GoldenMaster.Tests
 
 		private FormHost.Result Ask(int button)
 		{
-			FormHost.Result result = FormHost.Shared.Run("confirm delete", run =>
+			return FormHost.Shared.Run("confirm delete", run =>
 			{
 				run.Buttons = new[] { button };
 				return _functions.ConfirmDelete("Delete it?").ToString();
-			});
-			Assert.Null(result.Error);
-			return result;
+			}).Checked();
 		}
 
 		private string StillRed(TreeView tree, TreeNode highlighted)

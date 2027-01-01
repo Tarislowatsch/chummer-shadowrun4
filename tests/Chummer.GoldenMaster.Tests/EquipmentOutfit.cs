@@ -250,7 +250,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal void PickAndClick(Form form, string item, string handler)
 		{
-			KarmaUndoTests.Pick(form, TreeOf(item), Ids[item]);
+			FormHost.Pick(form, TreeOf(item), Ids[item]);
 			// Picking some items already counts as a change.
 			FormHost.SetClean(form);
 			FormHost.Click(form, handler);

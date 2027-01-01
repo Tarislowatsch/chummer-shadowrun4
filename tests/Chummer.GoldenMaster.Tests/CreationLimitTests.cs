@@ -131,7 +131,7 @@ RES 3 = 3", steps =>
 				steps.Set("RES", 2);
 				steps.Character.Options.SpecialAttributeKarmaLimit = true;
 				steps.Set("RES", 3);
-			}, fixture: DeleteButtonTests.TechnomancerInCreation);
+			}, fixture: Fixtures.TechnomancerInCreation);
 		}
 
 		[Fact]
@@ -310,7 +310,7 @@ Aikido 1 = 1", steps =>
 		[Fact]
 		public void OpeningChangesNothingAboveTheLimits()
 		{
-			FormHost.Shared.OpenChecked(DeleteButtonTests.MagicianInCreation, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.MagicianInCreation, (form, character) =>
 				Assert.Equal(new[] { 6, 6 }, new[] { character.BOD.Value, character.AGI.Value }), loaded: character =>
 				{
 					WithEqualAttributes(character);
@@ -346,8 +346,8 @@ Aikido 1 = 1", steps =>
 			character.MartialArts.Add(new MartialArt(character));
 			MartialArt art = new MartialArt(character) { Rating = before };
 			character.MartialArts.Add(art);
-			KarmaUndoTests.SetAdvantages(character, art, advantages);
-			KarmaUndoTests.SetManeuvers(character, maneuvers);
+			LearnedItems.SetAdvantages(character, art, advantages);
+			LearnedItems.SetManeuvers(character, maneuvers);
 
 			CreationLimit limit = new CreationLimits(character).AssignRating(art, wanted);
 
@@ -365,7 +365,7 @@ Aikido 1 = 1", steps =>
 			Character character = new Character { BuildMethod = BP };
 			MartialArt art = new MartialArt(character) { Rating = rating };
 			character.MartialArts.AddRange(new[] { new MartialArt(character) { Rating = 2 }, art });
-			KarmaUndoTests.SetManeuvers(character, maneuvers);
+			LearnedItems.SetManeuvers(character, maneuvers);
 
 			Assert.Equal(expected, new CreationLimits(character).ForLosingMartialArt(art).ToString());
 		}
@@ -373,7 +373,7 @@ Aikido 1 = 1", steps =>
 		[Fact]
 		public void ResonanceBoundsTheSelectedComplexForm()
 		{
-			FormHost.Shared.OpenChecked(DeleteButtonTests.TechnomancerInCreation, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.TechnomancerInCreation, (form, character) =>
 			{
 				TreeView tree = FormHost.ControlField<TreeView>(form, "treComplexForms");
 				tree.SelectedNode = tree.Nodes.Cast<TreeNode>().First(node => node.Nodes.Count > 0).Nodes[0];
@@ -530,7 +530,7 @@ grade 2, 3 free, 0 paid
 	You may only have a number of Metamagics equal to your MAG + Initiate Grade.
 grade 2, 4 free, 0 paid
 	You may only have a number of Metamagics equal to your MAG + Initiate Grade.
-grade 2, 4 free, 0 paid", DeleteButtonTests.MagicianInCreation);
+grade 2, 4 free, 0 paid", Fixtures.MagicianInCreation);
 		}
 
 		[Fact]
@@ -561,7 +561,7 @@ grade 2, 3 free, 0 paid
 	You may only have a number of Echoes equal to your RES + Submersion Grade.
 grade 2, 4 free, 0 paid
 	You may only have a number of Echoes equal to your RES + Submersion Grade.
-grade 2, 4 free, 0 paid", DeleteButtonTests.TechnomancerInCreation);
+grade 2, 4 free, 0 paid", Fixtures.TechnomancerInCreation);
 		}
 
 		private static void AssertAddingAMetamagic(string expected, string fixture)
@@ -596,7 +596,7 @@ raised = 2
 	Your Initiate Grade cannot exceed your MAG Attribute.
 raised = 2
 	Your Initiate Grade cannot exceed your MAG Attribute.
-raised = 2", DeleteButtonTests.MagicianInCreation);
+raised = 2", Fixtures.MagicianInCreation);
 		}
 
 		[Fact]
@@ -610,7 +610,7 @@ raised = 2
 	Your Submersion Grade cannot exceed your RES Attribute.
 raised = 2
 	Your Submersion Grade cannot exceed your RES Attribute.
-raised = 2", DeleteButtonTests.TechnomancerInCreation);
+raised = 2", Fixtures.TechnomancerInCreation);
 		}
 
 		private static void AssertRaisingTheGrade(string expected, string fixture)
@@ -695,9 +695,9 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 				foreach (string[] art in arts.Select(text => text.Split(' ', '/')))
 				{
 					MartialArt added = new MartialArt(Character);
-					added.Create(KarmaUndoTests.Data("martialarts.xml", "/chummer/martialarts/martialart", art[0]), Character);
+					added.Create(ProbeObjects.Data("martialarts.xml", "/chummer/martialarts/martialart", art[0]), Character);
 					added.Rating = int.Parse(art[1]);
-					KarmaUndoTests.SetAdvantages(Character, added, int.Parse(art[2]));
+					LearnedItems.SetAdvantages(Character, added, int.Parse(art[2]));
 					Character.MartialArts.Add(added);
 					new FormFunctions(Character).CreateMartialArtTreeNode(added, Tree, null);
 				}
@@ -707,7 +707,7 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 
 			public void Maneuvers(int count)
 			{
-				KarmaUndoTests.SetManeuvers(Character, count);
+				LearnedItems.SetManeuvers(Character, count);
 				Tree.Nodes[1].Nodes.Clear();
 				for (int i = 0; i < count; i++)
 					Tree.Nodes[1].Nodes.Add("maneuver");
@@ -754,7 +754,7 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 			public void Raise()
 			{
 				FormHost.Click(form, "cmdImproveInitiation_Click");
-				Assert.Equal(GradeLabel.Text, KarmaUndoTests.Grade(Character).ToString());
+				Assert.Equal(GradeLabel.Text, GradeBonuses.Grade(Character).ToString());
 				Say("raised = " + GradeLabel.Text);
 			}
 
@@ -777,7 +777,7 @@ raised = 2", DeleteButtonTests.TechnomancerInCreation);
 		}
 
 		private static void AssertSteps(string expected, Action<Steps> run, Func<string, string> rename = null,
-			string fixture = DeleteButtonTests.MagicianInCreation, int[] buttons = null)
+			string fixture = Fixtures.MagicianInCreation, int[] buttons = null)
 		{
 			List<string> dialogs = new List<string>();
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) => run(new Steps(form, character)),

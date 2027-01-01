@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -9,22 +10,19 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class DeleteButtonTests
 	{
-		internal const string MagicianInCreation = @"examples\Combat Mage.chum";
-		internal const string TechnomancerInCreation = @"examples\Technomancer.chum";
-
 		// - no spell in the data has a bonus: every item gets a marker instead
 		// - a complex form takes its option along
 		[Theory]
 		[InlineData(MagicianInCreation, "Spell")]
-		[InlineData(KarmaRaiseTests.Magician, "Spell")]
+		[InlineData(Magician, "Spell")]
 		[InlineData(MagicianInCreation, "MartialArt")]
-		[InlineData(KarmaRaiseTests.Magician, "MartialArt")]
+		[InlineData(Magician, "MartialArt")]
 		[InlineData(MagicianInCreation, "Metamagic")]
-		[InlineData(KarmaRaiseTests.Magician, "Metamagic")]
+		[InlineData(Magician, "Metamagic")]
 		[InlineData(TechnomancerInCreation, "ComplexForm")]
-		[InlineData(KarmaRaiseTests.Technomancer, "ComplexForm")]
+		[InlineData(Technomancer, "ComplexForm")]
 		[InlineData(TechnomancerInCreation, "ComplexFormOption")]
-		[InlineData(KarmaRaiseTests.Technomancer, "ComplexFormOption")]
+		[InlineData(Technomancer, "ComplexFormOption")]
 		public void ADeletedItemTakesItsBonusAlong(string fixture, string kind)
 		{
 			string id = null;
@@ -32,7 +30,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				string tree = kind == "ComplexFormOption" ? "treComplexForms" : "tre" + kind + (kind == "Metamagic" ? "" : "s");
-				KarmaUndoTests.Pick(form, tree, id);
+				FormHost.Pick(form, tree, id);
 				string[] others = Except(character, id, option);
 				Assert.Contains(character.Improvements, entry => IsOf(entry, id, option));
 
@@ -40,7 +38,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.DoesNotContain(FormHost.Nodes(FormHost.ControlField<TreeView>(form, tree).Nodes),
 					node => Convert.ToString(node.Tag) == id);
-				Assert.Equal(others, KarmaUndoTests.Improvements(character));
+				Assert.Equal(others, ProbeObjects.ImprovementLines(character));
 				Assert.Equal(kind == "ComplexFormOption" ? 1 : 0, Count(character, kind));
 			}, dialog => false, character =>
 			{
@@ -59,16 +57,16 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(MagicianInCreation, 3, 1, false, true)]
 		[InlineData(MagicianInCreation, 3, 4, false, true)]
 		[InlineData(MagicianInCreation, 3, 4, true, false)]
-		[InlineData(KarmaRaiseTests.Magician, 1, 1, false, true)]
-		[InlineData(KarmaRaiseTests.Magician, 1, 1, true, true)]
-		[InlineData(KarmaRaiseTests.Magician, 3, 0, false, false)]
-		[InlineData(KarmaRaiseTests.Magician, 3, 1, false, true)]
-		[InlineData(KarmaRaiseTests.Magician, 3, 4, false, true)]
+		[InlineData(Magician, 1, 1, false, true)]
+		[InlineData(Magician, 1, 1, true, true)]
+		[InlineData(Magician, 3, 0, false, false)]
+		[InlineData(Magician, 3, 1, false, true)]
+		[InlineData(Magician, 3, 4, false, true)]
 		public void AMartialArtStaysWhileItsManeuversNeedIt(string fixture, int rating, int maneuvers, bool ignoreRules, bool stays)
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
-				KarmaUndoTests.Pick(form, "treMartialArts", character.MartialArts.Single().Name);
+				FormHost.Pick(form, "treMartialArts", character.MartialArts.Single().Name);
 				FormHost.SetClean(form);
 
 				FormHost.Click(form, "cmdDeleteMartialArt_Click");
@@ -79,15 +77,15 @@ namespace Chummer.GoldenMaster.Tests
 			}, dialog => false, character =>
 			{
 				character.IgnoreRules = ignoreRules;
-				KarmaUndoTests.AddMartialArtWithManeuvers(character, rating, maneuvers);
+				LearnedItems.AddMartialArtWithManeuvers(character, rating, maneuvers);
 			}, new[] { FormHost.IDYES, FormHost.IDOK });
 		}
 
 		[Theory]
 		[InlineData(MagicianInCreation, false)]
 		[InlineData(MagicianInCreation, true)]
-		[InlineData(KarmaRaiseTests.Magician, false)]
-		[InlineData(KarmaRaiseTests.Magician, true)]
+		[InlineData(Magician, false)]
+		[InlineData(Magician, true)]
 		public void AMartialArtKeepsWhatIsNotDeleted(string fixture, bool deleteManeuver)
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
@@ -96,7 +94,7 @@ namespace Chummer.GoldenMaster.Tests
 				string deleted = deleteManeuver ? character.MartialArtManeuvers[0].InternalId : art.Advantages[0].InternalId;
 				string[] kept = character.MartialArtManeuvers.Select(maneuver => maneuver.InternalId)
 					.Concat(art.Advantages.Select(advantage => advantage.InternalId)).Where(id => id != deleted).ToArray();
-				KarmaUndoTests.Pick(form, "treMartialArts", deleted);
+				FormHost.Pick(form, "treMartialArts", deleted);
 				FormHost.SetClean(form);
 
 				FormHost.Click(form, "cmdDeleteMartialArt_Click");
@@ -114,13 +112,13 @@ namespace Chummer.GoldenMaster.Tests
 				MartialArt art = character.MartialArts.Single();
 				art.Rating = 2;
 				art.Advantages.Add(new MartialArtAdvantage(character));
-				KarmaUndoTests.SetManeuvers(character, 2);
+				LearnedItems.SetManeuvers(character, 2);
 			}, new[] { FormHost.IDYES });
 		}
 
 		[Theory]
 		[InlineData(TechnomancerInCreation)]
-		[InlineData(KarmaRaiseTests.Technomancer)]
+		[InlineData(Technomancer)]
 		public void LosingResonanceTakesTheOptionBonusesAlong(string fixture)
 		{
 			string[] ids = null;
@@ -146,16 +144,16 @@ namespace Chummer.GoldenMaster.Tests
 			switch (kind)
 			{
 				case "Spell":
-					return Mark(character, Improvement.ImprovementSource.Spell, KarmaUndoTests.AddSpell(character).InternalId);
+					return Mark(character, Improvement.ImprovementSource.Spell, LearnedItems.AddSpell(character).InternalId);
 				case "MartialArt":
-					KarmaUndoTests.AddMartialArtWithManeuvers(character, 1, 0);
+					LearnedItems.AddMartialArtWithManeuvers(character, 1, 0);
 					MartialArtAdvantage advantage = new MartialArtAdvantage(character);
 					character.MartialArts.Single().Advantages.Add(advantage);
 					Mark(character, Improvement.ImprovementSource.MartialArtAdvantage, advantage.InternalId);
 					return new[] { character.MartialArts.Single().Name, advantage.InternalId };
 				case "Metamagic":
 					Metamagic metamagic = new Metamagic(character);
-					metamagic.Create(KarmaUndoTests.Data("metamagic.xml", "/chummer/metamagics/metamagic", "Quickening"),
+					metamagic.Create(ProbeObjects.Data("metamagic.xml", "/chummer/metamagics/metamagic", "Quickening"),
 						character, Improvement.ImprovementSource.Metamagic);
 					character.InitiationEnabled = true;
 					character.InitiateGrade = Math.Max(1, character.InitiateGrade);
@@ -163,7 +161,7 @@ namespace Chummer.GoldenMaster.Tests
 					character.Metamagics.Add(metamagic);
 					return Mark(character, Improvement.ImprovementSource.Metamagic, metamagic.InternalId);
 				default:
-					KarmaUndoTests.AddComplexForm(character, true);
+					LearnedItems.AddComplexForm(character, true);
 					TechProgram program = character.TechPrograms.Single();
 					string option = program.Options.Single().InternalId;
 					Mark(character, Improvement.ImprovementSource.ComplexForm, option);
@@ -189,7 +187,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static string[] Except(Character character, params string[] ids)
 		{
-			return KarmaUndoTests.Improvements(character)
+			return ProbeObjects.ImprovementLines(character)
 				.Where(line => !ids.Any(id => line.Contains("|" + id + "|"))).ToArray();
 		}
 

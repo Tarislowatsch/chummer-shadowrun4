@@ -102,7 +102,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Dictionary<string, string> actual = new Dictionary<string, string>();
 			Dictionary<string, Weapon> weapons = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				foreach (string kind in Weapons.Keys)
@@ -148,7 +148,7 @@ namespace Chummer.GoldenMaster.Tests
 			Weapon carried = null;
 			Weapon mounted = null;
 			Gear stowed = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				Dictionary<string, string> nodes = new Dictionary<string, string>
@@ -163,7 +163,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					string place = node.Key == "mod" ? WeaponRack.Carried : WeaponRack.Mounted;
 					WeaponRack.Select(form, place, node.Key == "mod" ? carried : mounted);
-					KarmaUndoTests.Pick(form, WeaponRack.InVehicle(place) ? "treVehicles" : "treWeapons", node.Value);
+					FormHost.Pick(form, WeaponRack.InVehicle(place) ? "treVehicles" : "treWeapons", node.Value);
 					actual.Add(node.Key, Offered(form, place));
 				}
 			}, null, character =>
@@ -186,7 +186,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AnAddedUnderbarrelWeaponCanBeFired(string ammo, string halved)
 		{
 			Weapon weapon = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				WeaponRack.Select(form, WeaponRack.Under, weapon);
@@ -206,7 +206,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Dictionary<string, Weapon> weapons = null;
 			List<string> switched = new List<string>();
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				foreach (string place in WeaponRack.Places)
@@ -247,7 +247,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Dictionary<string, Weapon> weapons = null;
 			string outcome = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				outcome = WeaponRack.PerPlace(WeaponRack.Places, place =>
@@ -279,7 +279,7 @@ namespace Chummer.GoldenMaster.Tests
 			Dictionary<string, Weapon> weapons = null;
 			string[] modes = { "SA/BF/FA", "BF", "FA" };
 			string[] outcomes = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				outcomes = modes.Select(mode => mode + " | " + WeaponRack.PerPlace(WeaponRack.Places, place =>
@@ -312,7 +312,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AmmunitionIsBoughtForTheSelectedWeapon(string place)
 		{
 			Weapon weapon = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				WeaponRack.Select(form, place, weapon);

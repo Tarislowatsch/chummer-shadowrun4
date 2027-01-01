@@ -154,9 +154,9 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
 				if (selected)
-					KarmaUndoTests.Pick(form, "treLifestyles", lifestyles[1].InternalId);
+					FormHost.Pick(form, "treLifestyles", lifestyles[1].InternalId);
 
-				KarmaUndoTests.UndoExpense(form, entry);
+				Expenses.UndoExpense(form, entry);
 
 				Assert.Equal(new[] { 5, 4, 5 }, lifestyles.Select(lifestyle => lifestyle.Months));
 				Assert.Equal(selected ? "4" : "", FormHost.ControlField<Label>(form, "lblLifestyleMonths").Text);
@@ -183,7 +183,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				string[] items = Owned(character).Select(item => item.InternalId).ToArray();
 
-				KarmaUndoTests.UndoExpense(form, entry);
+				Expenses.UndoExpense(form, entry);
 
 				Assert.Equal(nuyen - amount, character.Nuyen);
 				Assert.DoesNotContain(entry, character.ExpenseEntries);
@@ -207,7 +207,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				FormHost.SetClean(form);
 
-				KarmaUndoTests.UndoExpense(form, entry);
+				Expenses.UndoExpense(form, entry);
 
 				Assert.Equal(nuyen, character.Nuyen);
 				Assert.Contains(entry, character.ExpenseEntries);
@@ -221,7 +221,7 @@ namespace Chummer.GoldenMaster.Tests
 					entry.Undo = null;
 				nuyen = character.Nuyen;
 			}, new[] { FormHost.IDNO, FormHost.IDOK, FormHost.IDCANCEL });
-			Assert.Contains(KarmaRaiseTests.Title(message), Assert.Single(result.DialogTexts));
+			Assert.Contains(FormHost.Title(message), Assert.Single(result.DialogTexts));
 		}
 
 		// Three in the stack, one of them bought last.
@@ -389,7 +389,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				before(form);
 
-				KarmaUndoTests.UndoExpense(form, entry);
+				Expenses.UndoExpense(form, entry);
 
 				Assert.DoesNotContain(entry, character.ExpenseEntries);
 				Assert.Equal(nuyen + Price, character.Nuyen);
@@ -403,7 +403,7 @@ namespace Chummer.GoldenMaster.Tests
 				entry = Book(character, type, bought.InternalId);
 				nuyen = character.Nuyen;
 			}, new[] { FormHost.IDYES });
-			Assert.Contains(KarmaRaiseTests.Title("Message_UndoExpense"), Assert.Single(result.DialogTexts));
+			Assert.Contains(FormHost.Title("Message_UndoExpense"), Assert.Single(result.DialogTexts));
 		}
 
 		internal static ExpenseLogEntry Book(Character character, string type, string id, int amount = -Price)

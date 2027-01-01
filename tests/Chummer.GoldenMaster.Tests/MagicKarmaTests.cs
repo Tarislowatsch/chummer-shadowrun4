@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
+using static Chummer.GoldenMaster.Tests.FormHost;
 using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
 
 namespace Chummer.GoldenMaster.Tests
@@ -45,7 +47,7 @@ namespace Chummer.GoldenMaster.Tests
 					FormHost.Click(form, "cmdImproveInitiation_Click");
 				}, character =>
 				{
-					Assert.Equal(grade + 1, KarmaUndoTests.Grade(character));
+					Assert.Equal(grade + 1, GradeBonuses.Grade(character));
 					InitiationGrade added = character.InitiationGrades.Last();
 					Assert.Equal((grade + 1, group, ordeal, fixture == Technomancer),
 						(added.Grade, added.Group, added.Ordeal, added.Technomancer));
@@ -53,7 +55,7 @@ namespace Chummer.GoldenMaster.Tests
 					Assert.Equal(Text("Tip_Improve" + kind, grade + 2, nextPrice), KarmaTooltipTests.Tooltip(form, "cmdImproveInitiation"));
 				}, character =>
 				{
-					Assert.Equal(grade, KarmaUndoTests.Grade(character));
+					Assert.Equal(grade, GradeBonuses.Grade(character));
 					Assert.Equal(Text("Tip_Improve" + kind, grade + 1, price), KarmaTooltipTests.Tooltip(form, "cmdImproveInitiation"));
 				},
 				KarmaExpenseType.ImproveInitiateGrade, character => character.InitiationGrades.Last().InternalId);
@@ -71,12 +73,12 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				FormHost.Click(form, "cmdImproveInitiation_Click");
-				Assert.Equal(2, KarmaUndoTests.Grade(character));
+				Assert.Equal(2, GradeBonuses.Grade(character));
 				int karma = character.Karma;
 
 				FormHost.Click(form, "cmdImproveInitiation_Click");
 
-				Assert.Equal(2, KarmaUndoTests.Grade(character));
+				Assert.Equal(2, GradeBonuses.Grade(character));
 				Assert.Equal(karma, character.Karma);
 			}, dialog => false, character =>
 			{
@@ -152,7 +154,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "cmdAddMetamagic_Click");
 				Assert.True(character.Metamagics.Last().PaidWithKarma);
 				FormHost.Click(form, "cmdImproveInitiation_Click");
-				Assert.Equal(2, KarmaUndoTests.Grade(character));
+				Assert.Equal(2, GradeBonuses.Grade(character));
 				int karma = character.Karma;
 				name = next;
 
@@ -219,7 +221,7 @@ namespace Chummer.GoldenMaster.Tests
 				Bind(Magician, outcome, 3 * PowerFocusRate, () => "Power Focus", character =>
 				{
 					ClearFoci(character);
-					focus = KarmaUndoTests.AddFocus(character, 3);
+					focus = LearnedItems.AddFocus(character, 3);
 				}, () => focus.InternalId, () => focus.Bonded);
 			}
 		}
@@ -231,7 +233,7 @@ namespace Chummer.GoldenMaster.Tests
 			foreach (Outcome outcome in Enum.GetValues(typeof(Outcome)))
 			{
 				StackedFocus stack = null;
-				Bind(KarmaUndoTests.Stacked, outcome, 5 * SustainingFocusRate, () => Title("String_StackedFocus") + " " + stack.Name,
+				Bind(Fixtures.MagicianWithStackedFocus, outcome, 5 * SustainingFocusRate, () => Title("String_StackedFocus") + " " + stack.Name,
 					character => stack = character.StackedFoci.Single(), () => stack.InternalId, () => stack.Bonded);
 			}
 		}
@@ -249,7 +251,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void MagLimitsTheBondedFoci(int[] forces, int stackAt, string refusal)
 		{
 			List<string> ids = null;
-			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaUndoTests.Stacked, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixtures.MagicianWithStackedFocus, (form, character) =>
 			{
 				foreach (string id in ids)
 					FocusNode(form, id).Checked = true;
@@ -262,7 +264,7 @@ namespace Chummer.GoldenMaster.Tests
 				ClearFoci(character);
 				character.Options.ConfirmKarmaExpense = false;
 				character.Karma = 1000;
-				ids = forces.Select(force => KarmaUndoTests.AddFocus(character, force).InternalId).ToList();
+				ids = forces.Select(force => LearnedItems.AddFocus(character, force).InternalId).ToList();
 				if (stackAt >= 0)
 					ids.Insert(stackAt, character.StackedFoci.Single().InternalId);
 			});
@@ -296,9 +298,9 @@ namespace Chummer.GoldenMaster.Tests
 				ClearFoci(character);
 				character.Options.ConfirmKarmaExpense = false;
 				character.Karma = 1000;
-				bonded = KarmaUndoTests.AddFocus(character);
-				unbonded = KarmaUndoTests.AddFocus(character);
-				next = KarmaUndoTests.AddFocus(character);
+				bonded = LearnedItems.AddFocus(character);
+				unbonded = LearnedItems.AddFocus(character);
+				next = LearnedItems.AddFocus(character);
 			}, new[] { FormHost.IDYES });
 		}
 
@@ -427,7 +429,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static bool Learn(Form dialog, string name)
 		{
-			return KarmaUndoTests.Pick<frmSelectMetamagic>(dialog, "lstMetamagic", name);
+			return FormHost.Pick<frmSelectMetamagic>(dialog, "lstMetamagic", name);
 		}
 
 		private static void SetGroupRates(Character character)
@@ -451,7 +453,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static TreeNode FocusNode(Form form, string id)
 		{
-			return KarmaUndoTests.Node(form, "treFoci", id);
+			return FormHost.Node(form, "treFoci", id);
 		}
 	}
 }

@@ -98,7 +98,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(false, false, null)]
 		public void OnlyAnAdeptPrintsPowerPoints(bool adept, bool magician, string expected)
 		{
-			Character character = Fixtures.Load(@"examples\Combat Mage.chum", new RecordingMugshotStore());
+			Character character = Fixtures.Load(Fixtures.MagicianInCreation, new RecordingMugshotStore());
 			character.AdeptEnabled = adept;
 			character.MagicianEnabled = magician;
 			character.MAGAdept = 2;
@@ -185,7 +185,7 @@ namespace Chummer.GoldenMaster.Tests
 		// The child implant costs 1 and must not count.
 		private static Character Implanted(string cyberware, string bioware)
 		{
-			Character character = Fixtures.Load(@"examples\Combat Mage.chum", new RecordingMugshotStore());
+			Character character = Fixtures.Load(Fixtures.MagicianInCreation, new RecordingMugshotStore());
 			character.Cyberware.Clear();
 			character.Improvements.Clear();
 			character.Cyberware.Add(Implant(character, "Cyberware", "Bodyware", cyberware));

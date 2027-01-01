@@ -52,8 +52,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Character scratch = new Character();
 			Cyberware ware = new Cyberware(scratch);
-			XmlNode node = XmlManager.Instance.Load("cyberware.xml")
-				.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"Boosted Reflexes\"]");
+			XmlNode node = ProbeObjects.Data("cyberware.xml", "/chummer/cyberwares/cyberware", "Boosted Reflexes");
 			ware.Create(node, scratch, GlobalOptions.CyberwareGrades.GetGrade("Standard"),
 				Improvement.ImprovementSource.Cyberware, 2,
 				new List<Weapon>());

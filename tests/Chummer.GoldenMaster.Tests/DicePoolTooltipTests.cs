@@ -68,7 +68,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("Aztechnology F3a", "Exotic Ranged Weapon, ")]
 		public void AWeaponPrintsItsSkill(string name, string expected)
 		{
-			XmlNode node = XmlManager.Instance.Load("weapons.xml").SelectSingleNode("/chummer/weapons/weapon[name = \"" + name + "\"]");
+			XmlNode node = ProbeObjects.Data("weapons.xml", "/chummer/weapons/weapon", name);
 			Weapon weapon = ProbeObjects.NewWeapon(new Character(), node);
 
 			XmlNode print = ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement;
@@ -126,7 +126,7 @@ namespace Chummer.GoldenMaster.Tests
 				XmlNodeList skills = XmlManager.Instance.Load("skills.xml").SelectNodes("/chummer/skills/skill");
 				HashSet<string> exotic = new HashSet<string>(skills.Cast<XmlNode>().Where(skill => skill["exotic"] != null)
 					.Select(skill => skill["name"].InnerText), StringComparer.Ordinal);
-				XmlNode ammoBonus = XmlManager.Instance.Load("gear.xml").SelectSingleNode("/chummer/gears/gear[name = \"Ammo: Deathdealer\"]/weaponbonus");
+				XmlNode ammoBonus = ProbeObjects.Data("gear.xml", "/chummer/gears/gear", "Ammo: Deathdealer")["weaponbonus"];
 				List<string> mismatches = new List<string>();
 				Dictionary<string, int> reach = new Dictionary<string, int>(StringComparer.Ordinal) { { "ammo", 0 }, { "smartlink", 0 }, { "specialization", 0 } };
 				foreach (XmlNode node in XmlManager.Instance.Load("weapons.xml").SelectNodes("/chummer/weapons/weapon"))

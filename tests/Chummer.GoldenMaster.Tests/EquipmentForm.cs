@@ -11,9 +11,7 @@ namespace Chummer.GoldenMaster.Tests
 		internal static void Pick(Form dialog, string list, string category, string item, int markup,
 			bool free, Action then = null)
 		{
-			if (category != null)
-				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = category;
-			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = item;
+			FormHost.Choose(dialog, list, category, item);
 			SetMarkupAndFree(dialog, markup, free);
 			then?.Invoke();
 		}

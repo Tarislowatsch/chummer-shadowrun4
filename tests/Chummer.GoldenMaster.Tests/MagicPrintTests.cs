@@ -53,7 +53,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AFocusWithoutItsGearIsNotPrinted()
 		{
-			Character character = Fixtures.Load(@"examples\Combat Mage.chum", new RecordingMugshotStore());
+			Character character = Fixtures.Load(Fixtures.MagicianInCreation, new RecordingMugshotStore());
 			character.Foci.Clear();
 			Gear bag = new Gear(character) { Name = "Bag" };
 			Gear nested = new Gear(character) { Name = "Nested" };

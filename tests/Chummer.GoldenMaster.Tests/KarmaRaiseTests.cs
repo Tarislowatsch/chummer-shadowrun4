@@ -2,6 +2,9 @@
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
+using static Chummer.GoldenMaster.Tests.FormHost;
+using static Chummer.GoldenMaster.Tests.SkillForms;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -9,9 +12,6 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class KarmaRaiseTests
 	{
-		internal const string Magician = @"Another Rainy Night\Thomas McAllister.chum";
-		internal const string Technomancer =
-			@"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
 		// - every rate differs from the others and from its default
 		// - a price read from the wrong option shows
 		private const int AttributeRate = 3;
@@ -578,14 +578,14 @@ namespace Chummer.GoldenMaster.Tests
 			return FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				int entries = character.ExpenseEntries.Count;
-				string[] improvements = KarmaUndoTests.Improvements(character);
+				string[] improvements = ProbeObjects.ImprovementLines(character);
 				raise(form);
 
 				if (outcome != Outcome.Accepted)
 				{
 					Assert.Equal(karma, character.Karma);
 					Assert.Equal(entries, character.ExpenseEntries.Count);
-					Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
+					Assert.Equal(improvements, ProbeObjects.ImprovementLines(character));
 					unchanged(character);
 					return;
 				}
@@ -597,11 +597,11 @@ namespace Chummer.GoldenMaster.Tests
 					return;
 				Assert.Equal(type, entry.Undo.KarmaType);
 
-				KarmaUndoTests.UndoLastExpense(form, character);
+				Expenses.UndoLastExpense(form, character);
 
 				Assert.Equal(karma, character.Karma);
 				Assert.Equal(entries, character.ExpenseEntries.Count);
-				Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
+				Assert.Equal(improvements, ProbeObjects.ImprovementLines(character));
 				unchanged(character);
 			}, answer, character =>
 			{
@@ -685,56 +685,6 @@ namespace Chummer.GoldenMaster.Tests
 				skill, "", 0, Improvement.ImprovementSource.Quality, "aptitude", false);
 			aptitude.Maximum = 1;
 			character.Improvements.Add(aptitude);
-		}
-
-		// The control asks for karma only when its combo box loses focus.
-		internal static void Specialize(SkillControl skill, string specialization)
-		{
-			FormHost.Click(skill, "cmdChangeSpec_Click");
-			FormHost.ControlField<ComboBox>(skill, "cboSpec").Text = specialization;
-			FormHost.Click(skill, "cboSpec_Leave");
-		}
-
-		internal static string Text(string key, params object[] values)
-		{
-			return string.Format(Title(key), values);
-		}
-
-		internal static string Title(string key)
-		{
-			return LanguageManager.Instance.GetString(key);
-		}
-
-		internal static Skill Skill(Character character, string name)
-		{
-			return character.Skills.Single(skill => skill.Name == name);
-		}
-
-		internal static SkillGroup Group(Character character, string name)
-		{
-			return character.SkillGroups.Single(group => group.Name == name);
-		}
-
-		internal static SkillControl Active(Form form, string name)
-		{
-			return Controls<SkillControl>(form, "panActiveSkills").Single(skill => skill.SkillName == name);
-		}
-
-		internal static SkillControl Knowledge(Form form, string name)
-		{
-			return Controls<SkillControl>(form, "panKnowledgeSkills")
-				.Single(skill => skill.SkillName == name);
-		}
-
-		internal static SkillGroupControl GroupControl(Form form, string name)
-		{
-			return Controls<SkillGroupControl>(form, "panSkillGroups")
-				.Single(group => group.GroupName == name);
-		}
-
-		private static T[] Controls<T>(Form form, string panel)
-		{
-			return FormHost.ControlField<Panel>(form, panel).Controls.OfType<T>().ToArray();
 		}
 	}
 }

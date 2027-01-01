@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
+using static Chummer.GoldenMaster.Tests.FormHost;
 using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
-using static Chummer.GoldenMaster.Tests.KarmaUndoTests;
+using static Chummer.GoldenMaster.Tests.LearnedItems;
+using static Chummer.GoldenMaster.Tests.LearningForm;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -248,7 +251,7 @@ namespace Chummer.GoldenMaster.Tests
 				Buy = opened =>
 				{
 					form = opened;
-					TechProgram program = Of(form).TechPrograms.Single();
+					TechProgram program = CharacterOf(form).TechPrograms.Single();
 					OpenAndPick(form, "treComplexForms", option ? program.Options.Single().InternalId : program.InternalId);
 					AssertTooltip(form, "cmdImproveComplexForm", rating + 1, price);
 					FormHost.Click(form, "cmdImproveComplexForm_Click");
@@ -421,7 +424,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Empty(character.Qualities);
 				Assert.DoesNotContain(character.Improvements, entry => entry.SourceName == id);
 
-				UndoLastExpense(form, character);
+				Expenses.UndoLastExpense(form, character);
 
 				Quality quality = character.Qualities.Single();
 				Assert.Equal(name + "/Dust", quality.Name + "/" + quality.Extra);
@@ -597,32 +600,12 @@ namespace Chummer.GoldenMaster.Tests
 			options.AlternateComplexFormCost = false;
 		}
 
-		private static string OnlyQuality(Character character, string name,
-			QualitySource source = QualitySource.Selected, string text = "")
-		{
-			character.Qualities.Clear();
-			return AddQuality(character, name, source, text).InternalId;
-		}
-
-		private static void BuyOff(Form form, string id)
-		{
-			Pick(form, "treQualities", id);
-			FormHost.Click(form, "cmdDeleteQuality_Click");
-		}
-
-		private static void Swap(Form form, string id)
-		{
-			Pick(form, "treQualities", id);
-			FormHost.Click(form, "cmdSwapQuality_Click");
-		}
-
 		// The dialog opens with the category used last.
 		internal static bool PickQuality(Form dialog, string name, string kind, bool free = false)
 		{
 			return FormHost.Confirm<frmSelectQuality>(dialog, () =>
 			{
-				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = kind;
-				Choose(dialog, "lstQualities", name);
+				Choose(dialog, "lstQualities", kind, name);
 				FormHost.ControlField<CheckBox>(dialog, "chkFree").Checked = free;
 			});
 		}

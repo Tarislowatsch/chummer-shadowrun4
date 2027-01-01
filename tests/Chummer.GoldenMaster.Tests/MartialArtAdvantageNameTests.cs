@@ -81,7 +81,7 @@ namespace Chummer.GoldenMaster.Tests
 					}
 				}
 
-				XmlNode aikido = XmlManager.Instance.Load("martialarts.xml").SelectSingleNode("/chummer/martialarts/martialart[name = \"Aikido\"]");
+				XmlNode aikido = ProbeObjects.Data("martialarts.xml", "/chummer/martialarts/martialart", "Aikido");
 				XmlNode quotedArt = aikido.CloneNode(true);
 				quotedArt["name"].InnerText = QuotedName;
 				return mismatches

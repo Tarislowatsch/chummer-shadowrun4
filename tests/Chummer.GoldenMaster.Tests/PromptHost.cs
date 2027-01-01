@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using System.Windows.Forms;
 
 namespace Chummer.GoldenMaster.Tests
@@ -11,10 +10,7 @@ namespace Chummer.GoldenMaster.Tests
 		// An exception of the run is thrown here.
 		internal static string Run(string label, Func<FormHost.Result, string> body)
 		{
-			FormHost.Result result = FormHost.Shared.Run(label, body);
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
-			return result.Output;
+			return FormHost.Shared.Run(label, body).Checked().Output;
 		}
 
 		internal static string Run(string label, Func<Form, bool> answer, Func<string> body)

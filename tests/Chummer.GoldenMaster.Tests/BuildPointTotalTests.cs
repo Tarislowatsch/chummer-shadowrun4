@@ -11,7 +11,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class BuildPointTotalTests
 	{
-		private const string Fixture = @"examples\Combat Mage.chum";
+		private const string Fixture = Fixtures.MagicianInCreation;
 
 		// - the limit is 35 BP or 70 Karma
 		// - in Karma a quality counts double, the default of KarmaQuality
@@ -319,9 +319,8 @@ namespace Chummer.GoldenMaster.Tests
 		public void AMetavariantSetsTheMetatypeCost(string metatype, string metavariant, int cost)
 		{
 			Character character = new Character();
-			FormHost.Result result = MetatypeForm.Choose(character, "metatypes.xml", "Metahuman", metatype, metavariant);
+			MetatypeForm.Choose(character, "metatypes.xml", "Metahuman", metatype, metavariant);
 
-			Assert.Null(result.Error);
 			Assert.Equal(cost, character.MetatypeBP);
 		}
 

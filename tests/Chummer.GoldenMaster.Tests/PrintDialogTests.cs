@@ -13,7 +13,7 @@ namespace Chummer.GoldenMaster.Tests
 	public class PrintDialogTests
 	{
 		private const string Career = @"examples\Street Samurai.chum";
-		private const string Creation = @"examples\Combat Mage.chum";
+		private const string Creation = Fixtures.MagicianInCreation;
 
 		[Fact]
 		public void ExportGetsTheCharacter()
@@ -53,7 +53,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void PrintMultipleShowsEveryCharacterInOneDocument()
 		{
 			XmlDocument received = null;
-			FormHost.Result result = FormHost.Shared.Run("print multiple", run =>
+			PromptHost.Run("print multiple", run =>
 			{
 				run.Answer = dialog =>
 				{
@@ -65,7 +65,6 @@ namespace Chummer.GoldenMaster.Tests
 				return null;
 			});
 
-			Assert.Null(result.Error);
 			Assert.Equal(2, CharactersIn(received));
 		}
 
@@ -73,23 +72,22 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void PrintMultipleMovesTheBarAfterEachCharacter()
 		{
-			FormHost.Result result = FormHost.Shared.Run("print multiple progress", run =>
+			string steps = PromptHost.Run("print multiple progress", run =>
 			{
 				using (frmPrintMultiple form = PrintMultipleForm())
 				{
 					ProgressBar bar = FormHost.ControlField<ProgressBar>(form, "prgProgress");
 					MethodInfo load = typeof(frmPrintMultiple).GetMethod("LoadCharacters",
 						BindingFlags.NonPublic | BindingFlags.Instance);
-					List<int> steps = new List<int>();
+					List<int> values = new List<int>();
 					foreach (Character character in (IEnumerable<Character>)load.Invoke(form, null))
-						steps.Add(bar.Value);
-					steps.Add(bar.Value);
-					return string.Join(" ", steps);
+						values.Add(bar.Value);
+					values.Add(bar.Value);
+					return string.Join(" ", values);
 				}
 			});
 
-			Assert.Null(result.Error);
-			Assert.Equal("0 1 2", result.Output);
+			Assert.Equal("0 1 2", steps);
 		}
 
 		private static frmPrintMultiple PrintMultipleForm()

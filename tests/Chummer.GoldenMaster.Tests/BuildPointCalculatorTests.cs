@@ -588,7 +588,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				character.Options.BPMartialArtManeuver = 2;
 				character.Options.KarmaManeuver = 5;
-				KarmaUndoTests.SetManeuvers(character, 3);
+				LearnedItems.SetManeuvers(character, 3);
 			});
 
 			Assert.Equal(maneuvers, points.Maneuvers);

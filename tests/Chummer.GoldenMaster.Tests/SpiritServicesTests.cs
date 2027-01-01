@@ -8,7 +8,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class SpiritServicesTests
 	{
-		private const string Fixture = @"examples\Combat Mage.chum";
+		private const string Fixture = Fixtures.MagicianInCreation;
 
 		[Theory]
 		[InlineData("panSpirits", 3, false, 3, "")]
@@ -47,8 +47,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
-				SkillControl row = FormHost.ControlField<Panel>(form, "panActiveSkills").Controls
-					.Cast<SkillControl>().Single(item => item.SkillName == skill);
+				SkillControl row = SkillForms.Active(form, skill);
 				FormHost.ControlField<NumericUpDown>(row, "nudSkill").Value = rating;
 
 				Assert.Equal(owed, string.Join("/", character.Spirits.Select(spirit => spirit.ServicesOwed)));

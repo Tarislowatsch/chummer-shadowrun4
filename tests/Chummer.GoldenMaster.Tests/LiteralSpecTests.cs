@@ -105,8 +105,7 @@ namespace Chummer.GoldenMaster.Tests
 			public string[] Pools()
 			{
 				XmlDocument weapons = XmlManager.Instance.Load("weapons.xml");
-				XmlNode skill = XmlManager.Instance.Load("skills.xml")
-					.SelectSingleNode("/chummer/skills/skill[name = \"" + Skill + "\"]");
+				XmlNode skill = ProbeObjects.Data("skills.xml", "/chummer/skills/skill", Skill);
 				string[] shown = Categories
 					.Select(category => skill.SelectSingleNode("specs/spec[. = \"" + category + "\"]").Attributes["translate"]?.Value ?? category)
 					.ToArray();

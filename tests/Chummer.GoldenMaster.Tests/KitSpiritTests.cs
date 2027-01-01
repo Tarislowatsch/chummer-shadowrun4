@@ -14,7 +14,7 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class KitSpiritTests
 	{
-		private const string Fixture = @"examples\Combat Mage.chum";
+		private const string Fixture = Fixtures.MagicianInCreation;
 		private const string Category = "Gear Kits";
 		private const string Kit = "Light Mage Gear";
 

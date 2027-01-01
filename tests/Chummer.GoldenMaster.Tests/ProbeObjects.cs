@@ -10,6 +10,12 @@ namespace Chummer.GoldenMaster.Tests
 {
 	internal static class ProbeObjects
 	{
+		// An entry of a data file, by its name.
+		internal static XmlNode Data(string file, string path, string name)
+		{
+			return XmlManager.Instance.Load(file).SelectSingleNode(path + "[name = \"" + name + "\"]");
+		}
+
 		internal static Gear NewGear(Character character, XmlNode node, string forced = "")
 		{
 			Gear gear = new Gear(character);
@@ -118,6 +124,16 @@ namespace Chummer.GoldenMaster.Tests
 				Rating = rating,
 				Specialization = spec,
 			};
+		}
+
+		internal static string[] ImprovementLines(Character character)
+		{
+			return character.Improvements.Select(improvement => string.Join("|",
+					improvement.ImproveSource, improvement.SourceName, improvement.ImproveType,
+					improvement.ImprovedName, improvement.Value, improvement.Rating,
+					improvement.Minimum, improvement.Maximum, improvement.Augmented,
+					improvement.AugmentedMaximum))
+				.OrderBy(line => line, StringComparer.Ordinal).ToArray();
 		}
 	}
 }

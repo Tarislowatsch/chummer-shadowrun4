@@ -9,8 +9,8 @@ namespace Chummer.GoldenMaster.Tests
 	public class AttributeFieldTests
 	{
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "MAG")]
-		[InlineData(DeleteButtonTests.TechnomancerInCreation, "RES")]
+		[InlineData(Fixtures.MagicianInCreation, "MAG")]
+		[InlineData(Fixtures.TechnomancerInCreation, "RES")]
 		public void SwitchingAnAttributeOffResetsIt(string fixture, string name)
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
@@ -28,8 +28,8 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "MAG")]
-		[InlineData(DeleteButtonTests.TechnomancerInCreation, "RES")]
+		[InlineData(Fixtures.MagicianInCreation, "MAG")]
+		[InlineData(Fixtures.TechnomancerInCreation, "RES")]
 		public void AnAttributeSwitchedOffCannotRise(string fixture, string name)
 		{
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
@@ -43,7 +43,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void AnAttributeTheMetatypeLocksCannotRise()
 		{
-			FormHost.Shared.OpenChecked(DeleteButtonTests.TechnomancerInCreation, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.TechnomancerInCreation, (form, character) =>
 			{
 				int before = character.BOD.Value;
 				Field(form, "BOD").Value = before + 1;
