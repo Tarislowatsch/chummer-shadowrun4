@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Xml;
 
 namespace Chummer
 {
@@ -90,9 +91,25 @@ namespace Chummer
 
 		private static bool Fits(Gear objGear, Weapon objWeapon)
 		{
-			return objGear.Category == "Ammunition" && IsMadeFor(objGear, objWeapon.AmmoCategory);
+			if (objGear.Category != "Ammunition")
+				return false;
+			XmlNode objWeapons = EntryOf(objGear)?["ammofor"];
+			return objWeapons != null && objWeapons.HasChildNodes
+				? Names(objWeapons, "category", objWeapon.AmmoCategory) || Names(objWeapons, "weapon", objWeapon.Name)
+				: IsMadeFor(objGear, objWeapon.AmmoCategory);
 		}
 
+		private static XmlNode EntryOf(Gear objGear)
+		{
+			return CatalogLookup.Find("gear.xml", "gears/gear", objGear.Name, objGear.Category);
+		}
+
+		private static bool Names(XmlNode objWeapons, string strTag, string strName)
+		{
+			return objWeapons.SelectNodes(strTag).Cast<XmlNode>().Any(objEntry => objEntry.InnerText == strName);
+		}
+
+		// By name: custom content can lack the field.
 		private static bool IsMadeFor(Gear objAmmo, string strCategory)
 		{
 			switch (strCategory)

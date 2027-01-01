@@ -354,25 +354,27 @@ does not repeat them: find the entry with its `sourceid`.
 
 ### Ammunition and weapons
 
-`ammofor` has one of two forms:
+`ammofor` has one of three forms:
 
 ```xml
 <ammofor><category>Missile Launchers</category></ammofor>
+<ammofor><weapon>Howitzer</weapon></ammofor>
 <ammofor select="weaponcategory" />
 ```
 
 - **`category`** is a weapon category of `weapons.xml`, in English. There can be
   more than one. Ignore other elements, they can be added later.
+- **`weapon`** is the `name` of a single weapon in `weapons.xml`, in English. There
+  can be more than one. The ammunition category does not matter for it.
 - **`select="weaponcategory"`**: the user picks the category when buying the
   ammunition. It is the `extra_english` of the `gear` in the print.
-- **Compare it with the ammunition category of the weapon.** That is its
+- **Compare a category with the ammunition category of the weapon.** That is its
   `ammocategory` in `weapons.xml`. Without one it is its `category`, less the word
   `Cyberware` at the start.
 - **`Grenade Launchers`, `Missile Launchers` and `Mortar Launchers`** take only
   ammunition that names them in a `category`, not one the user picked.
 - **Gear in the category `Ammunition` without `ammofor`** is not offered for any
-  weapon when reloading. Some of it is ammunition by the book, such as `Gyrojet Rocket` and
-  `Howitzer Round`.
+  weapon when reloading.
 
 ### Armor worn together
 

@@ -17,8 +17,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "Flamethrower Tank", "1: none" },
 			{ "Grenade", "22: none" },
 			{ "Grenade Plugin", "1: none" },
-			{ "Gyrojet Rocket", "5: none" },
-			{ "Howitzer Round", "17: none" },
+			{ "Gyrojet Rocket", "5: FN-AAL Gyrojet Pistol" },
+			{ "Howitzer Round", "17: Howitzer" },
 			{ "Howitzer Round Plugin", "3: none" },
 			{ "Mine", "8: none" },
 			{
@@ -46,7 +46,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "Spare Clip", "1: none" },
 			{ "Spare Clip (HK Urban Fighter)", "1: none" },
 			{ "Throwing", "3: none" },
-			{ "Vehicle Heavy Mortar Round", "17: none" },
+			{ "Vehicle Heavy Mortar Round", "17: Heavy Mortar" },
 			{ "Vehicle Missile", "30: none" },
 		};
 

@@ -72,7 +72,6 @@ namespace Chummer.Tests.Consumption.Fields
 			{
 				"armor.xml formfitting",
 				"gear.xml ammocontainer",
-				"gear.xml ammofor",
 			};
 
 		// - a pack file shares the fields of its base file

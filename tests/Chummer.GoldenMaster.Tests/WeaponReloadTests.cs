@@ -52,6 +52,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mounted | loose, as many as needed", "0, 10 rounds -> 10 of rounds, 0 rounds" },
 			{ "mounted | loose, fewer", "0, 4 rounds -> 4 of rounds, 0 rounds" },
 			{ "mounted | loose, more than needed", "0, 30 rounds -> 10 of rounds, 20 rounds" },
+			{ "mounted | loose, as in the data", "0, 30 Ammo: Arrow -> 10 of Ammo: Arrow, 20 Ammo: Arrow" },
 			{ "mounted | loose, on the shelf", "0, 30 rounds -> 10 of rounds, 20 rounds" },
 			{
 				"mounted | messages",
@@ -140,6 +141,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "carried | loose, as many as needed", "0, 10 rounds -> 10 of rounds, 0 rounds" },
 			{ "carried | loose, fewer", "0, 4 rounds -> 4 of rounds, 0 rounds" },
 			{ "carried | loose, more than needed", "0, 30 rounds -> 10 of rounds, 20 rounds" },
+			{ "carried | loose, as in the data", "0, 30 Ammo: Arrow -> 10 of Ammo: Arrow, 20 Ammo: Arrow" },
 			{ "carried | loose, on the shelf", "0, 30 rounds -> 10 of rounds, 20 rounds" },
 			{
 				"carried | messages",
@@ -359,6 +361,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "loose, more than needed", With("10(c)", 0, own => own.Rounds(30)) },
 			{ "loose, as many as needed", With("10(c)", 0, own => own.Rounds(10)) },
 			{ "loose, fewer", With("10(c)", 0, own => own.Rounds(4)) },
+			{ "loose, as in the data", With("10(c)", 0, own => own.Rounds(30, null, "Ammo: Arrow")) },
 			{ "loose, on the shelf", With("10(c)", 0, own => own.OnTheShelf(own.Rounds(30))) },
 			{ "in a pack, more than needed", With("10(c)", 0, own => own.Rounds(30, own.Item("pack", 1))) },
 			{ "in a pack, as many as needed", With("10(c)", 0, own => own.Rounds(10, own.Item("pack", 1))) },

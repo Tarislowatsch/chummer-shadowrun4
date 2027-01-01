@@ -8092,6 +8092,9 @@
 			<avail>12F</avail>
 			<costfor>10</costfor>
 			<cost>300</cost>
+			<ammofor>
+				<weapon>FN-AAL Gyrojet Pistol</weapon>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8102,6 +8105,9 @@
 			<avail>16F</avail>
 			<costfor>10</costfor>
 			<cost>200</cost>
+			<ammofor>
+				<weapon>FN-AAL Gyrojet Pistol</weapon>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8112,6 +8118,9 @@
 			<avail>14F</avail>
 			<costfor>10</costfor>
 			<cost>300</cost>
+			<ammofor>
+				<weapon>FN-AAL Gyrojet Pistol</weapon>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8122,6 +8131,9 @@
 			<avail>14F</avail>
 			<costfor>10</costfor>
 			<cost>200</cost>
+			<ammofor>
+				<weapon>FN-AAL Gyrojet Pistol</weapon>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -8132,6 +8144,9 @@
 			<avail>16F</avail>
 			<costfor>10</costfor>
 			<cost>125</cost>
+			<ammofor>
+				<weapon>FN-AAL Gyrojet Pistol</weapon>
+			</ammofor>
 			<source>AR</source>
 			<page>35</page>
 		</gear>
@@ -12527,6 +12542,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Anti-Aircraft</addweapon>
 			<costfor>1</costfor>
 			<cost>450</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12539,6 +12557,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>400</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12551,6 +12572,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Anti-Vehicle</addweapon>
 			<costfor>1</costfor>
 			<cost>450</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12563,6 +12587,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Cluster</addweapon>
 			<costfor>1</costfor>
 			<cost>280</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12575,6 +12602,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Drone</addweapon>
 			<costfor>1</costfor>
 			<cost>175</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12587,6 +12617,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: ECM</addweapon>
 			<costfor>1</costfor>
 			<cost>Rating * 100</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12599,6 +12632,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Fragmentation</addweapon>
 			<costfor>1</costfor>
 			<cost>220</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12611,6 +12647,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Gas</addweapon>
 			<costfor>1</costfor>
 			<cost>120</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12623,6 +12662,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Splash</addweapon>
 			<costfor>1</costfor>
 			<cost>120</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12635,6 +12677,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: High Explosive</addweapon>
 			<costfor>1</costfor>
 			<cost>270</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12647,6 +12692,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Incendiary</addweapon>
 			<costfor>1</costfor>
 			<cost>300</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12659,6 +12707,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Mine</addweapon>
 			<costfor>1</costfor>
 			<cost>450</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12671,6 +12722,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Sensor</addweapon>
 			<costfor>1</costfor>
 			<cost>800</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12683,6 +12737,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Smoke</addweapon>
 			<costfor>1</costfor>
 			<cost>175</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12695,6 +12752,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Solar</addweapon>
 			<costfor>1</costfor>
 			<cost>225</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12707,6 +12767,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: Thermal Smoke</addweapon>
 			<costfor>1</costfor>
 			<cost>210</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12719,6 +12782,9 @@
 			<addweapon>Vehicle Heavy Mortar Round: White Phosphorus</addweapon>
 			<costfor>1</costfor>
 			<cost>700</cost>
+			<ammofor>
+				<weapon>Heavy Mortar</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12730,6 +12796,9 @@
 			<addweapon>Howitzer Round: Anti-Aircraft</addweapon>
 			<costfor>1</costfor>
 			<cost>900</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12741,6 +12810,9 @@
 			<addweapon>Howitzer Round: Anti-Tank</addweapon>
 			<costfor>1</costfor>
 			<cost>800</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12752,6 +12824,9 @@
 			<addweapon>Howitzer Round: Anti-Vehicle</addweapon>
 			<costfor>1</costfor>
 			<cost>900</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12763,6 +12838,9 @@
 			<addweapon>Howitzer Round: Cluster</addweapon>
 			<costfor>1</costfor>
 			<cost>550</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12774,6 +12852,9 @@
 			<addweapon>Howitzer Round: Drone</addweapon>
 			<costfor>1</costfor>
 			<cost>350</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12785,6 +12866,9 @@
 			<addweapon>Howitzer Round: ECM</addweapon>
 			<costfor>1</costfor>
 			<cost>Rating * 150</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12796,6 +12880,9 @@
 			<addweapon>Howitzer Round: Fragmentation</addweapon>
 			<costfor>1</costfor>
 			<cost>450</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12807,6 +12894,9 @@
 			<addweapon>Howitzer Round: Gas</addweapon>
 			<costfor>1</costfor>
 			<cost>250</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12818,6 +12908,9 @@
 			<addweapon>Howitzer Round: Splash</addweapon>
 			<costfor>1</costfor>
 			<cost>250</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12839,6 +12932,9 @@
 			<addweapon>Howitzer Round: High Explosive</addweapon>
 			<costfor>1</costfor>
 			<cost>550</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12850,6 +12946,9 @@
 			<addweapon>Howitzer Round: Incendiary</addweapon>
 			<costfor>1</costfor>
 			<cost>600</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12861,6 +12960,9 @@
 			<addweapon>Howitzer Round: Mine</addweapon>
 			<costfor>1</costfor>
 			<cost>1000</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12892,6 +12994,9 @@
 			<addweapon>Howitzer Round: Sensor</addweapon>
 			<costfor>1</costfor>
 			<cost>1600</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12903,6 +13008,9 @@
 			<addweapon>Howitzer Round: Smoke</addweapon>
 			<costfor>1</costfor>
 			<cost>350</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12914,6 +13022,9 @@
 			<addweapon>Howitzer Round: Solar</addweapon>
 			<costfor>1</costfor>
 			<cost>450</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12925,6 +13036,9 @@
 			<addweapon>Howitzer Round: Thermal Smoke</addweapon>
 			<costfor>1</costfor>
 			<cost>425</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
@@ -12936,6 +13050,9 @@
 			<addweapon>Howitzer Round: White Phosphorus</addweapon>
 			<costfor>1</costfor>
 			<cost>1400</cost>
+			<ammofor>
+				<weapon>Howitzer</weapon>
+			</ammofor>
 			<source>WAR</source>
 			<page>176</page>
 		</gear>
