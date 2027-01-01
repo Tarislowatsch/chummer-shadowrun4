@@ -53,7 +53,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "one per attribute", character =>
 				{
 					int value = 1;
-					foreach (string code in Codes)
+					foreach (string code in BuildPointCalculator.AllAttributes)
 						character.GetAttribute(code).Value = value++;
 				} },
 			{ "groups 3", character => SetGroups(character, 1) },
@@ -65,8 +65,6 @@ namespace Chummer.GoldenMaster.Tests
 			{ "implant in implant", character =>
 				AddImplant(character, "Holder", "").Children.Add(new Cyberware(character) { Name = "Implant" }) },
 		};
-
-		private static readonly string[] Codes = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "EDG", "MAG", "RES" };
 
 		// Its entry in the data gives way to the one under test.
 		private const string Probe = "Aptitude";

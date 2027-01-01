@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using Xunit;
 
@@ -132,9 +133,8 @@ namespace Chummer.GoldenMaster.Tests
 		public void SpritesAndAIsBuyNoPhysicalAttributes(string metatype, string category, string locked)
 		{
 			Character character = new Character { Metatype = metatype, MetatypeCategory = category };
-			string[] all = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "EDG", "MAG", "RES" };
 
-			Assert.Equal(locked, string.Join(",", Array.FindAll(all, character.IsAttributeLocked)));
+			Assert.Equal(locked, string.Join(",", BuildPointCalculator.AllAttributes.Where(character.IsAttributeLocked)));
 		}
 
 		// - the controls follow the lock after a metatype change, not only at load

@@ -240,6 +240,7 @@ Unreleased
 - with custom data, a quality that requires a total of attributes with Logic no longer crashes the quality window
 - the quality window opens for a character with a quality that is no longer in the data, such as one from a removed custom file; it crashed
 - in another language than English, the window for adept powers shows the needed quality in that language; its name was English
+- with custom data, refusing a quality that needs something the data does not have shows its English name; it crashed
 - a spirit that has Materialization, Possession or Inhabitation is offered its other deleted powers again; they were missing
 - a Free Spirit can take a Weakness; it crashed
 - genetech, symbionts, genetic infusions and plugins for an implant keep their fixed grade; selecting an entry unlocked it
