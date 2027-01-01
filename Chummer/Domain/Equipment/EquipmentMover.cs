@@ -46,9 +46,14 @@ namespace Chummer
 		/// <returns>The new stack.</returns>
 		public Gear Split(Gear objGear, int intQuantity)
 		{
+			return SplitWithin(_objCharacter.Gear, objGear, intQuantity);
+		}
+
+		internal static Gear SplitWithin(ICollection<Gear> lstGear, Gear objGear, int intQuantity)
+		{
 			Gear objNew = CopyOf(objGear, intQuantity);
 			objGear.Quantity -= intQuantity;
-			_objCharacter.Gear.Add(objNew);
+			lstGear.Add(objNew);
 			return objNew;
 		}
 

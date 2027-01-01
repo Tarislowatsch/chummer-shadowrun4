@@ -172,9 +172,19 @@ namespace Chummer
 				}
 			}
 
+			Gear objStack = null;
+			if (IsInClip(objAmmo) && objAmmo.Quantity > intRounds && objAmmo.Parent.Quantity > 1)
+			{
+				// Only one clip of the stack loses rounds.
+				objStack = objAmmo.Parent;
+				Gear objOpened = EquipmentMover.SplitWithin(_objCharacter.Gear, objStack, 1);
+				objAmmo = objOpened.Children[objStack.Children.IndexOf(objAmmo)];
+				lstChanged.Add(objStack);
+			}
+
 			objWeapon.AmmoRemaining = objAmmo == _objExternalSource ? intRounds : Take(objAmmo, intRounds, lstChanged);
 			objWeapon.AmmoLoaded = objAmmo.InternalId;
-			return new WeaponReload(lstChanged, objLeftOver);
+			return new WeaponReload(lstChanged, objLeftOver, objStack, objStack == null ? null : objAmmo.Parent);
 		}
 
 		// A tank that has been used cannot be put back.
@@ -200,12 +210,12 @@ namespace Chummer
 				return intRounds;
 			}
 
-			// A full clip is used up as a whole.
-			if (objAmmo.Quantity == intRounds && IsInClip(objAmmo))
+			// A clip without more rounds than that is used up as a whole.
+			if (objAmmo.Quantity <= intRounds && IsInClip(objAmmo))
 			{
 				objAmmo.Parent.Quantity--;
 				lstChanged.Add(objAmmo.Parent);
-				return intRounds;
+				return objAmmo.Quantity;
 			}
 
 			int intTaken = Math.Min(objAmmo.Quantity, intRounds);

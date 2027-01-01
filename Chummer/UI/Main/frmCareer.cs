@@ -4471,6 +4471,8 @@ namespace Chummer
 
 		private void ShowReload(WeaponReload objReload, TreeView treItems)
 		{
+			if (objReload.Opened != null)
+				_objFunctions.CreateGearTreeNode(objReload.Opened, _objFunctions.FindNode(objReload.Stack.InternalId, treItems).Parent, cmsGear);
 			foreach (Gear objGear in objReload.Changed)
 				_objFunctions.FindNode(objGear.InternalId, treItems).Text = objGear.DisplayName;
 			if (objReload.LeftOver != null)

@@ -131,10 +131,10 @@ namespace Chummer.GoldenMaster.Tests
 				"carried | in a clip, as many as needed",
 				"0, 3 Spare Clip [10 rounds] -> 10 of rounds, 2 Spare Clip [10 rounds]"
 			},
-			{ "carried | in a clip, fewer", "0, 3 Spare Clip [4 rounds] -> 4 of rounds, 3 Spare Clip [0 rounds]" },
+			{ "carried | in a clip, fewer", "0, 3 Spare Clip [4 rounds] -> 4 of rounds, 2 Spare Clip [4 rounds]" },
 			{
 				"carried | in a clip, more than needed",
-				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 3 Spare Clip [20 rounds]"
+				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 2 Spare Clip [30 rounds], 1 Spare Clip [20 rounds]"
 			},
 			{ "carried | in a clip, none of them left", "0, 0 Spare Clip [10 rounds] -> 0; clean" },
 			{ "carried | in a pack, as many as needed", "0, 1 pack [10 rounds] -> 10 of rounds, 1 pack [0 rounds]" },
@@ -220,15 +220,16 @@ namespace Chummer.GoldenMaster.Tests
 			{ "mounted | in the last drum, more than needed", "0, 1 Ammo Drum/Box [100 rounds] -> 0; clean" },
 			{
 				"carried | in a clip on the shelf, more than needed",
-				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 3 Spare Clip [20 rounds]"
+				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 2 Spare Clip [30 rounds], 1 Spare Clip [20 rounds]"
 			},
 			{
 				"carried | in a drum, fewer",
-				"0, 3 Ammo Drum/Box [100 rounds] -> 100 of rounds, 3 Ammo Drum/Box [0 rounds]"
+				"0, 3 Ammo Drum/Box [100 rounds] -> 100 of rounds, 2 Ammo Drum/Box [100 rounds]"
 			},
 			{
 				"carried | in a drum, more than needed",
-				"0, 3 Ammo Drum/Box [100 rounds] -> 50 of rounds, 3 Ammo Drum/Box [50 rounds]"
+				"0, 3 Ammo Drum/Box [100 rounds] -> 50 of rounds, 2 Ammo Drum/Box [100 rounds], 1 Ammo Drum/Box [50 "
+				+ "rounds]"
 			},
 			{ "carried | in a drum, none of them left", "0, 0 Ammo Drum/Box [100 rounds] -> 0; clean" },
 			{
@@ -566,7 +567,10 @@ namespace Chummer.GoldenMaster.Tests
 		// Clips and drums count their rounds for each piece of the stack.
 		[Theory]
 		[InlineData("Ammo Drum/Box", 3, "100(belt)", "100, 100, 100")]
+		[InlineData("Ammo Drum/Box", 3, "belt", "100, 100, 100")]
+		[InlineData("Ammo Drum/Box", 2, "50(belt)", "50, 50, 50, 50")]
 		[InlineData("Ammo Drum/Box", 1, "60(belt)", "60, 40")]
+		[InlineData("Spare Clip", 2, "60(c)", "60, 40, 60, 40")]
 		[InlineData("Spare Clip", 0, "100(c)", "")]
 		public void AStackIsLoadedUntilItsRoundsAreGone(string holder, int quantity, string ammo, string expected)
 		{

@@ -230,9 +230,11 @@ the weapon. `2x50(d) or belt` gives two of them.
 - **`ammoslot1_remaining` to `ammoslot4_remaining`** are the rounds left in the slot.
   A slot can have rounds without a `guid`, such as one fed by an external source.
 - **Loaded rounds and `qty`.** Reloading takes the rounds out of the `qty` of the
-  ammunition. A full `Spare Clip` is different: the `qty` of the clip goes down by
-  one, and the `qty` of the ammunition in it stays, as it counts per clip. The
-  `guid` of the slot still names the ammunition. An `Ammo Drum/Box` works the same.
+  ammunition. A `Spare Clip` or `Ammo Drum/Box` without more rounds than the weapon
+  takes is different: its `qty` goes down by one, and the `qty` of the ammunition in
+  it stays, as it counts per clip. The `guid` of the slot still names the ammunition.
+  One with more rounds leaves its stack: it is a `gear` of its own with `qty` 1, and
+  the rounds come out of the `qty` of the ammunition in it.
   A `Flamethrower Tank` goes down by one for a full load, whatever the number of
   `rounds`. Only a tank that is still full is put back.
 
