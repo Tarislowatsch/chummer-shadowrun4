@@ -245,6 +245,9 @@ Unreleased
 - genetech, symbionts, genetic infusions and plugins for an implant keep their fixed grade; selecting an entry unlocked it
 - armor modifications for a kind of armor, such as Military Grade Armor, follow the selected books; they were always offered
 - the further categories for a plugin, such as Program Options, are shown in the chosen language; they were in English
+- the search for plugins finds only those the list offers, such as the next upgrades of a commlink; it ignored the limits
+- the search for complex forms follows the rules of the list, as for a sprite; it offered every form
+- the search for qualities of an A.I. finds only those it can take; it offered all of them
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

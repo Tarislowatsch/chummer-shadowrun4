@@ -170,60 +170,7 @@ namespace Chummer
 				return;
 			}
 
-			// Treat everything as being uppercase so the search is case-insensitive.
-			string strSearch = "/chummer/gears/gear[(" + _objCharacter.Options.BookXPath() + ") and ((contains(translate(name,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + ") and not(translate)) or contains(translate(translate,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + "))]";
-
-			XmlNodeList objXmlGearList = _objXmlDocument.SelectNodes(strSearch);
-			List<ListItem> lstGears = new List<ListItem>();
-			bool blnAddToList;
-			foreach (XmlNode objXmlGear in objXmlGearList)
-			{
-				blnAddToList = true;
-				if (Offer.OnlyForArmor)
-				{
-					if (objXmlGear["armorcapacity"] == null)
-						blnAddToList = false;
-				}
-				// Only add items that appear in the list of Categories.
-				bool blnFound = false;
-				foreach (object objListItem in cboCategory.Items)
-				{
-					ListItem objCategoryItem = (ListItem)objListItem;
-					if (objCategoryItem.Value == objXmlGear["category"].InnerText)
-					{
-						blnFound = true;
-						break;
-					}
-				}
-				if (!blnFound)
-					blnAddToList = false;
-
-				if (blnAddToList)
-				{
-					ListItem objItem = new ListItem();
-					// When searching, Category needs to be added to the Value so we can identify the English Category name.
-					objItem.Value = objXmlGear["name"].InnerText + "^" + objXmlGear["category"].InnerText;
-					if (objXmlGear["translate"] != null)
-						objItem.Name = objXmlGear["translate"].InnerText;
-					else
-						objItem.Name = objXmlGear["name"].InnerText;
-
-					try
-					{
-						objItem.Name += " [" + _lstCategory.Find(objFind => objFind.Value == objXmlGear["category"].InnerText).Name + "]";
-						lstGears.Add(objItem);
-					}
-					catch
-					{
-					}
-				}
-			}
-			SortListItem objSort = new SortListItem();
-			lstGears.Sort(objSort.Compare);
-			lstGear.DataSource = null;
-			lstGear.ValueMember = "Value";
-			lstGear.DisplayMember = "Name";
-			lstGear.DataSource = lstGears;
+			OfferList.ShowSorted(lstGear, OfferList.Search(_lstCategory, Offer.Gears, txtSearch.Text, true));
 		}
 
 		private void lstGear_DoubleClick(object sender, EventArgs e)

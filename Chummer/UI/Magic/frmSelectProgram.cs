@@ -16,8 +16,6 @@ namespace Chummer
 
 		private XmlDocument _objXmlDocument = new XmlDocument();
 
-		private bool _blnBiowireEnabled = false;
-
 		#region Control Events
 		public frmSelectProgram(Character objCharacter)
         {
@@ -38,7 +36,6 @@ namespace Chummer
         	// Load the Programs information.
 			_objXmlDocument = XmlManager.Instance.Load("programs.xml");
 
-			_blnBiowireEnabled = _objCharacter.Metamagics.Any(objMetamagic => objMetamagic.Name == "Biowire");
 			ShowForms(TechProgramOffer.ComplexForms(_objCharacter));
         }
 
@@ -127,66 +124,8 @@ namespace Chummer
 
 		private void txtSearch_TextChanged(object sender, EventArgs e)
 		{
-			// Treat everything as being uppercase so the search is case-insensitive.
-			string strSearch = "/chummer/programs/program[(" + _objCharacter.Options.BookXPath() + ") and ((contains(translate(name,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + ") and not(translate)) or contains(translate(translate,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + "))]";
-
-			trePrograms.Nodes.Clear();
-
-			// Populate the Category list.
-			XmlNodeList objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/categories/category");
-			foreach (XmlNode objXmlCategory in objXmlNodeList)
-			{
-				if (_strLimitCategory == "" || _strLimitCategory == objXmlCategory.InnerText)
-				{
-					if (objXmlCategory.InnerText != "Skillsofts" && objXmlCategory.InnerText != "Autosoft" || (objXmlCategory.InnerText == "Skillsofts" && _blnBiowireEnabled) || (objXmlCategory.InnerText == "Autosoft" && _objCharacter.Options.TechnomancerAllowAutosoft))
-					{
-						TreeNode nodCategory = new TreeNode();
-						nodCategory.Tag = objXmlCategory.InnerText;
-						if (objXmlCategory.Attributes["translate"] != null)
-							nodCategory.Text = objXmlCategory.Attributes["translate"].InnerText;
-						else
-							nodCategory.Text = objXmlCategory.InnerText;
-
-						trePrograms.Nodes.Add(nodCategory);
-					}
-				}
-			}
-
-			// Populate the Program list.
-			objXmlNodeList = _objXmlDocument.SelectNodes(strSearch);
-			trePrograms.TreeViewNodeSorter = new SortByName();
-			foreach (XmlNode objXmlProgram in objXmlNodeList)
-			{
-				TreeNode nodProgram = new TreeNode();
-				TreeNode nodParent = new TreeNode();
-				if (objXmlProgram["translate"] != null)
-					nodProgram.Text = objXmlProgram["translate"].InnerText;
-				else
-					nodProgram.Text = objXmlProgram["name"].InnerText;
-				nodProgram.Tag = objXmlProgram["name"].InnerText;
-				// Check to see if there is already a Category node for the Program's category.
-				foreach (TreeNode nodCategory in trePrograms.Nodes)
-				{
-					if (nodCategory.Level == 0 && nodCategory.Tag.ToString() == objXmlProgram["category"].InnerText)
-					{
-						nodParent = nodCategory;
-					}
-				}
-
-				// Add the Program to the Category node.
-				nodParent.Nodes.Add(nodProgram);
-				nodParent.Expand();
-			}
-
-			List<TreeNode> lstRemove = new List<TreeNode>();
-			foreach (TreeNode nodNode in trePrograms.Nodes)
-			{
-				if (nodNode.Level == 0 && nodNode.Nodes.Count == 0)
-					lstRemove.Add(nodNode);
-			}
-
-			foreach (TreeNode nodNode in lstRemove)
-				trePrograms.Nodes.Remove(nodNode);
+			ShowForms(OfferList.Matching(TechProgramOffer.ComplexForms(_objCharacter), txtSearch.Text));
+			trePrograms.ExpandAll();
 		}
 
 		private void txtSearch_KeyDown(object sender, KeyEventArgs e)

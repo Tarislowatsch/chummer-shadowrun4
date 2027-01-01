@@ -249,51 +249,11 @@ namespace Chummer
 		/// </summary>
 		private void BuildQualityList()
 		{
-			List<ListItem> lstQuality = new List<ListItem>();
-			if (txtSearch.Text.Trim() != "")
-			{
-				// Treat everything as being uppercase so the search is case-insensitive.
-				string strSearch = "/chummer/qualities/quality[(" + _objCharacter.Options.BookXPath() + ") and ((contains(translate(name,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + ") and not(translate)) or contains(translate(translate,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + "))";
-				if (chkMetagenetic.Checked)
-				{
-					strSearch += " and (required/oneof[contains(., 'Changeling (Class I SURGE)')] or metagenetic = 'yes')";
-				}
-				strSearch += "]";
-
-				XmlNodeList objXmlQualityList = _objXmlDocument.SelectNodes(strSearch);
-				foreach (XmlNode objXmlQuality in objXmlQualityList)
-				{
-					if (!chkLimitList.Checked || Check(objXmlQuality).Passed)
-					{
-						ListItem objItem = new ListItem();
-						objItem.Value = objXmlQuality["name"].InnerText;
-						if (objXmlQuality["translate"] != null)
-							objItem.Name = objXmlQuality["translate"].InnerText;
-						else
-							objItem.Name = objXmlQuality["name"].InnerText;
-
-						try
-						{
-							objItem.Name += " [" + _lstCategory.Find(objFind => objFind.Value == objXmlQuality["category"].InnerText).Name + "]";
-							lstQuality.Add(objItem);
-						}
-						catch
-						{
-						}
-					}
-				}
-			}
+			Func<string, IEnumerable<XmlNode>> funcQualities = strCategory => _objOffer.Qualities(strCategory, chkMetagenetic.Checked, chkLimitList.Checked);
+			if (txtSearch.Text.Trim() == "")
+				OfferList.ShowSorted(lstQualities, funcQualities(cboCategory.SelectedValue.ToString()));
 			else
-			{
-				OfferList.ShowSorted(lstQualities, _objOffer.Qualities(cboCategory.SelectedValue.ToString(), chkMetagenetic.Checked, chkLimitList.Checked));
-				return;
-			}
-			SortListItem objSort = new SortListItem();
-			lstQuality.Sort(objSort.Compare);
-			lstQualities.DataSource = null;
-			lstQualities.ValueMember = "Value";
-			lstQualities.DisplayMember = "Name";
-			lstQualities.DataSource = lstQuality;
+				OfferList.ShowSorted(lstQualities, OfferList.Search(_lstCategory, funcQualities, txtSearch.Text));
 		}
 
 		/// <summary>

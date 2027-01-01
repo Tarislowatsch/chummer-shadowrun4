@@ -265,48 +265,7 @@ namespace Chummer
 				return;
 			}
 
-			List<ListItem> lstCyberwares = new List<ListItem>();
-			string strCategoryFilter = "";
-
-			foreach (ListItem objAllowedCategory in _lstCategory)
-			{
-				if (objAllowedCategory.Value != "")
-					strCategoryFilter += "category = \"" + objAllowedCategory.Value + "\" or ";
-			}
-			
-			// Treat everything as being uppercase so the search is case-insensitive.
-			string strSearch = "/chummer/" + _strNode + "s/" + _strNode + "[(" + _objCharacter.Options.BookXPath() + ") and ((contains(translate(name,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + ") and not(translate)) or contains(translate(translate,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + "))";
-			if (strCategoryFilter != "")
-				strSearch += " and (" + strCategoryFilter + ")";
-			// Remove the trailing " or ";
-			strSearch = strSearch.Substring(0, strSearch.Length - 4) + ")";
-			strSearch += "]";
-
-			XmlNodeList objXmlCyberwareList = _objXmlDocument.SelectNodes(strSearch);
-			foreach (XmlNode objXmlCyberware in objXmlCyberwareList)
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlCyberware["name"].InnerText;
-				if (objXmlCyberware["translate"] != null)
-					objItem.Name = objXmlCyberware["translate"].InnerText;
-				else
-					objItem.Name = objXmlCyberware["name"].InnerText;
-
-				try
-				{
-					objItem.Name += " [" + _lstCategory.Find(objFind => objFind.Value == objXmlCyberware["category"].InnerText).Name + "]";
-					lstCyberwares.Add(objItem);
-				}
-				catch
-				{
-				}
-			}
-			SortListItem objSort = new SortListItem();
-			lstCyberwares.Sort(objSort.Compare);
-			lstCyberware.DataSource = null;
-			lstCyberware.ValueMember = "Value";
-			lstCyberware.DisplayMember = "Name";
-			lstCyberware.DataSource = lstCyberwares;
+			OfferList.ShowSorted(lstCyberware, OfferList.Search(_lstCategory, _objOffer.Implants, txtSearch.Text));
 		}
 
 		private void chkFree_CheckedChanged(object sender, EventArgs e)

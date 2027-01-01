@@ -134,9 +134,9 @@ namespace Chummer.GoldenMaster.Tests
 			{ "forms | critter", "65 Advanced to Tactical AR Software\\Tacsoft #D2F1DC46" },
 			{ "forms | search", "45 Advanced to Tactical AR Software\\Tacsoft #209005DC" },
 			{ "forms | search with biowire", "17 Sensor Software to Tactical AR Software\\Tacsoft #1C63C938" },
-			{ "forms | search ignoring rules", "13 Sensor Software to Tactical AR Software\\Tacsoft #0F0CD494" },
-			{ "forms | search for a sprite", "45 Advanced to Tactical AR Software\\Tacsoft #209005DC" },
-			{ "qualities | A.I. search", "3 Biocompatability (Bioware) [Positive]=Biocompatability (Bioware) to Biosystem Overstress [Negative]=Biosystem Overstress #3BA82A4A" },
+			{ "forms | search ignoring rules", "17 Sensor Software to Tactical AR Software\\Tacsoft #1C63C938" },
+			{ "forms | search for a sprite", "3 Common Use to Common Use\\Scan #F8C3F53A" },
+			{ "qualities | A.I. search", "nothing" },
 			{ "gear | mook", "106 categories #6350CC64" },
 			{ "options | none", "nothing" },
 			{ "options | Hacking", "18 Area to Viral Resistance #9ECAD5FD" },
@@ -157,7 +157,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "cyberware | adapsin", "Headware: 27 Attention Coprocessor to Voice Modulator (Secondary Pattern) #13550C6A in 12 grades at Standard; Eyeware: 21 Cybereyes Basic System to Vision Magnification #F20E626D in 12 grades at Standard; Earware: 10 Audio Enhancement to Spatial Recognizer #DD4F2636 in 12 grades at Standard; Biodrone Control: 5 CAST to TRACES #0D51A1E9 in 12 grades at Standard; Bodyware: 40 Auto-Injector (One-shot) to Wired Reflexes #10BEE79F in 12 grades at Standard; Cyberlimb: 17 Jigsaw Skull to Synthetic Torso #B54499C0 in 12 grades at Standard; Cyberlimb Enhancement: 17 Armor to Rotational Joints #50776D46 in 12 grades at Standard; Cyberlimb Accessory: 11 Cyber Holster to Telescoping Cyberlimb #9B279ABD in 12 grades at Standard; Cyberweapon: 27 Arm Blade to Taser #0B466861 in 12 grades at Standard; Cosmetic Modification: 13 Cybergland to Wet Sheath #77DA9DA5 in 12 grades at Standard; Cosmetic Implant: 7 Breast Implants to Retractable Horn Implants #6E91BF87 in 12 grades at Standard; Nanocybernetics: 7 Dynamic Handprints to Voice Mimic #5146BA17 in 12 grades at Standard" },
 			{ "cyberware | search", "12 Cybereyes Basic System [Eyeware]=Cybereyes Basic System to Single Cybereye [Eyeware]=Single Cybereye #A577D368 in 6 grades at Standard" },
 			{ "cyberware | modular search", "10 Cyberlimb Casemod Hand [Cosmetic Modification]=Cyberlimb Casemod Hand to Synthetic Hand [Cyberlimb]=Synthetic Hand #DA40A028 in 6 grades at Standard" },
-			{ "cyberware | search for a subsystem", "12 Cybereyes Basic System [Eyeware]=Cybereyes Basic System to Single Cybereye [Eyeware]=Single Cybereye #A577D368 in 6 grades at Standard" },
+			{ "cyberware | search for a subsystem", "10 Eye Dart [Cyberweapon]=Eye Dart to Single Cybereye [Eyeware]=Single Cybereye #EE1FB3EE in 6 grades at Standard" },
 			{ "bioware | all", "Basic: 47 Adrenal Regulator to Vocal Range Enhancer #BD5DEB2E in 5 grades at Standard; Biosculpting: 7 Biosculpting, Metatype Change to Biosculpting, Sex Change #C5356F87 in 5 grades at Standard; Cosmetic: 9 Chameleon Skin to Skin Pigmentation + Biotattoos #08BD8954 in 5 grades at Standard; Cultured: 12 Cerebral Booster to Trauma Damper #9D2620DA in 4 grades at Standard; Endosymbiont: 6 Booster to Stalwart #5B86EFA9 in 5 grades at Standard; Genetech: Genetic Restoration: 8 Age Rejuvenation, Léonization to Revitalization #196D0623 in 5 grades, fixed at Standard; Genetech: Phenotype Adjustments: 9 DNA Masking, Genewipe to Phenotypic Alteration, Print Removal #31A82E37 in 5 grades, fixed at Standard; Genetech: Transgenics: 26 Enhanced Protein Exchange, Adapsin to Transgenic Alteration, Animal Features #2D55739D in 5 grades, fixed at Standard; Genetic Infusions: 4 Braveheart to Sideways #F5F34A60 in 5 grades, fixed at Standard; Organs and Limbs: 14 Eye to Spinal Cord #99EC6932 in 5 grades at Standard; Symbiont: 3 Carapace to Sac #277D7B5E in 5 grades, fixed at Standard" },
 			{ "bioware | locked grade", "Basic: 47 Adrenal Regulator to Vocal Range Enhancer #BD5DEB2E in 5 grades, fixed at Alphaware; Biosculpting: 7 Biosculpting, Metatype Change to Biosculpting, Sex Change #C5356F87 in 5 grades, fixed at Alphaware; Cosmetic: 9 Chameleon Skin to Skin Pigmentation + Biotattoos #08BD8954 in 5 grades, fixed at Alphaware; Cultured: 12 Cerebral Booster to Trauma Damper #9D2620DA in 4 grades, fixed at Alphaware; Endosymbiont: 6 Booster to Stalwart #5B86EFA9 in 5 grades, fixed at Alphaware; Genetech: Genetic Restoration: 8 Age Rejuvenation, Léonization to Revitalization #196D0623 in 5 grades, fixed at Standard; Genetech: Phenotype Adjustments: 9 DNA Masking, Genewipe to Phenotypic Alteration, Print Removal #31A82E37 in 5 grades, fixed at Standard; Genetech: Transgenics: 26 Enhanced Protein Exchange, Adapsin to Transgenic Alteration, Animal Features #2D55739D in 5 grades, fixed at Standard; Genetic Infusions: 4 Braveheart to Sideways #F5F34A60 in 5 grades, fixed at Standard; Organs and Limbs: 14 Eye to Spinal Cord #99EC6932 in 5 grades, fixed at Standard; Symbiont: 3 Carapace to Sac #277D7B5E in 5 grades, fixed at Standard" },
 			{ "bioware | search for a symbiont", "1 Carapace [Symbiont]=Carapace in 5 grades, fixed at Standard" },
@@ -173,8 +173,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "gear | search", "35 Ammo: Sensor Rounds [Ammunition]=Ammo: Sensor Rounds^Ammunition to Vehicle Sensor [Sensors]=Vehicle Sensor^Sensors #018EC762" },
 			{ "gear | search for armor", "5 Atmosphere Sensor [Sensor Functions]=Atmosphere Sensor^Sensor Functions to Sensor Tags [RFID Tags]=Sensor Tags^RFID Tags #24719AE9" },
 			{ "gear | search in categories", "11 Extra-Large Vehicle Sensor [Sensors]=Extra-Large Vehicle Sensor^Sensors to Vehicle Sensor [Sensors]=Vehicle Sensor^Sensors #128F8F15" },
-			{ "gear | search for holders", "19 Alchemy Microlab [Enchanting Tools]=Alchemy Microlab^Enchanting Tools to Subvocal Microphone [Commlink Accessories]=Subvocal Microphone^Commlink Accessories #74948926" },
-			{ "gear | search for an upgrade", "10 Response 1 [Commlink Upgrade]=Response 1^Commlink Upgrade to Response 9 [Commlink Upgrade]=Response 9^Commlink Upgrade #D71912C8" },
+			{ "gear | search for holders", "17 Alchemy Microlab [Enchanting Tools]=Alchemy Microlab^Enchanting Tools to Subvocal Microphone [Commlink Accessories]=Subvocal Microphone^Commlink Accessories #10B645E5" },
+			{ "gear | search for an upgrade", "2 Response 3 [Commlink Upgrade]=Response 3^Commlink Upgrade to Response 4 [Commlink Upgrade]=Response 4^Commlink Upgrade #7EFB4EEC" },
 			{ "armor mods | none", "30 AR Enhanced to YNT SoftWeave #6B7DAB0F" },
 			{ "armor mods | helmets", "31 AR Enhanced to YNT SoftWeave #E9E42851" },
 			{ "armor mods | military armor", "54 AR Enhanced to YNT SoftWeave #08C04A19" },
@@ -224,6 +224,38 @@ namespace Chummer.GoldenMaster.Tests
 			PinnedLines.AssertEqual("Offers differ from the pin", kind + " | ", Pinned,
 				Windows.Where(pair => pair.Key.StartsWith(kind + " | "))
 					.ToDictionary(pair => pair.Key, pair => Offer(pair.Value)));
+		}
+
+		[Fact]
+		public void TheOffersAreTranslated()
+		{
+			PinnedLines.AssertEqual("German offers differ from the pin", new[]
+			{
+				"Programmoption: 24 Biofeedback to Virenresistenz=Viral Resistance #2A9349D2; SimSinn: 3 BTL-Aufzeichnung=BTL Recording to VR-Spiel=VR Game #6C97BD11",
+				"11 Augenarbeitslaser [Augen-Cyberware]=Eye Tool Laser to Einzelnes Cyberauge [Augen-Cyberware]=Single Cybereye #AF32D5B9 in 6 grades at Standard",
+				"4 Sensor=Sensor Software to Standardprogramm\\Analyse=Analyze #F3589D69",
+				"1 Exotische Fernkampfwaffe (Lasers)=Exotic Ranged Weapon (Lasers)",
+				"8 Athletik=Athletics to Tierhaltung=Animal Husbandry #8B30B435",
+			}, TranslatedLoad.InLanguage<German>("de", worker => worker.Offers()));
+		}
+
+		public sealed class German : LanguageWorker
+		{
+			public string[] Offers()
+			{
+				return new[]
+				{
+					Offer(() => Gears(form =>
+					{
+						form.Offer.AllowedCategories = new[] { "Simsense" };
+						form.Offer.AddonCategories = new[] { "Program Options" };
+					})),
+					Offer(() => Searching(Ware(), "auge")),
+					Offer(() => Searching(new frmSelectProgram(Human()), "analy")),
+					Offer(() => new frmSelectSkill(Gunner()) { OnlySkill = "Exotic Ranged Weapon (Lasers)" }),
+					Offer(() => new frmSelectSkillGroup { ExcludeCategory = "Combat Active, Technical Active" }),
+				};
+			}
 		}
 
 		[Theory]
