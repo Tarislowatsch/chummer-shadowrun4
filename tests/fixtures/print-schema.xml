@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="11">
+<printschema version="12">
 	<element kind="#document/characters">
 		<field name="character" />
 	</element>

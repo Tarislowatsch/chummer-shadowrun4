@@ -116,9 +116,10 @@ namespace Chummer.GoldenMaster.Tests
 			return LoadFile(path, new RecordingMugshotStore());
 		}
 
+		// Without the data state: it would change every baseline with every new data entry.
 		internal static string PrintLoaded(Character character)
 		{
-			return CharacterPrint.ToXml(new[] { character });
+			return Regex.Replace(CharacterPrint.ToXml(new[] { character }), "<datastate>.*?</datastate>", "");
 		}
 
 		// - read from the save, not the loaded character: the oracle must not depend on Load

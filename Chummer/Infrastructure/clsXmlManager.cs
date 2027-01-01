@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Xml;
 using System.Windows.Forms;
@@ -367,12 +368,35 @@ namespace Chummer
 			return objReference.XmlContent;
 		}
 
-		// The override or custom data files merged into the given XML file.
-		private static string[] MergedFiles(string strPrefix, string strFileName)
+		private static string DataDirectory
+		{
+			get
+			{
+				return Path.Combine(Application.StartupPath, "data");
+			}
+		}
+
+		/// <summary>
+		/// Full paths of the data files that come with the program.
+		/// </summary>
+		public static string[] BaseFiles()
+		{
+			return Directory.GetFiles(DataDirectory, "*.xml")
+				.Where(strFile => !Path.GetFileName(strFile).StartsWith("custom", StringComparison.OrdinalIgnoreCase)
+					&& !Path.GetFileName(strFile).StartsWith("override", StringComparison.OrdinalIgnoreCase))
+				.ToArray();
+		}
+
+		/// <summary>
+		/// Full paths of the override or custom data files merged into the given XML file.
+		/// </summary>
+		/// <param name="strPrefix">override or custom.</param>
+		/// <param name="strFileName">Name of the XML file they are merged into.</param>
+		public static string[] MergedFiles(string strPrefix, string strFileName)
 		{
 			if (strFileName == "improvements.xml")
 				return new string[0];
-			return Directory.GetFiles(Path.Combine(Application.StartupPath, "data"), strPrefix + "*_" + strFileName);
+			return Directory.GetFiles(DataDirectory, strPrefix + "*_" + strFileName);
 		}
 
 		// - a changed, added or removed file invalidates the cached document
@@ -413,13 +437,12 @@ namespace Chummer
 			objWriter.WriteStartElement("results");
 
 			string strPath = Path.Combine(Application.StartupPath, "data");
-			foreach (string strFile in Directory.GetFiles(strPath, "*.xml"))
+			foreach (string strFile in BaseFiles())
 			{
 				string strPathReplace = strPath + Path.DirectorySeparatorChar;
 				string strFileName = strFile.Replace(strPathReplace, string.Empty);
 
-				// Do not bother to check custom files.
-				if (!strFileName.StartsWith("custom") && !strFileName.StartsWith("override") && !strFile.Contains("packs.xml") && !strFile.Contains("ranges.xml"))
+				if (!strFile.Contains("packs.xml") && !strFile.Contains("ranges.xml"))
 				{
 					// Load the current English file.
 					XmlDocument objEnglishDoc = new XmlDocument();

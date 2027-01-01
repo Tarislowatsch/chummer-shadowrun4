@@ -336,10 +336,11 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		// - "type literal" -> count of "/*" steps that carry no name filter
-		// - each walks every collection of a file on purpose: load, merge, kit editor
+		// - each walks every collection of a file on purpose: load, merge, kit editor, key list
 		public static readonly IReadOnlyDictionary<string, int> KnownWildcardLiterals =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
+				{ "CatalogKey /chummer/*[not(self::grades)]/*[name]", 1 },
 				{ "XmlManager /chummer/*", 3 },
 				{ "frmCreatePACKSKit /chummer/*", 1 },
 				{ "frmSelectPACKSKit /chummer/packs/*", 1 },

@@ -64,3 +64,6 @@ tests/fixtures/create/** -text
 
 # - field list of the print, compared byte for byte like the prints
 tests/fixtures/print-schema.xml -text
+
+# - data state of the print, compared byte for byte like the prints
+tests/fixtures/data-state.xml -text

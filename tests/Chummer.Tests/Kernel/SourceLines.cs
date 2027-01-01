@@ -155,14 +155,18 @@ namespace Chummer.Tests.Kernel
 				.Where(line => line.Length > 0));
 		}
 
+		// - 16 hex characters: collision-safe enough while the pinned table stays readable
 		internal static string Fingerprint(IEnumerable<string> lines)
+		{
+			return Hash(lines).Substring(0, 16);
+		}
+
+		internal static string Hash(IEnumerable<string> lines)
 		{
 			using (SHA256 sha = SHA256.Create())
 			{
 				byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(string.Join("\n", lines)));
-
-				// - 16 hex characters: collision-safe enough while the pinned table stays readable
-				return BitConverter.ToString(hash).Replace("-", string.Empty).Substring(0, 16);
+				return BitConverter.ToString(hash).Replace("-", string.Empty);
 			}
 		}
 	}
