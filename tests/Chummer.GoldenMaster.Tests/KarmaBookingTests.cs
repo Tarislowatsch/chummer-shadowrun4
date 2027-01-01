@@ -241,6 +241,28 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.DoesNotContain(Title("MessageTitle_NotEnoughKarma"), result.DialogTitles);
 		}
 
+		// Quickening changes nothing but the karma: only the form shows that the handler went on.
+		[Fact]
+		public void AQuickeningIsShownAndLeavesTheCharacterUnsaved()
+		{
+			Refusal quickening = Refusals["quickening"];
+			FormHost.Shared.OpenChecked(Magician, (form, character) =>
+			{
+				FormHost.SetClean(form);
+
+				quickening.Buy(form);
+
+				Assert.Equal(Price - 7, character.Karma);
+				Assert.Equal((Price - 7).ToString(), FormHost.ControlField<ToolStripStatusLabel>(form, "tssKarma").Text);
+				Assert.True(FormHost.IsDirty(form));
+			}, quickening.Choose, character =>
+			{
+				character.Options.ConfirmKarmaExpense = true;
+				character.Karma = Price;
+				quickening.Prepare(character);
+			}, new[] { FormHost.IDYES });
+		}
+
 		private static void RaiseComplexForm(Form form, Func<TechProgram, string> id)
 		{
 			Pick(form, "treComplexForms", id(CharacterOf(form).TechPrograms.Single()));
