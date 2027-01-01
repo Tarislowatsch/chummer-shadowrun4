@@ -8516,7 +8516,10 @@ namespace Chummer
 					_objController.MoveGearRoot(intNewIndex, nodDestination, treGear);
 			}
 			if (_objDragButton == MouseButtons.Right)
+			{
 				_objController.MoveGearParent(intNewIndex, nodDestination, treGear, cmsGear);
+				_objController.PopulateFocusList(treFoci);
+			}
 
 			// Clear the background color for all Nodes.
 			_objFunctions.ClearNodeBackground(treGear, null);

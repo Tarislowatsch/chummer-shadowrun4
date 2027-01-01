@@ -89,9 +89,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | focus, dragged into other gear",
-				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed Power "
-				+ "Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); listed Spellcasting "
-				+ "Focus (Combat) (Force 5); dirty"
+				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
+				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
+				+ "dirty"
 			},
 			{
 				"career | gear, taken off and put on with a plugin that is off",
@@ -294,9 +294,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | focus, dragged into other gear",
-				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed Power "
-				+ "Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); listed Spellcasting "
-				+ "Focus (Combat) (Force 5); dirty"
+				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
+				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
+				+ "dirty"
 			},
 			{ "creation | gear, rated", "case Skill Disguise 1; dirty" },
 			{
