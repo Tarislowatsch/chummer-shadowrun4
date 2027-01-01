@@ -65,6 +65,22 @@ namespace Chummer.GoldenMaster.Tests
 				new[] { program.InternalId, program.Options.Single().InternalId }));
 		}
 
+		[Theory]
+		[InlineData("Entropic Sprites", "Spike Sprite", 7, "Cascading 3")]
+		[InlineData("Entropic Sprites", "Spike Sprite", 8, "Cascading 4")]
+		[InlineData("Protosapients", "Daemon", 8, "Cascading 4, Expert Offense 4")]
+		[InlineData("Protosapients", "Grue", 12, "Cascading 6, Expert Offense 4")]
+		public void AGrantedComplexFormHasAtMostItsMaximumRating(string category, string metatype, int force, string expected)
+		{
+			Character character = new Character();
+
+			MetatypeForm.Choose(character, "critters.xml", category, metatype, "None",
+				form => FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = force);
+
+			Assert.Equal(expected, string.Join(", ", character.TechPrograms.Where(program => program.MaxRating > 0)
+				.Select(program => program.Name + " " + program.Rating)));
+		}
+
 		private static Character Grant(string entries, Action<Character, XmlNode> grant)
 		{
 			Character character = new Character();

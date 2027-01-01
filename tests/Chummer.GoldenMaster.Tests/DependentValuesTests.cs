@@ -274,6 +274,19 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(expected, character.TechPrograms.Max(program => program.Rating));
 		}
 
+		// Older versions saved critters with a higher rating.
+		[Fact]
+		public void AComplexFormStaysWithinItsMaximumRating()
+		{
+			Character character = Updated(TechnomancerInCreation, loaded =>
+			{
+				loaded.TechPrograms[0].Rating = 4;
+				loaded.TechPrograms[0].MaxRating = 3;
+			});
+
+			Assert.Equal(4, character.TechPrograms[0].Rating);
+		}
+
 		[Theory]
 		[InlineData(3, 0, 3, 3)]
 		[InlineData(3, -1, 3, 2)]
