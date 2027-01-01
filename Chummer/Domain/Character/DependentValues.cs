@@ -12,9 +12,6 @@ namespace Chummer
 		private const string EssenceLoss = "Essence Loss";
 		private const string Cyberzombie = "Cyberzombie Attributes";
 
-		private static readonly string[] AllAttributes =
-			BuildPointCalculator.PrimaryAttributes.Concat(BuildPointCalculator.SpecialAttributes).ToArray();
-
 		private readonly Character _objCharacter;
 		private readonly ImprovementManager _objImprovementManager;
 		private readonly List<CreationLimit> _lstMetLimits = new List<CreationLimit>();
@@ -135,7 +132,7 @@ namespace Chummer
 			_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MutantCritter, "");
 
 			// MAG lost to Essence was never given back, so it does not offset other points.
-			int intAttributes = AllAttributes.Select(_objCharacter.GetAttribute)
+			int intAttributes = BuildPointCalculator.AllAttributes.Select(_objCharacter.GetAttribute)
 				.Sum(objAttribute => Math.Max(0, objAttribute.Value - objAttribute.MetatypeMinimum));
 			int intSkills = _objCharacter.Skills.Sum(objSkill => objSkill.Rating) - _objCharacter.MutantCritterBaseSkills;
 			int intQualities = _objCharacter.Qualities
@@ -160,7 +157,7 @@ namespace Chummer
 		private void KeepAttributesInBounds()
 		{
 			CreationLimits objLimits = new CreationLimits(_objCharacter);
-			foreach (string strAttribute in AllAttributes)
+			foreach (string strAttribute in BuildPointCalculator.AllAttributes)
 			{
 				Attribute objAttribute = _objCharacter.GetAttribute(strAttribute);
 				int intValue = objAttribute.WithinBounds(objAttribute.Value);

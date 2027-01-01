@@ -120,8 +120,7 @@ namespace Chummer.GoldenMaster.Tests
 				BuildPoints = 80,
 				Metatype = "Human",
 			};
-			foreach (string name in BuildPointCalculator.PrimaryAttributes
-				.Concat(BuildPointCalculator.SpecialAttributes))
+			foreach (string name in BuildPointCalculator.AllAttributes)
 			{
 				character.GetAttribute(name).AssignLimits("1", "6", "9");
 				character.GetAttribute(name).Value = 1;

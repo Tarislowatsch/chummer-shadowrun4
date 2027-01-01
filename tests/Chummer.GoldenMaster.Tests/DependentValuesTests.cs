@@ -383,8 +383,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static IEnumerable<Attribute> Attributes(Character character)
 		{
-			return BuildPointCalculator.PrimaryAttributes.Concat(BuildPointCalculator.SpecialAttributes)
-				.Select(character.GetAttribute);
+			return BuildPointCalculator.AllAttributes.Select(character.GetAttribute);
 		}
 
 		// Also proves that a second run changes nothing.

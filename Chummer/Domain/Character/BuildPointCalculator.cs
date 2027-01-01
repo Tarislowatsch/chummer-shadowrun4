@@ -11,6 +11,7 @@ namespace Chummer
 	{
 		public static readonly IReadOnlyList<string> PrimaryAttributes = Array.AsReadOnly(new[] { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL" });
 		public static readonly IReadOnlyList<string> SpecialAttributes = Array.AsReadOnly(new[] { "EDG", "MAG", "RES" });
+		public static readonly IReadOnlyList<string> AllAttributes = Array.AsReadOnly(PrimaryAttributes.Concat(SpecialAttributes).ToArray());
 
 		private readonly Character _objCharacter;
 		private readonly CharacterOptions _objOptions;

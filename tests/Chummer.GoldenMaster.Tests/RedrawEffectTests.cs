@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
@@ -202,10 +203,9 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			FormHost.Shared.OpenChecked(MagicianInCreation, (form, character) =>
 			{
-				string[] names = BuildPointCalculator.PrimaryAttributes
-					.Concat(BuildPointCalculator.SpecialAttributes).ToArray();
+				IReadOnlyList<string> names = BuildPointCalculator.AllAttributes;
 				character.IgnoreRules = true;
-				for (int i = 0; i < names.Length; i++)
+				for (int i = 0; i < names.Count; i++)
 					character.GetAttribute(names[i]).AssignLimits("1", (i + 2).ToString(), "20");
 				Redraw(form);
 

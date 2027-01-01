@@ -10,8 +10,6 @@ namespace Chummer
 	/// </summary>
 	public sealed class Requirement
 	{
-		private static readonly string[] AttributeCodes = { "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "MAG", "RES", "EDG" };
-
 		private readonly Character _objCharacter;
 		private readonly XmlNode _objNode;
 
@@ -30,7 +28,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// The translated name of what is needed, or the amount of Karma. Empty for a condition without a name.
+		/// The translated name or the amount of Karma, empty for a condition without a name.
 		/// </summary>
 		public string Name
 		{
@@ -118,7 +116,7 @@ namespace Chummer
 
 		private int AttributeTotal(string strFormula)
 		{
-			foreach (string strCode in AttributeCodes)
+			foreach (string strCode in BuildPointCalculator.AllAttributes)
 				strFormula = strFormula.Replace(strCode, _objCharacter.GetAttribute(strCode).Value.ToString());
 			XPathNavigator objNavigator = new XmlDocument().CreateNavigator();
 			return Convert.ToInt32(objNavigator.Evaluate(strFormula));
@@ -126,7 +124,7 @@ namespace Chummer
 
 		private int GroupRating(string strName)
 		{
-			SkillGroup objGroup = _objCharacter.SkillGroups.FirstOrDefault(objFind => objFind.Name == strName);
+			SkillGroup objGroup = SkillGroupRules.Find(_objCharacter, strName);
 			return objGroup == null ? 0 : objGroup.Rating;
 		}
 
