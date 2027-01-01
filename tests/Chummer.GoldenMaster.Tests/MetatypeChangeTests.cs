@@ -132,6 +132,7 @@ namespace Chummer.GoldenMaster.Tests
 		// - the fixture Human ignores the rules, the step "rules" switches them on
 		// - BOD 6 and CHA 4 of a human are both at the maximum of a troll
 		// - CHA 4 costs a troll 15 BP more, half of 370 BP does not cover that
+		// - CHA 6 falls to 4 before the points are counted, half of 392 BP covers that
 		[Theory]
 		[InlineData("BOD 9, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
 			"You cannot have more than one Attribute at its maximum value during character creation.",
@@ -139,6 +140,11 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("BOD 7, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
 			"You cannot spend more than 185 BP on Attributes.",
 			Human, "rules", "CHA 4", "BuildPoints 370", "Metahuman/Troll/None")]
+		[InlineData("BOD 8, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1", "",
+			Human, "CHA 6", "BuildPoints 392", "rules", "Metahuman/Troll/None")]
+		[InlineData("BOD 10, AGI 3, REA 3, STR 7, CHA 3, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
+			"You cannot have more than one Attribute at its maximum value during character creation.",
+			Human, "BuildPoints 1000", "BOD 6", "CHA 6", "rules", "Metahuman/Troll/None")]
 		[InlineData("BOD 10, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1", "",
 			Human, "BOD 6", "CHA 4", "Metahuman/Troll/None")]
 		[InlineData("BOD 4, AGI 4, REA 5, STR 4, CHA 3, INT 4, LOG 5, WIL 5, EDG 3, MAG 6, RES 0", "",
@@ -150,6 +156,24 @@ namespace Chummer.GoldenMaster.Tests
 			string rule = limit == "" ? "" : "'Attribute Rule' [OK] [" + limit + "] -> OK";
 			PinnedLines.AssertEqual(string.Join(", ", steps), new[] { attributes, rule },
 				new[] { state[1], string.Join(" | ", result.DialogTexts.Where(text => text.StartsWith("'Attribute Rule'"))) });
+		}
+
+		[Theory]
+		[InlineData("Metahuman/Ork/Hobgoblin", "Ork (Hobgoblin) | RC 49 | Runner's Companion page 49 | 20 BP | BOD True")]
+		[InlineData("Special/A.I./None", "A.I. | RC 88 | Runner's Companion page 88 | 110 BP | BOD False")]
+		public void TheWindowShowsTheNewMetatype(string metatype, string expected)
+		{
+			string shown = null;
+			FormHost.Shared.OpenChecked(Human, (form, character) =>
+			{
+				((frmCreate)form).ChangeMetatype();
+				shown = string.Join(" | ", FormHost.ControlField<Label>(form, "lblMetatype").Text,
+					FormHost.ControlField<Label>(form, "lblMetatypeSource").Text,
+					KarmaTooltipTests.Tooltip(form, "lblMetatypeSource"), FormHost.ControlField<Label>(form, "lblMetatypeBP").Text,
+					"BOD " + FormHost.ControlField<NumericUpDown>(form, "nudBOD").Enabled);
+			}, answer: dialog => ChooseMetatype(dialog, metatype));
+
+			PinnedLines.AssertEqual(metatype, new[] { expected }, new[] { shown });
 		}
 
 		[Theory]
@@ -213,12 +237,17 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Names(character.Weapons.Where(weapon => !before.Contains(weapon.InternalId)).Select(weapon => weapon.Name)),
 				}).ToArray();
-			}, answer: dialog => FormHost.Confirm<frmMetatype>(dialog, () =>
-			{
-				string[] chosen = step.Split('/');
-				MetatypeForm.Select(dialog, chosen[0], chosen[1], chosen[2]);
-			}));
+			}, answer: dialog => ChooseMetatype(dialog, step));
 			return state;
+		}
+
+		private static bool ChooseMetatype(Form dialog, string metatype)
+		{
+			return FormHost.Confirm<frmMetatype>(dialog, () =>
+			{
+				string[] chosen = metatype.Split('/');
+				MetatypeForm.Select(dialog, chosen[0], chosen[1], chosen[2]);
+			});
 		}
 
 		private static IEnumerable<string> State(Form form, Character character)
