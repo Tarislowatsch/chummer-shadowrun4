@@ -24,7 +24,7 @@ namespace Chummer.Tests.Consumption.Fields
 		[Fact]
 		public void TheSpliceScanSeesTheDataLookups()
 		{
-			Assert.True(ControlTextLookups.All.Count > 450, "Only " + ControlTextLookups.All.Count + " splices found");
+			Assert.True(ControlTextLookups.All.Count > 400, "Only " + ControlTextLookups.All.Count + " splices found");
 		}
 	}
 }

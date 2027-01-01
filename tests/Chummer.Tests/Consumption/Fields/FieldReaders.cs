@@ -91,25 +91,16 @@ namespace Chummer.Tests.Consumption.Fields
 
 		public static IReadOnlyList<ElementName> AllElementNames => CachedCorpus.Value.Names;
 
-		public enum ReadStyle
-		{
-			// - one loop walks the group and compares each child's .Name to a literal
-			NameDispatch,
-
-			// - one literal per tag, written as "<group>/<tag>"
-			PathLiterals,
-		}
-
 		// One consumer that reads one requirement group of one file.
 		public sealed class RequirementReader
 		{
-			public RequirementReader(string file, string itemPath, string group, SourceAnchor consumer, ReadStyle style)
+			public RequirementReader(string file, string itemPath, string group, SourceAnchor consumer, SourceAnchor conditions)
 			{
 				File = file;
 				ItemPath = itemPath;
 				Group = group;
 				Consumer = consumer;
-				Style = style;
+				Conditions = conditions;
 			}
 
 			public string File { get; }
@@ -118,46 +109,36 @@ namespace Chummer.Tests.Consumption.Fields
 
 			public string Group { get; }
 
-			// - the loop or the first literal it is read off
+			// - the line that selects the group
 			public SourceAnchor Consumer { get; }
 
-			public ReadStyle Style { get; }
+			// - the switch over the tags inside the group
+			public SourceAnchor Conditions { get; }
 
 			public string Key => File + " " + Group;
 		}
+
+		private static readonly SourceAnchor Required = new SourceAnchor("Requirement.IsMet", "switch (Kind)");
+		private static readonly SourceAnchor Forbidden = new SourceAnchor("RequirementCheck.ForbiddenNames", "switch (objNode.Name)");
 
 		// - read off by hand: which consumer walks which group of which file
 		// - the tags each group accepts come from the consumer source, not from this table
 		public static readonly IReadOnlyList<RequirementReader> Readers = new[]
 		{
 			new RequirementReader("echoes.xml", "echoes/echo", "required/allof",
-				new SourceAnchor("frmSelectMetamagic.RequirementMet",
-					"SelectNodes(\"required/allof/metamagic\")"),
-				ReadStyle.PathLiterals),
+				new SourceAnchor("RequirementCheck.OfMetamagic", "SelectNodes(\"required/allof\")"), Required),
 			new RequirementReader("metamagic.xml", "metamagics/metamagic", "required/allof",
-				new SourceAnchor("frmSelectMetamagic.RequirementMet",
-					"SelectNodes(\"required/allof/metamagic\")"),
-				ReadStyle.PathLiterals),
+				new SourceAnchor("RequirementCheck.OfMetamagic", "SelectNodes(\"required/allof\")"), Required),
 			new RequirementReader("powers.xml", "powers/power", "required/allof",
-				new SourceAnchor("frmSelectPower.AcceptForm",
-					"SelectNodes(\"required/allof/quality\")"),
-				ReadStyle.PathLiterals),
+				new SourceAnchor("RequirementCheck.AddRequired", "SelectNodes(\"required/allof\")"), Required),
 			new RequirementReader("powers.xml", "powers/power", "required/oneof",
-				new SourceAnchor("frmSelectPower.AcceptForm",
-					"SelectNodes(\"required/oneof/quality\")"),
-				ReadStyle.PathLiterals),
+				new SourceAnchor("RequirementCheck.AddRequired", "SelectNodes(\"required/oneof\")"), Required),
 			new RequirementReader("qualities.xml", "qualities/quality", "forbidden/oneof",
-				new SourceAnchor("frmSelectQuality.RequirementMet",
-					"SelectNodes(\"forbidden/oneof\")"),
-				ReadStyle.NameDispatch),
+				new SourceAnchor("RequirementCheck.OfQuality", "SelectNodes(\"forbidden/oneof\")"), Forbidden),
 			new RequirementReader("qualities.xml", "qualities/quality", "required/oneof",
-				new SourceAnchor("frmSelectQuality.RequirementMet",
-					"SelectNodes(\"required/oneof\")"),
-				ReadStyle.NameDispatch),
+				new SourceAnchor("RequirementCheck.AddRequired", "SelectNodes(\"required/oneof\")"), Required),
 			new RequirementReader("qualities.xml", "qualities/quality", "required/allof",
-				new SourceAnchor("frmSelectQuality.RequirementMet",
-					"SelectNodes(\"required/allof\")"),
-				ReadStyle.NameDispatch),
+				new SourceAnchor("RequirementCheck.AddRequired", "SelectNodes(\"required/allof\")"), Required),
 		};
 
 		// One place a literal names a requirement block: bare, as a group, or with a tag below it.
@@ -212,6 +193,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmCreate required/allof/metavariant", "ChangeMetatype re-checks a quality's metavariant" },
 				{ "frmCreate required/oneof/metatype", "ChangeMetatype re-checks a quality's metatype" },
 				{ "frmCreate required/oneof/metavariant", "ChangeMetatype re-checks a quality's metavariant" },
+				{ "frmSelectQuality required/oneof", "the box for metagenetic qualities narrows the list" },
 			};
 
 		// - keyed by group: a new oneof read in a file listed for allof must fail too
@@ -264,37 +246,15 @@ namespace Chummer.Tests.Consumption.Fields
 			return selects ? null : reader.Key + ": " + resolution.Site + " selects no " + reader.Group;
 		}
 
-		private static readonly Regex NameComparison = new Regex(@"\.Name\s*==\s*""([^""]+)""");
+		private static readonly Regex CaseLabel = new Regex(@"\bcase\s+""([^""]+)""\s*:");
 
 		// - public so the detection tests can drive it with hand-built source
-		// - NameDispatch takes the loop that follows the one literal equal to the group
-		public static IReadOnlyCollection<string> TagsReadBy(RequirementReader reader, SourceLines source)
+		// - start: 0-based line of the switch
+		public static IReadOnlyCollection<string> TagsReadBy(SourceLines source, int start)
 		{
-			if (reader.Style == ReadStyle.PathLiterals)
-			{
-				string prefix = reader.Group + "/";
-				return new HashSet<string>(
-					source.Code.SelectMany(NameLookups.Tokenize)
-						.Where(token => token.IsLiteral && token.Text.StartsWith(prefix, StringComparison.Ordinal))
-						.Select(token => Identifier.Match(token.Text.Substring(prefix.Length)).Value)
-						.Where(tag => tag.Length > 0),
-					StringComparer.Ordinal);
-			}
-
-			int[] starts = Enumerable.Range(0, source.Code.Length)
-				.SelectMany(i => NameLookups.Tokenize(source.Code[i])
-					.Where(token => token.IsLiteral && token.Text == reader.Group)
-					.Select(token => i))
-				.ToArray();
-			if (starts.Length != 1)
-			{
-				throw new InvalidOperationException(reader.Consumer.Display + " must select \"" + reader.Group
-					+ "\" exactly once, found " + starts.Length);
-			}
-
 			return new HashSet<string>(
-				source.BlockFrom(starts[0]).Code
-					.SelectMany(line => NameComparison.Matches(line).Cast<Match>())
+				source.BlockFrom(start).Code
+					.SelectMany(line => CaseLabel.Matches(line).Cast<Match>())
 					.Select(match => match.Groups[1].Value),
 				StringComparer.Ordinal);
 		}
@@ -306,14 +266,11 @@ namespace Chummer.Tests.Consumption.Fields
 
 		private static readonly Lazy<IReadOnlyDictionary<RequirementReader, IReadOnlyCollection<string>>> CachedTags =
 			new Lazy<IReadOnlyDictionary<RequirementReader, IReadOnlyCollection<string>>>(() =>
-				Readers.ToDictionary(reader => reader,
-					reader => TagsReadBy(reader, ConsumerFile(reader).Source)));
-
-		// - the file the consumer resolves to: its whole text is the reader's scope
-		private static SourceCorpus.SourceFile ConsumerFile(RequirementReader reader)
-		{
-			return Resolved(reader.Consumer).File;
-		}
+				Readers.ToDictionary(reader => reader, reader =>
+				{
+					SourceAnchors.Resolution conditions = Resolved(reader.Conditions);
+					return TagsReadBy(conditions.File.Source, conditions.Line - 1);
+				}));
 
 		public static string ConsumerSite(SourceAnchor consumer)
 		{

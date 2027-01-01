@@ -51,7 +51,6 @@ namespace Chummer.Tests.Consumption.Expressions
 		private const string FadingTip = "strTip = lblFadingAttributes.Text.Replace(";
 		private const string DrainLabel = "lblDrainAttributes.Text = lblDrainAttributes.Text.Replace(\"BOD\"";
 		private const string FadingLabel = "lblFadingAttributes.Text = lblFadingAttributes.Text.Replace(\"BOD\"";
-		private const string AttributeTotal = "strAttributes = strAttributes.Replace(\"BOD\"";
 
 		// - every other chain wide enough to look like a drain consumer
 		public static readonly IReadOnlyList<(SourceAnchor Start, string Reason)> OtherChains = new[]
@@ -65,10 +64,6 @@ namespace Chummer.Tests.Consumption.Expressions
 			(new SourceAnchor("frmCreate.treSpells_AfterSelect", DrainTip), "drain tooltip text"),
 			(new SourceAnchor("frmCreate.cboTradition_SelectedIndexChanged", DrainLabel), "localizes the drain label"),
 			(new SourceAnchor("frmCreate.UpdateCharacterInfo", FadingTip), "fading tooltip text"),
-			(new SourceAnchor("frmSelectQuality.RequirementMet", AttributeTotal, 1, 2),
-				"attributetotal requirements"),
-			(new SourceAnchor("frmSelectQuality.RequirementMet", AttributeTotal, 2, 2),
-				"attributetotal requirements"),
 		};
 
 		// - fewer codes is a single-purpose formula: weapon damage STR, spell range MAG

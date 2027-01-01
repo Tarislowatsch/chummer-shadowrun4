@@ -298,7 +298,6 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmSelectCyberware /chummer/{_strNode}s/{_strNode}", 4 },
 				// metamagics/metamagic or echoes/echo
 				{ "frmSelectMetamagic /chummer/{_strRoot}/{_strNode}", 1 },
-				{ "frmSelectMetamagic /chummer/{strParent}/{strChild}", 2 },
 				// - built apart, then used in "/chummer/skills/skill[" + strFilter + "]"
 				{ "frmSelectSkill (filter built in strFilter)", 1 },
 			};

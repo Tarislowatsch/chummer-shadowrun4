@@ -29,6 +29,7 @@ namespace Chummer.GoldenMaster.Tests
 					character.Qualities.Add(new Quality(character) { Name = Probe });
 				} },
 			{ "drake", character => LearnedItems.AddQuality(character, "Drake") },
+			{ "adept drake", character => { LearnedItems.AddQuality(character, "Adept"); LearnedItems.AddQuality(character, "Drake"); } },
 			{ "speaker", character => character.Qualities.Add(new Quality(character) { Name = "The Speaker's Way" }) },
 			{ "free spirit", character => character.Metatype = "Free Spirit" },
 			{ "invoker", character => Learn(character, "Invoking") },
@@ -93,11 +94,13 @@ namespace Chummer.GoldenMaster.Tests
 			{ "has it | ", "'Quality Limit' [OK] [This Quality cannot be taken more than once.] -> OK" },
 			{ "has it | <limit>no</limit>", "accepted" },
 			{ "human | <forbidden><oneof><quality>Adept</quality><metatype>Ork</metatype><metavariant>Oni</metavariant><metagenetic /></oneof></forbidden>", "accepted" },
+			{ "human | <forbidden><oneof><unknown /></oneof></forbidden>", "accepted" },
 			{ "human | <required><allof><inherited /></allof></required>", "'Quality Requirement' [OK] [ All of: \tMust be gained through Metatype] -> OK" },
 			{ "human | <required><allof><quality>Adept</quality><metatypecategory>Mutant Critters</metatypecategory></allof></required>", "'Quality Requirement' [OK] [ All of: \tAdept \tMutant Critters] -> OK" },
 			{ "human | <required><allof><unknown /></allof></required>", "'Quality Requirement' [OK] [ All of:] -> OK" },
 			{ "human | <required><oneof><quality>Adept</quality><metatype>Ork</metatype><metavariant>Oni</metavariant><inherited /></oneof></required>", "'Quality Requirement' [OK] [ One of: \tAdept \tOrk \tOni \tMust be gained through Metatype] -> OK" },
 			{ "human | <required><oneof><quality>Adept</quality><metatypecategory>Mutant Critters</metatypecategory><metatype>A.I.</metatype></oneof></required>", "'Quality Requirement' [OK] [ One of: \tAdept \tMutant Critters \tA.I.] -> OK" },
+			{ "human | <required><oneof><quality>None</quality><metatype>None</metatype><metatypecategory>None</metatypecategory></oneof></required>", "'Quality Requirement' [OK] [ One of: \tNone \tNone \tNone] -> OK" },
 			{ "human | <required><oneof><unknown /></oneof></required>", "'Quality Requirement' [OK] [ One of:] -> OK" },
 			{ "ignores rules | <forbidden><oneof><quality>Adept</quality></oneof></forbidden>", "accepted" },
 			{ "implant in implant | <required><allof><cyberwares><cyberwareplugin>Implant</cyberwareplugin><count>1</count></cyberwares></allof></required>", "accepted" },
@@ -124,6 +127,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "oni | <required><oneof><metavariant>Oni</metavariant></oneof></required>", "accepted" },
 			{ "ork | <required><allof><metatype>Ork</metatype><metavariant>Oni</metavariant></allof></required>", "'Quality Requirement' [OK] [ All of: \tOni] -> OK" },
 			{ "ork | <required><oneof><metatype>Elf</metatype><metatype>Ork</metatype></oneof></required>", "accepted" },
+			{ "ork | <required><oneof><metatype>Ork</metatype></oneof><allof><metavariant>Oni</metavariant></allof></required>", "'Quality Requirement' [OK] [ All of: \tOni] -> OK" },
 			{ "pistols 2 | <required><allof><skill><name>Pistols</name><val>3</val></skill></allof></required>", "'Quality Requirement' [OK] [ All of:] -> OK" },
 			{ "pistols 3 | <required><allof><skill><name>Pistols</name><val>3</val></skill></allof></required>", "accepted" },
 			{ "two implants | <required><allof><cyberwares><cyberware select=\"Right\">Implant</cyberware><count>1</count></cyberwares></allof></required>", "accepted" },
@@ -156,6 +160,9 @@ namespace Chummer.GoldenMaster.Tests
 			All("human", "<inherited />"),
 			All("human", "<unknown />"),
 			Any("human", "<unknown />"),
+			Any("human", "<quality>None</quality><metatype>None</metatype><metatypecategory>None</metatypecategory>"),
+			"human | <forbidden><oneof><unknown /></oneof></forbidden>",
+			"ork | <required><oneof><metatype>Ork</metatype></oneof><allof><metavariant>Oni</metavariant></allof></required>",
 			All("499 karma", "<careerkarma>500</careerkarma>"),
 			All("500 karma", "<careerkarma>500</careerkarma>"),
 			All("essence 3", "<ess>-3.0</ess>"),
@@ -317,6 +324,19 @@ namespace Chummer.GoldenMaster.Tests
 			};
 			PinnedLines.AssertEqual("Answers of the magic dialogs differ from the pin", PinnedMagic,
 				cases.ToDictionary(entry => entry, entry => AskMagic(entry)));
+		}
+
+		// No power in the data has both kinds.
+		[Theory]
+		[InlineData("adept", false)]
+		[InlineData("drake", false)]
+		[InlineData("adept drake", true)]
+		public void APowerNeedsBothKindsOfRequirements(string kind, bool passed)
+		{
+			XmlDocument power = new XmlDocument();
+			power.LoadXml("<power><required><allof><quality>Adept</quality></allof><oneof><quality>Drake</quality></oneof></required></power>");
+
+			Assert.Equal(passed, RequirementCheck.OfPower(NewCharacter(kind), power.DocumentElement).Passed);
 		}
 
 		// The list of metamagics leaves out what the OK button would refuse.
