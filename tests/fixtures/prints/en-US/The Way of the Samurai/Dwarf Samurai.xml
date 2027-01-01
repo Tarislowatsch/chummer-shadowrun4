@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="12" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2675,6 +2675,16 @@
 				<damage>6P</damage>
 				<damage_english>6P</damage_english>
 				<rawdamage>(STR/2)S</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>0</strengthoffset>
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode />
@@ -2739,6 +2749,16 @@
 				<damage>6S</damage>
 				<damage_english>6S</damage_english>
 				<rawdamage>(STR/2+1)S</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>S</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>1</strengthoffset>
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode />
@@ -2803,6 +2823,16 @@
 				<damage>6P</damage>
 				<damage_english>6P</damage_english>
 				<rawdamage>(STR/2+1)P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>1</strengthoffset>
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode />
@@ -2890,6 +2920,16 @@
 				<damage>8S(e)</damage>
 				<damage_english>8S(e)</damage_english>
 				<rawdamage>6S(e)</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>8</value>
+					<type>S</type>
+					<element>ELECTRICITY</element>
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
 				<mode />
@@ -2983,6 +3023,16 @@
 				<damage>9S(e)</damage>
 				<damage_english>9S(e)</damage_english>
 				<rawdamage>7S(e)</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>9</value>
+					<type>S</type>
+					<element>ELECTRICITY</element>
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
 				<mode />
@@ -3076,6 +3126,16 @@
 				<damage>9P</damage>
 				<damage_english>9P</damage_english>
 				<rawdamage>(STR/2+4)P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>9</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>4</strengthoffset>
+				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
 				<mode />
@@ -3163,6 +3223,16 @@
 				<damage>6P</damage>
 				<damage_english>6P</damage_english>
 				<rawdamage>4P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode>SA/BF</mode>
@@ -3300,6 +3370,16 @@
 				<damage>7P</damage>
 				<damage_english>7P</damage_english>
 				<rawdamage>5P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>7</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode>BF</mode>
@@ -3500,6 +3580,16 @@
 				<damage>8P</damage>
 				<damage_english>8P</damage_english>
 				<rawdamage>6P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>8</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
 				<mode>SA/BF/FA</mode>
@@ -3721,6 +3811,16 @@
 				<damage>7P</damage>
 				<damage_english>7P</damage_english>
 				<rawdamage>5P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>7</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
 				<mode>SA</mode>
@@ -3835,6 +3935,16 @@
 				<damage>9P</damage>
 				<damage_english>9P</damage_english>
 				<rawdamage>7P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>9</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
 				<mode>SA/BF</mode>
@@ -3998,6 +4108,16 @@
 				<damage>14P(f) (-1/m)</damage>
 				<damage_english>14P(f) (-1/m)</damage_english>
 				<rawdamage>12P(f) (-1/m)</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>14</value>
+					<type>P</type>
+					<element />
+					<flechette>True</flechette>
+					<falloff>-1</falloff>
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>+5</ap>
 				<ap_english>+5</ap_english>
 				<mode />

@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="12" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -205,6 +205,36 @@ not, as `stackedfocus`. A focus that is neither is a `gear` only.
 - **What a focus is for** is in its `gear`: the spell category in `name_english`, such as
   `Sustaining Focus (Health)`, the weapon of a `Weapon Focus` in `extra_english`. That
   is a text the user typed, and it can be empty. No focus names a single spell.
+
+## Damage of a weapon
+
+`damagedata` in `weapon` holds the parts of `damage_english`, the damage with
+Strength, modifications and the loaded ammunition. `8P(f) (-1/m)` gives
+`value` 8, `type` `P`, `flechette` `True` and `falloff` -1.
+
+| Element | Meaning |
+| --- | --- |
+| `parsed` | `False` when `damage_english` has no parts to read, see below |
+| `value` | the Damage Value |
+| `type` | `P` physical, `S` stun or `P or S`, empty when the data files name none |
+| `element` | `ELECTRICITY` for `(e)`, otherwise empty |
+| `flechette` | `True` for `(f)` |
+| `falloff` | change of the Damage Value per meter, such as `-2`, empty for none |
+| `strengthbased` | `True` when `rawdamage` depends on Strength |
+| `strengthoffset` | the number `rawdamage` adds to half the Strength, such as `1` for `(STR/2+1)P` |
+
+- **`parsed` = `False`** leaves `value`, `type`, `element` and `falloff` empty and
+  `flechette` `False`. Show `damage_english` instead. These weapons have it:
+  - a text such as `Grenade`, `Special` or `as round`
+  - a radius, such as `6S (10m Radius)`
+  - two Damage Values in `rawdamage`, such as `16P/20P (-1/m)`, see
+    [Known exceptions](#known-exceptions)
+- **`strengthbased` and `strengthoffset`** describe `rawdamage`, whatever
+  `parsed` says. `value` already has the Strength in it.
+- **`strengthoffset` is empty** without Strength and for any formula but half the
+  Strength, such as `(min(STR,8)+2)P` of a bow in an old save.
+- **No other element** has a code: the data files name none for a weapon.
+- **Gel rounds** are not marked. Their name is in `currentammo_english`.
 
 ## Ammunition of a weapon
 
@@ -767,6 +797,10 @@ loaded with this gear, also unchanged.
   changes the `count` of the first one only, also with `or`: `2x30(c) or 45(c)`.
   `ammo` and `ammooptions` both show that.
 
+- **Two Damage Values separated by `/`**, such as `16P/20P (-1/m)`: `damage` and
+  `damage_english` show the first divided by the second, here `1P (-1/m)`. Read
+  both values from `rawdamage`.
+
 ## Versions
 
 | Version | Change |
@@ -783,3 +817,4 @@ loaded with this gear, also unchanged.
 | 10 | `essence` and `powerpoints` in `character`, `esscost` in `cyberware` |
 | 11 | `foci` in `character`, `levels`, `maxlevel`, `discountadeptway` and `discountgeas` in `power`, `skill` and `useskill` in `weapon` |
 | 12 | `datastate` in `characters` |
+| 13 | `damagedata` in `weapon` |

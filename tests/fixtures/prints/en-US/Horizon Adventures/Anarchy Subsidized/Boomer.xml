@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="12" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2393,6 +2393,16 @@
 				<damage>4S</damage>
 				<damage_english>4S</damage_english>
 				<rawdamage>(STR/2)S</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>4</value>
+					<type>S</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>0</strengthoffset>
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode />
@@ -2457,6 +2467,16 @@
 				<damage>12P (-2/m)</damage>
 				<damage_english>12P (-2/m)</damage_english>
 				<rawdamage>10P (-2/m)</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>12</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff>-2</falloff>
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-2</ap>
 				<ap_english>-2</ap_english>
 				<mode />

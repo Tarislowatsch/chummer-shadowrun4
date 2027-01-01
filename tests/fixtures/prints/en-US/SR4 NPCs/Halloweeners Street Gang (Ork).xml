@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="12" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2393,6 +2393,16 @@
 				<damage>6P</damage>
 				<damage_english>6P</damage_english>
 				<rawdamage>(STR/2+1)P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>1</strengthoffset>
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode />
@@ -2457,6 +2467,16 @@
 				<damage>7P</damage>
 				<damage_english>7P</damage_english>
 				<rawdamage>5P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>7</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
 				<mode>SA</mode>
@@ -2550,6 +2570,16 @@
 				<damage>6P</damage>
 				<damage_english>6P</damage_english>
 				<rawdamage>4P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode>SA/BF/FA</mode>
@@ -2620,6 +2650,16 @@
 				<damage>6P</damage>
 				<damage_english>6P</damage_english>
 				<rawdamage>(STR/2+1)P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>1</strengthoffset>
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode />

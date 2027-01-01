@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="12" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2580,6 +2580,16 @@
 				<damage>7P</damage>
 				<damage_english>7P</damage_english>
 				<rawdamage>5P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>7</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
 				<mode>SA</mode>
@@ -2694,6 +2704,16 @@
 				<damage>11P(f)</damage>
 				<damage_english>11P(f)</damage_english>
 				<rawdamage>9P(f)</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>11</value>
+					<type>P</type>
+					<element />
+					<flechette>True</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>+2</ap>
 				<ap_english>+2</ap_english>
 				<mode>SA</mode>
@@ -2850,6 +2870,16 @@
 				<damage>10P</damage>
 				<damage_english>10P</damage_english>
 				<rawdamage>(STR/2+3)P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>10</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>3</strengthoffset>
+				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
 				<mode />
@@ -2914,6 +2944,16 @@
 				<damage>7S(e)</damage>
 				<damage_english>7S(e)</damage_english>
 				<rawdamage>5S(e)</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>7</value>
+					<type>S</type>
+					<element>ELECTRICITY</element>
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
 				<mode />

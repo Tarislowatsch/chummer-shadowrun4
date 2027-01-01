@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="12" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2420,6 +2420,16 @@
 				<damage>6S</damage>
 				<damage_english>6S</damage_english>
 				<rawdamage>(STR/2)S</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>S</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>0</strengthoffset>
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode />
@@ -2484,6 +2494,16 @@
 				<damage>9P</damage>
 				<damage_english>9P</damage_english>
 				<rawdamage>(STR/2+3)P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>9</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>True</strengthbased>
+					<strengthoffset>3</strengthoffset>
+				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
 				<mode />
@@ -2548,6 +2568,16 @@
 				<damage>8P</damage>
 				<damage_english>8P</damage_english>
 				<rawdamage>6P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>8</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-2</ap>
 				<ap_english>-2</ap_english>
 				<mode>SS</mode>
@@ -2618,6 +2648,16 @@
 				<damage>Chemical (10m Radius)</damage>
 				<damage_english>Chemical (10m Radius)</damage_english>
 				<rawdamage>Chemical (10m Radius)</rawdamage>
+				<damagedata>
+					<parsed>False</parsed>
+					<value />
+					<type />
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode />

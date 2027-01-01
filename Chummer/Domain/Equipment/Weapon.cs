@@ -401,9 +401,10 @@ namespace Chummer
 			objWriter.WriteElementString("category_english", _strCategory);
 			objWriter.WriteElementString("type", _strType);
 			objWriter.WriteElementString("reach", TotalReach.ToString());
-			objWriter.WriteElementString("damage", CalculatedDamage());
-			objWriter.WriteElementString("damage_english", CalculatedDamage(true));
+			string strDamage = CalculatedDamage(true);
+			objWriter.WriteTranslated("damage", CalculatedDamage(), strDamage);
 			objWriter.WriteElementString("rawdamage", _strDamage);
+			PrintDamageData(objWriter, new DamageData(_strDamage, strDamage));
 			objWriter.WriteTranslated("ap", TotalAP, CalculatedAP);
 			objWriter.WriteTranslated("mode", CalculatedMode, FiringModes(true));
 			objWriter.WriteElementString("rc", TotalRC);
@@ -486,6 +487,23 @@ namespace Chummer
 
 			PrintNotes(objWriter);
 
+			objWriter.WriteEndElement();
+		}
+
+		/// <summary>
+		/// Writes the parts of the Damage.
+		/// </summary>
+		private static void PrintDamageData(XmlTextWriter objWriter, DamageData objDamage)
+		{
+			objWriter.WriteStartElement("damagedata");
+			objWriter.WriteElementString("parsed", objDamage.Parsed.ToString());
+			objWriter.WriteElementString("value", objDamage.Value);
+			objWriter.WriteElementString("type", objDamage.Type);
+			objWriter.WriteElementString("element", objDamage.Element);
+			objWriter.WriteElementString("flechette", objDamage.Flechette.ToString());
+			objWriter.WriteElementString("falloff", objDamage.Falloff);
+			objWriter.WriteElementString("strengthbased", objDamage.StrengthBased.ToString());
+			objWriter.WriteElementString("strengthoffset", objDamage.StrengthOffset.ToString());
 			objWriter.WriteEndElement();
 		}
 
