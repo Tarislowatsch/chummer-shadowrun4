@@ -76,7 +76,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.DoesNotContain(QualityWithChoice, QualityNames(character));
 				Assert.Equal(before.Improvements, QualityImprovements(character));
 				Assert.Equal(before.DamageResistance, DamageResistance(form));
-				Assert.Equal(before.Nodes, QualityNodes(form));
+				Assert.Equal(before.Nodes, FormHost.EntryIds(form, "treQualities"));
 			});
 
 			AssertRefused(result, outcome);
@@ -126,7 +126,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Improvements = QualityImprovements(character),
 					DamageResistance = DamageResistance(form),
-					Nodes = QualityNodes(form),
+					Nodes = FormHost.EntryIds(form, "treQualities"),
 				};
 
 				FormHost.Click(form, "cmdSwapQuality_Click");
@@ -176,21 +176,12 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static IEnumerable<TreeNode> ComplexFormNodes(Form form)
 		{
-			return FormHost.ControlField<TreeView>(form, "treComplexForms").Nodes.Cast<TreeNode>()
-				.SelectMany(category => category.Nodes.Cast<TreeNode>());
+			return FormHost.Entries(FormHost.ControlField<TreeView>(form, "treComplexForms"));
 		}
 
 		private static string[] ProgramNames(Character character)
 		{
 			return character.TechPrograms.Select(program => program.Name).ToArray();
-		}
-
-		// The tag is the quality's id.
-		private static string[] QualityNodes(Form form)
-		{
-			return FormHost.ControlField<TreeView>(form, "treQualities").Nodes.Cast<TreeNode>()
-				.SelectMany(type => type.Nodes.Cast<TreeNode>())
-				.Select(node => Convert.ToString(node.Tag)).ToArray();
 		}
 
 		private static int ProgramImprovements(Character character)

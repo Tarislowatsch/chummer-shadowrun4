@@ -13,7 +13,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Quality quality = new Quality(character);
 			quality.Create(ProbeObjects.Data("qualities.xml", "/chummer/qualities/quality", name), character, source,
-				new TreeNode(), new List<Weapon>(), text);
+				new List<Weapon>(), text);
 			character.Qualities.Add(quality);
 			return quality;
 		}

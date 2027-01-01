@@ -605,10 +605,9 @@ namespace Chummer
 				Application.DoEvents();
 				try
 				{
-					TreeNode objTempNode = new TreeNode();
 					List<Weapon> objWeapons = new List<Weapon>();
 					Quality objTemp = new Quality(objCharacter);
-					objTemp.Create(objXmlGear, objCharacter, QualitySource.Selected, objTempNode, objWeapons);
+					objTemp.Create(objXmlGear, objCharacter, QualitySource.Selected, objWeapons);
 				}
 				catch
 				{
@@ -724,7 +723,6 @@ namespace Chummer
 					foreach (XmlNode objXmlQualityItem in objXmlMetatype.SelectNodes("qualities/positive/quality"))
 					{
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
 						Quality objQuality = new Quality(_objCharacter);
 						string strForceValue = "";
@@ -734,13 +732,12 @@ namespace Chummer
 						objSource = QualitySource.Metatype;
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, strForceValue);
+						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
 						_objCharacter.Qualities.Add(objQuality);
 					}
 					foreach (XmlNode objXmlQualityItem in objXmlMetatype.SelectNodes("qualities/negative/quality"))
 					{
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
 						Quality objQuality = new Quality(_objCharacter);
 						string strForceValue = "";
@@ -750,7 +747,7 @@ namespace Chummer
 						objSource = QualitySource.Metatype;
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, strForceValue);
+						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
 						_objCharacter.Qualities.Add(objQuality);
 					}
 

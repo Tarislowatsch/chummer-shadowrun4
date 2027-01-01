@@ -139,13 +139,11 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Quality quality = new Quality(new Character());
 			string id = quality.InternalId;
-			TreeNode node = new TreeNode { Tag = id };
 
-			quality.KeepWithoutChoice(node);
+			quality.KeepWithoutChoice();
 
 			Assert.NotEqual(Guid.Empty.ToString(), id);
 			Assert.Equal(id, quality.InternalId);
-			Assert.Equal(id, node.Tag);
 		}
 
 		// Older versions saved the empty id after a cancelled choice.

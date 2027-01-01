@@ -117,11 +117,35 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// The price of a Quality or an Enemy worth this many BP.
+		/// The price of a Quality worth this many BP.
 		/// </summary>
 		public static int Quality(CharacterOptions objOptions, int intBP)
 		{
 			return intBP * objOptions.KarmaQuality;
+		}
+
+		/// <summary>
+		/// The price of a new Quality in career mode. A Negative one gives no Karma.
+		/// </summary>
+		public static int NewQuality(CharacterOptions objOptions, Quality objQuality)
+		{
+			return Math.Max(0, Quality(objOptions, objQuality.BP));
+		}
+
+		/// <summary>
+		/// The price of getting rid of a Quality in career mode. A Positive one is given up for free.
+		/// </summary>
+		public static int LostQuality(CharacterOptions objOptions, Quality objQuality)
+		{
+			return Math.Max(0, Quality(objOptions, -objQuality.BP));
+		}
+
+		/// <summary>
+		/// The price of getting rid of an Enemy.
+		/// </summary>
+		public static int Enemy(CharacterOptions objOptions, Contact objEnemy)
+		{
+			return objEnemy.Points * objOptions.KarmaContact;
 		}
 
 		/// <summary>

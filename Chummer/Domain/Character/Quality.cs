@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
 
@@ -24,6 +22,7 @@ namespace Chummer
 		private string _strAltName = "";
 		private string _strAltPage = "";
 		private Guid _guiWeaponID = new Guid();
+		private string _strGrantedBy = "";
 
 		#region Helper Methods
 		/// <summary>
@@ -65,15 +64,14 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Create a Quality from an XmlNode and return the TreeNodes for it.
+		/// Create a Quality from an XmlNode. Its InternalId is empty if the user cancelled a choice.
 		/// </summary>
 		/// <param name="objXmlQuality">XmlNode to create the object from.</param>
 		/// <param name="objCharacter">Character object the Quality will be added to.</param>
 		/// <param name="objQualitySource">Source of the Quality.</param>
-		/// <param name="objNode">TreeNode to populate a TreeView.</param>
 		/// <param name="objWeapons">List of Weapons that should be added to the Character.</param>
 		/// <param name="strForceValue">Force a value to be selected for the Quality.</param>
-		public void Create(XmlNode objXmlQuality, Character objCharacter, QualitySource objQualitySource, TreeNode objNode, List<Weapon> objWeapons, string strForceValue = "")
+		public void Create(XmlNode objXmlQuality, Character objCharacter, QualitySource objQualitySource, List<Weapon> objWeapons, string strForceValue = "")
 		{
 			_strName = objXmlQuality["name"].InnerText;
 			_intBP = Convert.ToInt32(objXmlQuality["bp"].InnerText);
@@ -136,18 +134,8 @@ namespace Chummer
 					return;
 				}
 				if (objImprovementManager.SelectedValue != "")
-				{
 					_strExtra = objImprovementManager.SelectedValue;
-					objNode.Text += " (" + objImprovementManager.SelectedValue + ")";
-				}
 			}
-
-			// Metatype Qualities appear as grey text to show that they cannot be removed.
-			if (objQualitySource == QualitySource.Metatype || objQualitySource == QualitySource.MetatypeRemovable)
-				objNode.ForeColor = SystemColors.GrayText;
-
-			objNode.Text = DisplayName;
-			objNode.Tag = InternalId;
 		}
 
 		/// <summary>
@@ -175,6 +163,8 @@ namespace Chummer
 				objWriter.WriteElementString("bonus", "");
 			if (_guiWeaponID != Guid.Empty)
 				objWriter.WriteElementString("weaponguid", _guiWeaponID.ToString());
+			if (_strGrantedBy != "")
+				objWriter.WriteElementString("grantedby", _strGrantedBy);
 			objWriter.WriteElementString("notes", _strNotes);
 			objWriter.WriteEndElement();
 		}
@@ -203,6 +193,7 @@ namespace Chummer
 			_strSource = objNode["source"].InnerText;
 			_strPage = objNode["page"].InnerText;
 			_nodBonus = objNode["bonus"];
+			OptionalField.Read(objNode, "grantedby", ref _strGrantedBy);
 			try
 			{
 				_guiWeaponID = Guid.Parse(objNode["weaponguid"].InnerText);
@@ -287,6 +278,21 @@ namespace Chummer
 			set
 			{
 				_guiWeaponID = Guid.Parse(value);
+			}
+		}
+
+		/// <summary>
+		/// InternalId of the Quality that brought this one along, empty if none did or an old save does not say.
+		/// </summary>
+		public string GrantedBy
+		{
+			get
+			{
+				return _strGrantedBy;
+			}
+			set
+			{
+				_strGrantedBy = value;
 			}
 		}
 

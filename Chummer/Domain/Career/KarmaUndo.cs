@@ -10,17 +10,16 @@ namespace Chummer
 	public static class KarmaUndo
 	{
 		/// <summary>
-		/// Reverse the purchase, refund its karma and remove the log entry. Returns the ids of what left the character.
+		/// Reverse the purchase, refund its karma and remove the log entry.
 		/// </summary>
-		// - RemoveQuality is only refunded: the form still reverses it
-		// - a purchase deleted since is refunded all the same
-		// - qualities and critter powers that came with a quality stay on the character
-		public static List<string> TakeBack(Character objCharacter, ImprovementManager objImprovementManager, ExpenseLogEntry objEntry)
+		// A purchase deleted since is refunded all the same.
+		public static KarmaUndoResult TakeBack(Character objCharacter, ImprovementManager objImprovementManager, ExpenseLogEntry objEntry)
 		{
-			List<string> lstRemoved = Reverse(objCharacter, objImprovementManager, objEntry.Undo);
+			KarmaUndoResult objResult = new KarmaUndoResult();
+			Reverse(objResult, objCharacter, objImprovementManager, objEntry.Undo);
 			objCharacter.Karma -= objEntry.Amount;
 			objCharacter.ExpenseEntries.Remove(objEntry);
-			return lstRemoved;
+			return objResult;
 		}
 
 		/// <summary>
@@ -91,10 +90,11 @@ namespace Chummer
 				.OrderByDescending(objBought).ThenBy(objSkill => objSkill.KnowledgeSkill).FirstOrDefault();
 		}
 
-		private static List<string> Reverse(Character objCharacter, ImprovementManager objImprovementManager, ExpenseUndo objUndo)
+		private static void Reverse(KarmaUndoResult objResult, Character objCharacter, ImprovementManager objImprovementManager, ExpenseUndo objUndo)
 		{
 			CommonFunctions objFunctions = new CommonFunctions(objCharacter);
-			List<string> lstRemoved = new List<string>();
+			List<string> lstRemoved = objResult.RemovedIds;
+			QualityEditor objQualities = new QualityEditor(objCharacter, objImprovementManager);
 			string strId = objUndo.ObjectId;
 
 			switch (objUndo.KarmaType)
@@ -130,13 +130,11 @@ namespace Chummer
 					break;
 				case KarmaExpenseType.AddQuality:
 					Quality objQuality = objFunctions.FindQuality(strId, objCharacter.Qualities);
-					if (objQuality == null)
-						break;
-					objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Quality, strId);
-					objCharacter.Qualities.Remove(objQuality);
-					objCharacter.Weapons.RemoveAll(objWeapon => objWeapon.InternalId == objQuality.WeaponID);
-					lstRemoved.Add(strId);
-					lstRemoved.Add(objQuality.WeaponID);
+					if (objQuality != null)
+						objResult.QualityChange = objQualities.Remove(objQuality);
+					break;
+				case KarmaExpenseType.RemoveQuality:
+					objResult.QualityChange = objQualities.Restore(strId, objUndo.Extra, objUndo.GrantedBy);
 					break;
 				case KarmaExpenseType.AddSpell:
 					Spell objSpell = objFunctions.FindSpell(strId, objCharacter.Spells);
@@ -212,7 +210,6 @@ namespace Chummer
 					objCharacter.GroupMember = true;
 					break;
 			}
-			return lstRemoved;
 		}
 	}
 }

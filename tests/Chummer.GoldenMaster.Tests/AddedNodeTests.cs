@@ -20,7 +20,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const string Military = "Military, Security and Medical Craft";
 
 		private static readonly string[] Trees = { "treSpells", "treMartialArts", "treMetamagic", "treLifestyles",
-			"treComplexForms", "treCritterPowers", "treArmor", "treWeapons" };
+			"treComplexForms", "treCritterPowers", "treArmor", "treWeapons", "treQualities" };
 
 		private static readonly Dictionary<string, Action<Form>> Ways = new Dictionary<string, Action<Form>>
 		{
@@ -117,7 +117,8 @@ namespace Chummer.GoldenMaster.Tests
 				{ "rated power", "Armor (Ballistic) (2)" },
 				{ "weakness", "Allergy (Test)" },
 				{ "infected", "Allergy (Sunlight, Mild), Dietary Requirement (Metahuman Flesh), Dual Natured, "
-					+ "Enhanced Senses (Hearing, Smell), Natural Weapon (Claws: (STR/2+1)P, AP 0), Reduced Senses (Blind)" },
+					+ "Enhanced Senses (Hearing, Smell), Natural Weapon (Claws: (STR/2+1)P, AP 0), "
+					+ "Reduced Senses (Blind), Distinctive Style, Infected: Ghoul" },
 				{ "free sprite", "Denial" },
 			};
 
@@ -241,8 +242,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				{ "grenade", "Grenade: Fragmentation" },
 				{ "gear with a modded weapon", "Monofilament Chainsaw, DP Penalty (Rating 2)" },
-				{ "quality", "Fangs" },
-				{ "forced quality", "Raptor Beak" },
+				{ "quality", "Fangs, Fangs" },
+				{ "forced quality", "Probe Beak, Raptor Beak, Raptor Beak" },
 				{ "gear in an accessory", "Ares Predator IV, Monofilament Chainsaw, DP Penalty (Rating 2), "
 					+ "Smartgun System, Smartgun System, External, Probe Scope" },
 				{ "plugin in armor gear", "Light Military Armor, Biomonitor, Meta Link, Stun Gas Deployment, Commlink: Stun Gas Deployment" },
@@ -280,8 +281,8 @@ namespace Chummer.GoldenMaster.Tests
 					Assert.DoesNotContain(FormHost.CharacterOf(form).Weapons, weapon => weapon.Name == "Fangs");
 				});
 				ways.Add("swapped for a quality with a weapon", form => swap(form, "Probe Horns", "Retractable Claws"));
-				pinned.Add("swapped quality", "Goring Horns");
-				pinned.Add("swapped for a quality with a weapon", "Retractable Claws");
+				pinned.Add("swapped quality", "Goring Horns, Probe Horns, Goring Horns");
+				pinned.Add("swapped for a quality with a weapon", "Retractable Claws, Retractable Claws");
 			}
 
 			Func<string, string, string> forcing = (name, forced) => "<quality><name>" + name + "</name><bp>5</bp>"
@@ -737,7 +738,7 @@ namespace Chummer.GoldenMaster.Tests
 					+ "Bone Lacing (Aluminum), Cybereyes Basic System (Rating 2), Orthoskin (Rating 1), "
 					+ "Eye Laser Designator, Eye Recording Unit, Image Link, Meta Link, Monofilament Chainsaw, "
 					+ "Renraku Ichi, Response 5, Den, Low, Aikido, Boxing, Clinch, "
-					+ "+1 die for Full Dodge, Clout, Dodge Scoot (Scooter), Improved Economy, "
+					+ "+1 die for Full Dodge, Fangs, Sensitive System, Clout, Dodge Scoot (Scooter), Improved Economy, "
 					+ "Medkit (Rating 2), Vehicle Sensor, Weapon Mount (Normal, External, Fixed, Remote), "
 					+ "Ares HVAR, Low Light, Imaging Scope, Laser Sight, Shock Pad, Smartgun System, Stock, "
 					+ "Aluminum Bone Lacing, Ares HVAR, Fangs, Light Pistol, Monofilament Chainsaw, "
@@ -753,6 +754,19 @@ namespace Chummer.GoldenMaster.Tests
 				}), "treGear", "treCyberware", "treVehicles"));
 		}
 
+		[Fact]
+		public void TheQualitiesLookAsAfterReopeningOnceTheMetatypeChanged()
+		{
+			AssertAdded(Creation, new Dictionary<string, string> { { "metatype", "Magician" } }, new Dictionary<string, Action<Form>>
+			{
+				{ "metatype", form =>
+				{
+					FormHost.CharacterOf(form).Qualities[0].Notes = "Noted";
+					((frmCreate)form).ChangeMetatype();
+				} },
+			}, dialog => FormHost.Confirm<frmMetatype>(dialog, () => MetatypeForm.Select(dialog, "Metahuman", "Human", "None")));
+		}
+
 		// Finishing the creation without a lifestyle.
 		[Fact]
 		public void TheStreetLifestyleLooksAsAfterReopening()
@@ -765,7 +779,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal("Street", character.Lifestyles.Single().Name);
 				// The probe takes these from the character only.
 				added = Lines(form).Where(line => !line.Contains("'Low'")
-					&& !Regex.IsMatch(line, "^tre(Armor|Weapons) [1-9]")).ToArray();
+					&& !Regex.IsMatch(line, "^tre(Armor|Weapons|Qualities) [1-9]")).ToArray();
 				Fixtures.Save(character, path);
 			});
 

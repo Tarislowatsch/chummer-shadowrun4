@@ -376,8 +376,9 @@ namespace Chummer
 		/// </summary>
 		public void RemoveNodes(IEnumerable<string> lstIds, TreeView treTree)
 		{
-			foreach (string strId in lstIds)
-				FindNode(strId, treTree)?.Remove();
+			// The selected one goes last: the TreeView selects its neighbour, maybe one that goes too.
+			foreach (TreeNode objNode in lstIds.Select(strId => FindNode(strId, treTree)).Where(objNode => objNode != null).OrderBy(objNode => objNode.IsSelected).ToList())
+				objNode.Remove();
 		}
 		#endregion
 
@@ -421,6 +422,20 @@ namespace Chummer
 		public TreeNode CreateTechProgramOptionTreeNode(TechProgramOption objOption, TreeNode objProgramNode, ContextMenuStrip cmsOption)
 		{
 			return AddBelow(objProgramNode, NewNode(objOption.DisplayName, objOption.InternalId, objOption.Notes, cmsOption));
+		}
+
+		/// <summary>
+		/// Add a Quality to the Node of its type.
+		/// </summary>
+		/// <param name="objQuality">Quality to add.</param>
+		/// <param name="treQualities">Quality TreeView.</param>
+		/// <param name="cmsQuality">ContextMenuStrip for the Quality Node.</param>
+		public TreeNode CreateQualityTreeNode(Quality objQuality, TreeView treQualities, ContextMenuStrip cmsQuality)
+		{
+			// Grey: the user cannot simply remove it.
+			Color objWithoutNotes = objQuality.OriginSource == QualitySource.Selected ? Color.Empty : SystemColors.GrayText;
+			return AddBelow(treQualities.Nodes[objQuality.Type == QualityType.Positive ? 0 : 1],
+				NewNode(objQuality.DisplayName, objQuality.InternalId, objQuality.Notes, cmsQuality, objWithoutNotes));
 		}
 
 		/// <summary>

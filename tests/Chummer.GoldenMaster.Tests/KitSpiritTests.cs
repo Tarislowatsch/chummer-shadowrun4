@@ -217,8 +217,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static IEnumerable<string> SpiritLines(TreeView contents)
 		{
 			string[] names = KitSpirits().Select(kit => kit.Name).ToArray();
-			return contents.Nodes.Cast<TreeNode>()
-				.SelectMany(parent => parent.Nodes.Cast<TreeNode>())
+			return FormHost.Entries(contents)
 				.Select(node => node.Text)
 				.Where(text => names.Any(name =>
 					text.StartsWith(name + " (", StringComparison.Ordinal)));
