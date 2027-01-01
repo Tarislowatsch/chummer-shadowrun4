@@ -66,7 +66,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Take a Quality from the character with the Critter Powers and the Weapon it brought along.
+		/// Take a Quality from the character with the Qualities, Critter Powers and the Weapon it brought along.
 		/// </summary>
 		public QualityChange Remove(Quality objQuality)
 		{
@@ -119,11 +119,13 @@ namespace Chummer
 			objChange.Qualities.Add(objCandidate.Quality);
 			objChange.Weapons.AddRange(objCandidate.Weapons);
 
-			foreach (XmlNode objXmlGranted in objCandidate.Entry.SelectNodes("addqualities/addquality"))
+			foreach (XmlNode objXmlGranted in GrantedEntries(objCandidate.Entry))
 			{
-				string strExtra = objXmlGranted.Attributes["select"]?.InnerText ?? "";
-				if (!_objCharacter.Qualities.Any(objOwned => objOwned.Name == objXmlGranted.InnerText && objOwned.Extra == strExtra))
-					Add(Create(Entry(objXmlGranted.InnerText), strExtra), objChange);
+				if (_objCharacter.Qualities.Any(objOwned => IsGranted(objXmlGranted, objOwned)))
+					continue;
+				QualityCandidate objGranted = Create(Entry(objXmlGranted.InnerText), ExtraOf(objXmlGranted));
+				objGranted.Quality.GrantedBy = objCandidate.Quality.InternalId;
+				Add(objGranted, objChange);
 			}
 
 			objChange.CritterPowers.AddRange(CritterPower.AddGranted(_objCharacter, objCandidate.Entry));
@@ -141,6 +143,37 @@ namespace Chummer
 			XmlNode objXmlQuality = Entry(objQuality.Name);
 			if (objXmlQuality != null)
 				objChange.RemovedIds.AddRange(CritterPower.RemoveGranted(_objCharacter, _objImprovementManager, objXmlQuality));
+
+			foreach (Quality objGranted in _objCharacter.Qualities.Where(objOwned => objOwned.GrantedBy == objQuality.InternalId).ToList())
+			{
+				// Another Quality that brings it along as well keeps it.
+				Quality objHeir = _objCharacter.Qualities.FirstOrDefault(objOwned => Grants(objOwned, objGranted));
+				if (objHeir == null)
+					Remove(objGranted, objChange);
+				else
+					objGranted.GrantedBy = objHeir.InternalId;
+			}
+		}
+
+		private static bool Grants(Quality objQuality, Quality objGranted)
+		{
+			XmlNode objXmlQuality = Entry(objQuality.Name);
+			return objXmlQuality != null && GrantedEntries(objXmlQuality).Any(objXmlGranted => IsGranted(objXmlGranted, objGranted));
+		}
+
+		private static IEnumerable<XmlNode> GrantedEntries(XmlNode objXmlQuality)
+		{
+			return objXmlQuality.SelectNodes("addqualities/addquality").Cast<XmlNode>();
+		}
+
+		private static bool IsGranted(XmlNode objXmlGranted, Quality objQuality)
+		{
+			return objQuality.Name == objXmlGranted.InnerText && objQuality.Extra == ExtraOf(objXmlGranted);
+		}
+
+		private static string ExtraOf(XmlNode objXmlGranted)
+		{
+			return objXmlGranted.Attributes["select"]?.InnerText ?? "";
 		}
 
 		private void RemoveBonus(Quality objQuality)

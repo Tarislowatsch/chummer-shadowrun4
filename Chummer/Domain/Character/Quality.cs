@@ -22,6 +22,7 @@ namespace Chummer
 		private string _strAltName = "";
 		private string _strAltPage = "";
 		private Guid _guiWeaponID = new Guid();
+		private string _strGrantedBy = "";
 
 		#region Helper Methods
 		/// <summary>
@@ -162,6 +163,8 @@ namespace Chummer
 				objWriter.WriteElementString("bonus", "");
 			if (_guiWeaponID != Guid.Empty)
 				objWriter.WriteElementString("weaponguid", _guiWeaponID.ToString());
+			if (_strGrantedBy != "")
+				objWriter.WriteElementString("grantedby", _strGrantedBy);
 			objWriter.WriteElementString("notes", _strNotes);
 			objWriter.WriteEndElement();
 		}
@@ -190,6 +193,7 @@ namespace Chummer
 			_strSource = objNode["source"].InnerText;
 			_strPage = objNode["page"].InnerText;
 			_nodBonus = objNode["bonus"];
+			OptionalField.Read(objNode, "grantedby", ref _strGrantedBy);
 			try
 			{
 				_guiWeaponID = Guid.Parse(objNode["weaponguid"].InnerText);
@@ -274,6 +278,21 @@ namespace Chummer
 			set
 			{
 				_guiWeaponID = Guid.Parse(value);
+			}
+		}
+
+		/// <summary>
+		/// InternalId of the Quality that brought this one along, empty if none did or an old save does not say.
+		/// </summary>
+		public string GrantedBy
+		{
+			get
+			{
+				return _strGrantedBy;
+			}
+			set
+			{
+				_strGrantedBy = value;
 			}
 		}
 

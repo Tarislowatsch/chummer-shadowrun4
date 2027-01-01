@@ -12,8 +12,7 @@ namespace Chummer
 		/// <summary>
 		/// Reverse the purchase, refund its karma and remove the log entry.
 		/// </summary>
-		// - a purchase deleted since is refunded all the same
-		// - qualities that came with a quality stay on the character
+		// A purchase deleted since is refunded all the same.
 		public static KarmaUndoResult TakeBack(Character objCharacter, ImprovementManager objImprovementManager, ExpenseLogEntry objEntry)
 		{
 			KarmaUndoResult objResult = new KarmaUndoResult();

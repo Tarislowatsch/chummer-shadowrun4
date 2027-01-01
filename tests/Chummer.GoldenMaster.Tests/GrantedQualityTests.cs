@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
@@ -20,19 +21,21 @@ namespace Chummer.GoldenMaster.Tests
 		public static readonly TheoryData<string, string, string> Histories = new TheoryData<string, string, string>
 		{
 			{ Creation, "+Infected: Ghoul", "Infected: Ghoul, Distinctive Style | 6" },
-			{ Creation, "+Infected: Ghoul, -Infected: Ghoul", "Distinctive Style | 0" },
+			{ Creation, "+Infected: Ghoul, -Infected: Ghoul", " | 0" },
 			{ Creation, "Distinctive Style, +Infected: Ghoul, -Infected: Ghoul", "Distinctive Style | 0" },
 			{ Creation, "+Infected: Ghoul, +Carrier, -Infected: Ghoul", "Distinctive Style, Carrier | 0" },
 			{ Career, "+Infected: Ghoul", "Infected: Ghoul, Distinctive Style | 6" },
-			{ Career, "+Infected: Ghoul, -Infected: Ghoul", "Distinctive Style | 0" },
-			{ Career, "+Infected: Ghoul, undo", "Distinctive Style | 0" },
+			{ Career, "+Infected: Ghoul, -Infected: Ghoul", " | 0" },
+			{ Career, "+Infected: Ghoul, undo", " | 0" },
 			{ Career, "Distinctive Style, +Infected: Ghoul, undo", "Distinctive Style | 0" },
-			{ Career, "+Infected: Ghoul, Infected: Ghoul > Toughness", "Distinctive Style, Toughness | 0" },
+			{ Career, "+Infected: Ghoul, Infected: Ghoul > Toughness", "Toughness | 0" },
 			{ Career, "Toughness, Toughness > Infected: Ghoul", "Infected: Ghoul, Distinctive Style | 6" },
-			{ Career, "+Carrier, -Carrier", "Distinctive Style | 0" },
-			{ Career, "+Carrier, -Carrier, undo", "Distinctive Style, Carrier | 0" },
+			{ Career, "+Carrier, -Carrier", " | 0" },
+			{ Career, "+Carrier, -Carrier, undo", "Carrier, Distinctive Style | 0" },
 			{ Career, "+Infected: Ghoul, +Carrier, -Infected: Ghoul", "Distinctive Style, Carrier | 0" },
 			{ Career, "+Infected: Ghoul, +Drake, -Infected: Ghoul", "Distinctive Style, Drake | 1" },
+			{ Career, "+Infected: Ghoul, +Carrier, -Infected: Ghoul, -Carrier", " | 0" },
+			{ Career, "+Infected: Ghoul, Infected: Ghoul > Drake", "Drake, Distinctive Style | 1" },
 		};
 
 		[Theory]
@@ -47,6 +50,9 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					if (step.StartsWith("+") || step.Contains(" > "))
 						wanted = step.Split('>').Last().TrimStart('+', ' ');
+					// The list selects the neighbour of a power that goes: it must not ask for one that is gone.
+					if (character.CritterPowers.Count > 0)
+						KarmaPurchaseTests.OpenAndPick(form, "treCritterPowers", character.CritterPowers[0].InternalId);
 					Act(form, character, step);
 					AssertShown(form, "treQualities", character.Qualities.Select(quality => quality.InternalId));
 					AssertShown(form, "treCritterPowers", character.CritterPowers.Select(power => power.InternalId));
@@ -64,6 +70,36 @@ namespace Chummer.GoldenMaster.Tests
 				foreach (string name in history.Where(step => !IsAction(step)))
 					AddQuality(character, name);
 			}, new[] { FormHost.IDYES });
+		}
+
+		// A save from before the mark does not say where the quality came from: it stays.
+		[Theory]
+		[InlineData(true, "")]
+		[InlineData(false, "Distinctive Style")]
+		public void ASaveRemembersWhatBroughtAQualityAlong(bool marked, string expected)
+		{
+			Character character = Fixtures.Load(Career, new RecordingMugshotStore());
+			character.Qualities.Clear();
+			QualityEditor editor = new QualityEditor(character, new ImprovementManager(character));
+			editor.Add(editor.Prepare("Changeling (Class I SURGE)"));
+			if (!marked)
+				character.Qualities[1].GrantedBy = "";
+
+			Character loaded = Fixtures.SaveAndLoad(character, Path.Combine(Scratch.Fresh("GrantedQuality"), "saved.chum"));
+			new QualityEditor(loaded, new ImprovementManager(loaded)).Remove(loaded.Qualities[0]);
+
+			Assert.Equal(expected, string.Join(", ", QualityNames(loaded)));
+		}
+
+		[Fact]
+		public void AQualityTheDataNoLongerHasDoesNotComeBack()
+		{
+			Character character = new Character();
+
+			QualityChange change = new QualityEditor(character, new ImprovementManager(character)).Restore("From a custom file", "");
+
+			Assert.Empty(change.Qualities);
+			Assert.Empty(character.Qualities);
 		}
 
 		private static bool IsAction(string step)

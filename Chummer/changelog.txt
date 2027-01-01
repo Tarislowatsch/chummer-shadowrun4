@@ -255,6 +255,8 @@ Unreleased
 - in career mode, swapping a quality for one that brings critter powers, such as Infected: Ghoul, adds the powers; they were missing
 - in career mode, deleting a quality takes its critter powers away even if another quality keeps the critter tab; they stayed
 - a quality from a PACKS kit has its context menu at once; it was missing until the character was opened again
+- a quality that came along with another one, such as Distinctive Style with Infected: Ghoul, goes with it when that one is deleted, swapped or undone; it stayed on the character
+- in career mode, undoing the removal of a quality brings back the qualities and critter powers that came with it
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases
