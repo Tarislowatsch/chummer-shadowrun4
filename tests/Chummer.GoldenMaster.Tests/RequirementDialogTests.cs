@@ -223,6 +223,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("STR", 4)]
 		[InlineData("CHA", 5)]
 		[InlineData("INT", 6)]
+		[InlineData("LOG", 7)]
 		[InlineData("WIL", 8)]
 		[InlineData("EDG", 9)]
 		[InlineData("MAG", 10)]
@@ -232,12 +233,6 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Assert.Equal(Accepted, Ask(Total(attributes, total)));
 			Assert.NotEqual(Accepted, Ask(Total(attributes, total + 1)));
-		}
-
-		[Fact]
-		public void ATotalWithLogicCrashes()
-		{
-			Assert.IsType<InvalidCastException>(Record.Exception(() => Ask(Total("LOG", 7))).GetBaseException());
 		}
 
 		private static string Total(string attributes, int total)
