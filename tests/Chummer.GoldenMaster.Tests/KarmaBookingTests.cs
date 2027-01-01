@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
@@ -201,7 +200,6 @@ namespace Chummer.GoldenMaster.Tests
 		public void ARefusedBookingChangesNothing(string name)
 		{
 			Refusal refusal = Refusals[name];
-			string folder = Scratch.Fresh("KarmaBooking");
 			Form form = null;
 			bool spent = false;
 			Action spend = () =>
@@ -213,7 +211,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				form = opened;
 				character.Karma = 0;
-				string before = Saved(character, folder);
+				string before = EquipmentOutfit.Saved(character);
 				character.Karma = 1000;
 				// Posted: the next window to open runs it.
 				if (refusal.Choose == null)
@@ -221,7 +219,7 @@ namespace Chummer.GoldenMaster.Tests
 				refusal.Buy(form);
 
 				Assert.True(spent);
-				Assert.Equal(before, Saved(character, folder));
+				Assert.Equal(before, EquipmentOutfit.Saved(character));
 			}, dialog =>
 			{
 				if (dialog.GetType() == refusal.SpentIn)
@@ -244,13 +242,6 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Pick(form, "treComplexForms", id(Of(form).TechPrograms.Single()));
 			FormHost.Click(form, "cmdImproveComplexForm_Click");
-		}
-
-		private static string Saved(Character character, string folder)
-		{
-			string path = Path.Combine(folder, "refused.chum");
-			Fixtures.Save(character, path);
-			return File.ReadAllText(path);
 		}
 	}
 }
