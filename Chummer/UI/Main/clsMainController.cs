@@ -964,6 +964,17 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Put all of the Armor in the selected group on or off.
+		/// </summary>
+		public void SetArmorEquipped(TreeView treArmor, bool blnEquipped)
+		{
+			string strLocation = treArmor.SelectedNode == treArmor.Nodes[0] ? "" : treArmor.SelectedNode.Tag.ToString();
+			EquipmentBonuses objBonuses = new EquipmentBonuses(_objCharacter, _objImprovementManager);
+			foreach (Armor objArmor in _objCharacter.Armor.Where(objArmor => objArmor.Location == strLocation))
+				objBonuses.SetEquipped(objArmor, blnEquipped);
+		}
+
+		/// <summary>
 		/// Change the Equipped status of a piece of Gear and all of its children.
 		/// </summary>
 		/// <param name="objGear">Gear object to change.</param>

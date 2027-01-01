@@ -15,6 +15,7 @@ namespace Chummer
 		// Set the default culture to en-US so we work with decimals correctly.
 		private Character _objCharacter;
 		private MainController _objController;
+		private readonly EquipmentBonuses _objBonuses;
 
 		private CharacterOptions _objOptions;
 		private FormFunctions _objFunctions;
@@ -53,6 +54,7 @@ namespace Chummer
 			_objAdder = new EquipmentAdder(_objCharacter, _objRemover);
 			_objBuildPoints = new BuildPointCalculator(_objCharacter);
 			_objController = new MainController(_objCharacter);
+			_objBonuses = new EquipmentBonuses(_objCharacter, _objImprovementManager);
 			InitializeComponent();
 			_objWeaponTree = new FormWeaponTree(treWeapons, new WeaponMenus(cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear));
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
@@ -5768,31 +5770,10 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
-		private void cmdArmorEquipAll_Click(object sender, EventArgs e)
+		// All of the Armor in the selected group.
+		private void SetArmorEquipped(bool blnEquipped)
 		{
-			// Equip all of the Armor in the Armor Bundle.
-			foreach (Armor objArmor in _objCharacter.Armor)
-			{
-				if (objArmor.Location == treArmor.SelectedNode.Tag.ToString() || (treArmor.SelectedNode == treArmor.Nodes[0] && objArmor.Location == ""))
-				{
-					objArmor.Equipped = true;
-					// Add the Armor's Improevments to the character.
-					if (objArmor.Bonus != null)
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId, objArmor.Bonus, false, 1, objArmor.DisplayNameShort);
-					// Add the Improvements from any Armor Mods in the Armor.
-					foreach (ArmorMod objMod in objArmor.ArmorMods)
-					{
-						if (objMod.Bonus != null && objMod.Equipped)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, false, objMod.Rating, objMod.DisplayNameShort);
-					}
-					// Add the Improvements from any Gear in the Armor.
-					foreach (Gear objGear in objArmor.Gear)
-					{
-						if (objGear.Bonus != null && objGear.Equipped)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-					}
-				}
-			}
+			_objController.SetArmorEquipped(treArmor, blnEquipped);
 			RefreshSelectedArmor();
 
 			_blnIsDirty = true;
@@ -5800,36 +5781,14 @@ namespace Chummer
 			UpdateWindowTitle();
 		}
 
+		private void cmdArmorEquipAll_Click(object sender, EventArgs e)
+		{
+			SetArmorEquipped(true);
+		}
+
 		private void cmdArmorUnEquipAll_Click(object sender, EventArgs e)
 		{
-			// En-equip all of the Armor in the Armor Bundle.
-			foreach (Armor objArmor in _objCharacter.Armor)
-			{
-				if (objArmor.Location == treArmor.SelectedNode.Tag.ToString() || (treArmor.SelectedNode == treArmor.Nodes[0] && objArmor.Location == ""))
-				{
-					objArmor.Equipped = false;
-					// Remove any Improvements the Armor created.
-					if (objArmor.Bonus != null)
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
-					// Remove any Improvements from any Armor Mods in the Armor.
-					foreach (ArmorMod objMod in objArmor.ArmorMods)
-					{
-						if (objMod.Bonus != null)
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-					}
-					// Remove any Improvements from any Gear in the Armor.
-					foreach (Gear objGear in objArmor.Gear)
-					{
-						if (objGear.Bonus != null)
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-					}
-				}
-			}
-			RefreshSelectedArmor();
-
-			_blnIsDirty = true;
-			UpdateCharacterInfo();
-			UpdateWindowTitle();
+			SetArmorEquipped(false);
 		}
 
 		private void cmdAddVehicleLocation_Click(object sender, EventArgs e)
@@ -7585,51 +7544,18 @@ namespace Chummer
 		{
 			if (!_blnSkipRefresh)
 			{
-				// Locate the selected piece of Cyberware.
-				bool blnFound = false;
-				Cyberware objCyberware = _objFunctions.FindCyberware(treCyberware.SelectedNode.Tag.ToString(), _objCharacter.Cyberware);
+				string strId = treCyberware.SelectedNode.Tag.ToString();
+				int intRating = Convert.ToInt32(nudCyberwareRating.Value);
+				Cyberware objCyberware = _objFunctions.FindCyberware(strId, _objCharacter.Cyberware);
 				if (objCyberware != null)
-					blnFound = true;
-
-				if (blnFound)
 				{
-					// Update the selected Cyberware Rating.
-					objCyberware.Rating = Convert.ToInt32(nudCyberwareRating.Value);
-
-					// See if a Bonus node exists.
-					if (objCyberware.Bonus != null)
-					{
-						// If the Bonus contains "Rating", remove the existing Improvements and create new ones.
-						if (objCyberware.Bonus.InnerXml.Contains("Rating"))
-						{
-							_objImprovementManager.RemoveImprovements(objCyberware.SourceType, objCyberware.InternalId);
-							_objImprovementManager.CreateImprovements(objCyberware.SourceType, objCyberware.InternalId, objCyberware.Bonus, false, objCyberware.Rating, objCyberware.DisplayNameShort);
-						}
-					}
-
+					_objBonuses.SetRating(objCyberware, intRating);
 					treCyberware.SelectedNode.Text = objCyberware.DisplayName;
 				}
 				else
 				{
-					// Find the selected piece of Gear.
-					Cyberware objFoundCyberware = new Cyberware(_objCharacter);
-					Gear objGear = _objFunctions.FindCyberwareGear(treCyberware.SelectedNode.Tag.ToString(), _objCharacter.Cyberware, out objFoundCyberware);
-
-					objGear.Rating = Convert.ToInt32(nudCyberwareRating.Value);
-
-					// See if a Bonus node exists.
-					if (objGear.Bonus != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-						if (objGear.Extra != "")
-						{
-							_objImprovementManager.ForcedValue = objGear.Extra;
-							if (objGear.Extra.EndsWith(", Hacked"))
-								_objImprovementManager.ForcedValue = objGear.Extra.Replace(", Hacked", string.Empty);
-						}
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-					}
-
+					Gear objGear = _objFunctions.FindCyberwareGear(strId, _objCharacter.Cyberware, out _);
+					_objBonuses.SetRating(objGear, intRating);
 					treCyberware.SelectedNode.Text = objGear.DisplayName;
 				}
 
@@ -7998,21 +7924,8 @@ namespace Chummer
 
 			if (treGear.SelectedNode.Level > 0)
 			{
-				Gear objGear = new Gear(_objCharacter);
-				objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-
-				objGear.Rating = Convert.ToInt32(nudGearRating.Value);
-				if (objGear.Bonus != null)
-				{
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-					if (objGear.Extra != "")
-					{
-						_objImprovementManager.ForcedValue = objGear.Extra;
-						if (objGear.Extra.EndsWith(", Hacked"))
-							_objImprovementManager.ForcedValue = objGear.Extra.Replace(", Hacked", string.Empty);
-					}
-					_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-				}
+				Gear objGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
+				_objBonuses.SetRating(objGear, Convert.ToInt32(nudGearRating.Value));
 
 				_objController.PopulateFocusList(treFoci);
 				RefreshSelectedGear();
@@ -8050,104 +7963,27 @@ namespace Chummer
 
 		private void chkArmorEquipped_CheckedChanged(object sender, EventArgs e)
 		{
-			if (_blnSkipRefresh)
+			if (_blnSkipRefresh || treArmor.SelectedNode == null || treArmor.SelectedNode.Level == 0)
 				return;
 
-			// Locate the selected Armor or Armor Mod.
-			try
+			string strId = treArmor.SelectedNode.Tag.ToString();
+			Armor objArmor = _objFunctions.FindArmor(strId, _objCharacter.Armor);
+			ArmorMod objMod = _objFunctions.FindArmorMod(strId, _objCharacter.Armor);
+			if (objArmor != null)
+				_objBonuses.SetEquipped(objArmor, chkArmorEquipped.Checked);
+			else if (objMod != null)
+				_objBonuses.SetEquipped(objMod, chkArmorEquipped.Checked);
+			else
 			{
-				if (treArmor.SelectedNode.Level == 1)
-				{
-					Armor objArmor = _objFunctions.FindArmor(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
-					if (objArmor != null)
-					{
-						objArmor.Equipped = chkArmorEquipped.Checked;
-						if (chkArmorEquipped.Checked)
-						{
-							// Add the Armor's Improevments to the character.
-							if (objArmor.Bonus != null)
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId, objArmor.Bonus, false, 1, objArmor.DisplayNameShort);
-							// Add the Improvements from any Armor Mods in the Armor.
-							foreach (ArmorMod objMod in objArmor.ArmorMods)
-							{
-								if (objMod.Bonus != null && objMod.Equipped)
-									_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, false, objMod.Rating, objMod.DisplayNameShort);
-							}
-							// Add the Improvements from any Gear in the Armor.
-							foreach (Gear objGear in objArmor.Gear)
-							{
-								if (objGear.Bonus != null && objGear.Equipped)
-									_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-							}
-						}
-						else
-						{
-							// Remove any Improvements the Armor created.
-							if (objArmor.Bonus != null)
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
-							// Remove any Improvements from any Armor Mods in the Armor.
-							foreach (ArmorMod objMod in objArmor.ArmorMods)
-							{
-								if (objMod.Bonus != null)
-									_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-							}
-							// Remove any Improvements from any Gear in the Armor.
-							foreach (Gear objGear in objArmor.Gear)
-							{
-								if (objGear.Bonus != null)
-									_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-							}
-						}
-					}
-				}
-				else if (treArmor.SelectedNode.Level > 1)
-				{
-					ArmorMod objMod = _objFunctions.FindArmorMod(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
-					if (objMod != null)
-					{
-						objMod.Equipped = chkArmorEquipped.Checked;
-						if (chkArmorEquipped.Checked)
-						{
-							// Add the Mod's Improevments to the character.
-							if (objMod.Bonus != null && objMod.Parent.Equipped)
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, false, objMod.Rating, objMod.DisplayNameShort);
-						}
-						else
-						{
-							// Remove any Improvements the Mod created.
-							if (objMod.Bonus != null)
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-						}
-					}
-
-					Armor objFoundArmor = new Armor(_objCharacter);
-					Gear objGear = _objFunctions.FindArmorGear(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor, out objFoundArmor);
-					if (objGear != null)
-					{
-						objGear.Equipped = chkArmorEquipped.Checked;
-						if (chkArmorEquipped.Checked)
-						{
-							// Add the Gear's Improevments to the character.
-							if (objGear.Bonus != null && objFoundArmor.Equipped)
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-						}
-						else
-						{
-							// Remove any Improvements the Gear created.
-							if (objGear.Bonus != null)
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-						}
-					}
-				}
-				RefreshSelectedArmor();
-				UpdateCharacterInfo();
-
-				_blnIsDirty = true;
-				UpdateWindowTitle();
+				Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out Armor objHolder);
+				_objBonuses.SetEquipped(objGear, objHolder, chkArmorEquipped.Checked);
 			}
-			catch
-			{
-			}
+
+			RefreshSelectedArmor();
+			UpdateCharacterInfo();
+
+			_blnIsDirty = true;
+			UpdateWindowTitle();
 		}
 
 		private void chkWeaponAccessoryInstalled_CheckedChanged(object sender, EventArgs e)
@@ -9085,46 +8921,19 @@ namespace Chummer
 			if (_blnSkipRefresh)
 				return;
 
-			// Locate the selected ArmorMod.
-			bool blnIsMod = false;
-			ArmorMod objMod = _objFunctions.FindArmorMod(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
+			string strId = treArmor.SelectedNode.Tag.ToString();
+			int intRating = Convert.ToInt32(nudArmorRating.Value);
+			ArmorMod objMod = _objFunctions.FindArmorMod(strId, _objCharacter.Armor);
 			if (objMod != null)
-				blnIsMod = true;
-
-			if (blnIsMod)
 			{
-				objMod.Rating = Convert.ToInt32(nudArmorRating.Value);
+				_objBonuses.SetRating(objMod, intRating);
 				treArmor.SelectedNode.Text = objMod.DisplayName;
-
-				// See if a Bonus node exists.
-				if (objMod.Bonus != null)
-				{
-					// If the Bonus contains "Rating", remove the existing Improvements and create new ones.
-					if (objMod.Bonus.InnerXml.Contains("Rating"))
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, false, objMod.Rating, objMod.DisplayNameShort);
-					}
-				}
 			}
 			else
 			{
-				Armor objSelectedArmor = new Armor(_objCharacter);
-				Gear objGear = _objFunctions.FindArmorGear(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor, out objSelectedArmor);
-
-				objGear.Rating = Convert.ToInt32(nudArmorRating.Value);
+				Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out _);
+				_objBonuses.SetRating(objGear, intRating);
 				treArmor.SelectedNode.Text = objGear.DisplayName;
-
-				// See if a Bonus node exists.
-				if (objGear.Bonus != null)
-				{
-					// If the Bonus contains "Rating", remove the existing Improvements and create new ones.
-					if (objGear.Bonus.InnerXml.Contains("Rating"))
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-					}
-				}
 			}
 
 			RefreshSelectedArmor();
