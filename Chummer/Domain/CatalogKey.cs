@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Xml;
 
 namespace Chummer
@@ -47,19 +49,28 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Key of a data entry, empty for none. One inside another entry starts with the key of that one.
+		/// Key of a data entry. One inside another entry starts with the key of that one.
 		/// </summary>
 		/// <param name="objEntry">Entry of a data file.</param>
 		public static string Of(XmlNode objEntry)
 		{
-			if (objEntry == null)
-				return "";
-
 			XmlNode objCollection = objEntry.ParentNode;
 			string strKey = objCollection.ParentNode == objEntry.OwnerDocument.DocumentElement
 				? objCollection.Name + Separator + objEntry.Name + Separator + CategoryOf(objEntry)
 				: Of(objCollection.ParentNode) + Separator + objEntry.Name;
 			return strKey + Separator + objEntry["name"].InnerText;
+		}
+
+		/// <summary>
+		/// Keys of all entries of a data file, in the order of the file.
+		/// </summary>
+		/// <param name="objData">Document of the data file.</param>
+		public static IEnumerable<string> AllIn(XmlDocument objData)
+		{
+			// Grades have no key: cyberware.xml and bioware.xml share five of them.
+			const string Entries = "/chummer/*[not(self::grades)]/*[name]";
+			return objData.SelectNodes(Entries + " | " + Entries + "/metavariants/metavariant | " + Entries + "/advantages/advantage")
+				.Cast<XmlNode>().Select(Of);
 		}
 
 		private static string CategoryOf(XmlNode objEntry)

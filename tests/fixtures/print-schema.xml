@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="11">
+<printschema version="12">
 	<element kind="#document/characters">
 		<field name="character" />
+		<field name="datastate" optional="True" />
 	</element>
 	<element kind="accessories/accessory">
 		<field name="avail" />
@@ -363,6 +364,10 @@
 		<field name="vehicles" />
 		<field name="weapons" />
 		<field name="weight" />
+	</element>
+	<element kind="characters/datastate">
+		<field name="datafile" />
+		<field name="mergedfile" />
 	</element>
 	<element kind="children/cyberware">
 		<field name="avail" />

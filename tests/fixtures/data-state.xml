@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<datastate>
+	<datafile name="armor.xml" keyhash="6e6113ffc8173d640f1ecb6fce357144be9f628023b04efefdf83ee214eefea3" />
+	<datafile name="bioware.xml" keyhash="dc76197721fd943cc9e498c5fef1a17f79f69efae500816d50a933c452d5fc9b" />
+	<datafile name="books.xml" keyhash="711defc754b5c59702c1aa77088a9e5854854a46fffc7c92eed0bd023d02fb24" />
+	<datafile name="critterpowers.xml" keyhash="118e41902a1c1f0e0eadd656db50d0849580fc1f311489f5e421e51a549f19b1" />
+	<datafile name="critters.xml" keyhash="454ee27a5ae684536aa83fd75dec40e4199b6fa4aee2241893469330bee923c5" />
+	<datafile name="cyberware.xml" keyhash="8f01135f4009ccf5afb862dd3226990e4670b02e6ca4a5df8bbd39df0d4558c7" />
+	<datafile name="echoes.xml" keyhash="c2fef727b4a854612297c841f02f9426b831404f844cbcbd1a31d8b3f403c540" />
+	<datafile name="gear.xml" keyhash="9b418dbdfeec48c331daec1d0143e2c1fe0349d02edfa3750fb85d1512f7c0cf" />
+	<datafile name="improvements.xml" keyhash="b05550ac532d68ea1c38efe2d9c8e6cdd140dabca678663f0c65d99f155f0494" />
+	<datafile name="lifestyles.xml" keyhash="b5ceb0ddcf8c45acfaad4a1231233d557a68b344f8d054a31126c395fe00c94f" />
+	<datafile name="martialarts.xml" keyhash="0875a2a67cd32620c29004c0d0d1d4a2288ded2a1b7128a6f190f690e7db382f" />
+	<datafile name="mentors.xml" keyhash="9260a361b9362247b88d7799b76c7b49ec4ec8b1f806f174f8d9472ffa65317a" />
+	<datafile name="metamagic.xml" keyhash="e7d58903fcb2abeb727313ba1a94cb61b53c0e5670a3bd066f246f3e650928fd" />
+	<datafile name="metatypes.xml" keyhash="08a45bcb2f56784e74cae936f078c33c6583aaaa5afd30a9bdb5c3c22c1c8480" />
+	<datafile name="packs.xml" keyhash="dcb564852a00b3fb4b2a3c910f294f36322f6e132a11e449e3cee2ee381a0564" />
+	<datafile name="paragons.xml" keyhash="3b16f0e46cdb1fab5e3d1b7b61c467eab48bf0a987464d8c8dd99d1c6d29ce15" />
+	<datafile name="powers.xml" keyhash="eaed025acef27ec34eda9fcba3168b2578fe2e88b3a08aa90ebe57cfc80543bd" />
+	<datafile name="programs.xml" keyhash="8f72b04df9c9fbdc3f9efe8448e8b6e7a28f4ca651c17e7683916d05faef0680" />
+	<datafile name="qualities.xml" keyhash="818ed53153d8f62a6551a9579a6a9c908a00dbf512b89befc2d46aadda222a70" />
+	<datafile name="ranges.xml" keyhash="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" />
+	<datafile name="skills.xml" keyhash="a55987f95c555d45a210ed13c00fc8d621aa520ca637555d1060e843398a7850" />
+	<datafile name="spells.xml" keyhash="0a07d7233eacb51bb8664ed2755ae02f5704c1ad7a87943a958e17bb0e5dd9ae" />
+	<datafile name="streams.xml" keyhash="4b24d926c97df4714f04d9d0c0a4b18da4715295c2f46965ffa9553b21210f98" />
+	<datafile name="traditions.xml" keyhash="49cb7790c0d4b8cbf04edc3328332959dc5c4636e392af5b2d25cd0902558afb" />
+	<datafile name="vehicles.xml" keyhash="45f1c80e0349b0c8b9a1a294afd1effff2b3da5ddf20d70e61cad3b5b68215d7" />
+	<datafile name="vessels.xml" keyhash="b4b7a5ccb20cb70077bcfa5003abfbec80cadd46866f4559850937348403cdb2" />
+	<datafile name="weapons.xml" keyhash="dbdcfdeb10d966adfd463247558de84d2c0b2cdd6f27317c7aba66b758f7287d" />
+	<mergedfile name="custom_10mercs_armor.xml" />
+	<mergedfile name="custom_10mercs_books.xml" />
+	<mergedfile name="custom_10mercs_gear.xml" />
+	<mergedfile name="custom_10mercs_traditions.xml" />
+	<mergedfile name="custom_10mercs_vehicles.xml" />
+	<mergedfile name="custom_10mercs_weapons.xml" />
+</datastate>

@@ -50,6 +50,19 @@ namespace Chummer.Tests.Rulebook
 			Assert.Equal("6850 7706B09F1E81811E", sorted.Length + " " + SourceLines.Fingerprint(sorted));
 		}
 
+		// The app writes this file, see DataStateTests: an external tool must get the same hashes.
+		[Fact]
+		public void TheHashOfEveryFileIsTheOneTheAppPrints()
+		{
+			string[] expected = DataPaths.TopLevelRuleXmlFiles()
+				.Select(path => Path.GetFileName(path) + " "
+					+ SourceLines.Hash(KeysOf(Xml.Load(path)).OrderBy(key => key, StringComparer.Ordinal)).ToLowerInvariant())
+				.ToArray();
+
+			Assert.Equal(expected, Xml.Load(DataPaths.DataStateFile).SelectNodes("/datastate/datafile").Cast<XmlElement>()
+				.Select(file => file.GetAttribute("name") + " " + file.GetAttribute("keyhash")));
+		}
+
 		// The print tests run with the custom files that lie next to the fixtures.
 		[Fact]
 		public void EveryPrintedKeyIsInTheData()

@@ -19,6 +19,8 @@ namespace Chummer.Tests.Kernel
 
 		public static string EnglishLanguageFile => Path.Combine(ChummerLangDir, "en-us.xml");
 
+		public static string DataStateFile => Path.Combine(RepoRoot, "tests", "fixtures", "data-state.xml");
+
 		public static string ChummerSheetsDir => Path.Combine(RepoRoot, "Chummer", "sheets");
 
 		// - one MemberData entry per file: a bad file fails its own case, not the whole directory

@@ -155,7 +155,7 @@ namespace Chummer.Tests.Presentation
 				{ "LanguageManager: TreeView", 2 },
 				{ "LanguageManager: UserControl", 3 },
 				{ "Platform: MessageBox", 1 },
-				{ "XmlManager: Application", 5 },
+				{ "XmlManager: Application", 3 },
 			};
 	}
 }

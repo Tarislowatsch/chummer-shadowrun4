@@ -12,7 +12,7 @@ namespace Chummer
 	public static class CharacterPrint
 	{
 		// Goes up with every change to the document, see docs/EXPORT-FORMAT.md.
-		public const int SchemaVersion = 11;
+		public const int SchemaVersion = 12;
 
 		/// <summary>
 		/// The print document of the characters as text.
@@ -34,6 +34,8 @@ namespace Chummer
 				NumberFormatInfo objNumbers = NumberFormatInfo.CurrentInfo;
 				objWriter.WriteAttributeString("decimalseparator", objNumbers.NumberDecimalSeparator);
 				objWriter.WriteAttributeString("groupseparator", objNumbers.NumberGroupSeparator);
+
+				DataState.Print(objWriter);
 
 				foreach (Character objCharacter in lstCharacters)
 					objCharacter.PrintToStream(objStream, objWriter);

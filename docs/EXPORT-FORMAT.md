@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="11" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="12" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -32,8 +32,9 @@ The exported file:
 After a language change, restart Chummer before exporting. Until then `lang`
 names the new language while the texts can still be in the old one.
 
-`characters` holds one `character` per printed character. An export always has
-exactly one.
+`characters` holds one `datastate`, see [The state of the data files](#the-state-of-the-data-files),
+and then one `character` per printed character. An export always has exactly one
+`character`.
 
 ## Rules
 
@@ -335,6 +336,32 @@ For example, `spells|spell|Combat|Manabolt`.
 - **A key changes** when the entry is renamed or gets another category. The
   changelog names such entries. Fall back to the English name for an unknown key.
 - **Custom content** builds its keys the same way. It can repeat a key.
+
+## The state of the data files
+
+`datastate` tells whether the data files of a tool have the same entries as those
+of the program that wrote the document:
+
+```xml
+<datastate>
+  <datafile name="armor.xml" keyhash="(64 hexadecimal digits)" />
+  <mergedfile name="custom_mine_armor.xml" />
+</datastate>
+```
+
+- **`datafile`** stands for one file in `data/` that comes with the program.
+- **`keyhash`** is built from the keys of all entries of that file, as described
+  above, with those of the metavariants and the martial art advantages:
+  1. Sort the keys by their UTF-16 code units, as `sort()` does in JavaScript.
+  2. Join them with a line feed, without one at the end.
+  3. Take the SHA-256 of that text in UTF-8, in lower case hexadecimal digits.
+- **It shows changed keys only**: an entry that is new, gone, renamed or in another
+  category. A changed price or damage does not change it.
+- **`ranges.xml`** has no keys. Its `keyhash` is that of an empty text.
+- **`mergedfile`** is a file of the user in `data/`, whose name starts with `custom`
+  or `override`. Only files that Chummer merges into a data file are listed, so none
+  for `improvements.xml`. Their entries are not in any `keyhash`, so an entry of the
+  character can be missing in the data files of the tool.
 
 ## Fields of the data files for external tools
 
@@ -755,3 +782,4 @@ loaded with this gear, also unchanged.
 | 9 | `installed` in `weapon`, `accessory` and `weaponmod` |
 | 10 | `essence` and `powerpoints` in `character`, `esscost` in `cyberware` |
 | 11 | `foci` in `character`, `levels`, `maxlevel`, `discountadeptway` and `discountgeas` in `power`, `skill` and `useskill` in `weapon` |
+| 12 | `datastate` in `characters` |
