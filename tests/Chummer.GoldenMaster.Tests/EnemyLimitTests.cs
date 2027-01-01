@@ -109,21 +109,36 @@ namespace Chummer.GoldenMaster.Tests
 
 		// Enemy points over the limit of 50 Karma, total points over the limit of 70 Karma.
 		[Theory]
-		[InlineData("6/6/0 2/2/0", 0, 3, 0, 0)]
-		[InlineData("6/6/0 3/2/0", 0, 3, 1, 0)]
-		[InlineData("6/6/0 6/2/0", 0, 3, 4, 0)]
-		[InlineData("6/6/0", 11, 3, 0, 0)]
-		[InlineData("6/6/0", 12, 3, 0, 1)]
-		[InlineData("6/6/0 6/6/0", 12, 1, 0, 0)]
-		[InlineData("6/6/0 6/6/0", 12, 0, 0, 0)]
-		public void APartOfAPointCountsAsAWholeOne(string enemies, int qualities, int karma, int enemiesOver, int totalOver)
+		[InlineData("6/6/0 2/2/0", 0, 3, 3, 0, 0)]
+		[InlineData("6/6/0 3/2/0", 0, 3, 3, 1, 0)]
+		[InlineData("6/6/0 6/2/0", 0, 3, 3, 4, 0)]
+		[InlineData("6/6/0", 11, 3, 3, 0, 0)]
+		[InlineData("6/6/0", 12, 3, 3, 0, 1)]
+		[InlineData("6/6/0 6/6/0", 12, 1, 1, 0, 0)]
+		[InlineData("6/6/0 6/6/0", 12, 0, 0, 0, 0)]
+		[InlineData("6/6/0 6/6/0", 0, 3, 2, 8, 1)]
+		[InlineData("6/5/0", 20, 3, 2, 0, 1)]
+		[InlineData("6/6/0 6/2/0", 25, 1, 2, 0, 0)]
+		[InlineData("6/6/0", 36, 0, 2, 0, 2)]
+		public void APartOfAPointCountsAsAWholeOne(string enemies, int qualities, int contactCost, int qualityCost, int enemiesOver, int totalOver)
 		{
 			Character character = With(new Character(), Karma, enemies, qualities);
-			character.Options.KarmaQuality = karma;
+			character.Options.KarmaContact = contactCost;
+			character.Options.KarmaQuality = qualityCost;
 
 			EnemyLimit limit = new EnemyLimit(character);
 
 			Assert.Equal(new[] { enemiesOver, totalOver }, new[] { limit.EnemiesOver, limit.TotalOver });
+		}
+
+		[Fact]
+		public void EnemiesCountWithTheirCostInBuildPointsToo()
+		{
+			Character character = With(new Character(), BP, "6/6/0", 12);
+			Assert.Equal(0, new EnemyLimit(character).TotalOver);
+
+			character.Options.BPContact = 2;
+			Assert.Equal(1, new EnemyLimit(character).TotalOver);
 		}
 
 		[Fact]

@@ -23,6 +23,7 @@ namespace Chummer.GoldenMaster.Tests
 		private const int SkillsoftRate = 71;
 		private const int ManeuverRate = 73;
 		internal const int QualityRate = 79;
+		private const int ContactRate = 83;
 		private const string Skillsofts = "Skillsofts";
 
 		// One purchase, run once per outcome.
@@ -557,8 +558,8 @@ namespace Chummer.GoldenMaster.Tests
 		// - the removal has no undo
 		[Theory]
 		[InlineData(FormHost.IDNO, 0, true, false)]
-		[InlineData(FormHost.IDYES, 7 * QualityRate, true, true)]
-		[InlineData(FormHost.IDYES, 7 * QualityRate - 1, false, false)]
+		[InlineData(FormHost.IDYES, 7 * ContactRate, true, true)]
+		[InlineData(FormHost.IDYES, 7 * ContactRate - 1, false, false)]
 		public void AnEnemy(int button, int karma, bool removed, bool paid)
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(Magician, (form, character) =>
@@ -585,7 +586,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			string[] titles = { Title("MessageTitle_ConfirmKarmaExpense"), Title("MessageTitle_NotEnoughKarma") };
 			Assert.Equal(removed ? titles.Take(1) : titles, result.DialogTitles);
-			AssertAsked(result, Text("Message_ConfirmKarmaExpenseEnemy", 7 * QualityRate));
+			AssertAsked(result, Text("Message_ConfirmKarmaExpenseEnemy", 7 * ContactRate));
 		}
 
 		internal static void SetRates(CharacterOptions options)
@@ -597,6 +598,7 @@ namespace Chummer.GoldenMaster.Tests
 			options.KarmaComplexFormSkillsoft = SkillsoftRate;
 			options.KarmaManeuver = ManeuverRate;
 			options.KarmaQuality = QualityRate;
+			options.KarmaContact = ContactRate;
 			options.AlternateComplexFormCost = false;
 		}
 

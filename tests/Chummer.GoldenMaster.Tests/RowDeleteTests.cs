@@ -59,7 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// - the group rating counts towards the karma
-		// - the price per point is KarmaQuality, not KarmaContact
+		// - the price per point is KarmaContact, not KarmaQuality
 		[Fact]
 		public void DeletingAnEnemyInCareerCostsItsPoints()
 		{
@@ -67,7 +67,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				FormHost.Click(FormHost.ControlField<Panel>(form, "panEnemies").Controls[0], "cmdDelete_Click");
 
-				Assert.Equal(100 - 7 * 5, character.Karma);
+				Assert.Equal(100 - 7 * 3, character.Karma);
 			}, loaded: character =>
 			{
 				character.Options.ConfirmDelete = false;

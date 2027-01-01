@@ -3210,7 +3210,7 @@ namespace Chummer
 
 			// Determine the Karam cost to remove the Enemy.
 			ContactControl objSender = (ContactControl)sender;
-			int intKarmaCost = KarmaCost.Quality(_objOptions, objSender.ContactObject.Points);
+			int intKarmaCost = KarmaCost.Enemy(_objOptions, objSender.ContactObject);
 
 			bool blnKarmaExpense = ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseEnemy").Replace("{0}", intKarmaCost.ToString()));
 

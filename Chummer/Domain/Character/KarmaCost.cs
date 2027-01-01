@@ -117,11 +117,19 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// The price of a Quality or an Enemy worth this many BP.
+		/// The price of a Quality worth this many BP.
 		/// </summary>
 		public static int Quality(CharacterOptions objOptions, int intBP)
 		{
 			return intBP * objOptions.KarmaQuality;
+		}
+
+		/// <summary>
+		/// The price of getting rid of an Enemy.
+		/// </summary>
+		public static int Enemy(CharacterOptions objOptions, Contact objEnemy)
+		{
+			return objEnemy.Points * objOptions.KarmaContact;
 		}
 
 		/// <summary>
