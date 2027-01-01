@@ -8,6 +8,7 @@ Unreleased
 - a spirit or sprite made with "Create Critter" no longer spends power points on its own critter powers, as one made with "New Critter"
 - a sprite made with "Create Critter" has no physical attributes and no Willpower, as one made with "New Critter"; their maximum was 3
 - in career mode, the first commlink of a character is active at once, as in creation
+- the complex forms that a critter comes with stop at their maximum rating, such as Cascading 3 for a Spike Sprite of Force 8; it had 4, and its rating could not be changed in creation
 - ammunition for an armor that joins a carried stack, such as a second Grenade: Flash, no longer gives the character a second weapon
 - a plugin that brings a weapon, such as Stun Gas Deployment for a commlink, gives it to the character in an implant or a weapon accessory as well; it was missing
 - adding gear or a nexus to a vehicle with one of its weapons or a part of a weapon selected adds it to the vehicle; it crashed

@@ -7872,7 +7872,6 @@ namespace Chummer
 					TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
 					objProgram.Rating = Convert.ToInt32(nudComplexFormRating.Value);
-					treComplexForms.SelectedNode.Text = objProgram.DisplayName;
 					UpdateCharacterInfo();
 
 					_blnIsDirty = true;
@@ -8836,6 +8835,14 @@ namespace Chummer
 
 				DependentValues objDependentValues = new DependentValues(_objCharacter);
 				objDependentValues.Update();
+
+				foreach (TechProgram objProgram in _objCharacter.TechPrograms)
+				{
+					// Null: it is added to the list after this.
+					TreeNode objNode = _objFunctions.FindNode(objProgram.InternalId, treComplexForms);
+					if (objNode != null)
+						objNode.Text = objProgram.DisplayName;
+				}
 
 				lblKnowledgeSkillPoints.Text = String.Format("{0} " + LanguageManager.Instance.GetString("String_Of") + " {1}", _objCharacter.KnowledgeSkillPoints.ToString(), _objCharacter.KnowledgeSkillPoints.ToString());
 

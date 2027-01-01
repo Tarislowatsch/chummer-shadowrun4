@@ -84,6 +84,7 @@ namespace Chummer
 				objProgram.Rating = 0;
 				if (objXmlComplexForm.Attributes["rating"] != null)
 					objProgram.Rating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["rating"].InnerText, intForce, 0));
+				objProgram.KeepWithinMaximum();
 				objCharacter.TechPrograms.Add(objProgram);
 
 				// Add the Program Option if applicable.
@@ -99,6 +100,15 @@ namespace Chummer
 					objProgram.Options.Add(objOption);
 				}
 			}
+		}
+
+		/// <summary>
+		/// Lower the Rating to the maximum of this Complex Form. Resonance does not matter here.
+		/// </summary>
+		public void KeepWithinMaximum()
+		{
+			if (_intMaxRating > 0)
+				Rating = Math.Min(Rating, _intMaxRating);
 		}
 
 		/// <summary>
