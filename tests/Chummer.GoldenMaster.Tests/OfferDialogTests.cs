@@ -300,6 +300,9 @@ namespace Chummer.GoldenMaster.Tests
 				"other entry, transgenic: Standard, fixed",
 				"not transgenic: Betaware",
 				"fixed entry, no longer transgenic: Standard, fixed",
+				"second-hand: Standard (Second-Hand)",
+				"fixed after second-hand: Standard, fixed",
+				"category without second-hand: Standard",
 			}, PromptHost.Run("grades", run =>
 			{
 				using (Form form = Ware(ware => { ware.WindowMode = frmSelectCyberware.Mode.Bioware; ware.SetGrade = "Alphaware"; }))
@@ -332,6 +335,10 @@ namespace Chummer.GoldenMaster.Tests
 						transgenic.Checked = true;
 						transgenic.Checked = false;
 					});
+					search.Text = "";
+					step("second-hand", () => grade.SelectedValue = "Standard (Second-Hand)");
+					step("fixed after second-hand", () => category.SelectedValue = "Symbiont");
+					step("category without second-hand", () => category.SelectedValue = "Cultured");
 					return string.Join("\n", seen);
 				}
 			}).Split('\n'));
