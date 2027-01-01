@@ -1,10 +1,14 @@
-﻿using System.Xml;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml;
 
 namespace Chummer
 {
 	/// <summary>
 	/// Keeps the bonuses of equipment in step with whether it is in use and with its Rating.
 	/// </summary>
+	// - renewed, never only added: an item that is already in use would count twice
 	public sealed class EquipmentBonuses
 	{
 		private readonly Character _objCharacter;
@@ -22,17 +26,11 @@ namespace Chummer
 		public void SetEquipped(Armor objArmor, bool blnEquipped)
 		{
 			objArmor.Equipped = blnEquipped;
-			Switch(Improvement.ImprovementSource.Armor, objArmor.InternalId, objArmor.Bonus, 1, objArmor.DisplayNameShort, blnEquipped);
+			Renew(objArmor, objArmor.Bonus);
 			foreach (ArmorMod objMod in objArmor.ArmorMods)
-			{
-				if (!blnEquipped || objMod.Equipped)
-					Switch(objMod, blnEquipped);
-			}
+				Renew(objMod, objMod.Bonus);
 			foreach (Gear objGear in objArmor.Gear)
-			{
-				if (!blnEquipped || objGear.Equipped)
-					Switch(objGear, blnEquipped);
-			}
+				RenewWithParts(objGear);
 		}
 
 		/// <summary>
@@ -41,18 +39,16 @@ namespace Chummer
 		public void SetEquipped(ArmorMod objMod, bool blnEquipped)
 		{
 			objMod.Equipped = blnEquipped;
-			if (!blnEquipped || objMod.Parent.Equipped)
-				Switch(objMod, blnEquipped);
+			Renew(objMod, objMod.Bonus);
 		}
 
 		/// <summary>
-		/// Put Gear in a piece of Armor on or off.
+		/// Put Gear on or off, with the Gear in it.
 		/// </summary>
-		public void SetEquipped(Gear objGear, Armor objArmor, bool blnEquipped)
+		public void SetEquipped(Gear objGear, bool blnEquipped)
 		{
 			objGear.Equipped = blnEquipped;
-			if (!blnEquipped || objArmor.Equipped)
-				Switch(objGear, blnEquipped);
+			RenewWithParts(objGear);
 		}
 
 		/// <summary>
@@ -62,7 +58,7 @@ namespace Chummer
 		{
 			objCyberware.Rating = intRating;
 			if (DependsOnRating(objCyberware.Bonus))
-				Renew(objCyberware.SourceType, objCyberware.InternalId, objCyberware.Bonus, intRating, objCyberware.DisplayNameShort);
+				Renew(objCyberware, objCyberware.Bonus);
 		}
 
 		/// <summary>
@@ -72,7 +68,7 @@ namespace Chummer
 		{
 			objMod.Rating = intRating;
 			if (DependsOnRating(objMod.Bonus))
-				Renew(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, intRating, objMod.DisplayNameShort);
+				Renew(objMod, objMod.Bonus);
 		}
 
 		/// <summary>
@@ -81,39 +77,72 @@ namespace Chummer
 		public void SetRating(Gear objGear, int intRating)
 		{
 			objGear.Rating = intRating;
-			if (!DependsOnRating(objGear.Bonus))
-				return;
-			_objImprovementManager.ForcedValue = objGear.Extra;
-			Renew(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, intRating, objGear.DisplayNameShort);
+			if (DependsOnRating(objGear.Bonus))
+				Renew(objGear, objGear.Bonus);
+		}
+
+		/// <summary>
+		/// Give a Stacked Focus the bonuses of its Foci while it is bonded and its Gear is in use.
+		/// </summary>
+		public void Renew(StackedFocus objStack)
+		{
+			_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId);
+			if (objStack.Bonded && _objCharacter.Gear.Any(objGear => objGear.InternalId == objStack.GearId && objGear.Equipped))
+				CommonFunctions.AddStackedFocusBonus(objStack, _objImprovementManager);
+		}
+
+		internal void Renew(Armor objArmor, XmlNode nodBonus)
+		{
+			objArmor.Extra = _objImprovementManager.Renew(Improvement.ImprovementSource.Armor, objArmor.InternalId,
+				objArmor.Equipped ? nodBonus : null, 1, objArmor.DisplayNameShort, objArmor.Extra);
+		}
+
+		internal void Renew(ArmorMod objMod, XmlNode nodBonus)
+		{
+			objMod.Extra = _objImprovementManager.Renew(Improvement.ImprovementSource.ArmorMod, objMod.InternalId,
+				objMod.Equipped && objMod.Parent.Equipped ? nodBonus : null, objMod.Rating, objMod.DisplayNameShort, objMod.Extra);
+		}
+
+		internal void Renew(Cyberware objCyberware, XmlNode nodBonus)
+		{
+			objCyberware.Location = _objImprovementManager.Renew(objCyberware.SourceType, objCyberware.InternalId,
+				nodBonus, objCyberware.Rating, objCyberware.DisplayNameShort, objCyberware.Location);
+		}
+
+		internal void Renew(Gear objGear, XmlNode nodBonus)
+		{
+			// The mark of a hacked program is no part of the choice.
+			string strMark = ", " + LanguageManager.Instance.GetString("Label_SelectGear_Hacked");
+			bool blnHacked = objGear.Extra.EndsWith(strMark, StringComparison.Ordinal);
+			string strChoice = blnHacked ? objGear.Extra.Substring(0, objGear.Extra.Length - strMark.Length) : objGear.Extra;
+			objGear.Extra = _objImprovementManager.Renew(Improvement.ImprovementSource.Gear, objGear.InternalId,
+				IsInUse(objGear) ? nodBonus : null, objGear.Rating, objGear.DisplayNameShort, strChoice) + (blnHacked ? strMark : "");
+		}
+
+		private void RenewWithParts(Gear objGear)
+		{
+			Renew(objGear, objGear.Bonus);
+			foreach (StackedFocus objStack in _objCharacter.StackedFoci.Where(objStack => objStack.GearId == objGear.InternalId))
+				Renew(objStack);
+			foreach (Gear objChild in objGear.Children)
+				RenewWithParts(objChild);
+		}
+
+		// - gear in something that is off gives nothing either
+		// - a Focus needs its bond
+		private bool IsInUse(Gear objGear)
+		{
+			if (objGear.IsFocus && !objGear.Bonded)
+				return false;
+			Gear objOutermost = objGear;
+			while (objOutermost.Equipped && objOutermost.Parent != null)
+				objOutermost = objOutermost.Parent;
+			return objOutermost.Equipped && !_objCharacter.Armor.Any(objArmor => !objArmor.Equipped && objArmor.Gear.Contains(objOutermost));
 		}
 
 		private static bool DependsOnRating(XmlNode nodBonus)
 		{
 			return nodBonus != null && nodBonus.InnerXml.Contains("Rating");
-		}
-
-		private void Switch(ArmorMod objMod, bool blnEquipped)
-		{
-			Switch(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, objMod.Rating, objMod.DisplayNameShort, blnEquipped);
-		}
-
-		private void Switch(Gear objGear, bool blnEquipped)
-		{
-			Switch(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, objGear.Rating, objGear.DisplayNameShort, blnEquipped);
-		}
-
-		private void Switch(Improvement.ImprovementSource enmSource, string strId, XmlNode nodBonus, int intRating, string strName, bool blnEquipped)
-		{
-			if (!blnEquipped)
-				_objImprovementManager.RemoveImprovements(enmSource, strId);
-			else if (nodBonus != null)
-				_objImprovementManager.CreateImprovements(enmSource, strId, nodBonus, false, intRating, strName);
-		}
-
-		private void Renew(Improvement.ImprovementSource enmSource, string strId, XmlNode nodBonus, int intRating, string strName)
-		{
-			_objImprovementManager.RemoveImprovements(enmSource, strId);
-			_objImprovementManager.CreateImprovements(enmSource, strId, nodBonus, false, intRating, strName);
 		}
 	}
 }

@@ -834,7 +834,7 @@ namespace Chummer
 				foreach (StackedFocus objStack in _objCharacter.StackedFoci.Where(objStack => objStack.GearId == objGear.InternalId && objStack.Bonded))
 					AddStackedFocusBonus(objStack, objImprovementManager);
 			}
-			else if (objGear.Bonded || !objGear.Category.EndsWith("Foci"))
+			else if (objGear.Bonded || !objGear.IsFocus)
 				AddBonus(objGear, Improvement.ImprovementSource.Gear, objGear.InternalId, objImprovementManager);
 		}
 
@@ -870,7 +870,7 @@ namespace Chummer
 			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
 
 			// If a Focus is being removed, make sure the actual Focus is being removed from the character as well.
-			if (objGear.Category == "Foci" || objGear.Category == "Metamagic Foci")
+			if (objGear.IsFocus)
 			{
 				List<Focus> lstRemoveFoci = new List<Focus>();
 				foreach (Focus objFocus in _objCharacter.Foci)

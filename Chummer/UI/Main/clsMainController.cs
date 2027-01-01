@@ -12,11 +12,13 @@ namespace Chummer
 		private Character _objCharacter;
 		private CommonFunctions _objFunctions;
 		private ImprovementManager _objImprovementManager;
+		private readonly EquipmentBonuses _objBonuses;
 
 		public MainController(Character objCharacter)
 		{
 			_objCharacter = objCharacter;
 			_objImprovementManager = new ImprovementManager(_objCharacter);
+			_objBonuses = new EquipmentBonuses(_objCharacter, _objImprovementManager);
 			_objFunctions = new CommonFunctions(_objCharacter);
 		}
 
@@ -745,7 +747,7 @@ namespace Chummer
 
 			foreach (Gear objGear in _objCharacter.Gear)
 			{
-				if (objGear.Category == "Foci" || objGear.Category == "Metamagic Foci")
+				if (objGear.IsFocus)
 				{
 					TreeNode objNode = new TreeNode();
 					objNode.Text = objGear.DisplayName.Replace(LanguageManager.Instance.GetString("String_Rating"), LanguageManager.Instance.GetString("String_Force"));
@@ -788,13 +790,8 @@ namespace Chummer
 							objNode.Text = LanguageManager.Instance.GetString("String_StackedFocus") + ": " + objStack.Name;
 							objNode.Tag = objStack.InternalId;
 
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId);
-
-							if (objStack.Bonded)
-							{
-								CommonFunctions.AddStackedFocusBonus(objStack, _objImprovementManager);
-								objNode.Checked = true;
-							}
+							_objBonuses.Renew(objStack);
+							objNode.Checked = objStack.Bonded;
 
 							treFoci.Nodes.Add(objNode);
 						}
@@ -969,57 +966,8 @@ namespace Chummer
 		public void SetArmorEquipped(TreeView treArmor, bool blnEquipped)
 		{
 			string strLocation = treArmor.SelectedNode == treArmor.Nodes[0] ? "" : treArmor.SelectedNode.Tag.ToString();
-			EquipmentBonuses objBonuses = new EquipmentBonuses(_objCharacter, _objImprovementManager);
 			foreach (Armor objArmor in _objCharacter.Armor.Where(objArmor => objArmor.Location == strLocation))
-				objBonuses.SetEquipped(objArmor, blnEquipped);
-		}
-
-		/// <summary>
-		/// Change the Equipped status of a piece of Gear and all of its children.
-		/// </summary>
-		/// <param name="objGear">Gear object to change.</param>
-		/// <param name="blnEquipped">Whether or not the Gear should be marked as Equipped.</param>
-		public void ChangeGearEquippedStatus(Gear objGear, bool blnEquipped)
-		{
-			if (blnEquipped)
-				_objFunctions.AddGearBonus(objGear, _objImprovementManager);
-			else
-			{
-				// Remove any Improvements from the Gear.
-				if (objGear.Bonus != null)
-				{
-					if (objGear.Category != "Stacked Focus")
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-					else
-					{
-						// Stacked Foci need to be handled a little differetnly.
-						foreach (StackedFocus objStack in _objCharacter.StackedFoci)
-						{
-							if (objStack.GearId == objGear.InternalId)
-							{
-								foreach (Gear objFociGear in objStack.Gear)
-									_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId);
-							}
-						}
-					}
-				}
-			}
-
-			if (objGear.Children.Count > 0)
-				ChangeGearEquippedStatus(objGear.Children, blnEquipped);
-		}
-
-		/// <summary>
-		/// Change the Equipped status of all Gear plugins. This should only be called from the other ChangeGearEquippedStatus and never used directly.
-		/// </summary>
-		/// <param name="lstGear">List of child Gear to change.</param>
-		/// <param name="blnEquipped">Whether or not the children should be marked as Equipped.</param>
-		public void ChangeGearEquippedStatus(List<Gear> lstGear, bool blnEquipped)
-		{
-			foreach (Gear objGear in lstGear)
-			{
-				ChangeGearEquippedStatus(objGear, blnEquipped);
-			}
+				_objBonuses.SetEquipped(objArmor, blnEquipped);
 		}
 	}
 }

@@ -7974,10 +7974,7 @@ namespace Chummer
 			else if (objMod != null)
 				_objBonuses.SetEquipped(objMod, chkArmorEquipped.Checked);
 			else
-			{
-				Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out Armor objHolder);
-				_objBonuses.SetEquipped(objGear, objHolder, chkArmorEquipped.Checked);
-			}
+				_objBonuses.SetEquipped(_objFunctions.FindArmorGear(strId, _objCharacter.Armor, out _), chkArmorEquipped.Checked);
 
 			RefreshSelectedArmor();
 			UpdateCharacterInfo();
@@ -8028,9 +8025,7 @@ namespace Chummer
 						try
 						{
 							objSelectedGear = _objFunctions.FindWeaponGear(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons, out objAccessory);
-							objSelectedGear.Equipped = chkWeaponAccessoryInstalled.Checked;
-
-							_objController.ChangeGearEquippedStatus(objSelectedGear, chkWeaponAccessoryInstalled.Checked);
+							_objBonuses.SetEquipped(objSelectedGear, chkWeaponAccessoryInstalled.Checked);
 
 							UpdateCharacterInfo();
 						}
@@ -8173,9 +8168,7 @@ namespace Chummer
 			try
 			{
 				objSelectedGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-				objSelectedGear.Equipped = chkGearEquipped.Checked;
-
-				_objController.ChangeGearEquippedStatus(objSelectedGear, chkGearEquipped.Checked);
+				_objBonuses.SetEquipped(objSelectedGear, chkGearEquipped.Checked);
 
 				RefreshSelectedGear();
 				UpdateCharacterInfo();

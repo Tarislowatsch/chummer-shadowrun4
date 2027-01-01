@@ -75,11 +75,11 @@ namespace Chummer.GoldenMaster.Tests
 		public void EquippedAgainGearGivesItsBonusesAgain()
 		{
 			Gear kit = Bought(1, character.Gear, character.Weapons);
-			MainController controller = new MainController(character);
+			EquipmentBonuses bonuses = new EquipmentBonuses(character, new ImprovementManager(character));
 
-			controller.ChangeGearEquippedStatus(kit, false);
+			bonuses.SetEquipped(kit, false);
 			Assert.Empty(character.Improvements);
-			controller.ChangeGearEquippedStatus(kit, true);
+			bonuses.SetEquipped(kit, true);
 
 			AssertComplete(kit);
 		}

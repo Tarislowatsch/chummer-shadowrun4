@@ -28,41 +28,37 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | all armor, put on twice",
-				"amplifier Memory  1; case Skill Disguise 2; case Skill Disguise 2; case Skill Disguise "
-				+ "2; feywear Skill Artisan 2; feywear Skill Artisan 2; feywear Skill Artisan 2; feywear "
-				+ "Text Harp 0; feywear Text Test 0; feywear Text Test 0; spare Skill Climbing 1; spare "
-				+ "Skill Climbing 1; suit Skill Climbing 1; suit Skill Climbing 1; suit Skill Climbing 1; "
-				+ "upgrade Attribute STR 3; upgrade Attribute STR 3; upgrade Attribute STR 3; feywear "
-				+ "chose Harp as Feywear (Inspired) (Rating 1) (Harp); asked by frmSelectText; asked by "
-				+ "frmSelectText; dirty"
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
+				+ "0; spare Skill Climbing 1; suit Skill Climbing 1; upgrade Attribute STR 3; feywear "
+				+ "chose Harp as Feywear (Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; "
+				+ "asked by hidden frmSelectText; dirty"
 			},
 			{
 				"career | all armor, taken off",
-				"amplifier Memory  1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"career | armor, put on again",
-				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Test "
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
-				+ "(Inspired) (Rating 1) (Harp); asked by frmSelectText; dirty"
+				+ "(Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
 			},
 			{
 				"career | armor, put on without a part",
-				"amplifier Memory  1; feywear Skill Artisan 2; feywear Text Test 0; suit Skill Climbing "
-				+ "1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); asked by frmSelectText; "
-				+ "dirty"
+				"feywear Skill Artisan 2; feywear Text Harp 0; suit Skill Climbing 1; feywear chose Harp "
+				+ "as Feywear (Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
 			},
 			{
 				"career | armor, selected gear after one that is off",
-				"amplifier Memory  1; case Skill Disguise 2; case Skill Disguise 2; feywear Skill "
-				+ "Artisan 2; feywear Text Harp 0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear "
-				+ "chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
+				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
+				+ "(Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"career | armor, selected mod after one that is off",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
-				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; upgrade Attribute STR 3; feywear "
-				+ "chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
+				+ "(Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"career | armor, selected part that is off after one that is on",
@@ -72,7 +68,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | armor, taken off",
-				"amplifier Memory  1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"career | focus, bound",
@@ -99,8 +95,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | gear, taken off and put on with a plugin that is off",
-				"amplifier Memory  1; case Skill Disguise 2; soft Text Fish 0; soft chose Fish as "
-				+ "Datasoft (Rating 1) (Fish); asked by hidden frmSelectText; dirty"
+				"case Skill Disguise 2; soft Text Fish 0; soft chose Fish as Datasoft (Rating 1) (Fish); "
+				+ "asked by hidden frmSelectText; dirty"
 			},
 			{
 				"career | gear, taken off with its plugins",
@@ -114,7 +110,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | part, put on while the armor is off",
-				"amplifier Memory  1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"career | re-applied, armor",
@@ -186,9 +182,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | stack, bound and taken off",
-				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
-				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); listed Stacked Focus: "
-				+ "Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1) x; dirty"
+				"power bonded; health bonded; stack of 2 bonded; listed Spellcasting Focus (Combat) "
+				+ "(Force 5); listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) "
+				+ "(Rating 1) x; dirty"
 			},
 			{
 				"career | stack, bound, taken off and put on",
@@ -231,29 +227,25 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | all armor, put on twice",
-				"amplifier Memory  1; case Skill Disguise 2; case Skill Disguise 2; case Skill Disguise "
-				+ "2; feywear Skill Artisan 2; feywear Skill Artisan 2; feywear Skill Artisan 2; feywear "
-				+ "Text Harp 0; feywear Text Test 0; feywear Text Test 0; spare Skill Climbing 1; spare "
-				+ "Skill Climbing 1; suit Skill Climbing 1; suit Skill Climbing 1; suit Skill Climbing 1; "
-				+ "upgrade Attribute STR 3; upgrade Attribute STR 3; upgrade Attribute STR 3; feywear "
-				+ "chose Harp as Feywear (Inspired) (Rating 1) (Harp); asked by frmSelectText; asked by "
-				+ "frmSelectText; dirty"
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
+				+ "0; spare Skill Climbing 1; suit Skill Climbing 1; upgrade Attribute STR 3; feywear "
+				+ "chose Harp as Feywear (Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; "
+				+ "asked by hidden frmSelectText; dirty"
 			},
 			{
 				"creation | all armor, taken off",
-				"amplifier Memory  1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"creation | armor, put on again",
-				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Test "
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
-				+ "(Inspired) (Rating 1) (Harp); asked by frmSelectText; dirty"
+				+ "(Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
 			},
 			{
 				"creation | armor, put on without a part",
-				"amplifier Memory  1; feywear Skill Artisan 2; feywear Text Test 0; suit Skill Climbing "
-				+ "1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); asked by frmSelectText; "
-				+ "dirty"
+				"feywear Skill Artisan 2; feywear Text Harp 0; suit Skill Climbing 1; feywear chose Harp "
+				+ "as Feywear (Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
 			},
 			{
 				"creation | armor, rated mod and gear",
@@ -263,20 +255,19 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | armor, rated mod and gear while it is off",
-				"amplifier Memory  1; case Skill Disguise 1; upgrade Attribute STR 2; feywear chose Harp "
-				+ "as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"creation | armor, selected gear after one that is off",
-				"amplifier Memory  1; case Skill Disguise 2; case Skill Disguise 2; feywear Skill "
-				+ "Artisan 2; feywear Text Harp 0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear "
-				+ "chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
+				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
+				+ "(Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"creation | armor, selected mod after one that is off",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
-				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; upgrade Attribute STR 3; feywear "
-				+ "chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
+				+ "(Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"creation | armor, selected part that is off after one that is on",
@@ -286,7 +277,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | armor, taken off",
-				"amplifier Memory  1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"creation | focus, bound",
@@ -314,13 +305,13 @@ namespace Chummer.GoldenMaster.Tests
 			{ "creation | gear, rated", "case Skill Disguise 1; dirty" },
 			{
 				"creation | gear, rated focus that is not bound",
-				"power SkillAttribute MAG 1; listed Power Focus (Force 1); listed Spellcasting Focus "
-				+ "(Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); dirty"
+				"listed Power Focus (Force 1); listed Spellcasting Focus (Health) (Force 1); listed "
+				+ "Spellcasting Focus (Combat) (Force 5); dirty"
 			},
 			{
 				"creation | gear, taken off and put on with a plugin that is off",
-				"amplifier Memory  1; case Skill Disguise 2; soft Text Fish 0; soft chose Fish as "
-				+ "Datasoft (Rating 1) (Fish); asked by hidden frmSelectText; dirty"
+				"case Skill Disguise 2; soft Text Fish 0; soft chose Fish as Datasoft (Rating 1) (Fish); "
+				+ "asked by hidden frmSelectText; dirty"
 			},
 			{
 				"creation | gear, taken off with its plugins",
@@ -346,7 +337,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | part, put on while the armor is off",
-				"amplifier Memory  1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
+				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
 				"creation | re-applied, armor",
@@ -418,9 +409,9 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | stack, bound and taken off",
-				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
-				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); listed Stacked Focus: "
-				+ "Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1) x; dirty"
+				"power bonded; health bonded; stack of 2 bonded; listed Spellcasting Focus (Combat) "
+				+ "(Force 5); listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) "
+				+ "(Rating 1) x; dirty"
 			},
 			{
 				"creation | stack, bound, taken off and put on",
