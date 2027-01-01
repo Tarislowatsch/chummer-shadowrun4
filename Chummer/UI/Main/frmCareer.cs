@@ -20,6 +20,7 @@ namespace Chummer
 		// Set the default culture to en-US so we work with decimals correctly.
 		private Character _objCharacter;
 		private MainController _objController;
+		private readonly EquipmentBonuses _objBonuses;
 
 		private CharacterOptions _objOptions;
 		private FormFunctions _objFunctions;
@@ -67,6 +68,7 @@ namespace Chummer
 			_objMover = new EquipmentMover(_objCharacter, _objImprovementManager, _objRemover);
 			_objNuyenUndo = new NuyenUndo(_objCharacter, _objImprovementManager);
 			_objController = new MainController(_objCharacter);
+			_objBonuses = new EquipmentBonuses(_objCharacter, _objImprovementManager);
 			InitializeComponent();
 			_objWeaponTree = new FormWeaponTree(treWeapons, new WeaponMenus(cmsWeapon, cmsWeaponMod, cmsWeaponAccessory, cmsWeaponAccessoryGear));
 			_objVehicleTree = new FormVehicleTree(treVehicles, cmsVehicle, cmsVehicleLocation, cmsVehicleGear, new WeaponMenus(cmsVehicleWeapon, cmsVehicleWeaponMod, cmsVehicleWeaponAccessory, cmsVehicleWeaponAccessoryGear));
@@ -1886,512 +1888,7 @@ namespace Chummer
 			bool blnInfirm = _objCharacter.Infirm;
 
 			_blnReapplyImprovements = true;
-
-			// Refresh Qualities.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("qualities.xml");
-			foreach (Quality objQuality in _objCharacter.Qualities)
-			{
-				string strSelected = objQuality.Extra;
-
-				XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objQuality.Name + "\"]");
-				if (objNode != null)
-				{
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Quality, objQuality.InternalId);
-					if (objNode["bonus"] != null)
-					{
-						_objImprovementManager.ForcedValue = strSelected;
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Quality, objQuality.InternalId, objNode["bonus"], false, 1, objQuality.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objQuality.Extra = _objImprovementManager.SelectedValue;
-
-						for (int i = 0; i <= 1; i++)
-						{
-							foreach (TreeNode objTreeNode in treQualities.Nodes[i].Nodes)
-							{
-								if (objTreeNode.Tag.ToString() == objQuality.InternalId)
-								{
-									objTreeNode.Text = objQuality.DisplayName;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Refresh Martial Art Advantages.
-			objXmlDocument = XmlManager.Instance.Load("martialarts.xml");
-			foreach (MartialArt objMartialArt in _objCharacter.MartialArts)
-			{
-				foreach (MartialArtAdvantage objAdvantage in objMartialArt.Advantages)
-				{
-					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/martialarts/martialart[name = \"" + objMartialArt.Name + "\"]/advantages/advantage[name = \"" + objAdvantage.Name + "\"]");
-					if (objNode != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objAdvantage.InternalId);
-						if (objNode["bonus"] != null)
-						{
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.MartialArtAdvantage, objAdvantage.InternalId, objNode["bonus"], false, 1, objAdvantage.DisplayNameShort);
-						}
-					}
-				}
-			}
-
-			// Refresh Spells.
-			objXmlDocument = XmlManager.Instance.Load("spells.xml");
-			foreach (Spell objSpell in _objCharacter.Spells)
-			{
-				string strSelected = objSpell.Extra;
-
-				XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/spells/spell[name = \"" + objSpell.Name + "\"]");
-				if (objNode != null)
-				{
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId);
-					if (objNode["bonus"] != null)
-					{
-						_objImprovementManager.ForcedValue = strSelected;
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId, objNode["bonus"], false, 1, objSpell.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objSpell.Extra = _objImprovementManager.SelectedValue;
-
-						foreach (TreeNode objParentNode in treSpells.Nodes)
-						{
-							foreach (TreeNode objChildNode in objParentNode.Nodes)
-							{
-								if (objChildNode.Tag.ToString() == objSpell.InternalId)
-								{
-									objChildNode.Text = objSpell.DisplayName;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Refresh Adept Powers.
-			objXmlDocument = XmlManager.Instance.Load("powers.xml");
-			foreach (Power objPower in _objCharacter.Powers)
-			{
-				string strSelected = objPower.Extra;
-
-				XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objPower.Name + "\"]");
-				if (objNode != null)
-				{
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Power, objPower.InternalId);
-					if (objNode["bonus"] != null)
-					{
-						_objImprovementManager.ForcedValue = strSelected;
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Power, objPower.InternalId, objNode["bonus"], false, Convert.ToInt32(objPower.Rating), objPower.DisplayNameShort);
-					}
-				}
-			}
-
-			// Refresh Complex Forms.
-			objXmlDocument = XmlManager.Instance.Load("programs.xml");
-			foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-			{
-				string strSelected = objProgram.Extra;
-
-				XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/programs/program[name = \"" + objProgram.Name + "\"]");
-				if (objNode != null)
-				{
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
-					if (objNode["bonus"] != null)
-					{
-						_objImprovementManager.ForcedValue = strSelected;
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId, objNode["bonus"], false, objProgram.Rating, objProgram.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objProgram.Extra = _objImprovementManager.SelectedValue;
-
-						foreach (TreeNode objParentNode in treComplexForms.Nodes)
-						{
-							foreach (TreeNode objChildNode in objParentNode.Nodes)
-							{
-								if (objChildNode.Tag.ToString() == objProgram.InternalId)
-								{
-									objChildNode.Text = objProgram.DisplayName;
-									break;
-								}
-							}
-						}
-					}
-				}
-
-				foreach (TechProgramOption objOption in objProgram.Options)
-				{
-					string strOptionSelected = objOption.Extra;
-
-					XmlNode objChild = objXmlDocument.SelectSingleNode("/chummer/options/option[name = \"" + objOption.Name + "\"]");
-
-					if (objChild != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objOption.InternalId);
-						if (objChild["bonus"] != null)
-						{
-							_objImprovementManager.ForcedValue = strOptionSelected;
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ComplexForm, objOption.InternalId, objChild["bonus"], false, objOption.Rating, objOption.DisplayNameShort);
-							if (_objImprovementManager.SelectedValue != "")
-								objOption.Extra = _objImprovementManager.SelectedValue;
-
-							foreach (TreeNode objParentNode in treComplexForms.Nodes)
-							{
-								foreach (TreeNode objChildNode in objParentNode.Nodes)
-								{
-									foreach (TreeNode objPluginNode in objChildNode.Nodes)
-									{
-										if (objPluginNode.Tag.ToString() == objProgram.InternalId)
-										{
-											objPluginNode.Text = objProgram.DisplayName;
-											break;
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Refresh Critter Powers.
-			objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
-			foreach (CritterPower objPower in _objCharacter.CritterPowers)
-			{
-				string strSelected = objPower.Extra;
-
-				XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objPower.Name + "\"]");
-
-				if (objNode != null)
-				{
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.CritterPower, objPower.InternalId);
-					if (objNode["bonus"] != null)
-					{
-						int intRating = 0;
-						try
-						{
-							intRating = Convert.ToInt32(strSelected);
-						}
-						catch
-						{
-							_objImprovementManager.ForcedValue = strSelected;
-						}
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.CritterPower, objPower.InternalId, objNode["bonus"], false, intRating, objPower.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objPower.Extra = _objImprovementManager.SelectedValue;
-
-						foreach (TreeNode objParentNode in treCritterPowers.Nodes)
-						{
-							foreach (TreeNode objChildNode in objParentNode.Nodes)
-							{
-								if (objChildNode.Tag.ToString() == objPower.InternalId)
-								{
-									objChildNode.Text = objPower.DisplayName;
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Refresh Metamagics and Echoes.
-			foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-			{
-				if (objMetamagic.SourceType == Improvement.ImprovementSource.Metamagic)
-				{
-					objXmlDocument = XmlManager.Instance.Load("metamagic.xml");
-					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/metamagics/metamagic[name = \"" + objMetamagic.Name + "\"]");
-
-					if (objNode != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId);
-						if (objNode["bonus"] != null)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Metamagic, objMetamagic.InternalId, objNode["bonus"], false, 1, objMetamagic.DisplayNameShort);
-					}
-				}
-				else
-				{
-					objXmlDocument = XmlManager.Instance.Load("echoes.xml");
-					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/echoes/echo[name = \"" + objMetamagic.Name + "\"]");
-
-					if (objNode != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId);
-						if (objNode["bonus"] != null)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Echo, objMetamagic.InternalId, objNode["bonus"], false, 1, objMetamagic.DisplayNameShort);
-					}
-				}
-			}
-
-			// Refresh Cyberware and Bioware.
-			foreach (Cyberware objCyberware in _objCharacter.Cyberware)
-			{
-				if (objCyberware.SourceType == Improvement.ImprovementSource.Cyberware)
-				{
-					objXmlDocument = XmlManager.Instance.Load("cyberware.xml");
-					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + objCyberware.Name + "\"]");
-
-					if (objNode != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Cyberware, objCyberware.InternalId);
-						if (objNode["bonus"] != null)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Cyberware, objCyberware.InternalId, objNode["bonus"], false, objCyberware.Rating, objCyberware.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objCyberware.Location = _objImprovementManager.SelectedValue;
-
-						foreach (TreeNode objParentNode in treCyberware.Nodes)
-						{
-							foreach (TreeNode objChildNode in objParentNode.Nodes)
-							{
-								if (objChildNode.Tag.ToString() == objCyberware.InternalId)
-								{
-									objChildNode.Text = objCyberware.DisplayName;
-									break;
-								}
-							}
-						}
-					}
-
-					foreach (Cyberware objPlugin in objCyberware.Children)
-					{
-						XmlNode objChild = objXmlDocument.SelectSingleNode("/chummer/cyberwares/cyberware[name = \"" + objPlugin.Name + "\"]");
-
-						if (objChild != null)
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Cyberware, objPlugin.InternalId);
-							if (objChild["bonus"] != null)
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Cyberware, objPlugin.InternalId, objChild["bonus"], false, objPlugin.Rating, objPlugin.DisplayNameShort);
-						}
-					}
-				}
-				else
-				{
-					objXmlDocument = XmlManager.Instance.Load("bioware.xml");
-					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/biowares/bioware[name = \"" + objCyberware.Name + "\"]");
-
-					if (objNode != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Bioware, objCyberware.InternalId);
-						if (objNode["bonus"] != null)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Bioware, objCyberware.InternalId, objNode["bonus"], false, objCyberware.Rating, objCyberware.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objCyberware.Location = _objImprovementManager.SelectedValue;
-
-						foreach (TreeNode objParentNode in treCyberware.Nodes)
-						{
-							foreach (TreeNode objChildNode in objParentNode.Nodes)
-							{
-								if (objChildNode.Tag.ToString() == objCyberware.InternalId)
-								{
-									objChildNode.Text = objCyberware.DisplayName;
-									break;
-								}
-							}
-						}
-					}
-
-					foreach (Cyberware objPlugin in objCyberware.Children)
-					{
-						XmlNode objChild = objXmlDocument.SelectSingleNode("/chummer/biowares/bioware[name = \"" + objPlugin.Name + "\"]");
-
-						if (objChild != null)
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Bioware, objPlugin.InternalId);
-							if (objChild["bonus"] != null)
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Bioware, objPlugin.InternalId, objChild["bonus"], false, objPlugin.Rating, objPlugin.DisplayNameShort);
-						}
-					}
-				}
-			}
-
-			// Refresh Armors.
-			foreach (Armor objArmor in _objCharacter.Armor)
-			{
-				objXmlDocument = XmlManager.Instance.Load("armor.xml");
-				XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/armors/armor[name = \"" + objArmor.Name + "\"]");
-
-				if (objNode != null)
-				{
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
-					if (objNode["bonus"] != null)
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId, objNode["bonus"], false, 1, objArmor.DisplayNameShort);
-					if (_objImprovementManager.SelectedValue != "")
-						objArmor.Extra = _objImprovementManager.SelectedValue;
-
-					foreach (TreeNode objParentNode in treArmor.Nodes)
-					{
-						foreach (TreeNode objChildNode in objParentNode.Nodes)
-						{
-							if (objChildNode.Tag.ToString() == objArmor.InternalId)
-							{
-								objChildNode.Text = objArmor.DisplayName;
-								break;
-							}
-						}
-					}
-				}
-
-				foreach (ArmorMod objMod in objArmor.ArmorMods)
-				{
-					XmlNode objChild = objXmlDocument.SelectSingleNode("/chummer/mods/mod[name = \"" + objMod.Name + "\"]");
-
-					if (objChild != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-						if (objChild["bonus"] != null)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objChild["bonus"], false, 1, objMod.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objMod.Extra = _objImprovementManager.SelectedValue;
-
-						foreach (TreeNode objParentNode in treArmor.Nodes)
-						{
-							foreach (TreeNode objChildNode in objParentNode.Nodes)
-							{
-								foreach (TreeNode objPluginNode in objChildNode.Nodes)
-								{
-									if (objPluginNode.Tag.ToString() == objMod.InternalId)
-									{
-										objPluginNode.Text = objMod.DisplayName;
-										break;
-									}
-								}
-							}
-						}
-					}
-				}
-
-				foreach (Gear objGear in objArmor.Gear)
-				{
-					objXmlDocument = XmlManager.Instance.Load("gear.xml");
-					XmlNode objChild = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objGear.Name + "\" and category = \"" + objGear.Category + "\"]");
-
-					if (objChild != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-						if (objChild["bonus"] != null)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objChild["bonus"], false, objGear.Rating, objGear.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objGear.Extra = _objImprovementManager.SelectedValue;
-
-						foreach (TreeNode objParentNode in treArmor.Nodes)
-						{
-							foreach (TreeNode objChildNode in objParentNode.Nodes)
-							{
-								foreach (TreeNode objPluginNode in objChildNode.Nodes)
-								{
-									if (objPluginNode.Tag.ToString() == objGear.InternalId)
-									{
-										objPluginNode.Text = objGear.DisplayName;
-										break;
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-
-			// Refresh Gear.
-			objXmlDocument = XmlManager.Instance.Load("gear.xml");
-			foreach (Gear objGear in _objCharacter.Gear)
-			{
-				string strSelected = objGear.Extra;
-				XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objGear.Name + "\" and category = \"" + objGear.Category + "\"]");
-
-				if (objNode != null)
-				{
-					_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-					if (objNode["bonus"] != null)
-					{
-						_objImprovementManager.ForcedValue = strSelected;
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objNode["bonus"], false, objGear.Rating, objGear.DisplayNameShort);
-						if (_objImprovementManager.SelectedValue != "")
-							objGear.Extra = _objImprovementManager.SelectedValue;
-
-						foreach (TreeNode objParentNode in treGear.Nodes)
-						{
-							foreach (TreeNode objChildNode in objParentNode.Nodes)
-							{
-								if (objChildNode.Tag.ToString() == objGear.InternalId)
-								{
-									objChildNode.Text = objGear.DisplayName;
-									break;
-								}
-							}
-						}
-					}
-				}
-
-				foreach (Gear objPlugin in objGear.Children)
-				{
-					string strPluginSelected = objPlugin.Extra;
-					XmlNode objChild = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objPlugin.Name + "\" and category = \"" + objPlugin.Category + "\"]");
-
-					if (objChild != null)
-					{
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objPlugin.InternalId);
-						if (objChild["bonus"] != null)
-						{
-							_objImprovementManager.ForcedValue = strPluginSelected;
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objPlugin.InternalId, objChild["bonus"], false, objPlugin.Rating, objPlugin.DisplayNameShort);
-							if (_objImprovementManager.SelectedValue != "")
-								objPlugin.Extra = _objImprovementManager.SelectedValue;
-
-							foreach (TreeNode objParentNode in treGear.Nodes)
-							{
-								foreach (TreeNode objChildNode in objParentNode.Nodes)
-								{
-									foreach (TreeNode objPluginNode in objChildNode.Nodes)
-									{
-										if (objPluginNode.Tag.ToString() == objPlugin.InternalId)
-										{
-											objPluginNode.Text = objPlugin.DisplayName;
-											break;
-										}
-									}
-								}
-							}
-						}
-					}
-
-					foreach (Gear objSubPlugin in objPlugin.Children)
-					{
-						string strSubPluginSelected = objSubPlugin.Extra;
-						XmlNode objSubChild = objXmlDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objSubPlugin.Name + "\" and category = \"" + objSubPlugin.Category + "\"]");
-
-						if (objSubChild != null)
-						{
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objSubPlugin.InternalId);
-							if (objSubChild["bonus"] != null)
-							{
-								_objImprovementManager.ForcedValue = strSubPluginSelected;
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objSubPlugin.InternalId, objSubChild["bonus"], false, objSubPlugin.Rating, objSubPlugin.DisplayNameShort);
-								if (_objImprovementManager.SelectedValue != "")
-									objSubPlugin.Extra = _objImprovementManager.SelectedValue;
-
-								foreach (TreeNode objParentNode in treGear.Nodes)
-								{
-									foreach (TreeNode objChildNode in objParentNode.Nodes)
-									{
-										foreach (TreeNode objPluginNode in objChildNode.Nodes)
-										{
-											foreach (TreeNode objSubPluginNode in objPluginNode.Nodes)
-											{
-												if (objSubPluginNode.Tag.ToString() == objSubPlugin.InternalId)
-												{
-													objSubPluginNode.Text = objSubPlugin.DisplayName;
-													break;
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-
+			_objController.ReapplyImprovements(treQualities, treSpells, treComplexForms, treCritterPowers, treCyberware, treArmor, treGear);
 			_blnReapplyImprovements = false;
 
 			// If the status of any Character Event flags has changed, manually trigger those events.
@@ -6131,128 +5628,7 @@ namespace Chummer
 
 		private void cmdCreateStackedFocus_Click(object sender, EventArgs e)
 		{
-			int intFree = 0;
-			List<Gear> lstGear = new List<Gear>();
-			List<Gear> lstStack = new List<Gear>();
-
-			// Run through all of the Foci the character has and count the un-Bonded ones.
-			foreach (Gear objGear in _objCharacter.Gear)
-			{
-				if (objGear.Category == "Foci" || objGear.Category == "Metamagic Foci")
-				{
-					if (!objGear.Bonded)
-					{
-						intFree++;
-						lstGear.Add(objGear);
-					}
-				}
-			}
-
-			// If the character does not have at least 2 un-Bonded Foci, display an error and leave.
-			if (intFree < 2)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotStackFoci"), LanguageManager.Instance.GetString("MessageTitle_CannotStackFoci"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			frmSelectItem frmPickItem = new frmSelectItem();
-
-			// Let the character select the Foci they'd like to stack, stopping when they either click Cancel or there are no more items left in the list.
-			do
-			{
-				frmPickItem.Gear = lstGear;
-				frmPickItem.AllowAutoSelect = false;
-				frmPickItem.Description = LanguageManager.Instance.GetString("String_SelectItemFocus");
-				frmPickItem.ShowDialog(this);
-
-				if (frmPickItem.DialogResult == DialogResult.OK)
-				{
-					// Move the item from the Gear list to the Stack list.
-					foreach (Gear objGear in lstGear)
-					{
-						if (objGear.InternalId == frmPickItem.SelectedItem)
-						{
-							objGear.Bonded = true;
-							lstStack.Add(objGear);
-							lstGear.Remove(objGear);
-							break;
-						}
-					}
-				}
-			} while (lstGear.Count > 0 && frmPickItem.DialogResult != DialogResult.Cancel);
-
-			// Make sure at least 2 Foci were selected.
-			if (lstStack.Count < 2)
-			{
-				MessageBox.Show(LanguageManager.Instance.GetString("Message_StackedFocusMinimum"), LanguageManager.Instance.GetString("MessageTitle_CannotStackFoci"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-				return;
-			}
-
-			// Make sure the combined Force of the Foci do not exceed 6.
-			if (!_objOptions.AllowHigherStackedFoci)
-			{
-				int intCombined = 0;
-				foreach (Gear objGear in lstStack)
-					intCombined += objGear.Rating;
-				if (intCombined > 6)
-				{
-					foreach (Gear objGear in lstStack)
-						objGear.Bonded = false;
-					MessageBox.Show(LanguageManager.Instance.GetString("Message_StackedFocusForce"), LanguageManager.Instance.GetString("MessageTitle_CannotStackFoci"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
-			}
-
-			// Create the Stacked Focus.
-			StackedFocus objStack = new StackedFocus(_objCharacter);
-			objStack.Gear = lstStack;
-			_objCharacter.StackedFoci.Add(objStack);
-
-			// Remove the Gear from the character and replace it with a Stacked Focus item.
-			int intCost = 0;
-			foreach (Gear objGear in lstStack)
-			{
-				intCost += objGear.TotalCost;
-				_objCharacter.Gear.Remove(objGear);
-
-				// Remove the TreeNode from Gear.
-				foreach (TreeNode nodRoot in treGear.Nodes)
-				{
-					foreach (TreeNode nodItem in nodRoot.Nodes)
-					{
-						if (nodItem.Tag.ToString() == objGear.InternalId)
-						{
-							nodRoot.Nodes.Remove(nodItem);
-							break;
-						}
-					}
-				}
-			}
-
-			Gear objStackItem = new Gear(_objCharacter);
-			objStackItem.Category = "Stacked Focus";
-			objStackItem.Name = "Stacked Focus: " + objStack.Name;
-			objStackItem.MinRating = 0;
-			objStackItem.MaxRating = 0;
-			objStackItem.Source = "SM";
-			objStackItem.Page = "84";
-			objStackItem.Cost = intCost.ToString();
-			objStackItem.Avail = "0";
-
-			TreeNode nodStackNode = new TreeNode();
-			nodStackNode.Text = objStackItem.DisplayNameShort;
-			nodStackNode.Tag = objStackItem.InternalId;
-
-			treGear.Nodes[0].Nodes.Add(nodStackNode);
-
-			_objCharacter.Gear.Add(objStackItem);
-
-			objStack.GearId = objStackItem.InternalId;
-
-			_blnIsDirty = true;
-			_objController.PopulateFocusList(treFoci);
-			UpdateCharacterInfo();
-			UpdateWindowTitle();
+			_objController.CreateStackedFocus(this, treGear, treFoci, ShowChange);
 		}
 
 		private void cmdBurnStreetCred_Click(object sender, EventArgs e)
@@ -6366,66 +5742,12 @@ namespace Chummer
 
 		private void cmdArmorEquipAll_Click(object sender, EventArgs e)
 		{
-			// Equip all of the Armor in the Armor Bundle.
-			foreach (Armor objArmor in _objCharacter.Armor)
-			{
-				if (objArmor.Location == treArmor.SelectedNode.Tag.ToString() || (treArmor.SelectedNode == treArmor.Nodes[0] && objArmor.Location == ""))
-				{
-					objArmor.Equipped = true;
-					// Add the Armor's Improevments to the character.
-					if (objArmor.Bonus != null)
-						_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId, objArmor.Bonus, false, 1, objArmor.DisplayNameShort);
-					// Add the Improvements from any Armor Mods in the Armor.
-					foreach (ArmorMod objMod in objArmor.ArmorMods)
-					{
-						if (objMod.Bonus != null && objMod.Equipped)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, false, objMod.Rating, objMod.DisplayNameShort);
-					}
-					// Add the Improvements from any Gear in the Armor.
-					foreach (Gear objGear in objArmor.Gear)
-					{
-						if (objGear.Bonus != null && objGear.Equipped)
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-					}
-				}
-			}
-			RefreshSelectedArmor();
-
-			_blnIsDirty = true;
-			UpdateCharacterInfo();
-			UpdateWindowTitle();
+			_objController.SetArmorEquipped(treArmor, true, RefreshSelectedArmor, ShowChange);
 		}
 
 		private void cmdArmorUnEquipAll_Click(object sender, EventArgs e)
 		{
-			// Un-equip all of the Armor in the Armor Bundle.
-			foreach (Armor objArmor in _objCharacter.Armor)
-			{
-				if (objArmor.Location == treArmor.SelectedNode.Tag.ToString() || (treArmor.SelectedNode == treArmor.Nodes[0] && objArmor.Location == ""))
-				{
-					objArmor.Equipped = false;
-					// Remove any Improvements the Armor created.
-					if (objArmor.Bonus != null)
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
-					// Remove any Improvements from any Armor Mods in the Armor.
-					foreach (ArmorMod objMod in objArmor.ArmorMods)
-					{
-						if (objMod.Bonus != null)
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-					}
-					// Remove any Improvements from any Gear in the Armor.
-					foreach (Gear objGear in objArmor.Gear)
-					{
-						if (objGear.Bonus != null)
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-					}
-				}
-			}
-			RefreshSelectedArmor();
-
-			_blnIsDirty = true;
-			UpdateCharacterInfo();
-			UpdateWindowTitle();
+			_objController.SetArmorEquipped(treArmor, false, RefreshSelectedArmor, ShowChange);
 		}
 
 		private void cmdImprovementsEnableAll_Click(object sender, EventArgs e)
@@ -6720,6 +6042,7 @@ namespace Chummer
 		private void tsGearAddAsPlugin_Click(object sender, EventArgs e)
 		{
 			_objGearPicker.PickPlugins(RefreshSelectedGear);
+			_objController.PopulateFocusList(treFoci);
 		}
 
 		private void tsVehicleAddMod_Click(object sender, EventArgs e)
@@ -9015,104 +8338,8 @@ namespace Chummer
 
 		private void chkArmorEquipped_CheckedChanged(object sender, EventArgs e)
 		{
-			if (_blnSkipRefresh)
-				return;
-
-			// Locate the selected Armor or Armor Mod.
-			try
-			{
-				if (treArmor.SelectedNode.Level == 1)
-				{
-					Armor objArmor = _objFunctions.FindArmor(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
-					if (objArmor != null)
-					{
-						objArmor.Equipped = chkArmorEquipped.Checked;
-						if (chkArmorEquipped.Checked)
-						{
-							// Add the Armor's Improevments to the character.
-							if (objArmor.Bonus != null)
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId, objArmor.Bonus, false, 1, objArmor.DisplayNameShort);
-							// Add the Improvements from any Armor Mods in the Armor.
-							foreach (ArmorMod objMod in objArmor.ArmorMods)
-							{
-								if (objMod.Bonus != null && objMod.Equipped)
-									_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, false, objMod.Rating, objMod.DisplayNameShort);
-							}
-							// Add the Improvements from any Gear in the Armor.
-							foreach (Gear objGear in objArmor.Gear)
-							{
-								if (objGear.Bonus != null && objGear.Equipped)
-									_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-							}
-						}
-						else
-						{
-							// Remove any Improvements the Armor created.
-							if (objArmor.Bonus != null)
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Armor, objArmor.InternalId);
-							// Remove any Improvements from any Armor Mods in the Armor.
-							foreach (ArmorMod objMod in objArmor.ArmorMods)
-							{
-								if (objMod.Bonus != null)
-									_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-							}
-							// Remove any Improvements from any Gear in the Armor.
-							foreach (Gear objGear in objArmor.Gear)
-							{
-								if (objGear.Bonus != null)
-									_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-							}
-						}
-					}
-				}
-				else if (treArmor.SelectedNode.Level > 1)
-				{
-					ArmorMod objMod = _objFunctions.FindArmorMod(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor);
-					if (objMod != null)
-					{
-						objMod.Equipped = chkArmorEquipped.Checked;
-						if (chkArmorEquipped.Checked)
-						{
-							// Add the Mod's Improevments to the character.
-							if (objMod.Bonus != null && objMod.Parent.Equipped)
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId, objMod.Bonus, false, objMod.Rating, objMod.DisplayNameShort);
-						}
-						else
-						{
-							// Remove any Improvements the Mod created.
-							if (objMod.Bonus != null)
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ArmorMod, objMod.InternalId);
-						}
-					}
-
-					Armor objFoundArmor = new Armor(_objCharacter);
-					Gear objGear = _objFunctions.FindArmorGear(treArmor.SelectedNode.Tag.ToString(), _objCharacter.Armor, out objFoundArmor);
-					if (objGear != null)
-					{
-						objGear.Equipped = chkArmorEquipped.Checked;
-						if (chkArmorEquipped.Checked)
-						{
-							// Add the Gear's Improevments to the character.
-							if (objGear.Bonus != null && objFoundArmor.Equipped)
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-						}
-						else
-						{
-							// Remove any Improvements the Gear created.
-							if (objGear.Bonus != null)
-								_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-						}
-					}
-				}
-				RefreshSelectedArmor();
-				UpdateCharacterInfo();
-
-				_blnIsDirty = true;
-				UpdateWindowTitle();
-			}
-			catch
-			{
-			}
+			if (!_blnSkipRefresh)
+				_objController.SetArmorItemEquipped(treArmor, chkArmorEquipped.Checked, RefreshSelectedArmor, ShowChange);
 		}
 
 		private void cmdFireWeapon_Click(object sender, EventArgs e)
@@ -9167,9 +8394,7 @@ namespace Chummer
 						try
 						{
 							objSelectedGear = _objFunctions.FindWeaponGear(treWeapons.SelectedNode.Tag.ToString(), _objCharacter.Weapons, out objAccessory);
-							objSelectedGear.Equipped = chkWeaponAccessoryInstalled.Checked;
-
-							_objController.ChangeGearEquippedStatus(objSelectedGear, chkWeaponAccessoryInstalled.Checked);
+							_objBonuses.SetEquipped(objSelectedGear, chkWeaponAccessoryInstalled.Checked);
 
 							UpdateCharacterInfo();
 						}
@@ -9269,7 +8494,10 @@ namespace Chummer
 					_objController.MoveGearRoot(intNewIndex, nodDestination, treGear);
 			}
 			if (_objDragButton == MouseButtons.Right)
+			{
 				_objController.MoveGearParent(intNewIndex, nodDestination, treGear, cmsGear);
+				_objController.PopulateFocusList(treFoci);
+			}
 
 			// Clear the background color for all Nodes.
 			_objFunctions.ClearNodeBackground(treGear, null);
@@ -9312,9 +8540,7 @@ namespace Chummer
 			try
 			{
 				objSelectedGear = _objFunctions.FindGear(treGear.SelectedNode.Tag.ToString(), _objCharacter.Gear);
-				objSelectedGear.Equipped = chkGearEquipped.Checked;
-
-				_objController.ChangeGearEquippedStatus(objSelectedGear, chkGearEquipped.Checked);
+				_objBonuses.SetEquipped(objSelectedGear, chkGearEquipped.Checked);
 
 				RefreshSelectedGear();
 				UpdateCharacterInfo();
@@ -9765,71 +8991,7 @@ namespace Chummer
 
 		private void treFoci_AfterCheck(object sender, TreeViewEventArgs e)
 		{
-			if (e.Node.Checked)
-			{
-				// Locate the Focus that is being touched.
-				Gear objSelectedFocus = new Gear(_objCharacter);
-				objSelectedFocus = _objFunctions.FindGear(e.Node.Tag.ToString(), _objCharacter.Gear);
-
-				if (objSelectedFocus != null)
-				{
-
-					Focus objFocus = new Focus();
-					objFocus.Name = e.Node.Text;
-					objFocus.Rating = objSelectedFocus.Rating;
-					objFocus.GearId = e.Node.Tag.ToString();
-					_objCharacter.Foci.Add(objFocus);
-
-					// Mark the Gear and Bonded and create an Improvements.
-					objSelectedFocus.Bonded = true;
-					if (objSelectedFocus.Equipped)
-					{
-						if (objSelectedFocus.Bonus != null)
-						{
-							if (objSelectedFocus.Extra != "")
-								_objImprovementManager.ForcedValue = objSelectedFocus.Extra;
-							_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Gear, objSelectedFocus.InternalId, objSelectedFocus.Bonus, false, objSelectedFocus.Rating, objSelectedFocus.DisplayNameShort);
-						}
-					}
-				}
-				else
-				{
-					// This is a Stacked Focus.
-					StackedFocus objStack = new StackedFocus(_objCharacter);
-					foreach (StackedFocus objCharacterFocus in _objCharacter.StackedFoci)
-					{
-						if (e.Node.Tag.ToString() == objCharacterFocus.InternalId)
-						{
-							objStack = objCharacterFocus;
-							break;
-						}
-					}
-
-					objStack.Bonded = true;
-					Gear objStackGear = _objFunctions.FindGear(objStack.GearId, _objCharacter.Gear);
-					if (objStackGear.Equipped)
-					{
-						foreach (Gear objGear in objStack.Gear)
-						{
-							if (objGear.Bonus != null)
-							{
-								if (objGear.Extra != "")
-									_objImprovementManager.ForcedValue = objGear.Extra;
-								_objImprovementManager.CreateImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId, objGear.Bonus, false, objGear.Rating, objGear.DisplayNameShort);
-							}
-						}
-					}
-				}
-			}
-			else
-			{
-				_objFunctions.UnbindFocus(e.Node.Tag.ToString(), _objImprovementManager);
-			}
-
-			UpdateCharacterInfo();
-
-			_blnIsDirty = true;
-			UpdateWindowTitle();
+			_objController.SetFocusBound(e.Node, ShowChange);
 		}
 
 		private void treFoci_BeforeCheck(object sender, TreeViewCancelEventArgs e)
@@ -9880,7 +9042,7 @@ namespace Chummer
 		private bool FindFocus(TreeNode objFocusNode, out int intForce, out int intPrice, out string strName)
 		{
 			string strId = objFocusNode.Tag.ToString();
-			Gear objFocus = _objCharacter.Gear.Find(objGear => objGear.InternalId == strId);
+			Gear objFocus = _objFunctions.FindGear(strId, _objCharacter.Gear);
 			StackedFocus objStack = _objCharacter.StackedFoci.Find(objStacked => objStacked.InternalId == strId);
 			intForce = 0;
 			intPrice = 0;

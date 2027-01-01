@@ -473,7 +473,7 @@ namespace Chummer.GoldenMaster.Tests
 			// It brings a weapon and gives a bonus, in a vehicle only the weapon.
 			internal Gear Giving(Gear gear)
 			{
-				bool stowed = NuyenUndoTests.WithPlugins(Van.Gear).Contains(gear);
+				bool stowed = CommonFunctions.WithPlugins(Van.Gear).Contains(gear);
 				gear.WeaponID = AddWeapon("gun of " + labels[gear.InternalId], stowed ? Van.Weapons : Character.Weapons).InternalId;
 				gear.Bonus = MemoryBonus();
 				if (!stowed)
@@ -651,7 +651,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			private IEnumerable<Gear> Everything()
 			{
-				return NuyenUndoTests.WithPlugins(Character.Gear.Where(IsOwn).Concat(Van.Gear));
+				return CommonFunctions.WithPlugins(Character.Gear.Where(IsOwn).Concat(Van.Gear));
 			}
 
 			// Null for the equipment of another case.

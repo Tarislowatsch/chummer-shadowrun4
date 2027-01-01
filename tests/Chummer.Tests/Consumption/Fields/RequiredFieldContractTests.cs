@@ -67,7 +67,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "Commlink", "F2DA93CF9061046C" },
 				{ "CritterPower", "6843119E61C45999" },
 				{ "Cyberware", "4B99945B52870CC3" },
-				{ "Gear", "9527B3CA4B76ADB3" },
+				{ "Gear", "9EF629269E522EA0" },
 				{ "Lifestyle", "90F0A62C8144D083" },
 				{ "MartialArt", "E7ED6B22668C57DB" },
 				{ "MartialArtAdvantage", "5DA2504AC9DA519C" },

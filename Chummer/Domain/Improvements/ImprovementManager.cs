@@ -1602,6 +1602,22 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Replace the Improvements of an item. A choice made before is not asked for again.
+		/// </summary>
+		/// <param name="nodBonus">What the item grants now, null for nothing.</param>
+		/// <param name="strChoice">The choice made before, empty to ask for it.</param>
+		/// <returns>The choice the item has now.</returns>
+		public string Renew(Improvement.ImprovementSource objSource, string strId, XmlNode nodBonus, int intRating, string strFriendlyName, string strChoice)
+		{
+			RemoveImprovements(objSource, strId);
+			if (nodBonus == null)
+				return strChoice;
+			ForcedValue = strChoice;
+			CreateImprovements(objSource, strId, nodBonus, false, intRating, strFriendlyName);
+			return SelectedValue != "" ? SelectedValue : strChoice;
+		}
+
+		/// <summary>
 		/// Clear all of the Improvements from the Transaction List.
 		/// </summary>
 		public void Commit()

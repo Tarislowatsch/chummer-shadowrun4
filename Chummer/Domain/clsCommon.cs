@@ -834,7 +834,7 @@ namespace Chummer
 				foreach (StackedFocus objStack in _objCharacter.StackedFoci.Where(objStack => objStack.GearId == objGear.InternalId && objStack.Bonded))
 					AddStackedFocusBonus(objStack, objImprovementManager);
 			}
-			else if (objGear.Bonded || !objGear.Category.EndsWith("Foci"))
+			else if (objGear.Bonded || !objGear.IsFocus)
 				AddBonus(objGear, Improvement.ImprovementSource.Gear, objGear.InternalId, objImprovementManager);
 		}
 
@@ -870,7 +870,7 @@ namespace Chummer
 			objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
 
 			// If a Focus is being removed, make sure the actual Focus is being removed from the character as well.
-			if (objGear.Category == "Foci" || objGear.Category == "Metamagic Foci")
+			if (objGear.IsFocus)
 			{
 				List<Focus> lstRemoveFoci = new List<Focus>();
 				foreach (Focus objFocus in _objCharacter.Foci)
@@ -966,6 +966,14 @@ namespace Chummer
 			// - older saves can still have it with the character
 			// - gear bought for a vehicle refers to a weapon that is nowhere
 			FindWeapon(objGear.WeaponID, objVehicle.Weapons.Concat(_objCharacter.Weapons).ToList())?.Save(objWriter);
+		}
+
+		/// <summary>
+		/// The Gear and everything inside it, at any depth.
+		/// </summary>
+		public static IEnumerable<Gear> WithPlugins(IEnumerable<Gear> lstGear)
+		{
+			return lstGear.SelectMany(objGear => new[] { objGear }.Concat(WithPlugins(objGear.Children)));
 		}
 
 		/// <summary>

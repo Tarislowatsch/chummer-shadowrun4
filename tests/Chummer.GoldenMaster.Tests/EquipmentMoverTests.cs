@@ -75,11 +75,11 @@ namespace Chummer.GoldenMaster.Tests
 		public void EquippedAgainGearGivesItsBonusesAgain()
 		{
 			Gear kit = Bought(1, character.Gear, character.Weapons);
-			MainController controller = new MainController(character);
+			EquipmentBonuses bonuses = new EquipmentBonuses(character, new ImprovementManager(character));
 
-			controller.ChangeGearEquippedStatus(kit, false);
+			bonuses.SetEquipped(kit, false);
 			Assert.Empty(character.Improvements);
-			controller.ChangeGearEquippedStatus(kit, true);
+			bonuses.SetEquipped(kit, true);
 
 			AssertComplete(kit);
 		}
@@ -330,6 +330,42 @@ namespace Chummer.GoldenMaster.Tests
 			new CommonFunctions(character).AddGearBonus(focus, improvements);
 
 			Assert.Equal(new[] { category == "Foci" ? focus.InternalId : stack.InternalId }.Take(bonded ? 1 : 0), Sources());
+		}
+
+		[Fact]
+		public void AStackedFocusStandsInTheGearForItsFoci()
+		{
+			Gear[] foci = { NewGear("first", 1, null), NewGear("second", 1, null) };
+			foreach (Gear focus in foci)
+			{
+				focus.Category = "Foci";
+				focus.Cost = "500";
+				character.Gear.Add(focus);
+			}
+			FocusBinder binder = new FocusBinder(character, new EquipmentBonuses(character, improvements));
+
+			Gear item = binder.Stack(binder.FreeFoci);
+
+			StackedFocus stack = Assert.Single(character.StackedFoci);
+			Assert.Same(item, Assert.Single(character.Gear));
+			Assert.Equal(foci, stack.Gear);
+			Assert.Equal(item.InternalId, stack.GearId);
+			Assert.Equal("Stacked Focus: first (Pistols), second (Pistols)", item.Name);
+			Assert.Equal("Stacked Focus 1000 0 SM 84", string.Join(" ", item.Category, item.Cost, item.Avail, item.Source, item.Page));
+			Assert.Empty(binder.FreeFoci);
+		}
+
+		[Theory]
+		[InlineData(4, true)]
+		[InlineData(5, false)]
+		public void AStackHoldsACombinedForceOfSix(int force, bool allowed)
+		{
+			Gear weak = NewGear("weak", 1, null), strong = NewGear("strong", 1, null);
+			weak.MaxRating = strong.MaxRating = 6;
+			weak.Rating = 2;
+			strong.Rating = force;
+
+			Assert.Equal(allowed, new FocusBinder(character, new EquipmentBonuses(character, improvements)).CanStack(new[] { weak, strong }));
 		}
 
 		private Vehicle NewVan()

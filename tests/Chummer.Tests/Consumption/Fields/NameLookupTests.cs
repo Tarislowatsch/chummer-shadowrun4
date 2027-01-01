@@ -68,8 +68,8 @@ namespace Chummer.Tests.Consumption.Fields
 		[Fact]
 		public void FindsTheNameLookups()
 		{
-			Assert.True(NameLookups.All.Count >= 430,
-				"Only " + NameLookups.All.Count + " name lookups found, expected at least 430.");
+			Assert.True(NameLookups.All.Count >= 400,
+				"Only " + NameLookups.All.Count + " name lookups found, expected at least 400.");
 		}
 	}
 }

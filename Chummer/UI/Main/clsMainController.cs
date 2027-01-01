@@ -10,14 +10,18 @@ namespace Chummer
 	public class MainController
 	{
 		private Character _objCharacter;
-		private CommonFunctions _objFunctions;
+		private FormFunctions _objFunctions;
 		private ImprovementManager _objImprovementManager;
+		private readonly EquipmentBonuses _objBonuses;
+		private readonly FocusBinder _objBinder;
 
 		public MainController(Character objCharacter)
 		{
 			_objCharacter = objCharacter;
 			_objImprovementManager = new ImprovementManager(_objCharacter);
-			_objFunctions = new CommonFunctions(_objCharacter);
+			_objBonuses = new EquipmentBonuses(_objCharacter, _objImprovementManager);
+			_objBinder = new FocusBinder(_objCharacter, _objBonuses);
+			_objFunctions = new FormFunctions(_objCharacter);
 		}
 
 		#region Enums
@@ -742,10 +746,12 @@ namespace Chummer
 			treFoci.Nodes.Clear();
 			int intFociTotal = 0;
 			bool blnWarned = false;
+			// A Focus inside other Gear is bonded all the same and counts towards the limits.
+			List<Gear> lstGear = CommonFunctions.WithPlugins(_objCharacter.Gear).ToList();
 
-			foreach (Gear objGear in _objCharacter.Gear)
+			foreach (Gear objGear in lstGear)
 			{
-				if (objGear.Category == "Foci" || objGear.Category == "Metamagic Foci")
+				if (objGear.IsFocus)
 				{
 					TreeNode objNode = new TreeNode();
 					objNode.Text = objGear.DisplayName.Replace(LanguageManager.Instance.GetString("String_Rating"), LanguageManager.Instance.GetString("String_Force"));
@@ -776,7 +782,7 @@ namespace Chummer
 			}
 
 			// Add Stacked Foci.
-			foreach (Gear objGear in _objCharacter.Gear)
+			foreach (Gear objGear in lstGear)
 			{
 				if (objGear.Category == "Stacked Focus")
 				{
@@ -788,19 +794,80 @@ namespace Chummer
 							objNode.Text = LanguageManager.Instance.GetString("String_StackedFocus") + ": " + objStack.Name;
 							objNode.Tag = objStack.InternalId;
 
-							_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId);
-
-							if (objStack.Bonded)
-							{
-								CommonFunctions.AddStackedFocusBonus(objStack, _objImprovementManager);
-								objNode.Checked = true;
-							}
+							_objBonuses.Renew(objStack);
+							objNode.Checked = objStack.Bonded;
 
 							treFoci.Nodes.Add(objNode);
 						}
 					}
 				}
 			}
+		}
+
+		/// <summary>
+		/// Bind the Focus of the entry when it is ticked, otherwise free it.
+		/// </summary>
+		/// <param name="actChanged">Updates the form once something has changed.</param>
+		public void SetFocusBound(TreeNode objFocusNode, Action actChanged)
+		{
+			string strId = objFocusNode.Tag.ToString();
+			if (objFocusNode.Checked)
+				_objBinder.Bind(strId, objFocusNode.Text);
+			else
+				_objFunctions.UnbindFocus(strId, _objImprovementManager);
+			actChanged();
+		}
+
+		/// <summary>
+		/// Let the user combine free Foci into a Stacked Focus.
+		/// </summary>
+		/// <param name="actChanged">Updates the form once the stack is made.</param>
+		public void CreateStackedFocus(IWin32Window frmOwner, TreeView treGear, TreeView treFoci, Action actChanged)
+		{
+			List<Gear> lstFree = _objBinder.FreeFoci;
+			if (lstFree.Count < 2)
+			{
+				RefuseStack(LanguageManager.Instance.GetString("Message_CannotStackFoci"));
+				return;
+			}
+
+			List<Gear> lstStack = new List<Gear>();
+			using (frmSelectItem frmPickItem = new frmSelectItem())
+			{
+				frmPickItem.AllowAutoSelect = false;
+				frmPickItem.Description = LanguageManager.Instance.GetString("String_SelectItemFocus");
+				do
+				{
+					frmPickItem.Gear = lstFree;
+					if (frmPickItem.ShowDialog(frmOwner) != DialogResult.OK)
+						break;
+					Gear objPicked = lstFree.Find(objFocus => objFocus.InternalId == frmPickItem.SelectedItem);
+					lstStack.Add(objPicked);
+					lstFree.Remove(objPicked);
+				} while (lstFree.Count > 0);
+			}
+
+			if (lstStack.Count < 2)
+			{
+				RefuseStack(LanguageManager.Instance.GetString("Message_StackedFocusMinimum"));
+				return;
+			}
+			if (!_objBinder.CanStack(lstStack))
+			{
+				RefuseStack(LanguageManager.Instance.GetString("Message_StackedFocusForce"));
+				return;
+			}
+
+			Gear objStackItem = _objBinder.Stack(lstStack);
+			_objFunctions.RemoveNodes(lstStack.Select(objFocus => objFocus.InternalId), treGear);
+			treGear.Nodes[0].Nodes.Add(new TreeNode { Text = objStackItem.DisplayNameShort, Tag = objStackItem.InternalId });
+			PopulateFocusList(treFoci);
+			actChanged();
+		}
+
+		private static void RefuseStack(string strMessage)
+		{
+			MessageBox.Show(strMessage, LanguageManager.Instance.GetString("MessageTitle_CannotStackFoci"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>
@@ -964,50 +1031,57 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Change the Equipped status of a piece of Gear and all of its children.
+		/// Put all of the Armor in the selected group on or off.
 		/// </summary>
-		/// <param name="objGear">Gear object to change.</param>
-		/// <param name="blnEquipped">Whether or not the Gear should be marked as Equipped.</param>
-		public void ChangeGearEquippedStatus(Gear objGear, bool blnEquipped)
+		/// <param name="actRefresh">Shows the selected item.</param>
+		/// <param name="actChanged">Updates the form.</param>
+		public void SetArmorEquipped(TreeView treArmor, bool blnEquipped, Action actRefresh, Action actChanged)
 		{
-			if (blnEquipped)
-				_objFunctions.AddGearBonus(objGear, _objImprovementManager);
-			else
-			{
-				// Remove any Improvements from the Gear.
-				if (objGear.Bonus != null)
-				{
-					if (objGear.Category != "Stacked Focus")
-						_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Gear, objGear.InternalId);
-					else
-					{
-						// Stacked Foci need to be handled a little differetnly.
-						foreach (StackedFocus objStack in _objCharacter.StackedFoci)
-						{
-							if (objStack.GearId == objGear.InternalId)
-							{
-								foreach (Gear objFociGear in objStack.Gear)
-									_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.StackedFocus, objStack.InternalId);
-							}
-						}
-					}
-				}
-			}
-
-			if (objGear.Children.Count > 0)
-				ChangeGearEquippedStatus(objGear.Children, blnEquipped);
+			string strLocation = treArmor.SelectedNode == treArmor.Nodes[0] ? "" : treArmor.SelectedNode.Tag.ToString();
+			foreach (Armor objArmor in _objCharacter.Armor.Where(objArmor => objArmor.Location == strLocation))
+				_objBonuses.SetEquipped(objArmor, blnEquipped);
+			actRefresh();
+			actChanged();
 		}
 
 		/// <summary>
-		/// Change the Equipped status of all Gear plugins. This should only be called from the other ChangeGearEquippedStatus and never used directly.
+		/// Put the selected Armor, mod or Gear on or off.
 		/// </summary>
-		/// <param name="lstGear">List of child Gear to change.</param>
-		/// <param name="blnEquipped">Whether or not the children should be marked as Equipped.</param>
-		public void ChangeGearEquippedStatus(List<Gear> lstGear, bool blnEquipped)
+		/// <param name="actRefresh">Shows the selected item.</param>
+		/// <param name="actChanged">Updates the form.</param>
+		public void SetArmorItemEquipped(TreeView treArmor, bool blnEquipped, Action actRefresh, Action actChanged)
 		{
-			foreach (Gear objGear in lstGear)
+			if (treArmor.SelectedNode == null || treArmor.SelectedNode.Level == 0)
+				return;
+
+			string strId = treArmor.SelectedNode.Tag.ToString();
+			Armor objArmor = _objFunctions.FindArmor(strId, _objCharacter.Armor);
+			ArmorMod objMod = _objFunctions.FindArmorMod(strId, _objCharacter.Armor);
+			Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out _);
+			// Selecting an item ticks the box too, that is no change.
+			if ((objArmor?.Equipped ?? objMod?.Equipped ?? objGear.Equipped) == blnEquipped)
+				return;
+
+			if (objArmor != null)
+				_objBonuses.SetEquipped(objArmor, blnEquipped);
+			else if (objMod != null)
+				_objBonuses.SetEquipped(objMod, blnEquipped);
+			else
+				_objBonuses.SetEquipped(objGear, blnEquipped);
+			actRefresh();
+			actChanged();
+		}
+
+		/// <summary>
+		/// Renew the bonuses of everything the character has from the data files, and the names in the trees.
+		/// </summary>
+		public void ReapplyImprovements(params TreeView[] lstTrees)
+		{
+			foreach (KeyValuePair<string, string> objName in new BonusRefresh(_objCharacter, _objImprovementManager).Run())
 			{
-				ChangeGearEquippedStatus(objGear, blnEquipped);
+				TreeNode objNode = lstTrees.Select(treTree => _objFunctions.FindNode(objName.Key, treTree)).FirstOrDefault(objFound => objFound != null);
+				if (objNode != null)
+					objNode.Text = objName.Value;
 			}
 		}
 	}
