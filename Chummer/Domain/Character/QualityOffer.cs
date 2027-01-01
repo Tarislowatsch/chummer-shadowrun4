@@ -45,7 +45,7 @@ namespace Chummer
 		/// <param name="blnOnlyAllowed">Leave out those the character may not take.</param>
 		public IEnumerable<XmlNode> Qualities(string strCategory, bool blnMetagenetic, bool blnOnlyAllowed)
 		{
-			string strFilter = "category = " + XPathLiteral.Of(strCategory) + " and (" + _objCharacter.Options.BookXPath() + ")";
+			string strFilter = CatalogLookup.InCategory(strCategory, _objCharacter.Options);
 			if (blnMetagenetic)
 				strFilter += " and (required/oneof[contains(., 'Changeling (Class I SURGE)')] or metagenetic = 'yes')";
 			return _objXmlDocument.SelectNodes("/chummer/qualities/quality[" + strFilter + "]").Cast<XmlNode>()

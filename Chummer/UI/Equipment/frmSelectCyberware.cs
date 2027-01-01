@@ -28,6 +28,8 @@ namespace Chummer
 		private bool _blnShowOnlySubsystems = false;
 		private int _intMaximumCapacity = -1;
 		private bool _blnLockGrade = false;
+		private string _strFixedGrade;
+		private string _strChosenGrade;
 
 		private Mode _objMode = Mode.Cyberware;
 		private string _strNode = "cyberware";
@@ -156,10 +158,8 @@ namespace Chummer
 				}
 			}
 
-			cboGrade.Enabled = !_blnLockGrade && !ImplantOffer.HasOnlyStandardGrade(cboCategory.SelectedValue.ToString());
-
-			if (ImplantOffer.HasOnlyStandardGrade(cboCategory.SelectedValue.ToString()))
-				cboGrade.SelectedValue = "Standard";
+			_strFixedGrade = ImplantOffer.FixedGradeOf(cboCategory.SelectedValue.ToString());
+			UpdateGrade();
 
 			OfferList.ShowSorted(lstCyberware, _objOffer.Implants(cboCategory.SelectedValue.ToString()));
         }
@@ -199,19 +199,9 @@ namespace Chummer
                 nudRating.Enabled = false;
             }
 
-			if (objXmlCyberware["forcegrade"] != null)
-			{
-				// Force the Cyberware to be a particular Grade.
-				cboGrade.SelectedValue = objXmlCyberware["forcegrade"].InnerText;
-				cboGrade.Enabled = false;
-			}
-			else
-			{
-				// A search also finds entries outside the selected category.
-				if (ImplantOffer.HasOnlyStandardGrade(objXmlCyberware["category"].InnerText))
-					cboGrade.SelectedValue = "Standard";
-				cboGrade.Enabled = !_blnLockGrade && !ImplantOffer.HasOnlyStandardGrade(objXmlCyberware["category"].InnerText);
-			}
+			// A search also finds entries outside the selected category.
+			_strFixedGrade = ImplantOffer.FixedGradeOf(objXmlCyberware);
+			UpdateGrade();
 
 			string strBook = _objCharacter.Options.LanguageBookShort(objXmlCyberware["source"].InnerText);
 			string strPage = objXmlCyberware["page"].InnerText;
@@ -326,13 +316,7 @@ namespace Chummer
 
 		private void chkTransgenic_CheckedChanged(object sender, EventArgs e)
 		{
-			if (chkTransgenic.Checked)
-			{
-				cboGrade.Enabled = false;
-				cboGrade.SelectedValue = "Standard";
-			}
-			else
-				cboGrade.Enabled = true;
+			UpdateGrade();
 
 			if ((cboCategory.SelectedValue.ToString().Contains("Genetech:") && _dblTransgenicsBiowareCostModifier != 1.0) || _blnCareer)
 				chkFree.Visible = true;
@@ -842,6 +826,27 @@ namespace Chummer
 		}
 
 		private Improvement.ImprovementSource Source => _objMode == Mode.Bioware ? Improvement.ImprovementSource.Bioware : Improvement.ImprovementSource.Cyberware;
+
+		// - the first hit of a search is selected at once, even one with a fixed Grade
+		// - the chosen Grade comes back with the next entry that has a choice
+		private void UpdateGrade()
+		{
+			string strFixedGrade = chkTransgenic.Checked ? "Standard" : _strFixedGrade;
+			if (strFixedGrade != null)
+			{
+				_strChosenGrade = _strChosenGrade ?? cboGrade.SelectedValue?.ToString();
+				cboGrade.SelectedValue = strFixedGrade;
+			}
+			else if (_strChosenGrade != null)
+			{
+				cboGrade.SelectedValue = _strChosenGrade;
+				_strChosenGrade = null;
+				// Cultured Bioware is never second-hand.
+				if (cboGrade.SelectedIndex == -1)
+					cboGrade.SelectedIndex = 0;
+			}
+			cboGrade.Enabled = strFixedGrade == null && !_blnLockGrade;
+		}
 
 		private void PopulateGrades()
 		{

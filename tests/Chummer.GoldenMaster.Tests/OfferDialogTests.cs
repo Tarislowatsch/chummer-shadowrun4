@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using System.Xml;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -281,6 +282,71 @@ namespace Chummer.GoldenMaster.Tests
 					return shown + " -> " + form.DialogResult + " " + form.SelectedPower + " for " + form.PowerPoints;
 				}
 			}));
+		}
+
+		[Fact]
+		public void AFixedGradeEndsWithItsEntry()
+		{
+			PinnedLines.AssertEqual("Grades differ from the pin", new[]
+			{
+				"open: Alphaware",
+				"fixed entry: Standard, fixed",
+				"other entry: Alphaware",
+				"fixed after another choice: Standard, fixed",
+				"choice: Betaware",
+				"fixed category: Standard, fixed",
+				"other category: Betaware",
+				"transgenic: Standard, fixed",
+				"other entry, transgenic: Standard, fixed",
+				"not transgenic: Betaware",
+				"fixed entry, no longer transgenic: Standard, fixed",
+			}, PromptHost.Run("grades", run =>
+			{
+				using (Form form = Ware(ware => { ware.WindowMode = frmSelectCyberware.Mode.Bioware; ware.SetGrade = "Alphaware"; }))
+				{
+					FormHost.ShowQuietly(form, run);
+					ComboBox grade = FormHost.ControlField<ComboBox>(form, "cboGrade");
+					ComboBox category = FormHost.ControlField<ComboBox>(form, "cboCategory");
+					TextBox search = FormHost.ControlField<TextBox>(form, "txtSearch");
+					CheckBox transgenic = FormHost.ControlField<CheckBox>(form, "chkTransgenic");
+					List<string> seen = new List<string>();
+					Action<string, Action> step = (name, act) =>
+					{
+						act();
+						seen.Add(name + ": " + grade.SelectedValue + (grade.Enabled ? "" : ", fixed"));
+					};
+					step("open", () => { });
+					step("fixed entry", () => search.Text = "carapace");
+					step("other entry", () => search.Text = "adrenal");
+					grade.SelectedValue = "Betaware";
+					step("fixed after another choice", () => search.Text = "carapace");
+					step("choice", () => search.Text = "");
+					step("fixed category", () => category.SelectedValue = "Symbiont");
+					step("other category", () => category.SelectedValue = "Basic");
+					step("transgenic", () => transgenic.Checked = true);
+					step("other entry, transgenic", () => search.Text = "adrenal");
+					step("not transgenic", () => transgenic.Checked = false);
+					step("fixed entry, no longer transgenic", () =>
+					{
+						search.Text = "carapace";
+						transgenic.Checked = true;
+						transgenic.Checked = false;
+					});
+					return string.Join("\n", seen);
+				}
+			}).Split('\n'));
+		}
+
+		// Custom data adds its own categories to the shipped ones, also those that exist already.
+		[Fact]
+		public void ARepeatedCategoryIsOfferedOnce()
+		{
+			XmlDocument data = new XmlDocument();
+			data.LoadXml("<chummer><categories><category translate=\"first\">Simsense</category><category>Tools</category>"
+				+ "<category>Simsense</category></categories></chummer>");
+
+			Assert.Equal(new[] { "Simsense=first", "Tools=Tools" },
+				CatalogLookup.Categories(data).Select(ListItem.OfCategory).Select(item => item.Value + "=" + item.Name));
 		}
 
 		private static string Offer(Func<Form> open)

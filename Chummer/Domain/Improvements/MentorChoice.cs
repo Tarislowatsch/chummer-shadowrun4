@@ -43,7 +43,7 @@ namespace Chummer
 		/// <param name="objXmlDocument">Content of mentors.xml or paragons.xml.</param>
 		public static IEnumerable<XmlNode> Offered(Character objCharacter, XmlDocument objXmlDocument, string strCategory)
 		{
-			return objXmlDocument.SelectNodes("/chummer/mentors/mentor[category = " + XPathLiteral.Of(strCategory) + " and (" + objCharacter.Options.BookXPath() + ")]").Cast<XmlNode>();
+			return objXmlDocument.SelectNodes("/chummer/mentors/mentor[" + CatalogLookup.InCategory(strCategory, objCharacter.Options) + "]").Cast<XmlNode>();
 		}
 
 		/// <summary>

@@ -527,8 +527,8 @@ namespace Chummer.Tests.Rulebook
 				RangeCategories, ByTextToText),
 
 			// - a missed grade falls back to "Standard" without a word (ConvertToCyberwareGrade)
-			Rule("bioware forcegrade", At("frmSelectCyberware.lstCyberware_SelectedIndexChanged",
-				"cboGrade.SelectedValue = objXmlCyberware[\"forcegrade\"]"),
+			Rule("bioware forcegrade", At("ImplantOffer.FixedGradeOf",
+				"objXmlImplant[\"forcegrade\"]"),
 				"bioware.xml", "/chummer/biowares/bioware/forcegrade", BiowareGrades),
 			Rule("cyberware suite grade", At("EquipmentAdder.CreateSuite",
 				"ConvertToCyberwareGrade(objXmlSuite[\"grade\"]"),

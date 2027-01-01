@@ -42,7 +42,7 @@ namespace Chummer
 		/// </summary>
 		public IEnumerable<XmlNode> Implants(string strCategory)
 		{
-			string strFilter = "category = " + XPathLiteral.Of(strCategory) + " and (" + _objCharacter.Options.BookXPath() + ")";
+			string strFilter = CatalogLookup.InCategory(strCategory, _objCharacter.Options);
 			if (OnlySubsystems)
 				strFilter += " and contains(capacity, \"[\")";
 			return _objXmlDocument.SelectNodes(_strEntries + "[" + strFilter + "]").Cast<XmlNode>();
@@ -54,6 +54,22 @@ namespace Chummer
 		public static bool HasOnlyStandardGrade(string strCategory)
 		{
 			return strCategory.StartsWith("Genetech:") || strCategory == "Symbiont" || strCategory == "Genetic Infusions";
+		}
+
+		/// <summary>
+		/// The only Grade a piece comes in, null if there is a choice.
+		/// </summary>
+		public static string FixedGradeOf(XmlNode objXmlImplant)
+		{
+			return objXmlImplant["forcegrade"]?.InnerText ?? FixedGradeOf(objXmlImplant["category"].InnerText);
+		}
+
+		/// <summary>
+		/// The only Grade the pieces of a category come in, null if there is a choice.
+		/// </summary>
+		public static string FixedGradeOf(string strCategory)
+		{
+			return HasOnlyStandardGrade(strCategory) ? "Standard" : null;
 		}
 
 		/// <summary>
