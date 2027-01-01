@@ -24,7 +24,17 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "objXmlComplexForm.Attributes[\"rating\"].InnerText", new[] { "complexforms/complexform/@rating" } },
 				{ "objXmlComplexForm.Attributes[\"optionrating\"].InnerText", new[] { "complexforms/complexform/@optionrating" } },
 				{ "objXmlGear.Attributes[\"rating\"].InnerText", new[] { "gears/gear/@rating" } },
+				{ "objXmlMetatype[strField + \"min\"].InnerText", LimitFields("min") },
+				{ "objXmlMetatype[strField + \"max\"].InnerText", LimitFields("max") },
+				{ "objXmlMetatype[strField + \"aug\"].InnerText", LimitFields("aug") },
 			};
+
+		// The attributes in MetatypeEditor.LimitedAttributes.
+		private static string[] LimitFields(string suffix)
+		{
+			return new[] { "bod", "agi", "rea", "str", "cha", "int", "log", "wil", "edg", "mag", "res", "ini", "ess" }
+				.Select(attribute => attribute + suffix).ToArray();
+		}
 
 		private static readonly Regex MetatypeField = new Regex(@"^objXmlMetatype\[""(\w+)""\]\.InnerText$", RegexOptions.Compiled);
 
