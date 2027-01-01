@@ -30,6 +30,7 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{ "mounted | back to the same", "4 of rounds, 20 rounds -> 10 of rounds, 14 rounds" },
 			{ "mounted | cancelled", "4 of rounds, 20 rounds -> offers rounds x20 | 10, 15; 4 of rounds; clean" },
+			{ "mounted | emptied from a clip", "0 of rounds, 3 Spare Clip [20 rounds], 20 other -> 10 of other, 10 other" },
 			{
 				"mounted | external source as well",
 				"0, 20 rounds -> offers rounds x20, External Source x1 | 10, 100; 100 of unknown"
@@ -101,6 +102,11 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{ "carried | back to the same", "4 of rounds, 20 rounds -> 10 of rounds, 14 rounds" },
 			{ "carried | cancelled", "4 of rounds, 20 rounds -> offers rounds x20 | 10, 15; 4 of rounds; clean" },
+			{
+				"carried | emptied from a clip",
+				"0 of rounds, 3 Spare Clip [20 rounds], 20 other -> offers rounds x20 (Spare Clip), other x20 | 10; "
+				+ "10 of other, 10 other"
+			},
 			{
 				"carried | external source as well",
 				"0, 20 rounds -> offers rounds x20, External Source x1 | 10, 100; 100 of unknown"
@@ -324,6 +330,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "back from a clip", With("10(c)", 1, own => { own.Load(4, own.Rounds(20, own.Item("Spare Clip", 3))); own.Rounds(20, null, "other"); }) },
 			{ "back to nowhere", With("10(c)", 0, own => { own.Load(4, null); own.Rounds(20); }) },
 			{ "nothing to give back", With("10(c)", 0, own => own.Load(0, own.Rounds(20))) },
+			{ "emptied from a clip", With("10(c)", 1, own => { own.Load(0, own.Rounds(20, own.Item("Spare Clip", 3))); own.Rounds(20, null, "other"); }) },
 			{ "cancelled", With("10(c) or 15(c)", -1, own => own.Load(4, own.Rounds(20))) },
 			{ "second size", With("10(c) or 15(c)", 1, own => own.Rounds(20)) },
 			{ "second slot", With("2x10(c)", 0, own => { own.Load(4, own.Rounds(20)); own.Weapon.ActiveAmmoSlot = 2; }) },
@@ -453,6 +460,23 @@ namespace Chummer.GoldenMaster.Tests
 			{ "belt", "carried, underbarrel, mounted, mounted underbarrel, built in: 250 of unknown" },
 			{ "external source", "carried, underbarrel, mounted, mounted underbarrel, built in: 100 of unknown" },
 		};
+
+		// The weapon shows its ammunition in the language of the program.
+		[Fact]
+		public void TheExternalSourceIsOfferedInEveryLanguage()
+		{
+			Assert.Equal(new[] { "External Source" }, TranslatedLoad.InLanguage<Worker>("de", worker => worker.Offered()));
+		}
+
+		public sealed class Worker : LanguageWorker
+		{
+			public string[] Offered()
+			{
+				Character character = new Character();
+				return new WeaponLoader(character).AmmunitionFor(new Weapon(character) { Ammo = "10(c) or external source" }, null)
+					.Select(gear => gear.Name).ToArray();
+			}
+		}
 
 		// Every form of the field in weapons.xml, and those that modifications make of it.
 		[Fact]

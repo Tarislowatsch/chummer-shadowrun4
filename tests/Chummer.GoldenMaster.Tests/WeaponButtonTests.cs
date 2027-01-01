@@ -133,9 +133,10 @@ namespace Chummer.GoldenMaster.Tests
 			string[] modes = !buttons.Contains("Fire") ? new string[0] : Modes
 				.Select(mode => FormHost.ControlField<ToolStripMenuItem>(form, WeaponRack.For(place, "cmsAmmo" + mode)))
 				.Where(item => item.Enabled).Select(item => item.Text).ToArray();
+			string shown = WeaponRack.Shown(form, place);
 			return (buttons.Length == 0 ? "nothing" : string.Join("+", buttons))
-				+ (modes.Length == 0 ? "" : " (" + string.Join(", ", modes) + ") " + WeaponRack.Shown(form, place))
-				+ (slots.Enabled ? "; " + string.Join(", ", FormHost.ListItems(slots).Select(slot => slot.Name)) + " -> " + slots.SelectedValue : "");
+				+ (modes.Length == 0 ? "" : " (" + string.Join(", ", modes) + ")") + (shown == "" ? "" : " " + shown)
+				+ (slots.Enabled ? "; " + string.Join(", ", slots.Items.Cast<object>().Select(slots.GetItemText)) + " -> " + slots.SelectedValue : "");
 		}
 
 		// Without a weapon there is nothing to fire or to reload.
