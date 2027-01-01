@@ -13,12 +13,14 @@ namespace Chummer
 		private FormFunctions _objFunctions;
 		private ImprovementManager _objImprovementManager;
 		private readonly EquipmentBonuses _objBonuses;
+		private readonly FocusBinder _objBinder;
 
 		public MainController(Character objCharacter)
 		{
 			_objCharacter = objCharacter;
 			_objImprovementManager = new ImprovementManager(_objCharacter);
 			_objBonuses = new EquipmentBonuses(_objCharacter, _objImprovementManager);
+			_objBinder = new FocusBinder(_objCharacter, _objBonuses);
 			_objFunctions = new FormFunctions(_objCharacter);
 		}
 
@@ -798,6 +800,62 @@ namespace Chummer
 					}
 				}
 			}
+		}
+
+		/// <summary>
+		/// Bind the Focus of the entry when it is ticked, otherwise free it.
+		/// </summary>
+		public void SetFocusBound(TreeNode objFocusNode)
+		{
+			string strId = objFocusNode.Tag.ToString();
+			if (objFocusNode.Checked)
+				_objBinder.Bind(strId, objFocusNode.Text);
+			else
+				_objFunctions.UnbindFocus(strId, _objImprovementManager);
+		}
+
+		/// <summary>
+		/// Let the user combine free Foci into a Stacked Focus.
+		/// </summary>
+		/// <returns>False if no stack was made.</returns>
+		public bool CreateStackedFocus(IWin32Window frmOwner, TreeView treGear, TreeView treFoci)
+		{
+			List<Gear> lstFree = _objBinder.FreeFoci;
+			if (lstFree.Count < 2)
+				return RefuseStack(LanguageManager.Instance.GetString("Message_CannotStackFoci"));
+
+			List<Gear> lstStack = new List<Gear>();
+			using (frmSelectItem frmPickItem = new frmSelectItem())
+			{
+				frmPickItem.AllowAutoSelect = false;
+				frmPickItem.Description = LanguageManager.Instance.GetString("String_SelectItemFocus");
+				do
+				{
+					frmPickItem.Gear = lstFree;
+					if (frmPickItem.ShowDialog(frmOwner) != DialogResult.OK)
+						break;
+					Gear objPicked = lstFree.Find(objFocus => objFocus.InternalId == frmPickItem.SelectedItem);
+					lstStack.Add(objPicked);
+					lstFree.Remove(objPicked);
+				} while (lstFree.Count > 0);
+			}
+
+			if (lstStack.Count < 2)
+				return RefuseStack(LanguageManager.Instance.GetString("Message_StackedFocusMinimum"));
+			if (!_objBinder.CanStack(lstStack))
+				return RefuseStack(LanguageManager.Instance.GetString("Message_StackedFocusForce"));
+
+			Gear objStackItem = _objBinder.Stack(lstStack);
+			_objFunctions.RemoveNodes(lstStack.Select(objFocus => objFocus.InternalId), treGear);
+			treGear.Nodes[0].Nodes.Add(new TreeNode { Text = objStackItem.DisplayNameShort, Tag = objStackItem.InternalId });
+			PopulateFocusList(treFoci);
+			return true;
+		}
+
+		private static bool RefuseStack(string strMessage)
+		{
+			MessageBox.Show(strMessage, LanguageManager.Instance.GetString("MessageTitle_CannotStackFoci"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			return false;
 		}
 
 		/// <summary>

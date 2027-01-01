@@ -191,9 +191,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"career | stack, cancelled after one",
-				"power bonded; listed Power Focus (Force 2); listed Spellcasting Focus (Health) (Force "
-				+ "1); listed Spellcasting Focus (Combat) (Force 5); clean; told Cannot Create Stacked "
-				+ "Focus"
+				"listed Power Focus (Force 2); listed Spellcasting Focus (Health) (Force 1); listed "
+				+ "Spellcasting Focus (Combat) (Force 5); clean; told Cannot Create Stacked Focus"
 			},
 			{
 				"career | stack, of two",
@@ -415,9 +414,8 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"creation | stack, cancelled after one",
-				"power bonded; listed Power Focus (Force 2); listed Spellcasting Focus (Health) (Force "
-				+ "1); listed Spellcasting Focus (Combat) (Force 5); clean; told Cannot Create Stacked "
-				+ "Focus"
+				"listed Power Focus (Force 2); listed Spellcasting Focus (Health) (Force 1); listed "
+				+ "Spellcasting Focus (Combat) (Force 5); clean; told Cannot Create Stacked Focus"
 			},
 			{
 				"creation | stack, of two",
