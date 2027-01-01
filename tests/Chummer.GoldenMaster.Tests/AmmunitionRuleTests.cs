@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
 using Xunit;
@@ -26,23 +25,23 @@ namespace Chummer.GoldenMaster.Tests
 				"Minigrenade",
 				"21: AK-98 Grenade Launcher, Ares Alpha Grenade Launcher, Colt M22A3 Grenade Launcher, HK XM30 "
 				+ "Grenade Launcher, FN SCAR-H3 Grenade Launcher, Ares Antioch-2, ArmTech MGL-6, ArmTech MGL-12, "
-				+ "Enfield GL-67 Grenade Launcher, ArmTech MGL-18, ITS Gonryu, Grenade Launcher, Jianshi QBZ-21 "
-				+ "Grenade Launcher, ArmTech SSG-69, Izom Aphrodite Grenade Launcher, Cavalier Arms Lancer Grenade "
-				+ "Launcher, ArmTech SSG-67 Special Security Gun, AK-98 Grenade Launcher (2050), Colt M22A2 Grenade "
-				+ "Launcher (2050), ArmTech MGL-12 (2050), AGS-35"
+				+ "Enfield GL-67 Grenade Launcher, ArmTech MGL-18, ITS Gonryu, Grenade Launcher, FA XM-407, Jianshi "
+				+ "QBZ-21 Grenade Launcher, ArmTech SSG-69, Izom Aphrodite Grenade Launcher, Cavalier Arms Lancer "
+				+ "Grenade Launcher, ArmTech SSG-67 Special Security Gun, AK-98 Grenade Launcher (2050), Colt M22A2 "
+				+ "Grenade Launcher (2050), ArmTech MGL-12 (2050), AGS-35"
 			},
 			{
 				"Missile",
 				"38: Arbelast II MAW, Aztechnology Striker, Ballista, Great Dragon ATGM Launcher, M79B1 LAW, "
-				+ "Mitsubishi Yakusoku MRL, Phalanx Vogeljäger, Ribble, Aztechnology Striker (2050), Disposable Rocket "
-				+ "Launcher (2050)"
+				+ "Mitsubishi Yakusoku MRL, Phalanx Vogeljäger, Fleche Hail Barrage Rocket Launcher, Esprit RMM-6, "
+				+ "Ribble, Aztechnology Striker (2050), Disposable Rocket Launcher (2050), Launcher (2050)"
 			},
 			{ "Mortar Round", "17: M-12 Portable Mortar System, Esprit MPML-3" },
 			{
 				"Rocket",
 				"13: Arbelast II MAW, Aztechnology Striker, Ballista, Great Dragon ATGM Launcher, M79B1 LAW, "
-				+ "Mitsubishi Yakusoku MRL, Phalanx Vogeljäger, Ribble, Aztechnology Striker (2050), Disposable Rocket "
-				+ "Launcher (2050)"
+				+ "Mitsubishi Yakusoku MRL, Phalanx Vogeljäger, Fleche Hail Barrage Rocket Launcher, Esprit RMM-6, "
+				+ "Ribble, Aztechnology Striker (2050), Disposable Rocket Launcher (2050), Launcher (2050)"
 			},
 			{ "Spare Clip", "1: none" },
 			{ "Spare Clip (HK Urban Fighter)", "1: none" },
@@ -51,7 +50,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ "Vehicle Missile", "30: none" },
 		};
 
-		// "Ammo:" is left out: the user picks its category.
+		// - "Ammo:" is left out: the user picks its category
+		// - one of each kind is enough: NameRules compares the field of every entry
 		[Fact]
 		public void EveryKindOfAmmunitionHasItsWeapons()
 		{
@@ -65,8 +65,7 @@ namespace Chummer.GoldenMaster.Tests
 			Dictionary<string, string> actual = XmlManager.Instance.Load("gear.xml").SelectNodes("/chummer/gears/gear[category = 'Ammunition']").Cast<XmlNode>()
 				.Select(node => node["name"].InnerText).Where(name => !name.StartsWith("Ammo:"))
 				.GroupBy(name => name.Split(':')[0])
-				.ToDictionary(kind => kind.Key, kind => string.Join(" / ", kind.GroupBy(name => WeaponsFor(loader, character, name, weapons))
-					.Select(same => same.Count() + ": " + same.Key)));
+				.ToDictionary(kind => kind.Key, kind => kind.Count() + ": " + WeaponsFor(loader, character, kind.First(), weapons));
 
 			PinnedLines.AssertEqual("ammunition", Pinned, actual);
 		}

@@ -33,6 +33,29 @@ namespace Chummer.GoldenMaster.Tests
 			PinnedLines.AssertEqual("Loaded weapons differ from the pin", Pinned, lines);
 		}
 
+		// A save from before the weapon named its ammunition holds an empty category.
+		[Theory]
+		[InlineData("Esprit RMM-6", "", "Missile Launchers")]
+		[InlineData("Esprit RMM-6", "Own Launchers", "Own Launchers")]
+		[InlineData("Ares Predator IV", "", "Heavy Pistols")]
+		public void ALoadedWeaponTakesItsAmmunitionFromTheData(string name, string saved, string expected)
+		{
+			Character character = new Character();
+			XmlDocument save = Saved(character, name);
+			save.SelectSingleNode("weapon/ammocategory").InnerText = saved;
+
+			Weapon loaded = new Weapon(character);
+			loaded.Load(save.DocumentElement);
+
+			Assert.Equal(expected, loaded.AmmoCategory);
+		}
+
+		private static XmlDocument Saved(Character character, string dataName)
+		{
+			XmlNode node = CatalogLookup.Find("weapons.xml", "weapons/weapon", dataName);
+			return ProbeObjects.Saved(ProbeObjects.NewWeapon(character, node).Save);
+		}
+
 		public sealed class Probe : LanguageWorker
 		{
 			public string[] Lines()
@@ -51,11 +74,7 @@ namespace Chummer.GoldenMaster.Tests
 			private static string Loaded(string dataName, string savedName, string savedCategory)
 			{
 				Character character = new Character();
-				XmlNode node = XmlManager.Instance.Load("weapons.xml")
-					.SelectSingleNode("/chummer/weapons/weapon[name = \"" + dataName + "\"]");
-				Weapon created = ProbeObjects.NewWeapon(character, node);
-
-				XmlDocument save = ProbeObjects.Saved(created.Save);
+				XmlDocument save = Saved(character, dataName);
 				save.SelectSingleNode("weapon/range").InnerText = "";
 				if (savedName != null)
 					save.SelectSingleNode("weapon/name").InnerText = savedName;

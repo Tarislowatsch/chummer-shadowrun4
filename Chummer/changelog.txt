@@ -214,6 +214,7 @@ Unreleased
 - an underbarrel weapon with a single shot keeps it when it is added to a weapon; it had no rounds, as half of them were cut off
 - in career mode, a weapon with "Additional Clip" loads the right number of rounds from a belt or several barrels; it crashed
 - in the printed data, several barrels with "Additional Clip" have their number of rounds
+- the Esprit RMM-6, the Fleche Hail Barrage Rocket Launcher and the Launcher (2050) can be loaded with missiles and rockets, the FA XM-407 with minigrenades, in an existing character as well; no ammunition was offered for them
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases
