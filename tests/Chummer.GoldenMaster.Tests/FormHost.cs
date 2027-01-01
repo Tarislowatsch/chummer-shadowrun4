@@ -336,6 +336,18 @@ namespace Chummer.GoldenMaster.Tests
 			return nodes.Cast<TreeNode>().SelectMany(node => new[] { node }.Concat(Nodes(node.Nodes)));
 		}
 
+		// The nodes below the headings of a tree.
+		internal static IEnumerable<TreeNode> Entries(TreeView tree)
+		{
+			return tree.Nodes.Cast<TreeNode>().SelectMany(heading => heading.Nodes.Cast<TreeNode>());
+		}
+
+		// The tag of an entry is the id of its item.
+		internal static string[] EntryIds(Form form, string tree)
+		{
+			return Entries(ControlField<TreeView>(form, tree)).Select(node => Convert.ToString(node.Tag)).ToArray();
+		}
+
 		// Every node of every tree below a parent.
 		internal static IEnumerable<TreeNode> Nodes(Control parent)
 		{

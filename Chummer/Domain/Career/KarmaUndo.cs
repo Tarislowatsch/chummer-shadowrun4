@@ -134,7 +134,7 @@ namespace Chummer
 						objResult.QualityChange = objQualities.Remove(objQuality);
 					break;
 				case KarmaExpenseType.RemoveQuality:
-					objResult.QualityChange = objQualities.Restore(strId, objUndo.Extra);
+					objResult.QualityChange = objQualities.Restore(strId, objUndo.Extra, objUndo.GrantedBy);
 					break;
 				case KarmaExpenseType.AddSpell:
 					Spell objSpell = objFunctions.FindSpell(strId, objCharacter.Spells);

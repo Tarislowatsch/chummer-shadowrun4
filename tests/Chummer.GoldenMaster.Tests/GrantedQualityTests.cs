@@ -30,6 +30,8 @@ namespace Chummer.GoldenMaster.Tests
 			{ Creation, "kit Infected: Ghoul, -Infected: Ghoul", " | 0" },
 			{ Creation, "kit Infected: Ghoul & Distinctive Style, -Infected: Ghoul", " | 0" },
 			{ Creation, "kit Distinctive Style & Infected: Ghoul, -Infected: Ghoul", " | 0" },
+			{ Creation, "+Infected: Ghoul, kit Distinctive Style", "Infected: Ghoul, Distinctive Style | 6" },
+			{ Creation, "+Infected: Ghoul, -Distinctive Style, kit Distinctive Style", "Infected: Ghoul, Distinctive Style | 6" },
 			{ Creation, "kit Toughness & Distinctive Style", "Toughness, Distinctive Style | 0" },
 			{ Career, "+Infected: Ghoul", "Infected: Ghoul, Distinctive Style | 6" },
 			{ Career, "+Infected: Ghoul, -Infected: Ghoul", " | 0" },
@@ -39,6 +41,11 @@ namespace Chummer.GoldenMaster.Tests
 			{ Career, "Toughness, Toughness > Infected: Ghoul", "Infected: Ghoul, Distinctive Style | 6" },
 			{ Career, "+Carrier, -Carrier", " | 0" },
 			{ Career, "+Carrier, -Carrier, undo", "Carrier, Distinctive Style | 0" },
+			{ Career, "+Infected: Ghoul, -Distinctive Style, undo", "Infected: Ghoul, Distinctive Style | 6" },
+			{ Career, "+Infected: Ghoul, -Distinctive Style, undo, -Infected: Ghoul", " | 0" },
+			{ Career, "Distinctive Style, +Infected: Ghoul, -Distinctive Style, undo, -Infected: Ghoul", "Distinctive Style | 0" },
+			{ Career, "+Carrier, -Distinctive Style, -Carrier, undo, undo", "Carrier, Distinctive Style | 0" },
+			{ Career, "+Carrier, -Distinctive Style, -Carrier, undo, undo, -Carrier", " | 0" },
 			{ Career, "+Infected: Ghoul, +Carrier, -Infected: Ghoul", "Distinctive Style, Carrier | 0" },
 			{ Career, "+Infected: Ghoul, +Drake, -Infected: Ghoul", "Distinctive Style, Drake | 1" },
 			{ Career, "+Infected: Ghoul, +Carrier, -Infected: Ghoul, -Carrier", " | 0" },
@@ -100,6 +107,24 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
+		public void TheUndoInASaveRemembersWhatBroughtTheQualityAlong()
+		{
+			Character character = Fixtures.Load(Career, new RecordingMugshotStore());
+			character.Karma = 1000;
+			character.Qualities.Clear();
+			character.ExpenseEntries.Clear();
+			QualityEditor editor = new QualityEditor(character, new ImprovementManager(character));
+			Quality granted = editor.Add(editor.Prepare("Changeling (Class I SURGE)")).Qualities[1];
+			Assert.True(KarmaPurchase.TryRemoveQuality(character, granted));
+			editor.Remove(granted);
+
+			Character loaded = Fixtures.SaveAndLoad(character, Path.Combine(Scratch.Fresh("GrantedQuality"), "undo.chum"));
+			KarmaUndo.TakeBack(loaded, new ImprovementManager(loaded), loaded.ExpenseEntries.Single());
+
+			Assert.Equal(new[] { "", loaded.Qualities[0].InternalId }, loaded.Qualities.Select(quality => quality.GrantedBy));
+		}
+
+		[Fact]
 		public void AQualityTheDataNoLongerHasDoesNotComeBack()
 		{
 			Character character = new Character();
@@ -149,8 +174,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static void AssertShown(Form form, string tree, IEnumerable<string> ids)
 		{
-			Assert.Equal(ids.OrderBy(id => id), FormHost.ControlField<TreeView>(form, tree).Nodes.Cast<TreeNode>()
-				.SelectMany(kind => kind.Nodes.Cast<TreeNode>()).Select(node => (string)node.Tag).OrderBy(id => id));
+			Assert.Equal(ids.OrderBy(id => id), FormHost.EntryIds(form, tree).OrderBy(id => id));
 		}
 
 		private static void AssertNoStrayBonus(Character character)

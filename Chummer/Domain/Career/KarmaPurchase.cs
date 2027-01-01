@@ -61,6 +61,7 @@
 			if (!TryBook(objCharacter, KarmaCost.LostQuality(objCharacter.Options, objQuality), LanguageManager.Instance.GetString("String_ExpenseRemoveNegativeQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.RemoveQuality, objQuality.Name, out ExpenseUndo objUndo))
 				return false;
 			objUndo.Extra = objQuality.Extra;
+			objUndo.GrantedBy = objQuality.GrantedBy;
 			return true;
 		}
 

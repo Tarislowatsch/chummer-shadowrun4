@@ -14,6 +14,7 @@ namespace Chummer
 		private int _intQty = 0;
 		private string _strExtra = "";
 		private bool? _blnKnowledge;
+		private string _strGrantedBy = "";
 
 		#region Helper Methods
 		/// <summary>
@@ -168,6 +169,8 @@ namespace Chummer
 			objWriter.WriteElementString("extra", _strExtra);
 			if (_blnKnowledge.HasValue)
 				objWriter.WriteElementString("knowledge", _blnKnowledge.Value.ToString());
+			if (_strGrantedBy != "")
+				objWriter.WriteElementString("grantedby", _strGrantedBy);
 			objWriter.WriteEndElement();
 		}
 
@@ -183,11 +186,27 @@ namespace Chummer
 			_intQty = Convert.ToInt32(objNode["qty"].InnerText);
 			_strExtra = objNode["extra"].InnerText;
 			_blnKnowledge = objNode["knowledge"] == null ? (bool?)null : Convert.ToBoolean(objNode["knowledge"].InnerText);
+			OptionalField.Read(objNode, "grantedby", ref _strGrantedBy);
 		}
 		
 		#endregion
 
 		#region Properties
+		/// <summary>
+		/// InternalId of the Quality that brought a removed one along, empty if none did.
+		/// </summary>
+		public string GrantedBy
+		{
+			get
+			{
+				return _strGrantedBy;
+			}
+			set
+			{
+				_strGrantedBy = value;
+			}
+		}
+
 		/// <summary>
 		/// Whether the purchase was a Knowledge Skill or an Active Skill of the same name. Null where an old save does not say.
 		/// </summary>

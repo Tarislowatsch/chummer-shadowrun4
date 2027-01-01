@@ -66,7 +66,8 @@ namespace Chummer
 			// A Kit saved from a character lists what a Quality brought along as well.
 			List<string> lstGranted = lstEntries.SelectMany(objXmlEntry => GrantedEntries(Entry(objXmlEntry.InnerText)))
 				.Select(NameAndExtra).ToList();
-			foreach (XmlNode objXmlEntry in lstEntries.Where(objXmlEntry => !lstGranted.Contains(NameAndExtra(objXmlEntry))))
+			foreach (XmlNode objXmlEntry in lstEntries.Where(objXmlEntry => !lstGranted.Contains(NameAndExtra(objXmlEntry))
+				&& !HasGranted(objXmlEntry.InnerText, ExtraOf(objXmlEntry))))
 				Add(Create(Entry(objXmlEntry.InnerText), ExtraOf(objXmlEntry)), objChange);
 			return objChange;
 		}
@@ -75,10 +76,18 @@ namespace Chummer
 		/// Give the character back a Quality it got rid of, if the data still has it.
 		/// </summary>
 		/// <param name="strExtra">What was chosen for it.</param>
-		public QualityChange Restore(string strName, string strExtra)
+		/// <param name="strGrantedBy">InternalId of the Quality that brought it along, empty if none did.</param>
+		public QualityChange Restore(string strName, string strExtra, string strGrantedBy = "")
 		{
 			XmlNode objXmlQuality = Entry(strName);
-			return objXmlQuality == null ? new QualityChange() : Add(Create(objXmlQuality, strExtra));
+			// Its giver was brought back first and gave it again.
+			bool blnBack = strGrantedBy != "" && HasGranted(strName, strExtra);
+			if (objXmlQuality == null || blnBack)
+				return new QualityChange();
+
+			QualityCandidate objCandidate = Create(objXmlQuality, strExtra);
+			objCandidate.Quality.GrantedBy = strGrantedBy;
+			return Add(objCandidate);
 		}
 
 		/// <summary>
@@ -169,6 +178,12 @@ namespace Chummer
 				else
 					objGranted.GrantedBy = objHeir.InternalId;
 			}
+		}
+
+		// Whether the character has the Quality because another one brought it along.
+		private bool HasGranted(string strName, string strExtra)
+		{
+			return _objCharacter.Qualities.Any(objOwned => objOwned.GrantedBy != "" && objOwned.Name == strName && objOwned.Extra == strExtra);
 		}
 
 		private static bool Grants(Quality objQuality, Quality objGranted)

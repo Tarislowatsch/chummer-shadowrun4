@@ -260,6 +260,7 @@ Unreleased
 - in career mode, a positive quality can be swapped only for a positive one and a negative only for a negative; the window offered both kinds
 - a quality from a PACKS kit brings along its qualities and critter powers; only its bonus and weapons were added
 - changing the metatype in creation keeps the context menus and the note color in the list of qualities; they were lost until the character was opened again
+- a PACKS kit no longer adds a quality a second time that another quality of the character brought along
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases
