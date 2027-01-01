@@ -38,7 +38,7 @@ namespace Chummer
 		/// </summary>
 		internal static List<ListItem> Categories(XmlDocument objXmlDocument)
 		{
-			return objXmlDocument.SelectNodes("/chummer/categories/category").Cast<XmlNode>().Select(ListItem.OfCategory).ToList();
+			return CatalogLookup.Categories(objXmlDocument).Select(ListItem.OfCategory).ToList();
 		}
 
 		/// <summary>

@@ -28,7 +28,7 @@ namespace Chummer
 		/// <summary>
 		/// Entries of the categories.
 		/// </summary>
-		public IEnumerable<XmlNode> Categories => _objXmlDocument.SelectNodes("/chummer/categories/category").Cast<XmlNode>()
+		public IEnumerable<XmlNode> Categories => CatalogLookup.Categories(_objXmlDocument)
 			.Where(objXmlCategory => IsOpen(objXmlCategory.InnerText));
 
 		/// <summary>

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -38,6 +40,13 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			AssertEqual(headline, pinned.Where(pair => pair.Key.StartsWith(prefix, StringComparison.Ordinal))
 				.ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+		}
+
+		// Short enough for a pin or a name.
+		public static string Hash(string text)
+		{
+			using (SHA256 sha = SHA256.Create())
+				return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(text)), 0, 4).Replace("-", "");
 		}
 
 		// - null stays visible: an exception here would hide the difference being reported

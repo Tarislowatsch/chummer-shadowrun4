@@ -99,7 +99,7 @@ namespace Chummer
 
 		private void cboCategory_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			OfferList.ShowSorted(lstMentor, _objXmlDocument.SelectNodes("/chummer/mentors/mentor[category = \"" + cboCategory.SelectedValue + "\" and (" + _objCharacter.Options.BookXPath() + ")]").Cast<XmlNode>());
+			OfferList.ShowSorted(lstMentor, MentorChoice.Offered(_objCharacter, _objXmlDocument, cboCategory.SelectedValue.ToString()));
 		}
 		#endregion
 

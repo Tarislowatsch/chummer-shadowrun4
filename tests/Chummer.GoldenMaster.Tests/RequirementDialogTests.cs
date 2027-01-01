@@ -445,9 +445,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Character NewCharacter(string kind)
 		{
-			Character character = new Character { Metatype = "Human", MetatypeCategory = "Metahuman" };
-			character.ESS.MetatypeMaximum = 6;
-			character.Options.Books.AddRange(new[] { "SM", "UN", "WA", "RC" }.Except(character.Options.Books).ToArray());
+			Character character = ProbeObjects.NewCharacter("Human", "Metahuman", "SM", "UN", "WA", "RC");
 			Characters[kind](character);
 			return character;
 		}

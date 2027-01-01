@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
 using System.Windows.Forms;
 using Xunit;
 
@@ -54,18 +52,18 @@ namespace Chummer.GoldenMaster.Tests
 			{ "cyberware | all", () => Ware() },
 			{ "cyberware | modular", () => Ware(form => form.AllowModularPlugins = true) },
 			{ "cyberware | subsystems", () => Ware(form => form.ShowOnlySubsystems = true) },
+			{ "cyberware | plugins of an alphaware piece", () => Ware(form =>
+				{
+					form.ShowOnlySubsystems = true;
+					form.SetGrade = "Alphaware";
+					form.LockGrade();
+				}) },
 			{ "cyberware | adapsin", () => new frmSelectCyberware(With("Human", character => character.Improvements.Add(
 				new Improvement { ImproveType = Improvement.ImprovementType.Adapsin, Enabled = true }))) },
 			{ "cyberware | search", () => Searching(Ware(), "eye") },
 			{ "cyberware | modular search", () => Searching(Ware(form => form.AllowModularPlugins = true), "hand") },
 			{ "cyberware | search for a subsystem", () => Searching(Ware(form => form.ShowOnlySubsystems = true), "eye") },
 			{ "bioware | all", () => Ware(form => form.WindowMode = frmSelectCyberware.Mode.Bioware) },
-			{ "bioware | locked grade", () => Ware(form =>
-				{
-					form.WindowMode = frmSelectCyberware.Mode.Bioware;
-					form.SetGrade = "Alphaware";
-					form.LockGrade();
-				}) },
 			{ "bioware | search for a symbiont", () => Searching(Ware(form =>
 				{
 					form.WindowMode = frmSelectCyberware.Mode.Bioware;
@@ -108,6 +106,9 @@ namespace Chummer.GoldenMaster.Tests
 			{ "metamagics | mystic adept", () => Metamagics(character => character.AdeptEnabled = character.MagicianEnabled = true) },
 			{ "metamagics | no magic", () => Unlimited(new frmSelectMetamagic(Human())) },
 			{ "echoes | all", () => Unlimited(new frmSelectMetamagic(Human()) { WindowMode = frmSelectMetamagic.Mode.Echo }) },
+			{ "mentors | all", () => new frmSelectMentorSpirit(Human()) },
+			{ "mentors | core rules", () => new frmSelectMentorSpirit(CoreRulesOnly()) },
+			{ "mentors | paragons", () => new frmSelectMentorSpirit(Human()) { XmlFile = "paragons.xml" } },
 			{ "adept powers | all", () => new frmSelectPower(Human()) },
 			{ "adept powers | search", () => Searching(new frmSelectPower(Human()), "combat") },
 		};
@@ -154,12 +155,12 @@ namespace Chummer.GoldenMaster.Tests
 			{ "cyberware | all", "Headware: 27 Attention Coprocessor to Voice Modulator (Secondary Pattern) #13550C6A in 6 grades at Standard; Eyeware: 21 Cybereyes Basic System to Vision Magnification #F20E626D in 6 grades at Standard; Earware: 10 Audio Enhancement to Spatial Recognizer #DD4F2636 in 6 grades at Standard; Biodrone Control: 5 CAST to TRACES #0D51A1E9 in 6 grades at Standard; Bodyware: 40 Auto-Injector (One-shot) to Wired Reflexes #10BEE79F in 6 grades at Standard; Cyberlimb: 17 Jigsaw Skull to Synthetic Torso #B54499C0 in 6 grades at Standard; Cyberlimb Enhancement: 17 Armor to Rotational Joints #50776D46 in 6 grades at Standard; Cyberlimb Accessory: 11 Cyber Holster to Telescoping Cyberlimb #9B279ABD in 6 grades at Standard; Cyberweapon: 27 Arm Blade to Taser #0B466861 in 6 grades at Standard; Cosmetic Modification: 13 Cybergland to Wet Sheath #77DA9DA5 in 6 grades at Standard; Cosmetic Implant: 7 Breast Implants to Retractable Horn Implants #6E91BF87 in 6 grades at Standard; Nanocybernetics: 7 Dynamic Handprints to Voice Mimic #5146BA17 in 6 grades at Standard" },
 			{ "cyberware | modular", "Headware: 27 Attention Coprocessor to Voice Modulator (Secondary Pattern) #13550C6A in 6 grades at Standard; Eyeware: 21 Cybereyes Basic System to Vision Magnification #F20E626D in 6 grades at Standard; Earware: 10 Audio Enhancement to Spatial Recognizer #DD4F2636 in 6 grades at Standard; Biodrone Control: 5 CAST to TRACES #0D51A1E9 in 6 grades at Standard; Bodyware: 40 Auto-Injector (One-shot) to Wired Reflexes #10BEE79F in 6 grades at Standard; Cyberlimb: 17 Jigsaw Skull to Synthetic Torso #B54499C0 in 6 grades at Standard; Cyberlimb Enhancement: 17 Armor to Rotational Joints #50776D46 in 6 grades at Standard; Cyberlimb Accessory: 11 Cyber Holster to Telescoping Cyberlimb #9B279ABD in 6 grades at Standard; Cyberweapon: 27 Arm Blade to Taser #0B466861 in 6 grades at Standard; Cosmetic Modification: 13 Cybergland to Wet Sheath #77DA9DA5 in 6 grades at Standard; Cosmetic Implant: 7 Breast Implants to Retractable Horn Implants #6E91BF87 in 6 grades at Standard; Modular Plug-In: 12 Built-in Medkit to Welding Laser #3BFE4DDA in 6 grades at Standard; Nanocybernetics: 7 Dynamic Handprints to Voice Mimic #5146BA17 in 6 grades at Standard" },
 			{ "cyberware | subsystems", "Headware: 12 Commlink to Ultrasound Sensor #46C4600F in 6 grades at Standard; Eyeware: 19 Eye Laser Designator to Vision Magnification #6A57695A in 6 grades at Standard; Earware: 9 Audio Enhancement to Spatial Recognizer #3FCCDB87 in 6 grades at Standard; Biodrone Control: nothing in 6 grades at Standard; Bodyware: 18 Auto-Injector (One-shot) to Smuggling Compartment #67C5ACE3 in 6 grades at Standard; Cyberlimb: nothing in 6 grades at Standard; Cyberlimb Enhancement: 17 Armor to Rotational Joints #50776D46 in 6 grades at Standard; Cyberlimb Accessory: 11 Cyber Holster to Telescoping Cyberlimb #9B279ABD in 6 grades at Standard; Cyberweapon: 27 Arm Blade to Taser #0B466861 in 6 grades at Standard; Cosmetic Modification: 13 Cybergland to Wet Sheath #77DA9DA5 in 6 grades at Standard; Cosmetic Implant: 7 Breast Implants to Retractable Horn Implants #6E91BF87 in 6 grades at Standard; Nanocybernetics: 1 Nanohive in 6 grades at Standard" },
+			{ "cyberware | plugins of an alphaware piece", "Headware: 12 Commlink to Ultrasound Sensor #46C4600F in 6 grades, fixed at Alphaware; Eyeware: 19 Eye Laser Designator to Vision Magnification #6A57695A in 6 grades, fixed at Alphaware; Earware: 9 Audio Enhancement to Spatial Recognizer #3FCCDB87 in 6 grades, fixed at Alphaware; Biodrone Control: nothing in 6 grades, fixed at Alphaware; Bodyware: 18 Auto-Injector (One-shot) to Smuggling Compartment #67C5ACE3 in 6 grades, fixed at Alphaware; Cyberlimb: nothing in 6 grades, fixed at Alphaware; Cyberlimb Enhancement: 17 Armor to Rotational Joints #50776D46 in 6 grades, fixed at Alphaware; Cyberlimb Accessory: 11 Cyber Holster to Telescoping Cyberlimb #9B279ABD in 6 grades, fixed at Alphaware; Cyberweapon: 27 Arm Blade to Taser #0B466861 in 6 grades, fixed at Alphaware; Cosmetic Modification: 13 Cybergland to Wet Sheath #77DA9DA5 in 6 grades, fixed at Alphaware; Cosmetic Implant: 7 Breast Implants to Retractable Horn Implants #6E91BF87 in 6 grades, fixed at Alphaware; Nanocybernetics: 1 Nanohive in 6 grades, fixed at Alphaware" },
 			{ "cyberware | adapsin", "Headware: 27 Attention Coprocessor to Voice Modulator (Secondary Pattern) #13550C6A in 12 grades at Standard; Eyeware: 21 Cybereyes Basic System to Vision Magnification #F20E626D in 12 grades at Standard; Earware: 10 Audio Enhancement to Spatial Recognizer #DD4F2636 in 12 grades at Standard; Biodrone Control: 5 CAST to TRACES #0D51A1E9 in 12 grades at Standard; Bodyware: 40 Auto-Injector (One-shot) to Wired Reflexes #10BEE79F in 12 grades at Standard; Cyberlimb: 17 Jigsaw Skull to Synthetic Torso #B54499C0 in 12 grades at Standard; Cyberlimb Enhancement: 17 Armor to Rotational Joints #50776D46 in 12 grades at Standard; Cyberlimb Accessory: 11 Cyber Holster to Telescoping Cyberlimb #9B279ABD in 12 grades at Standard; Cyberweapon: 27 Arm Blade to Taser #0B466861 in 12 grades at Standard; Cosmetic Modification: 13 Cybergland to Wet Sheath #77DA9DA5 in 12 grades at Standard; Cosmetic Implant: 7 Breast Implants to Retractable Horn Implants #6E91BF87 in 12 grades at Standard; Nanocybernetics: 7 Dynamic Handprints to Voice Mimic #5146BA17 in 12 grades at Standard" },
 			{ "cyberware | search", "12 Cybereyes Basic System [Eyeware]=Cybereyes Basic System to Single Cybereye [Eyeware]=Single Cybereye #A577D368 in 6 grades at Standard" },
 			{ "cyberware | modular search", "10 Cyberlimb Casemod Hand [Cosmetic Modification]=Cyberlimb Casemod Hand to Synthetic Hand [Cyberlimb]=Synthetic Hand #DA40A028 in 6 grades at Standard" },
 			{ "cyberware | search for a subsystem", "10 Eye Dart [Cyberweapon]=Eye Dart to Single Cybereye [Eyeware]=Single Cybereye #EE1FB3EE in 6 grades at Standard" },
 			{ "bioware | all", "Basic: 47 Adrenal Regulator to Vocal Range Enhancer #BD5DEB2E in 5 grades at Standard; Biosculpting: 7 Biosculpting, Metatype Change to Biosculpting, Sex Change #C5356F87 in 5 grades at Standard; Cosmetic: 9 Chameleon Skin to Skin Pigmentation + Biotattoos #08BD8954 in 5 grades at Standard; Cultured: 12 Cerebral Booster to Trauma Damper #9D2620DA in 4 grades at Standard; Endosymbiont: 6 Booster to Stalwart #5B86EFA9 in 5 grades at Standard; Genetech: Genetic Restoration: 8 Age Rejuvenation, Léonization to Revitalization #196D0623 in 5 grades, fixed at Standard; Genetech: Phenotype Adjustments: 9 DNA Masking, Genewipe to Phenotypic Alteration, Print Removal #31A82E37 in 5 grades, fixed at Standard; Genetech: Transgenics: 26 Enhanced Protein Exchange, Adapsin to Transgenic Alteration, Animal Features #2D55739D in 5 grades, fixed at Standard; Genetic Infusions: 4 Braveheart to Sideways #F5F34A60 in 5 grades, fixed at Standard; Organs and Limbs: 14 Eye to Spinal Cord #99EC6932 in 5 grades at Standard; Symbiont: 3 Carapace to Sac #277D7B5E in 5 grades, fixed at Standard" },
-			{ "bioware | locked grade", "Basic: 47 Adrenal Regulator to Vocal Range Enhancer #BD5DEB2E in 5 grades, fixed at Alphaware; Biosculpting: 7 Biosculpting, Metatype Change to Biosculpting, Sex Change #C5356F87 in 5 grades, fixed at Alphaware; Cosmetic: 9 Chameleon Skin to Skin Pigmentation + Biotattoos #08BD8954 in 5 grades, fixed at Alphaware; Cultured: 12 Cerebral Booster to Trauma Damper #9D2620DA in 4 grades, fixed at Alphaware; Endosymbiont: 6 Booster to Stalwart #5B86EFA9 in 5 grades, fixed at Alphaware; Genetech: Genetic Restoration: 8 Age Rejuvenation, Léonization to Revitalization #196D0623 in 5 grades, fixed at Standard; Genetech: Phenotype Adjustments: 9 DNA Masking, Genewipe to Phenotypic Alteration, Print Removal #31A82E37 in 5 grades, fixed at Standard; Genetech: Transgenics: 26 Enhanced Protein Exchange, Adapsin to Transgenic Alteration, Animal Features #2D55739D in 5 grades, fixed at Standard; Genetic Infusions: 4 Braveheart to Sideways #F5F34A60 in 5 grades, fixed at Standard; Organs and Limbs: 14 Eye to Spinal Cord #99EC6932 in 5 grades, fixed at Standard; Symbiont: 3 Carapace to Sac #277D7B5E in 5 grades, fixed at Standard" },
 			{ "bioware | search for a symbiont", "1 Carapace [Symbiont]=Carapace in 5 grades, fixed at Standard" },
 			{ "gear | all", "104 categories #BB7CD394" },
 			{ "gear | categories", "Ammunition: 242 Ammo Drum/Box to Vehicle Missile: Trafalgar Anti-Ship Missile #E0F2D439; Commlink Upgrade: 20 Response 1 to Signal 9 #5950D512; Simsense: 3 BTL Recording to VR Game #110F59AF" },
@@ -198,6 +199,9 @@ namespace Chummer.GoldenMaster.Tests
 			{ "metamagics | mystic adept", "46 Absorption to Taint #CBABEF35" },
 			{ "metamagics | no magic", "46 Absorption to Taint #CBABEF35" },
 			{ "echoes | all", "37 Acceleration to Widget Crafting #D59632E9" },
+			{ "mentors | all", "Animal: 19 Bear to Wolf #80FB5701; Other: 17 Adversary to Wise Warrior #53CCFC64; Toxic: 6 Doom to Radiation #AE755F92" },
+			{ "mentors | core rules", "Animal: 10 Bear to Wolf #9FF5A549; Other: 9 Dark King to Wise Warrior #7FDBDBB3; Toxic: nothing" },
+			{ "mentors | paragons", "Resonance: 17 01 to The World Tree #7CF6C3FB; Dissonance: 7 Abort to Tiamat #56A83AD8" },
 			{ "adept powers | all", "89 Analytics to Wall Running #F7617F91" },
 			{ "adept powers | search", "3 Combat Sense to Improved Ability (Non-Combat) #0A643153" },
 		};
@@ -217,6 +221,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("accessories")]
 		[InlineData("qualities")]
 		[InlineData("metamagics")]
+		[InlineData("mentors")]
 		[InlineData("echoes")]
 		[InlineData("adept powers")]
 		public void AWindowOffersWhatTheRulesAllow(string kind)
@@ -322,15 +327,13 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static string Hash(string[] entries)
 		{
-			using (SHA256 sha = SHA256.Create())
-				return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(string.Join("\n", entries))), 0, 4).Replace("-", "");
+			return PinnedLines.Hash(string.Join("\n", entries));
 		}
 
 		private static Character Of(string metatype, string category, bool critter = false)
 		{
-			Character character = new Character { Metatype = metatype, MetatypeCategory = category, IsCritter = critter };
-			character.ESS.MetatypeMaximum = 6;
-			character.Options.Books.AddRange(new[] { "SM", "UN", "WA", "RC", "AR", "AU", "RW" }.Except(character.Options.Books).ToArray());
+			Character character = ProbeObjects.NewCharacter(metatype, category, "SM", "UN", "WA", "RC", "AR", "AU", "RW");
+			character.IsCritter = critter;
 			return character;
 		}
 

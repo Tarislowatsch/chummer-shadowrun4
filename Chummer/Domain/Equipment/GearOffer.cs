@@ -72,7 +72,7 @@ namespace Chummer
 			{
 				HashSet<string> lstFilled = new HashSet<string>(_objXmlDocument.SelectNodes("/chummer/gears/gear[" + Filter + "]/category").Cast<XmlNode>()
 					.Select(objXmlCategory => objXmlCategory.InnerText));
-				return _objXmlDocument.SelectNodes("/chummer/categories/category").Cast<XmlNode>()
+				return CatalogLookup.Categories(_objXmlDocument)
 					.Where(objXmlCategory => AllowedCategories.Count == 0 || IsNamed(objXmlCategory.InnerText))
 					.Where(objXmlCategory => objXmlCategory.Attributes["show"] == null ? lstFilled.Contains(objXmlCategory.InnerText) : IsNamed(objXmlCategory.InnerText));
 			}

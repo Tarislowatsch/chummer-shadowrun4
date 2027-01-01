@@ -2,8 +2,6 @@
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using System.Security.Cryptography;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Chummer.GoldenMaster.Tests
@@ -21,11 +19,7 @@ namespace Chummer.GoldenMaster.Tests
 		// A stable name: each run reuses its folder's key instead of leaving a new one behind.
 		internal static string SandboxKeyFor(string directory)
 		{
-			using (SHA256 sha = SHA256.Create())
-			{
-				byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(directory.ToLowerInvariant()));
-				return @"Software\Chummer.GoldenMaster.Sandbox." + BitConverter.ToString(hash, 0, 4).Replace("-", "");
-			}
+			return @"Software\Chummer.GoldenMaster.Sandbox." + PinnedLines.Hash(directory.ToLowerInvariant());
 		}
 
 		public AppHost()

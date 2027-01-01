@@ -9859,7 +9859,7 @@ namespace Chummer
 					cboCyberwareGrade.Enabled = false;
 
 				// Cyberware Grade is not available for Genetech items.
-				if (objCyberware.Category.StartsWith("Genetech:") || objCyberware.Category == "Symbiont" || objCyberware.Category == "Genetic Infusions")
+				if (ImplantOffer.HasOnlyStandardGrade(objCyberware.Category))
 					cboCyberwareGrade.Enabled = false;
 
 				_blnSkipRefresh = false;

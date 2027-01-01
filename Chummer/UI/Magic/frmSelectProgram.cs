@@ -11,7 +11,6 @@ namespace Chummer
         private string _strSelectedProgram = "";
 
 		private bool _blnAddAgain = false;
-		private string _strLimitCategory = "";
 		private readonly Character _objCharacter;
 
 		private XmlDocument _objXmlDocument = new XmlDocument();
