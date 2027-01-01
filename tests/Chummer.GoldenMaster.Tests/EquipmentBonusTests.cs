@@ -116,6 +116,7 @@ namespace Chummer.GoldenMaster.Tests
 				+ "(Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); listed Power Focus "
 				+ "(Force 3); clean"
 			},
+			{ "career | gear in a weapon, taken off", "dirty" },
 			{
 				"career | gear, taken off and put on with a plugin that is off",
 				"case Skill Disguise 2; soft Text Fish 0; soft chose Fish as Datasoft (Rating 1) (Fish); "
@@ -124,6 +125,12 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"career | gear, taken off with its plugins",
 				"soft chose Fish as Datasoft (Rating 1) (Fish); dirty"
+			},
+			{
+				"career | mod, taken off",
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
+				+ "0; suit Skill Climbing 1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); "
+				+ "dirty"
 			},
 			{
 				"career | part, put on again",
@@ -145,6 +152,15 @@ namespace Chummer.GoldenMaster.Tests
 				"career | re-applied, armor with parts that are off",
 				"feywear Skill Artisan 2; feywear Text Harp 0; suit Skill Climbing 1; feywear chose Harp "
 				+ "as Feywear (Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
+			},
+			{
+				"career | re-applied, bonuses that were missing",
+				"amplifier Memory  1; arm PhysicalCM  1; case Skill Disguise 2; feywear Skill Artisan 2; "
+				+ "feywear Text Harp 0; lost Skill Disguise 1; plugin Attribute REA 2; plugin "
+				+ "InitiativePass  2; recorder Skill Pistols 1; suit Skill Climbing 1; toner Attribute AGI "
+				+ "2; upgrade Attribute STR 3; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); "
+				+ "arm chose Right as Obvious Full Arm (Right); recorder chose Pistols as Reflex Recorder "
+				+ "(Skill) (Pistols); asked by hidden frmSelectSkill; asked by hidden frmSelectText; dirty"
 			},
 			{
 				"career | re-applied, foci",
@@ -369,6 +385,7 @@ namespace Chummer.GoldenMaster.Tests
 				+ "(Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); listed Power Focus "
 				+ "(Force 3); clean"
 			},
+			{ "creation | gear in a weapon, taken off", "dirty" },
 			{ "creation | gear, rated", "case Skill Disguise 1; dirty" },
 			{
 				"creation | gear, rated focus that is not bound",
@@ -397,6 +414,12 @@ namespace Chummer.GoldenMaster.Tests
 				+ "Recorder (Skill) (Pistols); dirty"
 			},
 			{
+				"creation | mod, taken off",
+				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
+				+ "0; suit Skill Climbing 1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); "
+				+ "dirty"
+			},
+			{
 				"creation | part, put on again",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
@@ -416,6 +439,15 @@ namespace Chummer.GoldenMaster.Tests
 				"creation | re-applied, armor with parts that are off",
 				"feywear Skill Artisan 2; feywear Text Harp 0; suit Skill Climbing 1; feywear chose Harp "
 				+ "as Feywear (Inspired) (Rating 1) (Harp); asked by hidden frmSelectText; dirty"
+			},
+			{
+				"creation | re-applied, bonuses that were missing",
+				"amplifier Memory  1; arm PhysicalCM  1; case Skill Disguise 2; feywear Skill Artisan 2; "
+				+ "feywear Text Harp 0; lost Skill Disguise 1; plugin Attribute REA 2; plugin "
+				+ "InitiativePass  2; recorder Skill Pistols 1; suit Skill Climbing 1; toner Attribute AGI "
+				+ "2; upgrade Attribute STR 3; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); "
+				+ "arm chose Right as Obvious Full Arm (Right); recorder chose Pistols as Reflex Recorder "
+				+ "(Skill) (Pistols); asked by hidden frmSelectSkill; asked by hidden frmSelectText; dirty"
 			},
 			{
 				"creation | re-applied, foci",
@@ -541,7 +573,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			// By name: the form takes the tabs off that the character does not use.
 			private static readonly string[] Trees =
-				{ "treArmor", "treCyberware", "treGear", "treQualities", "treSpells", "treComplexForms", "treCritterPowers" };
+				{ "treArmor", "treCyberware", "treGear", "treWeapons", "treQualities", "treSpells", "treComplexForms", "treCritterPowers" };
 
 			internal readonly Dictionary<string, object> Items = new Dictionary<string, object>();
 			internal readonly Character Character;
@@ -772,6 +804,29 @@ namespace Chummer.GoldenMaster.Tests
 			kit.AddWare("toner", "bioware", "Muscle Toner", 2);
 		}
 
+		private static void Scope(Kit kit)
+		{
+			Weapon pistol = new Weapon(kit.Character);
+			pistol.Create(KarmaUndoTests.Data("weapons.xml", "/chummer/weapons/weapon", "Colt America L36"));
+			kit.Character.Weapons.Add(pistol);
+			WeaponAccessory scope = new WeaponAccessory(kit.Character) { Name = "scope", Avail = "0", Cost = "0", RC = "0", Parent = pistol };
+			pistol.WeaponAccessories.Add(scope);
+			kit.AddGear("case", "Face Case", 2, scope.Gear);
+		}
+
+		// The data does not know the "lost" one.
+		private static void WithoutBonuses(Kit kit)
+		{
+			Suit(kit);
+			Implants(kit);
+			Cyberware plugin = kit.AddWare("plugin", "cyberware", "Wired Reflexes", 2), arm = kit.Get<Cyberware>("arm");
+			kit.Character.Cyberware.Remove(plugin);
+			plugin.Parent = arm;
+			arm.Children.Add(plugin);
+			kit.Character.Improvements.RemoveAll(improvement => kit.Items.Keys.Any(name => kit.Id(name) == improvement.SourceName));
+			kit.AddGear("lost", "Face Case", 1, kit.Character.Gear).Name = "Not in the data";
+		}
+
 		// - an empty choice is asked for again
 		// - the bonuses are missing: only re-applying creates them
 		private static Action<Kit> Talents(string choice)
@@ -942,6 +997,9 @@ namespace Chummer.GoldenMaster.Tests
 			{ "stack, too strong", Of(Foci, Stack("power", "combat")) },
 			{ "stack, strong by a house rule", Of(kit => { Foci(kit); kit.Character.Options.AllowHigherStackedFoci = true; }, Stack("power", "combat")) },
 			{ "stack, only one free", Of(kit => kit.AddGear("power", "Power Focus", 2, kit.Character.Gear, "", false), Stack()) },
+			{ "mod, taken off", Of(Suit, kit => { kit.Select("treArmor", "upgrade"); kit.Check("chkArmorEquipped", false); }) },
+			{ "gear in a weapon, taken off", Of(Scope, kit => { kit.Select("treWeapons", "case"); kit.Check("chkWeaponAccessoryInstalled", false); }) },
+			{ "re-applied, bonuses that were missing", Of(WithoutBonuses, kit => FormHost.Click(kit.Form, Reapply)) },
 			{ "re-applied, armor", Of(TwoSuits, kit => FormHost.Click(kit.Form, Reapply)) },
 			{ "re-applied, armor with parts that are off", Of(kit =>
 				{
@@ -986,7 +1044,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				kit.Form = form;
-				foreach (string tree in new[] { "treFoci", "treGear", "treCyberware", "treArmor" })
+				foreach (string tree in new[] { "treFoci", "treGear", "treCyberware", "treArmor", "treWeapons" })
 					KarmaTooltipTests.OpenTab(FormHost.ControlField<TreeView>(form, tree));
 				FormHost.SetClean(form);
 				kit.Asked.Clear();
