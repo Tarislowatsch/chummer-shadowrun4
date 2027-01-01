@@ -582,7 +582,7 @@ namespace Chummer
 								if (objNode.Attributes["translate"] != null)
 									strThisRequirement += "\n\t" + objNode.Attributes["translate"].InnerText;
 								else
-									strThisRequirement = "\n\t" + objXmlRequired.InnerText;
+									strThisRequirement += "\n\t" + objXmlRequired.InnerText;
 							}
 						}
 						else if (objXmlRequired.Name == "metavariant")
@@ -611,7 +611,7 @@ namespace Chummer
 							if (_objCharacter.CareerKarma >= Convert.ToInt32(objXmlRequired.InnerText))
 								blnOneOfMet = true;
 							else
-								strThisRequirement = "\n\t" + LanguageManager.Instance.GetString("Message_SelectQuality_RequireKarma").Replace("{0}", objXmlRequired.InnerText);
+								strThisRequirement += "\n\t" + LanguageManager.Instance.GetString("Message_SelectQuality_RequireKarma").Replace("{0}", objXmlRequired.InnerText);
 						}
 						else if (objXmlRequired.Name == "ess")
 						{
@@ -887,7 +887,7 @@ namespace Chummer
 								if (objNode.Attributes["translate"] != null)
 									strThisRequirement += "\n\t" + objNode.Attributes["translate"].InnerText;
 								else
-									strThisRequirement = "\n\t" + objXmlRequired.InnerText;
+									strThisRequirement += "\n\t" + objXmlRequired.InnerText;
 							}
 						}
 						else if (objXmlRequired.Name == "metavariant")
@@ -916,7 +916,7 @@ namespace Chummer
 							if (_objCharacter.CareerKarma >= Convert.ToInt32(objXmlRequired.InnerText))
 								blnFound = true;
 							else
-								strThisRequirement = "\n\t" + LanguageManager.Instance.GetString("Message_SelectQuality_RequireKarma").Replace("{0}", objXmlRequired.InnerText);
+								strThisRequirement += "\n\t" + LanguageManager.Instance.GetString("Message_SelectQuality_RequireKarma").Replace("{0}", objXmlRequired.InnerText);
 						}
 						else if (objXmlRequired.Name == "ess")
 						{

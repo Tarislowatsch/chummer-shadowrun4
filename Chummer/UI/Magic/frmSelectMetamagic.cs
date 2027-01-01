@@ -356,14 +356,14 @@ namespace Chummer
 								blnQualityFound = true;
 								break;
 							}
-
-							XmlNode objNode =
-								_objQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQuality.InnerText + "\"]");
-							if (objNode["translate"] != null)
-								strQualityRequirement += "\n\t" + objNode["translate"].InnerText;
-							else
-								strQualityRequirement += "\n\t" + objXmlQuality.InnerText;
 						}
+
+						XmlNode objNode =
+							_objQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQuality.InnerText + "\"]");
+						if (objNode["translate"] != null)
+							strQualityRequirement += "\n\t" + objNode["translate"].InnerText;
+						else
+							strQualityRequirement += "\n\t" + objXmlQuality.InnerText;
 					}
 					if (!blnQualityFound)
 					{

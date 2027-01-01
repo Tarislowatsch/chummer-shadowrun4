@@ -73,7 +73,7 @@ namespace Chummer.GoldenMaster.Tests
 		// "character | requirements" -> the message, or that the dialog closed with the quality.
 		private static readonly Dictionary<string, string> Pinned = new Dictionary<string, string>
 		{
-			{ "499 karma | <required><allof><careerkarma>500</careerkarma></allof></required>", "'Quality Requirement' [OK] [ \tAt least 500 Career Karma] -> OK" },
+			{ "499 karma | <required><allof><careerkarma>500</careerkarma></allof></required>", "'Quality Requirement' [OK] [ All of: \tAt least 500 Career Karma] -> OK" },
 			{ "500 karma | <required><allof><careerkarma>500</careerkarma></allof></required>", "accepted" },
 			{ "adept | <forbidden><oneof><metagenetic /></oneof></forbidden>", "accepted" },
 			{ "adept | <forbidden><oneof><quality>Magician</quality><quality>Adept</quality></oneof></forbidden>", "'Quality Restriction' [OK] [ \tAdept] -> OK" },
@@ -94,10 +94,10 @@ namespace Chummer.GoldenMaster.Tests
 			{ "has it | <limit>no</limit>", "accepted" },
 			{ "human | <forbidden><oneof><quality>Adept</quality><metatype>Ork</metatype><metavariant>Oni</metavariant><metagenetic /></oneof></forbidden>", "accepted" },
 			{ "human | <required><allof><inherited /></allof></required>", "'Quality Requirement' [OK] [ All of: \tMust be gained through Metatype] -> OK" },
-			{ "human | <required><allof><quality>Adept</quality><metatypecategory>Mutant Critters</metatypecategory></allof></required>", "'Quality Requirement' [OK] [ \tMutant Critters] -> OK" },
+			{ "human | <required><allof><quality>Adept</quality><metatypecategory>Mutant Critters</metatypecategory></allof></required>", "'Quality Requirement' [OK] [ All of: \tAdept \tMutant Critters] -> OK" },
 			{ "human | <required><allof><unknown /></allof></required>", "'Quality Requirement' [OK] [ All of:] -> OK" },
 			{ "human | <required><oneof><quality>Adept</quality><metatype>Ork</metatype><metavariant>Oni</metavariant><inherited /></oneof></required>", "'Quality Requirement' [OK] [ One of: \tAdept \tOrk \tOni \tMust be gained through Metatype] -> OK" },
-			{ "human | <required><oneof><quality>Adept</quality><metatypecategory>Mutant Critters</metatypecategory><metatype>A.I.</metatype></oneof></required>", "'Quality Requirement' [OK] [ \tMutant Critters \tA.I.] -> OK" },
+			{ "human | <required><oneof><quality>Adept</quality><metatypecategory>Mutant Critters</metatypecategory><metatype>A.I.</metatype></oneof></required>", "'Quality Requirement' [OK] [ One of: \tAdept \tMutant Critters \tA.I.] -> OK" },
 			{ "human | <required><oneof><unknown /></oneof></required>", "'Quality Requirement' [OK] [ One of:] -> OK" },
 			{ "ignores rules | <forbidden><oneof><quality>Adept</quality></oneof></forbidden>", "accepted" },
 			{ "implant in implant | <required><allof><cyberwares><cyberwareplugin>Implant</cyberwareplugin><count>1</count></cyberwares></allof></required>", "accepted" },
@@ -291,7 +291,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "drake | metamagic | Dragonspeech", "accepted" },
 			{ "free spirit | metamagic | Free Spirit Power Point", "accepted" },
 			{ "human | echo | Mesh Reality", "'Echo Requirement' [OK] [ All of: \tMultiprocessing] -> OK" },
-			{ "human | metamagic | Dragonspeech", "'Metamagic Requirement' [OK] [ All of:] -> OK" },
+			{ "human | metamagic | Dragonspeech", "'Metamagic Requirement' [OK] [ All of: \tDrake] -> OK" },
 			{ "human | metamagic | Free Spirit Power Point", "'Metamagic Requirement' [OK] [ All of: \tFree Spirit] -> OK" },
 			{ "human | metamagic | Patronage", "accepted" },
 			{ "human | metamagic | Shielding", "accepted" },
