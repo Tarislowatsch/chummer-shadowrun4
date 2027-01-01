@@ -22,12 +22,21 @@ namespace Chummer.GoldenMaster.Tests
 			{ "powers | toxic critter", () => CritterPowers("Borax Burro", "Toxic Critters", true) },
 			{ "powers | spirit", () => CritterPowers("Spirit of Air", "Spirits", true) },
 			{ "powers | spirit that materializes", () => CritterPowers("Spirit of Air", "Spirits", true, "Materialization") },
+			{ "powers | spirit that possesses", () => CritterPowers("Spirit of Air", "Spirits", true, "Possession") },
+			{ "powers | technocritter", () => CritterPowers("Ahi", "Technocritters", true) },
+			{ "powers | protosapient", () => CritterPowers("Daemon", "Protosapients", true) },
 			{ "powers | spirit with another power", () => CritterPowers("Spirit of Air", "Spirits", true, "Accident") },
 			{ "forms | human", () => new frmSelectProgram(Of("Human", "Metahuman")) },
 			{ "forms | biowire", () => new frmSelectProgram(With("Human", character =>
 				character.Metamagics.Add(new Metamagic(character) { Name = "Biowire" }))) },
 			{ "forms | ignores rules", () => new frmSelectProgram(With("Human", character => character.IgnoreRules = true)) },
 			{ "forms | autosofts", () => new frmSelectProgram(With("Human", character => character.Options.TechnomancerAllowAutosoft = true)) },
+			{ "forms | machine sprite", () =>
+				{
+					Character sprite = Of("Machine Sprite", "Sprites", true);
+					sprite.Options.TechnomancerAllowAutosoft = true;
+					return new frmSelectProgram(sprite);
+				} },
 			{ "forms | sprite", () => new frmSelectProgram(Of("Courier Sprite", "Sprites", true)) },
 			{ "forms | critter", () => new frmSelectProgram(Of("Spirit of Air", "Spirits", true)) },
 			{ "forms | search", () => Searching(new frmSelectProgram(Human()), "a") },
@@ -77,6 +86,11 @@ namespace Chummer.GoldenMaster.Tests
 			{ "gear | armor plugins", () => Gears(form => form.Offer.OnlyForArmor = true) },
 			{ "gear | holders", () => Gears(form => form.Offer.OnlyStandalone = true) },
 			{ "gear | commlink", () => Gears(form => SetCommlink(form, 2, 3, 1, 4)) },
+			{ "gear | operating system", () => Gears(form =>
+				{
+					form.Offer.AllowedCategories = new[] { "Commlink Operating System Upgrade" };
+					form.Offer.LimitToUpgradesOf(new OperatingSystem(Human()) { Category = "Commlink Operating System", Firewall = 8, System = 7 });
+				}) },
 			{ "gear | custom commlink", () => Gears(form => SetCommlink(form, 0, 0, 0, 0)) },
 			{ "gear | response 0", () => Gears(form => SetCommlink(form, 0, 3, 0, 0)) },
 			{ "gear | search", () => Searching(Gears(), "sens") },
@@ -127,11 +141,15 @@ namespace Chummer.GoldenMaster.Tests
 			{ "powers | toxic critter", "Allowed Optional Powers: 3 Corrosive Spit to Natural Weapon #7450930B; Mundane: 3 Corrosive Spit to Natural Weapon #7450930B; Paranormal: 3 Corrosive Spit to Natural Weapon #7450930B; Toxic Critter Powers: 19 Anaphylaxis to Venom #8DAF16A1; Weakness: 10 Allergy to Vulnerability #1C009340" },
 			{ "powers | spirit", "Allowed Optional Powers: 17 Accident to Search #2FAF3B9E; Mundane: 17 Accident to Search #2FAF3B9E; Paranormal: 17 Accident to Search #2FAF3B9E; Weakness: 10 Allergy to Vulnerability #1C009340" },
 			{ "powers | spirit that materializes", "Allowed Optional Powers: 14 Accident to Search #92C446AD; Mundane: 14 Accident to Search #92C446AD; Paranormal: 14 Accident to Search #92C446AD; Weakness: 10 Allergy to Vulnerability #1C009340" },
+			{ "powers | spirit that possesses", "Allowed Optional Powers: 14 Accident to Search #92C446AD; Mundane: 14 Accident to Search #92C446AD; Paranormal: 14 Accident to Search #92C446AD; Weakness: 10 Allergy to Vulnerability #1C009340" },
+			{ "powers | technocritter", "Emergent: 42 Anthropomorphism to Watermark #FECC6F4E; Mundane: 21 Adaptive Camouflage to Wall Walking #3EE73400; Paranormal: 72 Accident to Weather Control #1AE4661C; Weakness: 10 Allergy to Vulnerability #1C009340" },
+			{ "powers | protosapient", "Emergent: 42 Anthropomorphism to Watermark #FECC6F4E; Mundane: 21 Adaptive Camouflage to Wall Walking #3EE73400; Paranormal: 72 Accident to Weather Control #1AE4661C; Weakness: 10 Allergy to Vulnerability #1C009340" },
 			{ "powers | spirit with another power", "Allowed Optional Powers: 16 Astral Form to Search #872762BD; Mundane: 16 Astral Form to Search #872762BD; Paranormal: 16 Astral Form to Search #872762BD; Weakness: 10 Allergy to Vulnerability #1C009340" },
 			{ "forms | human", "65 Advanced to Tactical AR Software\\Tacsoft #D2F1DC46" },
 			{ "forms | biowire", "69 Advanced to Tactical AR Software\\Tacsoft #D6F98FAE" },
 			{ "forms | ignores rules", "69 Advanced to Tactical AR Software\\Tacsoft #D6F98FAE" },
 			{ "forms | autosofts", "76 Advanced to Tactical AR Software\\Tacsoft #024F2B95" },
+			{ "forms | machine sprite", "16 Autosoft to Hacking\\Medic #A8E07B17" },
 			{ "forms | sprite", "7 Common Use to Hacking\\Exploit #EA86A0A8" },
 			{ "forms | critter", "65 Advanced to Tactical AR Software\\Tacsoft #D2F1DC46" },
 			{ "forms | search", "45 Advanced to Tactical AR Software\\Tacsoft #209005DC" },
@@ -170,6 +188,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "gear | armor plugins", "Audio Enhancements: 3 Audio Enhancement to Spatial Recognizer #E587AE18; B&E Gear: 3 Autopicker to Wire Clippers #28744558; Biotech: 2 Biomonitor to Medkit #2011AA85; Camping and Survival Gear: 5 Climbing Gear to Survival Kit #0F916DEC; Commlink: 16 CMT Clip to Transys Cybernaut #441719FD; Commlink Accessories: 3 Sim Module (Cold) to Simrig #0A8EF070; Communications: 3 Jammer, Area to Micro-Transceiver #2A1F5DFC; Electronics and Sensor Options: 1 Skinlink; Nanotech: 1 Savior Medkit; Odds and Ends: 2 Concealable Holster to Quick-Draw Holster #6AE322ED; Peripherals: 7 Average Peripheral to Smart Peripheral #4E931192; RFID Tags: 4 Security Tags to Stealth Tags #E3AB6F35; Sensor Functions: 22 Atmosphere Sensor to Ultrawideband Radar #DFC66192; Tools: 1 Tool Kit; Vision Enhancements: 14 Cryptochromic to Vision Magnification #4EC2BEFC" },
 			{ "gear | holders", "99 categories #492C22E6" },
 			{ "gear | commlink", "Commlink Operating System Upgrade: 15 Firewall 10 to System 9 #F2A39981; Commlink Upgrade: 4 Response 3 to Signal 5 #4FABE3F3" },
+			{ "gear | operating system", "Commlink Operating System Upgrade: 5 Firewall 10 to System 9 #25959ABC" },
 			{ "gear | custom commlink", "Commlink Operating System Upgrade: 20 Firewall 1 to System 9 #3FB82E9E; Commlink Upgrade: 20 Response 1 to Signal 9 #5950D512" },
 			{ "gear | response 0", "Commlink Operating System Upgrade: 20 Firewall 1 to System 9 #3FB82E9E; Commlink Upgrade: 4 Response 1 to Signal 5 #71FE1210" },
 			{ "gear | search", "35 Ammo: Sensor Rounds [Ammunition]=Ammo: Sensor Rounds^Ammunition to Vehicle Sensor [Sensors]=Vehicle Sensor^Sensors #018EC762" },
@@ -344,6 +363,16 @@ namespace Chummer.GoldenMaster.Tests
 			}).Split('\n'));
 		}
 
+		// Every shipped one with a forced grade also has a category with a fixed one.
+		[Fact]
+		public void AnEntryCanForceAnotherGrade()
+		{
+			XmlDocument data = new XmlDocument();
+			data.LoadXml("<bioware><category>Basic</category><forcegrade>Alphaware</forcegrade></bioware>");
+
+			Assert.Equal("Alphaware", ImplantOffer.FixedGradeOf(data.DocumentElement));
+		}
+
 		// Custom data adds its own categories to the shipped ones, also those that exist already.
 		[Fact]
 		public void ARepeatedCategoryIsOfferedOnce()
@@ -395,7 +424,7 @@ namespace Chummer.GoldenMaster.Tests
 				return FormHost.Nodes(tree.Nodes).Select(node => node.FullPath + (Equals(node.Tag, node.Text) ? "" : "=" + node.Tag));
 			ListControl list = FormHost.Controls(form).OfType<ListBox>().SingleOrDefault()
 				?? (ListControl)FormHost.Controls(form).OfType<ComboBox>().Single(box => box.Name.StartsWith("cboSkill"));
-			return FormHost.ListItems(list).Select(item => item.Name + (item.Value == item.Name ? "" : "=" + item.Value));
+			return FormHost.ListItems(list).Select(item => list.GetItemText(item) + (item.Value == item.Name ? "" : "=" + item.Value));
 		}
 
 		private static string Hash(string[] entries)

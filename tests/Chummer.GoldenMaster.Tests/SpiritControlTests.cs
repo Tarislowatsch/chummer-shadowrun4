@@ -56,6 +56,17 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void SpriteFromSpriteLinkIsOfferedOnce()
 		{
+			AssertSpriteLink("Probe Sprite");
+		}
+
+		[Fact]
+		public void SpriteFromSpriteLinkIsOfferedForAnother()
+		{
+			AssertSpriteLink(Listed("streams.xml", "Default").First());
+		}
+
+		private static void AssertSpriteLink(string current)
+		{
 			const string sprite = "Probe Sprite";
 			Character character = new Character();
 			character.RESEnabled = true;
@@ -66,10 +77,10 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			string kept;
-			string[] offered = Rebuild(character, SpiritType.Sprite, sprite, out kept, "Default");
+			string[] offered = Rebuild(character, SpiritType.Sprite, current, out kept, "Default");
 
 			Assert.Equal(Listed("streams.xml", "Default").Concat(new[] { sprite }), offered);
-			Assert.Equal(sprite, kept);
+			Assert.Equal(current, kept);
 		}
 
 		// A language switch would leave translated documents in the shared XmlManager cache.
