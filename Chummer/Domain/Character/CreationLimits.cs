@@ -136,11 +136,27 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// The limit that keeps the character from getting another Quality. Its bonus may count already.
+		/// </summary>
+		public CreationLimit ForNewQuality(Quality objQuality)
+		{
+			int intPoints = objQuality.ContributeToLimit ? objQuality.BP : 0;
+			if (objQuality.Type == QualityType.Negative)
+				return new EnemyLimit(_objCharacter, intNewQualityPoints: -intPoints).TotalOver > 0 ? CreationLimit.NegativeQualities : CreationLimit.None;
+			return ForNewPositivePoints(intPoints);
+		}
+
+		/// <summary>
 		/// The limit that keeps the character from learning another Martial Art.
 		/// </summary>
 		public CreationLimit ForNewMartialArt()
 		{
-			return !_objCharacter.IgnoreRules && IsAboveQualityLimit(MartialArtPoints) ? CreationLimit.PositiveQualities : CreationLimit.None;
+			return ForNewPositivePoints(MartialArtPoints);
+		}
+
+		private CreationLimit ForNewPositivePoints(int intPoints)
+		{
+			return !_objCharacter.IgnoreRules && IsAboveQualityLimit(intPoints) ? CreationLimit.PositiveQualities : CreationLimit.None;
 		}
 
 		/// <summary>

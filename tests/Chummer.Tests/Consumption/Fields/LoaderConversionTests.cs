@@ -82,11 +82,10 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly IReadOnlyDictionary<string, int> PinnedGrantCalls =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
+				{ "QualityEditor.Add: CritterPower.AddGranted(_objCharacter, objCandidate.Entry)", 1 },
 				{ "SpiritControl.CreateCritter: CritterPower.AddGranted(objCharacter, objXmlCritter)", 1 },
 				{ "SpiritControl.CreateCritter: TechProgram.AddGranted(objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value))", 1 },
-				{ "frmCareer.cmdAddQuality_Click: CritterPower.AddGranted(_objCharacter, objXmlQuality)", 1 },
 				{ "frmCareer.mnuSpecialPossessInanimate_Click: CritterPower.AddGranted(objMerge, objSelected)", 1 },
-				{ "frmCreate.cmdAddQuality_Click: CritterPower.AddGranted(_objCharacter, objXmlQuality)", 1 },
 				{ "frmMetatype.cboCategory_SelectedIndexChanged: CritterPower.AddGranted(_objCharacter, objXmlCritter)", 1 },
 				{ "frmMetatype.cboCategory_SelectedIndexChanged: CritterPower.AddGranted(_objCharacter, objXmlMetavariant)", 1 },
 				{ "frmMetatype.cboCategory_SelectedIndexChanged: TechProgram.AddGranted(_objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value))", 1 },

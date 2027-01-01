@@ -11,6 +11,7 @@
 		OneAttributeAtMaximum,
 		AttributePoints,
 		PositiveQualities,
+		NegativeQualities,
 		MartialArtAdvantages,
 		MartialArtManeuvers,
 		NoComplexFormOptions,

@@ -9,10 +9,11 @@ namespace Chummer
 	{
 		/// <param name="objCharacter">Character to check.</param>
 		/// <param name="intNewPoints">Points of an Enemy that is about to be added.</param>
-		public EnemyLimit(Character objCharacter, int intNewPoints = 0)
+		/// <param name="intNewQualityPoints">BP that a Negative Quality about to be added gives.</param>
+		public EnemyLimit(Character objCharacter, int intNewPoints = 0, int intNewQualityPoints = 0)
 		{
 			bool blnKarma = objCharacter.BuildMethod == CharacterBuildMethod.Karma;
-			int intCost = blnKarma ? objCharacter.Options.KarmaQuality : 1;
+			int intEnemyCost = objCharacter.ContactCost;
 			EnemyMaximum = blnKarma ? 50 : 25;
 			TotalMaximum = blnKarma ? 70 : 35;
 
@@ -20,20 +21,21 @@ namespace Chummer
 				return;
 
 			// A free Enemy gives no points, so it does not use up the limit.
-			int intPoints = intNewPoints + objCharacter.EnemyPoints;
-			EnemiesOver = PointsAbove(intPoints, EnemyMaximum, intCost);
+			int intEnemies = (intNewPoints + objCharacter.EnemyPoints) * intEnemyCost;
+			EnemiesOver = PointsAbove(intEnemies, EnemyMaximum, intEnemyCost);
 
 			if (objCharacter.Options.ExceedNegativeQualities)
 				return;
 
 			// The BP of a Negative Quality are negative.
-			intPoints += new ImprovementManager(objCharacter).ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
+			int intPoints = intNewQualityPoints + new ImprovementManager(objCharacter).ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
 			foreach (Quality objQuality in objCharacter.Qualities)
 			{
 				if (objQuality.Type == QualityType.Negative && objQuality.ContributeToLimit)
 					intPoints -= objQuality.BP;
 			}
-			TotalOver = PointsAbove(intPoints, TotalMaximum, intCost);
+			int intQualities = intPoints * (blnKarma ? objCharacter.Options.KarmaQuality : 1);
+			TotalOver = PointsAbove(intEnemies + intQualities, TotalMaximum, intEnemyCost);
 		}
 
 		/// <summary>
@@ -64,11 +66,12 @@ namespace Chummer
 			get { return Math.Max(EnemiesOver, TotalOver); }
 		}
 
-		// Rounds up: a rating point that only partly fits has to go.
-		private static int PointsAbove(int intPoints, int intMaximum, int intCost)
+		// - rounds up: a rating point that only partly fits has to go
+		// - a house rule can set the cost to 0: the qualities alone can still be above the limit
+		private static int PointsAbove(int intTotal, int intMaximum, int intCost)
 		{
-			int intOver = intPoints * intCost - intMaximum;
-			return intOver > 0 ? (intOver + intCost - 1) / intCost : 0;
+			int intDivisor = Math.Max(1, intCost);
+			return Math.Max(0, intTotal - intMaximum + intDivisor - 1) / intDivisor;
 		}
 	}
 }

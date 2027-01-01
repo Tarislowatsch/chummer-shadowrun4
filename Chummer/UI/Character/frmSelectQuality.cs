@@ -12,6 +12,7 @@ namespace Chummer
 		private bool _blnAddAgain = false;
 		private readonly Character _objCharacter;
 		private string _strIgnoreQuality = "";
+		private string _strForceCategory = "";
 
 		private XmlDocument _objXmlDocument = new XmlDocument();
 
@@ -44,14 +45,15 @@ namespace Chummer
 			_objXmlDocument = XmlManager.Instance.Load("qualities.xml");
 
 			_objOffer = new QualityOffer(_objCharacter, _strIgnoreQuality);
-			_lstCategory = OfferList.Categories(_objXmlDocument);
+			_lstCategory = OfferList.Categories(_objXmlDocument).Where(objCategory => _strForceCategory == "" || objCategory.Value == _strForceCategory).ToList();
 			OfferList.Show(cboCategory, _lstCategory);
 
 			// Select the first Category in the list.
-			if (_strSelectCategory == "")
+			string strSelectCategory = _strForceCategory != "" ? _strForceCategory : _strSelectCategory;
+			if (strSelectCategory == "")
 				cboCategory.SelectedIndex = 0;
 			else
-				cboCategory.SelectedValue = _strSelectCategory;
+				cboCategory.SelectedValue = strSelectCategory;
 
 			if (cboCategory.SelectedIndex == -1)
 				cboCategory.SelectedIndex = 0;
@@ -198,14 +200,13 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Forcefully add a Category to the list.
+		/// The only Category to choose from.
 		/// </summary>
 		public string ForceCategory
 		{
 			set
 			{
-				cboCategory.DataSource = null;
-				cboCategory.Items.Add(value);
+				_strForceCategory = value;
 			}
 		}
 

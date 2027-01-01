@@ -100,6 +100,33 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Take away the Critter Powers that a Quality came with.
+		/// </summary>
+		/// <param name="objXmlOwner">XmlNode that lists the Powers.</param>
+		/// <returns>InternalIds of the removed Powers.</returns>
+		public static List<string> RemoveGranted(Character objCharacter, ImprovementManager objImprovementManager, XmlNode objXmlOwner)
+		{
+			List<string> lstRemoved = new List<string>();
+			foreach (XmlNode objXmlPower in objXmlOwner.SelectNodes("powers/power"))
+			{
+				// The last one: the character may have had the same Power before.
+				CritterPower objPower = objCharacter.CritterPowers.LastOrDefault(objOwned => objOwned.Is(objXmlPower.InnerText, objXmlPower.Attributes["select"]?.InnerText ?? ""));
+				if (objPower == null)
+					continue;
+				objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.CritterPower, objPower.InternalId);
+				objCharacter.CritterPowers.Remove(objPower);
+				lstRemoved.Add(objPower.InternalId);
+			}
+			return lstRemoved;
+		}
+
+		// An empty choice stands for any.
+		private bool Is(string strName, string strExtra)
+		{
+			return Name == strName && (strExtra == "" || Extra == strExtra);
+		}
+
+		/// <summary>
 		/// Give a character a Critter Power that it does not have yet.
 		/// </summary>
 		/// <param name="objCharacter">Character to give the Power to.</param>
@@ -108,7 +135,7 @@ namespace Chummer
 		/// <returns>The new Power, null if the character already has it.</returns>
 		public static CritterPower AddIfMissing(Character objCharacter, string strName, string strExtra = "")
 		{
-			if (objCharacter.CritterPowers.Any(objOwned => objOwned.Name == strName && (strExtra == "" || objOwned.Extra == strExtra)))
+			if (objCharacter.CritterPowers.Any(objOwned => objOwned.Is(strName, strExtra)))
 				return null;
 
 			return Add(objCharacter, strName, strExtra: strExtra);

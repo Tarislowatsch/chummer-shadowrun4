@@ -430,7 +430,7 @@ namespace Chummer.GoldenMaster.Tests
 				ExpenseLogEntry entry = Expenses.Book(character, ExpenseType.Karma, -7, "", DateTime.Now,
 					Expenses.Undo(type, Guid.NewGuid().ToString()));
 
-				Assert.Empty(KarmaUndo.TakeBack(character, new ImprovementManager(character), entry));
+				Assert.Empty(KarmaUndo.TakeBack(character, new ImprovementManager(character), entry).RemovedIds);
 
 				Assert.Equal(karma += 7, character.Karma);
 				Assert.DoesNotContain(entry, character.ExpenseEntries);

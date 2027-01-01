@@ -65,7 +65,7 @@ namespace Chummer.GoldenMaster.Tests
 			Of("gear", "gear.xml", "/chummer/gears/gear", CreateGear),
 			Of("qualities", "qualities.xml", "/chummer/qualities/quality", (node, character, weapons, run) =>
 			{
-				Quality quality = NewQuality(node, character, QualitySource.Selected, new TreeNode(), weapons);
+				Quality quality = NewQuality(node, character, QualitySource.Selected, weapons);
 				return new[] { Value("BP", () => quality.BP), Value("Extra", () => quality.Extra) };
 			}),
 			Of("vehicles", "vehicles.xml", "/chummer/vehicles/vehicle", (node, character, weapons, run) =>
@@ -214,10 +214,10 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		internal static Quality NewQuality(XmlNode node, Character character, QualitySource source,
-			TreeNode treeNode, List<Weapon> weapons)
+			List<Weapon> weapons)
 		{
 			Quality quality = new Quality(character);
-			quality.Create(node, character, source, treeNode, weapons);
+			quality.Create(node, character, source, weapons);
 			return quality;
 		}
 

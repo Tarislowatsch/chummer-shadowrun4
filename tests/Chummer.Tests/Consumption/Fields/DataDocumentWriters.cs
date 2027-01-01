@@ -281,7 +281,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "Skill.Load", new Pin(Target.SaveFile, 1, "C832F1F736A45D3E") },
 				{ "Weapon.Load", new Pin(Target.SaveFile, 2, "B954B6E06A899D23") },
 
-				{ "frmCreate.cmdDeleteQuality_Click", new Pin(Target.Clone, 1, "C8A32E47C452E21F") },
+				{ "QualityEditor.BuyOff", new Pin(Target.Clone, 1, "006B02259A8D6DB6") },
 				{ "QualityOffer.IncludesMetagenetic", new Pin(Target.Clone, 1, "B25E801F3DC19D35") },
 			};
 
