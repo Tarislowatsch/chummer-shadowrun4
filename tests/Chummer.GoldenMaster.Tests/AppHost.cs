@@ -50,8 +50,11 @@ namespace Chummer.GoldenMaster.Tests
 			SetStartupPath(AppDirectory);
 		}
 
+		// - Main loads the language first: its English strings come from the StartupPath
+		// - without them a message box opens and the run hangs
 		internal static T InStartupPath<T>(string directory, Func<T> body)
 		{
+			LanguageManager.Instance.Load(GlobalOptions.Instance.Language, null);
 			SetStartupPath(directory);
 			try
 			{

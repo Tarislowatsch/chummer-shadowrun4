@@ -50,10 +50,8 @@ namespace Chummer.GoldenMaster.Tests
 			directory.SetAccessControl(acl);
 		}
 
-		// Main loads the language first: its English strings come from the StartupPath.
 		private FormHost.Result WarnFrom(string startupPath, params int[] buttons)
 		{
-			LanguageManager.Instance.Load(GlobalOptions.Instance.Language, null);
 			return AppHost.InStartupPath(startupPath, () => FormHost.Shared.Run(nameof(InstallFolder.WarnIfReadOnly), result =>
 			{
 				if (buttons.Length > 0)
