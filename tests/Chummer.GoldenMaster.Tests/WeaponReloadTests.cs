@@ -136,7 +136,7 @@ namespace Chummer.GoldenMaster.Tests
 				"carried | in a clip, more than needed",
 				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 3 Spare Clip [20 rounds]"
 			},
-			{ "carried | in a clip, none of them left", "0, 0 Spare Clip [10 rounds] -> 10 of rounds" },
+			{ "carried | in a clip, none of them left", "0, 0 Spare Clip [10 rounds] -> 0; clean" },
 			{ "carried | in a pack, as many as needed", "0, 1 pack [10 rounds] -> 10 of rounds, 1 pack [0 rounds]" },
 			{ "carried | in a pack, fewer", "0, 1 pack [4 rounds] -> 4 of rounds, 1 pack [0 rounds]" },
 			{ "carried | in a pack, more than needed", "0, 1 pack [30 rounds] -> 10 of rounds, 1 pack [20 rounds]" },
@@ -146,10 +146,12 @@ namespace Chummer.GoldenMaster.Tests
 			{ "carried | loose, on the shelf", "0, 30 rounds -> 10 of rounds, 20 rounds" },
 			{
 				"carried | messages",
-				"1x You do not have any carried in a box in a pack Ammunition remaining!, 1x You do not have any "
-				+ "carried in a drum, for a clip Ammunition remaining!, 1x You do not have any carried used up "
-				+ "Ammunition remaining!, 1x You do not have any carried for another weapon Ammunition remaining!, 1x "
-				+ "You do not have any carried no ammunition Ammunition remaining!"
+				"1x You do not have any carried in a clip, none of them left Ammunition remaining!, 1x You do not "
+				+ "have any carried in a box in a pack Ammunition remaining!, 1x You do not have any carried in a "
+				+ "drum, for a clip Ammunition remaining!, 1x You do not have any carried in a drum, none of them left "
+				+ "Ammunition remaining!, 1x You do not have any carried used up Ammunition remaining!, 1x You do not "
+				+ "have any carried for another weapon Ammunition remaining!, 1x You do not have any carried no "
+				+ "ammunition Ammunition remaining!"
 			},
 			{ "carried | needs no ammunition", "0, 20 rounds -> offers External Source x1 | 10, 15; 10 of unknown" },
 			{ "carried | no ammunition", "0, 9 rounds, 1 pack [9 rounds] -> 0; clean" },
@@ -228,7 +230,7 @@ namespace Chummer.GoldenMaster.Tests
 				"carried | in a drum, more than needed",
 				"0, 3 Ammo Drum/Box [100 rounds] -> 50 of rounds, 3 Ammo Drum/Box [50 rounds]"
 			},
-			{ "carried | in a drum, none of them left", "0, 0 Ammo Drum/Box [100 rounds] -> 100 of rounds" },
+			{ "carried | in a drum, none of them left", "0, 0 Ammo Drum/Box [100 rounds] -> 0; clean" },
 			{
 				"carried | in the last drum, more than needed",
 				"0, 1 Ammo Drum/Box [100 rounds] -> 50 of rounds, 1 Ammo Drum/Box [50 rounds]"
@@ -560,6 +562,35 @@ namespace Chummer.GoldenMaster.Tests
 			{ "belt", "carried, underbarrel, mounted, mounted underbarrel, built in: 250 of unknown" },
 			{ "external source", "carried, underbarrel, mounted, mounted underbarrel, built in: 100 of unknown" },
 		};
+
+		// Clips and drums count their rounds for each piece of the stack.
+		[Theory]
+		[InlineData("Ammo Drum/Box", 3, "100(belt)", "100, 100, 100")]
+		[InlineData("Ammo Drum/Box", 1, "60(belt)", "60, 40")]
+		[InlineData("Spare Clip", 0, "100(c)", "")]
+		public void AStackIsLoadedUntilItsRoundsAreGone(string holder, int quantity, string ammo, string expected)
+		{
+			Character character = new Character();
+			WeaponLoader loader = new WeaponLoader(character);
+			Gear stack = ProbeObjects.AddPlainGear(character, holder, quantity, character.Gear);
+			stack.Category = "Ammunition";
+			Gear rounds = ProbeObjects.AddPlainGear(character, "rounds", 100, stack.Children);
+			rounds.Parent = stack;
+			rounds.Category = "Ammunition";
+			rounds.Extra = "belts";
+			Weapon weapon = ProbeObjects.PlainWeapon(character, "gun", "belts", ammo);
+			weapon.RequireAmmo = true;
+
+			List<int> loaded = new List<int>();
+			for (IReadOnlyList<Gear> offered = loader.AmmunitionFor(weapon, null); offered.Count > 0 && loaded.Count < 9; offered = loader.AmmunitionFor(weapon, null))
+			{
+				loader.Load(weapon, null, offered.Last(), WeaponLoader.SizesFor(weapon, null).First());
+				loaded.Add(weapon.AmmoRemaining);
+				weapon.AmmoRemaining = 0;
+			}
+
+			Assert.Equal(expected, string.Join(", ", loaded));
+		}
 
 		// The weapon shows its ammunition in the language of the program.
 		[Fact]

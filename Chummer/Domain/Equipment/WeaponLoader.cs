@@ -83,10 +83,16 @@ namespace Chummer
 			if (!objWeapon.RequireAmmo)
 				return new[] { _objExternalSource };
 
-			List<Gear> lstAmmo = Within(objVehicle).Where(objGear => objGear.Quantity > 0 && Fits(objGear, objWeapon)).ToList();
+			List<Gear> lstAmmo = Within(objVehicle).Where(objGear => IsThere(objGear) && Fits(objGear, objWeapon)).ToList();
 			if (objWeapon.CalculatedAmmo(true).ToLower().Contains("external"))
 				lstAmmo.Add(_objExternalSource);
 			return lstAmmo;
+		}
+
+		// The rounds in a used up clip stay, as they count for each clip.
+		private static bool IsThere(Gear objAmmo)
+		{
+			return objAmmo.Quantity > 0 && (objAmmo.Parent == null || objAmmo.Parent.Quantity > 0);
 		}
 
 		private static bool Fits(Gear objGear, Weapon objWeapon)
@@ -197,11 +203,8 @@ namespace Chummer
 			// A full clip is used up as a whole.
 			if (objAmmo.Quantity == intRounds && IsInClip(objAmmo))
 			{
-				if (objAmmo.Parent.Quantity > 0)
-				{
-					objAmmo.Parent.Quantity--;
-					lstChanged.Add(objAmmo.Parent);
-				}
+				objAmmo.Parent.Quantity--;
+				lstChanged.Add(objAmmo.Parent);
 				return intRounds;
 			}
 
