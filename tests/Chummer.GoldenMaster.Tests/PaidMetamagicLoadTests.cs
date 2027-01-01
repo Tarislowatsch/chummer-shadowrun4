@@ -16,8 +16,9 @@ namespace Chummer.GoldenMaster.Tests
 			MagicKarmaTests.AddMetamagics(character, 3, 1);
 			character.ExpenseEntries.Clear();
 			character.ExpenseEntries.Add(new ExpenseLogEntry());
-			KarmaPurchase.Book(character, 15, "", KarmaExpenseType.BindFocus, character.Metamagics[1].InternalId);
-			KarmaPurchase.Book(character, 15, "", KarmaExpenseType.AddMetamagic, character.Metamagics[0].InternalId);
+			character.Karma = 30;
+			KarmaPurchase.TryBook(character, 15, "", KarmaExpenseType.BindFocus, character.Metamagics[1].InternalId);
+			KarmaPurchase.TryBook(character, 15, "", KarmaExpenseType.AddMetamagic, character.Metamagics[0].InternalId);
 
 			Character loaded = Fixtures.SaveAndLoad(character, Path.Combine(Scratch.Fresh("PaidMetamagicLoad"), "old.chum"));
 

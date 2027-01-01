@@ -2888,10 +2888,9 @@ namespace Chummer
 
 			int intFromValue = objCost.AttributeValue(strAttribute);
 			string strName = LanguageManager.Instance.GetString("String_Attribute" + strAttribute + "Short");
-			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strName).Replace("{1}", (intFromValue + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strName).Replace("{1}", (intFromValue + 1).ToString()).Replace("{2}", intKarmaCost.ToString()))
+				|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAttribute") + " " + strName + " " + intFromValue.ToString() + " -> " + (intFromValue + 1).ToString(), KarmaExpenseType.ImproveAttribute, strAttribute))
 				return;
-
-			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAttribute") + " " + strName + " " + intFromValue.ToString() + " -> " + (intFromValue + 1).ToString(), KarmaExpenseType.ImproveAttribute, strAttribute);
 
 			_objCharacter.GetAttribute(strAttribute).Value += 1;
 			if (strAttribute == "MAG")
@@ -2959,15 +2958,12 @@ namespace Chummer
 
 			int intKarmaCost = new KarmaCost(_objCharacter).Skill(objSkillControl.SkillObject);
 
-			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString()))
+				|| !ConfirmBreakSkillGroup(objSkillControl)
+				|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseActiveSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), KarmaExpenseType.ImproveSkill, KarmaUndo.SkillId(objSkillControl.SkillObject), out ExpenseUndo objUndo))
 				return;
-
-			if (!ConfirmBreakSkillGroup(objSkillControl))
-				return;
-			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
-
-			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseActiveSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), KarmaExpenseType.ImproveSkill, KarmaUndo.SkillId(objSkillControl.SkillObject));
 			objUndo.Knowledge = false;
+			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
 
 			objSkillControl.SkillRating += 1;
 
@@ -3009,16 +3005,10 @@ namespace Chummer
 			SkillControl objSkillControl = (SkillControl)sender;
 
 			int intKarmaCost = new KarmaCost(_objCharacter).Skill(objSkillControl.SkillObject);
-			if (!CanAfford(intKarmaCost))
+			if (!CanAfford(intKarmaCost)
+				|| (intKarmaCost > 0 && !ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+				|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseKnowledgeSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), KarmaExpenseType.ImproveSkill, objSkillControl.SkillName, out ExpenseUndo objUndo))
 				return;
-
-			if (intKarmaCost > 0)
-			{
-				if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objSkillControl.SkillObject.DisplayName).Replace("{1}", (objSkillControl.SkillRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
-					return;
-			}
-
-			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseKnowledgeSkill") + " " + objSkillControl.SkillObject.DisplayName + " " + objSkillControl.SkillRating.ToString() + " -> " + (objSkillControl.SkillRating + 1).ToString(), KarmaExpenseType.ImproveSkill, objSkillControl.SkillName);
 			objUndo.Knowledge = true;
 
 			objSkillControl.SkillRating += 1;
@@ -3039,15 +3029,14 @@ namespace Chummer
 
 			int intKarmaCost = KarmaCost.Specialization(_objOptions);
 
-			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpecialization").Replace("{0}", objSkillControl.SkillSpec).Replace("{1}", intKarmaCost.ToString())) || !ConfirmBreakSkillGroup(objSkillControl))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpecialization").Replace("{0}", objSkillControl.SkillSpec).Replace("{1}", intKarmaCost.ToString())) || !ConfirmBreakSkillGroup(objSkillControl)
+				|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, objSkillControl.SkillObject.DisplayName + " " + LanguageManager.Instance.GetString("String_ExpenseSpecialization") + " -> " + objSkillControl.SkillSpec, KarmaExpenseType.SkillSpec, objSkillControl.SkillName, out ExpenseUndo objUndo))
 			{
 				objSkillControl.SkillSpec = objSkillControl.OldSpecialization;
 				_blnSkipRefresh = false;
 				return;
 			}
 			SkillGroupRules.Break(_objCharacter, objSkillControl.SkillGroup);
-
-			ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, objSkillControl.SkillObject.DisplayName + " " + LanguageManager.Instance.GetString("String_ExpenseSpecialization") + " -> " + objSkillControl.SkillSpec, KarmaExpenseType.SkillSpec, objSkillControl.SkillName);
 			objUndo.Extra = objSkillControl.OldSpecialization;
 			objUndo.Knowledge = objSkillControl.KnowledgeSkill;
 
@@ -3097,10 +3086,9 @@ namespace Chummer
 
 			int intKarmaCost = KarmaCost.SkillGroup(_objOptions, objGroupControl.GroupRating);
 
-			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objGroupControl.SkillGroupObject.DisplayName).Replace("{1}", (objGroupControl.GroupRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objGroupControl.SkillGroupObject.DisplayName).Replace("{1}", (objGroupControl.GroupRating + 1).ToString()).Replace("{2}", intKarmaCost.ToString()))
+				|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseSkillGroup") + " " + objGroupControl.SkillGroupObject.DisplayName + " " + objGroupControl.GroupRating.ToString() + " -> " + (objGroupControl.GroupRating + 1).ToString(), KarmaExpenseType.ImproveSkillGroup, objGroupControl.GroupName))
 				return;
-
-			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseSkillGroup") + " " + objGroupControl.SkillGroupObject.DisplayName + " " + objGroupControl.GroupRating.ToString() + " -> " + (objGroupControl.GroupRating + 1).ToString(), KarmaExpenseType.ImproveSkillGroup, objGroupControl.GroupName);
 
 			objGroupControl.GroupRating += 1;
 
@@ -3228,10 +3216,11 @@ namespace Chummer
 
 			if (blnKarmaExpense)
 			{
-				if (!CanAfford(intKarmaCost))
+				if (!KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseRemoveEnemy") + " " + objSender.ContactName))
+				{
+					ShowNotEnoughKarma();
 					return;
-
-				KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseRemoveEnemy") + " " + objSender.ContactName);
+				}
 			}
 
 			_objCharacter.Contacts.Remove(objSender.ContactObject);
@@ -3498,10 +3487,9 @@ namespace Chummer
 
 			int intKarmaCost = KarmaCost.MartialArt(_objOptions);
 
-			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objMartialArt.DisplayNameShort).Replace("{1}", (objMartialArt.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objMartialArt.DisplayNameShort).Replace("{1}", (objMartialArt.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString()))
+				|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseMartialArt") + " " + objMartialArt.DisplayNameShort + " " + objMartialArt.Rating + " -> " + (objMartialArt.Rating + 1).ToString(), KarmaExpenseType.ImproveMartialArt, objMartialArt.Name))
 				return;
-
-			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseMartialArt") + " " + objMartialArt.DisplayNameShort + " " + objMartialArt.Rating + " -> " + (objMartialArt.Rating + 1).ToString(), KarmaExpenseType.ImproveMartialArt, objMartialArt.Name);
 
 			objMartialArt.Rating += 1;
 			lblMartialArtsRating.Text = objMartialArt.Rating.ToString();
@@ -3635,10 +3623,11 @@ namespace Chummer
 				cmdAddSpell_Click(sender, e);
 		}
 
-		// False if the user declines.
+		// False if the user declines or the Karma is not enough.
 		private bool LearnSpell(Spell objSpell)
 		{
-			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objSpell.DisplayName).Replace("{1}", _objOptions.KarmaSpell.ToString())))
+			if (!ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objSpell.DisplayName).Replace("{1}", _objOptions.KarmaSpell.ToString()))
+				|| !KarmaPurchase.TryBook(_objCharacter, _objOptions.KarmaSpell, LanguageManager.Instance.GetString("String_ExpenseLearnSpell") + " " + objSpell.Name, KarmaExpenseType.AddSpell, objSpell.InternalId))
 			{
 				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Spell, objSpell.InternalId);
 				return false;
@@ -3646,8 +3635,6 @@ namespace Chummer
 
 			_objCharacter.Spells.Add(objSpell);
 			treSpells.SelectedNode = _objFunctions.CreateSpellTreeNode(objSpell, treSpells, cmsSpell);
-
-			KarmaPurchase.Book(_objCharacter, _objOptions.KarmaSpell, LanguageManager.Instance.GetString("String_ExpenseLearnSpell") + " " + objSpell.Name, KarmaExpenseType.AddSpell, objSpell.InternalId);
 
 			_objFunctions.SortTree(treSpells);
 			UpdateCharacterInfo();
@@ -3885,7 +3872,8 @@ namespace Chummer
 				return;
 
 			int intKarmaCost = KarmaCost.NewComplexForm(_objOptions, objProgram);
-			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objProgram.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objProgram.DisplayNameShort).Replace("{1}", intKarmaCost.ToString()))
+				|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseLearnComplexForm") + " " + objProgram.DisplayNameShort, KarmaExpenseType.AddComplexForm, objProgram.InternalId))
 			{
 				// Remove the Improvements created by the Complex Form.
 				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objProgram.InternalId);
@@ -3894,8 +3882,6 @@ namespace Chummer
 
 			_objCharacter.TechPrograms.Add(objProgram);
 			_objFunctions.CreateTechProgramTreeNode(objProgram, treComplexForms, cmsComplexForm, cmsComplexFormPlugin);
-
-			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseLearnComplexForm") + " " + objProgram.DisplayNameShort, KarmaExpenseType.AddComplexForm, objProgram.InternalId);
 
 			_objFunctions.SortTree(treComplexForms);
 			UpdateCharacterInfo();
@@ -4152,9 +4138,9 @@ namespace Chummer
 
 			MartialArt objMartialArt = new MartialArt(_objCharacter);
 			objMartialArt.Create(objXmlArt, _objCharacter);
+			if (!KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseLearnMartialArt") + " " + frmPickMartialArt.SelectedMartialArt, KarmaExpenseType.AddMartialArt, objMartialArt.Name))
+				return;
 			_objCharacter.MartialArts.Add(objMartialArt);
-
-			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseLearnMartialArt") + " " + frmPickMartialArt.SelectedMartialArt, KarmaExpenseType.AddMartialArt, objMartialArt.Name);
 
 			treMartialArts.SelectedNode = _objFunctions.CreateMartialArtTreeNode(objMartialArt, treMartialArts, cmsMartialArts);
 
@@ -4203,11 +4189,11 @@ namespace Chummer
 
 			MartialArtManeuver objManeuver = new MartialArtManeuver(_objCharacter);
 			objManeuver.Create(objXmlManeuver);
+			if (!KarmaPurchase.TryBook(_objCharacter, _objOptions.KarmaManeuver, LanguageManager.Instance.GetString("String_ExpenseLearnManeuver") + " " + objManeuver.DisplayNameShort, KarmaExpenseType.AddMartialArtManeuver, objManeuver.InternalId))
+				return;
 			_objCharacter.MartialArtManeuvers.Add(objManeuver);
 
 			treMartialArts.SelectedNode = _objFunctions.CreateMartialArtManeuverTreeNode(objManeuver, treMartialArts, cmsMartialArtManeuver);
-
-			KarmaPurchase.Book(_objCharacter, _objOptions.KarmaManeuver, LanguageManager.Instance.GetString("String_ExpenseLearnManeuver") + " " + objManeuver.DisplayNameShort, KarmaExpenseType.AddMartialArtManeuver, objManeuver.InternalId);
 
 			_objFunctions.SortTree(treMartialArts);
 			UpdateCharacterInfo();
@@ -4346,11 +4332,14 @@ namespace Chummer
 			if (objMetamagic.InternalId == Guid.Empty.ToString())
 				return;
 
+			if (blnPayWithKarma && !KarmaPurchase.TryBook(_objCharacter, _objOptions.KarmaMetamagic, strType + " " + strMetamagic, KarmaExpenseType.AddMetamagic, objMetamagic.InternalId))
+			{
+				_objImprovementManager.RemoveImprovements(objSource, objMetamagic.InternalId);
+				return;
+			}
+
 			objMetamagic.PaidWithKarma = blnPayWithKarma;
 			_objCharacter.Metamagics.Add(objMetamagic);
-
-			if (blnPayWithKarma)
-				KarmaPurchase.Book(_objCharacter, _objOptions.KarmaMetamagic, strType + " " + strMetamagic, KarmaExpenseType.AddMetamagic, objMetamagic.InternalId);
 
 			_objFunctions.CreateMetamagicTreeNode(objMetamagic, treMetamagic, cmsMetamagic);
 
@@ -4784,10 +4773,9 @@ namespace Chummer
 				TechProgram objProgram = _objFunctions.FindTechProgram(treComplexForms.SelectedNode.Tag.ToString(), _objCharacter.TechPrograms);
 
 				int intKarmaCost = KarmaCost.ComplexForm(_objOptions, objProgram);
-				if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objProgram.DisplayNameShort).Replace("{1}", (objProgram.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+				if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objProgram.DisplayNameShort).Replace("{1}", (objProgram.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString()))
+					|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseComplexForm") + " " + objProgram.DisplayNameShort + " " + objProgram.Rating + " -> " + (objProgram.Rating + 1).ToString(), KarmaExpenseType.ImproveComplexForm, objProgram.InternalId))
 					return;
-
-				KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseComplexForm") + " " + objProgram.DisplayNameShort + " " + objProgram.Rating + " -> " + (objProgram.Rating + 1).ToString(), KarmaExpenseType.ImproveComplexForm, objProgram.InternalId);
 
 				objProgram.Rating += 1;
 				treComplexForms.SelectedNode.Text = objProgram.DisplayName;
@@ -4814,10 +4802,9 @@ namespace Chummer
 				}
 
 				int intKarmaCost = KarmaCost.ComplexFormOption(_objOptions, objProgram);
-				if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objProgramOption.DisplayNameShort).Replace("{1}", (objProgramOption.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString())))
+				if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", objProgramOption.DisplayNameShort).Replace("{1}", (objProgramOption.Rating + 1).ToString()).Replace("{2}", intKarmaCost.ToString()))
+					|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseComplexFormOption") + " " + objProgramOption.DisplayNameShort + " " + objProgramOption.Rating + " -> " + (objProgramOption.Rating + 1).ToString(), KarmaExpenseType.ImproveComplexFormOption, objProgramOption.InternalId))
 					return;
-
-				KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseComplexFormOption") + " " + objProgramOption.DisplayNameShort + " " + objProgramOption.Rating + " -> " + (objProgramOption.Rating + 1).ToString(), KarmaExpenseType.ImproveComplexFormOption, objProgramOption.InternalId);
 
 				objProgramOption.Rating += 1;
 				treComplexForms.SelectedNode.Text = objProgramOption.DisplayName;
@@ -5026,15 +5013,13 @@ namespace Chummer
 
 			if (objQuality.Type == QualityType.Positive)
 			{
-				blnAddItem = CanAfford(intKarmaCost) && (frmPickQuality.FreeCost || ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())));
-				if (blnAddItem)
-					KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAddPositiveQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.AddQuality, objQuality.InternalId);
+				blnAddItem = CanAfford(intKarmaCost) && (frmPickQuality.FreeCost || ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseSpend").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
+					&& KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAddPositiveQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.AddQuality, objQuality.InternalId);
 			}
 			else
 			{
-				blnAddItem = MessageBox.Show(LanguageManager.Instance.GetString("Message_AddNegativeQuality"), LanguageManager.Instance.GetString("MessageTitle_AddNegativeQuality"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.No;
-				if (blnAddItem)
-					KarmaPurchase.Book(_objCharacter, 0, LanguageManager.Instance.GetString("String_ExpenseAddNegativeQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.AddQuality, objQuality.InternalId);
+				blnAddItem = MessageBox.Show(LanguageManager.Instance.GetString("Message_AddNegativeQuality"), LanguageManager.Instance.GetString("MessageTitle_AddNegativeQuality"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.No
+					&& KarmaPurchase.TryBook(_objCharacter, 0, LanguageManager.Instance.GetString("String_ExpenseAddNegativeQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.AddQuality, objQuality.InternalId);
 			}
 
 			if (blnAddItem)
@@ -5182,10 +5167,9 @@ namespace Chummer
 				if (!CanAfford(intKarmaCost))
 					return;
 
-				if (!blnMetatypeQuality && !ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseRemove").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
+				if ((!blnMetatypeQuality && !ConfirmKarmaExpense(LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseRemove").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", intKarmaCost.ToString())))
+					|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseRemoveNegativeQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.RemoveQuality, objQuality.Name, out ExpenseUndo objUndo))
 					return;
-
-				ExpenseUndo objUndo = KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseRemoveNegativeQuality") + " " + objQuality.DisplayNameShort, KarmaExpenseType.RemoveQuality, objQuality.Name);
 				objUndo.Extra = objQuality.Extra;
 
 				// Remove the Improvements that were created by the Quality.
@@ -5319,9 +5303,8 @@ namespace Chummer
 			bool blnPositive = objNewQuality.Type == QualityType.Positive;
 			if (blnPositive || intKarmaCost > 0)
 			{
-				blnAddItem = ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
-				if (blnAddItem)
-					KarmaPurchase.Book(_objCharacter, intKarmaCost, (blnPositive ? LanguageManager.Instance.GetString("String_ExpenseSwapPositiveQuality") : LanguageManager.Instance.GetString("String_ExpenseSwapNegativeQuality")).Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
+				blnAddItem = ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_QualitySwap").Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort))
+					&& KarmaPurchase.TryBook(_objCharacter, intKarmaCost, (blnPositive ? LanguageManager.Instance.GetString("String_ExpenseSwapPositiveQuality") : LanguageManager.Instance.GetString("String_ExpenseSwapNegativeQuality")).Replace("{0}", objQuality.DisplayNameShort).Replace("{1}", objNewQuality.DisplayNameShort));
 			}
 
 			if (blnAddItem)
@@ -5953,10 +5936,9 @@ namespace Chummer
 				return;
 
 			int intKarmaCost = frmPickNumber.SelectedValue;
-			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseQuickeningMetamagic").Replace("{0}", intKarmaCost.ToString()).Replace("{1}", treSpells.SelectedNode.Text)))
+			if (!ConfirmKarmaPrice(intKarmaCost, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseQuickeningMetamagic").Replace("{0}", intKarmaCost.ToString()).Replace("{1}", treSpells.SelectedNode.Text))
+				|| !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseQuickenMetamagic") + " " + treSpells.SelectedNode.Text, KarmaExpenseType.QuickeningMetamagic, ""))
 				return;
-
-			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseQuickenMetamagic") + " " + treSpells.SelectedNode.Text, KarmaExpenseType.QuickeningMetamagic, "");
 
 			UpdateCharacterInfo();
 
@@ -6495,7 +6477,11 @@ namespace Chummer
 			if (objOption.InternalId == Guid.Empty.ToString())
 				return;
 
-			KarmaPurchase.Book(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAddComplexFormOption") + " " + frmPickProgramOption.SelectedOption, KarmaExpenseType.AddComplexFormOption, objOption.InternalId);
+			if (!KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseAddComplexFormOption") + " " + frmPickProgramOption.SelectedOption, KarmaExpenseType.AddComplexFormOption, objOption.InternalId))
+			{
+				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.ComplexForm, objOption.InternalId);
+				return;
+			}
 
 			objProgram.Options.Add(objOption);
 			_objFunctions.CreateTechProgramOptionTreeNode(objOption, treComplexForms.SelectedNode, cmsComplexFormPlugin);
@@ -9030,10 +9016,10 @@ namespace Chummer
 				return false;
 			}
 
-			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseFocus").Replace("{0}", intPrice.ToString()).Replace("{1}", strName)))
+			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseFocus").Replace("{0}", intPrice.ToString()).Replace("{1}", strName))
+				|| !KarmaPurchase.TryBook(_objCharacter, intPrice, LanguageManager.Instance.GetString("String_ExpenseBound") + " " + strName, KarmaExpenseType.BindFocus, objFocusNode.Tag.ToString()))
 				return false;
 
-			KarmaPurchase.Book(_objCharacter, intPrice, LanguageManager.Instance.GetString("String_ExpenseBound") + " " + strName, KarmaExpenseType.BindFocus, objFocusNode.Tag.ToString());
 			UpdateCharacterInfo();
 			return true;
 		}
@@ -9070,10 +9056,9 @@ namespace Chummer
 			int intNext = new InitiationLimit(_objCharacter).Grade + 1;
 			int intPrice = KarmaCost.Grade(_objOptions, intNext, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
 			string strGrade = _objCharacter.MAGEnabled ? LanguageManager.Instance.GetString("String_InitiateGrade") : LanguageManager.Instance.GetString("String_SubmersionGrade");
-			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strGrade).Replace("{1}", intNext.ToString()).Replace("{2}", intPrice.ToString())))
+			if (!ConfirmKarmaPrice(intPrice, LanguageManager.Instance.GetString("Message_ConfirmKarmaExpense").Replace("{0}", strGrade).Replace("{1}", intNext.ToString()).Replace("{2}", intPrice.ToString()))
+				|| !KarmaPurchase.TryRaiseGrade(_objCharacter, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked))
 				return;
-
-			KarmaPurchase.RaiseGrade(_objCharacter, chkInitiationGroup.Checked, chkInitiationOrdeal.Checked);
 
 			ShowGradePrice();
 			UpdateInitiationGradeList();
@@ -9208,16 +9193,15 @@ namespace Chummer
 			{
 				int intPrice = blnJoin ? _objOptions.KarmaJoinGroup : _objOptions.KarmaLeaveGroup;
 				string strMessage = blnJoin ? LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseJoinGroup") : LanguageManager.Instance.GetString("Message_ConfirmKarmaExpenseLeaveGroup");
-				if (!ConfirmKarmaPrice(intPrice, strMessage.Replace("{0}", intPrice.ToString())))
+				string strReason = blnJoin ? LanguageManager.Instance.GetString("String_ExpenseJoinGroup") : LanguageManager.Instance.GetString("String_ExpenseLeaveGroup");
+				if (!ConfirmKarmaPrice(intPrice, strMessage.Replace("{0}", intPrice.ToString()))
+					|| !KarmaPurchase.TryBook(_objCharacter, intPrice, strReason, blnJoin ? KarmaExpenseType.JoinGroup : KarmaExpenseType.LeaveGroup, ""))
 				{
 					_blnSkipRefresh = true;
 					chkJoinGroup.Checked = !blnJoin;
 					_blnSkipRefresh = false;
 					return;
 				}
-
-				string strReason = blnJoin ? LanguageManager.Instance.GetString("String_ExpenseJoinGroup") : LanguageManager.Instance.GetString("String_ExpenseLeaveGroup");
-				KarmaPurchase.Book(_objCharacter, intPrice, strReason, blnJoin ? KarmaExpenseType.JoinGroup : KarmaExpenseType.LeaveGroup, "");
 			}
 
 			_objCharacter.GroupMember = blnJoin;
@@ -13278,11 +13262,15 @@ namespace Chummer
 
 		private bool CanAfford(int intPrice)
 		{
-			// Undoing an entry can leave less than no Karma: what is free stays free.
-			if (intPrice <= 0 || intPrice <= _objCharacter.Karma)
+			if (KarmaPurchase.CanAfford(_objCharacter, intPrice))
 				return true;
-			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			ShowNotEnoughKarma();
 			return false;
+		}
+
+		private void ShowNotEnoughKarma()
+		{
+			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>
