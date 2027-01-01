@@ -299,7 +299,9 @@ namespace Chummer
 			bool blnTranslated = GlobalOptions.Instance.Language != "en-us";
 			// A save from before a data fix keeps the empty range its weapon was bought with.
 			bool blnRangeMissing = _strRange == "" && _strType == "Ranged";
-			if (blnTranslated || blnRangeMissing)
+			// The same for a weapon whose ammunition was named later.
+			bool blnAmmoCategoryMissing = _strAmmoCategory == "";
+			if (blnTranslated || blnRangeMissing || blnAmmoCategoryMissing)
 			{
 				XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
 				XmlNode objWeaponNode = objXmlDocument.SelectSingleNode(
@@ -308,6 +310,8 @@ namespace Chummer
 				{
 					if (blnRangeMissing && objWeaponNode["range"] != null)
 						_strRange = objWeaponNode["range"].InnerText;
+					if (blnAmmoCategoryMissing && objWeaponNode["ammocategory"] != null)
+						_strAmmoCategory = objWeaponNode["ammocategory"].InnerText;
 					if (blnTranslated && objWeaponNode["translate"] != null)
 						_strAltName = objWeaponNode["translate"].InnerText;
 					if (blnTranslated && objWeaponNode["altpage"] != null)
@@ -691,7 +695,7 @@ namespace Chummer
 				if (GlobalOptions.Instance.Language != "en-us")
 				{
 					XmlDocument objXmlDocument = XmlManager.Instance.Load("weapons.xml");
-					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/categories/category[. = \"" + _strCategory + "\"]");
+					XmlNode objNode = objXmlDocument.SelectSingleNode("/chummer/categories/category[. = " + XPathLiteral.Of(AmmoCategory) + "]");
 					if (objNode != null)
 					{
 						if (objNode.Attributes["translate"] != null)

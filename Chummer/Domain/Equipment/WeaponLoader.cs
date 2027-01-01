@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Xml;
 
 namespace Chummer
 {
@@ -82,17 +83,46 @@ namespace Chummer
 			if (!objWeapon.RequireAmmo)
 				return new[] { _objExternalSource };
 
-			List<Gear> lstAmmo = Within(objVehicle).Where(objGear => objGear.Quantity > 0 && Fits(objGear, objWeapon)).ToList();
+			List<Gear> lstAmmo = Within(objVehicle).Where(objGear => IsThere(objGear) && Fits(objGear, objWeapon)).ToList();
 			if (objWeapon.CalculatedAmmo(true).ToLower().Contains("external"))
 				lstAmmo.Add(_objExternalSource);
 			return lstAmmo;
 		}
 
-		private static bool Fits(Gear objGear, Weapon objWeapon)
+		// The rounds in a used up clip stay, as they count for each clip.
+		private static bool IsThere(Gear objAmmo)
 		{
-			return objGear.Category == "Ammunition" && IsMadeFor(objGear, objWeapon.AmmoCategory);
+			return objAmmo.Quantity > 0 && (objAmmo.Parent == null || objAmmo.Parent.Quantity > 0);
 		}
 
+		private static bool Fits(Gear objGear, Weapon objWeapon)
+		{
+			if (objGear.Category != "Ammunition" || !TakesFrom(objGear.Parent, objWeapon))
+				return false;
+			XmlNode objWeapons = EntryOf(objGear)?["ammofor"];
+			return objWeapons != null && objWeapons.HasChildNodes
+				? Names(objWeapons, "category", objWeapon.AmmoCategory) || Names(objWeapons, "weapon", objWeapon.Name)
+				: IsMadeFor(objGear, objWeapon.AmmoCategory);
+		}
+
+		private static XmlNode EntryOf(Gear objGear)
+		{
+			return CatalogLookup.Find("gear.xml", "gears/gear", objGear.Name, objGear.Category);
+		}
+
+		private static bool Names(XmlNode objWeapons, string strTag, string strName)
+		{
+			return objWeapons.SelectNodes(strTag).Cast<XmlNode>().Any(objEntry => objEntry.InnerText == strName);
+		}
+
+		// A drum holds a belt, a clip fits every Weapon.
+		private static bool TakesFrom(Gear objHolder, Weapon objWeapon)
+		{
+			string strFeed = objHolder == null ? "" : EntryOf(objHolder)?["ammocontainer"]?.GetAttribute("feed") ?? "";
+			return strFeed == "" || AmmoOption.AllIn(objWeapon.CalculatedAmmo(true)).Any(objOption => objOption.Feed == strFeed);
+		}
+
+		// By name: custom content can lack the field.
 		private static bool IsMadeFor(Gear objAmmo, string strCategory)
 		{
 			switch (strCategory)
@@ -125,38 +155,67 @@ namespace Chummer
 			List<Gear> lstChanged = new List<Gear>();
 			Gear objLeftOver = null;
 			Gear objLoaded = Within(objVehicle).FirstOrDefault(objGear => objGear.InternalId == objWeapon.AmmoLoaded);
-			if (objLoaded != null && objWeapon.AmmoRemaining > 0)
+			int intLeft = objLoaded == null ? 0 : LeftOf(objLoaded, objWeapon, objVehicle);
+			if (intLeft > 0)
 			{
 				// The quantity in a clip counts for each clip, so the rounds cannot go back into it.
 				if (IsInClip(objLoaded))
 				{
 					objLeftOver = objLoaded.Copy();
-					objLeftOver.Quantity = objWeapon.AmmoRemaining;
+					objLeftOver.Quantity = intLeft;
 					_objCharacter.Gear.Add(objLeftOver);
 				}
 				else
 				{
-					objLoaded.Quantity += objWeapon.AmmoRemaining;
+					objLoaded.Quantity += intLeft;
 					lstChanged.Add(objLoaded);
 				}
 			}
 
+			Gear objStack = null;
+			if (IsInClip(objAmmo) && objAmmo.Quantity > intRounds && objAmmo.Parent.Quantity > 1)
+			{
+				// Only one clip of the stack loses rounds.
+				objStack = objAmmo.Parent;
+				Gear objOpened = EquipmentMover.SplitWithin(_objCharacter.Gear, objStack, 1);
+				objAmmo = objOpened.Children[objStack.Children.IndexOf(objAmmo)];
+				lstChanged.Add(objStack);
+			}
+
 			objWeapon.AmmoRemaining = objAmmo == _objExternalSource ? intRounds : Take(objAmmo, intRounds, lstChanged);
 			objWeapon.AmmoLoaded = objAmmo.InternalId;
-			return new WeaponReload(lstChanged, objLeftOver);
+			return new WeaponReload(lstChanged, objLeftOver, objStack, objStack == null ? null : objAmmo.Parent);
+		}
+
+		// A tank that has been used cannot be put back.
+		private static int LeftOf(Gear objLoaded, Weapon objWeapon, Vehicle objVehicle)
+		{
+			if (!IsTank(objLoaded))
+				return objWeapon.AmmoRemaining;
+			return SizesFor(objWeapon, objVehicle).Contains(objWeapon.AmmoRemaining) ? 1 : 0;
+		}
+
+		// One tank fills the Weapon.
+		private static bool IsTank(Gear objAmmo)
+		{
+			return EntryOf(objAmmo)?["ammotank"] != null;
 		}
 
 		private static int Take(Gear objAmmo, int intRounds, ICollection<Gear> lstChanged)
 		{
-			// A full clip is used up as a whole.
-			if (objAmmo.Quantity == intRounds && IsInClip(objAmmo))
+			if (IsTank(objAmmo))
 			{
-				if (objAmmo.Parent.Quantity > 0)
-				{
-					objAmmo.Parent.Quantity--;
-					lstChanged.Add(objAmmo.Parent);
-				}
+				objAmmo.Quantity--;
+				lstChanged.Add(objAmmo);
 				return intRounds;
+			}
+
+			// A clip without more rounds than that is used up as a whole.
+			if (objAmmo.Quantity <= intRounds && IsInClip(objAmmo))
+			{
+				objAmmo.Parent.Quantity--;
+				lstChanged.Add(objAmmo.Parent);
+				return objAmmo.Quantity;
 			}
 
 			int intTaken = Math.Min(objAmmo.Quantity, intRounds);
@@ -167,7 +226,8 @@ namespace Chummer
 
 		private static bool IsInClip(Gear objAmmo)
 		{
-			return objAmmo.Parent != null && objAmmo.Parent.Name.StartsWith("Spare Clip");
+			return objAmmo.Parent != null
+				&& (objAmmo.Parent.Name.StartsWith("Spare Clip") || EntryOf(objAmmo.Parent)?["ammocontainer"] != null);
 		}
 	}
 }

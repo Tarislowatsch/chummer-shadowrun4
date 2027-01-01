@@ -8108,6 +8108,7 @@
 			<mode>Special</mode>
 			<rc>0</rc>
 			<ammo>20</ammo>
+			<ammocategory>Missile Launchers</ammocategory>
 			<conceal>10</conceal>
 			<avail>25F</avail>
 			<cost>20000</cost>
@@ -9078,6 +9079,7 @@
 			<mode>SA/BF/FA</mode>
 			<rc>0</rc>
 			<ammo>6</ammo>
+			<ammocategory>Missile Launchers</ammocategory>
 			<conceal>10</conceal>
 			<avail>34F</avail>
 			<cost>21000</cost>
@@ -9096,6 +9098,7 @@
 			<mode>SA/FA</mode>
 			<rc>0</rc>
 			<ammo>100</ammo>
+			<ammocategory>Grenade Launchers</ammocategory>
 			<conceal>10</conceal>
 			<avail>24F</avail>
 			<cost>9000</cost>
@@ -14880,6 +14883,7 @@
 			<mode>SS</mode>
 			<rc>0</rc>
 			<ammo>6(b)</ammo>
+			<ammocategory>Missile Launchers</ammocategory>
 			<conceal>10</conceal>
 			<avail>15F</avail>
 			<cost>15000</cost>

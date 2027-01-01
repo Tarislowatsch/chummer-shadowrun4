@@ -36,9 +36,9 @@ namespace Chummer.Tests.Consumption.Fields
 		public static readonly IReadOnlyList<Rule> Rules = new[]
 		{
 			Flag("armor.xml", "formfitting", "Form-Fitting", "armor"),
-			new Rule("gear.xml", "ammofor", @"""Ammunition""\s*&&|\bAmmoCategory\s*[!=]="
+			new Rule("gear.xml", "ammofor", @"""Ammunition""\s*&&|objGear\.Category != ""Ammunition""|\bAmmoCategory\s*[!=]="
 				+ @"|StartsWith\(""(?:Minigrenade|Missile|Rocket|Mortar Round):""|\.Extra == strCategory\b", AmmoFor),
-			Flag("gear.xml", "ammocontainer", "Spare Clip", "gear"),
+			new Rule("gear.xml", "ammocontainer", @"StartsWith\(""Spare Clip", ContainerFor),
 			Flag("weapons.xml", "smartlink", "Smartgun System", "accessory", "mod"),
 		};
 
@@ -63,24 +63,41 @@ namespace Chummer.Tests.Consumption.Fields
 			if (NameOf(entry).StartsWith("Ammo:", StringComparison.Ordinal))
 				return "<ammofor select=\"weaponcategory\" />";
 
-			string category = LauncherFor(NameOf(entry));
-			return category == null ? null : "<ammofor><category>" + category + "</category></ammofor>";
+			string weapons = WeaponsFor(NameOf(entry));
+			return weapons == null ? null : "<ammofor>" + weapons + "</ammofor>";
 		}
 
-		private static string LauncherFor(string name)
+		private static string WeaponsFor(string name)
 		{
 			switch (name.Split(':')[0])
 			{
 				case "Minigrenade":
-					return "Grenade Launchers";
+					return "<category>Grenade Launchers</category>";
 				case "Missile":
 				case "Rocket":
-					return "Missile Launchers";
+					return "<category>Missile Launchers</category>";
 				case "Mortar Round":
-					return "Mortar Launchers";
+					return "<category>Mortar Launchers</category>";
+				case "Flamethrower Tank":
+					return "<category>Flamethrowers</category>";
+				case "Gyrojet Rocket":
+					return "<weapon>FN-AAL Gyrojet Pistol</weapon>";
+				case "Howitzer Round":
+					return "<weapon>Howitzer</weapon>";
+				case "Vehicle Heavy Mortar Round":
+					return "<weapon>Heavy Mortar</weapon>";
 				default:
 					return null;
 			}
+		}
+
+		private static string ContainerFor(XmlElement entry)
+		{
+			if (entry.Name != "gear")
+				return null;
+			if (NameOf(entry) == "Ammo Drum/Box")
+				return "<ammocontainer feed=\"belt\" />";
+			return NameOf(entry).StartsWith("Spare Clip", StringComparison.Ordinal) ? "<ammocontainer />" : null;
 		}
 
 		private static string NameOf(XmlElement entry)

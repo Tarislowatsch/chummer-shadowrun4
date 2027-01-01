@@ -32,10 +32,10 @@ namespace Chummer.Tests.Consumption.Fields
 		}
 
 		[Theory]
-		[InlineData("gear.xml", "ammofor", true)]
-		[InlineData("custom content/Another Rainy Night/custom_another_rainy_night_gear.xml", "ammofor", true)]
-		[InlineData("gear.xml", "bodymin", false)]
-		[InlineData("vehicles.xml", "ammofor", false)]
+		[InlineData("armor.xml", "formfitting", true)]
+		[InlineData("custom content/Dumpshock Datahaven Issue 1/custom_datahaven1_armor.xml", "formfitting", true)]
+		[InlineData("armor.xml", "bodymin", false)]
+		[InlineData("vehicles.xml", "formfitting", false)]
 		public void AFieldIsExternalInItsFileAndThePacksOfThatFile(string file, string name, bool external)
 		{
 			Assert.Equal(external, FieldReaders.IsForExternalTools(new FieldReaders.ElementName(file, name, name, 1)));

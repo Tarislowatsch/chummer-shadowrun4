@@ -214,6 +214,13 @@ Unreleased
 - an underbarrel weapon with a single shot keeps it when it is added to a weapon; it had no rounds, as half of them were cut off
 - in career mode, a weapon with "Additional Clip" loads the right number of rounds from a belt or several barrels; it crashed
 - in the printed data, several barrels with "Additional Clip" have their number of rounds
+- the Esprit RMM-6, the Fleche Hail Barrage Rocket Launcher and the Launcher (2050) can be loaded with missiles and rockets, the FA XM-407 with minigrenades, in an existing character as well; no ammunition was offered for them
+- in another language, the message that there is no ammunition names the kind the weapon takes, such as missile launchers for the Esprit RMM-6; it named the category of the weapon
+- gyrojet rockets can be loaded into the FN-AAL Gyrojet Pistol, howitzer rounds into the Howitzer and vehicle heavy mortar rounds into the Heavy Mortar; they fit no weapon
+- a Flamethrower Tank can be loaded into a flamethrower and fills it; it fit no weapon
+- ammunition in an Ammo Drum/Box is offered only to a weapon with a belt, and a full one is used up as a whole, as a spare clip
+- in career mode, a weapon is no longer loaded from a spare clip whose quantity is 0; it could be loaded without end
+- in career mode, loading a part of a spare clip or an Ammo Drum/Box, or all of one that holds too few rounds, takes the rounds out of one of them; it took them out of every one in the stack
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

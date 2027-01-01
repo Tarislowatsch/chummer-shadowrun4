@@ -30,7 +30,10 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{ "mounted | back to the same", "4 of rounds, 20 rounds -> 10 of rounds, 14 rounds" },
 			{ "mounted | cancelled", "4 of rounds, 20 rounds -> offers rounds x20 | 10, 15; 4 of rounds; clean" },
-			{ "mounted | emptied from a clip", "0 of rounds, 3 Spare Clip [20 rounds], 20 other -> 10 of other, 10 other" },
+			{
+				"mounted | emptied from a clip",
+				"0 of rounds, 3 Spare Clip [20 rounds], 20 other -> 10 of other, 10 other"
+			},
 			{
 				"mounted | external source as well",
 				"0, 20 rounds -> offers rounds x20, External Source x1 | 10, 100; 100 of unknown"
@@ -59,9 +62,15 @@ namespace Chummer.GoldenMaster.Tests
 				+ "remaining!, 1x You do not have any mounted in a clip, fewer Ammunition remaining!, 1x You do not "
 				+ "have any mounted in a clip, none of them left Ammunition remaining!, 1x You do not have any mounted "
 				+ "in a clip on the shelf Ammunition remaining!, 1x You do not have any mounted in a box in a pack "
-				+ "Ammunition remaining!, 1x You do not have any mounted used up Ammunition remaining!, 1x You do not "
-				+ "have any mounted for another weapon Ammunition remaining!, 1x You do not have any mounted no "
-				+ "ammunition Ammunition remaining!"
+				+ "Ammunition remaining!, 1x You do not have any mounted in a drum, for a belt Ammunition remaining!, "
+				+ "1x You do not have any mounted in a drum, for a clip or a belt Ammunition remaining!, 1x You do not "
+				+ "have any mounted in a drum, for a clip Ammunition remaining!, 1x You do not have any mounted in a "
+				+ "drum, more than needed Ammunition remaining!, 1x You do not have any mounted in a drum, fewer "
+				+ "Ammunition remaining!, 1x You do not have any mounted in the last drum, more than needed Ammunition "
+				+ "remaining!, 1x You do not have any mounted in a drum, none of them left Ammunition remaining!, 1x "
+				+ "You do not have any mounted in a clip on the shelf, more than needed Ammunition remaining!, 1x You "
+				+ "do not have any mounted used up Ammunition remaining!, 1x You do not have any mounted for another "
+				+ "weapon Ammunition remaining!, 1x You do not have any mounted no ammunition Ammunition remaining!"
 			},
 			{ "mounted | needs no ammunition", "0, 20 rounds -> offers External Source x1 | 10, 15; 10 of unknown" },
 			{ "mounted | no ammunition", "0, 9 rounds, 1 pack [9 rounds] -> 0; clean" },
@@ -122,12 +131,12 @@ namespace Chummer.GoldenMaster.Tests
 				"carried | in a clip, as many as needed",
 				"0, 3 Spare Clip [10 rounds] -> 10 of rounds, 2 Spare Clip [10 rounds]"
 			},
-			{ "carried | in a clip, fewer", "0, 3 Spare Clip [4 rounds] -> 4 of rounds, 3 Spare Clip [0 rounds]" },
+			{ "carried | in a clip, fewer", "0, 3 Spare Clip [4 rounds] -> 4 of rounds, 2 Spare Clip [4 rounds]" },
 			{
 				"carried | in a clip, more than needed",
-				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 3 Spare Clip [20 rounds]"
+				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 2 Spare Clip [30 rounds], 1 Spare Clip [20 rounds]"
 			},
-			{ "carried | in a clip, none of them left", "0, 0 Spare Clip [10 rounds] -> 10 of rounds" },
+			{ "carried | in a clip, none of them left", "0, 0 Spare Clip [10 rounds] -> 0; clean" },
 			{ "carried | in a pack, as many as needed", "0, 1 pack [10 rounds] -> 10 of rounds, 1 pack [0 rounds]" },
 			{ "carried | in a pack, fewer", "0, 1 pack [4 rounds] -> 4 of rounds, 1 pack [0 rounds]" },
 			{ "carried | in a pack, more than needed", "0, 1 pack [30 rounds] -> 10 of rounds, 1 pack [20 rounds]" },
@@ -137,9 +146,12 @@ namespace Chummer.GoldenMaster.Tests
 			{ "carried | loose, on the shelf", "0, 30 rounds -> 10 of rounds, 20 rounds" },
 			{
 				"carried | messages",
-				"1x You do not have any carried in a box in a pack Ammunition remaining!, 1x You do not have any "
-				+ "carried used up Ammunition remaining!, 1x You do not have any carried for another weapon Ammunition "
-				+ "remaining!, 1x You do not have any carried no ammunition Ammunition remaining!"
+				"1x You do not have any carried in a clip, none of them left Ammunition remaining!, 1x You do not "
+				+ "have any carried in a box in a pack Ammunition remaining!, 1x You do not have any carried in a "
+				+ "drum, for a clip Ammunition remaining!, 1x You do not have any carried in a drum, none of them left "
+				+ "Ammunition remaining!, 1x You do not have any carried used up Ammunition remaining!, 1x You do not "
+				+ "have any carried for another weapon Ammunition remaining!, 1x You do not have any carried no "
+				+ "ammunition Ammunition remaining!"
 			},
 			{ "carried | needs no ammunition", "0, 20 rounds -> offers External Source x1 | 10, 15; 10 of unknown" },
 			{ "carried | no ammunition", "0, 9 rounds, 1 pack [9 rounds] -> 0; clean" },
@@ -167,6 +179,62 @@ namespace Chummer.GoldenMaster.Tests
 				"carried | Mortar Launchers",
 				"offers Mortar Round: Gas x5 (pack), Mortar Round: Gas x8 | 2; 2 of Mortar Round: Gas, 1 pack [5 "
 				+ "Minigrenade: Gas, 5 Missile: Gas, 5 Rocket: Gas, 3 Mortar Round: Gas, 5 Ammo: Gas]"
+			},
+			{ "mounted | a tank", "0, 2 Flamethrower Tank -> 10 of Flamethrower Tank, 1 Flamethrower Tank" },
+			{
+				"mounted | a tank for a full one",
+				"10 of Flamethrower Tank, 2 Flamethrower Tank -> 10 of Flamethrower Tank"
+			},
+			{
+				"mounted | a tank for a part of one",
+				"4 of Flamethrower Tank, 2 Flamethrower Tank -> 10 of Flamethrower Tank, 1 Flamethrower Tank"
+			},
+			{ "mounted | in a drum, for a belt", "0, 3 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{ "mounted | in a drum, for a clip", "0, 3 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{ "mounted | in a drum, for a clip or a belt", "0, 3 Ammo Drum/Box [250 rounds] -> 0; clean" },
+			{ "carried | a tank", "0, 2 Flamethrower Tank -> 10 of Flamethrower Tank, 1 Flamethrower Tank" },
+			{
+				"carried | a tank for a full one",
+				"10 of Flamethrower Tank, 2 Flamethrower Tank -> 10 of Flamethrower Tank"
+			},
+			{
+				"carried | a tank for a part of one",
+				"4 of Flamethrower Tank, 2 Flamethrower Tank -> 10 of Flamethrower Tank, 1 Flamethrower Tank"
+			},
+			{
+				"carried | in a drum, for a belt",
+				"0, 3 Ammo Drum/Box [100 rounds] -> 100 of rounds, 2 Ammo Drum/Box [100 rounds]"
+			},
+			{ "carried | in a drum, for a clip", "0, 3 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{
+				"carried | in a drum, for a clip or a belt",
+				"0, 3 Ammo Drum/Box [250 rounds] -> offers rounds x250 (Ammo Drum/Box) | 10, 250; 250 of rounds, 2 "
+				+ "Ammo Drum/Box [250 rounds]"
+			},
+			{ "mounted | loose, as in the data", "0, 30 Ammo: Arrow -> 10 of Ammo: Arrow, 20 Ammo: Arrow" },
+			{ "carried | loose, as in the data", "0, 30 Ammo: Arrow -> 10 of Ammo: Arrow, 20 Ammo: Arrow" },
+			{ "mounted | in a clip on the shelf, more than needed", "0, 3 Spare Clip [30 rounds] -> 0; clean" },
+			{ "mounted | in a drum, fewer", "0, 3 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{ "mounted | in a drum, more than needed", "0, 3 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{ "mounted | in a drum, none of them left", "0, 0 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{ "mounted | in the last drum, more than needed", "0, 1 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{
+				"carried | in a clip on the shelf, more than needed",
+				"0, 3 Spare Clip [30 rounds] -> 10 of rounds, 2 Spare Clip [30 rounds], 1 Spare Clip [20 rounds]"
+			},
+			{
+				"carried | in a drum, fewer",
+				"0, 3 Ammo Drum/Box [100 rounds] -> 100 of rounds, 2 Ammo Drum/Box [100 rounds]"
+			},
+			{
+				"carried | in a drum, more than needed",
+				"0, 3 Ammo Drum/Box [100 rounds] -> 50 of rounds, 2 Ammo Drum/Box [100 rounds], 1 Ammo Drum/Box [50 "
+				+ "rounds]"
+			},
+			{ "carried | in a drum, none of them left", "0, 0 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{
+				"carried | in the last drum, more than needed",
+				"0, 1 Ammo Drum/Box [100 rounds] -> 50 of rounds, 1 Ammo Drum/Box [50 rounds]"
 			},
 		};
 
@@ -201,6 +269,21 @@ namespace Chummer.GoldenMaster.Tests
 				rounds.Category = "Ammunition";
 				rounds.Extra = Weapon.Category;
 				return rounds;
+			}
+
+			internal Gear Drums(int quantity = 3)
+			{
+				Gear drums = Item("Ammo Drum/Box", quantity);
+				drums.Category = "Ammunition";
+				return drums;
+			}
+
+			internal Gear Tanks(int quantity)
+			{
+				Weapon.Category = "Flamethrowers";
+				Gear tanks = Rounds(quantity, null, "Flamethrower Tank");
+				tanks.Extra = "";
+				return tanks;
 			}
 
 			internal Gear Item(string called, int quantity, Gear holder = null)
@@ -277,7 +360,8 @@ namespace Chummer.GoldenMaster.Tests
 
 			private Gear[] Added()
 			{
-				return before == null ? new Gear[0] : Everything().Where(gear => !before.Contains(gear.InternalId) && gear.Extra == Weapon.Category).ToArray();
+				return before == null ? new Gear[0] : rack.GearFor(place)
+					.Where(gear => !before.Contains(gear.InternalId) && gear.Children.Prepend(gear).Any(part => part.Extra == Weapon.Category)).ToArray();
 			}
 
 			private static string Describe(Gear gear)
@@ -289,9 +373,11 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				foreach (Gear gear in own.Concat(Added()))
 				{
-					string text = KarmaUndoTests.Node(form, WeaponRack.InVehicle(place) ? "treVehicles" : "treGear", gear.InternalId).Text;
-					if (text != gear.DisplayName)
-						yield return text + " instead of " + gear.DisplayName;
+					TreeNode node = KarmaUndoTests.Node(form, WeaponRack.InVehicle(place) ? "treVehicles" : "treGear", gear.InternalId);
+					if (node.Text != gear.DisplayName)
+						yield return node.Text + " instead of " + gear.DisplayName;
+					if (gear.Location != "" && node.Parent.Text != gear.Location)
+						yield return gear.DisplayName + " in " + node.Parent.Text;
 				}
 				string shown = WeaponRack.Shown(form, place);
 				if (shown != Weapon.AmmoRemaining.ToString())
@@ -310,6 +396,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "loose, more than needed", With("10(c)", 0, own => own.Rounds(30)) },
 			{ "loose, as many as needed", With("10(c)", 0, own => own.Rounds(10)) },
 			{ "loose, fewer", With("10(c)", 0, own => own.Rounds(4)) },
+			{ "loose, as in the data", With("10(c)", 0, own => own.Rounds(30, null, "Ammo: Arrow")) },
 			{ "loose, on the shelf", With("10(c)", 0, own => own.OnTheShelf(own.Rounds(30))) },
 			{ "in a pack, more than needed", With("10(c)", 0, own => own.Rounds(30, own.Item("pack", 1))) },
 			{ "in a pack, as many as needed", With("10(c)", 0, own => own.Rounds(10, own.Item("pack", 1))) },
@@ -320,6 +407,17 @@ namespace Chummer.GoldenMaster.Tests
 			{ "in a clip, none of them left", With("10(c)", 0, own => own.Rounds(10, own.Item("Spare Clip", 0))) },
 			{ "in a clip on the shelf", With("10(c)", 0, own => own.Rounds(10, own.OnTheShelf(own.Item("Spare Clip", 3)))) },
 			{ "in a box in a pack", With("10(c)", 0, own => own.Rounds(30, own.Item("box", 1, own.Item("pack", 1)))) },
+			{ "in a drum, for a belt", With("100(belt)", 0, own => own.Rounds(100, own.Drums())) },
+			{ "in a drum, for a clip or a belt", With("10(c) or belt", 1, own => own.Rounds(250, own.Drums())) },
+			{ "in a drum, for a clip", With("10(c)", 0, own => own.Rounds(100, own.Drums())) },
+			{ "in a drum, more than needed", With("50(belt)", 0, own => own.Rounds(100, own.Drums())) },
+			{ "in a drum, fewer", With("belt", 0, own => own.Rounds(100, own.Drums())) },
+			{ "in the last drum, more than needed", With("50(belt)", 0, own => own.Rounds(100, own.Drums(1))) },
+			{ "in a drum, none of them left", With("100(belt)", 0, own => own.Rounds(100, own.Drums(0))) },
+			{ "in a clip on the shelf, more than needed", With("10(c)", 0, own => own.Rounds(30, own.OnTheShelf(own.Item("Spare Clip", 3)))) },
+			{ "a tank", With("10", 0, own => own.Tanks(2)) },
+			{ "a tank for a full one", With("10", 0, own => own.Load(10, own.Tanks(2))) },
+			{ "a tank for a part of one", With("10", 0, own => own.Load(4, own.Tanks(2))) },
 			{ "used up", With("10(c)", 0, own => { own.Rounds(0); own.Rounds(0, own.Item("pack", 1)); }) },
 			{ "for another weapon", With("10(c)", 0, own => { own.Rounds(9).Extra = "other"; own.Rounds(9, own.Item("pack", 1)).Extra = "other"; }) },
 			{ "no ammunition", With("10(c)", 0, own => { own.Rounds(9).Category = "Tools"; own.Rounds(9, own.Item("pack", 1)).Category = "Tools"; }) },
@@ -361,17 +459,22 @@ namespace Chummer.GoldenMaster.Tests
 			return name.EndsWith("Launchers");
 		}
 
+		// The ammunition of one of these would show in the case of another.
+		private static bool IsAlone(string name)
+		{
+			return IsLauncher(name) || name.StartsWith("a tank");
+		}
+
 		[Theory]
 		[InlineData(WeaponRack.Carried, false)]
 		[InlineData(WeaponRack.Mounted, false)]
 		[InlineData(WeaponRack.Carried, true)]
 		[InlineData(WeaponRack.Mounted, true)]
-		public void WhereTheRoundsGo(string place, bool launchers)
+		public void WhereTheRoundsGo(string place, bool alone)
 		{
 			Dictionary<string, string> actual = new Dictionary<string, string>();
-			// The ammunition of one launcher would show in the case of another.
-			foreach (string[] names in launchers ? Cases.Keys.Where(IsLauncher).Select(name => new[] { name }).ToArray()
-				: new[] { Cases.Keys.Where(name => !IsLauncher(name)).ToArray() })
+			foreach (string[] names in alone ? Cases.Keys.Where(IsAlone).Select(name => new[] { name }).ToArray()
+				: new[] { Cases.Keys.Where(name => !IsAlone(name)).ToArray() })
 			{
 				string messages = Run(new[] { place }, names, name => Cases[name], actual);
 				if (messages != "")
@@ -379,7 +482,7 @@ namespace Chummer.GoldenMaster.Tests
 			}
 
 			PinnedLines.AssertEqual("reloading", Pinned.Where(pair => pair.Key.StartsWith(place + " | ")
-				&& IsLauncher(pair.Key) == launchers).ToDictionary(pair => pair.Key, pair => pair.Value), actual);
+				&& IsAlone(pair.Key.Substring(place.Length + 3)) == alone).ToDictionary(pair => pair.Key, pair => pair.Value), actual);
 		}
 
 		private static string Run(string[] places, string[] names, Func<string, Tuple<string, int, Action<Case>>> setup,
@@ -460,6 +563,38 @@ namespace Chummer.GoldenMaster.Tests
 			{ "belt", "carried, underbarrel, mounted, mounted underbarrel, built in: 250 of unknown" },
 			{ "external source", "carried, underbarrel, mounted, mounted underbarrel, built in: 100 of unknown" },
 		};
+
+		// Clips and drums count their rounds for each piece of the stack.
+		[Theory]
+		[InlineData("Ammo Drum/Box", 3, "100(belt)", "100, 100, 100")]
+		[InlineData("Ammo Drum/Box", 3, "belt", "100, 100, 100")]
+		[InlineData("Ammo Drum/Box", 2, "50(belt)", "50, 50, 50, 50")]
+		[InlineData("Ammo Drum/Box", 1, "60(belt)", "60, 40")]
+		[InlineData("Spare Clip", 2, "60(c)", "60, 40, 60, 40")]
+		[InlineData("Spare Clip", 0, "100(c)", "")]
+		public void AStackIsLoadedUntilItsRoundsAreGone(string holder, int quantity, string ammo, string expected)
+		{
+			Character character = new Character();
+			WeaponLoader loader = new WeaponLoader(character);
+			Gear stack = ProbeObjects.AddPlainGear(character, holder, quantity, character.Gear);
+			stack.Category = "Ammunition";
+			Gear rounds = ProbeObjects.AddPlainGear(character, "rounds", 100, stack.Children);
+			rounds.Parent = stack;
+			rounds.Category = "Ammunition";
+			rounds.Extra = "belts";
+			Weapon weapon = ProbeObjects.PlainWeapon(character, "gun", "belts", ammo);
+			weapon.RequireAmmo = true;
+
+			List<int> loaded = new List<int>();
+			for (IReadOnlyList<Gear> offered = loader.AmmunitionFor(weapon, null); offered.Count > 0 && loaded.Count < 9; offered = loader.AmmunitionFor(weapon, null))
+			{
+				loader.Load(weapon, null, offered.Last(), WeaponLoader.SizesFor(weapon, null).First());
+				loaded.Add(weapon.AmmoRemaining);
+				weapon.AmmoRemaining = 0;
+			}
+
+			Assert.Equal(expected, string.Join(", ", loaded));
+		}
 
 		// The weapon shows its ammunition in the language of the program.
 		[Fact]

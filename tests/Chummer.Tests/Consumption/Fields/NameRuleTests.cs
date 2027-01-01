@@ -26,10 +26,15 @@ namespace Chummer.Tests.Consumption.Fields
 			{
 				{ "armor.xml <formfitting />", 6 },
 				{ "gear.xml <ammocontainer />", 2 },
+				{ "gear.xml <ammocontainer feed=\"belt\" />", 1 },
 				{ "gear.xml <ammofor select=\"weaponcategory\" />", 45 },
+				{ "gear.xml <ammofor><category>Flamethrowers</category></ammofor>", 1 },
 				{ "gear.xml <ammofor><category>Grenade Launchers</category></ammofor>", 21 },
 				{ "gear.xml <ammofor><category>Missile Launchers</category></ammofor>", 51 },
 				{ "gear.xml <ammofor><category>Mortar Launchers</category></ammofor>", 17 },
+				{ "gear.xml <ammofor><weapon>FN-AAL Gyrojet Pistol</weapon></ammofor>", 5 },
+				{ "gear.xml <ammofor><weapon>Heavy Mortar</weapon></ammofor>", 17 },
+				{ "gear.xml <ammofor><weapon>Howitzer</weapon></ammofor>", 17 },
 				{ "weapons.xml <smartlink />", 4 },
 			};
 
@@ -46,26 +51,28 @@ namespace Chummer.Tests.Consumption.Fields
 					.ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal));
 		}
 
-		[Fact]
-		public void EveryAmmunitionNamesADeclaredWeaponCategory()
+		[Theory]
+		[InlineData("category", "/chummer/categories/category")]
+		[InlineData("weapon", "/chummer/weapons/weapon/name")]
+		public void EveryAmmunitionNamesWeaponsOfTheData(string tag, string path)
 		{
 			string[] declared = Xml.Load(DataPaths.FilesWithPacks("weapons.xml").First())
-				.SelectNodes("/chummer/categories/category").Cast<XmlNode>()
-				.Select(category => category.InnerText).ToArray();
+				.SelectNodes(path).Cast<XmlNode>()
+				.Select(entry => entry.InnerText).ToArray();
 
-			FailureReport.AssertNone("These categories are not in weapons.xml",
+			FailureReport.AssertNone("These entries are not in weapons.xml",
 				DataPaths.FilesWithPacks("gear.xml")
-					.SelectMany(path => Xml.Load(path).SelectNodes("//ammofor/category").Cast<XmlNode>())
-					.Select(category => category.InnerText).Distinct().Except(declared).ToArray());
+					.SelectMany(file => Xml.Load(file).SelectNodes("//ammofor/" + tag).Cast<XmlNode>())
+					.Select(entry => entry.InnerText).Distinct().Except(declared).ToArray());
 		}
 
 		// - a changed line can change the rule: compare it with NameRules, then update the hash
 		private static readonly IReadOnlyDictionary<string, string> PinnedCodeSites =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				{ "ammocontainer | WeaponLoader.IsInClip", "1 42BD0B44AC5919F6" },
+				{ "ammocontainer | WeaponLoader.IsInClip", "1 35CF4CB65E5150F5" },
 				{ "ammofor | Gear.Create", "1 B5127EBEE636303E" },
-				{ "ammofor | WeaponLoader.Fits", "1 666A76F143815B3C" },
+				{ "ammofor | WeaponLoader.Fits", "1 CE11F18C01938083" },
 				{ "ammofor | WeaponLoader.IsMadeFor", "4 CE67FC4E5A3DF349" },
 				{ "formfitting | Character.BallisticArmorEncumbrance", "1 AA13263AFE84AF07" },
 				{ "formfitting | Character.ImpactArmorEncumbrance", "1 AA13263AFE84AF07" },
