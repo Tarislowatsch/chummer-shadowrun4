@@ -84,6 +84,8 @@ namespace Chummer
 				objProgram.Rating = 0;
 				if (objXmlComplexForm.Attributes["rating"] != null)
 					objProgram.Rating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["rating"].InnerText, intForce, 0));
+				if (objProgram.MaxRating > 0)
+					objProgram.Rating = Math.Min(objProgram.Rating, objProgram.MaxRating);
 				objCharacter.TechPrograms.Add(objProgram);
 
 				// Add the Program Option if applicable.

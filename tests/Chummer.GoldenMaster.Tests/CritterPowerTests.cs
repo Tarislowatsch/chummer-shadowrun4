@@ -59,7 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 				+ "<complexform option=\"Limitation\">Knowsoft</complexform></complexforms>",
 				(added, owner) => TechProgram.AddGranted(added, owner, 6));
 
-			Assert.Equal(new[] { "6 Music, 3 Weekends", "0 , 0 " }, character.TechPrograms.Select(program =>
+			Assert.Equal(new[] { "5 Music, 3 Weekends", "0 , 0 " }, character.TechPrograms.Select(program =>
 				program.Rating + " " + program.Extra + ", " + program.Options.Single().Rating + " " + program.Options.Single().Extra));
 			AssertOwnIds(character.TechPrograms.SelectMany(program =>
 				new[] { program.InternalId, program.Options.Single().InternalId }));
@@ -67,9 +67,9 @@ namespace Chummer.GoldenMaster.Tests
 
 		[Theory]
 		[InlineData("Entropic Sprites", "Spike Sprite", 7, "Cascading 3")]
-		[InlineData("Entropic Sprites", "Spike Sprite", 8, "Cascading 4")]
-		[InlineData("Protosapients", "Daemon", 8, "Cascading 4, Expert Offense 4")]
-		[InlineData("Protosapients", "Grue", 12, "Cascading 6, Expert Offense 4")]
+		[InlineData("Entropic Sprites", "Spike Sprite", 8, "Cascading 3")]
+		[InlineData("Protosapients", "Daemon", 8, "Cascading 3, Expert Offense 3")]
+		[InlineData("Protosapients", "Grue", 12, "Cascading 3, Expert Offense 3")]
 		public void AGrantedComplexFormHasAtMostItsMaximumRating(string category, string metatype, int force, string expected)
 		{
 			Character character = new Character();

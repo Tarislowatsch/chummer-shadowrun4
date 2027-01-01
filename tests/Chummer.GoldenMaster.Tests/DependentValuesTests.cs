@@ -284,7 +284,7 @@ namespace Chummer.GoldenMaster.Tests
 				loaded.TechPrograms[0].MaxRating = 3;
 			});
 
-			Assert.Equal(4, character.TechPrograms[0].Rating);
+			Assert.Equal(3, character.TechPrograms[0].Rating);
 		}
 
 		[Theory]

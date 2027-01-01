@@ -182,8 +182,9 @@ namespace Chummer
 
 			if (_objCharacter.RESEnabled)
 			{
+				CreationLimits objLimits = new CreationLimits(_objCharacter);
 				foreach (TechProgram objProgram in _objCharacter.TechPrograms)
-					objProgram.Rating = Math.Min(objProgram.Rating, _objCharacter.RES.TotalValue);
+					objProgram.Rating = Math.Min(objProgram.Rating, objLimits.RatingMaximum(objProgram));
 			}
 		}
 
