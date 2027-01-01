@@ -3216,8 +3216,11 @@ namespace Chummer
 
 			if (blnKarmaExpense)
 			{
-				if (!CanAfford(intKarmaCost) || !KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseRemoveEnemy") + " " + objSender.ContactName))
+				if (!KarmaPurchase.TryBook(_objCharacter, intKarmaCost, LanguageManager.Instance.GetString("String_ExpenseRemoveEnemy") + " " + objSender.ContactName))
+				{
+					ShowNotEnoughKarma();
 					return;
+				}
 			}
 
 			_objCharacter.Contacts.Remove(objSender.ContactObject);
@@ -13261,8 +13264,13 @@ namespace Chummer
 		{
 			if (KarmaPurchase.CanAfford(_objCharacter, intPrice))
 				return true;
-			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+			ShowNotEnoughKarma();
 			return false;
+		}
+
+		private void ShowNotEnoughKarma()
+		{
+			MessageBox.Show(LanguageManager.Instance.GetString("Message_NotEnoughKarma"), LanguageManager.Instance.GetString("MessageTitle_NotEnoughKarma"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>
