@@ -30,7 +30,10 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{ "mounted | back to the same", "4 of rounds, 20 rounds -> 10 of rounds, 14 rounds" },
 			{ "mounted | cancelled", "4 of rounds, 20 rounds -> offers rounds x20 | 10, 15; 4 of rounds; clean" },
-			{ "mounted | emptied from a clip", "0 of rounds, 3 Spare Clip [20 rounds], 20 other -> 10 of other, 10 other" },
+			{
+				"mounted | emptied from a clip",
+				"0 of rounds, 3 Spare Clip [20 rounds], 20 other -> 10 of other, 10 other"
+			},
 			{
 				"mounted | external source as well",
 				"0, 20 rounds -> offers rounds x20, External Source x1 | 10, 100; 100 of unknown"
@@ -59,6 +62,9 @@ namespace Chummer.GoldenMaster.Tests
 				+ "remaining!, 1x You do not have any mounted in a clip, fewer Ammunition remaining!, 1x You do not "
 				+ "have any mounted in a clip, none of them left Ammunition remaining!, 1x You do not have any mounted "
 				+ "in a clip on the shelf Ammunition remaining!, 1x You do not have any mounted in a box in a pack "
+				+ "Ammunition remaining!, 1x You do not have any mounted in a drum, for a belt Ammunition remaining!, "
+				+ "1x You do not have any mounted in a drum, for a clip or a belt Ammunition remaining!, 1x You do not "
+				+ "have any mounted in a drum, for a clip Ammunition remaining!, 3x You do not have any Flamethrowers "
 				+ "Ammunition remaining!, 1x You do not have any mounted used up Ammunition remaining!, 1x You do not "
 				+ "have any mounted for another weapon Ammunition remaining!, 1x You do not have any mounted no "
 				+ "ammunition Ammunition remaining!"
@@ -137,9 +143,10 @@ namespace Chummer.GoldenMaster.Tests
 			{ "carried | loose, on the shelf", "0, 30 rounds -> 10 of rounds, 20 rounds" },
 			{
 				"carried | messages",
-				"1x You do not have any carried in a box in a pack Ammunition remaining!, 1x You do not have any "
-				+ "carried used up Ammunition remaining!, 1x You do not have any carried for another weapon Ammunition "
-				+ "remaining!, 1x You do not have any carried no ammunition Ammunition remaining!"
+				"1x You do not have any carried in a box in a pack Ammunition remaining!, 3x You do not have any "
+				+ "Flamethrowers Ammunition remaining!, 1x You do not have any carried used up Ammunition remaining!, "
+				+ "1x You do not have any carried for another weapon Ammunition remaining!, 1x You do not have any "
+				+ "carried no ammunition Ammunition remaining!"
 			},
 			{ "carried | needs no ammunition", "0, 20 rounds -> offers External Source x1 | 10, 15; 10 of unknown" },
 			{ "carried | no ammunition", "0, 9 rounds, 1 pack [9 rounds] -> 0; clean" },
@@ -167,6 +174,40 @@ namespace Chummer.GoldenMaster.Tests
 				"carried | Mortar Launchers",
 				"offers Mortar Round: Gas x5 (pack), Mortar Round: Gas x8 | 2; 2 of Mortar Round: Gas, 1 pack [5 "
 				+ "Minigrenade: Gas, 5 Missile: Gas, 5 Rocket: Gas, 3 Mortar Round: Gas, 5 Ammo: Gas]"
+			},
+			{ "mounted | a tank", "0, 2 Flamethrower Tank -> 0; clean" },
+			{
+				"mounted | a tank for a full one",
+				"10 of Flamethrower Tank, 2 Flamethrower Tank -> 10 of Flamethrower Tank; clean"
+			},
+			{
+				"mounted | a tank for a part of one",
+				"4 of Flamethrower Tank, 2 Flamethrower Tank -> 4 of Flamethrower Tank; clean"
+			},
+			{ "mounted | in a drum, for a belt", "0, 3 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{ "mounted | in a drum, for a clip", "0, 3 Ammo Drum/Box [100 rounds] -> 0; clean" },
+			{ "mounted | in a drum, for a clip or a belt", "0, 3 Ammo Drum/Box [250 rounds] -> 0; clean" },
+			{ "carried | a tank", "0, 2 Flamethrower Tank -> 0; clean" },
+			{
+				"carried | a tank for a full one",
+				"10 of Flamethrower Tank, 2 Flamethrower Tank -> 10 of Flamethrower Tank; clean"
+			},
+			{
+				"carried | a tank for a part of one",
+				"4 of Flamethrower Tank, 2 Flamethrower Tank -> 4 of Flamethrower Tank; clean"
+			},
+			{
+				"carried | in a drum, for a belt",
+				"0, 3 Ammo Drum/Box [100 rounds] -> 100 of rounds, 3 Ammo Drum/Box [0 rounds]"
+			},
+			{
+				"carried | in a drum, for a clip",
+				"0, 3 Ammo Drum/Box [100 rounds] -> 10 of rounds, 3 Ammo Drum/Box [90 rounds]"
+			},
+			{
+				"carried | in a drum, for a clip or a belt",
+				"0, 3 Ammo Drum/Box [250 rounds] -> offers rounds x250 (Ammo Drum/Box) | 10, 250; 250 of rounds, 3 "
+				+ "Ammo Drum/Box [0 rounds]"
 			},
 		};
 
@@ -201,6 +242,14 @@ namespace Chummer.GoldenMaster.Tests
 				rounds.Category = "Ammunition";
 				rounds.Extra = Weapon.Category;
 				return rounds;
+			}
+
+			internal Gear Tanks(int quantity)
+			{
+				Weapon.Category = "Flamethrowers";
+				Gear tanks = Rounds(quantity, null, "Flamethrower Tank");
+				tanks.Extra = "";
+				return tanks;
 			}
 
 			internal Gear Item(string called, int quantity, Gear holder = null)
@@ -320,6 +369,12 @@ namespace Chummer.GoldenMaster.Tests
 			{ "in a clip, none of them left", With("10(c)", 0, own => own.Rounds(10, own.Item("Spare Clip", 0))) },
 			{ "in a clip on the shelf", With("10(c)", 0, own => own.Rounds(10, own.OnTheShelf(own.Item("Spare Clip", 3)))) },
 			{ "in a box in a pack", With("10(c)", 0, own => own.Rounds(30, own.Item("box", 1, own.Item("pack", 1)))) },
+			{ "in a drum, for a belt", With("100(belt)", 0, own => own.Rounds(100, own.Item("Ammo Drum/Box", 3))) },
+			{ "in a drum, for a clip or a belt", With("10(c) or belt", 1, own => own.Rounds(250, own.Item("Ammo Drum/Box", 3))) },
+			{ "in a drum, for a clip", With("10(c)", 0, own => own.Rounds(100, own.Item("Ammo Drum/Box", 3))) },
+			{ "a tank", With("10", 0, own => own.Tanks(2)) },
+			{ "a tank for a full one", With("10", 0, own => own.Load(10, own.Tanks(2))) },
+			{ "a tank for a part of one", With("10", 0, own => own.Load(4, own.Tanks(2))) },
 			{ "used up", With("10(c)", 0, own => { own.Rounds(0); own.Rounds(0, own.Item("pack", 1)); }) },
 			{ "for another weapon", With("10(c)", 0, own => { own.Rounds(9).Extra = "other"; own.Rounds(9, own.Item("pack", 1)).Extra = "other"; }) },
 			{ "no ammunition", With("10(c)", 0, own => { own.Rounds(9).Category = "Tools"; own.Rounds(9, own.Item("pack", 1)).Category = "Tools"; }) },
