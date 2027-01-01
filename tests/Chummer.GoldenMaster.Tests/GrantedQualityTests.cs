@@ -15,9 +15,10 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		private const string Creation = Fixtures.MagicianInCreation;
 		private const string Career = Fixtures.Magician;
+		private const string Kit = "kit";
 
 		// - "+X" adds, "-X" deletes, "X > Y" swaps, "undo" takes the last karma entry back
-		// - a bare name is there from the start
+		// - a bare name is there from the start, "kit X & Y" adds a PACKS kit with both
 		// - after the steps: the qualities, then the number of critter powers
 		public static readonly TheoryData<string, string, string> Histories = new TheoryData<string, string, string>
 		{
@@ -25,6 +26,11 @@ namespace Chummer.GoldenMaster.Tests
 			{ Creation, "+Infected: Ghoul, -Infected: Ghoul", " | 0" },
 			{ Creation, "Distinctive Style, +Infected: Ghoul, -Infected: Ghoul", "Distinctive Style | 0" },
 			{ Creation, "+Infected: Ghoul, +Carrier, -Infected: Ghoul", "Distinctive Style, Carrier | 0" },
+			{ Creation, "kit Infected: Ghoul", "Infected: Ghoul, Distinctive Style | 6" },
+			{ Creation, "kit Infected: Ghoul, -Infected: Ghoul", " | 0" },
+			{ Creation, "kit Infected: Ghoul & Distinctive Style, -Infected: Ghoul", " | 0" },
+			{ Creation, "kit Distinctive Style & Infected: Ghoul, -Infected: Ghoul", " | 0" },
+			{ Creation, "kit Toughness & Distinctive Style", "Toughness, Distinctive Style | 0" },
 			{ Career, "+Infected: Ghoul", "Infected: Ghoul, Distinctive Style | 6" },
 			{ Career, "+Infected: Ghoul, -Infected: Ghoul", " | 0" },
 			{ Career, "+Infected: Ghoul, undo", " | 0" },
@@ -60,7 +66,8 @@ namespace Chummer.GoldenMaster.Tests
 				}
 				Assert.Equal(expected, string.Join(", ", QualityNames(character)) + " | " + character.CritterPowers.Count);
 				AssertNoStrayBonus(character);
-			}, dialog => KarmaPurchaseTests.PickQuality(dialog, wanted, Kind(wanted)) || FormHost.EnterText(dialog), character =>
+			}, dialog => FormHost.Confirm<frmSelectPACKSKit>(dialog, () => KitForm.Select(dialog, "Attribute Kits", Kit))
+				|| FormHost.EnterText(dialog) || KarmaPurchaseTests.PickQuality(dialog, wanted, Kind(wanted)), character =>
 			{
 				character.IgnoreRules = true;
 				character.Options.ConfirmDelete = false;
@@ -105,19 +112,29 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static bool IsAction(string step)
 		{
-			return step == "undo" || step.StartsWith("+") || step.StartsWith("-") || step.Contains(" > ");
+			return step == "undo" || step.StartsWith(Kit) || step.StartsWith("+") || step.StartsWith("-") || step.Contains(" > ");
 		}
 
 		private static void Act(Form form, Character character, string step)
 		{
 			if (step == "undo")
 				Expenses.UndoLastExpense(form, character);
+			else if (step.StartsWith(Kit))
+				AddKit(form, step.Substring(Kit.Length).Split('&').Select(name => name.Trim()));
 			else if (step.StartsWith("+"))
 				FormHost.Click(form, "cmdAddQuality_Click");
 			else if (step.StartsWith("-"))
 				BuyOff(form, IdOf(character, step.Substring(1)));
 			else
 				Swap(form, IdOf(character, step.Substring(0, step.IndexOf(" > ", StringComparison.Ordinal))));
+		}
+
+		private static void AddKit(Form form, IEnumerable<string> names)
+		{
+			string qualities = string.Concat(names.Select(name =>
+				"<" + Kind(name).ToLowerInvariant() + "><quality>" + name + "</quality></" + Kind(name).ToLowerInvariant() + ">"));
+			KitForm.With("<pack><name>" + Kit + "</name><category>Attribute Kits</category><qualities>" + qualities + "</qualities></pack>",
+				added => ((frmCreate)form).AddPACKSKit());
 		}
 
 		private static string IdOf(Character character, string name)

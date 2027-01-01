@@ -692,8 +692,8 @@ namespace Chummer.Tests.Rulebook
 				"case \"echo\":"),
 				"echoes.xml", "/chummer/echoes/echo/required/allof/echo", Echoes),
 
-			Rule("pack positive qualities", At("frmCreate.AddPACKSKit",
-				"objXmlKit.SelectNodes(\"qualities/positive/quality\")"),
+			Rule("pack positive qualities", At("QualityEditor.AddKit",
+				"objXmlKit.SelectNodes(\"qualities/positive/quality | qualities/negative/quality\")"),
 				"packs.xml", "/chummer/packs/pack/qualities/positive/quality", Qualities),
 			Rule("pack skills", At("frmCreate.AddPACKSKit",
 				"objXmlKit.SelectNodes(\"skills/skill\")"),

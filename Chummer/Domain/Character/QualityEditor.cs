@@ -56,6 +56,22 @@ namespace Chummer
 		}
 
 		/// <summary>
+		/// Give the character the Qualities of a PACKS Kit.
+		/// </summary>
+		/// <param name="objXmlKit">Entry in packs.xml.</param>
+		public QualityChange AddKit(XmlNode objXmlKit)
+		{
+			QualityChange objChange = new QualityChange();
+			List<XmlNode> lstEntries = objXmlKit.SelectNodes("qualities/positive/quality | qualities/negative/quality").Cast<XmlNode>().ToList();
+			// A Kit saved from a character lists what a Quality brought along as well.
+			List<string> lstGranted = lstEntries.SelectMany(objXmlEntry => GrantedEntries(Entry(objXmlEntry.InnerText)))
+				.Select(NameAndExtra).ToList();
+			foreach (XmlNode objXmlEntry in lstEntries.Where(objXmlEntry => !lstGranted.Contains(NameAndExtra(objXmlEntry))))
+				Add(Create(Entry(objXmlEntry.InnerText), ExtraOf(objXmlEntry)), objChange);
+			return objChange;
+		}
+
+		/// <summary>
 		/// Give the character back a Quality it got rid of, if the data still has it.
 		/// </summary>
 		/// <param name="strExtra">What was chosen for it.</param>
@@ -169,6 +185,11 @@ namespace Chummer
 		private static bool IsGranted(XmlNode objXmlGranted, Quality objQuality)
 		{
 			return objQuality.Name == objXmlGranted.InnerText && objQuality.Extra == ExtraOf(objXmlGranted);
+		}
+
+		private static string NameAndExtra(XmlNode objXmlEntry)
+		{
+			return objXmlEntry.InnerText + "|" + ExtraOf(objXmlEntry);
 		}
 
 		private static string ExtraOf(XmlNode objXmlGranted)

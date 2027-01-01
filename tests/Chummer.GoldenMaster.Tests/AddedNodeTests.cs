@@ -754,6 +754,19 @@ namespace Chummer.GoldenMaster.Tests
 				}), "treGear", "treCyberware", "treVehicles"));
 		}
 
+		[Fact]
+		public void TheQualitiesLookAsAfterReopeningOnceTheMetatypeChanged()
+		{
+			AssertAdded(Creation, new Dictionary<string, string> { { "metatype", "Magician" } }, new Dictionary<string, Action<Form>>
+			{
+				{ "metatype", form =>
+				{
+					FormHost.CharacterOf(form).Qualities[0].Notes = "Noted";
+					((frmCreate)form).ChangeMetatype();
+				} },
+			}, dialog => FormHost.Confirm<frmMetatype>(dialog, () => MetatypeForm.Select(dialog, "Metahuman", "Human", "None")));
+		}
+
 		// Finishing the creation without a lifestyle.
 		[Fact]
 		public void TheStreetLifestyleLooksAsAfterReopening()

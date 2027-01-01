@@ -277,9 +277,7 @@ namespace Chummer
 			// Define the XML objects that will be used.
 			XmlDocument objXmlDocument = new XmlDocument();
 
-			// Populate the Qualities list.
-			foreach (Quality objQuality in _objCharacter.Qualities)
-				_objFunctions.CreateQualityTreeNode(objQuality, treQualities, cmsQuality);
+			ShowQualities();
 
 			// Populate the Magician Traditions and Technomancer Streams lists.
 			cboTradition.ValueMember = "Value";
@@ -950,7 +948,6 @@ namespace Chummer
 			_objFunctions.SortTree(treCyberware);
 			_objFunctions.SortTree(treSpells);
 			_objFunctions.SortTree(treComplexForms);
-			_objFunctions.SortTree(treQualities);
 			_objFunctions.SortTree(treCritterPowers);
 			_objFunctions.SortTree(treMartialArts);
 			UpdateMentorSpirits();
@@ -11600,55 +11597,7 @@ namespace Chummer
 				blnCreateChildren = false;
 
 			XmlNode objXmlKit = objXmlDocument.SelectSingleNode("/chummer/packs/pack[name = \"" + frmPickPACKSKit.SelectedKit + "\" and category = \"" + frmPickPACKSKit.SelectedCategory + "\"]");
-			// Update Qualities.
-			if (objXmlKit["qualities"] != null)
-			{
-				XmlDocument objXmlQualityDocument = XmlManager.Instance.Load("qualities.xml");
-
-				// Positive Qualities.
-				foreach (XmlNode objXmlQuality in objXmlKit.SelectNodes("qualities/positive/quality"))
-				{
-					XmlNode objXmlQualityNode = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQuality.InnerText + "\"]");
-
-					List<Weapon> objWeapons = new List<Weapon>();
-					Quality objQuality = new Quality(_objCharacter);
-					string strForceValue = "";
-
-					if (objXmlQuality.Attributes["select"] != null)
-						strForceValue = objXmlQuality.Attributes["select"].InnerText;
-
-					objQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objWeapons, strForceValue);
-					objQuality.KeepWithoutChoice();
-					_objCharacter.Qualities.Add(objQuality);
-
-					_objFunctions.CreateQualityTreeNode(objQuality, treQualities, cmsQuality);
-
-					// Add any created Weapons to the character.
-					_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
-				}
-
-				// Negative Qualities.
-				foreach (XmlNode objXmlQuality in objXmlKit.SelectNodes("qualities/negative/quality"))
-				{
-					XmlNode objXmlQualityNode = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQuality.InnerText + "\"]");
-
-					List<Weapon> objWeapons = new List<Weapon>();
-					Quality objQuality = new Quality(_objCharacter);
-					string strForceValue = "";
-
-					if (objXmlQuality.Attributes["select"] != null)
-						strForceValue = objXmlQuality.Attributes["select"].InnerText;
-
-					objQuality.Create(objXmlQualityNode, _objCharacter, QualitySource.Selected, objWeapons, strForceValue);
-					objQuality.KeepWithoutChoice();
-					_objCharacter.Qualities.Add(objQuality);
-
-					_objFunctions.CreateQualityTreeNode(objQuality, treQualities, cmsQuality);
-
-					// Add any created Weapons to the character.
-					_objFunctions.AddWeapons(objWeapons, _objWeaponTree);
-				}
-			}
+			_objQualityPicker.Show(_objQualityEditor.AddKit(objXmlKit));
 
 			// Update Attributes.
 			if (objXmlKit["attributes"] != null)
@@ -12556,6 +12505,15 @@ namespace Chummer
 				lstInitiation.Items.Add(objGrade.Text);
 		}
 
+		private void ShowQualities()
+		{
+			foreach (TreeNode objKind in treQualities.Nodes)
+				objKind.Nodes.Clear();
+			foreach (Quality objQuality in _objCharacter.Qualities)
+				_objFunctions.CreateQualityTreeNode(objQuality, treQualities, cmsQuality);
+			_objFunctions.SortTree(treQualities);
+		}
+
 		/// <summary>
 		/// Change the character's Metatype.
 		/// </summary>
@@ -12634,28 +12592,7 @@ namespace Chummer
 				_objCharacter.Qualities.Remove(objQuality);
 			}
 
-			// Populate the Qualities list.
-			treQualities.Nodes[0].Nodes.Clear();
-			treQualities.Nodes[1].Nodes.Clear();
-			foreach (Quality objQuality in _objCharacter.Qualities)
-			{
-				TreeNode objNode = new TreeNode();
-				objNode.Text = objQuality.DisplayName;
-				objNode.Tag = objQuality.InternalId;
-				if (objQuality.OriginSource == QualitySource.Metatype || objQuality.OriginSource == QualitySource.MetatypeRemovable)
-					objNode.ForeColor = SystemColors.GrayText;
-
-				if (objQuality.Type == QualityType.Positive)
-				{
-					treQualities.Nodes[0].Nodes.Add(objNode);
-					treQualities.Nodes[0].Expand();
-				}
-				else
-				{
-					treQualities.Nodes[1].Nodes.Add(objNode);
-					treQualities.Nodes[1].Expand();
-				}
-			}
+			ShowQualities();
 
 			_blnSkipUpdate = true;
 			nudBOD.Maximum = _objCharacter.BOD.TotalMaximum;
