@@ -16,6 +16,7 @@ namespace Chummer
 		private XmlDocument _objXmlDocument = new XmlDocument();
 
 		private List<ListItem> _lstCategory = new List<ListItem>();
+		private QualityOffer _objOffer;
 
 		private static string _strSelectCategory = "";
 
@@ -42,26 +43,9 @@ namespace Chummer
 			// Load the Quality information.
 			_objXmlDocument = XmlManager.Instance.Load("qualities.xml");
 
-			// Populate the Quality Category list.
-			XmlNodeList objXmlCategoryList = _objXmlDocument.SelectNodes("/chummer/categories/category");
-			foreach (XmlNode objXmlCategory in objXmlCategoryList)
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlCategory.InnerText;
-				if (objXmlCategory.Attributes != null)
-				{
-					if (objXmlCategory.Attributes["translate"] != null)
-						objItem.Name = objXmlCategory.Attributes["translate"].InnerText;
-					else
-						objItem.Name = objXmlCategory.InnerText;
-				}
-				else
-					objItem.Name = objXmlCategory.InnerXml;
-				_lstCategory.Add(objItem);
-			}
-			cboCategory.ValueMember = "Value";
-			cboCategory.DisplayMember = "Name";
-			cboCategory.DataSource = _lstCategory;
+			_objOffer = new QualityOffer(_objCharacter, _strIgnoreQuality);
+			_lstCategory = OfferList.Categories(_objXmlDocument);
+			OfferList.Show(cboCategory, _lstCategory);
 
 			// Select the first Category in the list.
 			if (_strSelectCategory == "")
@@ -76,12 +60,7 @@ namespace Chummer
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma || _objCharacter.Created)
 				lblBPLabel.Text = LanguageManager.Instance.GetString("Label_Karma");
 
-			// Determine if the character should have access to the Metagenetic Qualities checkbox by checking if they meet the requirements for 360-degree Eyesight.
-			// A dummy Quality is used since the character may take 360-degree Eyesight and we don't want it actually appearing in the list of Qualities.
-			XmlNode objXmlNode = _objXmlDocument.SelectSingleNode("/chummer/qualities/quality[name = \"360-degree Eyesight\"]");
-			XmlNode objXmlDummy = objXmlNode.Clone();
-			objXmlDummy["name"].InnerText = "Dummy Quality";
-			chkMetagenetic.Visible = Check(objXmlDummy).Passed;
+			chkMetagenetic.Visible = _objOffer.IncludesMetagenetic;
 
 			BuildQualityList();
 		}
@@ -270,97 +249,11 @@ namespace Chummer
 		/// </summary>
 		private void BuildQualityList()
 		{
-			List<ListItem> lstQuality = new List<ListItem>();
-			if (txtSearch.Text.Trim() != "")
-			{
-				// Treat everything as being uppercase so the search is case-insensitive.
-				string strSearch = "/chummer/qualities/quality[(" + _objCharacter.Options.BookXPath() + ") and ((contains(translate(name,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + ") and not(translate)) or contains(translate(translate,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + "))";
-				if (chkMetagenetic.Checked)
-				{
-					strSearch += " and (required/oneof[contains(., 'Changeling (Class I SURGE)')] or metagenetic = 'yes')";
-				}
-				strSearch += "]";
-
-				XmlNodeList objXmlQualityList = _objXmlDocument.SelectNodes(strSearch);
-				foreach (XmlNode objXmlQuality in objXmlQualityList)
-				{
-					if (!chkLimitList.Checked || Check(objXmlQuality).Passed)
-					{
-						ListItem objItem = new ListItem();
-						objItem.Value = objXmlQuality["name"].InnerText;
-						if (objXmlQuality["translate"] != null)
-							objItem.Name = objXmlQuality["translate"].InnerText;
-						else
-							objItem.Name = objXmlQuality["name"].InnerText;
-
-						try
-						{
-							objItem.Name += " [" + _lstCategory.Find(objFind => objFind.Value == objXmlQuality["category"].InnerText).Name + "]";
-							lstQuality.Add(objItem);
-						}
-						catch
-						{
-						}
-					}
-				}
-			}
+			Func<string, IEnumerable<XmlNode>> funcQualities = strCategory => _objOffer.Qualities(strCategory, chkMetagenetic.Checked, chkLimitList.Checked);
+			if (txtSearch.Text.Trim() == "")
+				OfferList.ShowSorted(lstQualities, funcQualities(cboCategory.SelectedValue.ToString()));
 			else
-			{
-				XmlDocument objXmlMetatypeDocument = new XmlDocument();
-				if (_objCharacter.IsDigitalBeing)
-					objXmlMetatypeDocument = XmlManager.Instance.Load("metatypes.xml");
-
-				string strXPath = "category = \"" + cboCategory.SelectedValue + "\" and (" + _objCharacter.Options.BookXPath() + ")";
-				if (chkMetagenetic.Checked)
-				{
-					strXPath += " and (required/oneof[contains(., 'Changeling (Class I SURGE)')] or metagenetic = 'yes')";
-				}
-
-				foreach (XmlNode objXmlQuality in _objXmlDocument.SelectNodes("/chummer/qualities/quality[" + strXPath + "]"))
-				{
-					if (objXmlQuality["name"].InnerText.StartsWith("Infected"))
-					{
-					}
-					if (_objCharacter.IsDigitalBeing && chkLimitList.Checked)
-					{
-						XmlNode objXmlMetatype = objXmlMetatypeDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-						if (objXmlMetatype.SelectSingleNode("qualityrestriction/" + cboCategory.SelectedValue.ToString().ToLower() + "/quality[. = \"" + objXmlQuality["name"].InnerText + "\"]") != null)
-						{
-							if (!chkLimitList.Checked || Check(objXmlQuality).Passed)
-							{
-								ListItem objItem = new ListItem();
-								objItem.Value = objXmlQuality["name"].InnerText;
-								if (objXmlQuality["translate"] != null)
-									objItem.Name = objXmlQuality["translate"].InnerText;
-								else
-									objItem.Name = objXmlQuality["name"].InnerText;
-
-								lstQuality.Add(objItem);
-							}
-						}
-					}
-					else
-					{
-						if (!chkLimitList.Checked || Check(objXmlQuality).Passed)
-						{
-							ListItem objItem = new ListItem();
-							objItem.Value = objXmlQuality["name"].InnerText;
-							if (objXmlQuality["translate"] != null)
-								objItem.Name = objXmlQuality["translate"].InnerText;
-							else
-								objItem.Name = objXmlQuality["name"].InnerText;
-
-							lstQuality.Add(objItem);
-						}
-					}
-				}
-			}
-			SortListItem objSort = new SortListItem();
-			lstQuality.Sort(objSort.Compare);
-			lstQualities.DataSource = null;
-			lstQualities.ValueMember = "Value";
-			lstQualities.DisplayMember = "Name";
-			lstQualities.DataSource = lstQuality;
+				OfferList.ShowSorted(lstQualities, OfferList.Search(_lstCategory, funcQualities, txtSearch.Text));
 		}
 
 		/// <summary>

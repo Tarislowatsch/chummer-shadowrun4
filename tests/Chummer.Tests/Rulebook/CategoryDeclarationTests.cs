@@ -29,7 +29,6 @@ namespace Chummer.Tests.Rulebook
 			"armor.xml/mods/Second Skin Polymer",
 			"armor.xml/mods/Victory Liners",
 			"critterpowers.xml/powers/Dracoforms",
-			"gear.xml/gears/Mook",
 			"gear.xml/gears/Transgenic",
 		};
 

@@ -10,6 +10,15 @@ namespace Chummer.GoldenMaster.Tests
 {
 	internal static class ProbeObjects
 	{
+		// Uses these books on top of the default ones.
+		internal static Character NewCharacter(string metatype, string category, params string[] books)
+		{
+			Character character = new Character { Metatype = metatype, MetatypeCategory = category };
+			character.ESS.MetatypeMaximum = 6;
+			character.Options.Books.AddRange(books.Except(character.Options.Books).ToArray());
+			return character;
+		}
+
 		// An entry of a data file, by its name.
 		internal static XmlNode Data(string file, string path, string name)
 		{

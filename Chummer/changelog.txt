@@ -241,6 +241,15 @@ Unreleased
 - the quality window opens for a character with a quality that is no longer in the data, such as one from a removed custom file; it crashed
 - in another language than English, the window for adept powers shows the needed quality in that language; its name was English
 - with custom data, refusing a quality that needs something the data does not have shows its English name; it crashed
+- a spirit that has Materialization, Possession or Inhabitation is offered its other deleted powers again; they were missing
+- a Free Spirit can take a Weakness; it crashed
+- genetech, symbionts, genetic infusions and plugins for an implant keep their fixed grade; selecting an entry unlocked it
+- armor modifications for a kind of armor, such as Military Grade Armor, follow the selected books; they were always offered
+- the further categories for a plugin, such as Program Options, are shown in the chosen language; they were in English
+- the search for plugins finds only those the list offers, such as the next upgrades of a commlink; it ignored the limits
+- the search for complex forms follows the rules of the list, as for a sprite; it offered every form
+- the search for qualities of an A.I. finds only those it can take; it offered all of them
+- the grade chosen for bioware comes back after an entry or a category with a fixed grade; it stayed at Standard, also while typing a search
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases

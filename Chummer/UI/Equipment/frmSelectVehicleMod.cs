@@ -22,14 +22,9 @@ namespace Chummer
 		private string _strInputFile = "vehicles";
 		private int _intMarkup = 0;
 
-		private int _intMaxResponse = 0;
-		private int _intMaxSignal = 0;
-		private int _intMaxFirewall = 0;
-		private int _intMaxSystem = 0;
 		private int _intDeviceRating = 0;
 		private bool _blnModularElectronics = false;
 
-		private string _strAllowedCategories = "";
 		private bool _blnAddAgain = false;
 
 		private XmlDocument _objXmlDocument = new XmlDocument();
@@ -278,21 +273,6 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Categories that the Gear allows to be used.
-		/// </summary>
-		public string AllowedCategories
-		{
-			get
-			{
-				return _strAllowedCategories;
-			}
-			set
-			{
-				_strAllowedCategories = value;
-			}
-		}
-
-		/// <summary>
 		/// Which XML file should the window read from (default vehicles).
 		/// </summary>
 		public string InputFile
@@ -322,14 +302,6 @@ namespace Chummer
 			set
 			{
 				_blnModularElectronics = value;
-
-				if (_blnModularElectronics)
-				{
-					_intMaxResponse = 10;
-					_intMaxSystem = 10;
-					_intMaxFirewall = 10;
-					_intMaxSignal = 10;
-				}
 			}
 		}
 
@@ -340,19 +312,7 @@ namespace Chummer
 		{
 			set
 			{
-				_intMaxResponse = value + 2;
-				_intMaxSystem = value;
-				_intMaxFirewall = value;
-				_intMaxSignal = value + 2;
 				_intDeviceRating = value;
-
-				if (_blnModularElectronics)
-				{
-					_intMaxResponse = 10;
-					_intMaxSystem = 10;
-					_intMaxFirewall = 10;
-					_intMaxSignal = 10;
-				}
 			}
 		}
 
@@ -380,60 +340,13 @@ namespace Chummer
 					objLabel.Text = "";
 			}
 
-			// Update the list of Mods based on the selected Category.
-			XmlNodeList objXmlModList;
-
 			// Load the Mod information.
 			_objXmlDocument = XmlManager.Instance.Load(_strInputFile + ".xml");
 
-			// Retrieve the list of Mods for the selected Category.
-			if (txtSearch.Text == "")
-				objXmlModList = _objXmlDocument.SelectNodes("/chummer/mods/mod[(" + _objCharacter.Options.BookXPath() + ") and category != \"Special\"]");
-			else
-				objXmlModList = _objXmlDocument.SelectNodes("/chummer/mods/mod[(" + _objCharacter.Options.BookXPath() + ") and category != \"Special\" and ((contains(translate(name,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + ") and not(translate)) or contains(translate(translate,'abcdefghijklmnopqrstuvwxyzàáâãäåçèéêëìíîïñòóôõöùúûüýß','ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝß'), " + XPathLiteral.Of(txtSearch.Text.ToUpper()) + "))]");
-			bool blnAdd = true;
-			List<ListItem> lstMods = new List<ListItem>();
-			foreach (XmlNode objXmlMod in objXmlModList)
-			{
-				blnAdd = true;
-				if (objXmlMod["response"] != null)
-				{
-					if (Convert.ToInt32(objXmlMod["response"].InnerText) > _intMaxResponse || Convert.ToInt32(objXmlMod["response"].InnerText) <= _intDeviceRating)
-						blnAdd = false;
-				}
-				if (objXmlMod["system"] != null)
-				{
-					if (Convert.ToInt32(objXmlMod["system"].InnerText) <= _intDeviceRating)
-						blnAdd = false;
-				}
-				if (objXmlMod["firewall"] != null)
-				{
-					if (Convert.ToInt32(objXmlMod["firewall"].InnerText) <= _intDeviceRating)
-						blnAdd = false;
-				}
-				if (objXmlMod["signal"] != null)
-				{
-					if (Convert.ToInt32(objXmlMod["signal"].InnerText) > _intMaxSignal || Convert.ToInt32(objXmlMod["signal"].InnerText) <= _intDeviceRating)
-						blnAdd = false;
-				}
-
-				if (blnAdd)
-				{
-					ListItem objItem = new ListItem();
-					objItem.Value = objXmlMod["name"].InnerText;
-					if (objXmlMod["translate"] != null)
-						objItem.Name = objXmlMod["translate"].InnerText;
-					else
-						objItem.Name = objXmlMod["name"].InnerText;
-					lstMods.Add(objItem);
-				}
-			}
-			SortListItem objSort = new SortListItem();
-			lstMods.Sort(objSort.Compare);
-			lstMod.DataSource = null;
-			lstMod.ValueMember = "Value";
-			lstMod.DisplayMember = "Name";
-			lstMod.DataSource = lstMods;
+			IEnumerable<XmlNode> objXmlMods = _strInputFile == "weapons"
+				? ModificationOffer.WeaponMods(_objCharacter)
+				: ModificationOffer.VehicleMods(_objCharacter, _intDeviceRating, _blnModularElectronics);
+			OfferList.ShowSorted(lstMod, OfferList.Matching(objXmlMods, txtSearch.Text));
 		}
 		
 		/// <summary>

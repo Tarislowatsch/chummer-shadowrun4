@@ -41,36 +41,10 @@ namespace Chummer
 					objLabel.Text = "";
 			}
 
-			List<ListItem> lstAccessories = new List<ListItem>();
-
 			// Load the Weapon information.
 			_objXmlDocument = XmlManager.Instance.Load("weapons.xml");
 
-			// Populate the Accessory list.
-			string[] strAllowed = _strAllowedMounts.Split('/');
-			string strMount = "";
-			foreach (string strAllowedMount in strAllowed)
-			{
-				if (strAllowedMount != "")
-					strMount += "contains(mount, \"" + strAllowedMount + "\") or ";
-			}
-			strMount += "mount = \"\"";
-			XmlNodeList objXmlAccessoryList = _objXmlDocument.SelectNodes("/chummer/accessories/accessory[(" + strMount + ") and (" + _objCharacter.Options.BookXPath() + ")]");
-			foreach (XmlNode objXmlAccessory in objXmlAccessoryList)
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlAccessory["name"].InnerText;
-				if (objXmlAccessory["translate"] != null)
-					objItem.Name = objXmlAccessory["translate"].InnerText;
-				else
-					objItem.Name = objXmlAccessory["name"].InnerText;
-				lstAccessories.Add(objItem);
-			}
-			SortListItem objSort = new SortListItem();
-			lstAccessories.Sort(objSort.Compare);
-			lstAccessory.ValueMember = "Value";
-			lstAccessory.DisplayMember = "Name";
-			lstAccessory.DataSource = lstAccessories;
+			OfferList.ShowSorted(lstAccessory, ModificationOffer.Accessories(_objCharacter, _strAllowedMounts));
 		}
 
 		private void lstAccessory_SelectedIndexChanged(object sender, EventArgs e)

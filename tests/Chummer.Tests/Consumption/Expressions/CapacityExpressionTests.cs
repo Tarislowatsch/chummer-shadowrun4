@@ -65,8 +65,6 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "frmSelectArmorMod.UpdateSelectedArmor", 1 },
 				{ "frmSelectCyberware.UpdateCyberwareInfo", 13 },
 				{ "frmSelectGear.UpdateGearInfo", 2 },
-				// - a null check that hides gear without armor capacity
-				{ "frmSelectGear.txtSearch_TextChanged", 1 },
 			};
 
 		[Fact]

@@ -56,6 +56,17 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void SpriteFromSpriteLinkIsOfferedOnce()
 		{
+			AssertSpriteLink("Probe Sprite");
+		}
+
+		[Fact]
+		public void SpriteFromSpriteLinkIsOfferedForAnother()
+		{
+			AssertSpriteLink(Listed("streams.xml", "Default").First());
+		}
+
+		private static void AssertSpriteLink(string current)
+		{
 			const string sprite = "Probe Sprite";
 			Character character = new Character();
 			character.RESEnabled = true;
@@ -66,10 +77,10 @@ namespace Chummer.GoldenMaster.Tests
 			});
 
 			string kept;
-			string[] offered = Rebuild(character, SpiritType.Sprite, sprite, out kept, "Default");
+			string[] offered = Rebuild(character, SpiritType.Sprite, current, out kept, "Default");
 
 			Assert.Equal(Listed("streams.xml", "Default").Concat(new[] { sprite }), offered);
-			Assert.Equal(sprite, kept);
+			Assert.Equal(current, kept);
 		}
 
 		// A language switch would leave translated documents in the shared XmlManager cache.
@@ -79,8 +90,8 @@ namespace Chummer.GoldenMaster.Tests
 			XmlDocument critters = new XmlDocument();
 			critters.LoadXml("<chummer><metatypes><metatype><name>Spirit of Air</name>"
 				+ "<translate>Luftgeist</translate></metatype></metatypes></chummer>");
-			MethodInfo method = typeof(SpiritControl).GetMethod(
-				"CritterItem", BindingFlags.NonPublic | BindingFlags.Static);
+			MethodInfo method = typeof(SpiritOffer).GetMethod(
+				"Kind", BindingFlags.NonPublic | BindingFlags.Static);
 
 			object[] arguments = { "Spirit of Air", critters };
 			ListItem item = (ListItem)method.Invoke(null, arguments);

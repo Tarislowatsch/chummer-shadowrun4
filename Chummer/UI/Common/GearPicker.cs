@@ -316,47 +316,26 @@ namespace Chummer
 			Gear objParent = objHolder.Parent;
 			// An A.I. can get its Inherent Programs for free.
 			bool blnShowPrice = _objCharacter.Created || (objHolder.IsOnPerson && _objCharacter.IsDigitalBeing);
-			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, blnShowPrice, objParent?.ChildAvailModifier ?? 0, objParent?.ChildCostMultiplier ?? 1)
-			{
-				AllowedCategories = string.Join(",", objHolder.AllowedCategories),
-				ShowArmorCapacityOnly = objHolder.Place == GearPlace.Armor && objParent == null,
-				ShowPositiveCapacityOnly = objHolder.Place == GearPlace.Vehicle && objParent == null,
-			};
+			frmSelectGear frmPickGear = new frmSelectGear(_objCharacter, blnShowPrice, objParent?.ChildAvailModifier ?? 0, objParent?.ChildCostMultiplier ?? 1);
+			frmPickGear.Offer.AllowedCategories = objHolder.AllowedCategories.ToList();
+			frmPickGear.Offer.OnlyForArmor = objHolder.Place == GearPlace.Armor && objParent == null;
+			frmPickGear.Offer.OnlyStandalone = objHolder.Place == GearPlace.Vehicle && objParent == null;
 			if (objHolder.Place != GearPlace.Carried || (objParent != null && objAmmunition == null))
 				frmPickGear.EnableStack = false;
 			if (objHolder.Armor != null)
 				frmPickGear.CapacityDisplayStyle = objHolder.Armor.CapacityDisplayStyle;
 			if (objAmmunition != null)
 			{
-				frmPickGear.AllowedCategories = "Ammunition";
+				frmPickGear.Offer.AllowedCategories = new[] { "Ammunition" };
 				frmPickGear.SelectedGear = objAmmunition.MoreOf?.Name ?? "";
 				return frmPickGear;
 			}
 
-			if (objHolder.AddonCategories.Any())
-				frmPickGear.AddCategory(string.Join(",", objHolder.AddonCategories));
-			if (objParent != null)
-				LimitToPlugins(frmPickGear, objParent);
-			return frmPickGear;
-		}
-
-		private static void LimitToPlugins(frmSelectGear frmPickGear, Gear objParent)
-		{
-			if (objParent.GrantsCapacity)
+			frmPickGear.Offer.AddonCategories = objHolder.AddonCategories.ToList();
+			if (objParent?.GrantsCapacity == true)
 				frmPickGear.MaximumCapacity = objParent.CapacityRemaining;
-
-			if (objParent is Commlink objCommlink && objParent.Category == "Commlink")
-			{
-				frmPickGear.CommlinkResponse = objCommlink.Response;
-				frmPickGear.CommlinkSignal = objCommlink.Signal;
-				frmPickGear.CommlinkFirewall = objCommlink.Firewall;
-				frmPickGear.CommlinkSystem = objCommlink.System;
-			}
-			else if (objParent is OperatingSystem objSystem && objParent.Category == "Commlink Operating System")
-			{
-				frmPickGear.CommlinkFirewall = objSystem.Firewall;
-				frmPickGear.CommlinkSystem = objSystem.System;
-			}
+			frmPickGear.Offer.LimitToUpgradesOf(objParent);
+			return frmPickGear;
 		}
 
 		private static GearOrder OrderOf(frmSelectGear frmPickGear, Ammunition objAmmunition)

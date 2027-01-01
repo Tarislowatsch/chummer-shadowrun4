@@ -446,58 +446,14 @@ namespace Chummer
 			else
 				strCurrentValue = _objSpirit.Name;
 
-			XmlDocument objXmlDocument = new XmlDocument();
-			XmlDocument objXmlCritterDocument = new XmlDocument();
-			if (_objSpirit.EntityType == SpiritType.Spirit)
-				objXmlDocument = XmlManager.Instance.Load("traditions.xml");
-			else
-				objXmlDocument = XmlManager.Instance.Load("streams.xml");
-			objXmlCritterDocument = XmlManager.Instance.Load("critters.xml");
-
-			List<ListItem> lstCritters = new List<ListItem>();
-			foreach (XmlNode objXmlSpirit in objXmlDocument.SelectNodes("/chummer/traditions/tradition[name = \"" + strTradition + "\"]/spirits/spirit"))
-				lstCritters.Add(CritterItem(objXmlSpirit.InnerText, objXmlCritterDocument));
-
-			if (_objSpirit.CharacterObject.RESEnabled)
-			{
-				// Add any additional Sprites the character has Access to through Sprite Link.
-				foreach (Improvement objImprovement in _objSpirit.CharacterObject.Improvements)
-				{
-					if (objImprovement.ImproveType == Improvement.ImprovementType.AddSprite)
-					{
-						ListItem objItem = new ListItem();
-						objItem.Value = objImprovement.ImprovedName;
-						objItem.Name = objImprovement.ImprovedName;
-						lstCritters.Add(objItem);
-					}
-				}
-			}
-
-			// - a spirit keeps an unlisted kind, also across a tradition change
-			// - otherwise TextChanged writes the empty selection into the name
-			bool blnListed = lstCritters.Exists(objItem => objItem.Value == strCurrentValue);
-			if (strCurrentValue != string.Empty && !blnListed)
-				lstCritters.Add(CritterItem(strCurrentValue, objXmlCritterDocument));
-
+			// Without an item for the current kind TextChanged would write an empty name.
+			List<ListItem> lstKinds = SpiritOffer.Kinds(_objSpirit.CharacterObject, _objSpirit.EntityType, strTradition, strCurrentValue);
 			cboSpiritName.DisplayMember = "Name";
 			cboSpiritName.ValueMember = "Value";
-			cboSpiritName.DataSource = lstCritters;
+			cboSpiritName.DataSource = lstKinds;
 
 			// Set the control back to its original value.
 			cboSpiritName.SelectedValue = strCurrentValue;
-		}
-
-		// Not every spirit kind has a critter entry, Blood Spirit for one.
-		private static ListItem CritterItem(string strName, XmlDocument objXmlCritterDocument)
-		{
-			ListItem objItem = new ListItem();
-			objItem.Value = strName;
-			objItem.Name = strName;
-			string strXPath = "/chummer/metatypes/metatype[name = " + XPathLiteral.Of(strName) + "]";
-			XmlNode objXmlCritterNode = objXmlCritterDocument.SelectSingleNode(strXPath);
-			if (objXmlCritterNode != null && objXmlCritterNode["translate"] != null)
-				objItem.Name = objXmlCritterNode["translate"].InnerText;
-			return objItem;
 		}
 
 		/// <summary>

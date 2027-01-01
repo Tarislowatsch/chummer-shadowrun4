@@ -14,11 +14,11 @@ namespace Chummer
 			List<ListItem> lstItems = new List<ListItem>();
 			lstItems.Add(Item("", ""));
 			foreach (XmlNode objXmlTradition in objXmlDocument.SelectNodes("/chummer/traditions/tradition[" + objOptions.BookXPath() + "]"))
-				lstItems.Add(Item(objXmlTradition));
+				lstItems.Add(ListItem.Of(objXmlTradition));
 			if (strSaved != "" && !lstItems.Exists(objItem => objItem.Value == strSaved))
 			{
 				XmlNode objXmlSaved = Find(objXmlDocument, strSaved);
-				lstItems.Add(objXmlSaved != null ? Item(objXmlSaved) : Item(strSaved, strSaved));
+				lstItems.Add(objXmlSaved != null ? ListItem.Of(objXmlSaved) : Item(strSaved, strSaved));
 			}
 			lstItems.Sort(new SortListItem().Compare);
 			return lstItems;
@@ -37,12 +37,6 @@ namespace Chummer
 		private static XmlNode Find(XmlDocument objXmlDocument, string strName)
 		{
 			return objXmlDocument.SelectSingleNode("/chummer/traditions/tradition[name = " + XPathLiteral.Of(strName) + "]");
-		}
-
-		private static ListItem Item(XmlNode objXmlTradition)
-		{
-			XmlNode objXmlName = objXmlTradition["translate"] ?? objXmlTradition["name"];
-			return Item(objXmlTradition["name"].InnerText, objXmlName.InnerText);
 		}
 
 		private static ListItem Item(string strValue, string strName)

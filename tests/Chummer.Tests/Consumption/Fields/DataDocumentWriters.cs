@@ -282,7 +282,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "Weapon.Load", new Pin(Target.SaveFile, 2, "B954B6E06A899D23") },
 
 				{ "frmCreate.cmdDeleteQuality_Click", new Pin(Target.Clone, 1, "C8A32E47C452E21F") },
-				{ "frmSelectQuality.frmSelectQuality_Load", new Pin(Target.Clone, 1, "6A35F0ABAEC842D7") },
+				{ "QualityOffer.IncludesMetagenetic", new Pin(Target.Clone, 1, "B25E801F3DC19D35") },
 			};
 
 		public static IReadOnlyList<Write> All => Cached.Value;

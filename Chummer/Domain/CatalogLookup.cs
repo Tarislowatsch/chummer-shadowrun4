@@ -1,4 +1,6 @@
-﻿using System.Xml;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Xml;
 
 namespace Chummer
 {
@@ -39,6 +41,23 @@ namespace Chummer
 		public static XmlNodeList FindAll(string strFileName, string strPath, string strName)
 		{
 			return XmlManager.Instance.Load(strFileName).SelectNodes("/chummer/" + strPath + "[name = " + XPathLiteral.Of(strName) + "]");
+		}
+
+		/// <summary>
+		/// Entries of the categories a data file declares, in its order. Custom data may repeat one.
+		/// </summary>
+		public static IEnumerable<XmlNode> Categories(XmlDocument objXmlDocument)
+		{
+			return objXmlDocument.SelectNodes("/chummer/categories/category").Cast<XmlNode>()
+				.GroupBy(objXmlCategory => objXmlCategory.InnerText).Select(objRepeated => objRepeated.First());
+		}
+
+		/// <summary>
+		/// XPath condition for the entries of a category in the selected books.
+		/// </summary>
+		public static string InCategory(string strCategory, CharacterOptions objOptions)
+		{
+			return "category = " + XPathLiteral.Of(strCategory) + " and (" + objOptions.BookXPath() + ")";
 		}
 	}
 }

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using System.Xml;
 
 namespace Chummer
 {
@@ -10,8 +9,6 @@ namespace Chummer
         private string _strReturnValue = "";
 		private string _strForceValue = "";
 		private string _strExcludeCategory = "";
-
-		private XmlDocument _objXmlDocument = new XmlDocument();
 
 		#region Control Events
 		public frmSelectSkillGroup()
@@ -22,59 +19,9 @@ namespace Chummer
 
         private void frmSelectSkillGroup_Load(object sender, EventArgs e)
         {
-			List<ListItem> lstGroups = new List<ListItem>();
-			_objXmlDocument = XmlManager.Instance.Load("skills.xml");
-
-			if (_strForceValue == "")
-			{
-				// Build the list of Skill Groups found in the Skills file.
-				XmlNodeList objXmlSkillList = _objXmlDocument.SelectNodes("/chummer/skillgroups/name");
-				foreach (XmlNode objXmlSkill in objXmlSkillList)
-				{
-					bool blnAdd = true;
-					if (_strExcludeCategory != string.Empty)
-					{
-						blnAdd = false;
-						string[] strExcludes = _strExcludeCategory.Split(',');
-						string strExclude = "";
-						for (int i = 0; i <= strExcludes.Length - 1; i++)
-							strExclude += "category != \"" + strExcludes[i].Trim() + "\" and ";
-						// Remove the trailing " and ";
-						strExclude = strExclude.Substring(0, strExclude.Length - 5);
-
-						XmlNodeList objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/skills/skill[" + strExclude + " and skillgroup = \"" + objXmlSkill.InnerText + "\"]");
-						blnAdd = objXmlNodeList.Count > 0;
-					}
-
-					if (blnAdd)
-					{
-						ListItem objItem = new ListItem();
-						objItem.Value = objXmlSkill.InnerText;
-						if (objXmlSkill.Attributes != null)
-						{
-							if (objXmlSkill.Attributes["translate"] != null)
-								objItem.Name = objXmlSkill.Attributes["translate"].InnerText;
-							else
-								objItem.Name = objXmlSkill.InnerText;
-						}
-						else
-							objItem.Name = objXmlSkill.InnerXml;
-						lstGroups.Add(objItem);
-					}
-				}
-			}
-			else
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = _strForceValue;
-				objItem.Name = _strForceValue;
-				lstGroups.Add(objItem);
-			}
-			SortListItem objSort = new SortListItem();
-			lstGroups.Sort(objSort.Compare);
-			cboSkillGroup.ValueMember = "Value";
-			cboSkillGroup.DisplayMember = "Name";
-			cboSkillGroup.DataSource = lstGroups;
+			OfferList.ShowSorted(cboSkillGroup, _strForceValue == ""
+				? SkillOffer.SkillGroups(_strExcludeCategory)
+				: new List<ListItem> { new ListItem { Value = _strForceValue, Name = _strForceValue } });
 
             // Select the first Skill in the list.
             cboSkillGroup.SelectedIndex = 0;
