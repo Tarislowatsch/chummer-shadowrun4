@@ -12,8 +12,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class VehicleAdditionTests
 	{
-		private const string Creation = DeleteButtonTests.MagicianInCreation;
-		private const string Career = KarmaRaiseTests.Magician;
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Magician;
 		private const string AddMod = "tsVehicleAddMod_Click";
 		private const string FordDrone = "Ford LEBD-1 (Medium)";
 		private const int Percent = 30;
@@ -377,8 +377,8 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal("3 (Signal: 5)", sensor.Text);
 				Vehicle drone = character.Vehicles.Last();
-				Assert.Equal("Vehicle Sensor", KarmaUndoTests.Node(form, "treVehicles", drone.Gear[0].InternalId).Text);
-				Assert.Equal(drone.InternalId, KarmaUndoTests.Node(form, "treVehicles", drone.Mods.Last().InternalId).Parent.Tag);
+				Assert.Equal("Vehicle Sensor", FormHost.Node(form, "treVehicles", drone.Gear[0].InternalId).Text);
+				Assert.Equal(drone.InternalId, FormHost.Node(form, "treVehicles", drone.Mods.Last().InternalId).Parent.Tag);
 			}, AnswerPurchase);
 		}
 
@@ -441,11 +441,11 @@ namespace Chummer.GoldenMaster.Tests
 					return EquipmentForm.EnterNumber(dialog, 1000);
 				});
 
-				Assert.Equal(KarmaRaiseTests.Title("String_Retrofit") + " 0 to 1000", asked);
+				Assert.Equal(FormHost.Title("String_Retrofit") + " 0 to 1000", asked);
 				Vehicle drone = character.Vehicles.Last();
 				VehicleMod retrofit = drone.Mods.Single(mod => mod.Name == "Retrofit");
 				Assert.Equal("45000", retrofit.Cost);
-				Assert.Equal(drone.InternalId, KarmaUndoTests.Node(form, "treVehicles", retrofit.InternalId).Parent.Tag);
+				Assert.Equal(drone.InternalId, FormHost.Node(form, "treVehicles", retrofit.InternalId).Parent.Tag);
 			}, AnswerPurchase, buttons: new[] { FormHost.IDYES, FormHost.IDOK });
 		}
 
@@ -459,11 +459,11 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				TreeView tree = FormHost.ControlField<TreeView>(form, "treVehicles");
 				KarmaTooltipTests.OpenTab(tree);
-				TreeNode location = KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/stored"]).Parent;
+				TreeNode location = FormHost.Node(form, "treVehicles", outfit.Ids["van/stored"]).Parent;
 				string before = EquipmentOutfit.Saved(character);
 				foreach (TreeNode selected in new[]
 				{
-					null, tree.Nodes[0], location, location.Parent, KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/gear/gun"]),
+					null, tree.Nodes[0], location, location.Parent, FormHost.Node(form, "treVehicles", outfit.Ids["van/gear/gun"]),
 				})
 				{
 					tree.SelectedNode = selected;
@@ -477,9 +477,9 @@ namespace Chummer.GoldenMaster.Tests
 			}, new[] { FormHost.IDNO, FormHost.IDOK });
 
 			Assert.Equal(3, result.DialogTexts.Length);
-			Assert.Contains("[" + KarmaRaiseTests.Title("Message_DeleteVehicleLocation") + "]", result.DialogTexts[0]);
-			Assert.Contains("[" + KarmaRaiseTests.Title("Message_DeleteVehicle") + "]", result.DialogTexts[1]);
-			Assert.StartsWith("'" + KarmaRaiseTests.Title("MessageTitle_CannotRemoveGearWeapon") + "'", result.DialogTexts[2]);
+			Assert.Contains("[" + FormHost.Title("Message_DeleteVehicleLocation") + "]", result.DialogTexts[0]);
+			Assert.Contains("[" + FormHost.Title("Message_DeleteVehicle") + "]", result.DialogTexts[1]);
+			Assert.StartsWith("'" + FormHost.Title("MessageTitle_CannotRemoveGearWeapon") + "'", result.DialogTexts[2]);
 		}
 
 		// Only an empty location leaves the selection on the vehicle, where nothing else asks for saving.
@@ -586,7 +586,7 @@ namespace Chummer.GoldenMaster.Tests
 					})
 					|| PickMod(dialog, addition, button)
 					|| EquipmentForm.EnterNumber(dialog, Percent, button),
-				dialog => !addition.CancelsChoice && KarmaUndoTests.EnterText(dialog));
+				dialog => !addition.CancelsChoice && FormHost.EnterText(dialog));
 		}
 
 		private static Action<Form, Character> Used(int slots)

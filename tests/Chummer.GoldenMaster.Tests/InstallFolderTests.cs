@@ -63,7 +63,7 @@ namespace Chummer.GoldenMaster.Tests
 						result.Buttons = buttons;
 					InstallFolder.WarnIfReadOnly();
 					return null;
-				});
+				}).Checked();
 			}
 			finally
 			{
@@ -97,7 +97,6 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			FormHost.Result result = WarnFrom(folder);
 
-			Assert.Null(result.Error);
 			Assert.Empty(result.DialogTitles);
 		}
 
@@ -111,7 +110,6 @@ namespace Chummer.GoldenMaster.Tests
 
 			FormHost.Result result = WarnFrom(folder, FormHost.IDYES);
 
-			Assert.Null(result.Error);
 			Assert.Equal(new[] { "Folder Not Writable" }, result.DialogTitles);
 			string expected = "[Chummer cannot write to its folder: " + folder
 				+ "  Saving the options, printing a character with a portrait"
@@ -131,10 +129,8 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Result first = WarnFrom(folder);
 			FormHost.Result second = WarnFrom(folder);
 
-			Assert.Null(first.Error);
 			Assert.Single(first.DialogTitles);
 			Assert.Equal("True", StoredSilence());
-			Assert.Null(second.Error);
 			Assert.Empty(second.DialogTitles);
 		}
 
@@ -148,8 +144,6 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Result first = WarnFrom(folder);
 			FormHost.Result second = WarnFrom(folder);
 
-			Assert.Null(first.Error);
-			Assert.Null(second.Error);
 			Assert.Equal(2, first.DialogTitles.Concat(second.DialogTitles).Count());
 		}
 	}

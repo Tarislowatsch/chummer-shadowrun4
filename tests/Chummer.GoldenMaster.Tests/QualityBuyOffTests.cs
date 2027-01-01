@@ -41,7 +41,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			BuyOff();
 
-			Assert.NotNull(KarmaUndoTests.Data("qualities.xml", "/chummer/qualities/quality", Removable)["bonus"]["notoriety"]);
+			Assert.NotNull(LearnedItems.Data("qualities.xml", "/chummer/qualities/quality", Removable)["bonus"]["notoriety"]);
 		}
 
 		private static Outcome BuyOff()
@@ -50,7 +50,7 @@ namespace Chummer.GoldenMaster.Tests
 			Quality original = null;
 			FormHost.Shared.OpenChecked(Fixture, (form, character) =>
 			{
-				KarmaUndoTests.Pick(form, "treQualities", original.InternalId);
+				FormHost.Pick(form, "treQualities", original.InternalId);
 				outcome.OriginalBonuses = BonusesOf(character, original);
 				FormHost.Click(form, "cmdDeleteQuality_Click");
 
@@ -59,7 +59,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, loaded: character =>
 			{
 				character.Options.ConfirmDelete = false;
-				original = KarmaUndoTests.AddQuality(character, Removable, QualitySource.MetatypeRemovable);
+				original = LearnedItems.AddQuality(character, Removable, QualitySource.MetatypeRemovable);
 			});
 
 			Assert.NotSame(original, outcome.Replacement);

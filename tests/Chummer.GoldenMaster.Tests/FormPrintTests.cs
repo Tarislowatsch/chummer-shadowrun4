@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -111,8 +110,7 @@ namespace Chummer.GoldenMaster.Tests
 				return;
 			}
 
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
+			result.Checked();
 			Assert.False(dirty, relativePath + " is marked as changed right after opening:"
 				+ " closing it would ask to save.");
 

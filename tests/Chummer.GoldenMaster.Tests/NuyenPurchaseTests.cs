@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.FormHost;
 using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
 
 namespace Chummer.GoldenMaster.Tests
@@ -370,10 +371,10 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				FormHost.Click(form, "cmdAddGear_Click");
 				Armor armor = character.Armor.Single();
-				KarmaUndoTests.Pick(form, "treArmor", armor.InternalId);
+				FormHost.Pick(form, "treArmor", armor.InternalId);
 				FormHost.Click(form, "tsAddArmorGear_Click");
 				Vehicle vehicle = character.Vehicles.Single();
-				KarmaUndoTests.Pick(form, "treVehicles", vehicle.InternalId);
+				FormHost.Pick(form, "treVehicles", vehicle.InternalId);
 				pick = VoiceMask;
 				FormHost.Click(form, "tsVehicleAddGear_Click");
 				prices = string.Join(" ", character.Gear.Last().Cost, armor.Gear.Last().Cost, vehicle.Gear.Last().Cost);
@@ -496,7 +497,7 @@ namespace Chummer.GoldenMaster.Tests
 					Run(form, character, step);
 				int entries = character.ExpenseEntries.Count;
 				string[] before = purchase.Keys(character).ToArray();
-				string[] improvements = KarmaUndoTests.Improvements(character);
+				string[] improvements = ProbeObjects.ImprovementLines(character);
 
 				Run(form, character, purchase.Step);
 
@@ -505,7 +506,7 @@ namespace Chummer.GoldenMaster.Tests
 				if (outcome == Outcome.NotEnoughNuyen)
 				{
 					Assert.Equal(before, after);
-					Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
+					Assert.Equal(improvements, ProbeObjects.ImprovementLines(character));
 					Assert.Equal(nuyen, character.Nuyen);
 					Assert.Equal(entries, character.ExpenseEntries.Count);
 					return;
@@ -564,7 +565,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal(gear.InternalId, undo.ObjectId);
 				Assert.Equal(3, undo.Qty);
 
-				KarmaUndoTests.UndoLastExpense(form, character);
+				Expenses.UndoLastExpense(form, character);
 
 				Assert.Equal(1000000, character.Nuyen);
 				Assert.DoesNotContain(gear, purchase.Items(character));
@@ -584,7 +585,7 @@ namespace Chummer.GoldenMaster.Tests
 			FormHost.Shared.OpenChecked(Career, (form, character) =>
 			{
 				string[] owned = Ids(character.Cyberware).ToArray();
-				string[] improvements = KarmaUndoTests.Improvements(character);
+				string[] improvements = ProbeObjects.ImprovementLines(character);
 				string[] weapons = Ids(character.Weapons).ToArray();
 				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
 				string[] pieces = Ids(character.Cyberware).Except(owned).ToArray();
@@ -592,15 +593,15 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.True(character.Nuyen < Nuyen);
 				if (deleted)
 				{
-					KarmaUndoTests.Pick(form, "treCyberware", pieces[0]);
+					FormHost.Pick(form, "treCyberware", pieces[0]);
 					FormHost.Click(form, "cmdDeleteCyberware_Click");
 					Assert.DoesNotContain(pieces[0], Ids(character.Cyberware));
 				}
 
-				KarmaUndoTests.UndoLastExpense(form, character);
+				Expenses.UndoLastExpense(form, character);
 
 				Assert.Equal(owned, Ids(character.Cyberware));
-				Assert.Equal(improvements, KarmaUndoTests.Improvements(character));
+				Assert.Equal(improvements, ProbeObjects.ImprovementLines(character));
 				Assert.Equal(weapons, Ids(character.Weapons));
 				Assert.Equal(Nuyen, character.Nuyen);
 				Assert.DoesNotContain(FormHost.Nodes(FormHost.ControlField<TreeView>(form, "treCyberware").Nodes),
@@ -752,7 +753,7 @@ namespace Chummer.GoldenMaster.Tests
 					return;
 
 				Assert.True(character.Nuyen < nuyen);
-				KarmaUndoTests.UndoLastExpense(form, character);
+				Expenses.UndoLastExpense(form, character);
 
 				Assert.Equal(nuyen, character.Nuyen);
 				Assert.Equal(2 * Rounds - undone, stack.Quantity);

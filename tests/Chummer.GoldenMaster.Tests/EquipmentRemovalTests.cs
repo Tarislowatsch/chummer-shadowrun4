@@ -29,7 +29,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		public static IEnumerable<object[]> FormsAndTrees()
 		{
-			return from fixture in new[] { DeleteButtonTests.MagicianInCreation, KarmaRaiseTests.Magician }
+			return from fixture in new[] { Fixtures.MagicianInCreation, Fixtures.Magician }
 				from kind in Trees
 				select new object[] { fixture, kind };
 		}
@@ -40,10 +40,10 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation, false)]
-		[InlineData(DeleteButtonTests.MagicianInCreation, true)]
-		[InlineData(KarmaRaiseTests.Magician, false)]
-		[InlineData(KarmaRaiseTests.Magician, true)]
+		[InlineData(Fixtures.MagicianInCreation, false)]
+		[InlineData(Fixtures.MagicianInCreation, true)]
+		[InlineData(Fixtures.Magician, false)]
+		[InlineData(Fixtures.Magician, true)]
 		public void AnItemThatBelongsToAnotherStays(string fixture, bool ignoreRules)
 		{
 			EquipmentOutfit outfit = null;
@@ -69,14 +69,14 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "Armor", "armor")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "Weapon", "rifle")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "Gear", "pack")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "Vehicle", "van/stored")]
-		[InlineData(KarmaRaiseTests.Magician, "Armor", "armor")]
-		[InlineData(KarmaRaiseTests.Magician, "Weapon", "rifle")]
-		[InlineData(KarmaRaiseTests.Magician, "Gear", "pack")]
-		[InlineData(KarmaRaiseTests.Magician, "Vehicle", "van/stored")]
+		[InlineData(Fixtures.MagicianInCreation, "Armor", "armor")]
+		[InlineData(Fixtures.MagicianInCreation, "Weapon", "rifle")]
+		[InlineData(Fixtures.MagicianInCreation, "Gear", "pack")]
+		[InlineData(Fixtures.MagicianInCreation, "Vehicle", "van/stored")]
+		[InlineData(Fixtures.Magician, "Armor", "armor")]
+		[InlineData(Fixtures.Magician, "Weapon", "rifle")]
+		[InlineData(Fixtures.Magician, "Gear", "pack")]
+		[InlineData(Fixtures.Magician, "Vehicle", "van/stored")]
 		public void ADeletedLocationLeavesItsItems(string fixture, string kind, string stored)
 		{
 			EquipmentOutfit outfit = null;
@@ -84,7 +84,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				ShowTrees(form);
 				string tree = TreeName(kind);
-				TreeNode node = KarmaUndoTests.Node(form, tree, outfit.Ids[stored]);
+				TreeNode node = FormHost.Node(form, tree, outfit.Ids[stored]);
 				TreeNode location = node.Parent;
 				Assert.Equal(LocationOf(kind), location.Text);
 				TreeNode home = kind == "Vehicle" ? location.Parent : node.TreeView.Nodes[0];
@@ -96,7 +96,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				FormHost.Click(form, "cmdDelete" + kind + "_Click");
 
-				node = KarmaUndoTests.Node(form, tree, outfit.Ids[stored]);
+				node = FormHost.Node(form, tree, outfit.Ids[stored]);
 				Assert.Same(home, node.Parent);
 				Assert.True(home.IsExpanded);
 				Assert.Equal(inside, FormHost.Nodes(node.Nodes).Select(child => Convert.ToString(child.Tag)));
@@ -111,22 +111,22 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "van/mount/turret/scope/gear")]
-		[InlineData(DeleteButtonTests.MagicianInCreation, "van/mount/arm/gun/scope/gear")]
-		[InlineData(KarmaRaiseTests.Magician, "van/mount/turret/scope/gear")]
-		[InlineData(KarmaRaiseTests.Magician, "van/mount/arm/gun/scope/gear")]
+		[InlineData(Fixtures.MagicianInCreation, "van/mount/turret/scope/gear")]
+		[InlineData(Fixtures.MagicianInCreation, "van/mount/arm/gun/scope/gear")]
+		[InlineData(Fixtures.Magician, "van/mount/turret/scope/gear")]
+		[InlineData(Fixtures.Magician, "van/mount/arm/gun/scope/gear")]
 		public void GearDraggedOutOfAnAccessoryIsThereOnce(string fixture, string dragged)
 		{
 			EquipmentOutfit outfit = null;
 			FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
 				ShowTrees(form);
-				KarmaUndoTests.Pick(form, "treVehicles", outfit.Ids[dragged]);
-				TreeNode location = KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/stored"]).Parent;
+				FormHost.Pick(form, "treVehicles", outfit.Ids[dragged]);
+				TreeNode location = FormHost.Node(form, "treVehicles", outfit.Ids["van/stored"]).Parent;
 
 				new MainController(character).MoveVehicleGearParent(0, location, location.TreeView, null);
 
-				Assert.Same(location, KarmaUndoTests.Node(form, "treVehicles", outfit.Ids[dragged]).Parent);
+				Assert.Same(location, FormHost.Node(form, "treVehicles", outfit.Ids[dragged]).Parent);
 				Assert.Equal(2, Saved(character).Split(new[] { "<guid>" + outfit.Ids[dragged] }, StringSplitOptions.None).Length);
 			}, dialog => false, character => outfit = new EquipmentOutfit(character), new[] { FormHost.IDYES });
 		}
@@ -139,7 +139,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void TheLastPieceOfVehicleGearGoes(string reduced)
 		{
 			EquipmentOutfit outfit = null;
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				ShowTrees(form);
 
@@ -150,8 +150,8 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation)]
-		[InlineData(KarmaRaiseTests.Magician)]
+		[InlineData(Fixtures.MagicianInCreation)]
+		[InlineData(Fixtures.Magician)]
 		public void AModThatImprovedTheSensorTakesThatAlong(string fixture)
 		{
 			EquipmentOutfit outfit = null;
@@ -162,7 +162,7 @@ namespace Chummer.GoldenMaster.Tests
 				outfit.PickAndClick(form, "van/mount", DeleteHandler("van/mount"));
 
 				Assert.Equal("Large Drone Sensor", character.Vehicles.Last().Gear[0].Name);
-				Assert.StartsWith("Large Drone Sensor", KarmaUndoTests.Node(form, "treVehicles", outfit.Ids["van/gear"]).Text);
+				Assert.StartsWith("Large Drone Sensor", FormHost.Node(form, "treVehicles", outfit.Ids["van/gear"]).Text);
 			}, dialog => false, character =>
 			{
 				outfit = new EquipmentOutfit(character, "Vehicle");

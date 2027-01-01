@@ -31,9 +31,8 @@ namespace Chummer.GoldenMaster.Tests
 				character.Spells.Clear();
 				for (int i = 0; i < spells; i++)
 					character.Spells.Add(new Spell(character) { Name = "Manabolt", Category = "Combat" });
-			});
+			}).Checked();
 
-			Assert.Null(result.Error);
 			Assert.Equal(shown, string.Join(" | ", result.DialogTitles));
 		}
 

@@ -373,7 +373,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				foreach (Gear gear in own.Concat(Added()))
 				{
-					TreeNode node = KarmaUndoTests.Node(form, WeaponRack.InVehicle(place) ? "treVehicles" : "treGear", gear.InternalId);
+					TreeNode node = FormHost.Node(form, WeaponRack.InVehicle(place) ? "treVehicles" : "treGear", gear.InternalId);
 					if (node.Text != gear.DisplayName)
 						yield return node.Text + " instead of " + gear.DisplayName;
 					if (gear.Location != "" && node.Parent.Text != gear.Location)
@@ -490,7 +490,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Dictionary<string, Case> cases = null;
 			Case current = null;
-			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				foreach (KeyValuePair<string, Case> pair in cases)

@@ -81,7 +81,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("Vehicle")]
 		public void AnItemIsSoldWithWhatIsInsideIt(string kind)
 		{
-			Dictionary<string, string> sales = OutcomePerCase(KarmaRaiseTests.Magician, DeletableIn(kind),
+			Dictionary<string, string> sales = OutcomePerCase(Fixtures.Magician, DeletableIn(kind),
 				(character, item) => new EquipmentOutfit(character, kind), Outcome, SellAt(25));
 			PinnedLines.AssertEqual("Sales differ from the pin",
 				PinnedSales.Where(sale => KindOf(sale.Key) == kind).ToDictionary(sale => sale.Key, sale => sale.Value), sales);
@@ -143,7 +143,7 @@ namespace Chummer.GoldenMaster.Tests
 				List<TreeNode> nodes = new List<TreeNode> { tree.Nodes[0] };
 				if (stored != null)
 				{
-					nodes.Add(KarmaUndoTests.Node(form, tree.Name, outfit.Ids[stored]).Parent);
+					nodes.Add(FormHost.Node(form, tree.Name, outfit.Ids[stored]).Parent);
 					Assert.Equal(LocationOf(kind), nodes[1].Text);
 				}
 				foreach (TreeNode node in nodes)
@@ -284,7 +284,7 @@ namespace Chummer.GoldenMaster.Tests
 			WithOutfit(25, kind, (form, character, outfit) =>
 			{
 				string before = Saved(character);
-				TreeNode node = KarmaUndoTests.Node(form, TreeName(kind), outfit.Ids[item]);
+				TreeNode node = FormHost.Node(form, TreeName(kind), outfit.Ids[item]);
 				node.TreeView.SelectedNode = node;
 				node.Tag = Guid.NewGuid().ToString();
 				FormHost.SetClean(form);
@@ -302,7 +302,7 @@ namespace Chummer.GoldenMaster.Tests
 			Action<Character, EquipmentOutfit> prepare = null)
 		{
 			EquipmentOutfit outfit = null;
-			return FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			return FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				ShowTrees(form);
 				sale(form, character, outfit);

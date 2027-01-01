@@ -53,7 +53,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Equal("new", ExpenseListTests.VisibleList(form, "lst" + type).Items[0].SubItems[2].Text);
 				Assert.True(FormHost.IsDirty(form));
 			});
-			Assert.Equal(new[] { KarmaRaiseTests.Title("Title_Expense_" + type) }, result.DialogTitles);
+			Assert.Equal(new[] { FormHost.Title("Title_Expense_" + type) }, result.DialogTitles);
 		}
 
 		[Theory]

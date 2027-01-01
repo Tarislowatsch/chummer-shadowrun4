@@ -119,5 +119,15 @@ namespace Chummer.GoldenMaster.Tests
 				Specialization = spec,
 			};
 		}
+
+		internal static string[] ImprovementLines(Character character)
+		{
+			return character.Improvements.Select(improvement => string.Join("|",
+					improvement.ImproveSource, improvement.SourceName, improvement.ImproveType,
+					improvement.ImprovedName, improvement.Value, improvement.Rating,
+					improvement.Minimum, improvement.Maximum, improvement.Augmented,
+					improvement.AugmentedMaximum))
+				.OrderBy(line => line, StringComparer.Ordinal).ToArray();
+		}
 	}
 }

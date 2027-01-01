@@ -329,7 +329,7 @@ namespace Chummer.GoldenMaster.Tests
 			Dictionary<string, string> actual = new Dictionary<string, string>();
 			Dictionary<string, Scene> scenes = null;
 			Scene current = null;
-			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
 				foreach (string name in names)
@@ -338,7 +338,7 @@ namespace Chummer.GoldenMaster.Tests
 					string before = current.Describe(form);
 					string tree = EquipmentOutfit.Trees.Select(EquipmentOutfit.TreeName).First(candidate =>
 						FormHost.Nodes(FormHost.ControlField<TreeView>(form, candidate).Nodes).Any(node => Convert.ToString(node.Tag) == current.SelectedId));
-					KarmaUndoTests.Pick(form, tree, current.SelectedId);
+					FormHost.Pick(form, tree, current.SelectedId);
 					FormHost.SetClean(form);
 					FormHost.Click(form, handler);
 					actual.Add(name, before + " -> " + current.Asked + current.Describe(form) + current.FoldedAway(form) + (FormHost.IsDirty(form) ? "; dirty" : "; clean"));
@@ -363,10 +363,10 @@ namespace Chummer.GoldenMaster.Tests
 		public void AWeaponNeedsAMount()
 		{
 			Scene scene = null;
-			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				EquipmentOutfit.ShowTrees(form);
-				KarmaUndoTests.Pick(form, "treWeapons", scene.SelectedId);
+				FormHost.Pick(form, "treWeapons", scene.SelectedId);
 
 				FormHost.Click(form, Mount);
 
@@ -386,9 +386,9 @@ namespace Chummer.GoldenMaster.Tests
 		public void ReducingGearWithTwoFociAboveTheLimit()
 		{
 			Scene scene = null;
-			FormHost.Result result = FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
-				Gear[] foci = { KarmaUndoTests.AddFocus(character, 100), KarmaUndoTests.AddFocus(character, 100) };
+				Gear[] foci = { LearnedItems.AddFocus(character, 100), LearnedItems.AddFocus(character, 100) };
 				foreach (Gear focus in foci)
 				{
 					focus.Bonded = true;
@@ -396,7 +396,7 @@ namespace Chummer.GoldenMaster.Tests
 					character.Improvements.Add(ProbeObjects.NewImprovement(Improvement.ImprovementType.Memory, "", "", 1,
 						Improvement.ImprovementSource.Gear, focus.InternalId, false));
 				}
-				KarmaUndoTests.Pick(form, "treGear", scene.SelectedId);
+				FormHost.Pick(form, "treGear", scene.SelectedId);
 				FormHost.SetClean(form);
 
 				FormHost.Click(form, Reduce);

@@ -10,8 +10,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class GearAdditionTests
 	{
-		private const string Creation = DeleteButtonTests.MagicianInCreation;
-		private const string Career = KarmaRaiseTests.Magician;
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Magician;
 		private const string AddGear = "cmdAddGear_Click";
 		private const string AddPlugin = "tsGearAddAsPlugin_Click";
 		private const string AddMore = "cmdGearIncreaseQty_Click";
@@ -1600,7 +1600,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static bool Choose(Form dialog)
 		{
-			return KarmaUndoTests.EnterText(dialog) || FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { });
+			return FormHost.EnterText(dialog) || FormHost.Confirm<frmSelectWeaponCategory>(dialog, () => { });
 		}
 
 		private static Addition Item(string handler, string[] item, Action<Form, Character> holder)
@@ -1654,7 +1654,7 @@ namespace Chummer.GoldenMaster.Tests
 			return (form, character) =>
 			{
 				ImplantAdditionTests.Implant(form, character, category, item, null);
-				KarmaUndoTests.Pick(form, "treCyberware", character.Cyberware.Last().InternalId);
+				FormHost.Pick(form, "treCyberware", character.Cyberware.Last().InternalId);
 			};
 		}
 

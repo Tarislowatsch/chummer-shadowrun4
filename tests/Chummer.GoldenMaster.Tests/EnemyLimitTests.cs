@@ -78,7 +78,7 @@ namespace Chummer.GoldenMaster.Tests
 			string seen = After(method, enemies, 0, form =>
 			{
 				Call(form, "cmdAddQuality_Click", form, EventArgs.Empty);
-				added = KarmaUndoTests.Of(form).Qualities.Any(quality => quality.Name == "Combat Paralysis")
+				added = FormHost.CharacterOf(form).Qualities.Any(quality => quality.Name == "Combat Paralysis")
 					? " added" : "";
 			}, character =>
 			{

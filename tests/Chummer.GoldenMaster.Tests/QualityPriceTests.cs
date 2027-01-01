@@ -1,9 +1,11 @@
 ﻿using System.Linq;
 using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
+using static Chummer.GoldenMaster.Tests.FormHost;
 using static Chummer.GoldenMaster.Tests.KarmaPurchaseTests;
 using static Chummer.GoldenMaster.Tests.KarmaRaiseTests;
-using static Chummer.GoldenMaster.Tests.KarmaUndoTests;
+using static Chummer.GoldenMaster.Tests.LearnedItems;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -13,7 +15,7 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		[Theory]
 		[InlineData(Magician)]
-		[InlineData(DeleteButtonTests.MagicianInCreation)]
+		[InlineData(Fixtures.MagicianInCreation)]
 		public void TheShownPrice(string fixture)
 		{
 			Form choice = null;
@@ -46,7 +48,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(4, false)]
 		public void MartialArtsCountTowardsTheLimitInCreation(int rating, bool added)
 		{
-			FormHost.Result result = FormHost.Shared.OpenChecked(DeleteButtonTests.MagicianInCreation, (form, character) =>
+			FormHost.Result result = FormHost.Shared.OpenChecked(Fixtures.MagicianInCreation, (form, character) =>
 			{
 				FormHost.Click(form, "cmdAddQuality_Click");
 				Assert.Equal(added ? 1 : 0, character.Qualities.Count);

@@ -25,7 +25,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AnActiveSkill(string fixture, string name, KarmaRaiseTests.Trait trait, int rating, int price)
 		{
 			Character character = Load(fixture, c => KarmaRaiseTests.Prepare(c, trait, name));
-			Skill skill = KarmaRaiseTests.Skill(character, name);
+			Skill skill = SkillForms.Skill(character, name);
 			Assert.Equal(rating, skill.Rating);
 			Assert.Equal(price, new KarmaCost(character).Skill(skill));
 		}
@@ -34,8 +34,8 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(KarmaRaiseTests.KnowledgeSkillRaises), MemberType = typeof(KarmaRaiseTests))]
 		public void AKnowledgeSkill(string name, KarmaRaiseTests.Trait trait, int rating, int price)
 		{
-			Character character = Load(KarmaRaiseTests.Magician, c => KarmaRaiseTests.Prepare(c, trait, name));
-			Skill skill = KarmaRaiseTests.Skill(character, name);
+			Character character = Load(Fixtures.Magician, c => KarmaRaiseTests.Prepare(c, trait, name));
+			Skill skill = SkillForms.Skill(character, name);
 			Assert.Equal(rating, skill.Rating);
 			Assert.Equal(price, new KarmaCost(character).Skill(skill));
 		}
@@ -44,8 +44,8 @@ namespace Chummer.GoldenMaster.Tests
 		[MemberData(nameof(KarmaRaiseTests.LinguisticsRaises), MemberType = typeof(KarmaRaiseTests))]
 		public void Linguistics(string name, int rating, int price)
 		{
-			Character character = Load(KarmaRaiseTests.Magician, c => KarmaRaiseTests.PrepareLinguistics(c, name));
-			Skill skill = KarmaRaiseTests.Skill(character, name);
+			Character character = Load(Fixtures.Magician, c => KarmaRaiseTests.PrepareLinguistics(c, name));
+			Skill skill = SkillForms.Skill(character, name);
 			Assert.Equal(rating, skill.Rating);
 			Assert.Equal(price, new KarmaCost(character).Skill(skill));
 		}
@@ -53,7 +53,7 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void ASpecialization()
 		{
-			Character character = Load(KarmaRaiseTests.Magician, c => { });
+			Character character = Load(Fixtures.Magician, c => { });
 			Assert.Equal(KarmaRaiseTests.SpecializationRate, KarmaCost.Specialization(character.Options));
 		}
 
@@ -62,7 +62,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void ASkillGroup(string fixture, string name, int rating, int price)
 		{
 			Character character = Load(fixture, c => { });
-			Assert.Equal(rating, KarmaRaiseTests.Group(character, name).Rating);
+			Assert.Equal(rating, SkillForms.Group(character, name).Rating);
 			Assert.Equal(price, KarmaCost.SkillGroup(character.Options, rating));
 		}
 
@@ -91,7 +91,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			CharacterOptions options = PurchaseRates();
 			options.AlternateComplexFormCost = likeSpells;
-			string category = KarmaUndoTests.Data("programs.xml", "/chummer/programs/program", name)["category"].InnerText;
+			string category = LearnedItems.Data("programs.xml", "/chummer/programs/program", name)["category"].InnerText;
 			Assert.Equal(price, KarmaCost.NewComplexForm(options, new TechProgram(new Character()) { Category = category }));
 		}
 
@@ -135,8 +135,8 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("Anatomy", false)]
 		public void UneducatedInThePrintedBp(string name, bool doubled)
 		{
-			int plain = PrintedBp(Load(KarmaRaiseTests.Magician, c => { }), name);
-			int uneducated = PrintedBp(Load(KarmaRaiseTests.Magician, c => c.Uneducated = true), name);
+			int plain = PrintedBp(Load(Fixtures.Magician, c => { }), name);
+			int uneducated = PrintedBp(Load(Fixtures.Magician, c => c.Uneducated = true), name);
 			Assert.True(plain > 0);
 			Assert.Equal(doubled ? 2 * plain : plain, uneducated);
 		}
@@ -152,7 +152,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			using (StringWriter text = new StringWriter())
 			{
-				KarmaRaiseTests.Skill(character, name).Print(new XmlTextWriter(text));
+				SkillForms.Skill(character, name).Print(new XmlTextWriter(text));
 				XmlDocument print = new XmlDocument();
 				print.LoadXml(text.ToString());
 				return int.Parse(print.SelectSingleNode("//bp").InnerText);

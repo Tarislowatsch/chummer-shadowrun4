@@ -15,6 +15,14 @@ namespace Chummer.GoldenMaster.Tests
 
 		public static string CharactersDir => Path.Combine(RepoRoot, "tests", "fixtures", "characters");
 
+		// Example characters, in career mode unless the name says otherwise.
+		internal const string Magician = @"Another Rainy Night\Thomas McAllister.chum";
+		// Two echoes at grade 2: the next one costs karma.
+		internal const string Technomancer = @"Horizon Adventures\Columbian Subterfuge\Nahimana Three-Fires.chum";
+		internal const string MagicianWithStackedFocus = @"constructed\Thomas McAllister (stacked focus).chum";
+		internal const string MagicianInCreation = @"examples\Combat Mage.chum";
+		internal const string TechnomancerInCreation = @"examples\Technomancer.chum";
+
 		// Relative paths keep test case names stable across machines.
 		public static IEnumerable<string> RelativePaths()
 		{

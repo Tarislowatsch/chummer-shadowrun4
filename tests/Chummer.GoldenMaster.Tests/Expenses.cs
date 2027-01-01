@@ -71,5 +71,16 @@ namespace Chummer.GoldenMaster.Tests
 			ExpenseListTests.VisibleList(form, "lst" + entry.Type).Items.Cast<ListViewItem>()
 				.Single(item => item.SubItems[3].Text == entry.InternalId).Selected = true;
 		}
+
+		internal static void UndoLastExpense(Form form, Character character)
+		{
+			UndoExpense(form, character.ExpenseEntries.Last());
+		}
+
+		internal static void UndoExpense(Form form, ExpenseLogEntry entry)
+		{
+			Expenses.Select(form, entry);
+			FormHost.Click(form, "tsUndo" + entry.Type + "Expense_Click");
+		}
 	}
 }

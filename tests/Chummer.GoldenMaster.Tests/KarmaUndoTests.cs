@@ -4,6 +4,11 @@ using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.Fixtures;
+using static Chummer.GoldenMaster.Tests.FormHost;
+using static Chummer.GoldenMaster.Tests.GradeBonuses;
+using static Chummer.GoldenMaster.Tests.LearnedItems;
+using static Chummer.GoldenMaster.Tests.LearningForm;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -11,13 +16,9 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class KarmaUndoTests
 	{
-		private const string Magician = KarmaRaiseTests.Magician;
-		// Two echoes at grade 2: the next one costs karma.
-		private const string Technomancer = KarmaRaiseTests.Technomancer;
 		private const int Karma = 200;
 		private const string Ungrouped = "Perception";
 		private const string Exotic = "Exotic Melee Weapon";
-		internal const string Stacked = @"constructed\Thomas McAllister (stacked focus).chum";
 
 		// Two exotic skills of one name: only the specialization tells them apart.
 		[Theory]
@@ -70,7 +71,7 @@ namespace Chummer.GoldenMaster.Tests
 				character.Improvements.RemoveAll(improvement => IsGradeBonus(improvement));
 			}, form =>
 			{
-				Character character = Of(form);
+				Character character = CharacterOf(form);
 				grade = Grade(character);
 				maximum = Maximum(character);
 				grades = Grades(form);
@@ -95,7 +96,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(fixture, character => { }, form =>
 			{
 				FormHost.Click(form, "cmdAddMetamagic_Click");
-				Character character = Of(form);
+				Character character = CharacterOf(form);
 				Assert.Contains(metamagic, character.Metamagics.Select(entry => entry.Name));
 			}, (form, character) =>
 			{
@@ -119,7 +120,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, form =>
 			{
 				FormHost.Click(form, "cmdImproveInitiation_Click");
-				AssertFollows(Of(form), biowire);
+				AssertFollows(CharacterOf(form), biowire);
 			}, (form, character) => AssertFollows(character, biowire));
 		}
 
@@ -132,7 +133,7 @@ namespace Chummer.GoldenMaster.Tests
 				form =>
 				{
 					FormHost.Click(form, "cmdAddQuality_Click");
-					Assert.Contains("Goring Horns", Of(form).Weapons.Select(weapon => weapon.Name));
+					Assert.Contains("Goring Horns", CharacterOf(form).Weapons.Select(weapon => weapon.Name));
 				}, (form, character) =>
 				{
 					Assert.DoesNotContain("Goring Horns", QualityNames(character));
@@ -146,9 +147,9 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(Magician, character => { }, form =>
 			{
 				FormHost.Click(form, "cmdAddQuality_Click");
-				Quality added = Of(form).Qualities.Last();
+				Quality added = CharacterOf(form).Qualities.Last();
 				Assert.Equal("Toughness", added.Name);
-				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == added.InternalId);
+				Assert.Contains(CharacterOf(form).Improvements, entry => entry.SourceName == added.InternalId);
 			}, (form, character) =>
 				Assert.DoesNotContain("Toughness", QualityNames(character)),
 			dialog => Pick<frmSelectQuality>(dialog, "lstQualities", "Toughness"));
@@ -163,7 +164,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(Magician, character => character.Spells.Clear(), form =>
 			{
 				FormHost.Click(form, "cmdAddSpell_Click");
-				Assert.Equal(name, Of(form).Spells.Single().Name);
+				Assert.Equal(name, CharacterOf(form).Spells.Single().Name);
 			}, (form, character) => Assert.Empty(character.Spells),
 			dialog => PickSpell(dialog, name));
 		}
@@ -179,11 +180,11 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(Magician, character => character.MartialArts.Clear(), form =>
 			{
 				FormHost.Click(form, "cmdAddMartialArt_Click");
-				MartialArt art = Of(form).MartialArts.Single();
+				MartialArt art = CharacterOf(form).MartialArts.Single();
 				if (translated)
 					Node(form, "treMartialArts", art.Name).Text = "Translated";
 				if (advantage)
-					AddAdvantage(Of(form), art);
+					AddAdvantage(CharacterOf(form), art);
 			}, (form, character) => Assert.Empty(character.MartialArts),
 			dialog => Pick<frmSelectMartialArt>(dialog, "lstMartialArts", "Arnis De Mano"));
 		}
@@ -198,7 +199,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Pick(form, "treMartialArts", "Arnis De Mano");
 				FormHost.Click(form, "cmdImproveMartialArtsRating_Click");
-				Assert.Equal(2, Of(form).MartialArts.Single().Rating);
+				Assert.Equal(2, CharacterOf(form).MartialArts.Single().Rating);
 				if (!selected)
 					FormHost.ControlField<TreeView>(form, "treMartialArts").SelectedNode = null;
 			}, (form, character) =>
@@ -218,7 +219,7 @@ namespace Chummer.GoldenMaster.Tests
 			}, form =>
 			{
 				FormHost.Click(form, "cmdAddManeuver_Click");
-				Assert.Equal("Clinch", Of(form).MartialArtManeuvers.Single().Name);
+				Assert.Equal("Clinch", CharacterOf(form).MartialArtManeuvers.Single().Name);
 			}, (form, character) => Assert.Empty(character.MartialArtManeuvers),
 			dialog => Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch"));
 		}
@@ -230,7 +231,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(Technomancer, character => character.TechPrograms.Clear(), form =>
 			{
 				FormHost.Click(form, "cmdAddComplexForm_Click");
-				Assert.Equal("Empathy Software", Of(form).TechPrograms.Single().Name);
+				Assert.Equal("Empathy Software", CharacterOf(form).TechPrograms.Single().Name);
 			}, (form, character) => Assert.Empty(character.TechPrograms),
 			dialog => PickProgram(dialog, "Empathy Software"));
 		}
@@ -242,7 +243,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Undo(Technomancer, character => AddComplexForm(character, true), form =>
 			{
-				TechProgram program = Of(form).TechPrograms.Single();
+				TechProgram program = CharacterOf(form).TechPrograms.Single();
 				Pick(form, "treComplexForms",
 					option ? program.Options.Single().InternalId : program.InternalId);
 				FormHost.Click(form, "cmdImproveComplexForm_Click");
@@ -267,7 +268,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(Technomancer, character => AddComplexForm(character, false), form =>
 			{
 				ClickAddOption(form);
-				Assert.Equal(name, Of(form).TechPrograms.Single().Options.Single().Name);
+				Assert.Equal(name, CharacterOf(form).TechPrograms.Single().Options.Single().Name);
 			}, (form, character) => Assert.Empty(character.TechPrograms.Single().Options),
 			dialog => Pick<frmSelectProgramOption>(dialog, "lstOptions", name)
 				|| EnterText(dialog));
@@ -279,14 +280,14 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Character character = Fixtures.Load(Magician, new RecordingMugshotStore());
 			Gear focus = AddFocus(character);
-			string[] before = Improvements(character);
+			string[] before = ProbeObjects.ImprovementLines(character);
 			int foci = character.Foci.Count;
 			character.Foci.Add(new Focus { GearId = focus.InternalId, Rating = 1 });
 			focus.Bonded = true;
 			ImprovementManager manager = new ImprovementManager(character);
 			manager.CreateImprovements(Improvement.ImprovementSource.Gear, focus.InternalId, focus.Bonus, false, 1, focus.Name);
 			manager.Commit();
-			Assert.NotEqual(before, Improvements(character));
+			Assert.NotEqual(before, ProbeObjects.ImprovementLines(character));
 			ExpenseLogEntry entry = new ExpenseLogEntry
 			{
 				Undo = Expenses.Undo(KarmaExpenseType.BindFocus, focus.InternalId),
@@ -296,7 +297,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.False(focus.Bonded);
 			Assert.Equal(foci, character.Foci.Count);
-			Assert.Equal(before, Improvements(character));
+			Assert.Equal(before, ProbeObjects.ImprovementLines(character));
 		}
 
 		// Unchecked by hand, the binding is lost without a refund.
@@ -306,7 +307,7 @@ namespace Chummer.GoldenMaster.Tests
 			Gear focus = null;
 			FormHost.Shared.OpenChecked(Magician, (form, character) =>
 			{
-				string[] before = Improvements(character);
+				string[] before = ProbeObjects.ImprovementLines(character);
 				int foci = character.Foci.Count;
 				Node(form, "treFoci", focus.InternalId).Checked = true;
 				Assert.True(focus.Bonded);
@@ -316,7 +317,7 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.False(focus.Bonded);
 				Assert.Equal(foci, character.Foci.Count);
-				Assert.Equal(before, Improvements(character));
+				Assert.Equal(before, ProbeObjects.ImprovementLines(character));
 				Assert.Equal(karma, character.Karma);
 			}, dialog => false, character =>
 			{
@@ -340,8 +341,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Node(form, "treFoci", focus.InternalId).Checked = true;
 				Assert.True(focus.Bonded);
-				Assert.Equal(foci + 1, Of(form).Foci.Count);
-				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == focus.InternalId);
+				Assert.Equal(foci + 1, CharacterOf(form).Foci.Count);
+				Assert.Contains(CharacterOf(form).Improvements, entry => entry.SourceName == focus.InternalId);
 			}, (form, character) =>
 			{
 				Assert.False(focus.Bonded);
@@ -354,7 +355,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AnUndoneBindingFreesTheStackedFocus()
 		{
 			StackedFocus stack = null;
-			Undo(Stacked, character =>
+			Undo(MagicianWithStackedFocus, character =>
 			{
 				stack = character.StackedFoci.Single();
 				stack.Gear[0].Bonus = Data("gear.xml", "/chummer/gears/gear", "Power Focus")["bonus"];
@@ -362,7 +363,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Node(form, "treFoci", stack.InternalId).Checked = true;
 				Assert.True(stack.Bonded);
-				Assert.Contains(Of(form).Improvements, entry => entry.SourceName == stack.InternalId);
+				Assert.Contains(CharacterOf(form).Improvements, entry => entry.SourceName == stack.InternalId);
 			}, (form, character) =>
 			{
 				Assert.False(stack.Bonded);
@@ -378,7 +379,7 @@ namespace Chummer.GoldenMaster.Tests
 			Undo(Magician, character => character.GroupMember = !join, form =>
 			{
 				FormHost.ControlField<CheckBox>(form, "chkJoinGroup").Checked = join;
-				Assert.Equal(join, Of(form).GroupMember);
+				Assert.Equal(join, CharacterOf(form).GroupMember);
 			}, (form, character) =>
 			{
 				Assert.Equal(!join, character.GroupMember);
@@ -396,16 +397,16 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Undo(fixture, character => character.MartialArts.Clear(), form =>
 			{
-				string[] before = Improvements(Of(form));
+				string[] before = ProbeObjects.ImprovementLines(CharacterOf(form));
 				string[] trees = Trees(form);
 				FormHost.Click(form, "cmdAdd" + kind + "_Click");
-				Pick(form, tree, Of(form).ExpenseEntries.Last().Undo.ObjectId);
+				Pick(form, tree, CharacterOf(form).ExpenseEntries.Last().Undo.ObjectId);
 				if (kind == "MartialArt")
-					AddAdvantage(Of(form), Of(form).MartialArts.Single());
+					AddAdvantage(CharacterOf(form), CharacterOf(form).MartialArts.Single());
 
 				FormHost.Click(form, "cmdDelete" + kind + "_Click");
 
-				Assert.Equal(before, Improvements(Of(form)));
+				Assert.Equal(before, ProbeObjects.ImprovementLines(CharacterOf(form)));
 				Assert.Equal(trees, Trees(form));
 			}, (form, character) => { }, dialog =>
 				PickSpell(dialog, name)
@@ -422,7 +423,7 @@ namespace Chummer.GoldenMaster.Tests
 			Character character = Fixtures.Load(Technomancer, new RecordingMugshotStore());
 			AddComplexForm(character, true);
 			string before = Fixtures.PrintLoaded(character);
-			string[] improvements = Improvements(character);
+			string[] improvements = ProbeObjects.ImprovementLines(character);
 			int saved = character.Karma, karma = saved;
 			foreach (KarmaExpenseType type in Enum.GetValues(typeof(KarmaExpenseType)).Cast<KarmaExpenseType>()
 				.Except(new[] { KarmaExpenseType.ImproveAttribute, KarmaExpenseType.JoinGroup, KarmaExpenseType.LeaveGroup }))
@@ -436,7 +437,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.DoesNotContain(entry, character.ExpenseEntries);
 			}
 			character.Karma = saved;
-			Assert.Equal(improvements, Improvements(character));
+			Assert.Equal(improvements, ProbeObjects.ImprovementLines(character));
 			Assert.Equal(before, Fixtures.PrintLoaded(character));
 		}
 
@@ -451,14 +452,14 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				ImprovementManager manager = new ImprovementManager(character);
 				manager.SetGradeBonus(magic, 1);
-				string[] before = Improvements(character);
+				string[] before = ProbeObjects.ImprovementLines(character);
 				XmlNode choice = XmlManager.Instance.Load("powers.xml").SelectSingleNode(
 					"/chummer/powers/power[name = \"Improved Ability (Combat)\"]/bonus");
 
 				Assert.False(manager.CreateImprovements(
 					Improvement.ImprovementSource.Power, "cancelled", choice));
 
-				Assert.Equal(before, Improvements(character));
+				Assert.Equal(before, ProbeObjects.ImprovementLines(character));
 			}, dialog => false);
 
 			Assert.Single(result.DialogTitles, "Choose a Skill");
@@ -471,15 +472,15 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			FormHost.Result result = FormHost.Shared.OpenChecked(fixture, (form, character) =>
 			{
-				string[] before = Improvements(character);
+				string[] before = ProbeObjects.ImprovementLines(character);
 				string[] trees = Trees(form);
 				raise(form);
 				Assert.True(character.Karma < Karma);
 
-				UndoLastExpense(form, character);
+				Expenses.UndoLastExpense(form, character);
 
 				Assert.Equal(Karma, character.Karma);
-				Assert.Equal(before, Improvements(character));
+				Assert.Equal(before, ProbeObjects.ImprovementLines(character));
 				Assert.Equal(trees, Trees(form));
 				check(form, character);
 				Assert.False(FormHost.ControlField<bool>(form, "_blnSkipRefresh"));
@@ -491,120 +492,15 @@ namespace Chummer.GoldenMaster.Tests
 				prepare(character);
 			}, new[] { FormHost.IDYES });
 
-			string undo = LanguageManager.Instance.GetString("MessageTitle_UndoExpense");
+			string undo = Title("MessageTitle_UndoExpense");
 			Assert.Single(result.DialogTitles, undo);
 			// The undo itself asks nothing else.
 			Assert.Equal(undo, result.DialogTitles.Last());
 		}
 
-		internal static Character Of(Form form)
-		{
-			return FormHost.ControlField<Character>(form, "_objCharacter");
-		}
-
-		internal static XmlNode Data(string file, string path, string name)
-		{
-			return XmlManager.Instance.Load(file).SelectSingleNode(path + "[name = \"" + name + "\"]");
-		}
-
-		internal static void Follow(Character character, Metamagic echo)
-		{
-			ImprovementManager manager = new ImprovementManager(character);
-			manager.RemoveImprovements(echo.SourceType, echo.InternalId);
-			manager.CreateImprovements(echo.SourceType, echo.InternalId, echo.Bonus, false,
-				Grade(character), echo.DisplayNameShort);
-			manager.Commit();
-		}
-
-		// The follower's bonus is the grade itself.
-		internal static void AssertFollows(Character character, Metamagic follower)
-		{
-			Improvement granted = character.Improvements.Single(entry => entry.SourceName == follower.InternalId);
-			Assert.Equal(follower.SourceType, granted.ImproveSource);
-			Assert.Equal(Grade(character), granted.Value);
-		}
-
-		internal static Metamagic WithoutBonus(Character character)
-		{
-			Metamagic echo = new Metamagic(character);
-			echo.Create(Data("echoes.xml", "/chummer/echoes/echo", "Blur"), character,
-				Improvement.ImprovementSource.Echo);
-			Assert.Null(echo.Bonus);
-			return echo;
-		}
-
-		internal static Gear AddFocus(Character character, int force = 1)
-		{
-			Gear focus = new Gear(character);
-			focus.Create(Data("gear.xml", "/chummer/gears/gear", "Power Focus"), character,
-				force, new List<Weapon>(), "", false, false, false);
-			character.Gear.Add(focus);
-			return focus;
-		}
-
 		private static string[] Grades(Form form)
 		{
 			return FormHost.ControlField<ListBox>(form, "lstInitiation").Items.Cast<string>().ToArray();
-		}
-
-		internal static Quality AddQuality(Character character, string name,
-			QualitySource source = QualitySource.Selected, string text = "")
-		{
-			Quality quality = new Quality(character);
-			quality.Create(Data("qualities.xml", "/chummer/qualities/quality", name), character, source,
-				new TreeNode(), new List<Weapon>(), text);
-			character.Qualities.Add(quality);
-			return quality;
-		}
-
-		internal static Spell AddSpell(Character character)
-		{
-			Spell spell = new Spell(character);
-			spell.Create(Data("spells.xml", "/chummer/spells/spell", "Manabolt"), character);
-			character.Spells.Clear();
-			character.Spells.Add(spell);
-			return spell;
-		}
-
-		internal static void AddMartialArt(Character character, int rating, string name = "Arnis De Mano")
-		{
-			MartialArt art = new MartialArt(character);
-			art.Create(Data("martialarts.xml", "/chummer/martialarts/martialart", name), character);
-			art.Rating = rating;
-			character.MartialArts.Clear();
-			character.MartialArts.Add(art);
-		}
-
-		internal static void AddMartialArtWithManeuvers(Character character, int rating, int maneuvers)
-		{
-			AddMartialArt(character, rating);
-			SetManeuvers(character, maneuvers);
-		}
-
-		internal static void SetManeuvers(Character character, int count)
-		{
-			character.MartialArtManeuvers.Clear();
-			character.MartialArtManeuvers.AddRange(Enumerable.Range(0, count).Select(i => new MartialArtManeuver(character)));
-		}
-
-		internal static void SetAdvantages(Character character, MartialArt art, int count)
-		{
-			art.Advantages.Clear();
-			art.Advantages.AddRange(Enumerable.Range(0, count).Select(i => new MartialArtAdvantage(character)));
-		}
-
-		// To the art of AddMartialArt, always the first one.
-		internal static void ClickAddAdvantage(Form form)
-		{
-			Pick(form, "treMartialArts", Of(form).MartialArts.First().Name);
-			FormHost.Click(form, "tsMartialArtsAddAdvantage_Click");
-		}
-
-		// To the only complex form.
-		internal static void ClickAddOption(Form form)
-		{
-			Pick(form, "treComplexForms", Of(form).TechPrograms.Single().InternalId);
-			FormHost.Click(form, "tsAddComplexFormOption_Click");
 		}
 
 		private static void AddAdvantage(Character character, MartialArt art)
@@ -616,73 +512,6 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Contains(character.Improvements, entry => entry.SourceName == advantage.InternalId);
 		}
 
-		internal static void AddComplexForm(Character character, bool withOption)
-		{
-			TechProgram program = new TechProgram(character);
-			program.Create(Data("programs.xml", "/chummer/programs/program", "Attack"), character);
-			program.Rating = 4;
-			character.TechPrograms.Clear();
-			character.TechPrograms.Add(program);
-			if (!withOption)
-				return;
-			TechProgramOption option = new TechProgramOption(character);
-			option.Create(Data("programs.xml", "/chummer/options/option", "Armor Piercing"), character);
-			option.Rating = 1;
-			program.Options.Add(option);
-		}
-
-		internal static void Choose(Form dialog, string list, string name)
-		{
-			FormHost.ControlField<ListBox>(dialog, list).SelectedValue = name;
-		}
-
-		internal static bool Pick<T>(Form dialog, string list, string name) where T : Form
-		{
-			return FormHost.Confirm<T>(dialog, () => Choose(dialog, list, name));
-		}
-
-		// A power of a quality brings its text along.
-		internal static bool EnterText(Form dialog)
-		{
-			return FormHost.Confirm<frmSelectText>(dialog, () =>
-			{
-				TextBox text = FormHost.ControlField<TextBox>(dialog, "txtValue");
-				if (text.Text == "")
-					text.Text = "Test";
-			});
-		}
-
-		internal static bool PickProgram(Form dialog, string name)
-		{
-			return FormHost.Confirm<frmSelectProgram>(dialog, () => Pick(dialog, "trePrograms", name));
-		}
-
-		internal static bool PickSpell(Form dialog, string name)
-		{
-			return FormHost.Confirm<frmSelectSpell>(dialog, () => Pick(dialog, "treSpells", name));
-		}
-
-		// A health spell: a combat spell needs more choices.
-		internal static bool DesignSpell(Form dialog, string name)
-		{
-			return FormHost.Confirm<frmCreateSpell>(dialog, () =>
-			{
-				FormHost.ControlField<TextBox>(dialog, "txtName").Text = name;
-				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Health";
-			});
-		}
-
-		internal static void Pick(Form dialog, string tree, string tag)
-		{
-			FormHost.ControlField<TreeView>(dialog, tree).SelectedNode = Node(dialog, tree, tag);
-		}
-
-		internal static TreeNode Node(Form form, string tree, string tag)
-		{
-			return FormHost.Nodes(FormHost.ControlField<TreeView>(form, tree).Nodes)
-				.Single(node => Convert.ToString(node.Tag) == tag);
-		}
-
 		// Sorted: a purchase sorts its tree.
 		private static string[] Trees(Control control)
 		{
@@ -691,58 +520,15 @@ namespace Chummer.GoldenMaster.Tests
 				.OrderBy(line => line, StringComparer.Ordinal).ToArray();
 		}
 
-		internal static void UndoLastExpense(Form form, Character character)
-		{
-			UndoExpense(form, character.ExpenseEntries.Last());
-		}
-
-		internal static void UndoExpense(Form form, ExpenseLogEntry entry)
-		{
-			Expenses.Select(form, entry);
-			FormHost.Click(form, "tsUndo" + entry.Type + "Expense_Click");
-		}
-
 		private static SkillControl[] Skills(Form form)
 		{
-			return FormHost.ControlField<Panel>(form, "panActiveSkills").Controls
-				.OfType<SkillControl>().ToArray();
+			return SkillForms.Controls<SkillControl>(form, "panActiveSkills");
 		}
 
 		private static int Rating(Form form, string name, string specialization)
 		{
 			return Skills(form).Single(skill => skill.SkillName == name
 				&& (specialization == "" || skill.SkillSpec == specialization)).SkillRating;
-		}
-
-		internal static string[] QualityNames(Character character)
-		{
-			return character.Qualities.Select(quality => quality.Name).ToArray();
-		}
-
-		internal static bool IsGradeBonus(Improvement improvement)
-		{
-			return improvement.ImproveSource == Improvement.ImprovementSource.Initiation
-				|| improvement.ImproveSource == Improvement.ImprovementSource.Submersion;
-		}
-
-		internal static int Grade(Character character)
-		{
-			return character.MAGEnabled ? character.InitiateGrade : character.SubmersionGrade;
-		}
-
-		internal static int Maximum(Character character)
-		{
-			return character.MAGEnabled ? character.MAG.TotalMaximum : character.RES.TotalMaximum;
-		}
-
-		internal static string[] Improvements(Character character)
-		{
-			return character.Improvements.Select(improvement => string.Join("|",
-					improvement.ImproveSource, improvement.SourceName, improvement.ImproveType,
-					improvement.ImprovedName, improvement.Value, improvement.Rating,
-					improvement.Minimum, improvement.Maximum, improvement.Augmented,
-					improvement.AugmentedMaximum))
-				.OrderBy(line => line, StringComparer.Ordinal).ToArray();
 		}
 	}
 }

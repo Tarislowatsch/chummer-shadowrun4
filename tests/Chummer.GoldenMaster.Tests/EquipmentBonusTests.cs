@@ -14,8 +14,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class EquipmentBonusTests
 	{
-		private const string Creation = DeleteButtonTests.MagicianInCreation;
-		private const string Career = KarmaRaiseTests.Magician;
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Magician;
 		private const string Reapply = "mnuSpecialReapplyImprovements_Click";
 
 		private static readonly Dictionary<string, string> Pinned = new Dictionary<string, string>
@@ -630,14 +630,14 @@ namespace Chummer.GoldenMaster.Tests
 			internal Armor AddArmor(string name, string dataName)
 			{
 				Armor armor = new Armor(Character);
-				armor.Create(KarmaUndoTests.Data("armor.xml", "/chummer/armors/armor", dataName), false, false);
+				armor.Create(LearnedItems.Data("armor.xml", "/chummer/armors/armor", dataName), false, false);
 				return Add(name, armor, Character.Armor);
 			}
 
 			internal void AddMod(string name, string dataName, int rating, Armor armor, string extra = "")
 			{
 				ArmorMod mod = new ArmorMod(Character);
-				XmlNode data = KarmaUndoTests.Data("armor.xml", "/chummer/mods/mod", dataName);
+				XmlNode data = LearnedItems.Data("armor.xml", "/chummer/mods/mod", dataName);
 				mod.Create(data, rating, new List<Weapon>(), true);
 				mod.Extra = extra;
 				mod.Parent = armor;
@@ -655,7 +655,7 @@ namespace Chummer.GoldenMaster.Tests
 			internal Gear AddGear(string name, string dataName, int rating, List<Gear> holder, string extra = "", bool gives = true)
 			{
 				Gear gear = new Gear(Character);
-				XmlNode data = KarmaUndoTests.Data("gear.xml", "/chummer/gears/gear", dataName);
+				XmlNode data = LearnedItems.Data("gear.xml", "/chummer/gears/gear", dataName);
 				gear.Create(data, Character, rating, new List<Weapon>(), extra, false, false, false);
 				Add(name, gear, holder);
 				if (gives)
@@ -668,7 +668,7 @@ namespace Chummer.GoldenMaster.Tests
 				bool bioware = file == "bioware";
 				Improvement.ImprovementSource source = bioware ? Improvement.ImprovementSource.Bioware : Improvement.ImprovementSource.Cyberware;
 				Cyberware ware = new Cyberware(Character);
-				ware.Create(KarmaUndoTests.Data(file + ".xml", "/chummer/" + file + "s/" + file, dataName), Character,
+				ware.Create(LearnedItems.Data(file + ".xml", "/chummer/" + file + "s/" + file, dataName), Character,
 					(bioware ? GlobalOptions.BiowareGrades : GlobalOptions.CyberwareGrades).GetGrade("Standard"), source, rating, new List<Weapon>(),
 					true, false, choice);
 				return Add(name, ware, Character.Cyberware);
@@ -681,7 +681,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			internal void Select(string tree, string name)
 			{
-				KarmaUndoTests.Pick(Form, tree, Id(name));
+				FormHost.Pick(Form, tree, Id(name));
 			}
 
 			internal void SelectFirstGroup(string tree)
@@ -701,7 +701,7 @@ namespace Chummer.GoldenMaster.Tests
 
 			internal void Bind(string name, bool value)
 			{
-				KarmaUndoTests.Node(Form, "treFoci", Id(name)).Checked = value;
+				FormHost.Node(Form, "treFoci", Id(name)).Checked = value;
 			}
 
 			// An entry that is missing cannot be freed.
@@ -715,9 +715,9 @@ namespace Chummer.GoldenMaster.Tests
 			// As with the right mouse button: into the other item.
 			internal void DragInto(string name, string holder)
 			{
-				KarmaUndoTests.Pick(Form, "treGear", name == "stack" ? Character.StackedFoci.Single().GearId : Id(name));
+				FormHost.Pick(Form, "treGear", name == "stack" ? Character.StackedFoci.Single().GearId : Id(name));
 				TreeView tree = FormHost.ControlField<TreeView>(Form, "treGear");
-				TreeNode target = KarmaUndoTests.Node(Form, "treGear", Id(holder));
+				TreeNode target = FormHost.Node(Form, "treGear", Id(holder));
 				target.EnsureVisible();
 				Point place = tree.PointToScreen(new Point(target.Bounds.X + 2, target.Bounds.Y + 2));
 				FormHost.SetField(Form, "_objDragButton", MouseButtons.Right);
@@ -807,7 +807,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void Scope(Kit kit)
 		{
 			Weapon pistol = new Weapon(kit.Character);
-			pistol.Create(KarmaUndoTests.Data("weapons.xml", "/chummer/weapons/weapon", "Colt America L36"));
+			pistol.Create(LearnedItems.Data("weapons.xml", "/chummer/weapons/weapon", "Colt America L36"));
 			kit.Character.Weapons.Add(pistol);
 			WeaponAccessory scope = new WeaponAccessory(kit.Character) { Name = "scope", Avail = "0", Cost = "0", RC = "0", Parent = pistol };
 			pistol.WeaponAccessories.Add(scope);
@@ -872,7 +872,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Stack("power", "health")(kit);
 			kit.Bind("stack", true);
-			KarmaUndoTests.Pick(kit.Form, "treGear", kit.Character.StackedFoci.Single().GearId);
+			FormHost.Pick(kit.Form, "treGear", kit.Character.StackedFoci.Single().GearId);
 		}
 
 		// Leaves the holder selected.
@@ -1068,7 +1068,7 @@ namespace Chummer.GoldenMaster.Tests
 			if (!(dialog is frmSelectItem))
 			{
 				kit.Asked.Add("asked by " + PromptHost.Window(dialog));
-				return KarmaUndoTests.EnterText(dialog) || FormHost.Confirm<Form>(dialog, () => { });
+				return FormHost.EnterText(dialog) || FormHost.Confirm<Form>(dialog, () => { });
 			}
 			if (kit.Choices.Count == 0)
 				return FormHost.CancelIfLeftOpen(dialog);

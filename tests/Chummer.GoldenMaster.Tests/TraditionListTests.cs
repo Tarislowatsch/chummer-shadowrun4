@@ -83,8 +83,7 @@ namespace Chummer.GoldenMaster.Tests
 				string.Join("|", FormHost.ListItems(ListOf(form, kind)).Select(item => item.Name)));
 
 			Assert.Empty(result.DialogTitles);
-			Assert.Null(result.Error);
-			Assert.Equal(expected, result.Output);
+			Assert.Equal(expected, result.Checked().Output);
 		}
 
 		// The print evaluates the drain without a try.

@@ -16,14 +16,19 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					form.XmlFile = file;
 					FormHost.ShowQuietly(form, run);
-					FormHost.ControlField<ComboBox>(form, "cboCategory").SelectedValue = category;
-					FormHost.ControlField<ListBox>(form, "lstMetatypes").SelectedValue = metatype;
-					FormHost.ControlField<ComboBox>(form, "cboMetavariant").SelectedValue = metavariant;
+					Select(form, category, metatype, metavariant);
 					prepare?.Invoke(form);
 					FormHost.Click(form, "cmdOK_Click");
 				}
 				return null;
-			});
+			}).Checked();
+		}
+
+		// The caller confirms the dialog.
+		internal static void Select(Form dialog, string category, string metatype, string metavariant)
+		{
+			FormHost.Choose(dialog, "lstMetatypes", category, metatype);
+			FormHost.ControlField<ComboBox>(dialog, "cboMetavariant").SelectedValue = metavariant;
 		}
 	}
 }

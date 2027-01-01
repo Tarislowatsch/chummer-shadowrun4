@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.ExceptionServices;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -26,10 +25,8 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			CreateBaseline.List list = CreateBaseline.Named(name);
 
-			FormHost.Result result = Host.Run(name, run => CreateBaseline.Of(list, run));
+			FormHost.Result result = Host.Run(name, run => CreateBaseline.Of(list, run)).Checked();
 
-			if (result.Error != null)
-				ExceptionDispatchInfo.Capture(result.Error).Throw();
 			Baselines.AssertMatches(PathFor(name), result.Output);
 		}
 

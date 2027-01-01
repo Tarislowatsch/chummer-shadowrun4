@@ -12,8 +12,8 @@ namespace Chummer.GoldenMaster.Tests
 	{
 		// No weapon of the character has an accessory: the search for gear has nothing to look through.
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation)]
-		[InlineData(KarmaRaiseTests.Magician)]
+		[InlineData(Fixtures.MagicianInCreation)]
+		[InlineData(Fixtures.Magician)]
 		public void AWeaponModIsNotCopiedAsGear(string fixture)
 		{
 			WithOwnClipboard(() =>
@@ -39,7 +39,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("Improved Takeoff and Landing Level 2", false)]
 		public void AWeaponIsPastedOnlyIntoAModThatTakesWeapons(string name, bool taken)
 		{
-			WithOwnClipboard(() => FormHost.Shared.OpenChecked(DeleteButtonTests.MagicianInCreation, (form, character) =>
+			WithOwnClipboard(() => FormHost.Shared.OpenChecked(Fixtures.MagicianInCreation, (form, character) =>
 			{
 				VehicleMod mod = character.Vehicles.Single().Mods.Single(entry => entry.Name == name);
 				KarmaPurchaseTests.OpenAndPick(form, "treWeapons", character.Weapons.Single().InternalId);
@@ -61,8 +61,8 @@ namespace Chummer.GoldenMaster.Tests
 		// - moved gear has its weapon in the vehicle, that of older saves can still be with the character
 		// - gear bought for a vehicle refers to a weapon that is nowhere
 		[Theory]
-		[InlineData(DeleteButtonTests.MagicianInCreation)]
-		[InlineData(KarmaRaiseTests.Magician)]
+		[InlineData(Fixtures.MagicianInCreation)]
+		[InlineData(Fixtures.Magician)]
 		public void GearInAVehicleIsCopiedWithItsWeapon(string fixture)
 		{
 			Dictionary<string, string> copied = new Dictionary<string, string>();

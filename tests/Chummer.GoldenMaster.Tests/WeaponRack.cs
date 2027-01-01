@@ -79,7 +79,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		internal static void Select(Form form, string place, Weapon weapon)
 		{
-			KarmaUndoTests.Pick(form, InVehicle(place) ? "treVehicles" : "treWeapons", weapon.InternalId);
+			FormHost.Pick(form, InVehicle(place) ? "treVehicles" : "treWeapons", weapon.InternalId);
 			FormHost.SetClean(form);
 		}
 

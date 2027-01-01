@@ -26,7 +26,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Dictionary<string, string> pinned = new Dictionary<string, string>();
 			Dictionary<string, string> copies = new Dictionary<string, string>();
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				Vehicle vehicle = character.Vehicles.Single();
 				foreach (string name in Copies.Keys)
@@ -34,11 +34,11 @@ namespace Chummer.GoldenMaster.Tests
 					Gear stack = character.Gear.Single(gear => gear.Name == name);
 					Func<string, string, Gear, string, List<Gear>, Gear> copy = (way, from, source, to, target) =>
 					{
-						KarmaUndoTests.Pick(form, from, source.InternalId);
+						FormHost.Pick(form, from, source.InternalId);
 						FormHost.Click(form, way);
 						Gear copied = target.Last();
 						Assert.NotSame(source, copied);
-						AssertShown(copied, KarmaUndoTests.Node(form, to, copied.InternalId));
+						AssertShown(copied, FormHost.Node(form, to, copied.InternalId));
 						pinned.Add(name + " | " + way, Copies[name]);
 						copies.Add(name + " | " + way, Describe(copied));
 						return copied;
@@ -61,18 +61,18 @@ namespace Chummer.GoldenMaster.Tests
 		[Fact]
 		public void ReloadingFromAClipLeavesTheOldRoundsAsGear()
 		{
-			FormHost.Shared.OpenChecked(KarmaRaiseTests.Magician, (form, character) =>
+			FormHost.Shared.OpenChecked(Fixtures.Magician, (form, character) =>
 			{
 				Weapon weapon = character.Weapons.Single();
 				Gear rounds = character.Gear.Single().Children.Single();
-				KarmaUndoTests.Pick(form, "treWeapons", weapon.InternalId);
+				FormHost.Pick(form, "treWeapons", weapon.InternalId);
 				FormHost.Click(form, "cmdReloadWeapon_Click");
 
 				Assert.Equal(2, character.Gear.Count);
 				Gear left = character.Gear.Last();
 				Assert.Equal("4 Ammo: Regular Ammo (Heavy Pistols)", left.DisplayName);
 				Assert.Null(left.Parent);
-				AssertShown(left, KarmaUndoTests.Node(form, "treGear", left.InternalId));
+				AssertShown(left, FormHost.Node(form, "treGear", left.InternalId));
 				Assert.Equal(rounds.InternalId, weapon.AmmoLoaded);
 			}, dialog => FormHost.Confirm<frmReload>(dialog, () => { }), character =>
 			{
@@ -149,7 +149,7 @@ namespace Chummer.GoldenMaster.Tests
 			character.Gear.Clear();
 			character.Vehicles.Clear();
 			character.Vehicles.Add(CreateBaseline.NewVehicle(
-				KarmaUndoTests.Data("vehicles.xml", "/chummer/vehicles/vehicle", "Dodge Scoot (Scooter)"), character));
+				LearnedItems.Data("vehicles.xml", "/chummer/vehicles/vehicle", "Dodge Scoot (Scooter)"), character));
 			AddStack(character, "Hermes Ikon", "Renraku Ichi", "Response 5", "Biometric Reader");
 			AddStack(character, "Renraku Ichi", "Firewall 4", "Response 5", "Biometric Reader");
 			AddStack(character, "Medkit", "Hermes Ikon", "Renraku Ichi", "Biometric Reader");
@@ -158,7 +158,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void AddStack(Character character, string name, params string[] parts)
 		{
 			Func<string, Gear> create = wanted => CreateBaseline.NewGear(
-				KarmaUndoTests.Data("gear.xml", "/chummer/gears/gear", wanted), character, new List<Weapon>());
+				LearnedItems.Data("gear.xml", "/chummer/gears/gear", wanted), character, new List<Weapon>());
 			Gear stack = create(name);
 			stack.Quantity = 5;
 			stack.Notes = "note";

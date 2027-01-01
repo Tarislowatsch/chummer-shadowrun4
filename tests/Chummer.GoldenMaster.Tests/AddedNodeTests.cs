@@ -13,8 +13,8 @@ namespace Chummer.GoldenMaster.Tests
 	[Collection(AppHost.Collection)]
 	public class AddedNodeTests
 	{
-		private const string Creation = DeleteButtonTests.MagicianInCreation;
-		private const string Career = KarmaRaiseTests.Magician;
+		private const string Creation = Fixtures.MagicianInCreation;
+		private const string Career = Fixtures.Magician;
 		private const string Kit = "Probe Kit";
 		private const string KitCategory = "Gear Kits";
 		private const string Military = "Military, Security and Medical Craft";
@@ -28,7 +28,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "designed spell", form => FormHost.Click(form, "tsCreateSpell_Click") },
 			{ "martial art", form => FormHost.Click(form, "cmdAddMartialArt_Click") },
 			{ "maneuver", form => FormHost.Click(form, "cmdAddManeuver_Click") },
-			{ "advantage", KarmaUndoTests.ClickAddAdvantage },
+			{ "advantage", LearningForm.ClickAddAdvantage },
 			{ "metamagic", form => FormHost.Click(form, "cmdAddMetamagic_Click") },
 			{ "lifestyle", form => FormHost.Click(form, "cmdAddLifestyle_Click") },
 			{ "advanced lifestyle", form => FormHost.Click(form, "tsAdvancedLifestyle_Click") },
@@ -37,7 +37,7 @@ namespace Chummer.GoldenMaster.Tests
 			// Last: it leaves the character with MAG 1.
 			{ "cyberzombie", form =>
 			{
-				Character character = KarmaUndoTests.Of(form);
+				Character character = FormHost.CharacterOf(form);
 				character.Cyberware.Add(new Cyberware(character)
 				{
 					Name = "Invoked Memory Stimulator", ESS = "7", Capacity = "0", Cost = "0", Avail = "0",
@@ -74,7 +74,7 @@ namespace Chummer.GoldenMaster.Tests
 			if (fixture == Creation)
 			{
 				ways.Add("pasted lifestyle", form => CopyAndPaste(form, "treLifestyles",
-					KarmaUndoTests.Of(form).Lifestyles.First(lifestyle => lifestyle.Name == "Low").InternalId));
+					FormHost.CharacterOf(form).Lifestyles.First(lifestyle => lifestyle.Name == "Low").InternalId));
 				pinned.Add("pasted lifestyle", "Low");
 			}
 
@@ -82,8 +82,8 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Theory]
-		[InlineData(DeleteButtonTests.TechnomancerInCreation)]
-		[InlineData(KarmaRaiseTests.Technomancer)]
+		[InlineData(Fixtures.TechnomancerInCreation)]
+		[InlineData(Fixtures.Technomancer)]
 		public void AnAddedComplexFormOrPowerLooksAsAfterReopening(string fixture)
 		{
 			string power = null;
@@ -98,7 +98,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "option", form =>
 				{
 					KarmaPurchaseTests.OpenAndPick(form, "treComplexForms",
-						KarmaUndoTests.Of(form).TechPrograms.Single(program => program.Name == "Knowsoft").InternalId);
+						FormHost.CharacterOf(form).TechPrograms.Single(program => program.Name == "Knowsoft").InternalId);
 					FormHost.Click(form, "tsAddComplexFormOption_Click");
 				} },
 				{ "rated power", form => addPower(form, "Armor (Ballistic)") },
@@ -107,7 +107,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "free sprite", form =>
 				{
 					FormHost.Click(form, "mnuSpecialConvertToFreeSprite_Click");
-					Assert.False(KarmaUndoTests.Of(form).CritterPowers.Single(entry => entry.Name == "Denial").CountTowardsLimit);
+					Assert.False(FormHost.CharacterOf(form).CritterPowers.Single(entry => entry.Name == "Denial").CountTowardsLimit);
 				} },
 			};
 			Dictionary<string, string> pinned = new Dictionary<string, string>
@@ -122,11 +122,11 @@ namespace Chummer.GoldenMaster.Tests
 			};
 
 			AssertAdded(fixture, pinned, ways, dialog =>
-				KarmaUndoTests.PickProgram(dialog, "Knowsoft")
-				|| KarmaUndoTests.Pick<frmSelectProgramOption>(dialog, "lstOptions", "Limitation")
+				LearningForm.PickProgram(dialog, "Knowsoft")
+				|| FormHost.Pick<frmSelectProgramOption>(dialog, "lstOptions", "Limitation")
 				|| FormHost.Confirm<frmSelectCritterPower>(dialog, () => PickPower(dialog, power))
 				|| KarmaPurchaseTests.PickQuality(dialog, "Infected: Ghoul", "Positive")
-				|| KarmaUndoTests.EnterText(dialog));
+				|| FormHost.EnterText(dialog));
 		}
 
 		[Theory]
@@ -155,7 +155,7 @@ namespace Chummer.GoldenMaster.Tests
 			AssertAdded(fixture, pinned, ways, dialog =>
 				EquipmentForm.PickArmor(dialog, wanted.Category, wanted.Item, true)
 				|| EquipmentForm.PickArmorMod(dialog, wanted.Item, true)
-				|| KarmaUndoTests.EnterText(dialog));
+				|| FormHost.EnterText(dialog));
 		}
 
 		[Theory]
@@ -175,7 +175,7 @@ namespace Chummer.GoldenMaster.Tests
 				{ "drone", form => FormHost.Click(form, "cmdAddVehicle_Click") },
 				{ "weapon in its arm", form =>
 				{
-					KarmaUndoTests.Pick(form, "treVehicles", KarmaUndoTests.Of(form).Vehicles.Last().Mods
+					FormHost.Pick(form, "treVehicles", FormHost.CharacterOf(form).Vehicles.Last().Mods
 						.First(mod => mod.Name == "Mechanical Arm").InternalId);
 					wanted.Click(form, "tsVehicleAddCyberware_Click", "Cyberweapon", "Spur");
 				} },
@@ -220,19 +220,19 @@ namespace Chummer.GoldenMaster.Tests
 				{ "gear in an accessory", form =>
 				{
 					wanted.Click(form, "cmdAddWeapon_Click", "Heavy Pistols", "Ares Predator IV");
-					KarmaUndoTests.Pick(form, "treWeapons", KarmaUndoTests.Of(form).Weapons.Last().InternalId);
+					FormHost.Pick(form, "treWeapons", FormHost.CharacterOf(form).Weapons.Last().InternalId);
 					wanted.Click(form, "tsWeaponAddAccessory_Click", null, "Smartgun System, External");
-					KarmaUndoTests.Pick(form, "treWeapons",
-						KarmaUndoTests.Of(form).Weapons.Last().WeaponAccessories.Last().InternalId);
+					FormHost.Pick(form, "treWeapons",
+						FormHost.CharacterOf(form).Weapons.Last().WeaponAccessories.Last().InternalId);
 					wanted.Click(form, "tsWeaponAccessoryAddGear_Click", "Vision Enhancements", "Probe Scope");
 				} },
 				{ "plugin in armor gear", form =>
 				{
 					wanted.Click(form, "cmdAddArmor_Click", "Military Grade Armor", "Light Military Armor");
-					Armor armor = KarmaUndoTests.Of(form).Armor.Last();
-					KarmaUndoTests.Pick(form, "treArmor", armor.InternalId);
+					Armor armor = FormHost.CharacterOf(form).Armor.Last();
+					FormHost.Pick(form, "treArmor", armor.InternalId);
 					wanted.Click(form, "tsAddArmorGear_Click", "Commlink", "Meta Link");
-					KarmaUndoTests.Pick(form, "treArmor", armor.Gear.Last().InternalId);
+					FormHost.Pick(form, "treArmor", armor.Gear.Last().InternalId);
 					wanted.Click(form, "tsArmorGearAddAsPlugin_Click", "Commlink Option", "Stun Gas Deployment");
 				} },
 				{ "natural weapon", form => FormHost.Click(form, "tsCreateNaturalWeapon_Click") },
@@ -251,13 +251,13 @@ namespace Chummer.GoldenMaster.Tests
 			if (fixture == Creation)
 			{
 				Func<Form, string> chainsaw = form =>
-					KarmaUndoTests.Of(form).Gear.Last(gear => gear.Name == "Monofilament Chainsaw").InternalId;
+					FormHost.CharacterOf(form).Gear.Last(gear => gear.Name == "Monofilament Chainsaw").InternalId;
 				ways.Add("pasted gear with a weapon", form => CopyAndPaste(form, "treGear", chainsaw(form)));
 				ways.Add("the same into an armor", form => CopyAndPaste(form, "treGear", chainsaw(form),
-					"treArmor", KarmaUndoTests.Of(form).Armor.Last().InternalId));
+					"treArmor", FormHost.CharacterOf(form).Armor.Last().InternalId));
 				ways.Add("the same into an accessory", form =>
 				{
-					WeaponAccessory holder = KarmaUndoTests.Of(form).Weapons.Last(weapon => weapon.Name == "Ares Predator IV")
+					WeaponAccessory holder = FormHost.CharacterOf(form).Weapons.Last(weapon => weapon.Name == "Ares Predator IV")
 						.WeaponAccessories.Last();
 					CopyAndPaste(form, "treWeapons", holder.Gear.Single().InternalId, "treWeapons", holder.InternalId);
 				});
@@ -270,14 +270,14 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				Action<Form, string, string> swap = (form, old, chosen) =>
 				{
-					KarmaUndoTests.Pick(form, "treQualities",
-						KarmaUndoTests.Of(form).Qualities.Single(quality => quality.Name == old).InternalId);
+					FormHost.Pick(form, "treQualities",
+						FormHost.CharacterOf(form).Qualities.Single(quality => quality.Name == old).InternalId);
 					wanted.Click(form, "cmdSwapQuality_Click", "Positive", chosen);
 				};
 				ways.Add("swapped quality", form =>
 				{
 					swap(form, "Fangs", "Probe Horns");
-					Assert.DoesNotContain(KarmaUndoTests.Of(form).Weapons, weapon => weapon.Name == "Fangs");
+					Assert.DoesNotContain(FormHost.CharacterOf(form).Weapons, weapon => weapon.Name == "Fangs");
 				});
 				ways.Add("swapped for a quality with a weapon", form => swap(form, "Probe Horns", "Retractable Claws"));
 				pinned.Add("swapped quality", "Goring Horns");
@@ -313,12 +313,12 @@ namespace Chummer.GoldenMaster.Tests
 			const string analyze = "Analyze (Rating 1), Copy Protection (Rating 1), Registration";
 			Action<Form, string, string, string, string, string> to = (form, tree, holder, handler, category, item) =>
 			{
-				KarmaUndoTests.Pick(form, tree, holder);
+				FormHost.Pick(form, tree, holder);
 				wanted.Click(form, handler, category, item);
 			};
-			Func<Form, Vehicle> vehicle = form => KarmaUndoTests.Of(form).Vehicles.Last();
-			Func<Form, Cyberware> head = form => KarmaUndoTests.Of(form).Cyberware.Last();
-			Func<Form, Weapon> mounted = form => WeaponAdditionTests.MountedWeapon(KarmaUndoTests.Of(form));
+			Func<Form, Vehicle> vehicle = form => FormHost.CharacterOf(form).Vehicles.Last();
+			Func<Form, Cyberware> head = form => FormHost.CharacterOf(form).Cyberware.Last();
+			Func<Form, Weapon> mounted = form => WeaponAdditionTests.MountedWeapon(FormHost.CharacterOf(form));
 			Func<Weapon, WeaponAccessory> smartgun = weapon => weapon.WeaponAccessories.Last();
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
@@ -330,7 +330,7 @@ namespace Chummer.GoldenMaster.Tests
 					hacked = false;
 				} },
 				{ "commlink", form => wanted.Click(form, "cmdAddGear_Click", "Commlink", "Meta Link") },
-				{ "plugin", form => to(form, "treGear", KarmaUndoTests.Of(form).Gear.Last().InternalId,
+				{ "plugin", form => to(form, "treGear", FormHost.CharacterOf(form).Gear.Last().InternalId,
 					"tsGearAddAsPlugin_Click", "Matrix Programs", "Edit") },
 				{ "vehicle", form => wanted.Click(form, "cmdAddVehicle_Click", "Drones: Medium", "Ford LEBD-1 (Medium)") },
 				{ "vehicle gear", form => to(form, "treVehicles", vehicle(form).InternalId,
@@ -345,12 +345,12 @@ namespace Chummer.GoldenMaster.Tests
 				{ "plugin in that plugin", form => to(form, "treCyberware", head(form).Gear.Last().Children.Last().InternalId,
 					"tsCyberwareGearMenuAddAsPlugin_Click", "Program Options", "Ergonomic") },
 				{ "weapon", form => wanted.Click(form, "cmdAddWeapon_Click", "Heavy Pistols", "Ares Predator IV") },
-				{ "accessory", form => to(form, "treWeapons", KarmaUndoTests.Of(form).Weapons.Last().InternalId,
+				{ "accessory", form => to(form, "treWeapons", FormHost.CharacterOf(form).Weapons.Last().InternalId,
 					"tsWeaponAddAccessory_Click", null, "Smartgun System, External") },
-				{ "accessory gear", form => to(form, "treWeapons", smartgun(KarmaUndoTests.Of(form).Weapons.Last()).InternalId,
+				{ "accessory gear", form => to(form, "treWeapons", smartgun(FormHost.CharacterOf(form).Weapons.Last()).InternalId,
 					"tsWeaponAccessoryAddGear_Click", "Vision Enhancements", "Low Light") },
 				{ "accessory gear plugin", form => to(form, "treWeapons",
-					smartgun(KarmaUndoTests.Of(form).Weapons.Last()).Gear.Last().InternalId,
+					smartgun(FormHost.CharacterOf(form).Weapons.Last()).Gear.Last().InternalId,
 					"tsWeaponAccessoryGearMenuAddAsPlugin_Click", "Vision Enhancements", "Smartlink") },
 				{ "mounted weapon", form => to(form, "treVehicles",
 					vehicle(form).Mods.First(mod => mod.Name.StartsWith("Weapon Mount")).InternalId,
@@ -405,11 +405,11 @@ namespace Chummer.GoldenMaster.Tests
 			// Each part goes to the item named here, whatever the last way has selected.
 			Action<Form, string, string, string, string, string> to = (form, tree, holder, handler, category, item) =>
 			{
-				KarmaUndoTests.Pick(form, tree, holder);
+				FormHost.Pick(form, tree, holder);
 				wanted.Click(form, handler, category, item);
 			};
-			Func<Form, string> weapon = form => KarmaUndoTests.Of(form).Weapons.Last().InternalId;
-			Func<Form, Vehicle> vehicle = form => KarmaUndoTests.Of(form).Vehicles.Last();
+			Func<Form, string> weapon = form => FormHost.CharacterOf(form).Weapons.Last().InternalId;
+			Func<Form, Vehicle> vehicle = form => FormHost.CharacterOf(form).Vehicles.Last();
 			Dictionary<string, Action<Form>> ways = new Dictionary<string, Action<Form>>
 			{
 				{ "weapon with parts", form => wanted.Click(form, "cmdAddWeapon_Click", "Assault Rifles", "HK XM30") },
@@ -462,7 +462,7 @@ namespace Chummer.GoldenMaster.Tests
 			if (fixture == Creation)
 			{
 				ways.Add("gear in the accessory", form => to(form, "treWeapons",
-					KarmaUndoTests.Of(form).Weapons.Last().WeaponAccessories.Last().InternalId,
+					FormHost.CharacterOf(form).Weapons.Last().WeaponAccessories.Last().InternalId,
 					"tsWeaponAccessoryAddGear_Click", "Vision Enhancements", "Low Light"));
 				ways.Add("weapon pasted into a mount", form => CopyAndPaste(form, "treWeapons", weapon(form), "treVehicles",
 					vehicle(form).Mods.First(mod => mod.Name.StartsWith("Weapon Mount")).InternalId));
@@ -490,7 +490,7 @@ namespace Chummer.GoldenMaster.Tests
 				|| EquipmentForm.PickMod(dialog, wanted.Item, true)
 				|| EquipmentForm.PickVehicle(dialog, wanted.Category, wanted.Item, true)
 				|| EquipmentForm.EnterNumber(dialog, 10)
-				|| KarmaUndoTests.EnterText(dialog), "treVehicles");
+				|| FormHost.EnterText(dialog), "treVehicles");
 		}
 
 		// Reopening uses the same builder: it does not show a menu that both sides have wrong.
@@ -575,10 +575,10 @@ namespace Chummer.GoldenMaster.Tests
 				string alone = character.Cyberware.Last(ware => ware.Name == "Image Link").InternalId;
 				Assert.Equal(new[] { "1 0" }, colours("Image Link"));
 
-				KarmaUndoTests.Pick(form, "treCyberware", alone);
+				FormHost.Pick(form, "treCyberware", alone);
 				note("mine");
 				Assert.Equal(new[] { "1 SaddleBrown" }, colours("Image Link"));
-				Assert.Equal("mine", KarmaUndoTests.Node(form, "treCyberware", alone).ToolTipText);
+				Assert.Equal("mine", FormHost.Node(form, "treCyberware", alone).ToolTipText);
 				note("");
 				Assert.Equal(new[] { "1 0" }, colours("Image Link"));
 
@@ -586,7 +586,7 @@ namespace Chummer.GoldenMaster.Tests
 				FormHost.Click(form, "mnuSpecialAddCyberwareSuite_Click");
 				Cyberware eyes = character.Cyberware.Last(ware => ware.Name == "Cybereyes Basic System");
 				Assert.Contains("2 GrayText", colours("Image Link"));
-				KarmaUndoTests.Pick(form, "treCyberware", eyes.Children.First(ware => ware.Name == "Image Link").InternalId);
+				FormHost.Pick(form, "treCyberware", eyes.Children.First(ware => ware.Name == "Image Link").InternalId);
 				note("mine");
 				Assert.Contains("2 SaddleBrown", colours("Image Link"));
 				note("");
@@ -594,7 +594,7 @@ namespace Chummer.GoldenMaster.Tests
 				Assert.Contains("2 GrayText", colours("Image Link"));
 
 				// Removed from the eyes as well, not only from the tree.
-				KarmaUndoTests.Pick(form, "treCyberware", eyes.Children.Single(ware => ware.Name == "Flare Compensation").InternalId);
+				FormHost.Pick(form, "treCyberware", eyes.Children.Single(ware => ware.Name == "Flare Compensation").InternalId);
 				FormHost.Click(form, "cmdDeleteCyberware_Click");
 				Assert.Empty(colours("Flare Compensation"));
 				Assert.DoesNotContain(eyes.Children, ware => ware.Name == "Flare Compensation");
@@ -616,7 +616,7 @@ namespace Chummer.GoldenMaster.Tests
 				{
 					Func<string, string> place = name =>
 					{
-						TreeNode node = KarmaUndoTests.Node(form, "treCyberware",
+						TreeNode node = FormHost.Node(form, "treCyberware",
 							AllOf(character.Cyberware).Last(ware => ware.Name == name).InternalId);
 						string menu = new[] { "cmsCyberware", "cmsBioware" }.Single(field =>
 							FormHost.ControlField<ContextMenuStrip>(form, field) == node.ContextMenuStrip);
@@ -671,7 +671,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static void PickPower(Form dialog, string name)
 		{
 			FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = name == "Allergy" ? "Weakness" : "Mundane";
-			KarmaUndoTests.Pick(dialog, "trePowers", name);
+			FormHost.Pick(dialog, "trePowers", name);
 			FormHost.ControlField<NumericUpDown>(dialog, "nudCritterPowerRating").Value = 2;
 		}
 
@@ -718,14 +718,14 @@ namespace Chummer.GoldenMaster.Tests
 				{ "kit", form =>
 				{
 					((frmCreate)form).AddPACKSKit();
-					Cyberware eyes = KarmaUndoTests.Of(form).Cyberware.Single(ware => ware.Name == "Cybereyes Basic System");
+					Cyberware eyes = FormHost.CharacterOf(form).Cyberware.Single(ware => ware.Name == "Cybereyes Basic System");
 					Assert.All(eyes.Children, part => Assert.Same(eyes, part.Parent));
-					Assert.Equal("Ares HVAR", KarmaUndoTests.Of(form).Vehicles.Last().Mods
+					Assert.Equal("Ares HVAR", FormHost.CharacterOf(form).Vehicles.Last().Mods
 						.Single(mod => mod.Name.StartsWith("Weapon Mount")).Weapons.Single().Name);
 					Assert.All(new[] { "Bone Lacing (Aluminum)", "Orthoskin" }, name =>
 					{
-						Cyberware ware = KarmaUndoTests.Of(form).Cyberware.Single(piece => piece.Name == name);
-						Assert.Contains(KarmaUndoTests.Of(form).Improvements, bonus => bonus.SourceName == ware.InternalId);
+						Cyberware ware = FormHost.CharacterOf(form).Cyberware.Single(piece => piece.Name == name);
+						Assert.Contains(FormHost.CharacterOf(form).Improvements, bonus => bonus.SourceName == ware.InternalId);
 					});
 				} },
 			};
@@ -844,20 +844,20 @@ namespace Chummer.GoldenMaster.Tests
 			character.IgnoreRules = true;
 			character.Spells.Clear();
 			character.InitiateGrade = 3;
-			KarmaUndoTests.AddMartialArt(character, 2);
+			LearnedItems.AddMartialArt(character, 2);
 		}
 
 		private static bool Answer(Form dialog)
 		{
-			return KarmaUndoTests.PickSpell(dialog, "Manabolt")
-				|| KarmaUndoTests.Pick<frmSelectMartialArt>(dialog, "lstMartialArts", "Boxing")
-				|| KarmaUndoTests.Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch")
-				|| KarmaUndoTests.Pick<frmSelectMartialArtAdvantage>(dialog, "lstAdvantages", "+1 DV on Club attacks")
-				|| KarmaUndoTests.Pick<frmSelectMetamagic>(dialog, "lstMetamagic", "Quickening")
-				|| KarmaUndoTests.Pick<frmSelectLifestyle>(dialog, "lstLifestyles", "Low")
+			return LearningForm.PickSpell(dialog, "Manabolt")
+				|| FormHost.Pick<frmSelectMartialArt>(dialog, "lstMartialArts", "Boxing")
+				|| FormHost.Pick<frmSelectMartialArtManeuver>(dialog, "lstManeuvers", "Clinch")
+				|| FormHost.Pick<frmSelectMartialArtAdvantage>(dialog, "lstAdvantages", "+1 DV on Club attacks")
+				|| FormHost.Pick<frmSelectMetamagic>(dialog, "lstMetamagic", "Quickening")
+				|| FormHost.Pick<frmSelectLifestyle>(dialog, "lstLifestyles", "Low")
 				|| FormHost.Confirm<frmSelectAdvancedLifestyle>(dialog,
 					() => FormHost.ControlField<TextBox>(dialog, "txtLifestyleName").Text = "Own")
-				|| KarmaUndoTests.DesignSpell(dialog, "Homemade")
+				|| LearningForm.DesignSpell(dialog, "Homemade")
 				|| FormHost.Confirm<frmDiceHits>(dialog, () => { });
 		}
 

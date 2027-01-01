@@ -147,10 +147,8 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				form.XmlFile = file;
 				FormHost.ShowQuietly(form, run);
-				FormHost.ControlField<ComboBox>(form, "cboCategory").SelectedValue = node["category"].InnerText;
-				ListBox metatypes = FormHost.ControlField<ListBox>(form, "lstMetatypes");
-				metatypes.SelectedValue = name;
-				if ((string)metatypes.SelectedValue != name)
+				FormHost.Choose(form, "lstMetatypes", node["category"].InnerText, name);
+				if ((string)FormHost.ControlField<ListBox>(form, "lstMetatypes").SelectedValue != name)
 					throw new InvalidOperationException(name + " is not in the form's list.");
 				FormHost.Click(form, "cmdOK_Click");
 			}

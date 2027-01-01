@@ -150,12 +150,8 @@ namespace Chummer.GoldenMaster.Tests
 
 				Assert.Equal("Human", character.Metatype);
 				Assert.Equal("", Disabled(form));
-			}, answer: dialog => FormHost.Confirm<frmMetatype>(dialog, () =>
-			{
-				FormHost.ControlField<ComboBox>(dialog, "cboCategory").SelectedValue = "Metahuman";
-				FormHost.ControlField<ListBox>(dialog, "lstMetatypes").SelectedValue = "Human";
-				FormHost.ControlField<ComboBox>(dialog, "cboMetavariant").SelectedValue = "None";
-			}), loaded: character =>
+			}, answer: dialog => FormHost.Confirm<frmMetatype>(dialog,
+				() => MetatypeForm.Select(dialog, "Metahuman", "Human", "None")), loaded: character =>
 			{
 				// As saved by a Sprite: no physical attributes.
 				character.Metatype = "Data Sprite";
