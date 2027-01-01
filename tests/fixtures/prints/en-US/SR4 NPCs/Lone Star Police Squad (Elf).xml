@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="12" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2420,6 +2420,16 @@
 				<damage>6P</damage>
 				<damage_english>6P</damage_english>
 				<rawdamage>4P</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>6</value>
+					<type>P</type>
+					<element />
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
 				<mode>SA</mode>
@@ -2490,6 +2500,16 @@
 				<damage>10S(e)</damage>
 				<damage_english>10S(e)</damage_english>
 				<rawdamage>8S(e)</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>10</value>
+					<type>S</type>
+					<element>ELECTRICITY</element>
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
 				<mode>SS</mode>
@@ -2560,6 +2580,16 @@
 				<damage>8S(e)</damage>
 				<damage_english>8S(e)</damage_english>
 				<rawdamage>6S(e)</rawdamage>
+				<damagedata>
+					<parsed>True</parsed>
+					<value>8</value>
+					<type>S</type>
+					<element>ELECTRICITY</element>
+					<flechette>False</flechette>
+					<falloff />
+					<strengthbased>False</strengthbased>
+					<strengthoffset />
+				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
 				<mode />

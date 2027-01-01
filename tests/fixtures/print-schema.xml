@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="12">
+<printschema version="13">
 	<element kind="#document/characters">
 		<field name="character" />
 		<field name="datastate" optional="True" />
@@ -1000,6 +1000,7 @@
 		<field name="currentammo_english" />
 		<field name="damage" />
 		<field name="damage_english" />
+		<field name="damagedata" />
 		<field name="dicepool" />
 		<field name="guid" />
 		<field name="installed" />
@@ -1078,6 +1079,16 @@
 	<element kind="weapon/ammooptions">
 		<field name="ammooption" />
 	</element>
+	<element kind="weapon/damagedata">
+		<field name="element" />
+		<field name="falloff" />
+		<field name="flechette" />
+		<field name="parsed" />
+		<field name="strengthbased" />
+		<field name="strengthoffset" />
+		<field name="type" />
+		<field name="value" />
+	</element>
 	<element kind="weapon/mods">
 		<field name="weaponmod" />
 	</element>
@@ -1124,6 +1135,7 @@
 		<field name="currentammo_english" />
 		<field name="damage" />
 		<field name="damage_english" />
+		<field name="damagedata" />
 		<field name="dicepool" />
 		<field name="guid" />
 		<field name="installed" />
