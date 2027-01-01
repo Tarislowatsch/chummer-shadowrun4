@@ -71,6 +71,12 @@ namespace Chummer.GoldenMaster.Tests
 				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
+				"career | focus, at the limit in other gear and another bound",
+				"combat SpellCategory Combat 45; power SkillAttribute MAG 2; power bonded; combat "
+				+ "bonded; bound Spellcasting Focus (Combat) (Force 45); bound Power Focus (Force 2); "
+				+ "listed Power Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); dirty"
+			},
+			{
 				"career | focus, bound",
 				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed Power "
 				+ "Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); listed Spellcasting "
@@ -92,6 +98,18 @@ namespace Chummer.GoldenMaster.Tests
 				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
 				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
 				+ "dirty"
+			},
+			{
+				"career | focus, dragged into other gear and freed",
+				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
+				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
+				+ "dirty"
+			},
+			{
+				"career | focus, dragged into other gear, taken off and put on",
+				"bag Skill Disguise 1; power SkillAttribute MAG 2; power bonded; bound Power Focus "
+				+ "(Force 2); listed Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus "
+				+ "(Combat) (Force 5); dirty"
 			},
 			{
 				"career | gear, taken off and put on with a plugin that is off",
@@ -195,6 +213,26 @@ namespace Chummer.GoldenMaster.Tests
 				+ "Spellcasting Focus (Combat) (Force 5); clean; told Cannot Create Stacked Focus"
 			},
 			{
+				"career | stack, dragged into other gear",
+				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
+				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); dirty"
+			},
+			{
+				"career | stack, dragged into other gear and freed",
+				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
+				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); dirty"
+			},
+			{
+				"career | stack, dragged into other gear that is taken off",
+				"power bonded; health bonded; stack of 2 bonded; listed Spellcasting Focus (Combat) "
+				+ "(Force 5); dirty"
+			},
+			{
+				"career | stack, dragged into other gear, taken off and put on",
+				"bag Skill Disguise 1; power bonded; health bonded; stack of 2 bonded; listed "
+				+ "Spellcasting Focus (Combat) (Force 5); dirty"
+			},
+			{
 				"career | stack, of two",
 				"power bonded; health bonded; stack of 2; listed Spellcasting Focus (Combat) (Force 5); "
 				+ "listed Stacked Focus: Power Focus (Rating 2), Spellcasting Focus (Health) (Rating 1); "
@@ -276,6 +314,12 @@ namespace Chummer.GoldenMaster.Tests
 				"feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); dirty"
 			},
 			{
+				"creation | focus, at the limit in other gear and another bound",
+				"combat SpellCategory Combat 25; power SkillAttribute MAG 2; power bonded; combat "
+				+ "bonded; bound Spellcasting Focus (Combat) (Force 25); bound Power Focus (Force 2); "
+				+ "listed Power Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); dirty"
+			},
+			{
 				"creation | focus, bound",
 				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed Power "
 				+ "Focus (Force 2) x; listed Spellcasting Focus (Health) (Force 1); listed Spellcasting "
@@ -297,6 +341,18 @@ namespace Chummer.GoldenMaster.Tests
 				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
 				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
 				+ "dirty"
+			},
+			{
+				"creation | focus, dragged into other gear and freed",
+				"power SkillAttribute MAG 2; power bonded; bound Power Focus (Force 2); listed "
+				+ "Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus (Combat) (Force 5); "
+				+ "dirty"
+			},
+			{
+				"creation | focus, dragged into other gear, taken off and put on",
+				"bag Skill Disguise 1; power SkillAttribute MAG 2; power bonded; bound Power Focus "
+				+ "(Force 2); listed Spellcasting Focus (Health) (Force 1); listed Spellcasting Focus "
+				+ "(Combat) (Force 5); dirty"
 			},
 			{ "creation | gear, rated", "case Skill Disguise 1; dirty" },
 			{
@@ -416,6 +472,26 @@ namespace Chummer.GoldenMaster.Tests
 				"creation | stack, cancelled after one",
 				"listed Power Focus (Force 2); listed Spellcasting Focus (Health) (Force 1); listed "
 				+ "Spellcasting Focus (Combat) (Force 5); clean; told Cannot Create Stacked Focus"
+			},
+			{
+				"creation | stack, dragged into other gear",
+				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
+				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); dirty"
+			},
+			{
+				"creation | stack, dragged into other gear and freed",
+				"stack SkillAttribute MAG 2; stack SpellCategory Health 1; power bonded; health bonded; "
+				+ "stack of 2 bonded; listed Spellcasting Focus (Combat) (Force 5); dirty"
+			},
+			{
+				"creation | stack, dragged into other gear that is taken off",
+				"power bonded; health bonded; stack of 2 bonded; listed Spellcasting Focus (Combat) "
+				+ "(Force 5); dirty"
+			},
+			{
+				"creation | stack, dragged into other gear, taken off and put on",
+				"bag Skill Disguise 1; power bonded; health bonded; stack of 2 bonded; listed "
+				+ "Spellcasting Focus (Combat) (Force 5); dirty"
 			},
 			{
 				"creation | stack, of two",
@@ -576,10 +652,18 @@ namespace Chummer.GoldenMaster.Tests
 				KarmaUndoTests.Node(Form, "treFoci", Id(name)).Checked = value;
 			}
 
+			// An entry that is missing cannot be freed.
+			internal void Free(string name)
+			{
+				TreeNode entry = FormHost.Nodes(FormHost.ControlField<TreeView>(Form, "treFoci").Nodes).SingleOrDefault(node => (string)node.Tag == Id(name));
+				if (entry != null)
+					entry.Checked = false;
+			}
+
 			// As with the right mouse button: into the other item.
 			internal void DragInto(string name, string holder)
 			{
-				Select("treGear", name);
+				KarmaUndoTests.Pick(Form, "treGear", name == "stack" ? Character.StackedFoci.Single().GearId : Id(name));
 				TreeView tree = FormHost.ControlField<TreeView>(Form, "treGear");
 				TreeNode target = KarmaUndoTests.Node(Form, "treGear", Id(holder));
 				target.EnsureVisible();
@@ -716,6 +800,15 @@ namespace Chummer.GoldenMaster.Tests
 			KarmaUndoTests.Pick(kit.Form, "treGear", kit.Character.StackedFoci.Single().GearId);
 		}
 
+		// Leaves the holder selected.
+		private static void DragAndToggle(Kit kit, string name)
+		{
+			kit.DragInto(name, "bag");
+			kit.Select("treGear", "bag");
+			kit.Check("chkGearEquipped", false);
+			kit.Check("chkGearEquipped", true);
+		}
+
 		private static readonly Dictionary<string, Case> Cases = new Dictionary<string, Case>
 		{
 			{ "armor, taken off", Of(Suit, kit => { kit.Select("treArmor", "suit"); kit.Check("chkArmorEquipped", false); }) },
@@ -800,6 +893,25 @@ namespace Chummer.GoldenMaster.Tests
 			{ "stack, bound and freed", Of(Foci, kit => { Stack("power", "health")(kit); kit.Bind("stack", true); kit.Bind("stack", false); }) },
 			{ "stack, bound and taken off", Of(Foci, kit => { StackAndBind(kit); kit.Check("chkGearEquipped", false); }) },
 			{ "stack, bound, taken off and put on", Of(Foci, kit => { StackAndBind(kit); kit.Check("chkGearEquipped", false); kit.Check("chkGearEquipped", true); }) },
+			{ "focus, dragged into other gear and freed", Of(Foci, kit => { kit.Bind("power", true); kit.DragInto("power", "bag"); kit.Free("power"); }) },
+			{ "focus, at the limit in other gear and another bound", Of(kit =>
+				{
+					Foci(kit);
+					kit.Character.Karma = 1000;
+					kit.Get<Gear>("combat").MaxRating = kit.Character.MAG.TotalValue * 5;
+					kit.Get<Gear>("combat").Rating = kit.Character.MAG.TotalValue * 5;
+				}, kit => { kit.Bind("combat", true); kit.DragInto("combat", "bag"); kit.Bind("power", true); }) },
+			{ "stack, dragged into other gear and freed", Of(Foci, kit => { StackAndBind(kit); kit.DragInto("stack", "bag"); kit.Free("stack"); }) },
+			{ "focus, dragged into other gear, taken off and put on", Of(Foci, kit => { kit.Bind("power", true); DragAndToggle(kit, "power"); }) },
+			{ "stack, dragged into other gear", Of(Foci, kit => { StackAndBind(kit); kit.DragInto("stack", "bag"); }) },
+			{ "stack, dragged into other gear that is taken off", Of(Foci, kit =>
+				{
+					StackAndBind(kit);
+					kit.DragInto("stack", "bag");
+					kit.Select("treGear", "bag");
+					kit.Check("chkGearEquipped", false);
+				}) },
+			{ "stack, dragged into other gear, taken off and put on", Of(Foci, kit => { StackAndBind(kit); DragAndToggle(kit, "stack"); }) },
 			{ "stack, cancelled after one", Of(Foci, Stack("power")) },
 			{ "stack, too strong", Of(Foci, Stack("power", "combat")) },
 			{ "stack, strong by a house rule", Of(kit => { Foci(kit); kit.Character.Options.AllowHigherStackedFoci = true; }, Stack("power", "combat")) },
