@@ -351,7 +351,9 @@
 					<xs:element name="childcostmultiplier" type="xs:integer" minOccurs="0" maxOccurs="1" />
 					<xs:element name="childavailmodifier" type="xs:integer" minOccurs="0" maxOccurs="1" />
 					<xs:element name="ammocontainer" minOccurs="0" maxOccurs="1">
-					  <xs:complexType />
+					  <xs:complexType>
+						<xs:attribute name="feed" type="xs:string" use="optional" />
+					  </xs:complexType>
 					</xs:element>
 					<xs:element name="ammotank" minOccurs="0" maxOccurs="1">
 					  <xs:complexType />

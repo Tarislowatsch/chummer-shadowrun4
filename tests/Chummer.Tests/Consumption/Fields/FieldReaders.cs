@@ -71,7 +71,6 @@ namespace Chummer.Tests.Consumption.Fields
 			new HashSet<string>(StringComparer.Ordinal)
 			{
 				"armor.xml formfitting",
-				"gear.xml ammocontainer",
 			};
 
 		// - a pack file shares the fields of its base file

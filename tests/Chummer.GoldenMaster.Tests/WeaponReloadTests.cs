@@ -142,7 +142,10 @@ namespace Chummer.GoldenMaster.Tests
 			{ "carried | loose, on the shelf", "0, 30 rounds -> 10 of rounds, 20 rounds" },
 			{
 				"carried | messages",
-				"1x You do not have any carried in a box in a pack Ammunition remaining!, 1x You do not have any carried used up Ammunition remaining!, 1x You do not have any carried for another weapon Ammunition remaining!, 1x You do not have any carried no ammunition Ammunition remaining!"
+				"1x You do not have any carried in a box in a pack Ammunition remaining!, 1x You do not have any "
+				+ "carried in a drum, for a clip Ammunition remaining!, 1x You do not have any carried used up "
+				+ "Ammunition remaining!, 1x You do not have any carried for another weapon Ammunition remaining!, 1x "
+				+ "You do not have any carried no ammunition Ammunition remaining!"
 			},
 			{ "carried | needs no ammunition", "0, 20 rounds -> offers External Source x1 | 10, 15; 10 of unknown" },
 			{ "carried | no ammunition", "0, 9 rounds, 1 pack [9 rounds] -> 0; clean" },
@@ -194,16 +197,13 @@ namespace Chummer.GoldenMaster.Tests
 			},
 			{
 				"carried | in a drum, for a belt",
-				"0, 3 Ammo Drum/Box [100 rounds] -> 100 of rounds, 3 Ammo Drum/Box [0 rounds]"
+				"0, 3 Ammo Drum/Box [100 rounds] -> 100 of rounds, 2 Ammo Drum/Box [100 rounds]"
 			},
-			{
-				"carried | in a drum, for a clip",
-				"0, 3 Ammo Drum/Box [100 rounds] -> 10 of rounds, 3 Ammo Drum/Box [90 rounds]"
-			},
+			{ "carried | in a drum, for a clip", "0, 3 Ammo Drum/Box [100 rounds] -> 0; clean" },
 			{
 				"carried | in a drum, for a clip or a belt",
-				"0, 3 Ammo Drum/Box [250 rounds] -> offers rounds x250 (Ammo Drum/Box) | 10, 250; 250 of rounds, 3 "
-				+ "Ammo Drum/Box [0 rounds]"
+				"0, 3 Ammo Drum/Box [250 rounds] -> offers rounds x250 (Ammo Drum/Box) | 10, 250; 250 of rounds, 2 "
+				+ "Ammo Drum/Box [250 rounds]"
 			},
 			{ "mounted | loose, as in the data", "0, 30 Ammo: Arrow -> 10 of Ammo: Arrow, 20 Ammo: Arrow" },
 			{ "carried | loose, as in the data", "0, 30 Ammo: Arrow -> 10 of Ammo: Arrow, 20 Ammo: Arrow" },
@@ -240,6 +240,13 @@ namespace Chummer.GoldenMaster.Tests
 				rounds.Category = "Ammunition";
 				rounds.Extra = Weapon.Category;
 				return rounds;
+			}
+
+			internal Gear Drums()
+			{
+				Gear drums = Item("Ammo Drum/Box", 3);
+				drums.Category = "Ammunition";
+				return drums;
 			}
 
 			internal Gear Tanks(int quantity)
@@ -368,9 +375,9 @@ namespace Chummer.GoldenMaster.Tests
 			{ "in a clip, none of them left", With("10(c)", 0, own => own.Rounds(10, own.Item("Spare Clip", 0))) },
 			{ "in a clip on the shelf", With("10(c)", 0, own => own.Rounds(10, own.OnTheShelf(own.Item("Spare Clip", 3)))) },
 			{ "in a box in a pack", With("10(c)", 0, own => own.Rounds(30, own.Item("box", 1, own.Item("pack", 1)))) },
-			{ "in a drum, for a belt", With("100(belt)", 0, own => own.Rounds(100, own.Item("Ammo Drum/Box", 3))) },
-			{ "in a drum, for a clip or a belt", With("10(c) or belt", 1, own => own.Rounds(250, own.Item("Ammo Drum/Box", 3))) },
-			{ "in a drum, for a clip", With("10(c)", 0, own => own.Rounds(100, own.Item("Ammo Drum/Box", 3))) },
+			{ "in a drum, for a belt", With("100(belt)", 0, own => own.Rounds(100, own.Drums())) },
+			{ "in a drum, for a clip or a belt", With("10(c) or belt", 1, own => own.Rounds(250, own.Drums())) },
+			{ "in a drum, for a clip", With("10(c)", 0, own => own.Rounds(100, own.Drums())) },
 			{ "a tank", With("10", 0, own => own.Tanks(2)) },
 			{ "a tank for a full one", With("10", 0, own => own.Load(10, own.Tanks(2))) },
 			{ "a tank for a part of one", With("10", 0, own => own.Load(4, own.Tanks(2))) },

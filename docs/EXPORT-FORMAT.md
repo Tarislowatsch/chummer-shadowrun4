@@ -232,7 +232,7 @@ the weapon. `2x50(d) or belt` gives two of them.
 - **Loaded rounds and `qty`.** Reloading takes the rounds out of the `qty` of the
   ammunition. A full `Spare Clip` is different: the `qty` of the clip goes down by
   one, and the `qty` of the ammunition in it stays, as it counts per clip. The
-  `guid` of the slot still names the ammunition.
+  `guid` of the slot still names the ammunition. An `Ammo Drum/Box` works the same.
   A `Flamethrower Tank` goes down by one for a full load, whatever the number of
   `rounds`. Only a tank that is still full is put back.
 
@@ -343,11 +343,14 @@ does not repeat them: find the entry with its `sourceid`.
 | Field | File | Meaning |
 | --- | --- | --- |
 | `formfitting` | `armor.xml` | form-fitting body armor, see [Armor worn together](#armor-worn-together) |
-| `ammocontainer` | `gear.xml` | a clip for ammunition, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
+| `ammocontainer` | `gear.xml` | a clip or drum for ammunition, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
 | `ammotank` | `gear.xml` | one of it fills the weapon, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
 | `ammofor` | `gear.xml` | the weapons this ammunition can be loaded into, see [Ammunition and weapons](#ammunition-and-weapons) |
 | `smartlink` | `weapons.xml` | an `accessory` or `mod` that makes the weapon a smartgun |
 
+- **`feed` on `ammocontainer`** is a `feed` of [`ammooption`](#ammunition-of-a-weapon).
+  The ammunition inside is offered only to a weapon with that feed. Without the
+  attribute it is offered to every weapon the ammunition fits.
 - **The field says what Chummer does**, which can differ from the book.
 - **An entry the user built** has no `sourceid` and so none of these fields.
 - **Custom content** of the user can lack the fields.

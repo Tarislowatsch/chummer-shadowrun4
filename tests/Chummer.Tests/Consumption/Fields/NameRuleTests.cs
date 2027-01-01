@@ -26,6 +26,7 @@ namespace Chummer.Tests.Consumption.Fields
 			{
 				{ "armor.xml <formfitting />", 6 },
 				{ "gear.xml <ammocontainer />", 2 },
+				{ "gear.xml <ammocontainer feed=\"belt\" />", 1 },
 				{ "gear.xml <ammofor select=\"weaponcategory\" />", 45 },
 				{ "gear.xml <ammofor><category>Flamethrowers</category></ammofor>", 1 },
 				{ "gear.xml <ammofor><category>Grenade Launchers</category></ammofor>", 21 },
@@ -69,9 +70,9 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly IReadOnlyDictionary<string, string> PinnedCodeSites =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				{ "ammocontainer | WeaponLoader.IsInClip", "1 42BD0B44AC5919F6" },
+				{ "ammocontainer | WeaponLoader.IsInClip", "1 35CF4CB65E5150F5" },
 				{ "ammofor | Gear.Create", "1 B5127EBEE636303E" },
-				{ "ammofor | WeaponLoader.Fits", "1 5CEDE635CD9CCEDD" },
+				{ "ammofor | WeaponLoader.Fits", "1 CE11F18C01938083" },
 				{ "ammofor | WeaponLoader.IsMadeFor", "4 CE67FC4E5A3DF349" },
 				{ "formfitting | Character.BallisticArmorEncumbrance", "1 AA13263AFE84AF07" },
 				{ "formfitting | Character.ImpactArmorEncumbrance", "1 AA13263AFE84AF07" },

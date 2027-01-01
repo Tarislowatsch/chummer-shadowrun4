@@ -91,7 +91,7 @@ namespace Chummer
 
 		private static bool Fits(Gear objGear, Weapon objWeapon)
 		{
-			if (objGear.Category != "Ammunition")
+			if (objGear.Category != "Ammunition" || !TakesFrom(objGear.Parent, objWeapon))
 				return false;
 			XmlNode objWeapons = EntryOf(objGear)?["ammofor"];
 			return objWeapons != null && objWeapons.HasChildNodes
@@ -107,6 +107,13 @@ namespace Chummer
 		private static bool Names(XmlNode objWeapons, string strTag, string strName)
 		{
 			return objWeapons.SelectNodes(strTag).Cast<XmlNode>().Any(objEntry => objEntry.InnerText == strName);
+		}
+
+		// A drum holds a belt, a clip fits every Weapon.
+		private static bool TakesFrom(Gear objHolder, Weapon objWeapon)
+		{
+			string strFeed = objHolder == null ? "" : EntryOf(objHolder)?["ammocontainer"]?.GetAttribute("feed") ?? "";
+			return strFeed == "" || AmmoOption.AllIn(objWeapon.CalculatedAmmo(true)).Any(objOption => objOption.Feed == strFeed);
 		}
 
 		// By name: custom content can lack the field.
@@ -206,7 +213,8 @@ namespace Chummer
 
 		private static bool IsInClip(Gear objAmmo)
 		{
-			return objAmmo.Parent != null && objAmmo.Parent.Name.StartsWith("Spare Clip");
+			return objAmmo.Parent != null
+				&& (objAmmo.Parent.Name.StartsWith("Spare Clip") || EntryOf(objAmmo.Parent)?["ammocontainer"] != null);
 		}
 	}
 }
