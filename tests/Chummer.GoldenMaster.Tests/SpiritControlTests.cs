@@ -79,8 +79,8 @@ namespace Chummer.GoldenMaster.Tests
 			XmlDocument critters = new XmlDocument();
 			critters.LoadXml("<chummer><metatypes><metatype><name>Spirit of Air</name>"
 				+ "<translate>Luftgeist</translate></metatype></metatypes></chummer>");
-			MethodInfo method = typeof(SpiritControl).GetMethod(
-				"CritterItem", BindingFlags.NonPublic | BindingFlags.Static);
+			MethodInfo method = typeof(SpiritOffer).GetMethod(
+				"Kind", BindingFlags.NonPublic | BindingFlags.Static);
 
 			object[] arguments = { "Spirit of Air", critters };
 			ListItem item = (ListItem)method.Invoke(null, arguments);

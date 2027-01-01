@@ -53,7 +53,7 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "Gear.PluginCapacity", "036495AAEAB2A853" },
 				{ "TechProgram.CalculatedCapacity", "F76FF5137B9CBB95" },
 				{ "frmSelectArmorMod.UpdateSelectedArmor", "4CDE8691C715E37F" },
-				{ "frmSelectGear.UpdateGearInfo", "A7DF40CA75C6CBE2" },
+				{ "frmSelectGear.UpdateGearInfo", "FCC55C36B454AA2B" },
 			};
 
 		[Fact]

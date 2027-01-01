@@ -9843,10 +9843,7 @@ namespace Chummer
 					nudCyberwareRating.Enabled = true;
 				}
 
-				bool blnIgnoreSecondHand = false;
-				if (objCyberware.Category == "Cultured")
-					blnIgnoreSecondHand = true;
-				PopulateCyberwareGradeList(objCyberware.SourceType == Improvement.ImprovementSource.Bioware, blnIgnoreSecondHand);
+				PopulateCyberwareGradeList(objCyberware);
 
 				cboCyberwareGrade.SelectedValue = objCyberware.Grade.Name;
 
@@ -11777,36 +11774,11 @@ namespace Chummer
 		/// <summary>
 		/// Add or remove the Adapsin Cyberware Grade categories.
 		/// </summary>
-		public void PopulateCyberwareGradeList(bool blnBioware = false, bool blnIgnoreSecondHand = false)
+		private void PopulateCyberwareGradeList(Cyberware objCyberware)
 		{
-			// Load the Cyberware information.
-			GradeList objGradeList;
-			if (blnBioware)
-				objGradeList = GlobalOptions.BiowareGrades;
-			else
-				objGradeList = GlobalOptions.CyberwareGrades;
-			List<ListItem> lstCyberwareGrades = new List<ListItem>();
-
-			foreach (Grade objWareGrade in objGradeList)
-			{
-				bool blnAddItem = true;
-
-				ListItem objItem = new ListItem();
-				objItem.Value = objWareGrade.Name;
-				objItem.Name = objWareGrade.DisplayName;
-
-				if (blnIgnoreSecondHand && objWareGrade.SecondHand)
-					blnAddItem = false;
-				if (!_objCharacter.AdapsinEnabled && objWareGrade.Adapsin)
-					blnAddItem = false;
-
-				if (blnAddItem)
-					lstCyberwareGrades.Add(objItem);
-			}
-			//cboCyberwareGrade.DataSource = null;
 			cboCyberwareGrade.ValueMember = "Value";
 			cboCyberwareGrade.DisplayMember = "Name";
-			cboCyberwareGrade.DataSource = lstCyberwareGrades;
+			cboCyberwareGrade.DataSource = ImplantOffer.Grades(_objCharacter, objCyberware.SourceType, objCyberware.Category);
 		}
 
 		/// <summary>

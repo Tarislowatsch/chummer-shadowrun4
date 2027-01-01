@@ -193,7 +193,8 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmCreate required/allof/metavariant", "ChangeMetatype re-checks a quality's metavariant" },
 				{ "frmCreate required/oneof/metatype", "ChangeMetatype re-checks a quality's metatype" },
 				{ "frmCreate required/oneof/metavariant", "ChangeMetatype re-checks a quality's metavariant" },
-				{ "frmSelectQuality required/oneof", "the box for metagenetic qualities narrows the list" },
+				{ "QualityOffer required/oneof", "the box for metagenetic qualities narrows the list" },
+				{ "frmSelectQuality required/oneof", "the box for metagenetic qualities narrows the search" },
 			};
 
 		// - keyed by group: a new oneof read in a file listed for allof must fail too

@@ -152,52 +152,18 @@ namespace Chummer
 		/// </summary>
 		private void BuildMetamagicList()
 		{
-			XmlNodeList objXmlMetamagicList;
-			List<ListItem> lstMetamagics = new List<ListItem>();
-
 			// Load the Metamagic information.
 			switch (_objMode)
 			{
 				case Mode.Metamagic:
 					_objXmlDocument = XmlManager.Instance.Load("metamagic.xml");
+					OfferList.ShowSorted(lstMetamagic, MetamagicOffer.Metamagics(_objCharacter, chkLimitList.Checked));
 					break;
 				case Mode.Echo:
 					_objXmlDocument = XmlManager.Instance.Load("echoes.xml");
+					OfferList.ShowSorted(lstMetamagic, MetamagicOffer.Echoes(_objCharacter, chkLimitList.Checked));
 					break;
 			}
-
-			// If the character has MAG enabled, filter the list based on Adept/Magician availability.
-			if (_objCharacter.MAGEnabled)
-			{
-				if (_objCharacter.MagicianEnabled && !_objCharacter.AdeptEnabled)
-					objXmlMetamagicList = _objXmlDocument.SelectNodes("/chummer/" + _strRoot + "/" + _strNode + "[magician = 'yes' and (" + _objCharacter.Options.BookXPath() + ")]");
-				else if (!_objCharacter.MagicianEnabled && _objCharacter.AdeptEnabled)
-					objXmlMetamagicList = _objXmlDocument.SelectNodes("/chummer/" + _strRoot + "/" + _strNode + "[adept = 'yes' and (" + _objCharacter.Options.BookXPath() + ")]");
-				else
-					objXmlMetamagicList = _objXmlDocument.SelectNodes("/chummer/" + _strRoot + "/" + _strNode + "[" + _objCharacter.Options.BookXPath() + "]");
-			}
-			else
-				objXmlMetamagicList = _objXmlDocument.SelectNodes("/chummer/" + _strRoot + "/" + _strNode + "[" + _objCharacter.Options.BookXPath() + "]");
-
-			foreach (XmlNode objXmlMetamagic in objXmlMetamagicList)
-			{
-				if (!chkLimitList.Checked || RequirementCheck.OfMetamagic(_objCharacter, objXmlMetamagic).Passed)
-				{
-					ListItem objItem = new ListItem();
-					objItem.Value = objXmlMetamagic["name"].InnerText;
-					if (objXmlMetamagic["translate"] != null)
-						objItem.Name = objXmlMetamagic["translate"].InnerText;
-					else
-						objItem.Name = objXmlMetamagic["name"].InnerText;
-					lstMetamagics.Add(objItem);
-				}
-			}
-			SortListItem objSort = new SortListItem();
-			lstMetamagics.Sort(objSort.Compare);
-			lstMetamagic.DataSource = null;
-			lstMetamagic.ValueMember = "Value";
-			lstMetamagic.DisplayMember = "Name";
-			lstMetamagic.DataSource = lstMetamagics;
 		}
 
 		/// <summary>

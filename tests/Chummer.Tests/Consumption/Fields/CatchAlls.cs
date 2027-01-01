@@ -84,7 +84,6 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmSelectCyberware", 12 },
 				{ "frmSelectGear", 14 },
 				{ "frmSelectItem", 1 },
-				{ "frmSelectMentorSpirit", 2 },
 				{ "frmSelectPACKSKit", 1 },
 				{ "frmSelectPower", 4 },
 				{ "frmSelectProgram", 5 },

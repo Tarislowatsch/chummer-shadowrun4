@@ -38,97 +38,8 @@ namespace Chummer
         	// Load the Programs information.
 			_objXmlDocument = XmlManager.Instance.Load("programs.xml");
 
-			// Populate the Category list.
-			XmlNodeList objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/categories/category");
-			foreach (XmlNode objXmlCategory in objXmlNodeList)
-			{
-				TreeNode nodCategory = new TreeNode();
-				nodCategory.Tag = objXmlCategory.InnerText;
-				if (objXmlCategory.Attributes["translate"] != null)
-					nodCategory.Text = objXmlCategory.Attributes["translate"].InnerText;
-				else
-					nodCategory.Text = objXmlCategory.InnerText;
-
-				trePrograms.Nodes.Add(nodCategory);
-			}
-
-            // Populate the Program list.
-			objXmlNodeList = _objXmlDocument.SelectNodes("/chummer/programs/program[" + _objCharacter.Options.BookXPath() + "]");
-
-			bool blnCheckForOptional = false;
-			XmlNode objXmlCritter = null;
-			XmlDocument objXmlCritterDocument = new XmlDocument();
-			if (_objCharacter.IsCritter)
-			{
-				objXmlCritterDocument = XmlManager.Instance.Load("critters.xml");
-				objXmlCritter = objXmlCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-				if (objXmlCritter.InnerXml.Contains("<optionalcomplexforms>"))
-					blnCheckForOptional = true;
-			}
-
-			// Check to see if the character has the Biowire Echo.
-			foreach (Metamagic objMetamagic in _objCharacter.Metamagics)
-			{
-				if (objMetamagic.Name == "Biowire")
-					_blnBiowireEnabled = true;
-			}
-			
-			trePrograms.TreeViewNodeSorter = new SortByName();
-            foreach (XmlNode objXmlProgram in objXmlNodeList)
-            {
-				bool blnAdd = true;
-                TreeNode nodProgram = new TreeNode();
-                TreeNode nodParent = new TreeNode();
-				if (objXmlProgram["translate"] != null)
-					nodProgram.Text = objXmlProgram["translate"].InnerText;
-				else
-					nodProgram.Text = objXmlProgram["name"].InnerText;
-				nodProgram.Tag = objXmlProgram["name"].InnerText;
-                // Check to see if there is already a Category node for the Programs's category.
-                foreach (TreeNode nodCategory in trePrograms.Nodes)
-                {
-                    if (nodCategory.Level == 0 && nodCategory.Tag.ToString() == objXmlProgram["category"].InnerText)
-                    {
-                        nodParent = nodCategory;
-                    }
-                }
-				
-				// If this is a Sprite with Optional Complex Forms, see if this Complex Form is allowed.
-				if (blnCheckForOptional)
-				{
-					blnAdd = false;
-					foreach (XmlNode objXmlForm in objXmlCritter.SelectNodes("optionalcomplexforms/complexform"))
-					{
-						if (objXmlForm.InnerText == objXmlProgram["name"].InnerText)
-							blnAdd = true;
-						if (objXmlForm.Attributes["category"] != null)
-						{
-							if (objXmlForm.Attributes["category"].InnerText == objXmlProgram["category"].InnerText)
-								blnAdd = true;
-						}
-					}
-				}
-
-				if (objXmlProgram["category"].InnerText == "Skillsofts" && !_blnBiowireEnabled && !_objCharacter.IgnoreRules)
-					blnAdd = false;
-				if (objXmlProgram["category"].InnerText == "Autosoft" && !_objCharacter.Options.TechnomancerAllowAutosoft)
-					blnAdd = false;
-
-                // Add the Program to the Category node.
-				if (blnAdd)
-					nodParent.Nodes.Add(nodProgram);
-            }
-
-			// Remove any parent nodes that have no children.
-			List<TreeNode> lstRemove = new List<TreeNode>();
-			foreach (TreeNode objNode in trePrograms.Nodes)
-			{
-				if (objNode.Nodes.Count == 0)
-					lstRemove.Add(objNode);
-			}
-
-			foreach (TreeNode objNode in lstRemove)
-				trePrograms.Nodes.Remove(objNode);
+			_blnBiowireEnabled = _objCharacter.Metamagics.Any(objMetamagic => objMetamagic.Name == "Biowire");
+			ShowForms(TechProgramOffer.ComplexForms(_objCharacter));
         }
 
         private void trePrograms_AfterSelect(object sender, TreeViewEventArgs e)
@@ -343,6 +254,24 @@ namespace Chummer
 		#endregion
 
 		#region Methods
+		// Categories without a form stay out of the tree.
+		private void ShowForms(IEnumerable<XmlNode> objXmlForms)
+		{
+			trePrograms.Nodes.Clear();
+			trePrograms.TreeViewNodeSorter = new SortByName();
+			ILookup<string, XmlNode> objForms = objXmlForms.ToLookup(objXmlProgram => objXmlProgram["category"].InnerText);
+			foreach (ListItem objCategory in OfferList.Categories(_objXmlDocument))
+			{
+				if (!objForms.Contains(objCategory.Value))
+					continue;
+
+				TreeNode nodCategory = new TreeNode { Tag = objCategory.Value, Text = objCategory.Name };
+				foreach (ListItem objForm in objForms[objCategory.Value].Select(ListItem.Of))
+					nodCategory.Nodes.Add(new TreeNode { Tag = objForm.Value, Text = objForm.Name });
+				trePrograms.Nodes.Add(nodCategory);
+			}
+		}
+
 		/// <summary>
 		/// Accept the selected item and close the form.
 		/// </summary>

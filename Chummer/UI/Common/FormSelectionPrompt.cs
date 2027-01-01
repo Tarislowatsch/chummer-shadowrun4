@@ -51,10 +51,7 @@ namespace Chummer
 		{
 			frmSelectSkill frmPickSkill = new frmSelectSkill(objCharacter);
 			frmPickSkill.Description = strDescription;
-			frmPickSkill.OnlySkillGroup = objFilter.SkillGroup;
-			frmPickSkill.OnlyCategory = objFilter.Category;
-			frmPickSkill.ExcludeCategory = objFilter.ExcludedCategories;
-			frmPickSkill.LimitToSkill = objFilter.Skills;
+			frmPickSkill.Filter = objFilter;
 			frmPickSkill.OnlySkill = strForced;
 			return TryShow(frmPickSkill, strForced != "", () => frmPickSkill.SelectedSkill, out strSkill);
 		}
@@ -96,15 +93,7 @@ namespace Chummer
 		{
 			frmSelectMentorSpirit frmPickMentorSpirit = new frmSelectMentorSpirit(objCharacter);
 			frmPickMentorSpirit.XmlFile = strXmlFile;
-			return TryShow(frmPickMentorSpirit, false, () => new MentorChoice
-			{
-				Name = frmPickMentorSpirit.SelectedMentor,
-				Bonus = frmPickMentorSpirit.BonusNode,
-				Choice1 = frmPickMentorSpirit.Choice1,
-				Choice1Bonus = frmPickMentorSpirit.Choice1BonusNode,
-				Choice2 = frmPickMentorSpirit.Choice2,
-				Choice2Bonus = frmPickMentorSpirit.Choice2BonusNode,
-			}, out objMentor);
+			return TryShow(frmPickMentorSpirit, false, () => frmPickMentorSpirit.SelectedMentor, out objMentor);
 		}
 
 		public bool TryPickNumber(string strDescription, int intMinimum, int intMaximum, bool blnMayCancel, out int intNumber)

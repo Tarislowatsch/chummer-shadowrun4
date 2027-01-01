@@ -15,10 +15,8 @@ namespace Chummer
 		private bool _blnAddAgain = false;
 
 		private XmlDocument _objXmlDocument = new XmlDocument();
-		private XmlDocument _objXmlCritterDocument = new XmlDocument();
+		private CritterPowerOffer _objOffer;
 		private readonly Character _objCharacter;
-
-		private List<ListItem> _lstCategory = new List<ListItem>();
 
 		#region Control Events
 		public frmSelectCritterPower(Character objCharacter)
@@ -39,120 +37,8 @@ namespace Chummer
 
 			_objXmlDocument = XmlManager.Instance.Load("critterpowers.xml");
 
-			// Populate the Category list.
-			XmlNodeList objXmlCategoryList = _objXmlDocument.SelectNodes("/chummer/categories/category");
-			foreach (XmlNode objXmlCategory in objXmlCategoryList)
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlCategory.InnerText;
-				if (objXmlCategory.Attributes != null)
-				{
-					if (objXmlCategory.Attributes["translate"] != null)
-						objItem.Name = objXmlCategory.Attributes["translate"].InnerText;
-					else
-						objItem.Name = objXmlCategory.InnerText;
-				}
-				else
-					objItem.Name = objXmlCategory.InnerXml;
-				_lstCategory.Add(objItem);
-			}
-
-			if (_objCharacter.IsCritter)
-				_objXmlCritterDocument = XmlManager.Instance.Load("critters.xml");
-			else
-				_objXmlCritterDocument = XmlManager.Instance.Load("metatypes.xml");
-			XmlNode objXmlCritter = _objXmlCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-
-			if (objXmlCritter == null)
-			{
-				_objXmlCritterDocument = XmlManager.Instance.Load("metatypes.xml");
-				objXmlCritter = _objXmlCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-			}
-
-			// Remove Optional Powers if the Critter does not have access to them.
-			if (objXmlCritter["optionalpowers"] == null)
-			{
-				foreach (ListItem objItem in _lstCategory)
-				{
-					if (objItem.Value == "Allowed Optional Powers")
-					{
-						_lstCategory.Remove(objItem);
-						break;
-					}
-				}
-			}
-
-			// Remove Free Spirit Powers if the critter is not a Free Spirit.
-			if (_objCharacter.Metatype != "Free Spirit")
-			{
-				foreach (ListItem objItem in _lstCategory)
-				{
-					if (objItem.Value == "Free Spirit")
-					{
-						_lstCategory.Remove(objItem);
-						break;
-					}
-				}
-			}
-
-			// Remove Toxic Critter Powers if the critter is not a Toxic Critter.
-			if (_objCharacter.MetatypeCategory != "Toxic Critters")
-			{
-				foreach (ListItem objItem in _lstCategory)
-				{
-					if (objItem.Value == "Toxic Critter Powers")
-					{
-						_lstCategory.Remove(objItem);
-						break;
-					}
-				}
-			}
-
-			// Remove Emergent Powers if the critter is not a Sprite or A.I.
-			if (!_objCharacter.MetatypeCategory.EndsWith("Sprites") && !_objCharacter.MetatypeCategory.EndsWith("Sprite") && !_objCharacter.MetatypeCategory.EndsWith("A.I.s") & _objCharacter.MetatypeCategory != "Technocritters" && _objCharacter.MetatypeCategory != "Protosapients")
-			{
-				foreach (ListItem objItem in _lstCategory)
-				{
-					if (objItem.Value == "Emergent")
-					{
-						_lstCategory.Remove(objItem);
-						break;
-					}
-				}
-			}
-
-			// Remove Echoes Powers if the critter is not a Free Sprite.
-			if (!_objCharacter.IsFreeSprite)
-			{
-				foreach (ListItem objItem in _lstCategory)
-				{
-					if (objItem.Value == "Echoes")
-					{
-						_lstCategory.Remove(objItem);
-						break;
-					}
-				}
-			}
-
-			// Remove Shapeshifter Powers if the critter is not a Shapeshifter.
-			if (_objCharacter.MetatypeCategory != "Shapeshifter")
-			{
-				foreach (ListItem objItem in _lstCategory)
-				{
-					if (objItem.Value == "Shapeshifter")
-					{
-						_lstCategory.Remove(objItem);
-						break;
-					}
-				}
-			}
-
-			SortListItem objSort = new SortListItem();
-			_lstCategory.Sort(objSort.Compare);
-			cboCategory.DataSource = null;
-			cboCategory.ValueMember = "Value";
-			cboCategory.DisplayMember = "Name";
-			cboCategory.DataSource = _lstCategory;
+			_objOffer = new CritterPowerOffer(_objCharacter);
+			OfferList.ShowSorted(cboCategory, _objOffer.Categories.Select(ListItem.OfCategory).ToList());
 
 			// Select the first Category in the list.
 			if (_strSelectCategory == "")
@@ -267,12 +153,10 @@ namespace Chummer
 					else
 						nudCritterPowerRating.Enabled = false;
 
-					// If the character is a Free Spirit, populate the Power Points Cost as well.
-					if (_objCharacter.Metatype == "Free Spirit")
+					double? dblPrice = _objOffer.PriceOf(trePowers.SelectedNode.Tag.ToString());
+					if (dblPrice != null)
 					{
-						XmlNode objXmlCritter = _objXmlCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-						XmlNode objXmlCritterPower = objXmlCritter.SelectSingleNode("optionalpowers/power[. = \"" + trePowers.SelectedNode.Tag + "\"]");
-						lblPowerPoints.Text = objXmlCritterPower.Attributes["cost"].InnerText;
+						lblPowerPoints.Text = dblPrice.Value.ToString(GlobalOptions.Instance.CultureInfo);
 						lblPowerPoints.Visible = true;
 						lblPowerPointsLabel.Visible = true;
 					}
@@ -285,157 +169,9 @@ namespace Chummer
 
 		private void cboCategory_SelectedIndexChanged(object sender, EventArgs e)
 		{
-			XmlNode objXmlCritter = _objXmlCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-
 			trePowers.Nodes.Clear();
-
-			if (cboCategory.SelectedValue.ToString() == "Toxic Critter Powers")
-			{
-				// Display the special Toxic Critter Powers.
-				foreach (XmlNode objXmlPower in _objXmlDocument.SelectNodes("/chummer/powers/power[toxic = \"yes\"]"))
-				{
-					TreeNode objNode = new TreeNode();
-					objNode.Tag = objXmlPower["name"].InnerText;
-					if (objXmlPower["translate"] != null)
-						objNode.Text = objXmlPower["translate"].InnerText;
-					else
-						objNode.Text = objXmlPower["name"].InnerText;
-					trePowers.Nodes.Add(objNode);
-				}
-			}
-			else if (cboCategory.SelectedValue.ToString() == "Weakness")
-			{
-				// Display the special Toxic Critter Powers.
-				foreach (XmlNode objXmlPower in _objXmlDocument.SelectNodes("/chummer/powers/power[category = \"Weakness\"]"))
-				{
-					TreeNode objNode = new TreeNode();
-					objNode.Tag = objXmlPower["name"].InnerText;
-					if (objXmlPower["translate"] != null)
-						objNode.Text = objXmlPower["translate"].InnerText;
-					else
-						objNode.Text = objXmlPower["name"].InnerText;
-					trePowers.Nodes.Add(objNode);
-				}
-			}
-			else
-			{
-				// If the Critter is only allowed certain Powers, display only those.
-				if (objXmlCritter["optionalpowers"] != null)
-				{
-					foreach (XmlNode objXmlCritterPower in objXmlCritter.SelectNodes("optionalpowers/power"))
-					{
-						XmlNode objXmlPower = _objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlCritterPower.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
-						objNode.Tag = objXmlPower["name"].InnerText;
-						if (objXmlPower["translate"] != null)
-							objNode.Text = objXmlPower["translate"].InnerText;
-						else
-							objNode.Text = objXmlPower["name"].InnerText;
-						trePowers.Nodes.Add(objNode);
-					}
-
-					// Determine if the Critter has a physical presence Power (Materialization, Possession, or Inhabitation).
-					bool blnPhysicalPresence = false;
-					foreach (CritterPower objCheckPower in _objCharacter.CritterPowers)
-					{
-						if (objCheckPower.Name == "Materialization" || objCheckPower.Name == "Possession" || objCheckPower.Name == "Inhabitation")
-						{
-							blnPhysicalPresence = true;
-							break;
-						}
-					}
-
-					// Add any Critter Powers the Critter comes with that have been manually deleted so they can be re-added.
-					foreach (XmlNode objXmlCritterPower in objXmlCritter.SelectNodes("powers/power"))
-					{
-						bool blnAddPower = true;
-						// Make sure the Critter doesn't already have the Power.
-						foreach (CritterPower objCheckPower in _objCharacter.CritterPowers)
-						{
-							if (objCheckPower.Name == objXmlCritterPower.InnerText)
-							{
-								blnAddPower = false;
-								break;
-							}
-						}
-						if (blnPhysicalPresence && (objXmlCritterPower.InnerText == "Materialization" || objXmlCritterPower.InnerText == "Possession" || objXmlCritterPower.InnerText == "Inhabitation"))
-							blnAddPower = false;
-
-						if (blnAddPower)
-						{
-							XmlNode objXmlPower = _objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"" + objXmlCritterPower.InnerText + "\"]");
-							TreeNode objNode = new TreeNode();
-							objNode.Tag = objXmlPower["name"].InnerText;
-							if (objXmlPower["translate"] != null)
-								objNode.Text = objXmlPower["translate"].InnerText;
-							else
-								objNode.Text = objXmlPower["name"].InnerText;
-							trePowers.Nodes.Add(objNode);
-
-							// If Manifestation is one of the Powers, also include Inhabitation and Possess if they're not already in the list.
-							if (!blnPhysicalPresence){
-								if (objXmlPower["name"].InnerText == "Materialization")
-								{
-									bool blnFound = false;
-									foreach (TreeNode objCheckNode in trePowers.Nodes)
-									{
-										if (objCheckNode.Tag.ToString() == "Possession")
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-									{
-										XmlNode objXmlPossessionPower = _objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Possession\"]");
-										TreeNode objPossessionNode = new TreeNode();
-										objPossessionNode.Tag = objXmlPossessionPower["name"].InnerText;
-										if (objXmlPower["translate"] != null)
-											objPossessionNode.Text = objXmlPossessionPower["translate"].InnerText;
-										else
-											objPossessionNode.Text = objXmlPossessionPower["name"].InnerText;
-										trePowers.Nodes.Add(objPossessionNode);
-									}
-
-									blnFound = false;
-									foreach (TreeNode objCheckNode in trePowers.Nodes)
-									{
-										if (objCheckNode.Tag.ToString() == "Inhabitation")
-										{
-											blnFound = true;
-											break;
-										}
-									}
-									if (!blnFound)
-									{
-										XmlNode objXmlPossessionPower = _objXmlDocument.SelectSingleNode("/chummer/powers/power[name = \"Inhabitation\"]");
-										TreeNode objPossessionNode = new TreeNode();
-										objPossessionNode.Tag = objXmlPossessionPower["name"].InnerText;
-										if (objXmlPower["translate"] != null)
-											objPossessionNode.Text = objXmlPossessionPower["translate"].InnerText;
-										else
-											objPossessionNode.Text = objXmlPossessionPower["name"].InnerText;
-										trePowers.Nodes.Add(objPossessionNode);
-									}
-								}
-							}
-						}
-					}
-				}
-				else
-				{
-					foreach (XmlNode objXmlPower in _objXmlDocument.SelectNodes("/chummer/powers/power[category = \"" + cboCategory.SelectedValue + "\"]"))
-					{
-						TreeNode objNode = new TreeNode();
-						objNode.Tag = objXmlPower["name"].InnerText;
-						if (objXmlPower["translate"] != null)
-							objNode.Text = objXmlPower["translate"].InnerText;
-						else
-							objNode.Text = objXmlPower["name"].InnerText;
-						trePowers.Nodes.Add(objNode);
-					}
-				}
-			}
+			foreach (ListItem objItem in _objOffer.Powers(cboCategory.SelectedValue.ToString()).Select(ListItem.Of))
+				trePowers.Nodes.Add(new TreeNode { Tag = objItem.Value, Text = objItem.Name });
 			trePowers.Sort();
 		}
 
@@ -472,15 +208,7 @@ namespace Chummer
 			_strSelectCategory = cboCategory.SelectedValue.ToString();
 			_strSelectedPower = trePowers.SelectedNode.Tag.ToString();
 
-			// If the character is a Free Spirit (PC, not the Critter version), populate the Power Points Cost as well.
-			if (_objCharacter.Metatype == "Free Spirit" && !_objCharacter.IsCritter)
-			{
-				XmlNode objXmlCritter = _objXmlCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-				XmlNode objXmlPower = objXmlCritter.SelectSingleNode("optionalpowers/power[. = \"" + trePowers.SelectedNode.Tag + "\"]");
-				// A Weakness is not one of the optional powers.
-				if (objXmlPower != null)
-					_dblPowerPoints = Convert.ToDouble(objXmlPower.Attributes["cost"].InnerText, GlobalOptions.Instance.CultureInfo);
-			}
+			_dblPowerPoints = _objOffer.PriceOf(_strSelectedPower) ?? 0.0;
 
 			this.DialogResult = DialogResult.OK;
 		}

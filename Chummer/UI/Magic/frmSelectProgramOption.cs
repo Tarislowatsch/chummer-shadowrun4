@@ -28,44 +28,10 @@ namespace Chummer
 
 		private void frmSelectProgramOption_Load(object sender, EventArgs e)
 		{
-			List<ListItem> lstOption = new List<ListItem>();
-
 			// Load the Programs information.
 			_objXmlDocument = XmlManager.Instance.Load("programs.xml");
 
-			// Populate the Program list.
-			XmlNodeList objXmlOptionList = _objXmlDocument.SelectNodes("/chummer/options/option[" + _objCharacter.Options.BookXPath() + "]");
-
-			foreach (XmlNode objXmlOption in objXmlOptionList)
-			{
-				bool blnAdd = true;
-				// If the Option has Category requirements, make sure they are met before adding the item to the list.
-				if (objXmlOption["programtypes"] != null)
-				{
-					blnAdd = false;
-					foreach (XmlNode objXmlCategory in objXmlOption.SelectNodes("programtypes/programtype"))
-					{
-						if (objXmlCategory.InnerText == _strProgramCategory)
-							blnAdd = true;
-					}
-				}
-
-				if (blnAdd)
-				{
-					ListItem objItem = new ListItem();
-					objItem.Value = objXmlOption["name"].InnerText;
-					if (objXmlOption["translate"] != null)
-						objItem.Name = objXmlOption["translate"].InnerText;
-					else
-						objItem.Name = objXmlOption["name"].InnerText;
-					lstOption.Add(objItem);
-				}
-			}
-			SortListItem objSort = new SortListItem();
-			lstOption.Sort(objSort.Compare);
-			lstOptions.ValueMember = "Value";
-			lstOptions.DisplayMember = "Name";
-			lstOptions.DataSource = lstOption;
+			OfferList.ShowSorted(lstOptions, TechProgramOffer.Options(_objCharacter, _strProgramCategory));
 		}
 
 		private void lstOptions_SelectedIndexChanged(object sender, EventArgs e)

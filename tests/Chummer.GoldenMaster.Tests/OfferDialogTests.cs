@@ -37,14 +37,14 @@ namespace Chummer.GoldenMaster.Tests
 			{ "forms | search ignoring rules", () => Searching(new frmSelectProgram(With("Human", character => character.IgnoreRules = true)), "soft") },
 			{ "forms | search for a sprite", () => Searching(new frmSelectProgram(Of("Courier Sprite", "Sprites", true)), "a") },
 			{ "qualities | A.I. search", () => Searching(new frmSelectQuality(Of("A.I.", "A.I.s")), "bio") },
-			{ "gear | mook", () => Gears(form => form.AddCategory("Mook,Program Options")) },
+			{ "gear | mook", () => Gears(form => form.Offer.AddonCategories = new[] { "Mook", "Program Options" }) },
 			{ "options | none", () => new frmSelectProgramOption(Of("Human", "Metahuman")) },
 			{ "options | Hacking", () => new frmSelectProgramOption(Of("Human", "Metahuman")) { ProgramCategory = "Hacking" } },
 			{ "skills | all", () => new frmSelectSkill(Gunner()) },
-			{ "skills | group", () => new frmSelectSkill(Gunner()) { OnlySkillGroup = "Firearms" } },
-			{ "skills | category", () => new frmSelectSkill(Gunner()) { OnlyCategory = "Combat Active" } },
-			{ "skills | without categories", () => new frmSelectSkill(Gunner()) { ExcludeCategory = "Combat Active, Magical Active" } },
-			{ "skills | some", () => new frmSelectSkill(Gunner()) { LimitToSkill = "Pistols, Dodge,Exotic Ranged Weapon" } },
+			{ "skills | group", () => new frmSelectSkill(Gunner()) { Filter = new SkillFilter { SkillGroup = "Firearms" } } },
+			{ "skills | category", () => new frmSelectSkill(Gunner()) { Filter = new SkillFilter { Category = "Combat Active" } } },
+			{ "skills | without categories", () => new frmSelectSkill(Gunner()) { Filter = new SkillFilter { ExcludedCategories = "Combat Active, Magical Active" } } },
+			{ "skills | some", () => new frmSelectSkill(Gunner()) { Filter = new SkillFilter { Skills = "Pistols, Dodge,Exotic Ranged Weapon" } } },
 			{ "skills | one", () => new frmSelectSkill(Gunner()) { OnlySkill = "Pistols" } },
 			{ "skills | one exotic", () => new frmSelectSkill(Gunner()) { OnlySkill = "Exotic Ranged Weapon (Lasers)" } },
 			{ "skills | knowledge", () => new frmSelectSkill(Gunner()) { ShowKnowledgeSkills = true } },
@@ -72,24 +72,24 @@ namespace Chummer.GoldenMaster.Tests
 					form.SetGrade = "Alphaware";
 				}), "carapace") },
 			{ "gear | all", () => Gears() },
-			{ "gear | categories", () => Gears(form => form.AllowedCategories = "Ammunition,Commlink Upgrade,Simsense") },
-			{ "gear | hidden category", () => Gears(form => form.AllowedCategories = "Commlink Module,Vision Enhancements") },
-			{ "gear | further category", () => Gears(form => { form.AllowedCategories = "Simsense"; form.AddCategory("Ammunition,Tools"); }) },
-			{ "gear | armor plugins", () => Gears(form => form.ShowArmorCapacityOnly = true) },
-			{ "gear | holders", () => Gears(form => form.ShowPositiveCapacityOnly = true) },
+			{ "gear | categories", () => Gears(form => form.Offer.AllowedCategories = new[] { "Ammunition", "Commlink Upgrade", "Simsense" }) },
+			{ "gear | hidden category", () => Gears(form => form.Offer.AllowedCategories = new[] { "Commlink Module", "Vision Enhancements" }) },
+			{ "gear | further category", () => Gears(form => { form.Offer.AllowedCategories = new[] { "Simsense" }; form.Offer.AddonCategories = new[] { "Ammunition", "Tools" }; }) },
+			{ "gear | armor plugins", () => Gears(form => form.Offer.OnlyForArmor = true) },
+			{ "gear | holders", () => Gears(form => form.Offer.OnlyStandalone = true) },
 			{ "gear | commlink", () => Gears(form => SetCommlink(form, 2, 3, 1, 4)) },
 			{ "gear | custom commlink", () => Gears(form => SetCommlink(form, 0, 0, 0, 0)) },
 			{ "gear | response 0", () => Gears(form => SetCommlink(form, 0, 3, 0, 0)) },
 			{ "gear | search", () => Searching(Gears(), "sens") },
-			{ "gear | search for armor", () => Searching(Gears(form => form.ShowArmorCapacityOnly = true), "sens") },
-			{ "gear | search in categories", () => Searching(Gears(form => form.AllowedCategories = "Sensors"), "sens") },
-			{ "gear | search for holders", () => Searching(Gears(form => form.ShowPositiveCapacityOnly = true), "micro") },
+			{ "gear | search for armor", () => Searching(Gears(form => form.Offer.OnlyForArmor = true), "sens") },
+			{ "gear | search in categories", () => Searching(Gears(form => form.Offer.AllowedCategories = new[] { "Sensors" }), "sens") },
+			{ "gear | search for holders", () => Searching(Gears(form => form.Offer.OnlyStandalone = true), "micro") },
 			{ "gear | search for an upgrade", () => Searching(Gears(form => SetCommlink(form, 2, 3, 1, 4)), "response") },
 			{ "armor mods | none", () => new frmSelectArmorMod(Human()) },
 			{ "armor mods | helmets", () => new frmSelectArmorMod(Human()) { AllowedCategories = "Full Body Armor,Helmets" } },
 			{ "armor mods | military armor", () => new frmSelectArmorMod(Human()) { AllowedCategories = "Military Grade Armor" } },
 			{ "armor mods | military armor, core rules", () => new frmSelectArmorMod(CoreRulesOnly()) { AllowedCategories = "Military Grade Armor" } },
-			{ "vehicle mods | rating 0", () => new frmSelectVehicleMod(Human()) },
+			{ "vehicle mods | rating 0", () => new frmSelectVehicleMod(Human()) { DeviceRating = 0 } },
 			{ "vehicle mods | rating 3", () => new frmSelectVehicleMod(Human()) { DeviceRating = 3 } },
 			{ "vehicle mods | modular", () => new frmSelectVehicleMod(Human()) { DeviceRating = 3, HasModularElectronics = true } },
 			{ "vehicle mods | search", () => Searching(new frmSelectVehicleMod(Human()) { DeviceRating = 3 }, "armor") },
@@ -179,7 +179,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "armor mods | helmets", "31 AR Enhanced to YNT SoftWeave #E9E42851" },
 			{ "armor mods | military armor", "54 AR Enhanced to YNT SoftWeave #08C04A19" },
 			{ "armor mods | military armor, core rules", "19 Biomonitor to Thermal Damping #54D4AB5B" },
-			{ "vehicle mods | rating 0", "294 Additional Fuel Tank to Zapper Strip #77DF1E11" },
+			{ "vehicle mods | rating 0", "298 Additional Fuel Tank to Zapper Strip #E016B97F" },
 			{ "vehicle mods | rating 3", "292 Additional Fuel Tank to Zapper Strip #6C373363" },
 			{ "vehicle mods | modular", "302 Additional Fuel Tank to Zapper Strip #8B2ADA36" },
 			{ "vehicle mods | search", "57 Armor, Concealed to Weapon Mount (Reinforced, Internal, Turret, Armored) #7B16AE75" },
@@ -356,11 +356,10 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static void SetCommlink(frmSelectGear form, int response, int signal, int firewall, int system)
 		{
-			form.AllowedCategories = "Commlink Upgrade,Commlink Operating System Upgrade";
-			form.CommlinkResponse = response;
-			form.CommlinkSignal = signal;
-			form.CommlinkFirewall = firewall;
-			form.CommlinkSystem = system;
+			form.Offer.AllowedCategories = new[] { "Commlink Upgrade", "Commlink Operating System Upgrade" };
+			Commlink commlink = new Commlink(Human()) { Category = "Commlink", Response = response, Signal = signal };
+			commlink.Children.Add(new OperatingSystem(Human()) { Firewall = firewall, System = system, Equipped = true });
+			form.Offer.LimitToUpgradesOf(commlink);
 		}
 
 		private static Form Metamagics(Action<Character> arrange)
@@ -381,18 +380,14 @@ namespace Chummer.GoldenMaster.Tests
 
 		private static Form Unlimited(Form form)
 		{
-			FormHost.ControlField<CheckBox>(form, "chkLimitList").Checked = false;
+			form.Shown += (sender, e) => FormHost.ControlField<CheckBox>(form, "chkLimitList").Checked = false;
 			return form;
 		}
 
 		private static Form Metagenetic(Form form)
 		{
-			form.Shown += (sender, e) =>
-			{
-				Unlimited(form);
-				FormHost.ControlField<CheckBox>(form, "chkMetagenetic").Checked = true;
-			};
-			return form;
+			form.Shown += (sender, e) => FormHost.ControlField<CheckBox>(form, "chkMetagenetic").Checked = true;
+			return Unlimited(form);
 		}
 	}
 }

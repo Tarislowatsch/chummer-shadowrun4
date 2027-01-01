@@ -41,37 +41,10 @@ namespace Chummer
 					objLabel.Text = "";
 			}
 
-			List<ListItem> lstMods = new List<ListItem>();
-
 			// Load the Armor information.
 			_objXmlDocument = XmlManager.Instance.Load("armor.xml");
 
-			// Populate the Mods list.
-			string[] strAllowed = _strAllowedCategories.Split(',');
-			string strMount = "";
-			foreach (string strAllowedMount in strAllowed)
-			{
-				if (strAllowedMount != "")
-					strMount += "category = \"" + strAllowedMount + "\" or ";
-			}
-			strMount += "category = \"General\"";
-			XmlNodeList objXmlModList = _objXmlDocument.SelectNodes("/chummer/mods/mod[(" + strMount + ") and (" + _objCharacter.Options.BookXPath() + ")]");
-
-			foreach (XmlNode objXmlMod in objXmlModList)
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlMod["name"].InnerText;
-				if (objXmlMod["translate"] != null)
-					objItem.Name = objXmlMod["translate"].InnerText;
-				else
-					objItem.Name = objXmlMod["name"].InnerText;
-				lstMods.Add(objItem);
-			}
-			SortListItem objSort = new SortListItem();
-			lstMods.Sort(objSort.Compare);
-			lstMod.ValueMember = "Value";
-			lstMod.DisplayMember = "Name";
-			lstMod.DataSource = lstMods;
+			OfferList.ShowSorted(lstMod, ModificationOffer.ArmorMods(_objCharacter, _strAllowedCategories));
 		}
 
 		private void lstMod_SelectedIndexChanged(object sender, EventArgs e)

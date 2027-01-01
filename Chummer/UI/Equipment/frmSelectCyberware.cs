@@ -39,7 +39,7 @@ namespace Chummer
 		private XmlDocument _objXmlDocument = new XmlDocument();
 
 		private List<ListItem> _lstCategory = new List<ListItem>();
-		private List<ListItem> _lstGrade = new List<ListItem>();
+		private ImplantOffer _objOffer;
 
 		public enum Mode
 		{
@@ -81,37 +81,9 @@ namespace Chummer
 					break;
 			}
 
-			// Populate the Cyberware Category list.
-			XmlNodeList objXmlCategoryList = _objXmlDocument.SelectNodes("/chummer/categories/category");
-			foreach (XmlNode objXmlCategory in objXmlCategoryList)
-			{
-				// Make sure the Category isn't in the exclusion list.
-				bool blnAddItem = true;
-
-				if (objXmlCategory.Attributes["show"] != null)
-					blnAddItem = _blnAllowModularPlugins;
-
-				if (blnAddItem)
-				{
-					ListItem objItem = new ListItem();
-					objItem.Value = objXmlCategory.InnerText;
-					if (objXmlCategory.Attributes["translate"] != null)
-					{
-						if (objXmlCategory.Attributes["translate"] != null)
-							objItem.Name = objXmlCategory.Attributes["translate"].InnerText;
-						else
-							objItem.Name = objXmlCategory.InnerText;
-					}
-					else
-						objItem.Name = objXmlCategory.InnerXml;
-					_lstCategory.Add(objItem);
-				}
-			}
-			cboCategory.ValueMember = "Value";
-			cboCategory.DisplayMember = "Name";
-			cboCategory.DataSource = _lstCategory;
-
-            // Populate the Grade list. Do not show the Adapsin Grades if Adapsin is not enabled for the character.
+			_objOffer = new ImplantOffer(_objCharacter, Source) { OnlySubsystems = _blnShowOnlySubsystems, ModularPlugins = _blnAllowModularPlugins };
+			_lstCategory = _objOffer.Categories.Select(ListItem.OfCategory).ToList();
+			OfferList.Show(cboCategory, _lstCategory);
 			PopulateGrades();
 
 			if (_strSetGrade == "")
@@ -177,44 +149,19 @@ namespace Chummer
 				if (cboGrade.SelectedValue != null)
 				{
 					string strSelectedValue = cboGrade.SelectedValue.ToString();
-					bool blnCultured = cboCategory.SelectedValue.ToString() == "Cultured";
-					PopulateGrades(blnCultured);
+					PopulateGrades();
 					cboGrade.SelectedValue = strSelectedValue;
 					if (cboGrade.SelectedIndex == -1)
 						cboGrade.SelectedIndex = 0;
 				}
 			}
 
-            // Update the list of Cyberware based on the selected Category.
-            XmlNodeList objXmlCyberwareList;
-			List<ListItem> lstCyberwares = new List<ListItem>();
+			cboGrade.Enabled = !_blnLockGrade && !ImplantOffer.HasOnlyStandardGrade(cboCategory.SelectedValue.ToString());
 
-			cboGrade.Enabled = !_blnLockGrade && !HasOnlyStandardGrade(cboCategory.SelectedValue.ToString());
-
-			if (HasOnlyStandardGrade(cboCategory.SelectedValue.ToString()))
+			if (ImplantOffer.HasOnlyStandardGrade(cboCategory.SelectedValue.ToString()))
 				cboGrade.SelectedValue = "Standard";
 
-            // Retrieve the list of Cyberware for the selected Category.
-			if (_blnShowOnlySubsystems)
-				objXmlCyberwareList = _objXmlDocument.SelectNodes("/chummer/" + _strNode + "s/" + _strNode + "[category = \"" + cboCategory.SelectedValue + "\" and (" + _objCharacter.Options.BookXPath() + ") and contains(capacity, \"[\")]");
-			else
-				objXmlCyberwareList = _objXmlDocument.SelectNodes("/chummer/" + _strNode + "s/" + _strNode + "[category = \"" + cboCategory.SelectedValue + "\" and (" + _objCharacter.Options.BookXPath() + ")]");
-			foreach (XmlNode objXmlCyberware in objXmlCyberwareList)
-			{
-				ListItem objItem = new ListItem();
-				objItem.Value = objXmlCyberware["name"].InnerText;
-				if (objXmlCyberware["translate"] != null)
-					objItem.Name = objXmlCyberware["translate"].InnerText;
-				else
-					objItem.Name = objXmlCyberware["name"].InnerText;
-				lstCyberwares.Add(objItem);
-			}
-			SortListItem objSort = new SortListItem();
-			lstCyberwares.Sort(objSort.Compare);
-			lstCyberware.DataSource = null;
-			lstCyberware.ValueMember = "Value";
-			lstCyberware.DisplayMember = "Name";
-			lstCyberware.DataSource = lstCyberwares;
+			OfferList.ShowSorted(lstCyberware, _objOffer.Implants(cboCategory.SelectedValue.ToString()));
         }
 
         private void lstCyberware_SelectedIndexChanged(object sender, EventArgs e)
@@ -261,9 +208,9 @@ namespace Chummer
 			else
 			{
 				// A search also finds entries outside the selected category.
-				if (HasOnlyStandardGrade(objXmlCyberware["category"].InnerText))
+				if (ImplantOffer.HasOnlyStandardGrade(objXmlCyberware["category"].InnerText))
 					cboGrade.SelectedValue = "Standard";
-				cboGrade.Enabled = !_blnLockGrade && !HasOnlyStandardGrade(objXmlCyberware["category"].InnerText);
+				cboGrade.Enabled = !_blnLockGrade && !ImplantOffer.HasOnlyStandardGrade(objXmlCyberware["category"].InnerText);
 			}
 
 			string strBook = _objCharacter.Options.LanguageBookShort(objXmlCyberware["source"].InnerText);
@@ -935,44 +882,11 @@ namespace Chummer
 			this.DialogResult = DialogResult.OK;
 		}
 
-		private static bool HasOnlyStandardGrade(string strCategory)
+		private Improvement.ImprovementSource Source => _objMode == Mode.Bioware ? Improvement.ImprovementSource.Bioware : Improvement.ImprovementSource.Cyberware;
+
+		private void PopulateGrades()
 		{
-			return strCategory.StartsWith("Genetech:") || strCategory == "Symbiont" || strCategory == "Genetic Infusions";
-		}
-
-		/// <summary>
-		/// Populate the list of Cyberware Grades.
-		/// </summary>
-		/// <param name="blnIgnoreSecondHand">Whether or not Secon-Hand Grades should be added to the list.</param>
-		private void PopulateGrades(bool blnIgnoreSecondHand = false)
-		{
-			GradeList objGradeList;
-			if (_objMode == Mode.Bioware)
-				objGradeList = GlobalOptions.BiowareGrades;
-			else
-				objGradeList = GlobalOptions.CyberwareGrades;
-
-			_lstGrade.Clear();
-			foreach (Grade objGrade in objGradeList)
-			{
-				bool blnAddItem = true;
-
-				ListItem objItem = new ListItem();
-				objItem.Value = objGrade.Name;
-				objItem.Name = objGrade.DisplayName;
-				
-				if (blnIgnoreSecondHand && objGrade.SecondHand)
-					blnAddItem = false;
-				if (!_objCharacter.AdapsinEnabled && objGrade.Adapsin)
-					blnAddItem = false;
-
-				if (blnAddItem)
-					_lstGrade.Add(objItem);
-			}
-			cboGrade.DataSource = null;
-			cboGrade.ValueMember = "Value";
-			cboGrade.DisplayMember = "Name";
-			cboGrade.DataSource = _lstGrade;
+			OfferList.Show(cboGrade, ImplantOffer.Grades(_objCharacter, Source, cboCategory.SelectedValue.ToString()));
 		}
 
 		private void MoveControls()
