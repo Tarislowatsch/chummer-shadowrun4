@@ -267,7 +267,7 @@ namespace Chummer
 					if (!blnFound)
 					{
 						blnRequirementMet = false;
-						strRequirement += "\n\t" + objXmlQuality.InnerText;
+						strRequirement += "\n\t" + QualityName(objXmlQuality.InnerText);
 					}
 				}
 
@@ -284,7 +284,7 @@ namespace Chummer
 					}
 
 					if (!blnRequirementMet)
-						strRequirement += "\n\t" + objXmlQuality.InnerText;
+						strRequirement += "\n\t" + QualityName(objXmlQuality.InnerText);
 					else
 						break;
 				}
@@ -314,6 +314,12 @@ namespace Chummer
             _strSelectedPower = lstPowers.SelectedValue.ToString();
             this.DialogResult = DialogResult.OK;
         }
+
+		private static string QualityName(string strName)
+		{
+			XmlNode objNode = CatalogLookup.Find("qualities.xml", "qualities/quality", strName);
+			return objNode == null || objNode["translate"] == null ? strName : objNode["translate"].InnerText;
+		}
 
 		private void MoveControls()
 		{

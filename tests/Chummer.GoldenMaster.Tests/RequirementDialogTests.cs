@@ -242,9 +242,9 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
-		public void AQualityFromAMissingCustomFileCrashesTheDialog()
+		public void AQualityFromAMissingCustomFileIsNotMetagenetic()
 		{
-			Assert.IsType<NullReferenceException>(Record.Exception(() => Ask("stranger | ")).GetBaseException());
+			Assert.Equal(Accepted, Ask("stranger | <forbidden><oneof><metagenetic /></oneof></forbidden>"));
 		}
 
 		// The quality a swap gives up does not stand in the way of the new one.
@@ -331,7 +331,7 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
-		public void TheReasonsAreTranslatedExceptForPowers()
+		public void TheReasonsAreTranslated()
 		{
 			PinnedLines.AssertEqual("German reasons differ from the pin", new[]
 			{
@@ -340,7 +340,7 @@ namespace Chummer.GoldenMaster.Tests
 				"'Gaben Restriktion' [OK] [ \tOrk] -> OK",
 				"'Metamagische Voraussetzung' [OK] [ Alle von: \tFreier Geist] -> OK",
 				"'Echo Anforderungen' [OK] [ Alle von: \tSimultanverarbeitung] -> OK",
-				"'Kraft Anforderungen' [OK] [ \tThe Speaker's Way] -> OK",
+				"'Kraft Anforderungen' [OK] [ \tDer Weg des Sprechers] -> OK",
 			}, TranslatedLoad.InLanguage<German>("de", worker => worker.Reasons()));
 		}
 

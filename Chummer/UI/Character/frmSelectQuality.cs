@@ -497,7 +497,7 @@ namespace Chummer
 							foreach (Quality objQuality in _objCharacter.Qualities)
 							{
 								XmlNode objXmlCheck = _objXmlDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objQuality.Name + "\"]");
-								if (objXmlCheck["metagenetic"] != null)
+								if (objXmlCheck != null && objXmlCheck["metagenetic"] != null)
 								{
 									if (objXmlCheck["metagenetic"].InnerText.ToLower() == "yes")
 									{
