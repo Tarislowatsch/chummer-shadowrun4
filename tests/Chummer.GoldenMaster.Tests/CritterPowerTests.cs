@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
@@ -79,6 +80,45 @@ namespace Chummer.GoldenMaster.Tests
 
 			Assert.Equal(expected, string.Join(", ", character.TechPrograms.Where(program => program.MaxRating > 0)
 				.Select(program => program.Name + " " + program.Rating)));
+		}
+
+		// - older versions saved critters with a rating above the maximum
+		// - a critter has the technomancer tab without an active RES
+		// - Attack above RES stays as the data has it, and its field does not accept that yet
+		[Theory]
+		[InlineData("Entropic Sprites", "Spike Sprite", "Cascading", "4 -> 3, Cascading (Rating 3), 3 of 3; 2, Cascading (Rating 2)")]
+		[InlineData("Protosapients", "Daemon", "Cascading", "4 -> 3, Cascading (Rating 3), 3 of 3; 2, Cascading (Rating 2)")]
+		[InlineData("Protosapients", "Cyberwerewolf", "Attack", "10 -> 10, Attack (Rating 10), 0 of 8; 10, Attack (Rating 10)")]
+		public void ASavedCritterOpensWithinTheMaximumRating(string category, string metatype, string name, string expected)
+		{
+			string path = Path.Combine(AppHost.AppDirectory, "savedcrittertest.chum");
+			Character critter = new Character { MugshotStore = new RecordingMugshotStore() };
+			MetatypeForm.Choose(critter, "critters.xml", category, metatype, "None",
+				form => FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = 8);
+			TechProgram saved = critter.TechPrograms.Single(program => program.Name == name);
+			if (saved.MaxRating > 0)
+				saved.Rating = 4;
+			string shown = saved.Rating + " -> ";
+			try
+			{
+				Fixtures.Save(critter, path);
+				FormHost.Shared.OpenChecked(path, (form, character) =>
+				{
+					TechProgram program = character.TechPrograms.Single(entry => entry.Name == name);
+					OpenAndPick(form, "treComplexForms", program.InternalId);
+					TreeNode node = FormHost.ControlField<TreeView>(form, "treComplexForms").SelectedNode;
+					NumericUpDown rating = FormHost.ControlField<NumericUpDown>(form, "nudComplexFormRating");
+					shown += program.Rating + ", " + node.Text + ", " + rating.Value + " of " + rating.Maximum;
+					rating.Value = 2;
+					shown += "; " + program.Rating + ", " + node.Text;
+				});
+			}
+			finally
+			{
+				File.Delete(path);
+			}
+
+			PinnedLines.AssertEqual(metatype, new[] { expected }, new[] { shown });
 		}
 
 		private static Character Grant(string entries, Action<Character, XmlNode> grant)
