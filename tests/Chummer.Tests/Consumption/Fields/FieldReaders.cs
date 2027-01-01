@@ -49,7 +49,8 @@ namespace Chummer.Tests.Consumption.Fields
 
 		private static readonly Lazy<IReadOnlyCollection<string>> CachedLiteralIdentifiers =
 			new Lazy<IReadOnlyCollection<string>>(
-				() => IdentifiersIn(NameLookups.AllLiterals.Select(literal => literal.Text)));
+				() => IdentifiersIn(NameLookups.AllLiterals.Select(literal => literal.Text)
+					.Concat(MetatypeLimits.AllFields)));
 
 		// - public so the detection tests can drive it with hand-built XML
 		public static IReadOnlyList<ElementName> ElementNamesIn(string file, XmlDocument document)

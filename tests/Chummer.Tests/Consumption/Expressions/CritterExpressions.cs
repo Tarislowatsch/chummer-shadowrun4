@@ -24,19 +24,10 @@ namespace Chummer.Tests.Consumption.Expressions
 				{ "objXmlComplexForm.Attributes[\"rating\"].InnerText", new[] { "complexforms/complexform/@rating" } },
 				{ "objXmlComplexForm.Attributes[\"optionrating\"].InnerText", new[] { "complexforms/complexform/@optionrating" } },
 				{ "objXmlGear.Attributes[\"rating\"].InnerText", new[] { "gears/gear/@rating" } },
-				{ "objXmlMetatype[strField + \"min\"].InnerText", LimitFields("min") },
-				{ "objXmlMetatype[strField + \"max\"].InnerText", LimitFields("max") },
-				{ "objXmlMetatype[strField + \"aug\"].InnerText", LimitFields("aug") },
+				{ "objXmlMetatype[strField + \"min\"].InnerText", MetatypeLimits.Fields("min") },
+				{ "objXmlMetatype[strField + \"max\"].InnerText", MetatypeLimits.Fields("max") },
+				{ "objXmlMetatype[strField + \"aug\"].InnerText", MetatypeLimits.Fields("aug") },
 			};
-
-		// The attributes in MetatypeEditor.LimitedAttributes.
-		private static string[] LimitFields(string suffix)
-		{
-			return new[] { "bod", "agi", "rea", "str", "cha", "int", "log", "wil", "edg", "mag", "res", "ini", "ess" }
-				.Select(attribute => attribute + suffix).ToArray();
-		}
-
-		private static readonly Regex MetatypeField = new Regex(@"^objXmlMetatype\[""(\w+)""\]\.InnerText$", RegexOptions.Compiled);
 
 		// - frmMetatype allows Force up to 100, SpiritControl twice the MAG or RES
 		// - 0 is what every caller passes for a critter without Force
@@ -66,10 +57,6 @@ namespace Chummer.Tests.Consumption.Expressions
 		// - XPaths below a metatype, none for an argument nothing maps
 		public static IEnumerable<string> XPathsFor(string argument)
 		{
-			Match field = MetatypeField.Match(argument);
-			if (field.Success)
-				return new[] { field.Groups[1].Value };
-
 			string[] paths;
 			return LoopArguments.TryGetValue(argument, out paths) ? paths : Enumerable.Empty<string>();
 		}

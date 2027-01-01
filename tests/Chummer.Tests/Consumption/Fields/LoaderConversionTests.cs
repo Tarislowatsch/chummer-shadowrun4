@@ -85,7 +85,6 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "MetatypeEditor.AddPowers: CritterPower.AddGranted(_objCharacter, objChoice.Entry)", 1 },
 				{ "MetatypeEditor.AddPowers: CritterPower.AddGranted(_objCharacter, objXmlMetavariant)", 1 },
 				{ "QualityEditor.Add: CritterPower.AddGranted(_objCharacter, objCandidate.Entry)", 1 },
-				{ "SpiritControl.CreateCritter: CritterPower.AddGranted(objCharacter, objXmlCritter)", 1 },
 				{ "SpiritControl.CreateCritter: TechProgram.AddGranted(objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value))", 1 },
 				{ "frmCareer.mnuSpecialPossessInanimate_Click: CritterPower.AddGranted(objMerge, objSelected)", 1 },
 				{ "frmMetatype.cboCategory_SelectedIndexChanged: TechProgram.AddGranted(_objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value))", 1 },
