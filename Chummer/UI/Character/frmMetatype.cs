@@ -524,7 +524,6 @@ namespace Chummer
 					foreach (XmlNode objXmlQualityItem in objXmlMetatype.SelectNodes("qualities/positive/quality"))
 					{
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
 						Quality objQuality = new Quality(_objCharacter);
 						string strForceValue = "";
@@ -534,8 +533,8 @@ namespace Chummer
 						objSource = QualitySource.Metatype;
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, strForceValue);
-						objQuality.KeepWithoutChoice(objNode);
+						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
+						objQuality.KeepWithoutChoice();
 						_objCharacter.Qualities.Add(objQuality);
 						
 						// Add any created Weapons to the character.
@@ -545,7 +544,6 @@ namespace Chummer
 					foreach (XmlNode objXmlQualityItem in objXmlMetatype.SelectNodes("qualities/negative/quality"))
 					{
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
 						Quality objQuality = new Quality(_objCharacter);
 						string strForceValue = "";
@@ -555,8 +553,8 @@ namespace Chummer
 						objSource = QualitySource.Metatype;
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, strForceValue);
-						objQuality.KeepWithoutChoice(objNode);
+						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
+						objQuality.KeepWithoutChoice();
 						_objCharacter.Qualities.Add(objQuality);
 
 						// Add any created Weapons to the character.
@@ -576,7 +574,6 @@ namespace Chummer
 					foreach (XmlNode objXmlQualityItem in objXmlMetavariant.SelectNodes("qualities/positive/quality"))
 					{
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
 						Quality objQuality = new Quality(_objCharacter);
 						string strForceValue = "";
@@ -586,8 +583,8 @@ namespace Chummer
 						objSource = QualitySource.Metatype;
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, strForceValue);
-						objQuality.KeepWithoutChoice(objNode);
+						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
+						objQuality.KeepWithoutChoice();
 						_objCharacter.Qualities.Add(objQuality);
 
 						// Add any created Weapons to the character.
@@ -597,7 +594,6 @@ namespace Chummer
 					foreach (XmlNode objXmlQualityItem in objXmlMetavariant.SelectNodes("qualities/negative/quality"))
 					{
 						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						TreeNode objNode = new TreeNode();
 						List<Weapon> objWeapons = new List<Weapon>();
 						Quality objQuality = new Quality(_objCharacter);
 						string strForceValue = "";
@@ -607,8 +603,8 @@ namespace Chummer
 						objSource = QualitySource.Metatype;
 						if (objXmlQualityItem.Attributes["removable"] != null)
 							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objNode, objWeapons, strForceValue);
-						objQuality.KeepWithoutChoice(objNode);
+						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
+						objQuality.KeepWithoutChoice();
 						_objCharacter.Qualities.Add(objQuality);
 
 						// Add any created Weapons to the character.

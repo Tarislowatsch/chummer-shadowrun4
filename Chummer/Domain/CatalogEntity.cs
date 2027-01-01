@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Windows.Forms;
 using System.Xml;
 
 namespace Chummer
@@ -103,17 +102,6 @@ namespace Chummer
 		{
 			if (_guiID == Guid.Empty)
 				_guiID = Guid.NewGuid();
-		}
-
-		/// <inheritdoc cref="KeepWithoutChoice()"/>
-		/// <param name="objNode">TreeNode that Create was given.</param>
-		public void KeepWithoutChoice(TreeNode objNode)
-		{
-			if (_guiID != Guid.Empty)
-				return;
-
-			KeepWithoutChoice();
-			objNode.Tag = InternalId;
 		}
 
 		/// <summary>

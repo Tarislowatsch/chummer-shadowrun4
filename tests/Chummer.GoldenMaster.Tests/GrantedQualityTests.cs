@@ -28,11 +28,11 @@ namespace Chummer.GoldenMaster.Tests
 			{ Career, "+Infected: Ghoul, undo", "Distinctive Style | 0" },
 			{ Career, "Distinctive Style, +Infected: Ghoul, undo", "Distinctive Style | 0" },
 			{ Career, "+Infected: Ghoul, Infected: Ghoul > Toughness", "Distinctive Style, Toughness | 0" },
-			{ Career, "Toughness, Toughness > Infected: Ghoul", "Distinctive Style, Infected: Ghoul | 0" },
+			{ Career, "Toughness, Toughness > Infected: Ghoul", "Infected: Ghoul, Distinctive Style | 6" },
 			{ Career, "+Carrier, -Carrier", "Distinctive Style | 0" },
 			{ Career, "+Carrier, -Carrier, undo", "Distinctive Style, Carrier | 0" },
 			{ Career, "+Infected: Ghoul, +Carrier, -Infected: Ghoul", "Distinctive Style, Carrier | 0" },
-			{ Career, "+Infected: Ghoul, +Drake, -Infected: Ghoul", "Distinctive Style, Drake | 7" },
+			{ Career, "+Infected: Ghoul, +Drake, -Infected: Ghoul", "Distinctive Style, Drake | 1" },
 		};
 
 		[Theory]

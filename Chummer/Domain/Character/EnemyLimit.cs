@@ -9,7 +9,8 @@ namespace Chummer
 	{
 		/// <param name="objCharacter">Character to check.</param>
 		/// <param name="intNewPoints">Points of an Enemy that is about to be added.</param>
-		public EnemyLimit(Character objCharacter, int intNewPoints = 0)
+		/// <param name="intNewQualityPoints">BP that a Negative Quality about to be added gives.</param>
+		public EnemyLimit(Character objCharacter, int intNewPoints = 0, int intNewQualityPoints = 0)
 		{
 			bool blnKarma = objCharacter.BuildMethod == CharacterBuildMethod.Karma;
 			int intEnemyCost = objCharacter.ContactCost;
@@ -27,7 +28,7 @@ namespace Chummer
 				return;
 
 			// The BP of a Negative Quality are negative.
-			int intPoints = new ImprovementManager(objCharacter).ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
+			int intPoints = intNewQualityPoints + new ImprovementManager(objCharacter).ValueOf(Improvement.ImprovementType.FreeNegativeQualities);
 			foreach (Quality objQuality in objCharacter.Qualities)
 			{
 				if (objQuality.Type == QualityType.Negative && objQuality.ContributeToLimit)

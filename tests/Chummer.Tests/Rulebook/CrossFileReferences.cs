@@ -620,14 +620,14 @@ namespace Chummer.Tests.Rulebook
 				"\"]/spirits/spirit\""),
 				"streams.xml", "/chummer/traditions/tradition/spirits/spirit", Critters),
 
-			Rule("quality powers", At("frmCreate.cmdAddQuality_Click",
-				"CritterPower.AddGranted(_objCharacter, objXmlQuality)"),
+			Rule("quality powers", At("QualityEditor.Add",
+				"CritterPower.AddGranted(_objCharacter, objCandidate.Entry)"),
 				"qualities.xml", "/chummer/qualities/quality/powers/power", CritterPowers),
-			Rule("quality addqualities", At("frmCreate.cmdAddQuality_Click",
-				"objXmlQuality.SelectNodes(\"addqualities/addquality\")", 2, 2),
+			Rule("quality addqualities", At("QualityEditor.Add",
+				"objCandidate.Entry.SelectNodes(\"addqualities/addquality\")"),
 				"qualities.xml", "/chummer/qualities/quality/addqualities/addquality", Qualities),
-			Rule("quality latentsource", At("frmCareer.cmdSwapQuality_Click",
-				"objXmlQuality[\"latentsource\"].InnerText == objQuality.Name"),
+			Rule("quality latentsource", At("QualityEditor.Swap",
+				"objNew.Entry[\"latentsource\"].InnerText == objOld.Name"),
 				"qualities.xml", "/chummer/qualities/quality/latentsource", Qualities),
 
 			// - a requirement naming nothing can never be met
