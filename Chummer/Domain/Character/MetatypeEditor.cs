@@ -63,6 +63,79 @@ namespace Chummer
 			return objChange;
 		}
 
+		/// <summary>
+		/// The chosen Qualities that only the current Metatype or Metavariant may have. They forbid another.
+		/// </summary>
+		public List<Quality> QualitiesTiedToMetatype()
+		{
+			return _objCharacter.Qualities.Where(objQuality => !IsOfMetatype(objQuality) && IsTiedToMetatype(objQuality)).ToList();
+		}
+
+		private bool IsTiedToMetatype(Quality objQuality)
+		{
+			// Null: it came from a custom file that is gone.
+			XmlNode objXmlQuality = CatalogLookup.Find("qualities.xml", "qualities/quality", objQuality.Name);
+			return objXmlQuality != null
+				&& (Names(objXmlQuality, "required/oneof/metatype | required/allof/metatype").Contains(_objCharacter.Metatype)
+					|| Names(objXmlQuality, "required/oneof/metavariant | required/allof/metavariant").Contains(_objCharacter.Metavariant));
+		}
+
+		private static IEnumerable<string> Names(XmlNode objXmlQuality, string strPath)
+		{
+			return objXmlQuality.SelectNodes(strPath).Cast<XmlNode>().Select(objXmlName => objXmlName.InnerText);
+		}
+
+		private static bool IsOfMetatype(Quality objQuality)
+		{
+			return objQuality.OriginSource == QualitySource.Metatype || objQuality.OriginSource == QualitySource.MetatypeRemovable;
+		}
+
+		/// <summary>
+		/// Give a character in creation another Metatype. It keeps the points in its Attributes.
+		/// </summary>
+		/// <returns>What came and what went.</returns>
+		public QualityChange Replace(MetatypeChoice objChoice)
+		{
+			Dictionary<Attribute, int> dicPoints = BuildPointCalculator.AllAttributes.Select(_objCharacter.GetAttribute)
+				.ToDictionary(objAttribute => objAttribute, objAttribute => objAttribute.Value - objAttribute.MetatypeMinimum);
+			List<Quality> lstQualities = _objCharacter.Qualities.Where(IsOfMetatype).ToList();
+			List<string> lstRemovedPowers = RemovePowers();
+			List<Improvement> lstBonuses = SetBonusesAside();
+
+			QualityChange objChange = Assign(objChoice);
+
+			// After the new ones exist: a tab that both Metatypes open would close and lose its content.
+			foreach (Improvement objBonus in lstBonuses)
+				_objImprovementManager.RemoveImprovements(objBonus.ImproveSource, objBonus.SourceName);
+			foreach (Quality objQuality in lstQualities)
+				objChange.RemovedIds.AddRange(_objQualityEditor.Remove(objQuality).RemovedIds);
+			objChange.RemovedIds.AddRange(lstRemovedPowers);
+
+			// DependentValues lowers what is above the new maximum.
+			foreach (KeyValuePair<Attribute, int> objPoints in dicPoints)
+				objPoints.Key.Value = objPoints.Key.MetatypeMinimum + objPoints.Value;
+			return objChange;
+		}
+
+		// The new bonuses can have the same source: a name of their own keeps the old ones apart.
+		private List<Improvement> SetBonusesAside()
+		{
+			List<Improvement> lstBonuses = _objCharacter.Improvements.Where(objBonus => objBonus.ImproveSource == Improvement.ImprovementSource.Metatype
+				|| objBonus.ImproveSource == Improvement.ImprovementSource.Metavariant).ToList();
+			foreach (Improvement objBonus in lstBonuses)
+				objBonus.SourceName = "Replaced " + objBonus.SourceName;
+			return lstBonuses;
+		}
+
+		private List<string> RemovePowers()
+		{
+			List<string> lstRemoved = new List<string>();
+			XmlNode objXmlMetatype = EntryOf(_objCharacter);
+			foreach (XmlNode objXmlOwner in new[] { objXmlMetatype, MetavariantOf(objXmlMetatype, _objCharacter.Metavariant) }.Where(objXmlOwner => objXmlOwner != null))
+				lstRemoved.AddRange(CritterPower.RemoveOfMetatype(_objCharacter, _objImprovementManager, objXmlOwner));
+			return lstRemoved;
+		}
+
 		private void AssignAttributes(MetatypeChoice objChoice)
 		{
 			XmlNode objXmlMetatype = objChoice.Entry;
@@ -126,8 +199,19 @@ namespace Chummer
 			return lstPowers;
 		}
 
-		// Null for none.
-		private static XmlNode MetavariantOf(XmlNode objXmlMetatype, string strMetavariant)
+		/// <summary>
+		/// The entry of a character's Metatype, null if the data no longer has it.
+		/// </summary>
+		public static XmlNode EntryOf(Character objCharacter)
+		{
+			return CatalogLookup.Find("metatypes.xml", "metatypes/metatype", objCharacter.Metatype)
+				?? CatalogLookup.Find("critters.xml", "metatypes/metatype", objCharacter.Metatype);
+		}
+
+		/// <summary>
+		/// The entry of a Metavariant, null for none.
+		/// </summary>
+		public static XmlNode MetavariantOf(XmlNode objXmlMetatype, string strMetavariant)
 		{
 			return objXmlMetatype.SelectSingleNode("metavariants/metavariant[name = " + XPathLiteral.Of(strMetavariant) + "]");
 		}

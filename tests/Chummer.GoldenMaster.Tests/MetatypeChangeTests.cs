@@ -18,7 +18,13 @@ namespace Chummer.GoldenMaster.Tests
 			+ "Enhanced Senses (Hearing, Low Light Vision, Smell, Taste), Allergy (Silver, Severe), Vulnerability (Silver), "
 			+ "Natural Weapon (Claws/Bite: DV STR/2 + 2, AP 0), ";
 
-		// - case -> metatype, attributes, bonuses, tabs, qualities, critter powers, their list, new weapons
+		private const string Listed = "Dual Natured, Enhanced Senses (Hearing, Low Light Vision, Smell, Taste), "
+			+ "Natural Weapon (Claws/Bite: DV STR/2 + 2, AP 0), Regeneration, Sapience, {0}, "
+			+ "Allergy (Silver, Severe), Vulnerability (Silver)";
+
+		private const string TrollBonuses = "BallisticArmor , ImpactArmor , Reach ";
+
+		// - case -> metatype, attributes, bonuses, tabs, qualities, powers, their new nodes, new weapons
 		private static readonly Dictionary<string, string[]> Pinned = new Dictionary<string, string[]>
 		{
 			{ "another metatype", new[]
@@ -31,27 +37,28 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"Troll/ 40",
 				"BOD 9, AGI 4, REA 3, STR 6, CHA 2, INT 4, LOG 2, WIL 4, EDG 3, MAG 0, RES 0",
-				"", "", "Thermographic Vision", "", "", "",
+				TrollBonuses, "", "Thermographic Vision", "", "", "",
 			} },
 			{ "the same metavariant of another metatype", new[]
 			{
 				"Wolf Shapeshifter/Human 55",
 				"BOD 4, AGI 3, REA 3, STR 3, CHA 2, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
-				"", "", "Distinctive Style", "", "", "",
+				"Attribute MAG, SpecialTab Critter", "MAG, critter", "Distinctive Style",
+				Shapeshifter + "Shift (Human)", string.Format(Listed, "Shift (Human)"), "",
 			} },
 			{ "another shapeshifter", new[]
 			{
 				"Wolf Shapeshifter/Elf 75",
 				"BOD 4, AGI 3, REA 3, STR 3, CHA 2, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
 				"Attribute MAG, SpecialTab Critter", "MAG, critter", "Distinctive Style",
-				Shapeshifter + "Shift (Human), Fear, " + Shapeshifter + "Shift (Elf)", "", "",
+				"Fear (chosen), Sapience (chosen), " + Shapeshifter + "Shift (Elf)", string.Format(Listed, "Shift (Elf)"), "",
 			} },
 			{ "a shapeshifter without a choice", new[]
 			{
 				"Fox Shapeshifter/Human 50",
 				"BOD 4, AGI 4, REA 4, STR 3, CHA 2, INT 4, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
 				"Attribute MAG, SpecialTab Critter, Reach ", "MAG, critter", "Distinctive Style",
-				Shapeshifter + "Shift (Human)", "", "",
+				Shapeshifter + "Shift (Human)", string.Format(Listed, "Shift (Human)"), "",
 			} },
 			{ "back from a shapeshifter", new[]
 			{
@@ -63,36 +70,92 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				"Human/ 0",
 				"BOD 4, AGI 3, REA 3, STR 3, CHA 2, INT 3, LOG 2, WIL 4, EDG 3, MAG 1, RES 1",
-				"", "", "", "", "", "Fangs",
+				"", "", "", "", "", "",
+			} },
+			{ "an A.I.", new[]
+			{
+				"A.I./ 110",
+				"BOD 0, AGI 0, REA 0, STR 0, CHA 2, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
+				"", "", "Distinctive Style", "", "", "",
+			} },
+			{ "back from an A.I.", new[]
+			{
+				"Human/ 0",
+				"BOD 1, AGI 1, REA 1, STR 1, CHA 2, INT 3, LOG 2, WIL 4, EDG 3, MAG 1, RES 1",
+				"", "", "", "", "", "",
+			} },
+			{ "a free spirit", new[]
+			{
+				"Free Spirit/ 250",
+				"BOD 2, AGI 2, REA 2, STR 2, CHA 2, INT 2, LOG 2, WIL 2, EDG 2, MAG 2, RES 0",
+				"Attribute MAG, SpecialTab Critter, SpecialTab Magician, InitiativePass , BasicLifestyleCost ",
+				"MAG, critter", "Magician, Distinctive Style",
+				"Astral Form, Banishing Resistance, Immunity (Normal Weapons), Sapience, Spirit Pact",
+				"Astral Form, Banishing Resistance, Immunity (Normal Weapons), Sapience, Spirit Pact", "",
+			} },
+			{ "points above the new maximum", new[]
+			{
+				"Troll/ 40",
+				"BOD 8, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
+				TrollBonuses, "", "Thermographic Vision", "", "", "",
 			} },
 		};
 
 		// - each step is category/metatype/metavariant, or a critter power the user picks
 		// - a shapeshifter without a metavariant becomes a human one
+		// - a picked power stays, even one the old metatype had as well
 		[Theory]
 		[InlineData("another metatype", Human, "Metahuman/Elf/None")]
 		[InlineData("the same metatype", Fixtures.TrollSamuraiInCreation, "Metahuman/Troll/None")]
 		[InlineData("the same metavariant of another metatype", Human, "Shapeshifter/Fox Shapeshifter/Human", "Shapeshifter/Wolf Shapeshifter/Human")]
-		[InlineData("another shapeshifter", Human, "Shapeshifter/Fox Shapeshifter/Human", "Fear", "Shapeshifter/Wolf Shapeshifter/Elf")]
+		[InlineData("another shapeshifter", Human, "Shapeshifter/Fox Shapeshifter/Human", "Fear", "Sapience", "Shapeshifter/Wolf Shapeshifter/Elf")]
 		[InlineData("a shapeshifter without a choice", Human, "Shapeshifter/Fox Shapeshifter/None")]
 		[InlineData("back from a shapeshifter", Human, "Shapeshifter/Fox Shapeshifter/Human", "Metahuman/Human/None")]
 		[InlineData("back from a natural weapon", Human, "Metahuman/Ork/Hobgoblin", "Metahuman/Human/None")]
+		[InlineData("an A.I.", Human, "Special/A.I./None")]
+		[InlineData("back from an A.I.", Human, "Special/A.I./None", "Metahuman/Human/None")]
+		[InlineData("a free spirit", Human, "Special/Free Spirit/None")]
+		[InlineData("points above the new maximum", Human, "CHA 6", "Metahuman/Troll/None")]
 		public void AMetatypeReplacesTheOldOne(string name, string fixture, params string[] steps)
 		{
 			PinnedLines.AssertEqual(name, Pinned[name], Change(fixture, steps));
 		}
 
-		// Three points each in BOD and WIL, five in CHA: more than these metatypes allow.
 		[Theory]
-		[InlineData("Special/A.I./None")]
-		[InlineData("Special/Free Spirit/None")]
-		[InlineData("Metahuman/Troll/None")]
-		public void PointsAboveTheNewMaximumCrash(string step)
+		[InlineData("Human", "", "Dormant Metagenetics (Human)", QualitySource.Selected, true)]
+		[InlineData("Human", "", "Dormant Metagenetics (Human)", QualitySource.Metatype, false)]
+		[InlineData("Human", "", "Dormant Metagenetics (Human)", QualitySource.MetatypeRemovable, false)]
+		[InlineData("A.I.", "", "Authority", QualitySource.Selected, true)]
+		[InlineData("Human", "", "Authority", QualitySource.Selected, false)]
+		[InlineData("Ork", "Hobgoblin", "Beak", QualitySource.Selected, true)]
+		[InlineData("Human", "", "From a custom file", QualitySource.Selected, false)]
+		public void AChosenQualityTiesACharacterToItsMetatype(string metatype, string metavariant, string quality,
+			QualitySource source, bool tied)
 		{
-			Assert.Throws<ArgumentOutOfRangeException>(() => Change(Human, new[] { step }, character => character.CHA.Value = 6));
+			Character character = new Character { Metatype = metatype, Metavariant = metavariant };
+			character.Qualities.Add(new Quality(character) { Name = quality, OriginSource = source });
+
+			Assert.Equal(tied ? character.Qualities : new List<Quality>(), new MetatypeEditor(character).QualitiesTiedToMetatype());
 		}
 
-		private static string[] Change(string fixture, string[] steps, Action<Character> prepare = null)
+		[Theory]
+		[InlineData("Dormant Metagenetics (Human)", "MessageTitle_CannotChangeMetatype")]
+		[InlineData("Ambidextrous", "Title_Metatype")]
+		public void ATiedOrCancelledChangeLeavesTheCharacterAlone(string quality, string title)
+		{
+			FormHost.Result result = FormHost.Shared.OpenChecked(Human, (form, character) =>
+			{
+				string[] before = State(form, character).ToArray();
+				((frmCreate)form).ChangeMetatype();
+				Assert.Equal(before, State(form, character));
+			}, answer: dialog => dialog is frmMetatype && FormHost.CancelIfLeftOpen(dialog),
+				loaded: character => character.Qualities.Add(new Quality(character) { Name = quality }));
+
+			Assert.Equal(FormHost.Title(title), string.Join(" | ", result.DialogTitles));
+			Assert.Equal(title.StartsWith("Message"), string.Concat(result.DialogTexts).Contains(quality));
+		}
+
+		private static string[] Change(string fixture, string[] steps)
 		{
 			string[] state = null;
 			string step = null;
@@ -104,6 +167,8 @@ namespace Chummer.GoldenMaster.Tests
 					step = next;
 					if (step.Contains("/"))
 						((frmCreate)form).ChangeMetatype();
+					else if (step.StartsWith("CHA "))
+						FormHost.ControlField<NumericUpDown>(form, "nudCHA").Value = int.Parse(step.Substring(4));
 					else
 						CritterPower.Add(character, step);
 				}
@@ -115,7 +180,7 @@ namespace Chummer.GoldenMaster.Tests
 			{
 				string[] chosen = step.Split('/');
 				MetatypeForm.Select(dialog, chosen[0], chosen[1], chosen[2]);
-			}), loaded: prepare);
+			}));
 			return state;
 		}
 
@@ -132,7 +197,7 @@ namespace Chummer.GoldenMaster.Tests
 				.Where(enabled => enabled != ""));
 			yield return Names(character.Qualities
 				.Where(quality => quality.OriginSource != QualitySource.Selected).Select(quality => quality.DisplayName));
-			yield return Names(character.CritterPowers.Select(power => power.DisplayName));
+			yield return Names(character.CritterPowers.Select(power => power.DisplayName + (power.CountTowardsLimit ? " (chosen)" : "")));
 			yield return Names(FormHost.Entries(FormHost.ControlField<TreeView>(form, "treCritterPowers")).Select(node => node.Text));
 		}
 	}

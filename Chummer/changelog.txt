@@ -1,4 +1,9 @@
 Unreleased
+- changing to the same metatype, or to another one with the same metavariant such as from one human shapeshifter to another, keeps the bonuses, Magic and critter powers of the new one; they were lost
+- changing the metatype removes the critter powers of the old one; a shapeshifter had those of both
+- changing the metatype shows the new critter powers at once; they were missing until the character was opened again
+- changing to a metatype with lower limits lowers the attributes, such as Charisma 6 to 4 for a troll; it crashed, always so for an A.I. or a free spirit
+- changing the metatype removes the natural weapon of the old one, such as the Fangs of a hobgoblin
 - a spirit or sprite made with "Create Critter" no longer spends power points on its own critter powers, as one made with "New Critter"
 - a sprite made with "Create Critter" has no physical attributes and no Willpower, as one made with "New Critter"; their maximum was 3
 - in career mode, the first commlink of a character is active at once, as in creation

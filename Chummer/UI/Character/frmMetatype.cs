@@ -63,6 +63,16 @@ namespace Chummer
 				_strXmlFile = value;
 			}
 		}
+
+		/// <summary>
+		/// Whether the character has a Metatype that the new one replaces.
+		/// </summary>
+		public bool ReplacesMetatype { get; set; }
+
+		/// <summary>
+		/// What came and went with the chosen Metatype.
+		/// </summary>
+		public QualityChange Change { get; private set; }
 		#endregion
 
 		#region Form Events
@@ -422,7 +432,8 @@ namespace Chummer
 					BloodSpirit = chkBloodSpirit.Checked,
 					PossessionPower = chkPossessionBased.Checked ? cboPossessionMethod.SelectedValue.ToString() : "",
 				};
-				new MetatypeEditor(_objCharacter).Assign(objChoice);
+				MetatypeEditor objEditor = new MetatypeEditor(_objCharacter);
+				Change = ReplacesMetatype ? objEditor.Replace(objChoice) : objEditor.Assign(objChoice);
 				int intForce = objChoice.Force;
 				XmlNode objXmlCritter = objChoice.Entry;
 

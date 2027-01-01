@@ -106,11 +106,27 @@ namespace Chummer
 		/// <returns>InternalIds of the removed Powers.</returns>
 		public static List<string> RemoveGranted(Character objCharacter, ImprovementManager objImprovementManager, XmlNode objXmlOwner)
 		{
+			// The last one: the character may have had the same Power before.
+			return RemoveListed(objCharacter, objImprovementManager, objXmlOwner, lstOwned => lstOwned.LastOrDefault());
+		}
+
+		/// <summary>
+		/// Take away the Critter Powers that a Metatype or Metavariant came with.
+		/// </summary>
+		/// <param name="objXmlOwner">XmlNode that lists the Powers.</param>
+		/// <returns>InternalIds of the removed Powers.</returns>
+		public static List<string> RemoveOfMetatype(Character objCharacter, ImprovementManager objImprovementManager, XmlNode objXmlOwner)
+		{
+			// The same Power picked by the user counts towards the limit and stays.
+			return RemoveListed(objCharacter, objImprovementManager, objXmlOwner, lstOwned => lstOwned.OrderBy(objPower => objPower.CountTowardsLimit).FirstOrDefault());
+		}
+
+		private static List<string> RemoveListed(Character objCharacter, ImprovementManager objImprovementManager, XmlNode objXmlOwner, Func<IEnumerable<CritterPower>, CritterPower> funcChoose)
+		{
 			List<string> lstRemoved = new List<string>();
 			foreach (XmlNode objXmlPower in objXmlOwner.SelectNodes("powers/power"))
 			{
-				// The last one: the character may have had the same Power before.
-				CritterPower objPower = objCharacter.CritterPowers.LastOrDefault(objOwned => objOwned.Is(objXmlPower.InnerText, objXmlPower.Attributes["select"]?.InnerText ?? ""));
+				CritterPower objPower = funcChoose(objCharacter.CritterPowers.Where(objOwned => objOwned.Is(objXmlPower.InnerText, objXmlPower.Attributes["select"]?.InnerText ?? "")));
 				if (objPower == null)
 					continue;
 				objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.CritterPower, objPower.InternalId);

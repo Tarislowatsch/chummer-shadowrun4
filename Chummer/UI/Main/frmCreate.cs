@@ -203,48 +203,7 @@ namespace Chummer
 			}
 
 			// Populate character information fields.
-			XmlDocument objMetatypeDoc = new XmlDocument();
-			XmlNode objMetatypeNode;
-			string strMetatype = "";
-			string strBook = "";
-			string strPage = "";
-
-			objMetatypeDoc = XmlManager.Instance.Load("metatypes.xml");
-			{
-				objMetatypeNode = objMetatypeDoc.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-				if (objMetatypeNode == null)
-					objMetatypeDoc = XmlManager.Instance.Load("critters.xml");
-				objMetatypeNode = objMetatypeDoc.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-
-				if (objMetatypeNode["translate"] != null)
-					strMetatype = objMetatypeNode["translate"].InnerText;
-				else
-					strMetatype = _objCharacter.Metatype;
-
-				strBook = _objOptions.LanguageBookShort(objMetatypeNode["source"].InnerText);
-				if (objMetatypeNode["altpage"] != null)
-					strPage = objMetatypeNode["altpage"].InnerText;
-				else
-					strPage = objMetatypeNode["page"].InnerText;
-
-				if (_objCharacter.Metavariant != "")
-				{
-					objMetatypeNode = objMetatypeNode.SelectSingleNode("metavariants/metavariant[name = \"" + _objCharacter.Metavariant + "\"]");
-
-					if (objMetatypeNode["translate"] != null)
-						strMetatype += " (" + objMetatypeNode["translate"].InnerText + ")";
-					else
-						strMetatype += " (" + _objCharacter.Metavariant + ")";
-
-					strBook = _objOptions.LanguageBookShort(objMetatypeNode["source"].InnerText);
-					if (objMetatypeNode["altpage"] != null)
-						strPage = objMetatypeNode["altpage"].InnerText;
-					else
-						strPage = objMetatypeNode["page"].InnerText;
-				}
-			}
-			lblMetatype.Text = strMetatype;
-			lblMetatypeSource.Text = strBook + " " + strPage;
+			ShowMetatype();
 			txtCharacterName.Text = _objCharacter.Name;
 			txtSex.Text = _objCharacter.Sex;
 			txtAge.Text = _objCharacter.Age;
@@ -8717,20 +8676,6 @@ namespace Chummer
 			nudMAG.Minimum = _objCharacter.MAG.MetatypeMinimum;
 			nudRES.Minimum = _objCharacter.RES.MetatypeMinimum;
 
-			// If we're working with Karma, the Metatype doesn't cost anything.
-			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
-				lblMetatypeBP.Text = _objCharacter.MetatypeBP.ToString() + " " + LanguageManager.Instance.GetString("String_BP");
-			else if (_objCharacter.BuildMethod == CharacterBuildMethod.Karma && _objOptions.MetatypeCostsKarma)
-				lblMetatypeBP.Text = (_objCharacter.MetatypeBP * _objOptions.MetatypeCostsKarmaMultiplier).ToString() + " " + LanguageManager.Instance.GetString("String_Karma");
-			else
-				lblMetatypeBP.Text = "0 " + LanguageManager.Instance.GetString("String_Karma");
-
-			string strToolTip = _objCharacter.Metatype;
-			if (_objCharacter.Metavariant != "")
-				strToolTip += " (" + _objCharacter.Metavariant + ")";
-			strToolTip += " (" + _objCharacter.MetatypeBP.ToString() + ")";
-			tipTooltip.SetToolTip(lblMetatypeBP, strToolTip);
-
 			_blnSkipUpdate = false;
 
 			UpdateCharacterInfo();
@@ -12519,180 +12464,41 @@ namespace Chummer
 		/// </summary>
 		public void ChangeMetatype()
 		{
-			// Determine if the character has any chosen Qualities that depend on their current Metatype. If so, don't let the change happen.
-			XmlDocument objXmlDocument = XmlManager.Instance.Load("qualities.xml");
-			string strQualities = "";
-			foreach (Quality objQuality in _objCharacter.Qualities)
+			List<Quality> lstTied = new MetatypeEditor(_objCharacter).QualitiesTiedToMetatype();
+			if (lstTied.Count > 0)
 			{
-				if (objQuality.OriginSource != QualitySource.Metatype && objQuality.OriginSource != QualitySource.MetatypeRemovable)
-				{
-					XmlNode objXmlQuality = objXmlDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objQuality.Name + "\"]");
-					if (objXmlQuality.SelectNodes("required/oneof/metatype[. = \"" + _objCharacter.Metatype + "\"]").Count > 0 || objXmlQuality.SelectNodes("required/oneof/metavariant[. = \"" + _objCharacter.Metavariant + "\"]").Count > 0)
-						strQualities += "\n\t" + objQuality.DisplayNameShort;
-					if (objXmlQuality.SelectNodes("required/allof/metatype[. = \"" + _objCharacter.Metatype + "\"]").Count > 0 || objXmlQuality.SelectNodes("required/allof/metavariant[. = \"" + _objCharacter.Metavariant + "\"]").Count > 0)
-						strQualities += "\n\t" + objQuality.DisplayNameShort;
-				}
-			}
-			if (strQualities != "")
-			{
+				string strQualities = string.Concat(lstTied.Select(objQuality => "\n\t" + objQuality.DisplayNameShort));
 				MessageBox.Show(LanguageManager.Instance.GetString("Message_CannotChangeMetatype") + strQualities, LanguageManager.Instance.GetString("MessageTitle_CannotChangeMetatype"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 				return;
 			}
 
-			int intEssenceLoss = 0;
-			if (!_objOptions.ESSLossReducesMaximumOnly)
-				intEssenceLoss = _objCharacter.EssencePenalty;
-
-			// Determine the number of points that have been put into Attributes.
-			int intBOD = _objCharacter.BOD.Value - _objCharacter.BOD.MetatypeMinimum;
-			int intAGI = _objCharacter.AGI.Value - _objCharacter.AGI.MetatypeMinimum;
-			int intREA = _objCharacter.REA.Value - _objCharacter.REA.MetatypeMinimum;
-			int intSTR = _objCharacter.STR.Value - _objCharacter.STR.MetatypeMinimum;
-			int intCHA = _objCharacter.CHA.Value - _objCharacter.CHA.MetatypeMinimum;
-			int intINT = _objCharacter.INT.Value - _objCharacter.INT.MetatypeMinimum;
-			int intLOG = _objCharacter.LOG.Value - _objCharacter.LOG.MetatypeMinimum;
-			int intWIL = _objCharacter.WIL.Value - _objCharacter.WIL.MetatypeMinimum;
-			int intEDG = _objCharacter.EDG.Value - _objCharacter.EDG.MetatypeMinimum;
-			int intMAG = _objCharacter.MAG.Value - _objCharacter.MAG.MetatypeMinimum;
-			int intRES = _objCharacter.RES.Value - _objCharacter.RES.MetatypeMinimum;
-
-			// Build a list of the current Metatype's Improvements to remove if the Metatype changes.
-			List<Improvement> lstImprovement = new List<Improvement>();
-			foreach (Improvement objImprovement in _objCharacter.Improvements)
-			{
-				if (objImprovement.ImproveSource == Improvement.ImprovementSource.Metatype || objImprovement.ImproveSource == Improvement.ImprovementSource.Metavariant)
-					lstImprovement.Add(objImprovement);
-			}
-
-			// Build a list of the current Metatype's Qualities to remove if the Metatype changes.
-			List<Quality> lstRemoveQuality = new List<Quality>();
-			foreach (Quality objQuality in _objCharacter.Qualities)
-			{
-				if (objQuality.OriginSource == QualitySource.Metatype || objQuality.OriginSource == QualitySource.MetatypeRemovable)
-					lstRemoveQuality.Add(objQuality);
-			}
-
-			frmMetatype frmSelectMetatype = new frmMetatype(_objCharacter);
+			frmMetatype frmSelectMetatype = new frmMetatype(_objCharacter) { ReplacesMetatype = true };
 			frmSelectMetatype.ShowDialog(this);
 
 			if (frmSelectMetatype.DialogResult == DialogResult.Cancel)
 				return;
 
-			// Remove any Improvements the character received from their Metatype.
-			foreach (Improvement objImprovement in lstImprovement)
+			ShowMetatype();
+			UpdateAttributeLocks();
+			_objQualityPicker.Show(frmSelectMetatype.Change);
+		}
+
+		/// <summary>
+		/// Show the name, the book and the price of the character's Metatype.
+		/// </summary>
+		private void ShowMetatype()
+		{
+			XmlNode objXmlEntry = MetatypeEditor.EntryOf(_objCharacter);
+			string strMetatype = objXmlEntry["translate"]?.InnerText ?? _objCharacter.Metatype;
+			if (_objCharacter.Metavariant != "")
 			{
-				_objImprovementManager.RemoveImprovements(objImprovement.ImproveSource, objImprovement.SourceName);
-				_objCharacter.Improvements.Remove(objImprovement);
+				objXmlEntry = MetatypeEditor.MetavariantOf(objXmlEntry, _objCharacter.Metavariant);
+				strMetatype += " (" + (objXmlEntry["translate"]?.InnerText ?? _objCharacter.Metavariant) + ")";
 			}
-
-			// Remove any Qualities the character received from their Metatype, then remove the Quality.
-			foreach (Quality objQuality in lstRemoveQuality)
-			{
-				_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Quality, objQuality.InternalId);
-				_objCharacter.Qualities.Remove(objQuality);
-			}
-
-			ShowQualities();
-
-			_blnSkipUpdate = true;
-			nudBOD.Maximum = _objCharacter.BOD.TotalMaximum;
-			nudAGI.Maximum = _objCharacter.AGI.TotalMaximum;
-			nudREA.Maximum = _objCharacter.REA.TotalMaximum;
-			nudSTR.Maximum = _objCharacter.STR.TotalMaximum;
-			nudCHA.Maximum = _objCharacter.CHA.TotalMaximum;
-			nudINT.Maximum = _objCharacter.INT.TotalMaximum;
-			nudLOG.Maximum = _objCharacter.LOG.TotalMaximum;
-			nudWIL.Maximum = _objCharacter.WIL.TotalMaximum;
-			nudEDG.Maximum = _objCharacter.EDG.TotalMaximum;
-			nudMAG.Maximum = _objCharacter.MAG.TotalMaximum + intEssenceLoss;
-			nudRES.Maximum = _objCharacter.RES.TotalMaximum + intEssenceLoss;
-
-			nudBOD.Minimum = _objCharacter.BOD.MetatypeMinimum;
-			nudAGI.Minimum = _objCharacter.AGI.MetatypeMinimum;
-			nudREA.Minimum = _objCharacter.REA.MetatypeMinimum;
-			nudSTR.Minimum = _objCharacter.STR.MetatypeMinimum;
-			nudCHA.Minimum = _objCharacter.CHA.MetatypeMinimum;
-			nudINT.Minimum = _objCharacter.INT.MetatypeMinimum;
-			nudLOG.Minimum = _objCharacter.LOG.MetatypeMinimum;
-			nudWIL.Minimum = _objCharacter.WIL.MetatypeMinimum;
-			nudEDG.Minimum = _objCharacter.EDG.MetatypeMinimum;
-			nudMAG.Minimum = _objCharacter.MAG.MetatypeMinimum;
-			nudRES.Minimum = _objCharacter.RES.MetatypeMinimum;
-
-			_objCharacter.BOD.Value = _objCharacter.BOD.MetatypeMinimum + intBOD;
-			_objCharacter.AGI.Value = _objCharacter.AGI.MetatypeMinimum + intAGI;
-			_objCharacter.REA.Value = _objCharacter.REA.MetatypeMinimum + intREA;
-			_objCharacter.STR.Value = _objCharacter.STR.MetatypeMinimum + intSTR;
-			_objCharacter.CHA.Value = _objCharacter.CHA.MetatypeMinimum + intCHA;
-			_objCharacter.INT.Value = _objCharacter.INT.MetatypeMinimum + intINT;
-			_objCharacter.LOG.Value = _objCharacter.LOG.MetatypeMinimum + intLOG;
-			_objCharacter.WIL.Value = _objCharacter.WIL.MetatypeMinimum + intWIL;
-			_objCharacter.EDG.Value = _objCharacter.EDG.MetatypeMinimum + intEDG;
-			_objCharacter.MAG.Value = _objCharacter.MAG.MetatypeMinimum + intMAG;
-			_objCharacter.RES.Value = _objCharacter.RES.MetatypeMinimum + intRES;
-
-			nudBOD.Value = _objCharacter.BOD.Value;
-			nudAGI.Value = _objCharacter.AGI.Value;
-			nudREA.Value = _objCharacter.REA.Value;
-			nudSTR.Value = _objCharacter.STR.Value;
-			nudCHA.Value = _objCharacter.CHA.Value;
-			nudINT.Value = _objCharacter.INT.Value;
-			nudLOG.Value = _objCharacter.LOG.Value;
-			nudWIL.Value = _objCharacter.WIL.Value;
-			nudEDG.Value = _objCharacter.EDG.Value;
-			if (_objCharacter.MAG.Value < 1)
-				nudMAG.Value = 1;
-			else
-				nudMAG.Value = _objCharacter.MAG.Value;
-			if (_objCharacter.RES.Value < 1)
-				nudRES.Value = 1;
-			else
-				nudRES.Value = _objCharacter.RES.Value;
-			_blnSkipUpdate = false;
-
-			XmlDocument objMetatypeDoc = new XmlDocument();
-			XmlNode objMetatypeNode;
-			string strMetatype = "";
-			string strBook = "";
-			string strPage = "";
-
-			objMetatypeDoc = XmlManager.Instance.Load("metatypes.xml");
-			{
-				objMetatypeNode = objMetatypeDoc.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-				if (objMetatypeNode == null)
-					objMetatypeDoc = XmlManager.Instance.Load("critters.xml");
-				objMetatypeNode = objMetatypeDoc.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-
-				if (objMetatypeNode["translate"] != null)
-					strMetatype = objMetatypeNode["translate"].InnerText;
-				else
-					strMetatype = _objCharacter.Metatype;
-
-				strBook = _objOptions.LanguageBookShort(objMetatypeNode["source"].InnerText);
-				if (objMetatypeNode["altpage"] != null)
-					strPage = objMetatypeNode["altpage"].InnerText;
-				else
-					strPage = objMetatypeNode["page"].InnerText;
-
-				if (_objCharacter.Metavariant != "")
-				{
-					objMetatypeNode = objMetatypeNode.SelectSingleNode("metavariants/metavariant[name = \"" + _objCharacter.Metavariant + "\"]");
-
-					if (objMetatypeNode["translate"] != null)
-						strMetatype += " (" + objMetatypeNode["translate"].InnerText + ")";
-					else
-						strMetatype += " (" + _objCharacter.Metavariant + ")";
-
-					strBook = _objOptions.LanguageBookShort(objMetatypeNode["source"].InnerText);
-					if (objMetatypeNode["altpage"] != null)
-						strPage = objMetatypeNode["altpage"].InnerText;
-					else
-						strPage = objMetatypeNode["page"].InnerText;
-				}
-			}
+			string strPage = (objXmlEntry["altpage"] ?? objXmlEntry["page"]).InnerText;
 			lblMetatype.Text = strMetatype;
-			lblMetatypeSource.Text = strBook + " " + strPage;
-			tipTooltip.SetToolTip(lblMetatypeSource, _objOptions.LanguageBookLong(objMetatypeNode["source"].InnerText) + " " + LanguageManager.Instance.GetString("String_Page") + " " + strPage);
+			lblMetatypeSource.Text = _objOptions.LanguageBookShort(objXmlEntry["source"].InnerText) + " " + strPage;
+			tipTooltip.SetToolTip(lblMetatypeSource, _objOptions.LanguageBookLong(objXmlEntry["source"].InnerText) + " " + LanguageManager.Instance.GetString("String_Page") + " " + strPage);
 
 			// If we're working with Karma, the Metatype doesn't cost anything.
 			if (_objCharacter.BuildMethod == CharacterBuildMethod.BP)
@@ -12707,9 +12513,6 @@ namespace Chummer
 				strToolTip += " (" + _objCharacter.Metavariant + ")";
 			strToolTip += " (" + _objCharacter.MetatypeBP.ToString() + ")";
 			tipTooltip.SetToolTip(lblMetatypeBP, strToolTip);
-
-			UpdateAttributeLocks();
-			UpdateCharacterInfo();
 		}
 
 		/// <summary>

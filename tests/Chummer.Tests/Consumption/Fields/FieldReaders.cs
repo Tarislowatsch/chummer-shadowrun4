@@ -190,10 +190,10 @@ namespace Chummer.Tests.Consumption.Fields
 		public static readonly IReadOnlyDictionary<string, string> KnownExtraReaders =
 			new Dictionary<string, string>(StringComparer.Ordinal)
 			{
-				{ "frmCreate required/allof/metatype", "ChangeMetatype re-checks a quality's metatype" },
-				{ "frmCreate required/allof/metavariant", "ChangeMetatype re-checks a quality's metavariant" },
-				{ "frmCreate required/oneof/metatype", "ChangeMetatype re-checks a quality's metatype" },
-				{ "frmCreate required/oneof/metavariant", "ChangeMetatype re-checks a quality's metavariant" },
+				{ "MetatypeEditor required/allof/metatype", "a change re-checks a quality's metatype" },
+				{ "MetatypeEditor required/allof/metavariant", "a change re-checks a quality's metavariant" },
+				{ "MetatypeEditor required/oneof/metatype", "a change re-checks a quality's metatype" },
+				{ "MetatypeEditor required/oneof/metavariant", "a change re-checks a quality's metavariant" },
 				{ "QualityOffer required/oneof", "the box for metagenetic qualities narrows the list" },
 			};
 
