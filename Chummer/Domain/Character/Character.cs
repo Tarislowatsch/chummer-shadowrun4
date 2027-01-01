@@ -3680,7 +3680,7 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Points of MAG and RES the character loses to Essence, rounded up. Essence above the start gives none.
+		/// Points of MAG and RES the character loses to Essence, rounded up, never below 0.
 		/// </summary>
 		public int EssencePenalty
 		{

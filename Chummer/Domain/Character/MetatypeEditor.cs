@@ -7,7 +7,7 @@ using static Chummer.CritterFormula;
 namespace Chummer
 {
 	/// <summary>
-	/// Gives a character its Metatype, with the limits, bonuses, Qualities and Critter Powers that belong to it.
+	/// Gives a character its Metatype, with its limits, bonuses, Qualities and Critter Powers.
 	/// </summary>
 	public sealed class MetatypeEditor
 	{
