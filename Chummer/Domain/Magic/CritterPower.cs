@@ -106,8 +106,7 @@ namespace Chummer
 		/// <returns>InternalIds of the removed Powers.</returns>
 		public static List<string> RemoveGranted(Character objCharacter, ImprovementManager objImprovementManager, XmlNode objXmlOwner)
 		{
-			// The last one: the character may have had the same Power before.
-			return RemoveListed(objCharacter, objImprovementManager, objXmlOwner, lstOwned => lstOwned.LastOrDefault());
+			return RemoveListed(objCharacter, objImprovementManager, objXmlOwner, objPower => true);
 		}
 
 		/// <summary>
@@ -117,16 +116,18 @@ namespace Chummer
 		/// <returns>InternalIds of the removed Powers.</returns>
 		public static List<string> RemoveOfMetatype(Character objCharacter, ImprovementManager objImprovementManager, XmlNode objXmlOwner)
 		{
-			// The same Power picked by the user counts towards the limit and stays.
-			return RemoveListed(objCharacter, objImprovementManager, objXmlOwner, lstOwned => lstOwned.OrderBy(objPower => objPower.CountTowardsLimit).FirstOrDefault());
+			// The same Power from the user or a Quality counts towards the limit and stays.
+			return RemoveListed(objCharacter, objImprovementManager, objXmlOwner, objPower => !objPower.CountTowardsLimit);
 		}
 
-		private static List<string> RemoveListed(Character objCharacter, ImprovementManager objImprovementManager, XmlNode objXmlOwner, Func<IEnumerable<CritterPower>, CritterPower> funcChoose)
+		private static List<string> RemoveListed(Character objCharacter, ImprovementManager objImprovementManager, XmlNode objXmlOwner, Func<CritterPower, bool> funcMayLeave)
 		{
 			List<string> lstRemoved = new List<string>();
 			foreach (XmlNode objXmlPower in objXmlOwner.SelectNodes("powers/power"))
 			{
-				CritterPower objPower = funcChoose(objCharacter.CritterPowers.Where(objOwned => objOwned.Is(objXmlPower.InnerText, objXmlPower.Attributes["select"]?.InnerText ?? "")));
+				// The last one: the character may have had the same Power before.
+				CritterPower objPower = objCharacter.CritterPowers.Where(funcMayLeave)
+					.LastOrDefault(objOwned => objOwned.Is(objXmlPower.InnerText, objXmlPower.Attributes["select"]?.InnerText ?? ""));
 				if (objPower == null)
 					continue;
 				objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.CritterPower, objPower.InternalId);

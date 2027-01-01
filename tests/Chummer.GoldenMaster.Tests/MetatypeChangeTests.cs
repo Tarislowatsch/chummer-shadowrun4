@@ -99,6 +99,13 @@ namespace Chummer.GoldenMaster.Tests
 				"BOD 8, AGI 3, REA 3, STR 7, CHA 4, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
 				TrollBonuses, "", "Thermographic Vision", "", "", "",
 			} },
+			{ "a power bought again", new[]
+			{
+				"Wolf Shapeshifter/Human 55",
+				"BOD 4, AGI 3, REA 3, STR 3, CHA 2, INT 3, LOG 2, WIL 4, EDG 2, MAG 1, RES 1",
+				"Attribute MAG, SpecialTab Critter", "MAG, critter", "Distinctive Style",
+				"Dual Natured (chosen), " + Shapeshifter + "Shift (Human)", "Dual Natured, " + string.Format(Listed, "Shift (Human)"), "",
+			} },
 		};
 
 		// - each step is category/metatype/metavariant, or a critter power the user picks
@@ -115,6 +122,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("an A.I.", Human, "Special/A.I./None")]
 		[InlineData("back from an A.I.", Human, "Special/A.I./None", "Metahuman/Human/None")]
 		[InlineData("a free spirit", Human, "Special/Free Spirit/None")]
+		[InlineData("a power bought again", Human, "Shapeshifter/Fox Shapeshifter/Human", "-Dual Natured", "Dual Natured", "Shapeshifter/Wolf Shapeshifter/Human")]
 		[InlineData("points above the new maximum", Human, "CHA 6", "Metahuman/Troll/None")]
 		public void AMetatypeReplacesTheOldOne(string name, string fixture, params string[] steps)
 		{
@@ -196,6 +204,8 @@ namespace Chummer.GoldenMaster.Tests
 						character.BuildPoints = int.Parse(step.Substring(12));
 					else if (BuildPointCalculator.AllAttributes.Contains(step.Split(' ')[0]))
 						FormHost.ControlField<NumericUpDown>(form, "nud" + step.Split(' ')[0]).Value = int.Parse(step.Split(' ')[1]);
+					else if (step.StartsWith("-"))
+						character.CritterPowers.RemoveAll(power => power.Name == step.Substring(1));
 					else
 						CritterPower.Add(character, step);
 				}
