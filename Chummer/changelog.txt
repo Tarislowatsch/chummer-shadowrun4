@@ -221,6 +221,20 @@ Unreleased
 - ammunition in an Ammo Drum/Box is offered only to a weapon with a belt, and a full one is used up as a whole, as a spare clip
 - in career mode, a weapon is no longer loaded from a spare clip whose quantity is 0; it could be loaded without end
 - in career mode, loading a part of a spare clip or an Ammo Drum/Box, or all of one that holds too few rounds, takes the rounds out of one of them; it took them out of every one in the stack
+- armor that is put on while it is already on, such as with "Equip All", no longer gives its bonuses twice
+- clicking a mod or gear in an armor no longer puts it on again; its bonuses counted twice
+- putting armor or gear on again keeps the text chosen for it; it was asked for anew
+- a part of an armor or of gear gives its bonuses only while its holder is on as well; changing its Rating or switching it on gave them anyway
+- gear inside other gear in an armor loses its bonuses when the armor is taken off
+- a bonded Stacked Focus loses its bonuses when it is taken off
+- changing the Rating of a focus gives its bonus only if the focus is bonded
+- "Re-apply Improvements" keeps the Rating of armor mods and the grade of echoes such as Biowire; they were set to 1
+- "Re-apply Improvements" keeps the side of a cyberlimb and the skill of a Reflex Recorder; it asked for them anew
+- "Re-apply Improvements" no longer writes the choice of one item into the next, such as "Armor Vest (Corporate Facility)"
+- "Re-apply Improvements" gives no bonuses to armor and gear that is off or to a focus that is not bonded
+- "Re-apply Improvements" shows a new choice for a critter power in creation and for an option of a complex form at once
+- choosing a single focus for a Stacked Focus and cancelling no longer leaves it bonded; it could not be stacked anymore
+- a focus dragged into other gear leaves the list of foci at once, not only when the character is opened again
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases
