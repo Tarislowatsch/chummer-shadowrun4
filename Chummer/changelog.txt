@@ -257,6 +257,7 @@ Unreleased
 - a quality from a PACKS kit has its context menu at once; it was missing until the character was opened again
 - a quality that came along with another one, such as Distinctive Style with Infected: Ghoul, goes with it when that one is deleted, swapped or undone; it stayed on the character
 - in career mode, undoing the removal of a quality brings back the qualities and critter powers that came with it
+- in career mode, a positive quality can be swapped only for a positive one and a negative only for a negative; the window offered both kinds
 
 Version 1.0.0
 First release of the rehabilitated SR4 Chummer. New versions are published at https://github.com/Tarislowatsch/chummer-shadowrun4/releases
