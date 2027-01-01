@@ -59,6 +59,11 @@ namespace Chummer.GoldenMaster.Tests
 					form.SetGrade = "Alphaware";
 					form.LockGrade();
 				}) },
+			{ "bioware | search for a symbiont", () => Searching(Ware(form =>
+				{
+					form.WindowMode = frmSelectCyberware.Mode.Bioware;
+					form.SetGrade = "Alphaware";
+				}), "carapace") },
 			{ "gear | all", () => Gears() },
 			{ "gear | categories", () => Gears(form => form.AllowedCategories = "Ammunition,Commlink Upgrade,Simsense") },
 			{ "gear | hidden category", () => Gears(form => form.AllowedCategories = "Commlink Module,Vision Enhancements") },
@@ -112,7 +117,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "powers | sprite", "Emergent: 42 Anthropomorphism to Watermark #FECC6F4E; Mundane: 21 Adaptive Camouflage to Wall Walking #3EE73400; Paranormal: 72 Accident to Weather Control #1AE4661C; Weakness: 10 Allergy to Vulnerability #1C009340" },
 			{ "powers | toxic critter", "Allowed Optional Powers: 3 Corrosive Spit to Natural Weapon #7450930B; Mundane: 3 Corrosive Spit to Natural Weapon #7450930B; Paranormal: 3 Corrosive Spit to Natural Weapon #7450930B; Toxic Critter Powers: 19 Anaphylaxis to Venom #8DAF16A1; Weakness: 10 Allergy to Vulnerability #1C009340" },
 			{ "powers | spirit", "Allowed Optional Powers: 17 Accident to Search #2FAF3B9E; Mundane: 17 Accident to Search #2FAF3B9E; Paranormal: 17 Accident to Search #2FAF3B9E; Weakness: 10 Allergy to Vulnerability #1C009340" },
-			{ "powers | spirit that materializes", "Allowed Optional Powers: 6 Elemental Attack to Psychokinesis #282EEF93; Mundane: 6 Elemental Attack to Psychokinesis #282EEF93; Paranormal: 6 Elemental Attack to Psychokinesis #282EEF93; Weakness: 10 Allergy to Vulnerability #1C009340" },
+			{ "powers | spirit that materializes", "Allowed Optional Powers: 14 Accident to Search #92C446AD; Mundane: 14 Accident to Search #92C446AD; Paranormal: 14 Accident to Search #92C446AD; Weakness: 10 Allergy to Vulnerability #1C009340" },
 			{ "powers | spirit with another power", "Allowed Optional Powers: 16 Astral Form to Search #872762BD; Mundane: 16 Astral Form to Search #872762BD; Paranormal: 16 Astral Form to Search #872762BD; Weakness: 10 Allergy to Vulnerability #1C009340" },
 			{ "forms | human", "65 Advanced to Tactical AR Software\\Tacsoft #D2F1DC46" },
 			{ "forms | biowire", "69 Advanced to Tactical AR Software\\Tacsoft #D6F98FAE" },
@@ -140,8 +145,9 @@ namespace Chummer.GoldenMaster.Tests
 			{ "cyberware | search", "12 Cybereyes Basic System [Eyeware]=Cybereyes Basic System to Single Cybereye [Eyeware]=Single Cybereye #A577D368 in 6 grades at Standard" },
 			{ "cyberware | modular search", "10 Cyberlimb Casemod Hand [Cosmetic Modification]=Cyberlimb Casemod Hand to Synthetic Hand [Cyberlimb]=Synthetic Hand #DA40A028 in 6 grades at Standard" },
 			{ "cyberware | search for a subsystem", "12 Cybereyes Basic System [Eyeware]=Cybereyes Basic System to Single Cybereye [Eyeware]=Single Cybereye #A577D368 in 6 grades at Standard" },
-			{ "bioware | all", "Basic: 47 Adrenal Regulator to Vocal Range Enhancer #BD5DEB2E in 5 grades at Standard; Biosculpting: 7 Biosculpting, Metatype Change to Biosculpting, Sex Change #C5356F87 in 5 grades at Standard; Cosmetic: 9 Chameleon Skin to Skin Pigmentation + Biotattoos #08BD8954 in 5 grades at Standard; Cultured: 12 Cerebral Booster to Trauma Damper #9D2620DA in 4 grades at Standard; Endosymbiont: 6 Booster to Stalwart #5B86EFA9 in 5 grades at Standard; Genetech: Genetic Restoration: 8 Age Rejuvenation, Léonization to Revitalization #196D0623 in 5 grades at Standard; Genetech: Phenotype Adjustments: 9 DNA Masking, Genewipe to Phenotypic Alteration, Print Removal #31A82E37 in 5 grades at Standard; Genetech: Transgenics: 26 Enhanced Protein Exchange, Adapsin to Transgenic Alteration, Animal Features #2D55739D in 5 grades, fixed at Standard; Genetic Infusions: 4 Braveheart to Sideways #F5F34A60 in 5 grades at Standard; Organs and Limbs: 14 Eye to Spinal Cord #99EC6932 in 5 grades at Standard; Symbiont: 3 Carapace to Sac #277D7B5E in 5 grades at Standard" },
-			{ "bioware | locked grade", "Basic: 47 Adrenal Regulator to Vocal Range Enhancer #BD5DEB2E in 5 grades at Alphaware; Biosculpting: 7 Biosculpting, Metatype Change to Biosculpting, Sex Change #C5356F87 in 5 grades at Alphaware; Cosmetic: 9 Chameleon Skin to Skin Pigmentation + Biotattoos #08BD8954 in 5 grades at Alphaware; Cultured: 12 Cerebral Booster to Trauma Damper #9D2620DA in 4 grades at Alphaware; Endosymbiont: 6 Booster to Stalwart #5B86EFA9 in 5 grades at Alphaware; Genetech: Genetic Restoration: 8 Age Rejuvenation, Léonization to Revitalization #196D0623 in 5 grades at Standard; Genetech: Phenotype Adjustments: 9 DNA Masking, Genewipe to Phenotypic Alteration, Print Removal #31A82E37 in 5 grades at Standard; Genetech: Transgenics: 26 Enhanced Protein Exchange, Adapsin to Transgenic Alteration, Animal Features #2D55739D in 5 grades, fixed at Standard; Genetic Infusions: 4 Braveheart to Sideways #F5F34A60 in 5 grades at Standard; Organs and Limbs: 14 Eye to Spinal Cord #99EC6932 in 5 grades at Standard; Symbiont: 3 Carapace to Sac #277D7B5E in 5 grades at Standard" },
+			{ "bioware | all", "Basic: 47 Adrenal Regulator to Vocal Range Enhancer #BD5DEB2E in 5 grades at Standard; Biosculpting: 7 Biosculpting, Metatype Change to Biosculpting, Sex Change #C5356F87 in 5 grades at Standard; Cosmetic: 9 Chameleon Skin to Skin Pigmentation + Biotattoos #08BD8954 in 5 grades at Standard; Cultured: 12 Cerebral Booster to Trauma Damper #9D2620DA in 4 grades at Standard; Endosymbiont: 6 Booster to Stalwart #5B86EFA9 in 5 grades at Standard; Genetech: Genetic Restoration: 8 Age Rejuvenation, Léonization to Revitalization #196D0623 in 5 grades, fixed at Standard; Genetech: Phenotype Adjustments: 9 DNA Masking, Genewipe to Phenotypic Alteration, Print Removal #31A82E37 in 5 grades, fixed at Standard; Genetech: Transgenics: 26 Enhanced Protein Exchange, Adapsin to Transgenic Alteration, Animal Features #2D55739D in 5 grades, fixed at Standard; Genetic Infusions: 4 Braveheart to Sideways #F5F34A60 in 5 grades, fixed at Standard; Organs and Limbs: 14 Eye to Spinal Cord #99EC6932 in 5 grades at Standard; Symbiont: 3 Carapace to Sac #277D7B5E in 5 grades, fixed at Standard" },
+			{ "bioware | locked grade", "Basic: 47 Adrenal Regulator to Vocal Range Enhancer #BD5DEB2E in 5 grades, fixed at Alphaware; Biosculpting: 7 Biosculpting, Metatype Change to Biosculpting, Sex Change #C5356F87 in 5 grades, fixed at Alphaware; Cosmetic: 9 Chameleon Skin to Skin Pigmentation + Biotattoos #08BD8954 in 5 grades, fixed at Alphaware; Cultured: 12 Cerebral Booster to Trauma Damper #9D2620DA in 4 grades, fixed at Alphaware; Endosymbiont: 6 Booster to Stalwart #5B86EFA9 in 5 grades, fixed at Alphaware; Genetech: Genetic Restoration: 8 Age Rejuvenation, Léonization to Revitalization #196D0623 in 5 grades, fixed at Standard; Genetech: Phenotype Adjustments: 9 DNA Masking, Genewipe to Phenotypic Alteration, Print Removal #31A82E37 in 5 grades, fixed at Standard; Genetech: Transgenics: 26 Enhanced Protein Exchange, Adapsin to Transgenic Alteration, Animal Features #2D55739D in 5 grades, fixed at Standard; Genetic Infusions: 4 Braveheart to Sideways #F5F34A60 in 5 grades, fixed at Standard; Organs and Limbs: 14 Eye to Spinal Cord #99EC6932 in 5 grades, fixed at Standard; Symbiont: 3 Carapace to Sac #277D7B5E in 5 grades, fixed at Standard" },
+			{ "bioware | search for a symbiont", "1 Carapace [Symbiont]=Carapace in 5 grades, fixed at Standard" },
 			{ "gear | all", "104 categories #BB7CD394" },
 			{ "gear | categories", "Ammunition: 242 Ammo Drum/Box to Vehicle Missile: Trafalgar Anti-Ship Missile #E0F2D439; Commlink Upgrade: 20 Response 1 to Signal 9 #5950D512; Simsense: 3 BTL Recording to VR Game #110F59AF" },
 			{ "gear | hidden category", "Vision Enhancements: 14 Cryptochromic to Vision Magnification #4EC2BEFC" },
@@ -159,7 +165,7 @@ namespace Chummer.GoldenMaster.Tests
 			{ "armor mods | none", "30 AR Enhanced to YNT SoftWeave #6B7DAB0F" },
 			{ "armor mods | helmets", "31 AR Enhanced to YNT SoftWeave #E9E42851" },
 			{ "armor mods | military armor", "54 AR Enhanced to YNT SoftWeave #08C04A19" },
-			{ "armor mods | military armor, core rules", "32 Articulated Weapon Arm to Thermal Damping #AB3C9E87" },
+			{ "armor mods | military armor, core rules", "19 Biomonitor to Thermal Damping #54D4AB5B" },
 			{ "vehicle mods | rating 0", "294 Additional Fuel Tank to Zapper Strip #77DF1E11" },
 			{ "vehicle mods | rating 3", "292 Additional Fuel Tank to Zapper Strip #6C373363" },
 			{ "vehicle mods | modular", "302 Additional Fuel Tank to Zapper Strip #8B2ADA36" },
@@ -209,6 +215,7 @@ namespace Chummer.GoldenMaster.Tests
 
 		[Theory]
 		[InlineData("Free Spirit", "Accident", "0.5 -> OK Accident for 0.5")]
+		[InlineData("Weakness", "Allergy", "no price -> OK Allergy for 0")]
 		public void AFreeSpiritPaysForItsPowers(string category, string power, string expected)
 		{
 			Assert.Equal(expected, PromptHost.Run("price", run =>

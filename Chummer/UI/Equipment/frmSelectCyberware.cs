@@ -189,12 +189,9 @@ namespace Chummer
             XmlNodeList objXmlCyberwareList;
 			List<ListItem> lstCyberwares = new List<ListItem>();
 
-			if (cboCategory.SelectedValue.ToString().StartsWith("Genetech:") || cboCategory.SelectedValue.ToString() == "Symbiont" || cboCategory.SelectedValue.ToString() == "Genetic Infusions" || _blnLockGrade)
-				cboGrade.Enabled = false;
-			else
-				cboGrade.Enabled = true;
+			cboGrade.Enabled = !_blnLockGrade && !HasOnlyStandardGrade(cboCategory.SelectedValue.ToString());
 
-			if (cboCategory.SelectedValue.ToString().StartsWith("Genetech:") || cboCategory.SelectedValue.ToString() == "Symbiont" || cboCategory.SelectedValue.ToString() == "Genetic Infusions")
+			if (HasOnlyStandardGrade(cboCategory.SelectedValue.ToString()))
 				cboGrade.SelectedValue = "Standard";
 
             // Retrieve the list of Cyberware for the selected Category.
@@ -262,7 +259,12 @@ namespace Chummer
 				cboGrade.Enabled = false;
 			}
 			else
-				cboGrade.Enabled = true;
+			{
+				// A search also finds entries outside the selected category.
+				if (HasOnlyStandardGrade(objXmlCyberware["category"].InnerText))
+					cboGrade.SelectedValue = "Standard";
+				cboGrade.Enabled = !_blnLockGrade && !HasOnlyStandardGrade(objXmlCyberware["category"].InnerText);
+			}
 
 			string strBook = _objCharacter.Options.LanguageBookShort(objXmlCyberware["source"].InnerText);
 			string strPage = objXmlCyberware["page"].InnerText;
@@ -931,6 +933,11 @@ namespace Chummer
 				_intSelectedESSDiscount = Convert.ToInt32(nudESSDiscount.Value);
 
 			this.DialogResult = DialogResult.OK;
+		}
+
+		private static bool HasOnlyStandardGrade(string strCategory)
+		{
+			return strCategory.StartsWith("Genetech:") || strCategory == "Symbiont" || strCategory == "Genetic Infusions";
 		}
 
 		/// <summary>

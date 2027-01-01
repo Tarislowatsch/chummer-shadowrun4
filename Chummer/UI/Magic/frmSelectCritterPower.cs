@@ -357,12 +357,9 @@ namespace Chummer
 								blnAddPower = false;
 								break;
 							}
-							if ((objCheckPower.Name == "Materialization" || objCheckPower.Name == "Possession" || objCheckPower.Name == "Inhabitation") && blnPhysicalPresence)
-							{
-								blnAddPower = false;
-								break;
-							}
 						}
+						if (blnPhysicalPresence && (objXmlCritterPower.InnerText == "Materialization" || objXmlCritterPower.InnerText == "Possession" || objXmlCritterPower.InnerText == "Inhabitation"))
+							blnAddPower = false;
 
 						if (blnAddPower)
 						{
@@ -480,7 +477,9 @@ namespace Chummer
 			{
 				XmlNode objXmlCritter = _objXmlCritterDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
 				XmlNode objXmlPower = objXmlCritter.SelectSingleNode("optionalpowers/power[. = \"" + trePowers.SelectedNode.Tag + "\"]");
-				_dblPowerPoints = Convert.ToDouble(objXmlPower.Attributes["cost"].InnerText, GlobalOptions.Instance.CultureInfo);
+				// A Weakness is not one of the optional powers.
+				if (objXmlPower != null)
+					_dblPowerPoints = Convert.ToDouble(objXmlPower.Attributes["cost"].InnerText, GlobalOptions.Instance.CultureInfo);
 			}
 
 			this.DialogResult = DialogResult.OK;

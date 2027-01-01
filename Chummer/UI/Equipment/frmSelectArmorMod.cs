@@ -55,7 +55,7 @@ namespace Chummer
 					strMount += "category = \"" + strAllowedMount + "\" or ";
 			}
 			strMount += "category = \"General\"";
-			XmlNodeList objXmlModList = _objXmlDocument.SelectNodes("/chummer/mods/mod[" + strMount + " and (" + _objCharacter.Options.BookXPath() + ")]");
+			XmlNodeList objXmlModList = _objXmlDocument.SelectNodes("/chummer/mods/mod[(" + strMount + ") and (" + _objCharacter.Options.BookXPath() + ")]");
 
 			foreach (XmlNode objXmlMod in objXmlModList)
 			{
