@@ -13,7 +13,7 @@ namespace Chummer
 			+ @"(?: \((?<falloff>-\d+)/m\))?$";
 
 		// The calculation divides the two values of 16P/20P: its result looks like a plain one.
-		private const string TwoValues = @"[PS](?:\([ef]\))?/\d";
+		private const string TwoValues = @"[PS](?:\([ef]\))?/";
 
 		// The offset stands in the parentheses or behind them: (STR/2+1)P, (STR/2)+1P.
 		private const string StrengthPattern = @"^\(STR/2(?<offset>[+-]\d+)?\)(?<offset>[+-]\d+)?(?:P|S)";
