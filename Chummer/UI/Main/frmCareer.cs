@@ -8974,18 +8974,9 @@ namespace Chummer
 
 		private void chkArmorEquipped_CheckedChanged(object sender, EventArgs e)
 		{
-			if (_blnSkipRefresh || treArmor.SelectedNode == null || treArmor.SelectedNode.Level == 0)
+			if (_blnSkipRefresh || treArmor.SelectedNode == null || treArmor.SelectedNode.Level == 0
+				|| !_objController.SetArmorItemEquipped(treArmor, chkArmorEquipped.Checked))
 				return;
-
-			string strId = treArmor.SelectedNode.Tag.ToString();
-			Armor objArmor = _objFunctions.FindArmor(strId, _objCharacter.Armor);
-			ArmorMod objMod = _objFunctions.FindArmorMod(strId, _objCharacter.Armor);
-			if (objArmor != null)
-				_objBonuses.SetEquipped(objArmor, chkArmorEquipped.Checked);
-			else if (objMod != null)
-				_objBonuses.SetEquipped(objMod, chkArmorEquipped.Checked);
-			else
-				_objBonuses.SetEquipped(_objFunctions.FindArmorGear(strId, _objCharacter.Armor, out _), chkArmorEquipped.Checked);
 
 			RefreshSelectedArmor();
 			UpdateCharacterInfo();

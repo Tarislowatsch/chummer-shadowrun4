@@ -52,19 +52,19 @@ namespace Chummer.GoldenMaster.Tests
 				"career | armor, selected gear after one that is off",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
-				+ "(Inspired) (Rating 1) (Harp); dirty"
+				+ "(Inspired) (Rating 1) (Harp); clean"
 			},
 			{
 				"career | armor, selected mod after one that is off",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
-				+ "(Inspired) (Rating 1) (Harp); dirty"
+				+ "(Inspired) (Rating 1) (Harp); clean"
 			},
 			{
 				"career | armor, selected part that is off after one that is on",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); "
-				+ "dirty"
+				+ "clean"
 			},
 			{
 				"career | armor, taken off",
@@ -261,19 +261,19 @@ namespace Chummer.GoldenMaster.Tests
 				"creation | armor, selected gear after one that is off",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
-				+ "(Inspired) (Rating 1) (Harp); dirty"
+				+ "(Inspired) (Rating 1) (Harp); clean"
 			},
 			{
 				"creation | armor, selected mod after one that is off",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; upgrade Attribute STR 3; feywear chose Harp as Feywear "
-				+ "(Inspired) (Rating 1) (Harp); dirty"
+				+ "(Inspired) (Rating 1) (Harp); clean"
 			},
 			{
 				"creation | armor, selected part that is off after one that is on",
 				"amplifier Memory  1; case Skill Disguise 2; feywear Skill Artisan 2; feywear Text Harp "
 				+ "0; suit Skill Climbing 1; feywear chose Harp as Feywear (Inspired) (Rating 1) (Harp); "
-				+ "dirty"
+				+ "clean"
 			},
 			{
 				"creation | armor, taken off",

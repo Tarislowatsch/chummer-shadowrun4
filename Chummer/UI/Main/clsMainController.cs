@@ -969,5 +969,28 @@ namespace Chummer
 			foreach (Armor objArmor in _objCharacter.Armor.Where(objArmor => objArmor.Location == strLocation))
 				_objBonuses.SetEquipped(objArmor, blnEquipped);
 		}
+
+		/// <summary>
+		/// Put the selected Armor, mod or Gear on or off.
+		/// </summary>
+		/// <returns>False if it already was.</returns>
+		// - selecting an item ticks the box too, that is no change
+		public bool SetArmorItemEquipped(TreeView treArmor, bool blnEquipped)
+		{
+			string strId = treArmor.SelectedNode.Tag.ToString();
+			Armor objArmor = _objFunctions.FindArmor(strId, _objCharacter.Armor);
+			ArmorMod objMod = _objFunctions.FindArmorMod(strId, _objCharacter.Armor);
+			Gear objGear = _objFunctions.FindArmorGear(strId, _objCharacter.Armor, out _);
+			if ((objArmor?.Equipped ?? objMod?.Equipped ?? objGear.Equipped) == blnEquipped)
+				return false;
+
+			if (objArmor != null)
+				_objBonuses.SetEquipped(objArmor, blnEquipped);
+			else if (objMod != null)
+				_objBonuses.SetEquipped(objMod, blnEquipped);
+			else
+				_objBonuses.SetEquipped(objGear, blnEquipped);
+			return true;
+		}
 	}
 }
