@@ -4,7 +4,9 @@
 <!-- ext:xml -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns="http://www.stauer-online.de/sr/characters.xsd">
 	<xsl:output method="xml" version="1.0" encoding="utf-8" indent="yes"/>
-	<xsl:key name="loadedWeapon" match="weapons/weapon" use="ammoloaded" />
+	<!-- the print has no element for a skill group: its skills have the same rating and no specialization -->
+	<xsl:key name="groupedSkill" match="skills/skill[grouped = 'True' and rating &gt; 0]" use="skillgroup_english" />
+	<xsl:key name="exportedAmmo" match="character/gears/gear[category_english = 'Ammunition' and substring(name_english, 1, 5) = 'Ammo:']" use="guid" />
 	<xsl:template match="/characters/character">
 		<Shadowrun>
 			<Character>
@@ -302,22 +304,22 @@
 					</Attribute>
 				</Attributes>
 
-				<xsl:if test="count(skillgroups/skillgroup[rating &gt; 0]) + count(skills/skill[rating &gt; 0 and substring(skillcategory_english, string-length(skillcategory_english) - 5) = 'Active' and grouped = 'False']) &gt; 0">
+				<xsl:if test="count(skills/skill[grouped = 'True' and rating &gt; 0]) + count(skills/skill[rating &gt; 0 and substring(skillcategory_english, string-length(skillcategory_english) - 5) = 'Active' and grouped = 'False']) &gt; 0">
 					<Skills>
-						<xsl:for-each select="skillgroups/skillgroup[rating &gt; 0]">
+						<xsl:for-each select="skills/skill[generate-id() = generate-id(key('groupedSkill', skillgroup_english)[1])]">
 							<xsl:element name="Skill">
 								<xsl:attribute name="name">
-									<xsl:value-of select="name"/>
+									<xsl:value-of select="skillgroup"/>
 								</xsl:attribute>
 								<Rank>
 									<xsl:value-of select="rating"/>
 								</Rank>
 								<LinkedAttribute>
 									<!-- For the conversion, we just assume the first attribute to be linked to the group and manually set every actually used attribute, so this value is of no real interest. -->
-									<xsl:apply-templates select="../../skills/skill[skillgroup_english = current()/name][1]/attribute" />
+									<xsl:apply-templates select="attribute" />
 								</LinkedAttribute>
 								<Group>
-									<xsl:for-each select="../../skills/skill[skillgroup_english = current()/name]">
+									<xsl:for-each select="key('groupedSkill', skillgroup_english)">
 										<xsl:element name="Skill">
 											<xsl:attribute name="name">
 												<xsl:value-of select="name"/>
@@ -383,19 +385,15 @@
 									<xsl:value-of select="name"/>
 								</xsl:attribute>
 								<xsl:attribute name="connection">
-									<xsl:value-of select="connection"/>
+									<xsl:value-of select="substring-before(concat(connection, ' ('), ' (')"/>
 								</xsl:attribute>
 								<xsl:attribute name="loyalty">
 									<xsl:value-of select="loyalty"/>
 								</xsl:attribute>
-								<xsl:if test="membership + areaofinfluence + magicalresources + matrixresources &gt; 0">
+								<!-- the print has the group value in parentheses, such as 3 (2) -->
+								<xsl:if test="contains(connection, '(')">
 									<xsl:attribute name="modifiedConnection">
-										<xsl:value-of select="connection + membership + areaofinfluence + magicalresources + matrixresources"/>
-									</xsl:attribute>
-								</xsl:if>
-								<xsl:if test="string-length(file) &gt; 0">
-									<xsl:attribute name="filename">
-										<xsl:value-of select="file"/>
+										<xsl:value-of select="substring-before(connection, ' (') + substring-before(substring-after(connection, '('), ')')"/>
 									</xsl:attribute>
 								</xsl:if>
 								<Type>
@@ -434,7 +432,7 @@
 								<Response>
 									<xsl:choose>
 										<xsl:when test="count(children/gear[category_english = 'Commlink Upgrade' and ./response &gt; 0]) &gt; 0">
-											<xsl:value-of select="children/gear[category_english = 'Commlink Upgrade' and not(../gear[category_english = 'Commlink Upgrade']/response &gt; ./respose)]/response"/>
+											<xsl:value-of select="children/gear[category_english = 'Commlink Upgrade' and not(../gear[category_english = 'Commlink Upgrade']/response &gt; ./response)]/response"/>
 										</xsl:when>
 										<xsl:when test="ispersona = 'True'">
 											<xsl:value-of select="substring-before(response, ' (')"/>
@@ -578,17 +576,10 @@
 									<xsl:value-of select="substring(name_english, 7)" />
 								</xsl:attribute>
 								<xsl:attribute name="id">
-									<xsl:value-of select="translate(page, '0123456789abcdefABCDEF-', '0123456789123456123456')" />
+									<xsl:value-of select="translate(substring-before(guid, '-'), '0123456789abcdefABCDEF-', '0123456789123456123456')" />
 								</xsl:attribute>
 								<Amount>
-									<xsl:choose>
-										<xsl:when test="count(key('loadedWeapon', guid)) &gt; 0">
-											<xsl:value-of select="qty + sum(key('loadedWeapon', guid)/ammoremaining)" />
-										</xsl:when>
-										<xsl:otherwise>
-											<xsl:value-of select="qty" />
-										</xsl:otherwise>
-									</xsl:choose>
+									<xsl:value-of select="qty + sum(../../weapons/weapon[ammoslot1_guid = current()/guid]/ammoslot1_remaining) + sum(../../weapons/weapon[ammoslot2_guid = current()/guid]/ammoslot2_remaining) + sum(../../weapons/weapon[ammoslot3_guid = current()/guid]/ammoslot3_remaining) + sum(../../weapons/weapon[ammoslot4_guid = current()/guid]/ammoslot4_remaining)" />
 								</Amount>
 								<xsl:element name="DV">
 									<xsl:choose>
@@ -830,12 +821,14 @@
 										<xsl:value-of select="notes" />
 									</Comment>
 								</xsl:if>
-								<xsl:if test="ammoloaded != '00000000-0000-0000-0000-000000000000'">
+								<xsl:variable name="loaded" select="ammoslot1_guid[../activeammoslot = 1] | ammoslot2_guid[../activeammoslot = 2] | ammoslot3_guid[../activeammoslot = 3] | ammoslot4_guid[../activeammoslot = 4]" />
+								<!-- ammunition of another kind, such as grenades, is not in the export -->
+								<xsl:if test="key('exportedAmmo', $loaded)">
 									<xsl:element name="AmmunitionLoaded">
 										<xsl:attribute name="remaining">
-											<xsl:value-of select="ammoremaining" />
+											<xsl:value-of select="ammoslot1_remaining[../activeammoslot = 1] | ammoslot2_remaining[../activeammoslot = 2] | ammoslot3_remaining[../activeammoslot = 3] | ammoslot4_remaining[../activeammoslot = 4]" />
 										</xsl:attribute>
-										<xsl:value-of select="translate(substring-before(ammoloaded, '-'), '0123456789abcdefABCDEF-', '0123456789123456123456')" />
+										<xsl:value-of select="translate(substring-before($loaded, '-'), '0123456789abcdefABCDEF-', '0123456789123456123456')" />
 									</xsl:element>
 								</xsl:if>
 							</xsl:element>

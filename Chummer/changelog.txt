@@ -1,4 +1,7 @@
 Unreleased
+- the Squad Manager export now has the skill groups; the skills of a group were missing
+- the Squad Manager export now has the ammunition loaded in a weapon, and its rounds count for the amount; both were missing
+- the Squad Manager export now gives a contact group its modified Connection; the Connection was a text such as 3 (2)
 - in career mode, the first commlink of a character is active at once, as in creation
 - the complex forms that a critter comes with stop at their maximum rating, such as Cascading 3 for a Spike Sprite of Force 8; it had 4, and its rating could not be changed in creation
 - ammunition for an armor that joins a carried stack, such as a second Grenade: Flash, no longer gives the character a second weapon

@@ -323,7 +323,7 @@ namespace Chummer.GoldenMaster.Tests
 			return xml.Replace("&#xD;\n", "\n").Replace("&#xD;", "\n");
 		}
 
-		private static XmlDocument Read(string file)
+		internal static XmlDocument Read(string file)
 		{
 			return Read(file, Fixtures.Baseline);
 		}
