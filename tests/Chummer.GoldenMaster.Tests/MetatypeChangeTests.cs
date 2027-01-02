@@ -158,6 +158,24 @@ namespace Chummer.GoldenMaster.Tests
 				new[] { state[1], string.Join(" | ", result.DialogTexts.Where(text => text.StartsWith("'Attribute Rule'"))) });
 		}
 
+		// - minimum/maximum/augmented maximum and the value, at Force 5
+		// - each critter has its own rule for the limits
+		[Theory]
+		[InlineData("Spirit of Air", "BOD 1/6/6 3, CHA 2/8/8 5, WIL 2/8/8 5, MAG 2/8/8 5, RES 1/3/3 1, INI 13/13/13 13, ESS 1/6/6 6")]
+		[InlineData("Ally Spirit", "BOD 5/5/5 5, CHA 5/5/5 5, WIL 5/5/5 5, MAG 5/5/5 5, RES 1/6/6 1, INI 5/5/5 5, ESS 1/6/6 6")]
+		[InlineData("Spike Sprite", "BOD 0/0/0 0, CHA 2/8/8 5, WIL 0/0/0 0, MAG 1/3/3 1, RES 2/8/8 5, INI 10/10/10 10, ESS 1/1/1 1")]
+		[InlineData("Blood Dog", "BOD 1/4/4 1, CHA 3/6/6 3, WIL 3/6/6 3, MAG 1/3/3 1, RES 1/3/3 1, INI 2/5/5 2, ESS 1/4/4 4")]
+		public void ACritterGetsTheLimitsOfItsAttributes(string name, string expected)
+		{
+			Character character = new Character();
+
+			new MetatypeEditor(character).Assign(new MetatypeChoice("critters.xml", name) { Force = 5 });
+
+			PinnedLines.AssertEqual(name, new[] { expected }, new[] { Names(new[] { "BOD", "CHA", "WIL", "MAG", "RES", "INI", "ESS" }
+				.Select(character.GetAttribute).Select(attribute => attribute.Abbrev + " " + attribute.MetatypeMinimum + "/"
+					+ attribute.MetatypeMaximum + "/" + attribute.MetatypeAugmentedMaximum + " " + attribute.Value)) });
+		}
+
 		// Each quality with its choice and its source, then the bonuses of all of them.
 		[Theory]
 		[InlineData("metatypes.xml", "Metahuman", "Troll", "Minotaur",
