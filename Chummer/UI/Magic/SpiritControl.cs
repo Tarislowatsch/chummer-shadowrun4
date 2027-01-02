@@ -153,12 +153,6 @@ namespace Chummer
 				else
 					tipTooltip.SetToolTip(imgLink, LanguageManager.Instance.GetString("Tip_Sprite_LinkSprite"));
 
-				// Set the relative path.
-				Uri uriApplication = new Uri(@Application.StartupPath);
-				Uri uriFile = new Uri(@_objSpirit.FileName);
-				Uri uriRelative = uriApplication.MakeRelativeUri(uriFile);
-				_objSpirit.RelativeFileName = "../" + uriRelative.ToString();
-
 				FileNameChanged(this);
 			}
 		}
