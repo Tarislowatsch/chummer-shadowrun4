@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Elf</metatype>
 		<metatype_english>Elf</metatype_english>
@@ -2405,9 +2405,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>SA/BF/FA</mode>
 				<mode_english>SA/BF/FA</mode_english>
 				<rc>3</rc>
+				<rawrc>(1)</rawrc>
 				<ammo>28(c)</ammo>
 				<ammo_english>28(c)</ammo_english>
 				<ammooptions>

@@ -406,8 +406,10 @@ namespace Chummer
 			objWriter.WriteElementString("rawdamage", _strDamage);
 			PrintDamageData(objWriter, new DamageData(_strDamage, strDamage));
 			objWriter.WriteTranslated("ap", TotalAP, CalculatedAP);
+			objWriter.WriteElementString("rawap", _strAP);
 			objWriter.WriteTranslated("mode", CalculatedMode, FiringModes(true));
 			objWriter.WriteElementString("rc", TotalRC);
+			objWriter.WriteElementString("rawrc", _strRC);
 			objWriter.WriteElementString("ammo", CalculatedAmmo());
 			objWriter.WriteElementString("ammo_english", CalculatedAmmo(true));
 			PrintAmmoOptions(objWriter);

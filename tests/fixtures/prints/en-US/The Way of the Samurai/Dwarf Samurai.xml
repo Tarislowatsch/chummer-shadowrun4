@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2687,9 +2687,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -2761,9 +2763,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -2835,9 +2839,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -2932,9 +2938,11 @@
 				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
+				<rawap>-half</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>10</ammo>
 				<ammo_english>10</ammo_english>
 				<ammooptions>
@@ -3035,9 +3043,11 @@
 				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
+				<rawap>-half</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>8</ammo>
 				<ammo_english>8</ammo_english>
 				<ammooptions>
@@ -3138,9 +3148,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -3235,9 +3247,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>SA/BF</mode>
 				<mode_english>SA/BF</mode_english>
 				<rc>3</rc>
+				<rawrc>0</rawrc>
 				<ammo>40(c)</ammo>
 				<ammo_english>40(c)</ammo_english>
 				<ammooptions>
@@ -3382,9 +3396,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>BF</mode>
 				<mode_english>BF</mode_english>
 				<rc>5</rc>
+				<rawrc>0</rawrc>
 				<ammo>30(c)</ammo>
 				<ammo_english>30(c)</ammo_english>
 				<ammooptions>
@@ -3592,9 +3608,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode>SA/BF/FA</mode>
 				<mode_english>SA/BF/FA</mode_english>
 				<rc>7</rc>
+				<rawrc>0</rawrc>
 				<ammo>35(c)</ammo>
 				<ammo_english>35(c)</ammo_english>
 				<ammooptions>
@@ -3823,9 +3841,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode>SA</mode>
 				<mode_english>SA</mode_english>
 				<rc>2</rc>
+				<rawrc>0</rawrc>
 				<ammo>5(m)</ammo>
 				<ammo_english>5(m)</ammo_english>
 				<ammooptions>
@@ -3947,9 +3967,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode>SA/BF</mode>
 				<mode_english>SA/BF</mode_english>
 				<rc>5</rc>
+				<rawrc>0</rawrc>
 				<ammo>10(c) or 24(d)</ammo>
 				<ammo_english>10(c) or 24(d)</ammo_english>
 				<ammooptions>
@@ -4120,9 +4142,11 @@
 				</damagedata>
 				<ap>+5</ap>
 				<ap_english>+5</ap_english>
+				<rawap>+5</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />

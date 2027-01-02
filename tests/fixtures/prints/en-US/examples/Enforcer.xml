@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2592,9 +2592,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode>SA</mode>
 				<mode_english>SA</mode_english>
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>15(c)</ammo>
 				<ammo_english>15(c)</ammo_english>
 				<ammooptions>
@@ -2716,9 +2718,11 @@
 				</damagedata>
 				<ap>+2</ap>
 				<ap_english>+2</ap_english>
+				<rawap>+2</rawap>
 				<mode>SA</mode>
 				<mode_english>SA</mode_english>
 				<rc>4</rc>
+				<rawrc>(1)</rawrc>
 				<ammo>8(m)</ammo>
 				<ammo_english>8(m)</ammo_english>
 				<ammooptions>
@@ -2882,9 +2886,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -2956,9 +2962,11 @@
 				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
+				<rawap>-half</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />

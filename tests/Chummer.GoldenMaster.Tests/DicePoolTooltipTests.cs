@@ -71,7 +71,7 @@ namespace Chummer.GoldenMaster.Tests
 			XmlNode node = ProbeObjects.Data("weapons.xml", "/chummer/weapons/weapon", name);
 			Weapon weapon = ProbeObjects.NewWeapon(new Character(), node);
 
-			XmlNode print = ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement;
+			XmlNode print = ProbeObjects.Printed(weapon);
 
 			Assert.Equal(expected, print["skill_english"].InnerText + ", " + print["useskill"].InnerText);
 		}
@@ -145,9 +145,7 @@ namespace Chummer.GoldenMaster.Tests
 							: new[] { NewSkill(character, skill, "Other", 1), NewSkill(character, skill, weapon.DisplayNameShort, 3), NewSkill(character, skill, weapon.Category, 3) }));
 
 						character.Improvements.Add(new Improvement { ImproveType = Improvement.ImprovementType.Smartlink, Enabled = true });
-						Gear ammo = new Gear(character) { Name = "Ammo: Deathdealer", WeaponBonus = ammoBonus };
-						character.Gear.Add(ammo);
-						weapon.AmmoLoaded = ammo.InternalId;
+						weapon.AmmoLoaded = ProbeObjects.AddAmmo(character, ammoBonus, "Ammo: Deathdealer").InternalId;
 
 						string pool = weapon.DicePool;
 						string tooltip = weapon.DicePoolTooltip;

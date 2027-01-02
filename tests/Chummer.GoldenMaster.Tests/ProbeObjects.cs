@@ -58,6 +58,13 @@ namespace Chummer.GoldenMaster.Tests
 			return new Weapon(character) { Name = name, Category = category, Avail = "0", RC = "0", AP = "0", Damage = "1P", Ammo = ammo, Mode = mode };
 		}
 
+		internal static Gear AddAmmo(Character character, XmlNode bonus, string name = "Ammo")
+		{
+			Gear ammo = new Gear(character) { Name = name, WeaponBonus = bonus };
+			character.Gear.Add(ammo);
+			return ammo;
+		}
+
 		internal static Vehicle AddPlainVehicle(Character character, string name, params string[] mods)
 		{
 			Vehicle vehicle = new Vehicle(character) { Name = name, Avail = "0", Cost = "0", Accel = "0/0" };
@@ -82,6 +89,11 @@ namespace Chummer.GoldenMaster.Tests
 			XmlDocument document = new XmlDocument();
 			document.LoadXml(text.ToString());
 			return document;
+		}
+
+		internal static XmlNode Printed(Weapon weapon)
+		{
+			return Saved(writer => weapon.Print(writer, "")).DocumentElement;
 		}
 
 		internal static XmlNode Bonus(string content)

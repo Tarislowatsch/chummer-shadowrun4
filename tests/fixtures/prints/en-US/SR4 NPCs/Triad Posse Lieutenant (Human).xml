@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2560,9 +2560,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode>SA</mode>
 				<mode_english>SA</mode_english>
 				<rc>0</rc>
+				<rawrc>0</rawrc>
 				<ammo>8(m)</ammo>
 				<ammo_english>8(m)</ammo_english>
 				<ammooptions>

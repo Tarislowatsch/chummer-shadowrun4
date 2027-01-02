@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="13" decimalseparator="," groupseparator=".">
+<characters lang="en-us" schemaversion="14" decimalseparator="," groupseparator=".">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -2729,9 +2729,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -2803,9 +2805,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>SS</mode>
 				<mode_english>SS</mode_english>
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>2(m)/6(c)</ammo>
 				<ammo_english>2(m)/6(c)</ammo_english>
 				<ammooptions>
@@ -2888,9 +2892,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -2962,9 +2968,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -3036,9 +3044,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -3110,9 +3120,11 @@
 				</damagedata>
 				<ap>-3</ap>
 				<ap_english>-3</ap_english>
+				<rawap>-3</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -3184,9 +3196,11 @@
 				</damagedata>
 				<ap>-half</ap>
 				<ap_english>-half</ap_english>
+				<rawap>-half</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>10</ammo>
 				<ammo_english>10</ammo_english>
 				<ammooptions>
@@ -3264,9 +3278,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -3361,9 +3377,11 @@
 				</damagedata>
 				<ap>-2</ap>
 				<ap_english>-2</ap_english>
+				<rawap>-2</rawap>
 				<mode>FA</mode>
 				<mode_english>FA</mode_english>
 				<rc>6</rc>
+				<rawrc>0</rawrc>
 				<ammo>50(c) or 100(belt)</ammo>
 				<ammo_english>50(c) or 100(belt)</ammo_english>
 				<ammooptions>
@@ -3534,9 +3552,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>SA</mode>
 				<mode_english>SA</mode_english>
 				<rc>2</rc>
+				<rawrc>0</rawrc>
 				<ammo>12(c)</ammo>
 				<ammo_english>12(c)</ammo_english>
 				<ammooptions>
@@ -3679,9 +3699,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>SA</mode>
 				<mode_english>SA</mode_english>
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>6(c)</ammo>
 				<ammo_english>6(c)</ammo_english>
 				<ammooptions>
@@ -3824,9 +3846,11 @@
 				</damagedata>
 				<ap>-5</ap>
 				<ap_english>-5</ap_english>
+				<rawap>-5</rawap>
 				<mode>SS</mode>
 				<mode_english>SS</mode_english>
 				<rc>2</rc>
+				<rawrc>1</rawrc>
 				<ammo>15(c)</ammo>
 				<ammo_english>15(c)</ammo_english>
 				<ammooptions>
@@ -3927,9 +3951,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>SS</mode>
 				<mode_english>SS</mode_english>
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>1(ml)</ammo>
 				<ammo_english>1(ml)</ammo_english>
 				<ammooptions>
@@ -4007,9 +4033,11 @@
 				</damagedata>
 				<ap>-2</ap>
 				<ap_english>-2</ap_english>
+				<rawap>-2</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -4081,9 +4109,11 @@
 				</damagedata>
 				<ap>0/-half</ap>
 				<ap_english>0/-half</ap_english>
+				<rawap>0/-half</rawap>
 				<mode />
 				<mode_english />
 				<rc>1</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
