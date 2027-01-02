@@ -67,6 +67,12 @@ namespace Chummer.GoldenMaster.Tests
 			"Cracking 8 of 7, Electronics 8 of 7",
 			"others of 7",
 			"new skills of 7, mutant 0")]
+		[InlineData("A.I.s", "Predator A.I.", 7,
+			"Computer 7 of 9, Cybercombat 9 of 9, Hacking 7 of 9",
+			"others of 9",
+			"",
+			"others of 9",
+			"new skills of 9, mutant 0")]
 		public void ACritterComesWithItsSkills(string category, string metatype, int force, params string[] expected)
 		{
 			Character character = new Character();
