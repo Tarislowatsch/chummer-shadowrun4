@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using Chummer.Tests.Kernel;
 using Xunit;
 
 namespace Chummer.Tests.Rulebook
@@ -15,29 +14,24 @@ namespace Chummer.Tests.Rulebook
 			bool missing)
 		{
 			Assert.Equal(missing ? new[] { "Bolt" } : new string[0],
-				SpellDescriptors.MissingIn(Spells(category, "<descriptor>" + descriptor + "</descriptor>")));
+				SpellDescriptors.MissingIn(SpellSamples.FileOf(SpellSamples.Spell(
+					"<category>" + category + "</category><descriptor>" + descriptor + "</descriptor>"))));
 		}
 
 		[Fact]
 		public void AnAbsentDescriptorIsMissing()
 		{
-			Assert.Equal(new[] { "Bolt" }, SpellDescriptors.MissingIn(Spells("Detection", "")));
+			Assert.Equal(new[] { "Bolt" }, SpellDescriptors.MissingIn(SpellSamples.FileOf(
+				SpellSamples.Spell("<category>Detection</category>"))));
 		}
 
 		[Fact]
 		public void EverySpellCountsOnItsSide()
 		{
 			Assert.Equal(new[] { "Combat: with", "Health: without" },
-				SpellDescriptors.SidesIn(Xml.Parse("<chummer><spells>"
-					+ "<spell><name>Bolt</name><category>Combat</category><descriptor>Direct</descriptor></spell>"
-					+ "<spell><name>Heal</name><category>Health</category></spell>"
-					+ "</spells></chummer>")).ToArray());
-		}
-
-		private static System.Xml.XmlDocument Spells(string category, string descriptor)
-		{
-			return Xml.Parse("<chummer><spells><spell><name>Bolt</name><category>" + category + "</category>"
-				+ descriptor + "</spell></spells></chummer>");
+				SpellDescriptors.SidesIn(SpellSamples.FileOf(
+					SpellSamples.Spell("<category>Combat</category><descriptor>Direct</descriptor>"),
+					SpellSamples.Spell("<category>Health</category>", "Heal"))).ToArray());
 		}
 	}
 }

@@ -303,6 +303,15 @@
                     <xs:element name="damage" type="xs:string" minOccurs="1" />
                     <xs:element name="duration" type="xs:string" minOccurs="1" />
                     <xs:element name="dv" type="xs:string" minOccurs="1" />
+					<xs:element name="element" minOccurs="0" maxOccurs="unbounded">
+					  <xs:complexType>
+					    <xs:simpleContent>
+						  <xs:extension base="xs:string">
+						    <xs:attribute name="select" type="xs:string" use="optional" />
+						  </xs:extension>
+					    </xs:simpleContent>
+					  </xs:complexType>
+					</xs:element>
                     <xs:element ref="bonus" minOccurs="0" maxOccurs="1" />
 					<xs:element name="source" type="xs:string" minOccurs="1" />
                     <xs:element name="page" type="xs:string" minOccurs="1" />

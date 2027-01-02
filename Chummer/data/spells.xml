@@ -19,6 +19,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>ACID</element>
 			<source>SR4</source>
 			<page>204</page>
 		</spell>
@@ -31,6 +32,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>ELECTRICITY</element>
 			<source>SR4</source>
 			<page>205</page>
 		</spell>
@@ -67,6 +69,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)</dv>
+			<element>ACID</element>
 			<bonus>
 				<selecttext />
 			</bonus>
@@ -139,6 +142,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+4</dv>
+			<element select="text" />
 			<bonus>
 				<selecttext />
 			</bonus>
@@ -154,6 +158,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>FIRE</element>
 			<source>SR4</source>
 			<page>204</page>
 		</spell>
@@ -166,6 +171,8 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>FIRE</element>
+			<element>WATER</element>
 			<source>SM</source>
 			<page>164</page>
 		</spell>
@@ -178,6 +185,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>FIRE</element>
 			<source>SR4</source>
 			<page>204</page>
 		</spell>
@@ -202,6 +210,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>ELECTRICITY</element>
 			<source>SR4</source>
 			<page>205</page>
 		</spell>
@@ -238,6 +247,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+2</dv>
+			<element>ACID</element>
 			<bonus>
 				<selecttext />
 			</bonus>
@@ -253,6 +263,8 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+7</dv>
+			<element>FIRE</element>
+			<element>WATER</element>
 			<source>SM</source>
 			<page>164</page>
 		</spell>
@@ -385,6 +397,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+4</dv>
+			<element>ACID</element>
 			<bonus>
 				<selecttext />
 			</bonus>
@@ -424,6 +437,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>ACID</element>
 			<source>SR4</source>
 			<page>204</page>
 		</spell>
@@ -451,6 +465,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>BLAST</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -463,6 +478,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>BLAST</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -475,6 +491,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>ICE</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -487,6 +504,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>ICE</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -499,6 +517,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>LIGHT</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -511,6 +530,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>LIGHT</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -523,6 +543,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>METAL</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -535,6 +556,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>METAL</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -547,6 +569,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>SAND</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -559,6 +582,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>SAND</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -571,6 +595,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>SMOKE</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -583,6 +608,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>SMOKE</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -595,6 +621,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>SOUND</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -607,6 +634,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>SOUND</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -619,6 +647,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+3</dv>
+			<element>WATER</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -631,6 +660,7 @@
 			<damage>P</damage>
 			<duration>I</duration>
 			<dv>(F/2)+5</dv>
+			<element>WATER</element>
 			<source>SM</source>
 			<page>168</page>
 		</spell>

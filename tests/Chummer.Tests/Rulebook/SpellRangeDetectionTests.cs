@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Chummer.Tests.Kernel;
 using Xunit;
 
 namespace Chummer.Tests.Rulebook
@@ -22,7 +21,7 @@ namespace Chummer.Tests.Rulebook
 		[InlineData("", true)]
 		public void OnlyAKnownFormPasses(string range, bool unknown)
 		{
-			IReadOnlyDictionary<string, string> found = SpellRanges.UnknownIn(new[] { File(Spell(range)) });
+			IReadOnlyDictionary<string, string> found = SpellRanges.UnknownIn(new[] { File(range) });
 
 			Assert.Equal(unknown ? new[] { "test.xml: Bolt" } : new string[0], found.Keys.ToArray());
 		}
@@ -31,13 +30,13 @@ namespace Chummer.Tests.Rulebook
 		public void AnUnknownRangeIsReportedAsWritten()
 		{
 			Assert.Equal("LOS(A)",
-				SpellRanges.UnknownIn(new[] { File(Spell("<range>LOS(A)</range>")) })["test.xml: Bolt"]);
+				SpellRanges.UnknownIn(new[] { File("<range>LOS(A)</range>") })["test.xml: Bolt"]);
 		}
 
 		[Fact]
 		public void ANameTwiceInOneFileReportsBothRanges()
 		{
-			SpellData.SpellFile file = File(Spell("<range>LOS(A)</range>") + Spell("<range>los</range>"));
+			SpellData.SpellFile file = File("<range>LOS(A)</range>", "<range>los</range>");
 
 			Assert.Equal("LOS(A), los", SpellRanges.UnknownIn(new[] { file })["test.xml: Bolt"]);
 		}
@@ -45,18 +44,13 @@ namespace Chummer.Tests.Rulebook
 		[Fact]
 		public void AMissingRangeIsReportedAsNone()
 		{
-			Assert.Equal(new[] { "(none)" }, SpellRanges.RangesIn(File(Spell("")).Document).ToArray());
+			Assert.Equal(new[] { "(none)" }, SpellRanges.RangesIn(File("").Document).ToArray());
 		}
 
-		private static string Spell(string range)
-		{
-			return "<spell><name>Bolt</name>" + range + "</spell>";
-		}
-
-		private static SpellData.SpellFile File(string spells)
+		private static SpellData.SpellFile File(params string[] ranges)
 		{
 			return new SpellData.SpellFile("test.xml",
-				Xml.Parse("<chummer><spells>" + spells + "</spells></chummer>"));
+				SpellSamples.FileOf(ranges.Select(range => SpellSamples.Spell(range)).ToArray()));
 		}
 	}
 }

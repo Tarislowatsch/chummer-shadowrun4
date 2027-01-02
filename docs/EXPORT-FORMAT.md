@@ -329,8 +329,9 @@ character may not have it.
   such as `Detect Enemies, Extended`. Its descriptors have `Extended Area`.
 - **A spell with `extended` = `True`** already has its changes in the print: 2 more in
   `drainoffset` and `dv_english`, and `Extended Area` in the descriptors.
-- **`Elemental`** in the descriptors does not say which element. The print does not
-  have it.
+- **`Elemental`** in the descriptors does not say which element. The data files do, see
+  [Element of a spell](#element-of-a-spell). The print has it only where the user
+  types it, in `extra_english`.
 - **A health spell the user built** in a translated program can have the words
   `Damage Value` in that language, if it was saved by an older version.
 
@@ -396,8 +397,9 @@ of the program that wrote the document:
 ## Fields of the data files for external tools
 
 Chummer decides some things by the name of an entry. The data files have a field
-for each of these rules, so that a tool does not have to know the names. The print
-does not repeat them: find the entry with its `sourceid`.
+for each of these rules, so that a tool does not have to know the names. `element`
+is from the books, Chummer does not use it. The print does not repeat the fields:
+find the entry with its `sourceid`.
 
 | Field | File | Meaning |
 | --- | --- | --- |
@@ -406,11 +408,13 @@ does not repeat them: find the entry with its `sourceid`.
 | `ammotank` | `gear.xml` | one of it fills the weapon, see [Ammunition of a weapon](#ammunition-of-a-weapon) for its `qty` |
 | `ammofor` | `gear.xml` | the weapons this ammunition can be loaded into, see [Ammunition and weapons](#ammunition-and-weapons) |
 | `smartlink` | `weapons.xml` | an `accessory` or `mod` that makes the weapon a smartgun |
+| `element` | `spells.xml` | an element of a combat spell, see [Element of a spell](#element-of-a-spell) |
 
 - **`feed` on `ammocontainer`** is a `feed` of [`ammooption`](#ammunition-of-a-weapon).
   The ammunition inside is offered only to a weapon with that feed. Without the
   attribute it is offered to every weapon the ammunition fits.
-- **The field says what Chummer does**, which can differ from the book.
+- **The field says what Chummer does**, which can differ from the book. `element`
+  says what the book says.
 - **An entry the user built** has no `sourceid` and so none of these fields.
 - **Custom content** of the user can lack the fields.
 
@@ -440,6 +444,26 @@ does not repeat them: find the entry with its `sourceid`.
   ammunition that names them in a `category`, not one the user picked.
 - **Gear in the category `Ammunition` without `ammofor`** is not offered for any
   weapon when reloading.
+
+### Element of a spell
+
+Every spell in `spells.xml` with the descriptor `Elemental` has at least one
+`element`, in one of two forms:
+
+```xml
+<element>FIRE</element>
+<element select="text" />
+```
+
+- **The codes** are `ACID`, `BLAST`, `ELECTRICITY`, `FIRE`, `ICE`, `LIGHT`, `METAL`,
+  `SAND`, `SMOKE`, `SOUND` and `WATER`. Ignore others, they can be added later.
+- **A spell can have two elements.** `Firewater` and `Napalm` have one `element` for
+  `FIRE` and one for `WATER`. Their order has no meaning.
+- **`select="text"`**: the user types the element when learning the spell, as for
+  `[Element] Grenade`. It is the `extra_english` of the `spell` in the print, as
+  free text without a code.
+- **Spells without the descriptor** have no `element`, even if the user types one,
+  as for `[Elemental] Wall`.
 
 ### Armor worn together
 
