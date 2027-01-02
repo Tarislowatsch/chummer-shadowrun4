@@ -1,4 +1,7 @@
 Unreleased
+- the Squad Manager export now has the skill groups; the skills of a group were missing
+- the Squad Manager export now has the ammunition loaded in a weapon, and its rounds count for the amount; both were missing
+- the Squad Manager export now gives a contact group its modified Connection; the Connection was a text such as 3 (2)
 - Essence above the start value, as from a custom improvement, no longer raises Magic or Resonance; the character could not be opened in creation
 - changing to the same metatype, or to another one with the same metavariant such as from one human shapeshifter to another, keeps the bonuses, Magic and critter powers of the new one; they were lost
 - changing the metatype removes the critter powers of the old one; a shapeshifter had those of both
