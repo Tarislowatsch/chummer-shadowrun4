@@ -317,7 +317,7 @@ The user can switch each of them off.
 - **`dvbonus` and `apbonus`** in `weaponmod` are added to the damage and the armor
   penetration of the weapon, `0` for none. They do not count in these cases:
   - `dvbonus`: the loaded ammunition has a `damagereplace`, or `rawdamage` is a text such
-    as `Grenade`.
+    as `Grenade` or has a radius, such as `6S (10m Radius)`.
   - `apbonus`: see [Armor penetration and recoil of a weapon](#armor-penetration-and-recoil-of-a-weapon).
 - **`rcgroup`** is the recoil group of the part, `1` to `5`, or `0` for none. With the
   option for restricted recoil:

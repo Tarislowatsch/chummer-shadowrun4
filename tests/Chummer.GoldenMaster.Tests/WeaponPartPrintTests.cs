@@ -119,9 +119,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void AModAndAnAccessoryShareARecoilGroup()
 		{
 			Weapon weapon = Gun();
-			WeaponMod stock = new WeaponMod(new Character()) { Parent = weapon };
-			stock.Create(ProbeObjects.Data("weapons.xml", "/chummer/mods/mod", "Folding Stock"));
-			weapon.WeaponMods.Add(stock);
+			ProbeObjects.AddMod(weapon, "Folding Stock");
 			AddAccessory(weapon, ProbeObjects.Data("weapons.xml", "/chummer/accessories/accessory", "Shock Pad"));
 
 			Assert.Equal("2 2 1", Values(ProbeObjects.Printed(weapon), "mods/weaponmod/rcgroup", "accessories/accessory/rcgroup", "rc"));
@@ -134,6 +132,7 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("5P", "<damagereplace>6S(e)</damagereplace><apreplace>-half</apreplace>", true, "6S(e) -half")]
 		[InlineData("5P", "<damagereplace>6S(e)</damagereplace><apreplace>-half</apreplace>", false, "6S(e) -half")]
 		[InlineData("Grenade", "<damage>1</damage>", true, "Grenade -1")]
+		[InlineData("6S (10m Radius)", "<damage>1</damage>", true, "6S (10m Radius) -1")]
 		public void AmmunitionThatReplacesDropsTheBonusesOfAMod(string damage, string bonus, bool installed, string values)
 		{
 			Character character = new Character();

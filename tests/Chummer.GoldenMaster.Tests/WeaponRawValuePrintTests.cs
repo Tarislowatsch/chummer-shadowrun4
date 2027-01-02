@@ -32,9 +32,7 @@ namespace Chummer.GoldenMaster.Tests
 			Character character = new Character();
 			Weapon weapon = Probe(character, "-4", bonus, ammo);
 			weapon.Damage = damage;
-			WeaponMod chambering = new WeaponMod(character) { Parent = weapon };
-			chambering.Create(ProbeObjects.Data("weapons.xml", "/chummer/mods/mod", "High-Power Chambering"));
-			weapon.WeaponMods.Add(chambering);
+			ProbeObjects.AddMod(weapon, "High-Power Chambering");
 
 			Assert.Equal(ap, ProbeObjects.Printed(weapon)["ap_english"].InnerText);
 		}
