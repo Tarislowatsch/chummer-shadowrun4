@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<printschema version="14">
+<printschema version="15">
 	<element kind="#document/characters">
 		<field name="character" />
 		<field name="datastate" optional="True" />
@@ -22,6 +22,7 @@
 		<field name="page_english" />
 		<field name="parentguid" />
 		<field name="rc" />
+		<field name="rcgroup" />
 		<field name="source" />
 		<field name="source_english" />
 		<field name="sourceid" />
@@ -778,9 +779,11 @@
 		<field name="weapons" />
 	</element>
 	<element kind="mods/weaponmod">
+		<field name="apbonus" />
 		<field name="avail" />
 		<field name="avail_english" />
 		<field name="cost" />
+		<field name="dvbonus" />
 		<field name="guid" />
 		<field name="included" />
 		<field name="installed" />
@@ -793,6 +796,7 @@
 		<field name="parentguid" />
 		<field name="rating" />
 		<field name="rc" />
+		<field name="rcgroup" />
 		<field name="slots" />
 		<field name="source" />
 		<field name="source_english" />

@@ -1,5 +1,4 @@
-﻿using System.IO;
-using System.Linq;
+﻿using System.Linq;
 using System.Xml;
 using Xunit;
 
@@ -22,7 +21,7 @@ namespace Chummer.GoldenMaster.Tests
 			Weapon weapon = Gun();
 			weapon.WeaponMods.Add(Mod(weapon, installed));
 
-			XmlNode print = Print(weapon);
+			XmlNode print = ProbeObjects.Printed(weapon);
 
 			Assert.Equal(installed.ToString(), print.SelectSingleNode("mods/weaponmod/installed").InnerText);
 			Assert.Equal(values, Values(print, Switched));
@@ -35,11 +34,11 @@ namespace Chummer.GoldenMaster.Tests
 		public void SomeValuesCountAModThatIsSwitchedOff(bool installed)
 		{
 			Weapon weapon = Gun();
-			Assert.Equal("10(c) SA 0-5 100", Values(Print(weapon), Always));
+			Assert.Equal("10(c) SA 0-5 100", Values(ProbeObjects.Printed(weapon), Always));
 
 			weapon.WeaponMods.Add(Mod(weapon, installed));
 
-			Assert.Equal("15(c) SA/BF 0-10 150", Values(Print(weapon), Always));
+			Assert.Equal("15(c) SA/BF 0-10 150", Values(ProbeObjects.Printed(weapon), Always));
 		}
 
 		[Theory]
@@ -48,12 +47,9 @@ namespace Chummer.GoldenMaster.Tests
 		public void TheWeaponLeavesOutAnAccessoryThatIsSwitchedOff(bool installed, string values)
 		{
 			Weapon weapon = Gun();
-			WeaponAccessory accessory = new WeaponAccessory(new Character()) { Parent = weapon };
-			accessory.Create(Data(""), "Barrel");
-			accessory.Installed = installed;
-			weapon.WeaponAccessories.Add(accessory);
+			AddAccessory(weapon, Data("")).Installed = installed;
 
-			XmlNode print = Print(weapon);
+			XmlNode print = ProbeObjects.Printed(weapon);
 
 			Assert.Equal(installed.ToString(), print.SelectSingleNode("accessories/accessory/installed").InnerText);
 			Assert.Equal(values + " 150", Values(print, Switched.Concat(new[] { "cost" }).ToArray()));
@@ -69,7 +65,7 @@ namespace Chummer.GoldenMaster.Tests
 			underbarrel.Installed = installed;
 			weapon.UnderbarrelWeapons.Add(underbarrel);
 
-			XmlNode print = Print(weapon);
+			XmlNode print = ProbeObjects.Printed(weapon);
 
 			Assert.Equal(installed.ToString(), print.SelectSingleNode("underbarrel/weapon/installed").InnerText);
 			Assert.Equal("True", print["installed"].InnerText);
@@ -85,14 +81,44 @@ namespace Chummer.GoldenMaster.Tests
 			mod.IncludedInWeapon = true;
 			weapon.WeaponMods.Add(mod);
 
-			Assert.Equal("7P 1 100", Values(Print(weapon), "damage", "rc", "cost"));
+			Assert.Equal("7P 1 100", Values(ProbeObjects.Printed(weapon), "damage", "rc", "cost"));
 		}
 
-		private static Weapon Gun()
+		[Fact]
+		public void ThePartsPrintTheirBonuses()
+		{
+			Weapon weapon = Gun();
+			weapon.WeaponMods.Add(Mod(weapon, true));
+			AddAccessory(weapon, Data("<rcgroup>2</rcgroup>"));
+
+			XmlNode print = ProbeObjects.Printed(weapon);
+
+			Assert.Equal("3 2 -1", Values(print, "mods/weaponmod/rcgroup", "mods/weaponmod/dvbonus", "mods/weaponmod/apbonus"));
+			Assert.Equal("2", Values(print, "accessories/accessory/rcgroup"));
+		}
+
+		// The contract describes this rule: a tool repeats it when it switches a part.
+		[Theory]
+		[InlineData(true, "Stock", "Shock Pad", "2 2 1")]
+		[InlineData(false, "Stock", "Shock Pad", "2 2 2")]
+		[InlineData(true, "Foregrip", "Sling", "1 1 2")]
+		[InlineData(true, "Gas-Vent 2 System", "Stock", "3 2 3")]
+		public void OnlyTheBestPartOfARecoilGroupCounts(bool restrict, string first, string second, string values)
+		{
+			Weapon weapon = Gun(restrict);
+			foreach (string name in new[] { first, second })
+				AddAccessory(weapon, ProbeObjects.Data("weapons.xml", "/chummer/accessories/accessory", name));
+
+			Assert.Equal(values, Values(ProbeObjects.Printed(weapon),
+				"accessories/accessory[1]/rcgroup", "accessories/accessory[2]/rcgroup", "rc"));
+		}
+
+		private static Weapon Gun(bool restrictRecoil = true)
 		{
 			Character character = new Character();
 			// The shipped settings turn this house rule on: 2 more damage.
 			character.Options.MoreLethalGameplay = false;
+			character.Options.RestrictRecoil = restrictRecoil;
 			return new Weapon(character)
 			{
 				Category = "Light Pistols", WeaponType = "Ranged", Damage = "5P", AP = "-", Mode = "SA", RC = "0", Ammo = "10(c)", Avail = "0", Cost = 100,
@@ -102,9 +128,17 @@ namespace Chummer.GoldenMaster.Tests
 		private static WeaponMod Mod(Weapon weapon, bool installed)
 		{
 			WeaponMod mod = new WeaponMod(new Character()) { Parent = weapon };
-			mod.Create(Data("<dvbonus>2</dvbonus><apbonus>-1</apbonus><ammobonus>50</ammobonus><rangebonus>100</rangebonus><addmode>BF</addmode>"));
+			mod.Create(Data("<dvbonus>2</dvbonus><apbonus>-1</apbonus><ammobonus>50</ammobonus><rangebonus>100</rangebonus><addmode>BF</addmode><rcgroup>3</rcgroup>"));
 			mod.Installed = installed;
 			return mod;
+		}
+
+		private static WeaponAccessory AddAccessory(Weapon weapon, XmlNode data)
+		{
+			WeaponAccessory accessory = new WeaponAccessory(new Character()) { Parent = weapon };
+			accessory.Create(data, "Barrel");
+			weapon.WeaponAccessories.Add(accessory);
+			return accessory;
 		}
 
 		private static XmlNode Data(string fields)
@@ -117,17 +151,6 @@ namespace Chummer.GoldenMaster.Tests
 		private static string Values(XmlNode print, params string[] fields)
 		{
 			return string.Join(" ", fields.Select(field => print.SelectSingleNode(field).InnerText));
-		}
-
-		private static XmlNode Print(Weapon weapon)
-		{
-			using (StringWriter text = new StringWriter())
-			{
-				weapon.Print(new XmlTextWriter(text), "");
-				XmlDocument document = new XmlDocument();
-				document.LoadXml(text.ToString());
-				return document.DocumentElement;
-			}
 		}
 	}
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -3662,6 +3662,9 @@
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
 						<rc>2</rc>
+						<rcgroup>3</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>200</cost>
 						<owncost>200</owncost>
@@ -3683,6 +3686,9 @@
 						<avail>0</avail>
 						<avail_english>0</avail_english>
 						<rc>1</rc>
+						<rcgroup>1</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>10</cost>
 						<owncost>10</owncost>
@@ -3704,6 +3710,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>8000</cost>
 						<owncost>8000</owncost>
@@ -3807,6 +3816,7 @@
 						<name_english>Stock</name_english>
 						<mount />
 						<rc>(1)</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -3832,6 +3842,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>650</cost>
 						<owncost>650</owncost>

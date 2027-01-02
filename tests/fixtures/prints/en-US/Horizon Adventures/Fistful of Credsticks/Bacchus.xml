@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Ork</metatype>
 		<metatype_english>Ork</metatype_english>
@@ -2705,6 +2705,7 @@
 						<name_english>Smartgun System, Internal</name_english>
 						<mount />
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2944,6 +2944,7 @@
 						<name_english>Smartgun System, Internal</name_english>
 						<mount />
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
@@ -2965,6 +2966,7 @@
 						<name_english>Hidden Gun Arm Slide</name_english>
 						<mount />
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>

@@ -201,6 +201,7 @@ namespace Chummer
 			PrintHeader(objWriter, DisplayName, strParentGuid);
 			objWriter.WriteElementString("mount", _strMount);
 			objWriter.WriteElementString("rc", _strRC);
+			objWriter.WriteElementString("rcgroup", _intRCGroup.ToString());
 			objWriter.WriteElementString("conceal", _intConceal.ToString());
 			objWriter.WriteTranslated("avail", TotalAvail, _strAvail);
 			objWriter.WriteElementString("cost", TotalCost.ToString());

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3271,6 +3271,7 @@
 						<name_english>Shock Pad</name_english>
 						<mount />
 						<rc>1</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>2</avail>
 						<avail_english>2</avail_english>
@@ -3296,6 +3297,9 @@
 						<avail>4</avail>
 						<avail_english>4</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>200</cost>
 						<owncost>200</owncost>
@@ -3317,6 +3321,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>1000</cost>
 						<owncost>1000</owncost>
@@ -3504,6 +3511,7 @@
 						<name_english>Airburst Link</name_english>
 						<mount />
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
@@ -3525,6 +3533,7 @@
 						<name_english>Stock</name_english>
 						<mount />
 						<rc>(1)</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -3546,6 +3555,7 @@
 						<name_english>Shock Pad</name_english>
 						<mount />
 						<rc>1</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>2</avail>
 						<avail_english>2</avail_english>
@@ -3571,6 +3581,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>4000</cost>
 						<owncost>4000</owncost>
@@ -3676,6 +3689,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>350</cost>
 						<owncost>350</owncost>
