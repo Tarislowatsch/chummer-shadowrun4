@@ -1066,6 +1066,9 @@
 			<damage>0</damage>
 			<duration>S</duration>
 			<dv>(F/2)-1</dv>
+			<vision type="effect">
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>SM</source>
 			<page>168</page>
 		</spell>
@@ -1180,6 +1183,9 @@
 			<damage>0</damage>
 			<duration>S</duration>
 			<dv>(F/2)-1</dv>
+			<vision type="effect">
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>SM</source>
 			<page>168</page>
 		</spell>

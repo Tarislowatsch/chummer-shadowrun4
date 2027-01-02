@@ -105,16 +105,10 @@ namespace Chummer.Tests.Consumption.Fields
 			return entry["name"]?.InnerText ?? "";
 		}
 
-		// - every entry of every collection: a field on the wrong kind of entry counts too
-		public static IEnumerable<XmlElement> EntriesIn(XmlDocument document)
-		{
-			return document.SelectNodes("/chummer/*/*[name]").Cast<XmlElement>();
-		}
-
 		// - a field written twice or with another content differs from the expected text
 		public static IEnumerable<string> MismatchesIn(Rule rule, string label, XmlDocument document)
 		{
-			return EntriesIn(document)
+			return Xml.EntriesIn(document)
 				.Select(entry => (Entry: entry, Expected: rule.Expected(entry) ?? "nothing",
 					Actual: FieldOf(rule, entry) ?? "nothing"))
 				.Where(found => found.Expected != found.Actual)

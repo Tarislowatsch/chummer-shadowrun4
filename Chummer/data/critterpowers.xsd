@@ -304,6 +304,11 @@
                     <xs:element name="range" type="xs:string" minOccurs="1" maxOccurs="1" />
                     <xs:element name="duration" type="xs:string" minOccurs="1" maxOccurs="1" />
 					<xs:element name="bonus" minOccurs="0" maxOccurs="1" />
+					<xs:element name="vision" minOccurs="0" maxOccurs="1">
+					  <xs:complexType>
+						<xs:attribute name="select" type="xs:string" use="required" />
+					  </xs:complexType>
+					</xs:element>
                     <xs:element name="source" type="xs:string" minOccurs="1" maxOccurs="1" />
                     <xs:element name="page" type="xs:string" minOccurs="1" maxOccurs="1" />
                   </xs:sequence>

@@ -2739,6 +2739,9 @@
 			<armorcapacity>[1]</armorcapacity>
 			<avail>+2</avail>
 			<cost>50</cost>
+			<vision>
+				<mode>FLARECOMP</mode>
+			</vision>
 			<source>SR4</source>
 			<page>333</page>
 		</gear>
@@ -2761,6 +2764,9 @@
 			<armorcapacity>[1]</armorcapacity>
 			<avail>+4</avail>
 			<cost>100</cost>
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>SR4</source>
 			<page>333</page>
 		</gear>
@@ -2786,6 +2792,9 @@
 			<armorcapacity>[1]</armorcapacity>
 			<avail>+6</avail>
 			<cost>100</cost>
+			<vision>
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>SR4</source>
 			<page>333</page>
 		</gear>
@@ -2797,6 +2806,9 @@
 			<armorcapacity>[2]</armorcapacity>
 			<avail>+8</avail>
 			<cost>1000</cost>
+			<vision>
+				<mode>ULTRASOUND</mode>
+			</vision>
 			<source>SR4</source>
 			<page>333</page>
 		</gear>
@@ -15109,6 +15121,9 @@
 			<armorcapacity>[1]</armorcapacity>
 			<avail>+4</avail>
 			<cost>200</cost>
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>2050</source>
 			<page>178</page>
 		</gear>
@@ -15120,6 +15135,9 @@
 			<armorcapacity>[1]</armorcapacity>
 			<avail>+4</avail>
 			<cost>250</cost>
+			<vision>
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>2050</source>
 			<page>178</page>
 		</gear>
@@ -15152,6 +15170,9 @@
 			<armorcapacity>[1]</armorcapacity>
 			<avail>+6</avail>
 			<cost>500</cost>
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>2050</source>
 			<page>178</page>
 		</gear>
@@ -15163,6 +15184,9 @@
 			<armorcapacity>[1]</armorcapacity>
 			<avail>+6</avail>
 			<cost>700</cost>
+			<vision>
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>2050</source>
 			<page>178</page>
 		</gear>

@@ -394,6 +394,7 @@
 			<bonus>
 				<selecttext />
 			</bonus>
+			<vision select="text" />
 			<source>SR4</source>
 			<page>196</page>
 		</power>

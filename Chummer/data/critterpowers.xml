@@ -195,6 +195,7 @@
 			<bonus>
 				<selecttext />
 			</bonus>
+			<vision select="text" />
 			<source>RW</source>
 			<page>204</page>
 		</power>
