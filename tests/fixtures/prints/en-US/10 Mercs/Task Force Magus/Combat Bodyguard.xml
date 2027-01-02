@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Troll</metatype>
 		<metatype_english>Troll</metatype_english>
@@ -3223,6 +3223,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>5500</cost>
 						<owncost>5500</owncost>
@@ -3328,6 +3331,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>1000</cost>
 						<owncost>1000</owncost>

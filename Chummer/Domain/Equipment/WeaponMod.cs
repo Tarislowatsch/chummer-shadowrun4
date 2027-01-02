@@ -198,6 +198,9 @@ namespace Chummer
 			objWriter.WriteElementString("slots", _intSlots.ToString());
 			objWriter.WriteTranslated("avail", TotalAvail, _strAvail);
 			objWriter.WriteElementString("rc", _strRC);
+			objWriter.WriteElementString("rcgroup", _intRCGroup.ToString());
+			objWriter.WriteElementString("dvbonus", _intDVBonus.ToString());
+			objWriter.WriteElementString("apbonus", _intAPBonus.ToString());
 			objWriter.WriteElementString("rating", _intRating.ToString());
 			objWriter.WriteElementString("cost", TotalCost.ToString());
 			objWriter.WriteElementString("owncost", OwnCost.ToString());

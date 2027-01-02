@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3655,6 +3655,7 @@
 						<name_english>Tripod</name_english>
 						<mount>Under</mount>
 						<rc>(6)</rc>
+						<rcgroup>1</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -3680,6 +3681,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>4500</cost>
 						<owncost>4500</owncost>
@@ -3785,6 +3789,9 @@
 						<avail>0</avail>
 						<avail_english>0</avail_english>
 						<rc>1</rc>
+						<rcgroup>1</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>50</cost>
 						<owncost>50</owncost>
@@ -3806,6 +3813,9 @@
 						<avail>4</avail>
 						<avail_english>4</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>200</cost>
 						<owncost>200</owncost>
@@ -3827,6 +3837,9 @@
 						<avail>0</avail>
 						<avail_english>0</avail_english>
 						<rc>1</rc>
+						<rcgroup>1</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>10</cost>
 						<owncost>10</owncost>
@@ -3848,6 +3861,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>500</cost>
 						<owncost>500</owncost>
@@ -3953,6 +3969,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>350</cost>
 						<owncost>350</owncost>

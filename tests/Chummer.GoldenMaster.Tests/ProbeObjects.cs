@@ -65,6 +65,13 @@ namespace Chummer.GoldenMaster.Tests
 			return ammo;
 		}
 
+		internal static void AddMod(Weapon weapon, string name)
+		{
+			WeaponMod mod = new WeaponMod(new Character()) { Parent = weapon };
+			mod.Create(Data("weapons.xml", "/chummer/mods/mod", name));
+			weapon.WeaponMods.Add(mod);
+		}
+
 		internal static Vehicle AddPlainVehicle(Character character, string name, params string[] mods)
 		{
 			Vehicle vehicle = new Vehicle(character) { Name = name, Avail = "0", Cost = "0", Accel = "0/0" };

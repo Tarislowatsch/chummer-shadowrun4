@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3414,6 +3414,9 @@
 						<avail>0</avail>
 						<avail_english>0</avail_english>
 						<rc>1</rc>
+						<rcgroup>1</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>50</cost>
 						<owncost>50</owncost>
@@ -3435,6 +3438,9 @@
 						<avail>0</avail>
 						<avail_english>0</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -3456,6 +3462,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>1400</cost>
 						<owncost>1400</owncost>
@@ -3561,6 +3570,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>800</cost>
 						<owncost>800</owncost>

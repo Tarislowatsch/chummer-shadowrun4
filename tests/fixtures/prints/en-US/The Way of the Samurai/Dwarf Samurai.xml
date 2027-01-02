@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2870,6 +2870,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -2975,6 +2978,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -3080,6 +3086,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -3179,6 +3188,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -3282,6 +3294,7 @@
 						<name_english>Smartgun System, External</name_english>
 						<mount>Top/Under</mount>
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
@@ -3307,6 +3320,9 @@
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
 						<rc>2</rc>
+						<rcgroup>3</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>200</cost>
 						<owncost>200</owncost>
@@ -3328,6 +3344,9 @@
 						<avail>12F</avail>
 						<avail_english>12F</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>600</cost>
 						<owncost>600</owncost>
@@ -3431,6 +3450,7 @@
 						<name_english>Stock</name_english>
 						<mount />
 						<rc>(1)</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -3452,6 +3472,7 @@
 						<name_english>Smartgun System, External</name_english>
 						<mount>Top/Under</mount>
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
@@ -3477,6 +3498,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -3498,6 +3522,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc>3</rc>
+						<rcgroup>3</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>400</cost>
 						<owncost>400</owncost>
@@ -3519,6 +3546,9 @@
 						<avail>12F</avail>
 						<avail_english>12F</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>600</cost>
 						<owncost>600</owncost>
@@ -3540,6 +3570,9 @@
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>500</cost>
 						<owncost>500</owncost>
@@ -3643,6 +3676,7 @@
 						<name_english>Smartgun System, External</name_english>
 						<mount>Top/Under</mount>
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
@@ -3664,6 +3698,7 @@
 						<name_english>Shock Pad</name_english>
 						<mount />
 						<rc>1</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>2</avail>
 						<avail_english>2</avail_english>
@@ -3689,6 +3724,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -3710,6 +3748,9 @@
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
 						<rc>2</rc>
+						<rcgroup>3</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>200</cost>
 						<owncost>200</owncost>
@@ -3731,6 +3772,9 @@
 						<avail>0</avail>
 						<avail_english>0</avail_english>
 						<rc>1</rc>
+						<rcgroup>1</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>50</cost>
 						<owncost>50</owncost>
@@ -3752,6 +3796,9 @@
 						<avail>0</avail>
 						<avail_english>0</avail_english>
 						<rc>1</rc>
+						<rcgroup>1</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>10</cost>
 						<owncost>10</owncost>
@@ -3773,6 +3820,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc>1</rc>
+						<rcgroup>4</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -3876,6 +3926,7 @@
 						<name_english>Smartgun System, External</name_english>
 						<mount>Top/Under</mount>
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
@@ -3897,6 +3948,7 @@
 						<name_english>Shock Pad</name_english>
 						<mount />
 						<rc>1</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>2</avail>
 						<avail_english>2</avail_english>
@@ -4007,6 +4059,7 @@
 						<name_english>Smartgun System, External</name_english>
 						<mount>Top/Under</mount>
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
@@ -4028,6 +4081,7 @@
 						<name_english>Shock Pad</name_english>
 						<mount />
 						<rc>1</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>2</avail>
 						<avail_english>2</avail_english>
@@ -4053,6 +4107,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -4074,6 +4131,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc>3</rc>
+						<rcgroup>3</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>400</cost>
 						<owncost>400</owncost>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -3574,6 +3574,7 @@
 						<name_english>Stock</name_english>
 						<mount />
 						<rc>(1)</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -3599,6 +3600,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>650</cost>
 						<owncost>650</owncost>
@@ -3702,6 +3706,7 @@
 						<name_english>Bayonet</name_english>
 						<mount>Barrel</mount>
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>3</avail>
 						<avail_english>3</avail_english>
@@ -3727,6 +3732,9 @@
 						<avail>4</avail>
 						<avail_english>4</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>300</cost>
 						<owncost>300</owncost>
@@ -3748,6 +3756,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>500</cost>
 						<owncost>500</owncost>

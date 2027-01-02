@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2631,6 +2631,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>2400</cost>
 						<owncost>2400</owncost>
@@ -2652,6 +2655,9 @@
 						<avail>12F</avail>
 						<avail_english>12F</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>600</cost>
 						<owncost>600</owncost>
@@ -2755,6 +2761,7 @@
 						<name_english>Silencer, HK Urban Fighter</name_english>
 						<mount />
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>8F</avail>
 						<avail_english>8F</avail_english>
@@ -2780,6 +2787,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>1400</cost>
 						<owncost>1400</owncost>

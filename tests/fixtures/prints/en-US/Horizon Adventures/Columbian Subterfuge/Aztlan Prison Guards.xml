@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="15" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2748,6 +2748,7 @@
 						<name_english>Stock</name_english>
 						<mount />
 						<rc>(1)</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2773,6 +2774,9 @@
 						<avail>4R</avail>
 						<avail_english>4R</avail_english>
 						<rc>2</rc>
+						<rcgroup>3</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>200</cost>
 						<owncost>200</owncost>
@@ -2794,6 +2798,9 @@
 						<avail>2</avail>
 						<avail_english>2</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>100</cost>
 						<owncost>100</owncost>
@@ -2902,6 +2909,7 @@
 						<name_english>Hip Pad Bracing System</name_english>
 						<mount />
 						<rc>(1)</rc>
+						<rcgroup>2</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2923,6 +2931,7 @@
 						<name_english>Tripod</name_english>
 						<mount>Under</mount>
 						<rc>(6)</rc>
+						<rcgroup>1</rcgroup>
 						<conceal>0</conceal>
 						<avail>4</avail>
 						<avail_english>4</avail_english>
@@ -2944,6 +2953,7 @@
 						<name_english>Smartgun System, Internal</name_english>
 						<mount />
 						<rc />
+						<rcgroup>0</rcgroup>
 						<conceal>0</conceal>
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
@@ -2969,6 +2979,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc>3</rc>
+						<rcgroup>3</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>400</cost>
 						<owncost>400</owncost>
@@ -2990,6 +3003,9 @@
 						<avail>10R</avail>
 						<avail_english>10R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>6500</cost>
 						<owncost>6500</owncost>
@@ -3095,6 +3111,9 @@
 						<avail>6R</avail>
 						<avail_english>6R</avail_english>
 						<rc />
+						<rcgroup>0</rcgroup>
+						<dvbonus>0</dvbonus>
+						<apbonus>0</apbonus>
 						<rating>0</rating>
 						<cost>800</cost>
 						<owncost>800</owncost>
