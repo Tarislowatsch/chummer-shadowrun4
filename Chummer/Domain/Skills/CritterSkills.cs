@@ -46,7 +46,7 @@ namespace Chummer
 					if (objSkill == null)
 						continue;
 				}
-				Rate(objSkill, objXmlSkill, Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, intForce, 0)));
+				Rate(objSkill, objXmlSkill, RatingFor(objXmlSkill.Attributes["rating"].InnerText, intForce));
 			}
 		}
 
@@ -57,7 +57,7 @@ namespace Chummer
 				SkillGroup objGroup = objCharacter.SkillGroups.FirstOrDefault(objListed => objListed.Name == objXmlSkill.InnerText);
 				if (objGroup == null)
 					continue;
-				objGroup.RatingMaximum = Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, intForce, 0));
+				objGroup.RatingMaximum = RatingFor(objXmlSkill.Attributes["rating"].InnerText, intForce);
 				objGroup.Rating = objGroup.RatingMaximum;
 			}
 		}

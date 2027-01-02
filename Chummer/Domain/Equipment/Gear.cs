@@ -286,7 +286,7 @@ namespace Chummer
 			{
 				int intRating = 0;
 				if (objXmlGear.Attributes["rating"] != null)
-					intRating = Convert.ToInt32(ExpressionToString(objXmlGear.Attributes["rating"].InnerText, intForce, 0));
+					intRating = RatingFor(objXmlGear.Attributes["rating"].InnerText, intForce);
 				Gear objGear = new Gear(objCharacter);
 				objGear.Create(CatalogLookup.Find("gear.xml", "gears/gear", objXmlGear.InnerText), objCharacter, intRating, new List<Weapon>(),
 					objXmlGear.Attributes["select"]?.InnerText ?? "");

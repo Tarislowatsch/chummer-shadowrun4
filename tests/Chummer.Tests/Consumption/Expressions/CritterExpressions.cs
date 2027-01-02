@@ -33,16 +33,17 @@ namespace Chummer.Tests.Consumption.Expressions
 		// - 0 is what every caller passes for a critter without Force
 		public const int MaximumForce = 100;
 
-		private static readonly Regex Call = new Regex(@"ExpressionToString\(([^,]+),", RegexOptions.Compiled);
+		private static readonly Regex Call = new Regex(@"\b(?:ExpressionToString|RatingFor)\(([^,]+),", RegexOptions.Compiled);
 
 		// - the first argument as written, whitespace collapsed
+		// - "strIn" is RatingFor handing on its own parameter
 		// - public so the detection tests can drive it with hand-built source
 		public static IEnumerable<string> ArgumentsIn(SourceLines source)
 		{
 			return source.Code
 				.SelectMany(line => Call.Matches(line).Cast<Match>())
 				.Select(match => Regex.Replace(match.Groups[1].Value.Trim(), @"\s+", " "))
-				.Where(argument => !argument.StartsWith("string ", StringComparison.Ordinal));
+				.Where(argument => argument != "strIn" && !argument.StartsWith("string ", StringComparison.Ordinal));
 		}
 
 		public static IReadOnlyList<string> ApplicationArguments()
