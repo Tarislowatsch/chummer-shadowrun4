@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.CritterPowerTests;
 using static Chummer.GoldenMaster.Tests.KarmaPurchaseTests;
 
 namespace Chummer.GoldenMaster.Tests
@@ -74,6 +75,23 @@ namespace Chummer.GoldenMaster.Tests
 			MetatypeForm.ChooseCritter(character, category, metatype, force);
 
 			PinnedLines.AssertEqual(metatype, expected, Describe(character));
+		}
+
+		// - no critter in the data has these, a custom file can
+		// - a name that is no skill must not stop the others
+		[Fact]
+		public void AnUnusualEntryGivesItsSkills()
+		{
+			Character character = Grant("<skills><skill rating=\"2\">No Skill</skill><skill rating=\"7\">Dodge</skill>"
+				+ "<group rating=\"2\">No Group</group><group rating=\"3\">Stealth</group>"
+				+ "<knowledge rating=\"7\" category=\"Street\" spec=\"Harbor\">Smuggling</knowledge></skills>",
+				(added, owner) => CritterSkills.AddGranted(added, owner, 0));
+
+			PinnedLines.AssertEqual("unusual entry", new[]
+			{
+				"Dodge 7 of 7, Smuggling (Harbor) 7 of 7 knowledge Street", "others of 6",
+				"Stealth 3 of 3", "others of 4", "new skills of 0, mutant 0",
+			}, Describe(character));
 		}
 
 		private static IEnumerable<string> Describe(Character character)

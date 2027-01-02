@@ -133,7 +133,7 @@ namespace Chummer.GoldenMaster.Tests
 		private static readonly string[] AttributeNames =
 			{ "BOD", "AGI", "REA", "STR", "CHA", "INT", "LOG", "WIL", "INI", "MAG", "RES", "EDG", "ESS" };
 
-		// - the real form: frmTest kept a copy of MetatypeSelected that has since drifted
+		// - the real form: it fills in the choices the domain gets
 		// - the record's own book: the default list hides most critters from the form
 		// - Force stays at the form's minimum of 1, as in frmTest
 		private static KeyValuePair<string, string>[] SelectMetatype(string file, XmlNode node, Character character,
