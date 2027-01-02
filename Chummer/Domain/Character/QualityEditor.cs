@@ -62,13 +62,28 @@ namespace Chummer
 		public QualityChange AddKit(XmlNode objXmlKit)
 		{
 			QualityChange objChange = new QualityChange();
-			List<XmlNode> lstEntries = objXmlKit.SelectNodes("qualities/positive/quality | qualities/negative/quality").Cast<XmlNode>().ToList();
+			List<XmlNode> lstEntries = ListedEntries(objXmlKit).ToList();
 			// A Kit saved from a character lists what a Quality brought along as well.
 			List<string> lstGranted = lstEntries.SelectMany(objXmlEntry => GrantedEntries(Entry(objXmlEntry.InnerText)))
 				.Select(NameAndExtra).ToList();
 			foreach (XmlNode objXmlEntry in lstEntries.Where(objXmlEntry => !lstGranted.Contains(NameAndExtra(objXmlEntry))
 				&& !HasGranted(objXmlEntry.InnerText, ExtraOf(objXmlEntry))))
 				Add(Create(Entry(objXmlEntry.InnerText), ExtraOf(objXmlEntry)), objChange);
+			return objChange;
+		}
+
+		/// <summary>
+		/// Give the character the Qualities that belong to its Metatype.
+		/// </summary>
+		/// <param name="objXmlOwner">Entry of the Metatype or Metavariant.</param>
+		public QualityChange AddOfMetatype(XmlNode objXmlOwner)
+		{
+			QualityChange objChange = new QualityChange();
+			foreach (XmlNode objXmlEntry in ListedEntries(objXmlOwner))
+			{
+				QualitySource objSource = objXmlEntry.Attributes["removable"] == null ? QualitySource.Metatype : QualitySource.MetatypeRemovable;
+				Add(Create(Entry(objXmlEntry.InnerText), ExtraOf(objXmlEntry), objSource), objChange);
+			}
 			return objChange;
 		}
 
@@ -197,6 +212,12 @@ namespace Chummer
 			return objXmlQuality.SelectNodes("addqualities/addquality").Cast<XmlNode>();
 		}
 
+		// Those of a PACKS Kit, a Metatype or a Metavariant.
+		private static IEnumerable<XmlNode> ListedEntries(XmlNode objXmlOwner)
+		{
+			return objXmlOwner.SelectNodes("qualities/positive/quality | qualities/negative/quality").Cast<XmlNode>();
+		}
+
 		private static bool IsGranted(XmlNode objXmlGranted, Quality objQuality)
 		{
 			return objQuality.Name == objXmlGranted.InnerText && objQuality.Extra == ExtraOf(objXmlGranted);
@@ -217,11 +238,11 @@ namespace Chummer
 			_objImprovementManager.RemoveImprovements(Improvement.ImprovementSource.Quality, objQuality.InternalId);
 		}
 
-		private QualityCandidate Create(XmlNode objXmlQuality, string strExtra = "")
+		private QualityCandidate Create(XmlNode objXmlQuality, string strExtra = "", QualitySource objSource = QualitySource.Selected)
 		{
 			Quality objQuality = new Quality(_objCharacter);
 			List<Weapon> lstWeapons = new List<Weapon>();
-			objQuality.Create(objXmlQuality, _objCharacter, QualitySource.Selected, lstWeapons, strExtra);
+			objQuality.Create(objXmlQuality, _objCharacter, objSource, lstWeapons, strExtra);
 			return new QualityCandidate(objQuality, objXmlQuality, lstWeapons);
 		}
 

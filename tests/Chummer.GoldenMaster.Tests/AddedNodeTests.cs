@@ -755,16 +755,27 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		[Fact]
-		public void TheQualitiesLookAsAfterReopeningOnceTheMetatypeChanged()
+		public void ANewMetatypeLooksAsAfterReopening()
 		{
-			AssertAdded(Creation, new Dictionary<string, string> { { "metatype", "Magician" } }, new Dictionary<string, Action<Form>>
+			string category = null, metatype = null;
+			Action<Form> changeTo(string newCategory, string newMetatype) => form =>
 			{
-				{ "metatype", form =>
-				{
-					FormHost.CharacterOf(form).Qualities[0].Notes = "Noted";
-					((frmCreate)form).ChangeMetatype();
-				} },
-			}, dialog => FormHost.Confirm<frmMetatype>(dialog, () => MetatypeForm.Select(dialog, "Metahuman", "Human", "None")));
+				category = newCategory;
+				metatype = newMetatype;
+				((frmCreate)form).ChangeMetatype();
+			};
+			AssertAdded(Creation, new Dictionary<string, string>
+			{
+				{ "qualities", "Thermographic Vision" },
+				{ "critter powers", "Allergy (Silver, Severe), Dual Natured, Enhanced Senses (Hearing, Low Light Vision, Smell, Taste), "
+					+ "Natural Weapon (Claws/Bite: DV STR/2 + 2, AP 0), Regeneration, Sapience, Shift (Human), Vulnerability (Silver), "
+					+ "Distinctive Style" },
+			}, new Dictionary<string, Action<Form>>
+			{
+				{ "qualities", changeTo("Metahuman", "Dwarf") },
+				{ "critter powers", changeTo("Shapeshifter", "Wolf Shapeshifter") },
+			}, dialog => FormHost.Confirm<frmMetatype>(dialog, () => MetatypeForm.Select(dialog, category, metatype, "None")),
+				"treCritterPowers");
 		}
 
 		// Finishing the creation without a lifestyle.

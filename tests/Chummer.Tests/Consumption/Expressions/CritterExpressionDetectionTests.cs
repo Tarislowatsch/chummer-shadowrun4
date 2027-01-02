@@ -70,7 +70,7 @@ namespace Chummer.Tests.Consumption.Expressions
 		[Fact]
 		public void AnUnknownArgumentMapsToNothing()
 		{
-			Assert.Equal(new[] { "bodmin" }, CritterExpressions.XPathsFor("objXmlMetatype[\"bodmin\"].InnerText"));
+			Assert.Equal(new[] { "gears/gear/@rating" }, CritterExpressions.XPathsFor("objXmlGear.Attributes[\"rating\"].InnerText"));
 			Assert.Empty(CritterExpressions.XPathsFor("objXmlPower.Attributes[\"rating\"].InnerText"));
 		}
 

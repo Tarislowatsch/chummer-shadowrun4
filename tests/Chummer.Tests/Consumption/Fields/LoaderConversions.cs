@@ -113,6 +113,12 @@ namespace Chummer.Tests.Consumption.Fields
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlOwner", new Root(corpus, prefix) } });
 		}
 
+		private static Scope MetatypeOwner(string prefix)
+		{
+			return new Scope("MetatypeEditor", "Assign",
+				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objXmlOwner", new Root(Critters, prefix) } });
+		}
+
 		// - read off the code by hand: the loop guard finds a missing loader only by its loops
 		// - one reading only root fields, like objSelected["bodmin"], stays invisible
 		public static readonly IReadOnlyList<Scope> Scopes = new[]
@@ -120,6 +126,8 @@ namespace Chummer.Tests.Consumption.Fields
 			new Scope("SpiritControl", null, CritterRoots),
 			new Scope("frmMetatype", null, CritterRoots),
 			new Scope("frmTest", null, CritterRoots),
+			MetatypeOwner(""),
+			MetatypeOwner("metavariants/metavariant"),
 			new Scope("frmCareer", "mnuSpecialPossessInanimate_Click",
 				new Dictionary<string, Root>(StringComparer.Ordinal) { { "objSelected", new Root(Vessels, "") } }),
 

@@ -145,11 +145,11 @@ namespace Chummer.GoldenMaster.Tests
 		}
 
 		// A skill control's Load runs only once the user opens its tab.
-		internal static string Tooltip(Control owner, string button)
+		internal static string Tooltip(Control owner, string control)
 		{
 			OpenTab(owner);
 			return FormHost.ControlField<ToolTip>(owner, "tipTooltip")
-				.GetToolTip(FormHost.ControlField<Button>(owner, button));
+				.GetToolTip(FormHost.ControlField<Control>(owner, control));
 		}
 
 		internal static void OpenTab(Control control)

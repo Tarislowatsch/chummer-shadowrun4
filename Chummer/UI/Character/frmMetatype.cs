@@ -63,6 +63,16 @@ namespace Chummer
 				_strXmlFile = value;
 			}
 		}
+
+		/// <summary>
+		/// Whether the character has a Metatype that the new one replaces.
+		/// </summary>
+		public bool ReplacesMetatype { get; set; }
+
+		/// <summary>
+		/// What came and went with the chosen Metatype.
+		/// </summary>
+		public QualityChange Change { get; private set; }
 		#endregion
 
 		#region Form Events
@@ -415,254 +425,17 @@ namespace Chummer
         {
             if (lstMetatypes.Text != "")
             {
-				ImprovementManager objImprovementManager = new ImprovementManager(_objCharacter);
-                XmlDocument objXmlDocument = XmlManager.Instance.Load(_strXmlFile);
-
-                XmlNode objXmlMetatype = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + lstMetatypes.SelectedValue + "\"]");
-
-				int intForce = 0;
-				if (nudForce.Visible)
-					intForce = Convert.ToInt32(nudForce.Value);
-
-                // Set Metatype information.
-				if (_strXmlFile != "critters.xml" || lstMetatypes.SelectedValue.ToString() == "Ally Spirit")
+				MetatypeChoice objChoice = new MetatypeChoice(_strXmlFile, lstMetatypes.SelectedValue.ToString())
 				{
-					_objCharacter.BOD.AssignLimits(ExpressionToString(objXmlMetatype["bodmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["bodmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["bodaug"].InnerText, intForce, 0));
-					_objCharacter.AGI.AssignLimits(ExpressionToString(objXmlMetatype["agimin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["agimax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["agiaug"].InnerText, intForce, 0));
-					_objCharacter.REA.AssignLimits(ExpressionToString(objXmlMetatype["reamin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["reamax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["reaaug"].InnerText, intForce, 0));
-					_objCharacter.STR.AssignLimits(ExpressionToString(objXmlMetatype["strmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["strmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["straug"].InnerText, intForce, 0));
-					_objCharacter.CHA.AssignLimits(ExpressionToString(objXmlMetatype["chamin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["chamax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["chaaug"].InnerText, intForce, 0));
-					_objCharacter.INT.AssignLimits(ExpressionToString(objXmlMetatype["intmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["intmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["intaug"].InnerText, intForce, 0));
-					_objCharacter.LOG.AssignLimits(ExpressionToString(objXmlMetatype["logmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["logmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["logaug"].InnerText, intForce, 0));
-					_objCharacter.WIL.AssignLimits(ExpressionToString(objXmlMetatype["wilmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["wilmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["wilaug"].InnerText, intForce, 0));
-					_objCharacter.INI.AssignLimits(ExpressionToString(objXmlMetatype["inimin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["inimax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["iniaug"].InnerText, intForce, 0));
-					_objCharacter.MAG.AssignLimits(ExpressionToString(objXmlMetatype["magmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["magmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["magaug"].InnerText, intForce, 0));
-					_objCharacter.RES.AssignLimits(ExpressionToString(objXmlMetatype["resmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["resmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["resaug"].InnerText, intForce, 0));
-					_objCharacter.EDG.AssignLimits(ExpressionToString(objXmlMetatype["edgmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["edgmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["edgaug"].InnerText, intForce, 0));
-					_objCharacter.ESS.AssignLimits(ExpressionToString(objXmlMetatype["essmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["essmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["essaug"].InnerText, intForce, 0));
-				}
-				else
-				{
-					int intMinModifier = -3;
-					if (cboCategory.SelectedValue.ToString() == "Mutant Critters")
-						intMinModifier = 0;
-					_objCharacter.BOD.AssignLimits(ExpressionToString(objXmlMetatype["bodmin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["bodmin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["bodmin"].InnerText, intForce, 3));
-					_objCharacter.AGI.AssignLimits(ExpressionToString(objXmlMetatype["agimin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["agimin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["agimin"].InnerText, intForce, 3));
-					_objCharacter.REA.AssignLimits(ExpressionToString(objXmlMetatype["reamin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["reamin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["reamin"].InnerText, intForce, 3));
-					_objCharacter.STR.AssignLimits(ExpressionToString(objXmlMetatype["strmin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["strmin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["strmin"].InnerText, intForce, 3));
-					_objCharacter.CHA.AssignLimits(ExpressionToString(objXmlMetatype["chamin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["chamin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["chamin"].InnerText, intForce, 3));
-					_objCharacter.INT.AssignLimits(ExpressionToString(objXmlMetatype["intmin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["intmin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["intmin"].InnerText, intForce, 3));
-					_objCharacter.LOG.AssignLimits(ExpressionToString(objXmlMetatype["logmin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["logmin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["logmin"].InnerText, intForce, 3));
-					_objCharacter.WIL.AssignLimits(ExpressionToString(objXmlMetatype["wilmin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["wilmin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["wilmin"].InnerText, intForce, 3));
-					_objCharacter.INI.AssignLimits(ExpressionToString(objXmlMetatype["inimin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["inimax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["iniaug"].InnerText, intForce, 0));
-					_objCharacter.MAG.AssignLimits(ExpressionToString(objXmlMetatype["magmin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["magmin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["magmin"].InnerText, intForce, 3));
-					_objCharacter.RES.AssignLimits(ExpressionToString(objXmlMetatype["resmin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["resmin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["resmin"].InnerText, intForce, 3));
-					_objCharacter.EDG.AssignLimits(ExpressionToString(objXmlMetatype["edgmin"].InnerText, intForce, intMinModifier), ExpressionToString(objXmlMetatype["edgmin"].InnerText, intForce, 3), ExpressionToString(objXmlMetatype["edgmin"].InnerText, intForce, 3));
-					_objCharacter.ESS.AssignLimits(ExpressionToString(objXmlMetatype["essmin"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["essmax"].InnerText, intForce, 0), ExpressionToString(objXmlMetatype["essaug"].InnerText, intForce, 0));
-				}
-
-				// If we're working with a Critter, set the Attributes to their default values.
-				if (_strXmlFile == "critters.xml")
-				{
-					_objCharacter.BOD.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["bodmin"].InnerText, intForce, 0));
-					_objCharacter.AGI.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["agimin"].InnerText, intForce, 0));
-					_objCharacter.REA.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["reamin"].InnerText, intForce, 0));
-					_objCharacter.STR.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["strmin"].InnerText, intForce, 0));
-					_objCharacter.CHA.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["chamin"].InnerText, intForce, 0));
-					_objCharacter.INT.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["intmin"].InnerText, intForce, 0));
-					_objCharacter.LOG.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["logmin"].InnerText, intForce, 0));
-					_objCharacter.WIL.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["wilmin"].InnerText, intForce, 0));
-					_objCharacter.MAG.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["magmin"].InnerText, intForce, 0));
-					_objCharacter.RES.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["resmin"].InnerText, intForce, 0));
-					_objCharacter.EDG.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["edgmin"].InnerText, intForce, 0));
-					_objCharacter.ESS.Value = Convert.ToInt32(ExpressionToString(objXmlMetatype["essmax"].InnerText, intForce, 0));
-				}
-
-				// Sprites can never have Physical Attributes or WIL.
-				if (lstMetatypes.SelectedValue.ToString().EndsWith("Sprite"))
-				{
-					_objCharacter.BOD.AssignLimits("0", "0", "0");
-					_objCharacter.AGI.AssignLimits("0", "0", "0");
-					_objCharacter.REA.AssignLimits("0", "0", "0");
-					_objCharacter.STR.AssignLimits("0", "0", "0");
-					_objCharacter.WIL.AssignLimits("0", "0", "0");
-					_objCharacter.INI.MetatypeMinimum = Convert.ToInt32(ExpressionToString(objXmlMetatype["inimax"].InnerText, intForce, 0));
-					_objCharacter.INI.MetatypeMaximum = Convert.ToInt32(ExpressionToString(objXmlMetatype["inimax"].InnerText, intForce, 0));
-				}
-				
-				// If this is a Shapeshifter, a Metavariant must be selected. Default to Human if None is selected.
-				if (cboCategory.SelectedValue.ToString() == "Shapeshifter" && cboMetavariant.SelectedValue.ToString() == "None")
-					cboMetavariant.SelectedValue = "Human";
-
-				_objCharacter.Metatype = lstMetatypes.SelectedValue.ToString();
-				_objCharacter.MetatypeCategory = cboCategory.SelectedValue.ToString();
-				XmlNode objXmlMetavariant = null;
-				if (cboMetavariant.SelectedValue.ToString() == "None")
-				{
-					_objCharacter.Metavariant = "";
-					_objCharacter.MetatypeBP = Convert.ToInt32(objXmlMetatype["bp"].InnerText);
-				}
-				else
-				{
-					objXmlMetavariant = objXmlMetatype.SelectSingleNode("metavariants/metavariant[name = \"" + cboMetavariant.SelectedValue + "\"]");
-					_objCharacter.Metavariant = cboMetavariant.SelectedValue.ToString();
-					_objCharacter.MetatypeBP = Convert.ToInt32(objXmlMetavariant["bp"].InnerText);
-				}
-
-				if (objXmlMetatype["movement"] != null)
-					_objCharacter.Movement = objXmlMetatype["movement"].InnerText;
-				// Load the Qualities file.
-				XmlDocument objXmlQualityDocument = XmlManager.Instance.Load("qualities.xml");
-
-				if (cboMetavariant.SelectedValue.ToString() == "None")
-				{
-					// Determine if the Metatype has any bonuses.
-					if (objXmlMetatype.InnerXml.Contains("bonus"))
-						objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Metatype, lstMetatypes.SelectedValue.ToString(), objXmlMetatype.SelectSingleNode("bonus"), false, 1, lstMetatypes.SelectedValue.ToString());
-
-					// Create the Qualities that come with the Metatype.
-					foreach (XmlNode objXmlQualityItem in objXmlMetatype.SelectNodes("qualities/positive/quality"))
-					{
-						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						List<Weapon> objWeapons = new List<Weapon>();
-						Quality objQuality = new Quality(_objCharacter);
-						string strForceValue = "";
-						if (objXmlQualityItem.Attributes["select"] != null)
-							strForceValue = objXmlQualityItem.Attributes["select"].InnerText;
-						QualitySource objSource = new QualitySource();
-						objSource = QualitySource.Metatype;
-						if (objXmlQualityItem.Attributes["removable"] != null)
-							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
-						objQuality.KeepWithoutChoice();
-						_objCharacter.Qualities.Add(objQuality);
-						
-						// Add any created Weapons to the character.
-						foreach (Weapon objWeapon in objWeapons)
-							_objCharacter.Weapons.Add(objWeapon);
-					}
-					foreach (XmlNode objXmlQualityItem in objXmlMetatype.SelectNodes("qualities/negative/quality"))
-					{
-						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						List<Weapon> objWeapons = new List<Weapon>();
-						Quality objQuality = new Quality(_objCharacter);
-						string strForceValue = "";
-						if (objXmlQualityItem.Attributes["select"] != null)
-							strForceValue = objXmlQualityItem.Attributes["select"].InnerText;
-						QualitySource objSource = new QualitySource();
-						objSource = QualitySource.Metatype;
-						if (objXmlQualityItem.Attributes["removable"] != null)
-							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
-						objQuality.KeepWithoutChoice();
-						_objCharacter.Qualities.Add(objQuality);
-
-						// Add any created Weapons to the character.
-						foreach (Weapon objWeapon in objWeapons)
-							_objCharacter.Weapons.Add(objWeapon);
-					}
-				}
-
-				// If a Metavariant has been selected, locate it in the file.
-				if (objXmlMetavariant != null)
-				{
-					// Determine if the Metavariant has any bonuses.
-					if (objXmlMetavariant.InnerXml.Contains("bonus"))
-						objImprovementManager.CreateImprovements(Improvement.ImprovementSource.Metavariant, cboMetavariant.SelectedValue.ToString(), objXmlMetavariant.SelectSingleNode("bonus"), false, 1, cboMetavariant.SelectedValue.ToString());
-
-					// Create the Qualities that come with the Metatype.
-					foreach (XmlNode objXmlQualityItem in objXmlMetavariant.SelectNodes("qualities/positive/quality"))
-					{
-						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						List<Weapon> objWeapons = new List<Weapon>();
-						Quality objQuality = new Quality(_objCharacter);
-						string strForceValue = "";
-						if (objXmlQualityItem.Attributes["select"] != null)
-							strForceValue = objXmlQualityItem.Attributes["select"].InnerText;
-						QualitySource objSource = new QualitySource();
-						objSource = QualitySource.Metatype;
-						if (objXmlQualityItem.Attributes["removable"] != null)
-							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
-						objQuality.KeepWithoutChoice();
-						_objCharacter.Qualities.Add(objQuality);
-
-						// Add any created Weapons to the character.
-						foreach (Weapon objWeapon in objWeapons)
-							_objCharacter.Weapons.Add(objWeapon);
-					}
-					foreach (XmlNode objXmlQualityItem in objXmlMetavariant.SelectNodes("qualities/negative/quality"))
-					{
-						XmlNode objXmlQuality = objXmlQualityDocument.SelectSingleNode("/chummer/qualities/quality[name = \"" + objXmlQualityItem.InnerText + "\"]");
-						List<Weapon> objWeapons = new List<Weapon>();
-						Quality objQuality = new Quality(_objCharacter);
-						string strForceValue = "";
-						if (objXmlQualityItem.Attributes["select"] != null)
-							strForceValue = objXmlQualityItem.Attributes["select"].InnerText;
-						QualitySource objSource = new QualitySource();
-						objSource = QualitySource.Metatype;
-						if (objXmlQualityItem.Attributes["removable"] != null)
-							objSource = QualitySource.MetatypeRemovable;
-						objQuality.Create(objXmlQuality, _objCharacter, objSource, objWeapons, strForceValue);
-						objQuality.KeepWithoutChoice();
-						_objCharacter.Qualities.Add(objQuality);
-
-						// Add any created Weapons to the character.
-						foreach (Weapon objWeapon in objWeapons)
-							_objCharacter.Weapons.Add(objWeapon);
-					}
-				}
-
-				// Run through the character's Attributes one more time and make sure their value matches their minimum value.
-				if (_strXmlFile == "metatypes.xml")
-				{
-					_objCharacter.BOD.Value = _objCharacter.BOD.TotalMinimum;
-					_objCharacter.AGI.Value = _objCharacter.AGI.TotalMinimum;
-					_objCharacter.REA.Value = _objCharacter.REA.TotalMinimum;
-					_objCharacter.STR.Value = _objCharacter.STR.TotalMinimum;
-					_objCharacter.CHA.Value = _objCharacter.CHA.TotalMinimum;
-					_objCharacter.INT.Value = _objCharacter.INT.TotalMinimum;
-					_objCharacter.LOG.Value = _objCharacter.LOG.TotalMinimum;
-					_objCharacter.WIL.Value = _objCharacter.WIL.TotalMinimum;
-				}
-
-				// Add any Critter Powers the Metatype/Critter should have.
-				XmlNode objXmlCritter = objXmlDocument.SelectSingleNode("/chummer/metatypes/metatype[name = \"" + _objCharacter.Metatype + "\"]");
-
-				List<CritterPower> lstPowers = CritterPower.AddGranted(_objCharacter, objXmlCritter);
-
-				// Add any Critter Powers the Metavariant should have.
-				if (objXmlMetavariant != null)
-					lstPowers.AddRange(CritterPower.AddGranted(_objCharacter, objXmlMetavariant));
-
-				// If this is a Blood Spirit, add their free Critter Powers.
-				if (chkBloodSpirit.Checked)
-				{
-					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Energy Drain"));
-					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Fear"));
-					lstPowers.Add(CritterPower.Add(_objCharacter, "Natural Weapon", strExtra: "DV " + intForce.ToString() + "P, AP 0"));
-					lstPowers.Add(CritterPower.AddIfMissing(_objCharacter, "Evanescence"));
-				}
-
-				// Remove the Critter's Materialization Power if they have it. Add the Possession or Inhabitation Power if the Possession-based Tradition checkbox is checked.
-				if (chkPossessionBased.Checked)
-				{
-					foreach (CritterPower objCritterPower in _objCharacter.CritterPowers)
-					{
-						if (objCritterPower.Name == "Materialization")
-						{
-							_objCharacter.CritterPowers.Remove(objCritterPower);
-							break;
-						}
-					}
-
-					// Add the selected Power.
-					lstPowers.Add(CritterPower.Add(_objCharacter, cboPossessionMethod.SelectedValue.ToString()));
-				}
-
-				// AddIfMissing returns null for a Power the Critter already has.
-				foreach (CritterPower objPower in lstPowers.Where(objAdded => objAdded != null))
-					objPower.CountTowardsLimit = false;
+					Metavariant = cboMetavariant.SelectedValue.ToString() == "None" ? "" : cboMetavariant.SelectedValue.ToString(),
+					Force = nudForce.Visible ? Convert.ToInt32(nudForce.Value) : 0,
+					BloodSpirit = chkBloodSpirit.Checked,
+					PossessionPower = chkPossessionBased.Checked ? cboPossessionMethod.SelectedValue.ToString() : "",
+				};
+				MetatypeEditor objEditor = new MetatypeEditor(_objCharacter);
+				Change = ReplacesMetatype ? objEditor.Replace(objChoice) : objEditor.Assign(objChoice);
+				int intForce = objChoice.Force;
+				XmlNode objXmlCritter = objChoice.Entry;
 
 				// Set the Skill Ratings for the Critter.
 				foreach (XmlNode objXmlSkill in objXmlCritter.SelectNodes("skills/skill"))
