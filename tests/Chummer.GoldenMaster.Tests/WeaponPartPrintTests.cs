@@ -105,7 +105,9 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData(true, "Gas-Vent 2 System", "Stock", "3 2 3")]
 		public void OnlyTheBestPartOfARecoilGroupCounts(bool restrict, string first, string second, string values)
 		{
-			Weapon weapon = Gun(restrict);
+			Character character = new Character();
+			character.Options.RestrictRecoil = restrict;
+			Weapon weapon = Gun(character);
 			foreach (string name in new[] { first, second })
 				AddAccessory(weapon, ProbeObjects.Data("weapons.xml", "/chummer/accessories/accessory", name));
 
@@ -113,12 +115,45 @@ namespace Chummer.GoldenMaster.Tests
 				"accessories/accessory[1]/rcgroup", "accessories/accessory[2]/rcgroup", "rc"));
 		}
 
-		private static Weapon Gun(bool restrictRecoil = true)
+		[Fact]
+		public void AModAndAnAccessoryShareARecoilGroup()
+		{
+			Weapon weapon = Gun();
+			WeaponMod stock = new WeaponMod(new Character()) { Parent = weapon };
+			stock.Create(ProbeObjects.Data("weapons.xml", "/chummer/mods/mod", "Folding Stock"));
+			weapon.WeaponMods.Add(stock);
+			AddAccessory(weapon, ProbeObjects.Data("weapons.xml", "/chummer/accessories/accessory", "Shock Pad"));
+
+			Assert.Equal("2 2 1", Values(ProbeObjects.Printed(weapon), "mods/weaponmod/rcgroup", "accessories/accessory/rcgroup", "rc"));
+		}
+
+		// The contract names these as the cases in which the bonuses of a mod do not count.
+		[Theory]
+		[InlineData("5P", "<damage>1</damage><ap>-1</ap>", true, "8P -2")]
+		[InlineData("5P", "<damage>1</damage><ap>-1</ap>", false, "6P -1")]
+		[InlineData("5P", "<damagereplace>6S(e)</damagereplace><apreplace>-half</apreplace>", true, "6S(e) -half")]
+		[InlineData("5P", "<damagereplace>6S(e)</damagereplace><apreplace>-half</apreplace>", false, "6S(e) -half")]
+		[InlineData("Grenade", "<damage>1</damage>", true, "Grenade -1")]
+		public void AmmunitionThatReplacesDropsTheBonusesOfAMod(string damage, string bonus, bool installed, string values)
 		{
 			Character character = new Character();
+			Weapon weapon = Gun(character);
+			weapon.Damage = damage;
+			weapon.AmmoLoaded = ProbeObjects.AddAmmo(character, ProbeObjects.Bonus(bonus)).InternalId;
+			weapon.WeaponMods.Add(Mod(weapon, installed));
+
+			Assert.Equal(values, Values(ProbeObjects.Printed(weapon), "damage_english", "ap_english"));
+		}
+
+		private static Weapon Gun()
+		{
+			return Gun(new Character());
+		}
+
+		private static Weapon Gun(Character character)
+		{
 			// The shipped settings turn this house rule on: 2 more damage.
 			character.Options.MoreLethalGameplay = false;
-			character.Options.RestrictRecoil = restrictRecoil;
 			return new Weapon(character)
 			{
 				Category = "Light Pistols", WeaponType = "Ranged", Damage = "5P", AP = "-", Mode = "SA", RC = "0", Ammo = "10(c)", Avail = "0", Cost = 100,

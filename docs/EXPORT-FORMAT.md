@@ -315,15 +315,20 @@ The user can switch each of them off.
   `Additional Clip`.
 - **`installed` of any other weapon** is `True`.
 - **`dvbonus` and `apbonus`** in `weaponmod` are added to the damage and the armor
-  penetration of the weapon, `0` for none.
+  penetration of the weapon, `0` for none. They do not count in these cases:
+  - `dvbonus`: the loaded ammunition has a `damagereplace`, or `rawdamage` is a text such
+    as `Grenade`.
+  - `apbonus`: see [Armor penetration and recoil of a weapon](#armor-penetration-and-recoil-of-a-weapon).
 - **`rcgroup`** is the recoil group of the part, `1` to `5`, or `0` for none. With the
-  option for restricted recoil, which is on by default:
-  - Only the highest `rc` of each group counts.
+  option for restricted recoil:
+  - Only the highest `rc` of each group counts. Accessories and modifications share
+    the groups.
   - A `Foregrip` and a `Sling` together count at least 2 for group 1.
   - Parts with `0` add up. Without the option, all parts do.
 - **Another option adds Strength to `rc`**: 1 from 6, 2 from 10, 3 from 14 and 4 from 18.
   It leaves out a weapon mounted on a vehicle.
-- **The print does not say** which of the two options are on.
+- **The print does not say** which of the two options are on. Both are on in the
+  settings that come with the program.
 - **A part in an old save** can have `rcgroup` `0` although the data files name a group.
   The program then counts it like any part without one.
 
