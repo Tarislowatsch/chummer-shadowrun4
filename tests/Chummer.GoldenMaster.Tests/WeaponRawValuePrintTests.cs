@@ -20,6 +20,26 @@ namespace Chummer.GoldenMaster.Tests
 			Assert.Equal(values, Print(ap, rc, bonus, "rawap", "ap_english", "rawrc", "rc"));
 		}
 
+		// The contract describes these rules: a tool repeats them when it switches the ammunition.
+		[Theory]
+		[InlineData("5P", "Ammo", "<ap>-1</ap>", "-6")]
+		[InlineData("5P", "Ammo", "<apreplace>-half</apreplace>", "-half")]
+		[InlineData("5P(f)", "Ammo", "<damagetype>P(f)</damagetype><ap>5</ap>", "-5")]
+		[InlineData("5P(f)", "Ammo: Flechette", "<ap>-1</ap>", "-10")]
+		public void TheAmmunitionChangesTheArmorPenetration(string damage, string ammo, string bonus, string ap)
+		{
+			Character character = new Character();
+			Weapon weapon = ProbeObjects.PlainWeapon(character, "Probe", "Heavy Pistols");
+			weapon.AP = "-4";
+			weapon.Damage = damage;
+			weapon.AmmoLoaded = ProbeObjects.AddAmmo(character, ProbeObjects.Bonus(bonus), ammo).InternalId;
+			WeaponMod chambering = new WeaponMod(character) { Parent = weapon };
+			chambering.Create(ProbeObjects.Data("weapons.xml", "/chummer/mods/mod", "High-Power Chambering"));
+			weapon.WeaponMods.Add(chambering);
+
+			Assert.Equal(ap, ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement["ap_english"].InnerText);
+		}
+
 		[Fact]
 		public void TheRawArmorPenetrationStaysEnglish()
 		{
@@ -33,16 +53,12 @@ namespace Chummer.GoldenMaster.Tests
 		private static string Print(string ap, string rc, string bonus, params string[] fields)
 		{
 			Character character = new Character();
-			character.Options.RestrictRecoil = false;
-			character.Options.StrengthAffectsRecoil = false;
 			Weapon weapon = ProbeObjects.PlainWeapon(character, "Probe", "Heavy Pistols");
 			weapon.AP = ap;
 			weapon.RC = rc;
 			if (bonus != "")
 			{
-				Gear ammo = new Gear(character) { Name = "Ammo", WeaponBonus = ProbeObjects.Bonus(bonus) };
-				character.Gear.Add(ammo);
-				weapon.AmmoLoaded = ammo.InternalId;
+				weapon.AmmoLoaded = ProbeObjects.AddAmmo(character, ProbeObjects.Bonus(bonus)).InternalId;
 				weapon.WeaponAccessories.Add(new WeaponAccessory(character) { Name = "Vent", Avail = "0", Cost = "0", RC = "2", Parent = weapon });
 			}
 			XmlNode print = ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement;

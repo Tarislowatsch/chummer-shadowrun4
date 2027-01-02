@@ -239,22 +239,31 @@ Strength, modifications and the loaded ammunition. `8P(f) (-1/m)` gives
 ## Armor penetration and recoil of a weapon
 
 `ap` and `rc` in `weapon` are the results. `rawap` and `rawrc` are the values saved
-with the weapon, without the loaded ammunition, accessories, modifications and the
-bonuses of the character.
+with the weapon, before the program adds the loaded ammunition, accessories,
+modifications and the bonuses of the character.
 
 | Element | Meaning |
 | --- | --- |
 | `rawap` | armor penetration as in the data files, such as `-4`, `+5`, `-half`, or `-` for none |
-| `rawrc` | recoil compensation as in the data files, such as `2`, `-1`, or `(2)` for removable parts only |
+| `rawrc` | recoil compensation as saved, such as `2`, `-1`, or `(1)` for removable parts only |
 
 - **Both are texts.** `rawap` can hold two values, such as `-2/-6`, or a word, such as
   `Missile` or `special`. `rawrc` can hold a fixed value and the total with the
-  removable parts, such as `1(2)`. `rc` starts from the number in the parentheses.
+  removable parts, such as `2(3)`. `rc` starts from the number in the parentheses.
+- **`rawrc` of an old save** can differ from the data files, which have no parentheses
+  for a weapon today. It can already hold parts with `included` = `True`: an old
+  `HK 227-X` has `(1)` for its stock. `rc` then counts the stock twice, and `rawrc`
+  keeps it when a tool switches the stock off.
 - **`rawap` is English** in every program language, like `ap_english`.
-- **Ammunition can replace the value** instead of adding to it, see `apreplace` under
-  [The weapon bonus of ammunition](#the-weapon-bonus-of-ammunition).
-- **A `rawap` that is not one number**, such as `-half` or `-2/-6`, is printed as `ap`
-  unchanged: neither ammunition nor modifications count. `-` counts as 0.
+- **Ammunition with `apreplace`** replaces the value, see
+  [The weapon bonus of ammunition](#the-weapon-bonus-of-ammunition). Modifications
+  and the bonuses of the character then do not count either.
+- **A weapon with `(f)` in `rawdamage`** has two rules of its own for `ap`:
+  - Ammunition with `(f)` in its `weaponbonus` does not change it.
+  - Other ammunition with `Flechette` in `name_english` lowers it by 5, whatever its
+    `ap` and `apreplace`.
+- **A `rawap` that is not one number**, such as `-half` or `-2/-6`, is printed as
+  `ap_english` unchanged: neither ammunition nor modifications count. `-` counts as 0.
 
 ## Ammunition of a weapon
 

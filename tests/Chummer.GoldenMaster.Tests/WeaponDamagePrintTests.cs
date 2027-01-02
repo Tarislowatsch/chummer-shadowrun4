@@ -77,8 +77,7 @@ namespace Chummer.GoldenMaster.Tests
 		public void ThePartsIncludeTheLoadedAmmunition(string bonus, string parts)
 		{
 			Character character = new Character();
-			Gear ammo = new Gear(character) { Name = "Ammo", WeaponBonus = ProbeObjects.Bonus(bonus) };
-			character.Gear.Add(ammo);
+			Gear ammo = ProbeObjects.AddAmmo(character, ProbeObjects.Bonus(bonus));
 
 			Assert.Equal(parts, Parts(Print("5P", character, ammo.InternalId)));
 		}
