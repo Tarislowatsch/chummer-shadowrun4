@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Human</metatype>
 		<metatype_english>Human</metatype_english>
@@ -2486,9 +2486,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>0</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
@@ -2560,9 +2562,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode>SA/BF/FA</mode>
 				<mode_english>SA/BF/FA</mode_english>
 				<rc>0</rc>
+				<rawrc>0</rawrc>
 				<ammo>38(c)</ammo>
 				<ammo_english>38(c)</ammo_english>
 				<ammooptions>
@@ -2663,9 +2667,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>SA/BF/FA</mode>
 				<mode_english>SA/BF/FA</mode_english>
 				<rc>0</rc>
+				<rawrc>0</rawrc>
 				<ammo>30(c)</ammo>
 				<ammo_english>30(c)</ammo_english>
 				<ammooptions>
@@ -2743,9 +2749,11 @@
 				</damagedata>
 				<ap>-1</ap>
 				<ap_english>-1</ap_english>
+				<rawap>-1</rawap>
 				<mode />
 				<mode_english />
 				<rc>0</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />

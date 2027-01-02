@@ -19,7 +19,7 @@ The exported file:
 ## The root element
 
 ```xml
-<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
 ```
 
 | Attribute | Meaning |
@@ -235,6 +235,26 @@ Strength, modifications and the loaded ammunition. `8P(f) (-1/m)` gives
   Strength, such as `(min(STR,8)+2)P` of a bow in an old save.
 - **No other element** has a code: the data files name none for a weapon.
 - **Gel rounds** are not marked. Their name is in `currentammo_english`.
+
+## Armor penetration and recoil of a weapon
+
+`ap` and `rc` in `weapon` are the results. `rawap` and `rawrc` are the values saved
+with the weapon, without the loaded ammunition, accessories, modifications and the
+bonuses of the character.
+
+| Element | Meaning |
+| --- | --- |
+| `rawap` | armor penetration as in the data files, such as `-4`, `+5`, `-half`, or `-` for none |
+| `rawrc` | recoil compensation as in the data files, such as `2`, `-1`, or `(2)` for removable parts only |
+
+- **Both are texts.** `rawap` can hold two values, such as `-2/-6`, or a word, such as
+  `Missile` or `special`. `rawrc` can hold a fixed value and the total with the
+  removable parts, such as `1(2)`. `rc` starts from the number in the parentheses.
+- **`rawap` is English** in every program language, like `ap_english`.
+- **Ammunition can replace the value** instead of adding to it, see `apreplace` under
+  [The weapon bonus of ammunition](#the-weapon-bonus-of-ammunition).
+- **A `rawap` that is not one number**, such as `-half` or `-2/-6`, is printed as `ap`
+  unchanged: neither ammunition nor modifications count. `-` counts as 0.
 
 ## Ammunition of a weapon
 
@@ -873,3 +893,4 @@ loaded with this gear, also unchanged.
 | 11 | `foci` in `character`, `levels`, `maxlevel`, `discountadeptway` and `discountgeas` in `power`, `skill` and `useskill` in `weapon` |
 | 12 | `datastate` in `characters` |
 | 13 | `damagedata` in `weapon` |
+| 14 | `rawap` and `rawrc` in `weapon` |

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Dwarf</metatype>
 		<metatype_english>Dwarf</metatype_english>
@@ -2665,9 +2665,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode>SA/BF/FA</mode>
 				<mode_english>SA/BF/FA</mode_english>
 				<rc>6</rc>
+				<rawrc>2(3)</rawrc>
 				<ammo>20(c)</ammo>
 				<ammo_english>20(c)</ammo_english>
 				<ammooptions>
@@ -4259,9 +4261,11 @@
 								</damagedata>
 								<ap>-1</ap>
 								<ap_english>-1</ap_english>
+								<rawap>-1</rawap>
 								<mode>BF/FA</mode>
 								<mode_english>BF/FA</mode_english>
 								<rc>7</rc>
+								<rawrc>5(6)</rawrc>
 								<ammo>50(c) or 100(belt)</ammo>
 								<ammo_english>50(c) or 100(belt)</ammo_english>
 								<ammooptions>
@@ -4393,9 +4397,11 @@
 								</damagedata>
 								<ap>-1</ap>
 								<ap_english>-1</ap_english>
+								<rawap>-1</rawap>
 								<mode>BF/FA</mode>
 								<mode_english>BF/FA</mode_english>
 								<rc>7</rc>
+								<rawrc>5(6)</rawrc>
 								<ammo>50(c) or 100(belt)</ammo>
 								<ammo_english>50(c) or 100(belt)</ammo_english>
 								<ammooptions>
@@ -4592,9 +4598,11 @@
 								</damagedata>
 								<ap>-</ap>
 								<ap_english>-</ap_english>
+								<rawap>-</rawap>
 								<mode>SA/BF/FA</mode>
 								<mode_english>SA/BF/FA</mode_english>
 								<rc>2</rc>
+								<rawrc>(1)</rawrc>
 								<ammo>28(c)</ammo>
 								<ammo_english>28(c)</ammo_english>
 								<ammooptions>
@@ -4828,9 +4836,11 @@
 								</damagedata>
 								<ap>-</ap>
 								<ap_english>-</ap_english>
+								<rawap>-</rawap>
 								<mode>SA/BF/FA</mode>
 								<mode_english>SA/BF/FA</mode_english>
 								<rc>2</rc>
+								<rawrc>(1)</rawrc>
 								<ammo>28(c)</ammo>
 								<ammo_english>28(c)</ammo_english>
 								<ammooptions>

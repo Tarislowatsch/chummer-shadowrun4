@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<characters lang="en-us" schemaversion="13" decimalseparator="." groupseparator=",">
+<characters lang="en-us" schemaversion="14" decimalseparator="." groupseparator=",">
 	<character>
 		<metatype>Great Western Dragon</metatype>
 		<metatype_english>Great Western Dragon</metatype_english>
@@ -4311,9 +4311,11 @@
 				</damagedata>
 				<ap>-</ap>
 				<ap_english>-</ap_english>
+				<rawap>-</rawap>
 				<mode />
 				<mode_english />
 				<rc>4</rc>
+				<rawrc>0</rawrc>
 				<ammo>0</ammo>
 				<ammo_english>0</ammo_english>
 				<ammooptions />
