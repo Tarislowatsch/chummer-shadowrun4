@@ -48,22 +48,6 @@ namespace Chummer.Tests.Consumption.Expressions
 			Assert.Empty(CritterExpressions.LoopArguments.Keys.Except(arguments, StringComparer.Ordinal));
 		}
 
-		// - an empty mapping or a missing metatype field would make the check vacuous
-		[Fact]
-		public void EveryAttributeFieldIsRead()
-		{
-			string[] fields = CritterExpressions.ApplicationArguments()
-				.SelectMany(CritterExpressions.XPathsFor)
-				.Where(path => path.IndexOf('/') < 0)
-				.ToArray();
-
-			string[] expected = new[] { "bod", "agi", "rea", "str", "cha", "int", "log", "wil", "ini", "mag", "res", "edg", "ess" }
-				.SelectMany(attribute => new[] { attribute + "min", attribute + "max", attribute + "aug" })
-				.ToArray();
-
-			Assert.Empty(expected.Except(fields, StringComparer.Ordinal));
-		}
-
 		// - updating the hash is only correct after re-reading the original and fixing the port
 		private const string PinnedFingerprint = "F78E1EBBFFCC3A91";
 

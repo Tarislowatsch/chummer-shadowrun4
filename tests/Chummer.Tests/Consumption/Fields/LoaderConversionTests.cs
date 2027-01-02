@@ -29,6 +29,8 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "CritterPower critters: powers/power/@rating (if present)", 1 },
 				{ "CritterPower qualities: powers/power/@rating (if present)", 1 },
 				{ "CritterPower vessels: powers/power/@rating (if present)", 1 },
+				{ "MetatypeEditor critters: bp", 1 },
+				{ "MetatypeEditor critters: metavariants/metavariant/bp", 1 },
 				{ "SpiritControl critters: skills/knowledge/@rating", 3 },
 				{ "frmCareer vessels: agimin", 1 },
 				{ "frmCareer vessels: bodmin", 1 },
@@ -59,9 +61,7 @@ namespace Chummer.Tests.Consumption.Fields
 				{ "frmCreate kits: vehicles/vehicle/gears/gear/qty (if present)", 1 },
 				{ "frmCreate kits: vehicles/vehicle/gears/gear/rating (if present)", 1 },
 				{ "frmCreate kits: vehicles/vehicle/mods/mod/rating (if present)", 1 },
-				{ "frmMetatype critters: bp", 1 },
 				{ "frmMetatype critters: essmax (digit before D6)", 1 },
-				{ "frmMetatype critters: metavariants/metavariant/bp", 1 },
 				{ "frmMetatype critters: skills/knowledge/@rating", 3 },
 				{ "frmSelectPACKSKit kits: attributes/*", 1 },
 				{ "frmSelectPACKSKit kits: selectmartialart/@rating (if present)", 1 },
@@ -82,14 +82,12 @@ namespace Chummer.Tests.Consumption.Fields
 		private static readonly IReadOnlyDictionary<string, int> PinnedGrantCalls =
 			new Dictionary<string, int>(StringComparer.Ordinal)
 			{
+				{ "MetatypeEditor.AddPowers: CritterPower.AddGranted(_objCharacter, objChoice.Entry)", 1 },
+				{ "MetatypeEditor.AddPowers: CritterPower.AddGranted(_objCharacter, objXmlMetavariant)", 1 },
 				{ "QualityEditor.Add: CritterPower.AddGranted(_objCharacter, objCandidate.Entry)", 1 },
-				{ "SpiritControl.CreateCritter: CritterPower.AddGranted(objCharacter, objXmlCritter)", 1 },
 				{ "SpiritControl.CreateCritter: TechProgram.AddGranted(objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value))", 1 },
 				{ "frmCareer.mnuSpecialPossessInanimate_Click: CritterPower.AddGranted(objMerge, objSelected)", 1 },
-				{ "frmMetatype.cboCategory_SelectedIndexChanged: CritterPower.AddGranted(_objCharacter, objXmlCritter)", 1 },
-				{ "frmMetatype.cboCategory_SelectedIndexChanged: CritterPower.AddGranted(_objCharacter, objXmlMetavariant)", 1 },
 				{ "frmMetatype.cboCategory_SelectedIndexChanged: TechProgram.AddGranted(_objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value))", 1 },
-				{ "frmTest.TestQuality: CritterPower.AddGranted(_objCharacter, objXmlCritter)", 1 },
 				{ "frmTest.TestQuality: TechProgram.AddGranted(_objCharacter, objXmlCritter, intForce)", 1 },
 			};
 
