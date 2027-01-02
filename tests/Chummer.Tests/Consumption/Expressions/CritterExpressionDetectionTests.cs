@@ -60,10 +60,17 @@ namespace Chummer.Tests.Consumption.Expressions
 				"x = ExpressionToString(objXmlMetatype[\"bodmin\"].InnerText, intForce, 0);",
 				"// y = ExpressionToString(objXmlMetatype[\"agimin\"].InnerText, intForce, 0);",
 				"z = Convert.ToInt32(ExpressionToString(objXmlGear.Attributes[\"rating\"].InnerText, f, 0));",
+				"public static int RatingFor(string strIn, int intForce)",
+				"return Convert.ToInt32(ExpressionToString(strIn, intForce, 0));",
+				"r = RatingFor(objXmlSkill.Attributes[\"rating\"].InnerText, intForce);",
 			};
 
 			Assert.Equal(
-				new[] { "objXmlMetatype[\"bodmin\"].InnerText", "objXmlGear.Attributes[\"rating\"].InnerText" },
+				new[]
+				{
+					"objXmlMetatype[\"bodmin\"].InnerText", "objXmlGear.Attributes[\"rating\"].InnerText",
+					"objXmlSkill.Attributes[\"rating\"].InnerText",
+				},
 				CritterExpressions.ArgumentsIn(SourceLines.Of(source)));
 		}
 

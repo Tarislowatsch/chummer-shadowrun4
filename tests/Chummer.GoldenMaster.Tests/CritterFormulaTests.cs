@@ -1,6 +1,6 @@
 ﻿using System.Linq;
-using System.Windows.Forms;
 using Xunit;
+using static Chummer.GoldenMaster.Tests.CritterPowerTests;
 
 namespace Chummer.GoldenMaster.Tests
 {
@@ -31,12 +31,23 @@ namespace Chummer.GoldenMaster.Tests
 			Character character = new Character();
 			ProbeObjects.EnableUnwired(character);
 
-			MetatypeForm.Choose(character, "critters.xml", "A.I.s", "Metasapient A.I.", "None",
-				form => FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = 3);
+			MetatypeForm.ChooseCritter(character, "A.I.s", "Metasapient A.I.", 3);
 
 			Assert.Equal("Analyze 4, Armor 3, Browse 3, Command 3, Edit 3, Exploit 3, Homeground 3, Reality Filter 3, Stealth 3",
 				string.Join(", ", character.Gear.Select(program => program.Name + " " + program.Rating)));
 			Assert.All(character.Gear, program => Assert.Equal(0, program.TotalCost));
+		}
+
+		// No critter in the data has gear without a rating or with a choice.
+		[Fact]
+		public void GrantedGearTakesItsChoiceFromTheEntry()
+		{
+			Character character = Grant("<gears><gear select=\"Weekends\">Custom Autosoft</gear><gear rating=\"F-2\">Medkit</gear></gears>",
+				(added, owner) => Gear.AddGranted(added, owner, 6));
+
+			Assert.Equal(new[] { "Custom Autosoft 0 Weekends", "Medkit 4 " },
+				character.Gear.Select(gear => gear.Name + " " + gear.Rating + " " + gear.Extra));
+			Assert.All(character.Gear, gear => Assert.Equal(0, gear.TotalCost));
 		}
 	}
 }

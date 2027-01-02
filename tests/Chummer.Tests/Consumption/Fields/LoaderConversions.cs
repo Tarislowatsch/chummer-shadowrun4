@@ -123,9 +123,8 @@ namespace Chummer.Tests.Consumption.Fields
 		// - one reading only root fields, like objSelected["bodmin"], stays invisible
 		public static readonly IReadOnlyList<Scope> Scopes = new[]
 		{
-			new Scope("SpiritControl", null, CritterRoots),
+			new Scope("CritterSkills", null, CritterRoots),
 			new Scope("frmMetatype", null, CritterRoots),
-			new Scope("frmTest", null, CritterRoots),
 			MetatypeOwner(""),
 			MetatypeOwner("metavariants/metavariant"),
 			new Scope("frmCareer", "mnuSpecialPossessInanimate_Click",

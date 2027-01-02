@@ -1,4 +1,5 @@
 Unreleased
+- "Remove Character" for a linked spirit or sprite no longer shows an error, and closing the character asks whether to save
 - the Squad Manager export now has the skill groups; the skills of a group were missing
 - the Squad Manager export now has the ammunition loaded in a weapon, and its rounds count for the amount; both were missing
 - the Squad Manager export now gives a contact group its modified Connection; the Connection was a text such as 3 (2)

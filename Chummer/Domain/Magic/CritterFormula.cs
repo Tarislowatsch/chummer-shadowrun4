@@ -44,5 +44,15 @@ namespace Chummer
 			}
 			return intValue.ToString();
 		}
+
+		/// <summary>
+		/// The Rating of something a Critter comes with.
+		/// </summary>
+		/// <param name="strIn">Rating as it is written in the data, such as F+2.</param>
+		/// <param name="intForce">Force of the Critter, 0 for one without Force.</param>
+		public static int RatingFor(string strIn, int intForce)
+		{
+			return Convert.ToInt32(ExpressionToString(strIn, intForce, 0));
+		}
 	}
 }

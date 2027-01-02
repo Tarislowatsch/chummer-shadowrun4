@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml;
-using static Chummer.CritterFormula;
 
 namespace Chummer
 {
@@ -434,119 +433,6 @@ namespace Chummer
 				};
 				MetatypeEditor objEditor = new MetatypeEditor(_objCharacter);
 				Change = ReplacesMetatype ? objEditor.Replace(objChoice) : objEditor.Assign(objChoice);
-				int intForce = objChoice.Force;
-				XmlNode objXmlCritter = objChoice.Entry;
-
-				// Set the Skill Ratings for the Critter.
-				foreach (XmlNode objXmlSkill in objXmlCritter.SelectNodes("skills/skill"))
-				{
-					if (objXmlSkill.InnerText.Contains("Exotic"))
-					{
-						Skill objExotic = new Skill(_objCharacter);
-						objExotic.ExoticSkill = true;
-						objExotic.Attribute = "AGI";
-						if (objXmlSkill.Attributes["spec"] != null)
-							objExotic.Specialization = objXmlSkill.Attributes["spec"].InnerText;
-						if (Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0)) > 6)
-							objExotic.RatingMaximum = Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-						objExotic.Rating = Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-						objExotic.Name = objXmlSkill.InnerText;
-						_objCharacter.Skills.Add(objExotic);
-					}
-					else
-					{
-						foreach (Skill objSkill in _objCharacter.Skills)
-						{
-							if (objSkill.Name == objXmlSkill.InnerText)
-							{
-								if (objXmlSkill.Attributes["spec"] != null)
-									objSkill.Specialization = objXmlSkill.Attributes["spec"].InnerText;
-								if (Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0)) > 6)
-									objSkill.RatingMaximum = Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-								objSkill.Rating = Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-								break;
-							}
-						}
-					}
-				}
-
-				// Set the Skill Group Ratings for the Critter.
-				foreach (XmlNode objXmlSkill in objXmlCritter.SelectNodes("skills/group"))
-				{
-					foreach (SkillGroup objSkill in _objCharacter.SkillGroups)
-					{
-						if (objSkill.Name == objXmlSkill.InnerText)
-						{
-							objSkill.RatingMaximum = Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-							objSkill.Rating = Convert.ToInt32(ExpressionToString(objXmlSkill.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-							break;
-						}
-					}
-				}
-
-				// Set the Knowledge Skill Ratings for the Critter.
-				foreach (XmlNode objXmlSkill in objXmlCritter.SelectNodes("skills/knowledge"))
-				{
-					Skill objKnowledge = new Skill(_objCharacter);
-					objKnowledge.Name = objXmlSkill.InnerText;
-					objKnowledge.KnowledgeSkill = true;
-					if (objXmlSkill.Attributes["spec"] != null)
-						objKnowledge.Specialization = objXmlSkill.Attributes["spec"].InnerText;
-					objKnowledge.SkillCategory = objXmlSkill.Attributes["category"].InnerText;
-					if (Convert.ToInt32(objXmlSkill.Attributes["rating"].InnerText) > 6)
-						objKnowledge.RatingMaximum = Convert.ToInt32(objXmlSkill.Attributes["rating"].InnerText);
-					objKnowledge.Rating = Convert.ToInt32(objXmlSkill.Attributes["rating"].InnerText);
-					_objCharacter.Skills.Add(objKnowledge);
-				}
-
-				// If this is a Critter with a Force (which dictates their Skill Rating/Maximum Skill Rating), set their Skill Rating Maximums.
-				if (intForce > 0)
-				{
-					int intMaxRating = intForce;
-					// Determine the highest Skill Rating the Critter has.
-					foreach (Skill objSkill in _objCharacter.Skills)
-					{
-						if (objSkill.RatingMaximum > intMaxRating)
-							intMaxRating = objSkill.RatingMaximum;
-					}
-
-					// Now that we know the upper limit, set all of the Skill Rating Maximums to match.
-					foreach (Skill objSkill in _objCharacter.Skills)
-						objSkill.RatingMaximum = intMaxRating;
-					foreach (SkillGroup objGroup in _objCharacter.SkillGroups)
-						objGroup.RatingMaximum = intMaxRating;
-
-					// Set the MaxSkillRating for the character so it can be used later when they add new Knowledge Skills or Exotic Skills.
-					_objCharacter.MaxSkillRating = intMaxRating;
-				}
-
-            	// Add any Complex Forms the Critter comes with (typically Sprites)
-				TechProgram.AddGranted(_objCharacter, objXmlCritter, Convert.ToInt32(nudForce.Value));
-
-				// Add any Gear the Critter comes with (typically Programs for A.I.s)
-				XmlDocument objXmlGearDocument = XmlManager.Instance.Load("gear.xml");
-				foreach (XmlNode objXmlGear in objXmlCritter.SelectNodes("gears/gear"))
-				{
-					int intRating = 0;
-					if (objXmlGear.Attributes["rating"] != null)
-						intRating = Convert.ToInt32(ExpressionToString(objXmlGear.Attributes["rating"].InnerText, Convert.ToInt32(nudForce.Value), 0));
-					string strForceValue = "";
-					if (objXmlGear.Attributes["select"] != null)
-						strForceValue = objXmlGear.Attributes["select"].InnerText;
-					XmlNode objXmlGearItem = objXmlGearDocument.SelectSingleNode("/chummer/gears/gear[name = \"" + objXmlGear.InnerText + "\"]");
-					Gear objGear = new Gear(_objCharacter);
-					List<Weapon> lstWeapons = new List<Weapon>();
-					objGear.Create(objXmlGearItem, _objCharacter, intRating, lstWeapons, strForceValue);
-					objGear.MakeFree();
-					_objCharacter.Gear.Add(objGear);
-				}
-
-				// If this is a Mutant Critter, count up the number of Skill points they start with.
-				if (_objCharacter.MetatypeCategory == "Mutant Critters")
-				{
-					foreach (Skill objSkill in _objCharacter.Skills)
-						_objCharacter.MutantCritterBaseSkills += objSkill.Rating;
-				}
 
 				this.DialogResult = DialogResult.OK;
                 this.Close();

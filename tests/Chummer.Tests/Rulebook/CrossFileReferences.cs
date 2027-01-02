@@ -553,30 +553,30 @@ namespace Chummer.Tests.Rulebook
 			Rule("critter negative qualities", At("QualityEditor.ListedEntries",
 				"SelectNodes(\"qualities/positive/quality | qualities/negative/quality\")"),
 				"critters.xml", "/chummer/metatypes/metatype/qualities/negative/quality", Qualities),
-			Rule("critter complex forms", At("frmMetatype.cboCategory_SelectedIndexChanged",
-				"TechProgram.AddGranted(_objCharacter, objXmlCritter, "),
+			Rule("critter complex forms", At("MetatypeEditor.Assign",
+				"TechProgram.AddGranted(_objCharacter, objXmlMetatype, "),
 				"critters.xml", "/chummer/metatypes/metatype/complexforms/complexform", Programs),
 			// - an empty entry is allowed by its category attribute alone
 			Rule("critter optional complex forms", At("TechProgramOffer.ComplexForms",
 				"SelectNodes(\"optionalcomplexforms/complexform\")"),
 				"critters.xml", "/chummer/metatypes/metatype/optionalcomplexforms/complexform[. != '']", Programs),
-			Rule("critter gears", At("frmMetatype.cboCategory_SelectedIndexChanged",
+			Rule("critter gears", At("Gear.AddGranted",
 				"objXmlCritter.SelectNodes(\"gears/gear\")"),
 				"critters.xml", "/chummer/metatypes/metatype/gears/gear", Gear),
 			// - "Exotic" names take their own branch and become a new skill: next rule
-			Rule("critter skills", At("frmMetatype.cboCategory_SelectedIndexChanged",
+			Rule("critter skills", At("CritterSkills.AddActiveSkills",
 				"objXmlCritter.SelectNodes(\"skills/skill\")"),
 				"critters.xml", "/chummer/metatypes/metatype/skills/skill[not(contains(., 'Exotic'))]", Skills),
 			// - the new skill looks up its category and translation by name
 			Rule("critter exotic skills", At("Skill.Print",
 				"objSkillDoc.SelectSingleNode(\"/chummer/skills/skill[name = \\\"\" + _strName"),
 				"critters.xml", "/chummer/metatypes/metatype/skills/skill[contains(., 'Exotic')]", Skills),
-			Rule("critter skill groups", At("frmMetatype.cboCategory_SelectedIndexChanged",
+			Rule("critter skill groups", At("CritterSkills.AddGroups",
 				"objXmlCritter.SelectNodes(\"skills/group\")"),
 				"critters.xml", "/chummer/metatypes/metatype/skills/group", SkillGroups, ByTextToText),
 			// - stored unchecked, but SkillControl.KnowledgeSkill offers declared categories only
-			// - all three critter loaders read @category unguarded: a missing one fails as unresolved
-			Rule("critter knowledge categories", At("frmMetatype.cboCategory_SelectedIndexChanged",
+			// - the loader reads @category unguarded: a missing one fails as unresolved
+			Rule("critter knowledge categories", At("CritterSkills.AddKnowledgeSkills",
 				"objXmlSkill.Attributes[\"category\"].InnerText"),
 				"critters.xml", "/chummer/metatypes/metatype/skills/knowledge",
 				In("skills.xml", "/chummer/categories/category[@type = 'knowledge']"),

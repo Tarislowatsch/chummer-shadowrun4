@@ -83,7 +83,7 @@ namespace Chummer
 				objProgram.KeepWithoutChoice();
 				objProgram.Rating = 0;
 				if (objXmlComplexForm.Attributes["rating"] != null)
-					objProgram.Rating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["rating"].InnerText, intForce, 0));
+					objProgram.Rating = RatingFor(objXmlComplexForm.Attributes["rating"].InnerText, intForce);
 				objProgram.KeepWithinMaximum();
 				objCharacter.TechPrograms.Add(objProgram);
 
@@ -96,7 +96,7 @@ namespace Chummer
 					objOption.KeepWithoutChoice();
 					objOption.Rating = 0;
 					if (objXmlComplexForm.Attributes["optionrating"] != null)
-						objOption.Rating = Convert.ToInt32(ExpressionToString(objXmlComplexForm.Attributes["optionrating"].InnerText, intForce, 0));
+						objOption.Rating = RatingFor(objXmlComplexForm.Attributes["optionrating"].InnerText, intForce);
 					objProgram.Options.Add(objOption);
 				}
 			}

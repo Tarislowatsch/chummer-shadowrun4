@@ -75,8 +75,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			Character character = new Character();
 
-			MetatypeForm.Choose(character, "critters.xml", category, metatype, "None",
-				form => FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = force);
+			MetatypeForm.ChooseCritter(character, category, metatype, force);
 
 			Assert.Equal(expected, string.Join(", ", character.TechPrograms.Where(program => program.MaxRating > 0)
 				.Select(program => program.Name + " " + program.Rating)));
@@ -93,8 +92,7 @@ namespace Chummer.GoldenMaster.Tests
 		{
 			string path = Path.Combine(AppHost.AppDirectory, "savedcrittertest.chum");
 			Character critter = new Character { MugshotStore = new RecordingMugshotStore() };
-			MetatypeForm.Choose(critter, "critters.xml", category, metatype, "None",
-				form => FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = 8);
+			MetatypeForm.ChooseCritter(critter, category, metatype, 8);
 			TechProgram saved = critter.TechPrograms.Single(program => program.Name == name);
 			if (saved.MaxRating > 0)
 				saved.Rating = 4;
@@ -121,7 +119,7 @@ namespace Chummer.GoldenMaster.Tests
 			PinnedLines.AssertEqual(metatype, new[] { expected }, new[] { shown });
 		}
 
-		private static Character Grant(string entries, Action<Character, XmlNode> grant)
+		internal static Character Grant(string entries, Action<Character, XmlNode> grant)
 		{
 			Character character = new Character();
 			XmlDocument owner = new XmlDocument();

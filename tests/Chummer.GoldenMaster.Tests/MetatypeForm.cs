@@ -24,6 +24,12 @@ namespace Chummer.GoldenMaster.Tests
 			}).Checked();
 		}
 
+		internal static void ChooseCritter(Character character, string category, string metatype, int force)
+		{
+			Choose(character, "critters.xml", category, metatype, "None",
+				form => FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = force);
+		}
+
 		// The caller confirms the dialog.
 		internal static void Select(Form dialog, string category, string metatype, string metavariant)
 		{

@@ -7,7 +7,7 @@ using static Chummer.CritterFormula;
 namespace Chummer
 {
 	/// <summary>
-	/// Gives a character its Metatype, with its limits, bonuses, Qualities and Critter Powers.
+	/// Gives a character its Metatype, with everything that comes with it.
 	/// </summary>
 	public sealed class MetatypeEditor
 	{
@@ -60,6 +60,9 @@ namespace Chummer
 			}
 
 			objChange.CritterPowers.AddRange(AddPowers(objChoice, objXmlMetavariant));
+			CritterSkills.AddGranted(_objCharacter, objXmlMetatype, objChoice.Force);
+			TechProgram.AddGranted(_objCharacter, objXmlMetatype, objChoice.Force);
+			Gear.AddGranted(_objCharacter, objXmlMetatype, objChoice.Force);
 			return objChange;
 		}
 
