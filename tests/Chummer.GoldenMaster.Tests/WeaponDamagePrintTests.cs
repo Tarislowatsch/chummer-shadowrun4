@@ -106,7 +106,7 @@ namespace Chummer.GoldenMaster.Tests
 			Weapon weapon = ProbeObjects.PlainWeapon(character, "Probe", "Blades");
 			weapon.Damage = damage;
 			weapon.AmmoLoaded = ammo;
-			return ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement;
+			return ProbeObjects.Printed(weapon);
 		}
 
 		public sealed class Worker : LanguageWorker

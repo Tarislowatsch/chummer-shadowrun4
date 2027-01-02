@@ -91,6 +91,11 @@ namespace Chummer.GoldenMaster.Tests
 			return document;
 		}
 
+		internal static XmlNode Printed(Weapon weapon)
+		{
+			return Saved(writer => weapon.Print(writer, "")).DocumentElement;
+		}
+
 		internal static XmlNode Bonus(string content)
 		{
 			XmlDocument document = new XmlDocument();

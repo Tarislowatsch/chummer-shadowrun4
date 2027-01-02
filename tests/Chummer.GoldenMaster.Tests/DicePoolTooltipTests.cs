@@ -71,7 +71,7 @@ namespace Chummer.GoldenMaster.Tests
 			XmlNode node = ProbeObjects.Data("weapons.xml", "/chummer/weapons/weapon", name);
 			Weapon weapon = ProbeObjects.NewWeapon(new Character(), node);
 
-			XmlNode print = ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement;
+			XmlNode print = ProbeObjects.Printed(weapon);
 
 			Assert.Equal(expected, print["skill_english"].InnerText + ", " + print["useskill"].InnerText);
 		}

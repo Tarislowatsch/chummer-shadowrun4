@@ -26,18 +26,17 @@ namespace Chummer.GoldenMaster.Tests
 		[InlineData("5P", "Ammo", "<apreplace>-half</apreplace>", "-half")]
 		[InlineData("5P(f)", "Ammo", "<damagetype>P(f)</damagetype><ap>5</ap>", "-5")]
 		[InlineData("5P(f)", "Ammo: Flechette", "<ap>-1</ap>", "-10")]
+		[InlineData("5P(f)", "Ammo: Flechette", "<apreplace>-half</apreplace>", "-10")]
 		public void TheAmmunitionChangesTheArmorPenetration(string damage, string ammo, string bonus, string ap)
 		{
 			Character character = new Character();
-			Weapon weapon = ProbeObjects.PlainWeapon(character, "Probe", "Heavy Pistols");
-			weapon.AP = "-4";
+			Weapon weapon = Probe(character, "-4", bonus, ammo);
 			weapon.Damage = damage;
-			weapon.AmmoLoaded = ProbeObjects.AddAmmo(character, ProbeObjects.Bonus(bonus), ammo).InternalId;
 			WeaponMod chambering = new WeaponMod(character) { Parent = weapon };
 			chambering.Create(ProbeObjects.Data("weapons.xml", "/chummer/mods/mod", "High-Power Chambering"));
 			weapon.WeaponMods.Add(chambering);
 
-			Assert.Equal(ap, ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement["ap_english"].InnerText);
+			Assert.Equal(ap, ProbeObjects.Printed(weapon)["ap_english"].InnerText);
 		}
 
 		[Fact]
@@ -53,16 +52,21 @@ namespace Chummer.GoldenMaster.Tests
 		private static string Print(string ap, string rc, string bonus, params string[] fields)
 		{
 			Character character = new Character();
-			Weapon weapon = ProbeObjects.PlainWeapon(character, "Probe", "Heavy Pistols");
-			weapon.AP = ap;
+			Weapon weapon = Probe(character, ap, bonus);
 			weapon.RC = rc;
 			if (bonus != "")
-			{
-				weapon.AmmoLoaded = ProbeObjects.AddAmmo(character, ProbeObjects.Bonus(bonus)).InternalId;
 				weapon.WeaponAccessories.Add(new WeaponAccessory(character) { Name = "Vent", Avail = "0", Cost = "0", RC = "2", Parent = weapon });
-			}
-			XmlNode print = ProbeObjects.Saved(writer => weapon.Print(writer, "")).DocumentElement;
+			XmlNode print = ProbeObjects.Printed(weapon);
 			return string.Join(" ", fields.Select(field => print[field].InnerText));
+		}
+
+		private static Weapon Probe(Character character, string ap, string bonus, string ammo = "Ammo")
+		{
+			Weapon weapon = ProbeObjects.PlainWeapon(character, "Probe", "Heavy Pistols");
+			weapon.AP = ap;
+			if (bonus != "")
+				weapon.AmmoLoaded = ProbeObjects.AddAmmo(character, ProbeObjects.Bonus(bonus), ammo).InternalId;
+			return weapon;
 		}
 
 		public sealed class Worker : LanguageWorker
