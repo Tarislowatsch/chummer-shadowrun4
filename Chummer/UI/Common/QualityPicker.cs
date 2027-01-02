@@ -133,6 +133,8 @@ namespace Chummer
 				_objFunctions.SortTree(_treQualities);
 			foreach (CritterPower objPower in objChange.CritterPowers)
 				_objFunctions.CreateCritterPowerTreeNode(objPower, _treCritterPowers, _cmsCritterPowers);
+			if (objChange.CritterPowers.Count > 0)
+				_objFunctions.SortTree(_treCritterPowers);
 			_objFunctions.ShowWeapons(objChange.Weapons, _objWeaponTree);
 
 			_actChanged();

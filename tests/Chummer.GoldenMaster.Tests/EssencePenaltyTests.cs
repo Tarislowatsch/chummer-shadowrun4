@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Windows.Forms;
 using System.Xml;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
 {
-	// - frmCreate sets the MAG maximum from this penalty: a negative one crashed the Great Dragons
+	// - frmCreate sets the MAG maximum from this penalty: a negative one crashed the dialog
 	[Collection(AppHost.Collection)]
 	public class EssencePenaltyTests
 	{
@@ -30,9 +31,9 @@ namespace Chummer.GoldenMaster.Tests
 				{ "ESS 12, 1 lost", "1" },
 				{ "ESS 2", "0" },
 				{ "ESS 0", "0" },
-				{ "ESS 12, MAG gained at 10, then 2 regained", "-2" },
+				{ "ESS 12, MAG gained at 10, then 2 regained", "0" },
 				{ "ESS 6, MAG gained at 6", "0" },
-				{ "ESS 6, MAG gained at 4, then 2 regained", "-2" },
+				{ "ESS 6, MAG gained at 4, then 2 regained", "0" },
 				{ "ESS 12, MAG gained at 6, then 6 regained", "0" },
 			};
 
@@ -87,6 +88,18 @@ namespace Chummer.GoldenMaster.Tests
 			};
 
 			PinnedLines.AssertEqual("EssencePenalty differs from the pin", Pinned, actual);
+		}
+
+		// - no data entry raises Essence, a custom improvement does
+		[Fact]
+		public void EssenceAboveTheStartChangesNoMagic()
+		{
+			FormHost.Shared.OpenChecked(Fixtures.MagicianInCreation, (form, character) =>
+			{
+				NumericUpDown magic = FormHost.ControlField<NumericUpDown>(form, "nudMAG");
+				Assert.Equal("5, at most 6, total 5", magic.Value + ", at most " + magic.Maximum
+					+ ", total " + character.MAG.TotalValue);
+			}, loaded: character => ChangeEssence(character, 3));
 		}
 
 		[Fact]

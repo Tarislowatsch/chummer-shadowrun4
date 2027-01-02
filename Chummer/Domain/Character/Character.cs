@@ -3680,17 +3680,14 @@ namespace Chummer
 		}
 
 		/// <summary>
-		/// Character's total Essence Loss penalty.
+		/// Points of MAG and RES the character loses to Essence, rounded up, never below 0.
 		/// </summary>
 		public int EssencePenalty
 		{
 			get
 			{
-				int intReturn = 0;
-				// Subtract the character's current Essence from its maximum. Round the remaining amount up to get the total penalty to MAG and RES.
-				intReturn = Convert.ToInt32(Math.Ceiling(EssenceAtSpecialStart + _objImprovementManager.ValueOf(Improvement.ImprovementType.EssenceMax) - Essence));
-
-				return intReturn;
+				decimal decLost = EssenceAtSpecialStart + _objImprovementManager.ValueOf(Improvement.ImprovementType.EssenceMax) - Essence;
+				return Math.Max(0, Convert.ToInt32(Math.Ceiling(decLost)));
 			}
 		}
 
