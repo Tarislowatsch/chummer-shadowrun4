@@ -383,6 +383,9 @@
 			<capacity>[2]</capacity>
 			<avail>10</avail>
 			<cost>6000</cost>
+			<vision>
+				<mode>ULTRASOUND</mode>
+			</vision>
 			<source>SR4</source>
 			<page>339</page>
 		</cyberware>
@@ -526,6 +529,9 @@
 			<capacity>[1]</capacity>
 			<avail>4</avail>
 			<cost>750</cost>
+			<vision>
+				<mode>FLARECOMP</mode>
+			</vision>
 			<source>SR4</source>
 			<page>340</page>
 		</cyberware>
@@ -546,6 +552,9 @@
 			<capacity>[2]</capacity>
 			<avail>4</avail>
 			<cost>1000</cost>
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>SR4</source>
 			<page>340</page>
 		</cyberware>
@@ -628,6 +637,9 @@
 			<capacity>[2]</capacity>
 			<avail>4</avail>
 			<cost>1000</cost>
+			<vision>
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>SR4</source>
 			<page>340</page>
 		</cyberware>
@@ -3046,6 +3058,9 @@
 			<capacity>[1]</capacity>
 			<avail>5</avail>
 			<cost>2000</cost>
+			<vision>
+				<mode>FLARECOMP</mode>
+			</vision>
 			<source>2050</source>
 			<page>186</page>
 		</cyberware>
@@ -3056,6 +3071,9 @@
 			<capacity>[1]</capacity>
 			<avail>4</avail>
 			<cost>3000</cost>
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>2050</source>
 			<page>186</page>
 		</cyberware>
@@ -3076,6 +3094,9 @@
 			<capacity>[1]</capacity>
 			<avail>4</avail>
 			<cost>3000</cost>
+			<vision>
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>2050</source>
 			<page>186</page>
 		</cyberware>

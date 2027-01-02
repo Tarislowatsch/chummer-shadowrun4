@@ -71,6 +71,14 @@ namespace Chummer.Tests.Consumption.Fields
 			new HashSet<string>(StringComparer.Ordinal)
 			{
 				"armor.xml formfitting",
+				"bioware.xml vision",
+				"critterpowers.xml vision",
+				"cyberware.xml vision",
+				"gear.xml vision",
+				"powers.xml vision",
+				"qualities.xml vision",
+				"spells.xml vision",
+				"weapons.xml vision",
 			};
 
 		// - a pack file shares the fields of its base file

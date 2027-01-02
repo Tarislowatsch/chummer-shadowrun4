@@ -123,6 +123,9 @@
 			<capacity>0</capacity>
 			<avail>4</avail>
 			<cost>7500</cost>
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>SR4</source>
 			<page>345</page>
 		</bioware>
@@ -958,6 +961,9 @@
 			<capacity>0</capacity>
 			<avail>6</avail>
 			<cost>8000</cost>
+			<vision>
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>AU</source>
 			<page>67</page>
 		</bioware>

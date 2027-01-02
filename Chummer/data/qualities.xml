@@ -539,6 +539,9 @@
 					<metavariant>Minotaur</metavariant>
 				</oneof>
 			</required>
+			<vision>
+				<mode>ULTRASOUND</mode>
+			</vision>
 			<source>RC</source>
 			<page>111</page>
 		</quality>
@@ -4302,6 +4305,9 @@
 					<metavariant>Minotaur</metavariant>
 				</oneof>
 			</required>
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>RC</source>
 			<page>114</page>
 		</quality>
@@ -4902,6 +4908,9 @@
 			<category>Positive</category>
 			<mutant>yes</mutant>
 			<bonus />
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>RC</source>
 			<page>100</page>
 		</quality>
@@ -6077,6 +6086,9 @@
 					<metavariant>Minotaur</metavariant>
 				</oneof>
 			</required>
+			<vision>
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>RC</source>
 			<page>115</page>
 		</quality>

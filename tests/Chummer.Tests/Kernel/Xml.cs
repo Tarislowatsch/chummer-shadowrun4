@@ -1,4 +1,6 @@
-﻿using System.Xml;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Xml;
 
 namespace Chummer.Tests.Kernel
 {
@@ -10,6 +12,12 @@ namespace Chummer.Tests.Kernel
 			XmlDocument document = new XmlDocument { XmlResolver = null };
 			document.Load(path);
 			return document;
+		}
+
+		// - every entry of every collection: a field on the wrong kind of entry counts too
+		public static IEnumerable<XmlElement> EntriesIn(XmlDocument document)
+		{
+			return document.SelectNodes("/chummer/*/*[name]").Cast<XmlElement>();
 		}
 
 		public static XmlDocument Parse(string text)

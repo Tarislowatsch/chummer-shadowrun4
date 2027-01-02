@@ -43,7 +43,7 @@ namespace Chummer.Tests.Consumption.Fields
 		{
 			PinReport.AssertEqual("Entries per field", PinnedFields,
 				NameRules.Rules.SelectMany(rule => DataPaths.DataFilesWithPacksOf(rule.File)
-						.SelectMany(file => NameRules.EntriesIn(Xml.Load(file.FilePath)))
+						.SelectMany(file => Xml.EntriesIn(Xml.Load(file.FilePath)))
 						.Select(entry => NameRules.FieldOf(rule, entry))
 						.Where(field => field != null)
 						.Select(field => rule.File + " " + field))

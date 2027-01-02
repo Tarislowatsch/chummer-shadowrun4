@@ -398,8 +398,8 @@ of the program that wrote the document:
 
 Chummer decides some things by the name of an entry. The data files have a field
 for each of these rules, so that a tool does not have to know the names. `element`
-is from the books, Chummer does not use it. The print does not repeat the fields:
-find the entry with its `sourceid`.
+and `vision` are from the books, Chummer does not use them. The print does not
+repeat the fields: find the entry with its `sourceid`.
 
 | Field | File | Meaning |
 | --- | --- | --- |
@@ -409,12 +409,13 @@ find the entry with its `sourceid`.
 | `ammofor` | `gear.xml` | the weapons this ammunition can be loaded into, see [Ammunition and weapons](#ammunition-and-weapons) |
 | `smartlink` | `weapons.xml` | an `accessory` or `mod` that makes the weapon a smartgun |
 | `element` | `spells.xml` | an element of a combat spell, see [Element of a spell](#element-of-a-spell) |
+| `vision` | eight files | the vision modes the entry gives, see [Vision modes](#vision-modes) |
 
 - **`feed` on `ammocontainer`** is a `feed` of [`ammooption`](#ammunition-of-a-weapon).
   The ammunition inside is offered only to a weapon with that feed. Without the
   attribute it is offered to every weapon the ammunition fits.
 - **The field says what Chummer does**, which can differ from the book. `element`
-  says what the book says.
+  and `vision` say what the book says.
 - **An entry the user built** has no `sourceid` and so none of these fields.
 - **Custom content** of the user can lack the fields.
 
@@ -464,6 +465,36 @@ Every spell in `spells.xml` with the descriptor `Elemental` has at least one
   free text without a code.
 - **Spells without the descriptor** have no `element`, even if the user types one,
   as for `[Elemental] Wall`.
+
+### Vision modes
+
+An entry that lets its owner see in another way has a `vision`, in one of three
+forms:
+
+```xml
+<vision><mode>LOWLIGHT</mode></vision>
+<vision select="text" />
+<vision type="effect"><mode>LOWLIGHT</mode></vision>
+```
+
+- **The files** are `bioware.xml`, `critterpowers.xml`, `cyberware.xml`, `gear.xml`,
+  `powers.xml`, `qualities.xml`, `spells.xml` and `weapons.xml`, there only in a `mod`.
+- **The codes** are `LOWLIGHT`, `THERMOGRAPHIC`, `ULTRASOUND` and `FLARECOMP`. There
+  can be more than one `mode`. Ignore other codes, they can be added later.
+- **`select="text"`** is on the critter power `Enhanced Senses` and the adept power
+  `Improved Sense`. The sense is free text in the `extra_english` of the entry in the
+  print, such as `Low-Light Vision, Smell`. It can also name no vision mode at all.
+- **A metatype has no `vision`.** Its sight is a `quality` of the character, such as
+  `Low-Light Vision`.
+- **Goggles, helmets and cybereyes have none either.** The mode is on what is built in,
+  which the print lists inside them.
+- **The mode of a weapon camera** belongs to the weapon, not to the character.
+- **`type="effect"`** is on the spells `Night Vision` and `Thermographic Vision`. They
+  give the mode to their target, and only while they are sustained. A character who
+  knows the spell does not have the mode.
+- **`Echolocation` and `Thermosense Organs` have no `vision`**: by the book neither is
+  a vision mode. Together with `Vocal Range Enhancer` and hearing enhancement,
+  `Echolocation` works like ultrasound. The quality `Biosonar` is all three in one.
 
 ### Armor worn together
 

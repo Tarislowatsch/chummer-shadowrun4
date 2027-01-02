@@ -16740,6 +16740,9 @@
 			<slots>1</slots>
 			<avail>6</avail>
 			<cost>100</cost>
+			<vision>
+				<mode>LOWLIGHT</mode>
+			</vision>
 			<source>AR</source>
 			<page>150</page>
 		</mod>
@@ -16750,6 +16753,9 @@
 			<slots>1</slots>
 			<avail>6</avail>
 			<cost>50</cost>
+			<vision>
+				<mode>FLARECOMP</mode>
+			</vision>
 			<source>AR</source>
 			<page>150</page>
 		</mod>
@@ -16780,6 +16786,9 @@
 			<slots>1</slots>
 			<avail>6</avail>
 			<cost>100</cost>
+			<vision>
+				<mode>THERMOGRAPHIC</mode>
+			</vision>
 			<source>AR</source>
 			<page>150</page>
 		</mod>
@@ -16790,6 +16799,9 @@
 			<slots>1</slots>
 			<avail>6</avail>
 			<cost>1000</cost>
+			<vision>
+				<mode>ULTRASOUND</mode>
+			</vision>
 			<source>AR</source>
 			<page>150</page>
 		</mod>
