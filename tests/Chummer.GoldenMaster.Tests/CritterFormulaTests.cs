@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Windows.Forms;
 using Xunit;
 
 namespace Chummer.GoldenMaster.Tests
@@ -31,8 +30,7 @@ namespace Chummer.GoldenMaster.Tests
 			Character character = new Character();
 			ProbeObjects.EnableUnwired(character);
 
-			MetatypeForm.Choose(character, "critters.xml", "A.I.s", "Metasapient A.I.", "None",
-				form => FormHost.ControlField<NumericUpDown>(form, "nudForce").Value = 3);
+			MetatypeForm.ChooseCritter(character, "A.I.s", "Metasapient A.I.", 3);
 
 			Assert.Equal("Analyze 4, Armor 3, Browse 3, Command 3, Edit 3, Exploit 3, Homeground 3, Reality Filter 3, Stealth 3",
 				string.Join(", ", character.Gear.Select(program => program.Name + " " + program.Rating)));
